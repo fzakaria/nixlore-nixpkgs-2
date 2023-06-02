@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pantheon.switchboard-plug-security-privacy: 2.4.1 -> 7.0.0
-Date: Fri, 02 Jun 2023 04:16:22 +0000
-Message-ID: <235514.patch.8578e67be870@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/pantheon: enable xdg-desktop-portal-gtk by default
+Date: Fri, 02 Jun 2023 04:16:23 +0000
+Message-ID: <235514.patch.e447cb977605@nixpkgs.nixlore.dev>
 In-Reply-To: <235514@nixpkgs.nixlore.dev>
 References: <235514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235514/commits/8578e67be8709f13480c204f6178382745544358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235514/commits/e447cb9776058a119a47aa3f120815dad4ed4f57
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-security-privacy/releases/tag/7.0.0
 ---
- .../apps/switchboard-plugs/security-privacy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-index 942522fe0d40..82ab908a387f 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index ab4d75b10134..c61c53642f4b 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -227,11 +227,16 @@ in
+       xdg.icons.enable = true;
  
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-security-privacy";
--  version = "2.4.1";
-+  version = "7.0.0";
+       xdg.portal.enable = true;
+-      xdg.portal.extraPortals = with pkgs.pantheon; [
++      xdg.portal.extraPortals = [
++        # Some Pantheon apps enforce portal usage, we need this for e.g. notifications.
++        # Currently we have buildPortalsInGnome enabled, if you run into issues related
++        # to https://github.com/flatpak/xdg-desktop-portal/issues/656 please report to us.
++        pkgs.xdg-desktop-portal-gtk
++      ] ++ (with pkgs.pantheon; [
+         elementary-files
+         elementary-settings-daemon
+         xdg-desktop-portal-pantheon
+-      ];
++      ]);
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-k8IQumV8rjV3U4ACm5FxCqzSdwqKBaGAqsv45hsP/7c=";
-+    sha256 = "sha256-J3lUyLNyxlleD2jklXB2jMRvLY6WG5iccA2lIaJL3d4=";
-   };
- 
-   nativeBuildInputs = [
+       # Override GSettings schemas
+       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${nixos-gsettings-desktop-schemas}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
