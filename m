@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: add patches for CVE-2023-2617 & CVE-2023-2618
-Date: Fri, 02 Jun 2023 09:42:50 +0000
-Message-ID: <235271.c1573451536@nixpkgs.nixlore.dev>
-In-Reply-To: <235271@nixpkgs.nixlore.dev>
-References: <235271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-oauth: init at 0.7.0
+Date: Fri, 02 Jun 2023 09:43:10 +0000
+Message-ID: <235464.r1457014461@nixpkgs.nixlore.dev>
+In-Reply-To: <235464@nixpkgs.nixlore.dev>
+References: <235464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235271#issuecomment-1573451536
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235464#pullrequestreview-1457014461
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #235554
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
