@@ -1,43 +1,57 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Arya-Elfren" <Arya-Elfren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dot-language-server: 1.1.27 -> 1.2.1
-Date: Fri, 02 Jun 2023 13:24:14 +0000
-Message-ID: <235584.patch.4ed2bbe37418@nixpkgs.nixlore.dev>
-In-Reply-To: <235584@nixpkgs.nixlore.dev>
-References: <235584@nixpkgs.nixlore.dev>
+Subject: gnat doesn't work with `nix run`
+Date: Fri, 02 Jun 2023 13:25:56 +0000
+Message-ID: <235585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235584/commits/4ed2bbe374188d86afd273b5e9177939c5af24d6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235585
+X-GitHub-Login: Arya-Elfren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nikeee/dot-language-server/compare/v1.1.27...v1.2.1
----
- .../tools/language-servers/dot-language-server/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/language-servers/dot-language-server/default.nix b/pkgs/development/tools/language-servers/dot-language-server/default.nix
-index ef42edeec9d9..d269b63ecf81 100644
---- a/pkgs/development/tools/language-servers/dot-language-server/default.nix
-+++ b/pkgs/development/tools/language-servers/dot-language-server/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "dot-language-server";
--  version = "1.1.27";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "nikeee";
-     repo = "dot-language-server";
-     rev = "v${version}";
--    hash = "sha256-Dha6S+qc9rwPvxUkBXYUomyKckEcqp/ESU/24GkrmpA=";
-+    hash = "sha256-NGkobMZrvWlW/jteFowZgGUVQiNm3bS5gv5tN2485VA=";
-   };
- 
--  npmDepsHash = "sha256-nI8xPCTZNqeGW4I99cDTxtVLicF1MEIMTPRp7O0bFE4=";
-+  npmDepsHash = "sha256-spskj0vqfR9GoQeKyfLsQgRp6JasZeVLCVBt6wZiSP8=";
- 
-   npmBuildScript = "compile";
- 
+gnat doesn't work with `nix run`
+
+### Steps To Reproduce
+
+```
+$ nix run nixpkgs/master#gnat
+error: unable to execute '/nix/store/9nkdq2l35fq1pwjvisw7c65majwpq9hl-gnat-wrapper-12.2.0/bin/gnat-wrapper': No such file or directory
+```
+
+### Expected behavior
+
+Same as when I make a shell and run it manually:
+```console
+$ nix-shell -p gnat
+$ gnat
+// works
+```
+or
+```console
+$ nix shell nixpkgs/master#gnat
+$ gnat
+// works
+```
+
+### Notify maintainers
+
+@Synthetica9 @vcunat @Ericson2314 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.13, NixOS, 23.05 (Stoat), 23.05.20230531.3a70dd9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235585
