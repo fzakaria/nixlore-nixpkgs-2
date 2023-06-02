@@ -1,69 +1,40 @@
-From: "Yaya" <github@uwu.is>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetbrains.gateway: 2023.1.1 -> 2023.1.2
-Date: Fri, 02 Jun 2023 16:25:50 +0000
-Message-ID: <235621.patch.f45135ba7385@nixpkgs.nixlore.dev>
-In-Reply-To: <235621@nixpkgs.nixlore.dev>
-References: <235621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.peewee-migrate: 1.7.1 -> 1.10.0
+Date: Fri, 02 Jun 2023 16:25:53 +0000
+Message-ID: <235622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235621/commits/f45135ba7385be66dad3a501a7e03d13c745a8d1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235622
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://youtrack.jetbrains.com/articles/GTW-A-40/Remote-Development-2023.1.2-231.9011.34-build-Release-Notes
-(cherry picked from commit e5e1c2311d04f551f70ae66253638c50d77dca62)
----
- .../editors/jetbrains/versions.json           | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+https://github.com/klen/peewee_migrate/compare/refs/tags/1.7.1...1.10.0
 
-diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
-index 9785ea1eefe3..1bc570167949 100644
---- a/pkgs/applications/editors/jetbrains/versions.json
-+++ b/pkgs/applications/editors/jetbrains/versions.json
-@@ -19,10 +19,10 @@
-     "gateway": {
-       "update-channel": "Gateway RELEASE",
-       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}.tar.gz",
--      "version": "2023.1.1",
--      "sha256": "217196806daebd14e604d13247862e44e6a0b0b9f115f1b9ceadbcfb064b3c3c",
--      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.1.tar.gz",
--      "build_number": "231.8770.69"
-+      "version": "2023.1.2",
-+      "sha256": "fab46521e7a4558a166e3b11d86ca2312a9807e69419925ed5743ab4f421ab96",
-+      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.2.tar.gz",
-+      "build_number": "231.9011.34"
-     },
-     "goland": {
-       "update-channel": "GoLand RELEASE",
-@@ -126,10 +126,10 @@
-     "gateway": {
-       "update-channel": "Gateway RELEASE",
-       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}.dmg",
--      "version": "2023.1.1",
--      "sha256": "e580bf5bd657b721677fec0250ce582adb1cf92daa1ac065b56fc2d8148fac97",
--      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.1.dmg",
--      "build_number": "231.8770.69"
-+      "version": "2023.1.2",
-+      "sha256": "320beadb9eb50f48eb431bcd2c88ec1c2e7e0ef2f1f2414aa3842de5930d79ff",
-+      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.2.dmg",
-+      "build_number": "231.9011.34"
-     },
-     "goland": {
-       "update-channel": "GoLand RELEASE",
-@@ -233,10 +233,10 @@
-     "gateway": {
-       "update-channel": "Gateway RELEASE",
-       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}-aarch64.dmg",
--      "version": "2023.1.1",
--      "sha256": "ab0c773315a6d8abcaae75440f7fc122a7e80237eddaa3487c3222a52a95497f",
--      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.1-aarch64.dmg",
--      "build_number": "231.8770.69"
-+      "version": "2023.1.2",
-+      "sha256": "338edd281715b14193834ed01947c6161865e58d1416557316c2b298401a0272",
-+      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-2023.1.2-aarch64.dmg",
-+      "build_number": "231.9011.34"
-     },
-     "goland": {
-       "update-channel": "GoLand RELEASE",
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235622
+base-commit: a6a493f1cc34152e094d6f834c9509aca502167a
