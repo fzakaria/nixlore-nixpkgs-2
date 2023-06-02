@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs refactor
-Date: Fri, 02 Jun 2023 11:46:13 +0000
-Message-ID: <233301.c1573604868@nixpkgs.nixlore.dev>
-In-Reply-To: <233301@nixpkgs.nixlore.dev>
-References: <233301@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: building suggests to adding "tools" to allowUnfreePredicate
+Date: Fri, 02 Jun 2023 17:51:19 +0000
+Message-ID: <233278.c1574104103@nixpkgs.nixlore.dev>
+In-Reply-To: <233278@nixpkgs.nixlore.dev>
+References: <233278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233301#issuecomment-1573604868
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233278#issuecomment-1574104103
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small bug report: I tried to build pgtk with xwidgets and it complained the lack of webkit.
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/233461 (and https://github.com/NixOS/nixpkgs/pull/221861). Closing.
