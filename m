@@ -1,27 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding a frp client and server module with a test
-Date: Fri, 02 Jun 2023 10:47:28 +0000
-Message-ID: <235419.rc1214217220@nixpkgs.nixlore.dev>
-In-Reply-To: <235419.patch.78e92fc63f19@nixpkgs.nixlore.dev>
-References: <235419@nixpkgs.nixlore.dev> <235419.patch.78e92fc63f19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 0.6.5 -> 0.6.6
+Date: Fri, 02 Jun 2023 10:48:03 +0000
+Message-ID: <235534.merged.1685702883@nixpkgs.nixlore.dev>
+In-Reply-To: <235534@nixpkgs.nixlore.dev>
+References: <235534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235419#discussion_r1214217220
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235534
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frp-client.nix b/nixos/modules/services/networking/frp-client.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment = {
-> +      etc."frpc.ini".source = settingsFormat.generate "frpc.ini" cfg.settings;
-
-We should avoid putting config files in `/etc`.
+Merged into master as 19b6e4bedb90dcdb348eb7fe9a7814505c868a27.
