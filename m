@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zecwallet: init at 1.8.3
-Date: Sat, 27 May 2023 13:57:06 +0000
-Message-ID: <190039.c1565431651@nixpkgs.nixlore.dev>
-In-Reply-To: <190039@nixpkgs.nixlore.dev>
-References: <190039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 4.8.0 -> 4.37.1
+Date: Fri, 02 Jun 2023 20:30:20 +0000
+Message-ID: <190035.closed.1685737820@nixpkgs.nixlore.dev>
+In-Reply-To: <190035@nixpkgs.nixlore.dev>
+References: <190035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190039#issuecomment-1565431651
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190035
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @ethindp .
+Closed without merging.
