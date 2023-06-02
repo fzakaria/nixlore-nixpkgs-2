@@ -1,25 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2ray-domain-list-community: 20230517022917 -> 20230601044045, v2ray-geoip: 202305250042 -> 202306010100
-Date: Fri, 02 Jun 2023 02:48:48 +0000
-Message-ID: <235508.c1573060358@nixpkgs.nixlore.dev>
-In-Reply-To: <235508@nixpkgs.nixlore.dev>
-References: <235508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onvif-zeep-async: 3.1.8 -> 3.1.9
+Date: Fri, 02 Jun 2023 02:49:49 +0000
+Message-ID: <235492.r1456571902@nixpkgs.nixlore.dev>
+In-Reply-To: <235492@nixpkgs.nixlore.dev>
+References: <235492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235508#issuecomment-1573060358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235492#pullrequestreview-1456571902
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+Changes: https://github.com/hunterjm/python-onvif-zeep-async/compare/v3.1.8...v3.1.9
 
-- qv2ray
-- sing-geosite
-- v2ray
-- v2ray-domain-list-community
-- v2ray-geoip
-- v2raya
-- xray
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
