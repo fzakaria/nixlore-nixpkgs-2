@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 1.0.93 -> 1.0.94
-Date: Fri, 02 Jun 2023 22:38:42 +0000
-Message-ID: <235663.patch.44a7bea53cab@nixpkgs.nixlore.dev>
-In-Reply-To: <235663@nixpkgs.nixlore.dev>
-References: <235663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.markupsafe: 2.1.2 -> 2.1.3
+Date: Fri, 02 Jun 2023 22:40:49 +0000
+Message-ID: <235664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235663/commits/44a7bea53cab76c10eef840bbe7b15873252c93a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235664
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://markupsafe.palletsprojects.com/en/2.1.x/changes/#version-2-1-3
 
-diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
-index 273151b7167d..e907ee972181 100644
---- a/pkgs/tools/system/automatic-timezoned/default.nix
-+++ b/pkgs/tools/system/automatic-timezoned/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "1.0.93";
-+  version = "1.0.94";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Kf3rb0htXEActz8mOpKwmV8eRelh1YK67H5ZyjqpyVU=";
-+    sha256 = "sha256-MeglBAWmEqRtWKzvNMixXUPOkGGTFCCyO9A+RE/joTw=";
-   };
- 
--  cargoHash = "sha256-JxwcQbK4MeYdAObcJSeXXw/Yq291DH1FQSp9e9/obrs=";
-+  cargoHash = "sha256-NkGWjvIN6Be12tuDEd7PhdFQgVUwzz2CEg6XASn9DKY=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235664
+base-commit: 829888bfc0e1f2a17311f9119d5f3db0788ac686
