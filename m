@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add 6 vscode extensions
-Date: Thu, 01 Jun 2023 12:00:16 +0000
-Message-ID: <227581.merged.1685620816@nixpkgs.nixlore.dev>
-In-Reply-To: <227581@nixpkgs.nixlore.dev>
-References: <227581@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.19.0_=E2=86=92_1.20.0?=
+Date: Fri, 02 Jun 2023 07:09:37 +0000
+Message-ID: <227736.c1573261288@nixpkgs.nixlore.dev>
+In-Reply-To: <227736@nixpkgs.nixlore.dev>
+References: <227736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227736#issuecomment-1573261288
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 132d9c00778ea9b1ee5d6bf7e3cfb57a0fd13967.
+Reverified on both of my machines rebasing with the default nixpkgs branch. Still no build or test issues.
