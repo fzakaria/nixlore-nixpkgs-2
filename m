@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache_datasketches: init at 1.6.0
-Date: Fri, 02 Jun 2023 09:25:36 +0000
-Message-ID: <234987.r1456986684@nixpkgs.nixlore.dev>
-In-Reply-To: <234987@nixpkgs.nixlore.dev>
-References: <234987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] gst_all_1.gst-plugins-rs: increase test timeout and disable livesync plugin for now
+Date: Fri, 02 Jun 2023 11:34:43 +0000
+Message-ID: <234851.c1573591004@nixpkgs.nixlore.dev>
+In-Reply-To: <234851@nixpkgs.nixlore.dev>
+References: <234851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234987#pullrequestreview-1456986684
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234851#issuecomment-1573591004
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Gentle ping on this if it looks good @RaitoBezarius -- the aarch64-linux build of gst-plugins-rs in Hydra is still failed for 23.05 (and mopidy is now a reverse dep)
