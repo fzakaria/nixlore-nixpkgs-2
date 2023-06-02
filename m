@@ -1,34 +1,39 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] erigon: unpin go
-Date: Fri, 02 Jun 2023 09:24:41 +0000
-Message-ID: <235550.patch.7f3ec675db14@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] cloudflared: 2023.5.0 -> 2023.5.1
+Date: Fri, 02 Jun 2023 09:24:42 +0000
+Message-ID: <235550.patch.2f43954e2742@nixpkgs.nixlore.dev>
 In-Reply-To: <235550@nixpkgs.nixlore.dev>
 References: <235550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235550/commits/7f3ec675db14e816ef9f2a5039fe6b15684d7d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235550/commits/2f43954e2742cf5f14d4475cd1ced62c76a0cea1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e8ffdabefef66b6a1ca273f092c59f344f14188)
+(cherry picked from commit c03888fb67d3d560f6e1bcb277100367b2d89495)
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/networking/cloudflared/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e313e609488e..2178fd53afe1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35742,9 +35742,7 @@ with pkgs;
+diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
+index aeca482b53f0..4fb5779f0bae 100644
+--- a/pkgs/applications/networking/cloudflared/default.nix
++++ b/pkgs/applications/networking/cloudflared/default.nix
+@@ -7,13 +7,13 @@
  
-   ergo = callPackage ../applications/blockchains/ergo { };
+ buildGoModule rec {
+   pname = "cloudflared";
+-  version = "2023.5.0";
++  version = "2023.5.1";
  
--  erigon = callPackage ../applications/blockchains/erigon {
--    buildGoModule = buildGo119Module; # go 1.20 build failure
--  };
-+  erigon = callPackage ../applications/blockchains/erigon { };
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0zUKlacB6aTj0UQ8dIQSU8F6SvVOTAU/GdbUqbJ8okI=";
++    hash = "sha256-Pt/iyBMAHMNxN92UAXPNoVXh8kOGdD5+JGZlXEioByY=";
+   };
  
-   exodus = callPackage ../applications/blockchains/exodus { };
- 
+   vendorHash = null;
