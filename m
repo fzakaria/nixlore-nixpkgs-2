@@ -1,38 +1,39 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty-themes: unstable-2023-03-08 -> unstable-2023-06-01
-Date: Fri, 02 Jun 2023 10:36:36 +0000
-Message-ID: <235561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty-themes: unstable-2023-03-08 -> unstable-2023-06-01
+Date: Fri, 02 Jun 2023 10:36:37 +0000
+Message-ID: <235561.patch.d437a4e1b5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <235561@nixpkgs.nixlore.dev>
+References: <235561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235561/commits/d437a4e1b5fa2080b69f0bf1453d20f62a7369c4
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235561
-base-commit: 32630256f2b17810e859a0a1cb64ba1801958eee
+ pkgs/applications/terminal-emulators/kitty/themes.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/themes.nix b/pkgs/applications/terminal-emulators/kitty/themes.nix
+index e4be8b5efe6c..07563345bd1a 100644
+--- a/pkgs/applications/terminal-emulators/kitty/themes.nix
++++ b/pkgs/applications/terminal-emulators/kitty/themes.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "kitty-themes";
+-  version = "unstable-2023-03-08";
++  version = "unstable-2023-06-01";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty-themes";
+-    rev = "c01fcbd694353507c3cc7f657179bad1f32140a7";
+-    hash = "sha256-heJayOz/2Bey/zAwL2PR1OsfGyCPqMyxT1XzwHLhQ0w=";
++    rev = "f765eb1715d79c6cb3ad3d571342d612f21b810e";
++    hash = "sha256-Y3N8cyqEsY/kB2xMIlPYnbuYUs8grzepPx/11maG4bo=";
+   };
+ 
+   dontConfigure = true;
