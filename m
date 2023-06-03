@@ -1,47 +1,40 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 20230424.1642 -> 20230603.345
-Date: Sat, 03 Jun 2023 06:31:50 +0000
-Message-ID: <235709.patch.44f6f0e4041a@nixpkgs.nixlore.dev>
-In-Reply-To: <235709@nixpkgs.nixlore.dev>
-References: <235709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.acm-terminal: 20230215.414 -> 20230601.1326
+Date: Sat, 03 Jun 2023 06:32:30 +0000
+Message-ID: <235710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235709/commits/44f6f0e4041ae753b7d5d2aced6e978160d0fa1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235710
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index a199e841dd7b..2ff13345999d 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- let
--  rev = "7e1e6a4c349e720d75c892cd7230b29c35148342";
-+  rev = "8de85f9967fec6a8e447e5b5f3021e5e1f95b445";
-   python = python3.withPackages (ps: with ps; [
-     epc
-     orjson
-@@ -26,13 +26,13 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "20230424.1642"; # 16:42 UTC
-+  version = "20230603.345"; # 3:45 UTC
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
-     inherit rev;
--    sha256 = "sha256-e0XVQpsyjy8HeZN6kLRjnoTpyEefTqstsgydEKlEQ1c=";
-+    sha256 = "sha256-08DFgZaYdlz9f9eqZuG760vpmO3D4QN9V66YqVyVsV4=";
-   };
- 
-   commit = rev;
+Update to the latest commit on master
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235710
+base-commit: f04dbdd29e954e51e98d2a0896c13180f5247143
