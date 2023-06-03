@@ -1,15 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Thu, 01 Jun 2023 12:22:27 +0000
-Message-ID: <201027.c1571956514@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: Do not require GTK for account-service-util
+Date: Sat, 03 Jun 2023 15:31:15 +0000
+Message-ID: <200948.merged.1685806275@nixpkgs.nixlore.dev>
+In-Reply-To: <200948@nixpkgs.nixlore.dev>
+References: <200948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1571956514
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/228498. Not merged yet, you can also get it at https://GitHub.com/gilice/engine-updater
+Merged into master as b575d76ce129408f9765d59b8bc5d9e34d96d2df.
