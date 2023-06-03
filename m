@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: add package option
-Date: Sat, 27 May 2023 22:05:53 +0000
-Message-ID: <205827.closed.1685225153@nixpkgs.nixlore.dev>
-In-Reply-To: <205827@nixpkgs.nixlore.dev>
-References: <205827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] basez: init at 1.6.2
+Date: Sat, 03 Jun 2023 18:45:22 +0000
+Message-ID: <205975.r1460035877@nixpkgs.nixlore.dev>
+In-Reply-To: <205975@nixpkgs.nixlore.dev>
+References: <205975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205827
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205975#pullrequestreview-1460035877
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
