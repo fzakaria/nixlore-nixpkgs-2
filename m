@@ -1,35 +1,19 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nettle: 3.9 -> 3.9.1
-Date: Sat, 03 Jun 2023 09:05:03 +0000
-Message-ID: <235729.patch.3425805fe49f@nixpkgs.nixlore.dev>
-In-Reply-To: <235729@nixpkgs.nixlore.dev>
-References: <235729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: 1.10.1 -> 1.10.4
+Date: Sat, 03 Jun 2023 09:05:08 +0000
+Message-ID: <235716.c1574799812@nixpkgs.nixlore.dev>
+In-Reply-To: <235716@nixpkgs.nixlore.dev>
+References: <235716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235729/commits/3425805fe49f763e86a3aaea9ce0e36b96993d2b
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235716#issuecomment-1574799812
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nettle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 235716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/nettle/default.nix b/pkgs/development/libraries/nettle/default.nix
-index ba133320da57..3a1297f89763 100644
---- a/pkgs/development/libraries/nettle/default.nix
-+++ b/pkgs/development/libraries/nettle/default.nix
-@@ -1,10 +1,10 @@
- { callPackage, fetchurl }:
- 
- callPackage ./generic.nix rec {
--  version = "3.9";
-+  version = "3.9.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
--    hash = "sha256-Duet9acgFhC7f+Csu3ybO+g75EkE3TXrvNllzYlr/qo=";
-+    hash = "sha256-zP7/mBsMpxu9b7ywVPQHxg/7ZEOJpb6A1nFtW1UMbOM=";
-   };
- }
+  1 package built:
+
+- kdiff3
