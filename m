@@ -1,15 +1,20 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: Remove unnecessary patch note
-Date: Sat, 03 Jun 2023 14:07:17 +0000
-Message-ID: <235672.merged.1685801237@nixpkgs.nixlore.dev>
-In-Reply-To: <235672@nixpkgs.nixlore.dev>
-References: <235672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/syncthing: Remove unnecessary patch note
+Date: Sat, 03 Jun 2023 14:07:57 +0000
+Message-ID: <235768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235672
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235768
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 704b08c0e953014f2dddc439ab78639c11fc26f4.
+Bot-based backport to `release-23.05`, triggered by a label in #235672.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235768
+base-commit: a5d3131c66d52a3cc427a6d3f573bffea51b3833
