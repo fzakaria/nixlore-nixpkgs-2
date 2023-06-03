@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sat, 03 Jun 2023 00:58:12 +0000
-Message-ID: <234651.c1574508000@nixpkgs.nixlore.dev>
-In-Reply-To: <234651@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
+Date: Sat, 03 Jun 2023 00:59:19 +0000
+Message-ID: <234859.rc1215057803@nixpkgs.nixlore.dev>
+In-Reply-To: <234859.rc1214885731@nixpkgs.nixlore.dev>
+References: <234859@nixpkgs.nixlore.dev> <234859.rc1214885731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-1574508000
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1215057803
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename the function to `extendMkDerivation` and `extendMkDerivationModified`, and name the `finalAttrs` builder feature "function-based attribute recursion".
+> diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    # Use the clang-integrated assembler instead of using `as` from cctools.
+> +    makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+> +      --add-flags "-x assembler -integrated-as -c"
+> +
+> +    ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/llvm-ar" "$out/bin/${targetPrefix}ar"
+> +
+> +    for tool in ${toString llvm_bins}; do
+> +      llvmTool=''${tool/_/-}
 
-Wonder if we should also change the corresponding sub-section title [`# Recursive attribute in mkDerivation`](https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes) in the Standard Environment chapter of the Nixpkgs Manual? Should we change the name of the anchor, too?
+I’ve made the swap in my branch.
