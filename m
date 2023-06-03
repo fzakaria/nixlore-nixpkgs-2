@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lenpaste: init at 1.3
-Date: Sat, 03 Jun 2023 08:38:57 +0000
-Message-ID: <235623.rc1215345506@nixpkgs.nixlore.dev>
-In-Reply-To: <235623.rc1214683332@nixpkgs.nixlore.dev>
-References: <235623@nixpkgs.nixlore.dev> <235623.rc1214683332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 8.11.0 -> 8.12.1
+Date: Sat, 03 Jun 2023 08:50:19 +0000
+Message-ID: <235726.c1574792780@nixpkgs.nixlore.dev>
+In-Reply-To: <235726@nixpkgs.nixlore.dev>
+References: <235726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235623#discussion_r1215345506
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235726#issuecomment-1574792780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/lenpaste/default.nix b/pkgs/servers/lenpaste/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  fixupPhase = ''
-> +    mv $out/bin/lenpaste-unwrapped $out/bin/lenpaste
-> +  '';
-> +
-> +  vendorSha256 = "sha256-PL0dysBn1+1BpZWFW/EUFJtqkabt+XN00YkAz8Yf2LQ=";
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 235726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you!
+  1 package built:
+
+- cnspec
