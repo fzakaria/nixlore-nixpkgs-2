@@ -1,34 +1,59 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gvisor: 20221102.1 -> 20230529.0
-Date: Sat, 03 Jun 2023 22:35:01 +0000
-Message-ID: <235852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gvisor: 20221102.1 -> 20230529.0
+Date: Sat, 03 Jun 2023 22:35:02 +0000
+Message-ID: <235852.patch.39f6dbc3792b@nixpkgs.nixlore.dev>
+In-Reply-To: <235852@nixpkgs.nixlore.dev>
+References: <235852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235852/commits/39f6dbc3792b88ce6572a95b1a26108393ff2e29
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235852
-base-commit: f29031e265170c9d67511a7834658e646f98d499
+ .../virtualization/gvisor/default.nix         | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+index a07c98be49f5..f97be741af7f 100644
+--- a/pkgs/applications/virtualization/gvisor/default.nix
++++ b/pkgs/applications/virtualization/gvisor/default.nix
+@@ -9,20 +9,31 @@
+ 
+ buildGoModule rec {
+   pname = "gvisor";
+-  version = "20221102.1";
++  version = "20230529.0";
+ 
+   # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
+   # that can be used to build gvisor without bazel.
++  #
+   # For updates, you should stick to the commits labeled "Merge release-** (automated)"
++  # Make sure to check that the tagged commit for a release aligns with the version in
++  # the message for good measure; e.g. the commit
++  #
++  #     142d38d770a07291877dc0d50b88b719dbef76dc is "Merge release-20230522.0-11-g919cfd12b (automated)"
++  #
++  # on the 'go' branch. But the mentioned commit, 919cfd12b..., is actually tagged as release-20230529.0
++  #
++  #    https://github.com/google/gvisor/releases/tag/release-202329.0
++  #
++  # Presumably this is a result of the release process. Handle with care.
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "gvisor";
+-    rev = "bf8eeee3a9eb966bc72c773da060a3c8bb73b8ff";
+-    sha256 = "sha256-rADQsJ+AnBVlfQURGJl1xR6Ad5NyRWSrBSpOFMRld+o=";
++    rev = "142d38d770a07291877dc0d50b88b719dbef76dc";
++    hash = "sha256-Ukcjlz/6iUmDAUpQpIVfZHKbwK90Mt6fukcFaw64hQI=";
+   };
+ 
+-  vendorSha256 = "sha256-iGLWxx/Kn1QaJTNOZcc+mwoF3ecEDOkaqmA0DH4pdgU=";
++  vendorHash = "sha256-COr47mZ4tsbzMjkv63l+fexo0RL5lrBXeewak9CuZVk=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
