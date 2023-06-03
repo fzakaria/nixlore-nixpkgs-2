@@ -1,40 +1,78 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] planus: init at 0.4.0
-Date: Sat, 03 Jun 2023 13:57:31 +0000
-Message-ID: <235767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] planus: init at 0.4.0
+Date: Sat, 03 Jun 2023 13:57:32 +0000
+Message-ID: <235767.patch.c48a125faae2@nixpkgs.nixlore.dev>
+In-Reply-To: <235767@nixpkgs.nixlore.dev>
+References: <235767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235767/commits/c48a125faae225aeb1dd6c6699241520a1ac39ca
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/planus-org/planus
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235767
-base-commit: 5863385173868bd8c06531717553748b674f2c80
+ .../development/tools/misc/planus/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/planus/default.nix
+
+diff --git a/pkgs/development/tools/misc/planus/default.nix b/pkgs/development/tools/misc/planus/default.nix
+new file mode 100644
+index 000000000000..9074debb2633
+--- /dev/null
++++ b/pkgs/development/tools/misc/planus/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, installShellFiles
++, stdenv
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "planus";
++  version = "0.4.0";
++
++  src = fetchCrate {
++    pname = "planus-cli";
++    inherit version;
++    hash = "sha256-KpX4KSA2MjfRS8M0WVYpY4hoSvOOB7MUz7YKZwEGqj8=";
++  };
++
++  cargoHash = "sha256-yT/ZK5GG0rXpiaCQlQclK2iY8BXhhmiW/UDX9aL8wBQ=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd planus \
++      --bash <($out/bin/planus generate-completions bash) \
++      --fish <($out/bin/planus generate-completions fish) \
++      --zsh <($out/bin/planus generate-completions zsh)
++  '';
++
++  meta = with lib; {
++    description = "An alternative compiler for flatbuffers";
++    homepage = "https://github.com/planus-org/planus";
++    changelog = "https://github.com/planus-org/planus/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 192662252060..756f86c371dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19040,6 +19040,8 @@ with pkgs;
+ 
+   picotool = callPackage ../development/tools/picotool { };
+ 
++  planus = callPackage ../development/tools/misc/planus { };
++
+   pmccabe = callPackage ../development/tools/misc/pmccabe { };
+ 
+   pkgconf-unwrapped = callPackage ../development/tools/misc/pkgconf { };
