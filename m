@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: init at 0.1.2023060101
-Date: Fri, 02 Jun 2023 19:32:08 +0000
-Message-ID: <234033.merged.1685734328@nixpkgs.nixlore.dev>
-In-Reply-To: <234033@nixpkgs.nixlore.dev>
-References: <234033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokoscreen: use ffmpeg full variant
+Date: Sat, 03 Jun 2023 02:04:10 +0000
+Message-ID: <233825.rc1215110609@nixpkgs.nixlore.dev>
+In-Reply-To: <233825.rc1205943394@nixpkgs.nixlore.dev>
+References: <233825@nixpkgs.nixlore.dev> <233825.rc1205943394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234033
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233825#discussion_r1215110609
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fddbfa21593cd11f900b03d4d6b413e252596f70.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39895,7 +39895,9 @@ with pkgs;
+>  
+>    vivisect = with python3Packages; toPythonApplication (vivisect.override { withGui = true; });
+>  
+> -  vokoscreen = libsForQt5.callPackage ../applications/video/vokoscreen { };
+> +  vokoscreen = libsForQt5.callPackage ../applications/video/vokoscreen {
+> +    ffmpeg = ffmpeg_4-full;
+
+Good point. I've just confirmed the change works with both ffmpeg 4 and 5, and changed the params to use `ffmpeg-full`.
