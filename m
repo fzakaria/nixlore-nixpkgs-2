@@ -1,44 +1,53 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] handbrake: fix build
-Date: Sat, 03 Jun 2023 19:39:30 +0000
-Message-ID: <235822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] handbrake: fix build
+Date: Sat, 03 Jun 2023 19:39:31 +0000
+Message-ID: <235822.patch.abf8128af390@nixpkgs.nixlore.dev>
+In-Reply-To: <235822@nixpkgs.nixlore.dev>
+References: <235822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235822/commits/abf8128af390574c11a13101d402c8ba8731175d
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 There were 2 issues in the current handbrake derivation:
 - Since version 1.6.0 upstream is using ffmpeg 5.1.2 instead of 5.1.1
-- One of the ffmpeg patches from upstream are not applying anymore at least since 5.1.1
+- One of the ffmpeg patches from upstream are not applying anymore at
+  least since 5.1.1
 
 This commit fixes those 2 issues and allow handbrake to build again.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235822
-base-commit: 8d0598da60f5e81748da095cc5eefc31d6e59ec3
+ pkgs/applications/video/handbrake/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+index bd15099b26ba..483d165f947b 100644
+--- a/pkgs/applications/video/handbrake/default.nix
++++ b/pkgs/applications/video/handbrake/default.nix
+@@ -97,12 +97,12 @@ let
+   # Handbrake maintains a set of ffmpeg patches. In particular, these
+   # patches are required for subtitle timing to work correctly. See:
+   # https://github.com/HandBrake/HandBrake/issues/4029
+-  ffmpeg-version = "5.1.1";
++  ffmpeg-version = "5.1.2";
+   ffmpeg-hb = ffmpeg_5-full.overrideAttrs (old: {
+     version = ffmpeg-version;
+     src = fetchurl {
+       url = "https://www.ffmpeg.org/releases/ffmpeg-${ffmpeg-version}.tar.bz2";
+-      hash = "sha256-zQ4W+QNCEmbVzN3t97g7nldUrvS596fwbOnkyALwVFs=";
++      hash = "sha256-OaC8yNmFSfFsVwYkZ4JGpqxzbAZs69tAn5UC6RWyLys=";
+     };
+     patches = old.patches or [ ] ++ [
+       "${src}/contrib/ffmpeg/A01-qsv-libavfilter-qsvvpp-change-the-output-frame-s-width-a.patch"
+@@ -133,7 +133,8 @@ let
+       "${src}/contrib/ffmpeg/A26-Update-the-min-version-to-1.4.23.0-for-AMF-SDK.patch"
+       "${src}/contrib/ffmpeg/A27-avcodec-amfenc-Fixes-the-color-information-in-the-ou.patch"
+       "${src}/contrib/ffmpeg/A28-avcodec-amfenc-HDR-metadata.patch"
+-      "${src}/contrib/ffmpeg/A30-svt-av1-backports.patch"
++      # This patch is not applying since ffmpeg 5.1.1, probably it was backported by upstream
++      # "${src}/contrib/ffmpeg/A30-svt-av1-backports.patch"
+     ];
+   });
+ 
