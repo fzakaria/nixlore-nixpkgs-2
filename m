@@ -1,34 +1,38 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lammps: Add backwards compatible link to lmp_serial
-Date: Sat, 03 Jun 2023 22:40:24 +0000
-Message-ID: <235853.patch.9c992236665b@nixpkgs.nixlore.dev>
-In-Reply-To: <235853@nixpkgs.nixlore.dev>
-References: <235853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.python-ecobee-api: 0.2.16 -> 0.2.17
+Date: Sat, 03 Jun 2023 22:43:47 +0000
+Message-ID: <235854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235853/commits/9c992236665be78f24d8e472dde9fbef4d0c06fb
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/lammps/default.nix            | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 8f2b0e5c046e..e8ad77f7d4dc 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -72,6 +72,11 @@ stdenv.mkDerivation rec {
-     mpi
-   ];
- 
-+  # For backwards compatibility
-+  postInstall = ''
-+    ln -s $out/bin/lmp $out/bin/lmp_serial
-+  '';
-+
-   meta = with lib; {
-     description = "Classical Molecular Dynamics simulation code";
-     longDescription = ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235854
+base-commit: f29031e265170c9d67511a7834658e646f98d499
