@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnspec: 8.11.0 -> 8.12.1
-Date: Sat, 03 Jun 2023 08:34:55 +0000
-Message-ID: <235726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnspec: 8.11.0 -> 8.12.1
+Date: Sat, 03 Jun 2023 08:34:56 +0000
+Message-ID: <235726.patch.85cd8ee17c66@nixpkgs.nixlore.dev>
+In-Reply-To: <235726@nixpkgs.nixlore.dev>
+References: <235726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235726/commits/85cd8ee17c6675a2c094b4173681b155764c6e8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v8.11.0...v8.12.1
 
 Changelog: https://github.com/mondoohq/cnspec/releases/tag/v8.12.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235726
-base-commit: 15fded2696f08d5550b00de4661b352d41e2374a
+ pkgs/tools/security/cnspec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
+index d77e501559bf..d5c00a281879 100644
+--- a/pkgs/tools/security/cnspec/default.nix
++++ b/pkgs/tools/security/cnspec/default.nix
+@@ -5,17 +5,17 @@
+ 
+ buildGoModule rec {
+   pname = "cnspec";
+-  version = "8.11.0";
++  version = "8.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ypDosK+vA7EEQsfZh9PUZrXY0uO+mPI1GC6RS80gP1o=";
++    hash = "sha256-ixKBfsb3e1FvvXj0iN2odD2T5x2wtYbdonQ08fbtnY8=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-Iyi1OoJEHHeCS+W922e+3o+pru/UhTUWwkkY2nurRGY=";
++  vendorHash = "sha256-COwAmcd6lcHF2YixOJG/X5PT7kDDdrpN9NdI66kRZQo=";
+ 
+   subPackages = [
+     "apps/cnspec"
