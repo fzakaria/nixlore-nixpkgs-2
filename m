@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: 253.3 -> 253.5
-Date: Fri, 02 Jun 2023 21:31:13 +0000
-Message-ID: <229610.rc1214860568@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jun 2023 08:54:58 +0000
+Message-ID: <229610.rc1215355482@nixpkgs.nixlore.dev>
 In-Reply-To: <229610.rc1214850468@nixpkgs.nixlore.dev>
 References: <229610@nixpkgs.nixlore.dev> <229610.rc1214850468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229610#discussion_r1214860568
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229610#discussion_r1215355482
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./0018-tpm2_context_init-fix-driver-name-checking.patch
 > +    ./0020-bootctl-also-print-efi-files-not-owned-by-systemd-in.patch
 
-We should probably just fetch the patch from the PR, right?
+The patch didn't cleanly apply. I had to modify it. Renamed it now
