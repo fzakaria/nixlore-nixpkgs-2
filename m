@@ -1,31 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sv-ttk: init at 2.4.5
+Subject: [PATCH 0/4] podofo: 0.9.8 -> 0.10.0, remove podofo010, enable tests, add patches for CVE-2023-2241, CVE-2023-31555, CVE-2023-31556 & CVE-2023-31568
 Date: Sat, 03 Jun 2023 18:48:53 +0000
-Message-ID: <235803.rc1215723182@nixpkgs.nixlore.dev>
-In-Reply-To: <235803.patch.2ca1c7cd5434@nixpkgs.nixlore.dev>
-References: <235803@nixpkgs.nixlore.dev> <235803.patch.2ca1c7cd5434@nixpkgs.nixlore.dev>
+Message-ID: <235811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235803#discussion_r1215723182
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235811
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib
-> +, pkgs
-> +, python3
-> +, fetchPypi
-> +}:
-> +python3.pkgs.buildPythonPackage rec {
+###### Description of changes
 
-```suggestion
-{ lib
-, buildPythonPackage
-, fetchPypi
-}:
+https://nvd.nist.gov/vuln/detail/CVE-2023-2241
+https://nvd.nist.gov/vuln/detail/CVE-2023-31555
+https://nvd.nist.gov/vuln/detail/CVE-2023-31556
+https://nvd.nist.gov/vuln/detail/CVE-2023-31568
 
-buildPythonPackage rec {
-```
+I have no idea what to do about stable branches because the CVE-2023-2241 patch at least doesn't apply to 0.9, and 0.10 has breaking changes.
+
+cc @kilianar
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235811
+base-commit: 8d0598da60f5e81748da095cc5eefc31d6e59ec3
