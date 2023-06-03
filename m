@@ -1,40 +1,85 @@
-From: "AngryAnt" <AngryAnt@users.noreply.github.com>
+From: "Emil \"AngryAnt\" Johansen" <git@eej.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
-Date: Sat, 03 Jun 2023 17:16:35 +0000
-Message-ID: <235802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.async-tkinker-loop: init at 0.8.1
+Date: Sat, 03 Jun 2023 17:16:36 +0000
+Message-ID: <235802.patch.06db1e6aeb9d@nixpkgs.nixlore.dev>
+In-Reply-To: <235802@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802/commits/06db1e6aeb9d981bf5a699ede04b1213a80dd05e
 X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Verified functionality via incoming package dependent on this package. PR for that will follow.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235802
-base-commit: 9438752b4f435dd19e3b4db1e95f9f36fbed3ec1
+ .../async-tkinter-loop/default.nix            | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/async-tkinter-loop/default.nix
+
+diff --git a/pkgs/development/python-modules/async-tkinter-loop/default.nix b/pkgs/development/python-modules/async-tkinter-loop/default.nix
+new file mode 100644
+index 000000000000..bb00fbcde53b
+--- /dev/null
++++ b/pkgs/development/python-modules/async-tkinter-loop/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python3Packages
++, poetry-core
++, tkinter
++, pythonRelaxDepsHook
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "async-tkinter-loop";
++  version = "0.8.1";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "async_tkinter_loop";
++    hash = "sha256-+9AvnYIZMWCbpCEKdbIadyU8zgyUlW/fRYYyDOxAzeg=";
++  };
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    tkinter
++  ];
++
++  pythonRemoveDeps = [
++    "asyncio"
++  ];
++
++  pythonImportsCheck = [
++    "async_tkinter_loop"
++  ];
++
++  meta = with lib; {
++    description = "Implementation of asynchronous mainloop for tkinter, the use of which allows using async handler functions";
++    homepage = "https://github.com/insolor/async-tkinter-loop";
++    changelog = "https://github.com/insolor/async-tkinter-loop/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AngryAnt ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 77cc4ad2c095..25bbb7ba5c43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -748,6 +748,8 @@ self: super: with self; {
+ 
+   async-timeout = callPackage ../development/python-modules/async_timeout { };
+ 
++  async-tkinter-loop = callPackage ../development/python-modules/async-tkinter-loop { };
++
+   asyncua = callPackage ../development/python-modules/asyncua { };
+ 
+   async-upnp-client = callPackage ../development/python-modules/async-upnp-client { };
