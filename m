@@ -1,27 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Sat, 03 Jun 2023 13:01:13 +0000
-Message-ID: <234859.rc1215506571@nixpkgs.nixlore.dev>
-In-Reply-To: <234859.rc1215492340@nixpkgs.nixlore.dev>
-References: <234859@nixpkgs.nixlore.dev> <234859.rc1215492340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Auto format and resize with systemd
+Date: Sat, 03 Jun 2023 13:46:29 +0000
+Message-ID: <234877.r1459420239@nixpkgs.nixlore.dev>
+In-Reply-To: <234877@nixpkgs.nixlore.dev>
+References: <234877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1215506571
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234877#pullrequestreview-1459420239
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "cctools-llvm";
-> +  version = "${llvmVersion}-${cctoolsVersion}";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # The `man` output has to be included unconditionally because dariwn.binutils expects it.
+Approved.
 
-I fixed the typo and repushed.
+Looks good, gaining resizing of btrfs and xfs seems to be fair trade off over losing f2fs
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
