@@ -1,38 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.flask: 2.2.3 -> 2.2.5
-Date: Sat, 03 Jun 2023 12:15:34 +0000
-Message-ID: <235755.patch.3dc5196290b4@nixpkgs.nixlore.dev>
-In-Reply-To: <235755@nixpkgs.nixlore.dev>
-References: <235755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.8.1 -> 1.9.0
+Date: Sat, 03 Jun 2023 12:17:09 +0000
+Message-ID: <235741.r1459278298@nixpkgs.nixlore.dev>
+In-Reply-To: <235741@nixpkgs.nixlore.dev>
+References: <235741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235755/commits/3dc5196290b4cd090284fadc12e52082144ae20e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235741#pullrequestreview-1459278298
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2d0addab63d04e210ec82d25e3de11fa37d07db)
----
- pkgs/development/python-modules/flask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index 60bb1f3edc4f..cbb20a45412a 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "flask";
--  version = "2.2.3";
-+  version = "2.2.5";
- 
-   src = fetchPypi {
-     pname = "Flask";
-     inherit version;
--    sha256 = "sha256-frNzmEvxx3ACP86dsWTtDDNTzQtT8TD0aT2gynVqLm0=";
-+    sha256 = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
