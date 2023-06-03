@@ -1,40 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] delta: 0.15.1 -> 0.16.4
-Date: Sat, 03 Jun 2023 00:16:18 +0000
-Message-ID: <235677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delta: 0.15.1 -> 0.16.4
+Date: Sat, 03 Jun 2023 00:16:19 +0000
+Message-ID: <235677.patch.5ff8cfd9e613@nixpkgs.nixlore.dev>
+In-Reply-To: <235677@nixpkgs.nixlore.dev>
+References: <235677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235677/commits/5ff8cfd9e6133283068febcf361840099b95a06b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/dandavison/delta/compare/0.15.1...0.16.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235677
-base-commit: 2218e80db0008eddb83741bab67db2dfe900b357
+ pkgs/applications/version-management/delta/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                        | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/version-management/delta/default.nix b/pkgs/applications/version-management/delta/default.nix
+index c02a9af2538e..2711196ca318 100644
+--- a/pkgs/applications/version-management/delta/default.nix
++++ b/pkgs/applications/version-management/delta/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "delta";
+-  version = "0.15.1";
++  version = "0.16.4";
+ 
+   src = fetchFromGitHub {
+     owner = "dandavison";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-rPtLvO6raBY6BfrP0erBaXD86W1JL8g4XC4VbkR4Pww=";
++    hash = "sha256-lIOJPDnSwyPVhmBUPCiWtpNNxXGRKVruidBKIF9tFvo=";
+   };
+ 
+-  cargoSha256 = "sha256-raT8a8K05ZpiGuZdM1hNikGxqY6w0g8G1DohfybXD9s=";
++  cargoHash = "sha256-7+SwJ64PJvBi0YOeYcfqsN2f5ehj/t7XhniWd4jWJnM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92c5b21c5b38..db2a0c6eeb27 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1879,8 +1879,8 @@ with pkgs;
+ 
+   darcs-to-git = callPackage ../applications/version-management/darcs-to-git { };
+ 
+-  delta = callPackage ../applications/version-management/delta {
+-    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation Security;
++  delta = darwin.apple_sdk_11_0.callPackage ../applications/version-management/delta {
++    inherit (darwin.apple_sdk_11_0.frameworks) DiskArbitration Foundation Security;
+   };
+ 
+   diff-so-fancy = callPackage ../applications/version-management/diff-so-fancy { };
