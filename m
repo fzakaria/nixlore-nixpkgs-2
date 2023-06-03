@@ -1,19 +1,29 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
-Date: Sat, 03 Jun 2023 12:11:13 +0000
-Message-ID: <235036.c1574903872@nixpkgs.nixlore.dev>
-In-Reply-To: <235036@nixpkgs.nixlore.dev>
-References: <235036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
+Date: Sat, 03 Jun 2023 12:29:53 +0000
+Message-ID: <234859.rc1215489540@nixpkgs.nixlore.dev>
+In-Reply-To: <234859.rc1214888422@nixpkgs.nixlore.dev>
+References: <234859@nixpkgs.nixlore.dev> <234859.rc1214888422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1574903872
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1215489540
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is custom config needed for blender to get the optix backend?
+> diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +
+> +  outputs = [ "out" "dev" "man" ];
+> +
+> +  buildCommand = ''
+> +    mkdir -p "$out/bin"
+> +
+> +    ln -s "${lib.getDev cctools-port}" "$dev"
+> +    ln -s "${lib.getMan cctools-port}" "$man"
 
-It looks like optix is enabled together with the cuda features in the `blender` derivation. So if you have blender with `cudaSupport` optix should work as well.
+The current version of the commit addresses the man pages issue. It takes the cctools ones from cctools and the LLVM ones from LLVM.
 
-As for actually using optix, that should be setting `Preferences ‣ System ‣ Cycles Render Devices` and then enabling GPU rendering for a scene
+I made whether to include them conditional because the LLVM man pages require a bunch of Python dependencies. For the stdenv build, they aren’t built because they’re not included in the output. If a user builds the man pages, they’ll get the mix appropriate to the tools in darwin.cctools-port.out.
