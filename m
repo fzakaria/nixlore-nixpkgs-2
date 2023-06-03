@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.238 -> 1.2.239
-Date: Sat, 03 Jun 2023 05:27:44 +0000
-Message-ID: <235695.merged.1685770064@nixpkgs.nixlore.dev>
-In-Reply-To: <235695@nixpkgs.nixlore.dev>
-References: <235695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octosql: 0.12.1 -> 0.12.2
+Date: Sat, 03 Jun 2023 05:28:13 +0000
+Message-ID: <235693.r1458934475@nixpkgs.nixlore.dev>
+In-Reply-To: <235693@nixpkgs.nixlore.dev>
+References: <235693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235693#pullrequestreview-1458934475
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f209c6f821630cc8e7427ed1b0ac6e8aa86bdf5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
