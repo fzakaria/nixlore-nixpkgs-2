@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skawarePackages.buildManPages: default to new sr.ht upstream, updates
-Date: Sat, 03 Jun 2023 11:41:11 +0000
-Message-ID: <235745.c1574885109@nixpkgs.nixlore.dev>
-In-Reply-To: <235745@nixpkgs.nixlore.dev>
-References: <235745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.@babel/cli: Init at 7.21.5.
+Date: Sat, 03 Jun 2023 11:43:44 +0000
+Message-ID: <235743.merged.1685792624@nixpkgs.nixlore.dev>
+In-Reply-To: <235743@nixpkgs.nixlore.dev>
+References: <235743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235745#issuecomment-1574885109
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235743
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build skawarePackages
+Merged into master as 39addc620d1585c4d95246f4e47c83467ae3e62a.
