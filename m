@@ -1,43 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.rns: 0.5.3 -> 0.5.4
+Subject: [PATCH 1/1] hyperfine: 1.16.1 -> 0.17.0
 Date: Sat, 03 Jun 2023 21:38:26 +0000
-Message-ID: <235841.patch.12d0400e9b73@nixpkgs.nixlore.dev>
-In-Reply-To: <235841@nixpkgs.nixlore.dev>
-References: <235841@nixpkgs.nixlore.dev>
+Message-ID: <235842.patch.d2c4cf888e52@nixpkgs.nixlore.dev>
+In-Reply-To: <235842@nixpkgs.nixlore.dev>
+References: <235842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235841/commits/12d0400e9b73c19145df3635a94e45ecc228dc09
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235842/commits/d2c4cf888e52797033cced4ac6203e63054579ce
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.5.3...0.5.4
+Diff: https://github.com/sharkdp/hyperfine/compare/v1.16.1...v0.17.0
 
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.5.4
+Changelog: https://github.com/sharkdp/hyperfine/blob/v0.17.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/hyperfine/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index b937058f40c3..8295ca7dd54b 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
+index 3cca1891147a..2acff9bb5ebd 100644
+--- a/pkgs/tools/misc/hyperfine/default.nix
++++ b/pkgs/tools/misc/hyperfine/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , rustPlatform
+-, fetchCrate
++, fetchFromGitHub
+ , installShellFiles
+ , stdenv
+ , Security
+@@ -8,14 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "rns";
--  version = "0.5.3";
-+  version = "0.5.4";
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "hyperfine";
+-  version = "1.16.1";
++  version = "0.17.0";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "Reticulum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SZx0GBpYDC7p7yLVY5WZmBgpbpcl9GbsfdqH0YBrUgQ=";
-+    hash = "sha256-OFU61RX6XtC/7x3SWbRCsODTrs3k3FCTCvEapkkeWQU=";
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-OdOlFdhIYxBi3e94QAief0xZqVdr+wnbaPFSKJ20DNM=";
++  src = fetchFromGitHub {
++    owner = "sharkdp";
++    repo = "hyperfine";
++    rev = "v${version}";
++    hash = "sha256-IUjOklkEiy/U2HjjMt1X1uSpIkTAYOPiPQ+70xvvxKA=";
    };
  
-   propagatedBuildInputs = [
+-  cargoSha256 = "sha256-RgoMq52GkRbfhsBipMKhCSu3YQoOtDB/Fdg+9OPzGtk=";
++  cargoHash = "sha256-cm6opZrdSEY4qsYQzgCJ8wx6iIIuytySWh3F3Roo/JQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = lib.optional stdenv.isDarwin Security;
