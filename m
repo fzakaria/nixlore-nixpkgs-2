@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "francocalvo" <francocalvo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weave-gitops: init at 0.23.0
-Date: Fri, 02 Jun 2023 16:58:54 +0000
-Message-ID: <231426.rc1214610277@nixpkgs.nixlore.dev>
-In-Reply-To: <231426.patch.bef01bd426b7@nixpkgs.nixlore.dev>
-References: <231426@nixpkgs.nixlore.dev> <231426.patch.bef01bd426b7@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: it's not handling `nxm` links
+Date: Sat, 03 Jun 2023 14:35:43 +0000
+Message-ID: <231394.c1574991407@nixpkgs.nixlore.dev>
+In-Reply-To: <231394@nixpkgs.nixlore.dev>
+References: <231394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231426#discussion_r1214610277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231394#issuecomment-1574991407
+X-GitHub-Login: francocalvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/weave-gitops/default.nix b/pkgs/applications/networking/cluster/weave-gitops/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib, fetchFromGitHub, buildGoModule, stdenv, installShellFiles }:
-> +buildGoModule rec {
+> Wait, how are you even getting STL to work? On my system, there's a write protect issue.
 
-```suggestion
-{ lib, fetchFromGitHub, buildGoModule, stdenv, installShellFiles }:
+Hey, sorry for the late reply. You can check my dots. I just installed it, runned `steamtinkerlauncher compat add` and it just works, at least with Fallout New Vegas.
 
-buildGoModule rec {
-```
-nit
+Anyways, I gave up. I'll play these games on Windows for now. Using many mods is prone to errors without the need to add the Linux + NixOS complexity on top of it.
