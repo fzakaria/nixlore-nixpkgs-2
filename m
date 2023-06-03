@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ipfire-location-database: init at 2023-06-03
-Date: Sat, 03 Jun 2023 11:36:32 +0000
-Message-ID: <235746.rc1215453781@nixpkgs.nixlore.dev>
-In-Reply-To: <235746@nixpkgs.nixlore.dev>
-References: <235746@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jun 2023 11:41:01 +0000
+Message-ID: <235746.rc1215455754@nixpkgs.nixlore.dev>
+In-Reply-To: <235746.rc1215453781@nixpkgs.nixlore.dev>
+References: <235746@nixpkgs.nixlore.dev> <235746.rc1215453781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235746#discussion_r1215453781
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235746#discussion_r1215455754
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    python3 ${./csv-convertor.py} ${tor.geoip}/share/tor/geoip geoip.csv
 
-Or shall we directly download the database from https://location.ipfire.org/databases/1/archive/
+We can download it from https://github.com/torproject/tor/tree/main/src/config. If we download the original database we need to package https://github.com/torproject/tor/tree/main/scripts/maint/geoip and location to convert it from .db to .txt to the Tor csv.
