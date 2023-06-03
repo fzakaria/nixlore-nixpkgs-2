@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] c-ares: 1.19.0 -> 1.19.1
-Date: Sat, 03 Jun 2023 11:56:03 +0000
-Message-ID: <235070.merged.1685793363@nixpkgs.nixlore.dev>
-In-Reply-To: <235070@nixpkgs.nixlore.dev>
-References: <235070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding a frp client and server module with a test
+Date: Sat, 03 Jun 2023 12:29:02 +0000
+Message-ID: <235419.rc1215488611@nixpkgs.nixlore.dev>
+In-Reply-To: <235419.rc1215315591@nixpkgs.nixlore.dev>
+References: <235419@nixpkgs.nixlore.dev> <235419.rc1215315591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235070
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235419#discussion_r1215488611
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 7afa0b2249f00cad5058b6466787b2b6f5f51a35.
+> diff --git a/nixos/modules/services/networking/frp-client.nix b/nixos/modules/services/networking/frp-client.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET AF_INET6" ];
+> +          LockPersonality = true;
+> +          MemoryDenyWriteExecute = true;
+> +          RestrictRealtime = true;
+> +          RestrictSUIDSGID = true;
+> +          PrivateMounts = true;
+> +          SystemCallArchitectures = "native";
+> +          SystemCallFilter = "~@clock @privileged @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @reboot @setuid @swap";
+
+Will change that, initially copied it from some other package.
