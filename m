@@ -1,43 +1,39 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: =?utf-8?q?Jalil_David_Salam=C3=A9_Messina?= <jalil.salame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferdium: 6.2.6 -> 6.3.0
-Date: Sat, 03 Jun 2023 19:58:56 +0000
-Message-ID: <235824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferdium: 6.2.6 -> 6.3.0
+Date: Sat, 03 Jun 2023 19:58:57 +0000
+Message-ID: <235824.patch.b8c7d0de3107@nixpkgs.nixlore.dev>
+In-Reply-To: <235824@nixpkgs.nixlore.dev>
+References: <235824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235824/commits/b8c7d0de3107d8f7e4db4d70ff8d220d94da1ebe
 X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Bump Ferdium version from 6.2.6 -> 6.3.0 (skipping 6.2.7)
 
 Changelog (6.3.0): https://github.com/ferdium/ferdium-app/releases/tag/v6.3.0
 Changelog (6.2.7): https://github.com/ferdium/ferdium-app/releases/tag/v6.2.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] (N/A) ~aarch64-linux~
-  - [ ] (N/A) ~x86_64-darwin~
-  - [ ] (N/A) ~aarch64-darwin~
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235824
-base-commit: 8d0598da60f5e81748da095cc5eefc31d6e59ec3
+ .../networking/instant-messengers/ferdium/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+index 0ff76e418862..c68dae7edaa8 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+@@ -3,10 +3,10 @@
+ mkFranzDerivation rec {
+   pname = "ferdium";
+   name = "Ferdium";
+-  version = "6.2.6";
++  version = "6.3.0";
+   src = fetchurl {
+     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-amd64.deb";
+-    sha256 = "sha256-jG3NdolWqQzj/62jYwnqJHz5uT6QIuOkrpL/FcLl56k=";
++    sha256 = "sha256-3i3cEGwUXNITABJRXV+xQ2knYjuG1F818EvhLBrVep8=";
+   };
+ 
+   extraBuildInputs = [ xorg.libxshmfence ];
