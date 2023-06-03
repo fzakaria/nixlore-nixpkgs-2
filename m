@@ -1,10 +1,12 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "Jack Leightcap" <jack@leightcap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu-efi: fix riscv64 build
-Date: Sat, 03 Jun 2023 18:50:04 +0000
-Message-ID: <235812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu-efi: fix riscv64
+Date: Sat, 03 Jun 2023 18:50:05 +0000
+Message-ID: <235812.patch.b3f970666a5a@nixpkgs.nixlore.dev>
+In-Reply-To: <235812@nixpkgs.nixlore.dev>
+References: <235812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235812/commits/b3f970666a5ab84fb2692a584ad40fc58ec92547
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Use upstream patch to enable builds on riscv64.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235812
-base-commit: 8d0598da60f5e81748da095cc5eefc31d6e59ec3
+ pkgs/development/libraries/gnu-efi/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 4da4eec78580..81b9c5880251 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -1,5 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, pciutils
+-, gitUpdater }:
++{ lib, stdenv, buildPackages, fetchpatch, fetchurl, pciutils, gitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnu-efi";
+@@ -14,6 +13,13 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "stackprotector" ];
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://sourceforge.net/p/gnu-efi/patches/88/attachment/riscv64-fix-efibind.h-missing-duplicate-types.patch";
++      sha256 = "sha256-fUAxj1/U9J2A1zMEdnh62+WnVmQ9hrrYwMFppBz1Y1g=";
++    })
++  ];
++
+   makeFlags = [
+     "PREFIX=\${out}"
+     "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"
+@@ -29,7 +35,7 @@ stdenv.mkDerivation rec {
+     description = "GNU EFI development toolchain";
+     homepage = "https://sourceforge.net/projects/gnu-efi/";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = remove "riscv32-linux" platforms.linux;
+     maintainers = with maintainers; [ ];
+   };
+ }
