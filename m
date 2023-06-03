@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: bump LTS version
-Date: Sun, 20 Nov 2022 11:49:25 +0000
-Message-ID: <149283.closed.1668944965@nixpkgs.nixlore.dev>
-In-Reply-To: <149283@nixpkgs.nixlore.dev>
-References: <149283@nixpkgs.nixlore.dev>
+Subject: Re: `fakeroute`: upstream is 404 and even removed from The Wayback Machine
+Date: Sat, 03 Jun 2023 09:44:02 +0000
+Message-ID: <149201.c1574816853@nixpkgs.nixlore.dev>
+In-Reply-To: <149201@nixpkgs.nixlore.dev>
+References: <149201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149283
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149201#issuecomment-1574816853
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/the-nixos-foundations-call-to-action-s3-costs-require-community-support/28672/27
