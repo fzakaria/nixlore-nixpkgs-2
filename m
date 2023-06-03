@@ -1,58 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sv-ttk: disable on unsupported Python releases
-Date: Sat, 03 Jun 2023 17:28:46 +0000
-Message-ID: <235803.patch.2ca1c7cd5434@nixpkgs.nixlore.dev>
-In-Reply-To: <235803@nixpkgs.nixlore.dev>
-References: <235803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 114.0.5735.45 -> 115.0.5790.13
+Date: Sat, 03 Jun 2023 17:48:27 +0000
+Message-ID: <235804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235803/commits/2ca1c7cd54346c21cca295153467cf72ddc2d278
-X-GitHub-Login: AngryAnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235804
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- adjust changelog entry
----
- pkgs/development/python-modules/sv-ttk/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
-index d1ad6e9699d1..3032761032e2 100644
---- a/pkgs/development/python-modules/sv-ttk/default.nix
-+++ b/pkgs/development/python-modules/sv-ttk/default.nix
-@@ -1,12 +1,16 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- }:
-+
- buildPythonPackage rec {
-   pname = "sv-ttk";
-   version = "2.4.5";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit version;
-     pname = "sv_ttk";
-@@ -15,12 +19,15 @@ buildPythonPackage rec {
- 
-   # No tests available
-   doCheck = false;
--  pythonImportsCheck = [ "sv_ttk" ];
-+
-+  pythonImportsCheck = [
-+    "sv_ttk"
-+  ];
- 
-   meta = with lib; {
-     description = "A gorgeous theme for Tkinter/ttk, based on the Sun Valley visual style";
-     homepage = "https://github.com/rdbende/Sun-Valley-ttk-theme";
--    changelog = "https://github.com/rdbende/Sun-Valley-ttk-theme/releases";
-+    changelog = "https://github.com/rdbende/Sun-Valley-ttk-theme/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ AngryAnt ];
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235804
+base-commit: f47f0a525cac079318e62fef27439f17afa18e7a
