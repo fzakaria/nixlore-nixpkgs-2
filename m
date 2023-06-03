@@ -1,19 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamdeck-ui: add qt5.qtwayland on linux as dependency
-Date: Sat, 03 Jun 2023 22:50:50 +0000
-Message-ID: <226525.r1460359810@nixpkgs.nixlore.dev>
-In-Reply-To: <226525@nixpkgs.nixlore.dev>
-References: <226525@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
+Date: Sat, 03 Jun 2023 22:55:09 +0000
+Message-ID: <226086.c1575245465@nixpkgs.nixlore.dev>
+In-Reply-To: <226086@nixpkgs.nixlore.dev>
+References: <226086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226525#pullrequestreview-1460359810
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1575245465
+X-GitHub-Login: daemonspudguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Fixes the issue for me under X11 as well.
-
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+@ryantam @urandom2 so, Steam Tinker Launch on NixOS is currently 100% useless when installed through nixpkgs because it can't remove a file in its config folder. Should the package even exist if it flat out doesn't work?
