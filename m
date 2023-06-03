@@ -1,39 +1,75 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbip-country-lite: init at 2023-06
-Date: Sat, 03 Jun 2023 14:37:01 +0000
-Message-ID: <235774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbip-country-lite: init at 2023-06
+Date: Sat, 03 Jun 2023 14:37:02 +0000
+Message-ID: <235774.patch.8b00d7f098ea@nixpkgs.nixlore.dev>
+In-Reply-To: <235774@nixpkgs.nixlore.dev>
+References: <235774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235774/commits/8b00d7f098eac0e1bb5eb52dad65146c251cdb13
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-dbip-country-lite is free (without having to register) to download and released under a permissive license, which can serve as a drop in replacement for maxmind geolite2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235774
-base-commit: 95b8329fd9a9a7fbf838c0c47ceff66b208756ff
+ pkgs/data/misc/dbip-country-lite/default.nix | 36 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/data/misc/dbip-country-lite/default.nix
+
+diff --git a/pkgs/data/misc/dbip-country-lite/default.nix b/pkgs/data/misc/dbip-country-lite/default.nix
+new file mode 100644
+index 000000000000..ffa2ec24974b
+--- /dev/null
++++ b/pkgs/data/misc/dbip-country-lite/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, dbip-country-lite
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "dbip-country-lite";
++  version = "2023-06";
++
++  src = fetchurl {
++    url = "https://download.db-ip.com/free/dbip-country-lite-${version}.mmdb.gz";
++    hash = "sha256-H+f7OhI03qhgpldF05Nc5ohPIPNhyVRCwiVqeWkvIbc=";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preBuild
++
++    gzip -c -d "$src" > dbip-country-lite.mmdb
++    install -Dm444 dbip-country-lite.mmdb "$out/share/dbip/dbip-country-lite.mmdb"
++
++    runHook postBuild
++  '';
++
++  passthru.mmdb = "${dbip-country-lite}/share/dbip/dbip-country-lite.mmdb";
++
++  meta = with lib; {
++    description = "The free IP to Country Lite database by DB-IP";
++    homepage = "https://db-ip.com/db/download/ip-to-country-lite";
++    license = licenses.cc-by-40;
++    maintainers = with maintainers; [ nickcao ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 192662252060..3d50814d8eb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -519,6 +519,8 @@ with pkgs;
+ 
+   databricks-sql-cli = python3Packages.callPackage ../applications/misc/databricks-sql-cli { };
+ 
++  dbip-country-lite = callPackage ../data/misc/dbip-country-lite { };
++
+   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
+ 
+   dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
