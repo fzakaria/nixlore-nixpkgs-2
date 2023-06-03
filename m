@@ -1,46 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.jupyterhub: 1.5.0 -> 4.0.0
-Date: Sat, 03 Jun 2023 20:50:42 +0000
-Message-ID: <235828.c1575188874@nixpkgs.nixlore.dev>
-In-Reply-To: <235828@nixpkgs.nixlore.dev>
-References: <235828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.88 -> 0.21.114
+Date: Sat, 03 Jun 2023 20:50:55 +0000
+Message-ID: <235813.merged.1685825455@nixpkgs.nixlore.dev>
+In-Reply-To: <235813@nixpkgs.nixlore.dev>
+References: <235813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#issuecomment-1575188874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235813
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  28 packages marked as broken and skipped:
-
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
+Merged into master as 6f08695bc78819fc66302b0e5b8395fcc93f3789.
