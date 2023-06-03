@@ -1,41 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "pcs3rd" <pcs3rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.40.1 -> 2.41.0
-Date: Sat, 03 Jun 2023 00:46:31 +0000
-Message-ID: <235681.patch.d3f897fba554@nixpkgs.nixlore.dev>
-In-Reply-To: <235681@nixpkgs.nixlore.dev>
-References: <235681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [Backport release-23.05] Add packages
+Date: Sat, 03 Jun 2023 00:49:47 +0000
+Message-ID: <235645.c1574499802@nixpkgs.nixlore.dev>
+In-Reply-To: <235645@nixpkgs.nixlore.dev>
+References: <235645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235681/commits/d3f897fba554292e273fe61bcba73da38aafa917
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235645#issuecomment-1574499802
+X-GitHub-Login: pcs3rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/git/git/blob/v2.41.0/Documentation/RelNotes/2.41.0.txt
----
- pkgs/applications/version-management/git/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This could possibly be because I'm still relatively unfamiliar with using git for version control outside of surface-level add, commit, push.  
+Are you referring to [be4d5b7](https://github.com/NixOS/nixpkgs/pull/235645/commits/be4d5b7ad6e15bd8c4a6998b39077b100a95a3bf), [b4f51d9](https://github.com/NixOS/nixpkgs/pull/235645/commits/b4f51d9464d8694656ff6d28be7749b241dda262), and [64c2dce](https://github.com/NixOS/nixpkgs/pull/235645/commits/64c2dce1ddc0368621a46c3821d798ec2d2fa630) or [be4d5b7](https://github.com/NixOS/nixpkgs/pull/235645/commits/be4d5b7ad6e15bd8c4a6998b39077b100a95a3bf), [b4f51d9](https://github.com/NixOS/nixpkgs/pull/235645/commits/b4f51d9464d8694656ff6d28be7749b241dda262), and [e47cb26](https://github.com/NixOS/nixpkgs/pull/235645/commits/e47cb268c4dfefa8cce064883daf44ba07fb06c0)?  
+Additionally, I believe you're referring to 1f5bc0a on that last point, correct?
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index d23df0c8062c..41d8e8a8691d 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -29,7 +29,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.40.1";
-+  version = "2.41.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    hash = "sha256-SJO4uY7vyf3EsOfKJJ40AAT6p4BKQz0XQp4xHh/vIdI=";
-+    hash = "sha256-50i6/UJM/oCyEsvG8bvMw6R9SGL7HreYiHd1BHhWgEA=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+
+Honestly, would it make anyone's day easier if I created a new fork/completely reset the current fork and reproduced my changes?
