@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: init at 0.9.2
-Date: Sat, 03 Jun 2023 10:17:18 +0000
-Message-ID: <234977.c1574835746@nixpkgs.nixlore.dev>
-In-Reply-To: <234977@nixpkgs.nixlore.dev>
-References: <234977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpgtk: 6.5.5 -> 6.5.7
+Date: Sat, 03 Jun 2023 11:19:33 +0000
+Message-ID: <235049.merged.1685791173@nixpkgs.nixlore.dev>
+In-Reply-To: <235049@nixpkgs.nixlore.dev>
+References: <235049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234977#issuecomment-1574835746
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235049
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 that looks good to me, leaving another 24h in case you want to comment again.
+Merged into master as c155d5f3615095ca8e2addcf02d95f32f0cab87c.
