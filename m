@@ -1,15 +1,47 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayfx: 0.3 -> 0.3.1
-Date: Sat, 03 Jun 2023 22:16:40 +0000
-Message-ID: <235826.merged.1685830600@nixpkgs.nixlore.dev>
-In-Reply-To: <235826@nixpkgs.nixlore.dev>
-References: <235826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bitarray: 2.7.3 -> 2.7.4
+Date: Sat, 03 Jun 2023 22:18:13 +0000
+Message-ID: <235844.c1575226314@nixpkgs.nixlore.dev>
+In-Reply-To: <235844@nixpkgs.nixlore.dev>
+References: <235844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235826
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235844#issuecomment-1575226314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d05f3bd8cb5068b79f9c8954e06e5d12132a08.
+Result of `nixpkgs-review pr 235844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  29 packages built:
+
+- glasgow
+- glasgow.dist
+- home-assistant-component-tests.apple_tv
+- python310Packages.bitarray
+- python310Packages.bitarray.dist
+- python310Packages.cairo-lang
+- python310Packages.cairo-lang.dist
+- python310Packages.eth-account
+- python310Packages.eth-account.dist
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python310Packages.web3
+- python310Packages.web3.dist
+- python311Packages.bitarray
+- python311Packages.bitarray.dist
+- python311Packages.cairo-lang
+- python311Packages.cairo-lang.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+- python311Packages.web3
+- python311Packages.web3.dist
+- sacad
+- sacad.dist
