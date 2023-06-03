@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell-modules/maintainers:_coinor-clp,_linear?= =?utf-8?q?-programming,_comfort-=E2=80=A6?=
-Date: Sat, 03 Jun 2023 10:53:16 +0000
-Message-ID: <235739.closed.1685789596@nixpkgs.nixlore.dev>
-In-Reply-To: <235739@nixpkgs.nixlore.dev>
-References: <235739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] quickbms: fix build
+Date: Sat, 03 Jun 2023 10:53:37 +0000
+Message-ID: <235731.merged.1685789617@nixpkgs.nixlore.dev>
+In-Reply-To: <235731@nixpkgs.nixlore.dev>
+References: <235731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235739
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235731
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-23.05 as 3b67ab4aad8de457df908e89abe907e5433954dc.
