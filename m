@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Sat, 03 Jun 2023 15:57:17 +0000
-Message-ID: <234859.c1575035869@nixpkgs.nixlore.dev>
-In-Reply-To: <234859@nixpkgs.nixlore.dev>
-References: <234859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11_beta: 530.41.03 -> 535.43.02
+Date: Sat, 03 Jun 2023 16:48:03 +0000
+Message-ID: <235036.c1575062965@nixpkgs.nixlore.dev>
+In-Reply-To: <235036@nixpkgs.nixlore.dev>
+References: <235036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#issuecomment-1575035869
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235036#issuecomment-1575062965
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest push fixes the issue with `darwin.cctools` not being the same thing as `darwin.cctools-port`.
+Okay... turns out that is generally configured at a nixpkgs level, not a nixos or home-manager level (like configAllowUnfree).  I've re-configured, and I'm rebuilding my system with cudaSupport = true.  (For my CUDA tests before, I was using torchWithCuda directly).
