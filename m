@@ -1,49 +1,38 @@
-From: "michaelBelsanti" <quasigod-io@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitch: fix nerdfont icons
-Date: Sat, 03 Jun 2023 14:46:09 +0000
-Message-ID: <235775.patch.62b096f70533@nixpkgs.nixlore.dev>
-In-Reply-To: <235775@nixpkgs.nixlore.dev>
-References: <235775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.atpublic: 3.1.1 -> 3.1.2
+Date: Sat, 03 Jun 2023 15:00:45 +0000
+Message-ID: <235776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235775/commits/62b096f70533fa614bcad6c348cfdb4fb025e2b6
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nitch/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/nitch/default.nix b/pkgs/tools/misc/nitch/default.nix
-index e06b7809a8fb..a050b4133e30 100644
---- a/pkgs/tools/misc/nitch/default.nix
-+++ b/pkgs/tools/misc/nitch/default.nix
-@@ -4,7 +4,7 @@ nimPackages.buildNimPackage rec {
-   version = "0.1.6";
-   nimBinOnly = true;
-   src = fetchFromGitHub {
--    owner = "unxsh";
-+    owner = "ssleert";
-     repo = "nitch";
-     rev = "42ad6899931dd5e0cec7b021c2b7e383fcc891f3";
-     hash = "sha256-QI7CbP0lvvjD+g29FR/YJjuZboZ+PoHynsNbpYC9SvE=";
-@@ -15,6 +15,10 @@ nimPackages.buildNimPackage rec {
-       url = "https://github.com/unxsh/nitch/commit/6831cf96144f58c4da298a0bc9b50d33056f6c08.patch";
-       sha256 = "sha256-uZUzUBLHBsssNqDxZ0NuTRMN9/gBxIlIiGgQkqCqEFc=";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/ssleert/nitch/commit/ff10dea47dbc4d9736bd839b87869f53166cf395.patch";
-+      hash = "sha256-n7JtI1Td0xMqhuScnMvxTkbY2I+l+FcUTz7aytxFasE=";
-+    })
-   ];
- 
-   meta = with lib; {
-@@ -23,6 +27,5 @@ nimPackages.buildNimPackage rec {
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ michaelBelsanti ];
--    mainProgram = "nitch";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235776
+base-commit: 8ebcb96e4ab9f54920396c6e1db6dd4738a902fe
