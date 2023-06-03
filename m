@@ -1,75 +1,75 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dbip-country-lite: init at 2023-06
-Date: Sat, 03 Jun 2023 14:37:02 +0000
-Message-ID: <235774.patch.8b00d7f098ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sing-geoip: use dbip-country-lite instead of unfree clash-geoip
+Date: Sat, 03 Jun 2023 14:37:03 +0000
+Message-ID: <235774.patch.3c7688a81400@nixpkgs.nixlore.dev>
 In-Reply-To: <235774@nixpkgs.nixlore.dev>
 References: <235774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235774/commits/8b00d7f098eac0e1bb5eb52dad65146c251cdb13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235774/commits/3c7688a81400685ec507fcaba4579b5017c0a7ec
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/dbip-country-lite/default.nix | 36 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/data/misc/dbip-country-lite/default.nix
+ pkgs/data/misc/sing-geoip/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/data/misc/dbip-country-lite/default.nix b/pkgs/data/misc/dbip-country-lite/default.nix
-new file mode 100644
-index 000000000000..ffa2ec24974b
---- /dev/null
-+++ b/pkgs/data/misc/dbip-country-lite/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
+diff --git a/pkgs/data/misc/sing-geoip/default.nix b/pkgs/data/misc/sing-geoip/default.nix
+index e8ea5ddd4428..91c485ce1154 100644
+--- a/pkgs/data/misc/sing-geoip/default.nix
++++ b/pkgs/data/misc/sing-geoip/default.nix
+@@ -2,7 +2,7 @@
+ , stdenvNoCC
+ , buildGoModule
+ , fetchFromGitHub
+-, clash-geoip
 +, dbip-country-lite
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "dbip-country-lite";
-+  version = "2023-06";
-+
-+  src = fetchurl {
-+    url = "https://download.db-ip.com/free/dbip-country-lite-${version}.mmdb.gz";
-+    hash = "sha256-H+f7OhI03qhgpldF05Nc5ohPIPNhyVRCwiVqeWkvIbc=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preBuild
-+
-+    gzip -c -d "$src" > dbip-country-lite.mmdb
-+    install -Dm444 dbip-country-lite.mmdb "$out/share/dbip/dbip-country-lite.mmdb"
-+
-+    runHook postBuild
-+  '';
-+
-+  passthru.mmdb = "${dbip-country-lite}/share/dbip/dbip-country-lite.mmdb";
-+
-+  meta = with lib; {
-+    description = "The free IP to Country Lite database by DB-IP";
-+    homepage = "https://db-ip.com/db/download/ip-to-country-lite";
-+    license = licenses.cc-by-40;
-+    maintainers = with maintainers; [ nickcao ];
-+    platforms = platforms.all;
-+  };
-+}
+ }:
+ 
+ let
+@@ -34,7 +34,7 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   inherit (generator) pname;
+-  inherit (clash-geoip) version;
++  inherit (dbip-country-lite) version;
+ 
+   dontUnpack = true;
+ 
+@@ -43,8 +43,8 @@ stdenvNoCC.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    ${pname} ${clash-geoip}/etc/clash/Country.mmdb geoip.db
+-    ${pname} ${clash-geoip}/etc/clash/Country.mmdb geoip-cn.db cn
++    ${pname} ${dbip-country-lite.mmdb} geoip.db
++    ${pname} ${dbip-country-lite.mmdb} geoip-cn.db cn
+ 
+     runHook postBuild
+   '';
+@@ -61,6 +61,6 @@ stdenvNoCC.mkDerivation rec {
+   passthru = { inherit generator; };
+ 
+   meta = generator.meta // {
+-    inherit (clash-geoip.meta) license;
++    inherit (dbip-country-lite.meta) license;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 192662252060..3d50814d8eb3 100644
+index 3d50814d8eb3..ecdeffeb77d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -519,6 +519,8 @@ with pkgs;
+@@ -12442,7 +12442,9 @@ with pkgs;
  
-   databricks-sql-cli = python3Packages.callPackage ../applications/misc/databricks-sql-cli { };
+   sing-geosite = callPackage ../data/misc/sing-geosite { };
  
-+  dbip-country-lite = callPackage ../data/misc/dbip-country-lite { };
-+
-   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
+-  sing-geoip = callPackage ../data/misc/sing-geoip { };
++  sing-geoip = callPackage ../data/misc/sing-geoip {
++    buildGoModule = buildGo119Module;
++  };
  
-   dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
+   sipcalc = callPackage ../tools/networking/sipcalc { };
+ 
