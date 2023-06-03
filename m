@@ -1,15 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-graphite-exporter: init at 0.13.3
-Date: Sat, 03 Jun 2023 03:13:10 +0000
-Message-ID: <228542.merged.1685761990@nixpkgs.nixlore.dev>
-In-Reply-To: <228542@nixpkgs.nixlore.dev>
-References: <228542@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx 1.13. on unstable branch not working on stable
+Date: Sat, 03 Jun 2023 18:33:58 +0000
+Message-ID: <228415.c1575114040@nixpkgs.nixlore.dev>
+In-Reply-To: <228415@nixpkgs.nixlore.dev>
+References: <228415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228542
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228415#issuecomment-1575114040
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ff3a5795b66dfb34107db0d427584835c850aad.
+23.05 is out and 22.11 is deprecated, so this issue is obviated.
+
+To answer you question though: No. This sort of setup is not supported.  
+Either use unstable with the newer version or stable with the old one.
