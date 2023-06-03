@@ -1,24 +1,15 @@
-From: "Isomorph70" <Isomorph70@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Tilt Five SDK
-Date: Sat, 03 Jun 2023 09:50:47 +0000
-Message-ID: <235736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: Fix python-vultr src
+Date: Sat, 03 Jun 2023 09:55:17 +0000
+Message-ID: <235667.merged.1685786117@nixpkgs.nixlore.dev>
+In-Reply-To: <235667@nixpkgs.nixlore.dev>
+References: <235667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235736
-X-GitHub-Login: Isomorph70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235667
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Software developer kid for the Tilt Five augmented reality glasses.  
-
-**Metadata**
-
-* homepage URL: https://www.tiltfive.com/developers
-* source URL: https://files.tiltfive.com/tiltfive_sdk_1.3.2.tar.xz
-* license: ? unfree
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/235736
+Merged into master as 599fd903c4097b982597c71d7526484caa5921b9.
