@@ -1,15 +1,19 @@
-From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
-Date: Sat, 03 Jun 2023 22:49:56 +0000
-Message-ID: <226086.c1575244059@nixpkgs.nixlore.dev>
-In-Reply-To: <226086@nixpkgs.nixlore.dev>
-References: <226086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: add qt5.qtwayland on linux as dependency
+Date: Sat, 03 Jun 2023 22:50:50 +0000
+Message-ID: <226525.r1460359810@nixpkgs.nixlore.dev>
+In-Reply-To: <226525@nixpkgs.nixlore.dev>
+References: <226525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1575244059
-X-GitHub-Login: daemonspudguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226525#pullrequestreview-1460359810
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's write protected because the Nix store is read-only. And the script doesn't know how to account for that.
+Approved.
+
+LGTM. Fixes the issue for me under X11 as well.
+
+Reviewed-by: Majiir <Majiir@users.noreply.github.com>
