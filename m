@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Sat, 03 Jun 2023 00:31:51 +0000
-Message-ID: <234859.rc1215036501@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jun 2023 00:32:19 +0000
+Message-ID: <234859.rc1215036754@nixpkgs.nixlore.dev>
 In-Reply-To: <234859.rc1214875248@nixpkgs.nixlore.dev>
 References: <234859@nixpkgs.nixlore.dev> <234859.rc1214875248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1215036501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1215036754
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "cctools-llvm-${if useLLD then "lld" else "ld64-${cctoolsVersion}"}";
 > +  version = llvmVersion;
 
-Something like this?
-
-```suggestion
-  version = llvmVersion + lib.optionalString (!useLLD) "-${cctoolsVersion}";
-```
+The name would then be cctools-llvm-lld or cctools-llvm-ld64 depending on which (though the LLD support is mostly theoretical at this point).
