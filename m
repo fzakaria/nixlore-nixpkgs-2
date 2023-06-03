@@ -1,65 +1,38 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pacproxy: init at 2.0.5
-Date: Sat, 03 Jun 2023 23:39:41 +0000
-Message-ID: <235860.patch.0d394b14280f@nixpkgs.nixlore.dev>
-In-Reply-To: <235860@nixpkgs.nixlore.dev>
-References: <235860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] capnproto-rust: init at 0.17.1
+Date: Sat, 03 Jun 2023 23:40:33 +0000
+Message-ID: <235861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235860/commits/0d394b14280f49eb5d39a297715ac7cd1511bc60
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235861
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pacproxy/default.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/networking/pacproxy/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/pacproxy/default.nix b/pkgs/tools/networking/pacproxy/default.nix
-new file mode 100644
-index 000000000000..f1fb107dd62c
---- /dev/null
-+++ b/pkgs/tools/networking/pacproxy/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "pacproxy";
-+  version = "2.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "williambailey";
-+    repo = "pacproxy";
-+    rev = "v${version}";
-+    hash = "sha256-oDSptPihrDIiTCgcP4t2J3vJBNGMViyPAAmBv4ynLNU=";
-+  };
-+
-+  vendorHash = "sha256-0Go+xwzaT1qt+cJfcPkC8ft3eB/OZCvOi2Pnn/A/rtQ=";
-+
-+  meta = with lib; {
-+    description = "A no-frills local HTTP proxy server powered by a proxy auto-config (PAC) file";
-+    homepage = "https://github.com/williambailey/pacproxy";
-+    changelog = "https://github.com/williambailey/pacproxy/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ terlar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad848496a9ca..81f2ef5a4bb6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -889,6 +889,8 @@ with pkgs;
- 
-   packr = callPackage ../development/libraries/packr { };
- 
-+  pacproxy = callPackage ../tools/networking/pacproxy { };
-+
-   perseus-cli = callPackage ../development/tools/perseus-cli {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235861
+base-commit: 882772927e63d801322f570b8ddf1860c7a4fb61
