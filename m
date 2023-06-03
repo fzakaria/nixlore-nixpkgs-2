@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.6.0 -> 1.6.2
-Date: Sat, 03 Jun 2023 05:26:46 +0000
-Message-ID: <235697.merged.1685770006@nixpkgs.nixlore.dev>
-In-Reply-To: <235697@nixpkgs.nixlore.dev>
-References: <235697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.238 -> 1.2.239
+Date: Sat, 03 Jun 2023 05:27:39 +0000
+Message-ID: <235695.r1458933129@nixpkgs.nixlore.dev>
+In-Reply-To: <235695@nixpkgs.nixlore.dev>
+References: <235695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235695#pullrequestreview-1458933129
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1139f5596d170e6fe23c54aac95bb9a2eeb18531.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
