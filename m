@@ -1,55 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperfine: 1.16.1 -> 0.17.0
-Date: Sat, 03 Jun 2023 21:38:26 +0000
-Message-ID: <235842.patch.d2c4cf888e52@nixpkgs.nixlore.dev>
-In-Reply-To: <235842@nixpkgs.nixlore.dev>
-References: <235842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcfly: 0.8.0 -> 0.8.1
+Date: Sat, 03 Jun 2023 21:42:05 +0000
+Message-ID: <235843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235842/commits/d2c4cf888e52797033cced4ac6203e63054579ce
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235843
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sharkdp/hyperfine/compare/v1.16.1...v0.17.0
+Diff: https://github.com/cantino/mcfly/compare/v0.8.0...v0.8.1
 
-Changelog: https://github.com/sharkdp/hyperfine/blob/v0.17.0/CHANGELOG.md
+Changelog: https://github.com/cantino/mcfly/raw/v0.8.1/CHANGELOG.txt
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/hyperfine/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
-index 3cca1891147a..2acff9bb5ebd 100644
---- a/pkgs/tools/misc/hyperfine/default.nix
-+++ b/pkgs/tools/misc/hyperfine/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , rustPlatform
--, fetchCrate
-+, fetchFromGitHub
- , installShellFiles
- , stdenv
- , Security
-@@ -8,14 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyperfine";
--  version = "1.16.1";
-+  version = "0.17.0";
- 
--  src = fetchCrate {
--    inherit pname version;
--    sha256 = "sha256-OdOlFdhIYxBi3e94QAief0xZqVdr+wnbaPFSKJ20DNM=";
-+  src = fetchFromGitHub {
-+    owner = "sharkdp";
-+    repo = "hyperfine";
-+    rev = "v${version}";
-+    hash = "sha256-IUjOklkEiy/U2HjjMt1X1uSpIkTAYOPiPQ+70xvvxKA=";
-   };
- 
--  cargoSha256 = "sha256-RgoMq52GkRbfhsBipMKhCSu3YQoOtDB/Fdg+9OPzGtk=";
-+  cargoHash = "sha256-cm6opZrdSEY4qsYQzgCJ8wx6iIIuytySWh3F3Roo/JQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optional stdenv.isDarwin Security;
+GitHub: https://github.com/NixOS/nixpkgs/pull/235843
+base-commit: a6c97bcc7a3028578905924b3fff9a341d332884
