@@ -1,67 +1,73 @@
 From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ansilove: init at 4.2.0
-Date: Sat, 03 Jun 2023 09:17:40 +0000
-Message-ID: <235730.patch.7675d6ab7a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] durdraw: init at 0.20.2
+Date: Sat, 03 Jun 2023 09:17:41 +0000
+Message-ID: <235730.patch.d2b3097fadd4@nixpkgs.nixlore.dev>
 In-Reply-To: <235730@nixpkgs.nixlore.dev>
 References: <235730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235730/commits/7675d6ab7a9820216ab298faa5c2b2525b6bda13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235730/commits/d2b3097fadd4488d3ecd9dbc441dc21663edbc1f
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/ansilove/default.nix             | 28 +++++++++++++++++++
+ .../applications/graphics/durdraw/default.nix | 34 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/graphics/ansilove/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/graphics/durdraw/default.nix
 
-diff --git a/pkgs/applications/graphics/ansilove/default.nix b/pkgs/applications/graphics/ansilove/default.nix
+diff --git a/pkgs/applications/graphics/durdraw/default.nix b/pkgs/applications/graphics/durdraw/default.nix
 new file mode 100644
-index 000000000000..1020333eb09a
+index 000000000000..58442e6d0ef1
 --- /dev/null
-+++ b/pkgs/applications/graphics/ansilove/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv
-+, lib
++++ b/pkgs/applications/graphics/durdraw/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, python3Packages
 +, fetchFromGitHub
-+, cmake
-+, libansilove
++, ansilove
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ansilove";
-+  version = "4.2.0";
++python3Packages.buildPythonApplication rec {
++  pname = "durdraw";
++  version = "0.20.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "ansilove";
++    owner = "cmang";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-cIJBerIbVY/V2LVupBLapmeHDWlBd49M5IjKPFM5OcE=";
++    hash = "sha256-J5kDnK0Fp2E/7aaBRB1kuew9g2uSdRQ84k0WFWco9SE=";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libansilove ];
++  propagatedBuildInputs = [ ansilove ] ++ (with python3Packages; [ pillow ]);
 +
 +  meta = with lib; {
-+    homepage = "https://www.ansilove.org/";
-+    description = "ANSI and ASCII art to PNG converter in C";
-+    license = licenses.bsd2;
++    homepage = "http://durdraw.org";
++    description = "ASCII art editor";
++    longDescription = ''
++      Durdraw is an ASCII, ANSI and Unicode art editor for UNIX-like systems
++      (Linux, macOS, etc). It runs in the terminal and supports frame-based
++      animation, custom themes, 256 color, terminal mouse input, IRC color
++      export, Unicode and Code Page 437 block characters, and other interesting
++      features.
++    '';
++    license = licenses.isc;
++    platforms = platforms.unix;
 +    maintainers = with maintainers; [ foo-dogsquared ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12e007fe9122..dd25e004ff03 100644
+index dd25e004ff03..e4d0df462332 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -298,6 +298,8 @@ with pkgs;
+@@ -18381,6 +18381,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   ansi = callPackage ../development/tools/ansi { };
- 
-+  ansilove = callPackage ../applications/graphics/ansilove { };
++  durdraw = callPackage ../applications/graphics/durdraw { };
 +
-   ares-rs = callPackage ../tools/security/ares-rs { };
+   dwfv = callPackage ../applications/science/electronics/dwfv { };
  
-   arti = callPackage ../tools/security/arti {
+   dwz = callPackage ../development/tools/misc/dwz { };
