@@ -1,65 +1,66 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] podofo: add patches for CVE-2023-2241, CVE-2023-31555, CVE-2023-31556 & CVE-2023-31568
-Date: Sat, 03 Jun 2023 18:48:56 +0000
-Message-ID: <235811.patch.be21cf8b9912@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] krename: add patches to build with podofo 0.10
+Date: Sat, 03 Jun 2023 18:48:57 +0000
+Message-ID: <235811.patch.7c78b1a107a1@nixpkgs.nixlore.dev>
 In-Reply-To: <235811@nixpkgs.nixlore.dev>
 References: <235811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235811/commits/be21cf8b9912abddf23a044d7caf1a3d18af5483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235811/commits/7c78b1a107a1ab5cca62f169adb7bba17ed764fc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/podofo/default.nix | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/applications/misc/krename/default.nix | 33 ++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
-index e23f552ee99c..09b94c481859 100644
---- a/pkgs/development/libraries/podofo/default.nix
-+++ b/pkgs/development/libraries/podofo/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
+diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
+index 7972f78834da..6dd701c5e795 100644
+--- a/pkgs/applications/misc/krename/default.nix
++++ b/pkgs/applications/misc/krename/default.nix
+@@ -1,8 +1,17 @@
+-{
+-  mkDerivation, fetchurl, lib,
+-  extra-cmake-modules, kdoctools, wrapGAppsHook,
+-  kconfig, kinit, kjsembed, taglib, exiv2, podofo,
+-  kcrash
++{ mkDerivation
++, fetchurl
 +, fetchpatch
- , cmake
- , expat
- , fontconfig
-@@ -34,6 +35,34 @@ stdenv.mkDerivation (finalAttrs: {
-     rm -r extern/deps
-   '';
++, lib
++, extra-cmake-modules
++, kdoctools
++, wrapGAppsHook
++, kconfig
++, kinit
++, kjsembed
++, taglib
++, exiv2
++, podofo
++, kcrash
+ }:
+ 
+ let
+@@ -17,6 +26,20 @@ in mkDerivation rec {
+     sha256 = "sha256-sjxgp93Z9ttN1/VaxV/MqKVY+miq+PpcuJ4er2kvI+0=";
+   };
  
 +  patches = [
++    # https://invent.kde.org/utilities/krename/-/merge_requests/20
 +    (fetchpatch {
-+      name = "CVE-2023-2241.patch";
-+      url = "https://github.com/podofo/podofo/commit/535a786f124b739e3c857529cecc29e4eeb79778.patch";
-+      hash = "sha256-c2Ae9eOxSvKzzoyOZw4j5xBjj6SM5gmfq2dwnpbgMBg=";
++      name = "podofo-0.10-compat.part-1.patch";
++      url = "https://invent.kde.org/utilities/krename/-/commit/c0fa9edaad597271ffc34da1f45fa539e3ff5ef5.patch";
++      sha256 = "sha256-4kNCUnw3AUK/wfkYRdAnmIWaeZeSag/+1XMjpzWuDaY=";
 +    })
 +    (fetchpatch {
-+      name = "CVE-2023-31555.patch";
-+      url = "https://github.com/podofo/podofo/commit/3759eb6aae7c01f2d8670f16ac46f5e116c7f468.patch";
-+      hash = "sha256-r726T58TEPwEicM+DFgOliIvyzDqYwlQNCd0z6P0cZI=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-31556.part-1.patch";
-+      url = "https://github.com/podofo/podofo/commit/657c46c1e192b23f6903a5c57f52b7bdc2c597ef.patch";
-+      hash = "sha256-VGZ5vgjBtzFcLR+Oi90/2iXgHpwvpTt1yXGKBXNoqps=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-31556.part-2.patch";
-+      url = "https://github.com/podofo/podofo/commit/8d3e9104ea10f8b53a0b5a2a806e6388acd41a40.patch";
-+      hash = "sha256-UHfRiBzNcJdkcDE5iXi0wN78YfGiUyMqpqXDDpItRaE=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-31568.patch";
-+      url = "https://github.com/podofo/podofo/commit/29d59f604b37159e938a2f46acd4856cfd1e7bac.patch";
-+      hash = "sha256-Pwm5jyNYiDyzZaPMejl9REQXu588q3fatNZv0JVuE9E=";
++      name = "podofo-0.10-compat.part-2.patch";
++      url = "https://invent.kde.org/utilities/krename/-/commit/0eb28403821a79d8aa3ac346067ad6ebb2fe06c1.patch";
++      sha256 = "sha256-9r9NKqM0cH0EFLbaE3WW4SfjI49n5wxY309HQ07Nuoo=";
 +    })
 +  ];
 +
-   outputs = [ "out" "dev" "lib" ];
+   buildInputs = [ taglib exiv2 podofo ];
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
