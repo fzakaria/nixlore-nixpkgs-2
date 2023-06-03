@@ -1,33 +1,52 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.dataspell: init at 2023.1
-Date: Sat, 03 Jun 2023 01:26:55 +0000
-Message-ID: <226340.c1574527893@nixpkgs.nixlore.dev>
-In-Reply-To: <226340@nixpkgs.nixlore.dev>
-References: <226340@nixpkgs.nixlore.dev>
+Subject: Re: pcloud crashes with SIGSEGV on recent nixpkgs unstable
+Date: Sat, 03 Jun 2023 12:56:40 +0000
+Message-ID: <226339.c1574929642@nixpkgs.nixlore.dev>
+In-Reply-To: <226339@nixpkgs.nixlore.dev>
+References: <226339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226340#issuecomment-1574527893
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226339#issuecomment-1574929642
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open a pr !
+> @StefanSchroeder a basic NixOS module could look something like this: https://gist.github.com/R-VdP/999dd803c96aee0cb6a176eadef0978e
+> 
+> I included the part that updates pcloud to the latest 1.13.0 release.
 
-On Sat, Jun 3, 2023, 01:19 Alexandria ***@***.***> wrote:
+When I import that file `pcloud.nix` from my configuration.nix, I get this error:
 
-> When you need a Jetbrains product, you can also use the Jetbrains Toolbox,
-> maybe it is already available in there.
->
-> Actually, the toolbox distributions fail to load on my machine, unless
-> started from the toolbox UI itself -- which is pretty bad integration. :/
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/226340#issuecomment-1574428615>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAB5RCVBPJYBK3RJ3PSEE3DXJJYH7ANCNFSM6AAAAAAW7ULRUQ>
-> .
-> You are receiving this because you modified the open/close state.Message
-> ID: ***@***.***>
->
+```
+error: anonymous function at /etc/nixos/pcloud.nix:1:1 called with unexpected argument 'config'
+
+       at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:519:8:
+
+          518|       # works.
+          519|     in f (args // extraArgs);
+             |        ^
+          520|
+(use '--show-trace' to show detailed location information)
+building Nix...
+error: anonymous function at /etc/nixos/pcloud.nix:1:1 called with unexpected argument 'config'
+
+       at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:519:8:
+
+          518|       # works.
+          519|     in f (args // extraArgs);
+             |        ^
+          520|
+(use '--show-trace' to show detailed location information)
+building the system configuration...
+error: anonymous function at /etc/nixos/pcloud.nix:1:1 called with unexpected argument 'config'
+
+       at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:519:8:
+
+          518|       # works.
+          519|     in f (args // extraArgs);
+             |        ^
+          520|
+(use '--show-trace' to show detailed location information)
+
+```
