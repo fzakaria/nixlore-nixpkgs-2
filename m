@@ -1,47 +1,42 @@
-From: =?utf-8?q?Bj=C3=B6rn_Eyselein?= <bjoern.eyselein@uni-wuerzburg.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv 1.17.3 -> 1.17.4
-Date: Sat, 03 Jun 2023 12:12:32 +0000
-Message-ID: <235753.patch.79a277061338@nixpkgs.nixlore.dev>
-In-Reply-To: <235753@nixpkgs.nixlore.dev>
-References: <235753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sccache: 0.5.1 -> 0.5.2
+Date: Sat, 03 Jun 2023 12:13:41 +0000
+Message-ID: <235754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235753/commits/79a277061338560b3a8f8619d5c05e0e95e12188
-X-GitHub-Login: b-eyselein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235754
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/makemkv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/mozilla/sccache/compare/v0.5.1...v0.5.2
 
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index 110c48c1e4ab..da22e9a10f11 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -14,21 +14,21 @@
- }:
- 
- let
--  version = "1.17.3";
-+  version = "1.17.4";
-   # Using two URLs as the first one will break as soon as a new version is released
-   src_bin = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-     ];
--    sha256 = "1cd633bfb381faa4f22ab57f6b75053c1b18997c223ed7988896c8c15cd1bee0";
-+    sha256 = "68ebc6f9baba7be4429014b73bdf6da33516a399f011e9e535eb383aff97748b";
-   };
-   src_oss = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-     ];
--    sha256 = "16be3ee29c1dd3d5292f793e9f5efbcd30a59bf035de79586e9afbfa98a6a4cb";
-+    sha256 = "70e3599dd0a120ababa00d44c93ec8d2d001aea93e902355786ed90a7360cc99";
-   };
- 
- in mkDerivation {
+Changelog: https://github.com/mozilla/sccache/releases/tag/v0.5.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235754
+base-commit: 39addc620d1585c4d95246f4e47c83467ae3e62a
