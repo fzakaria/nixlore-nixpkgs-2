@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orbiton: 2.62.0 -> 2.62.1
-Date: Sat, 03 Jun 2023 06:04:34 +0000
-Message-ID: <235708.patch.dc851daecc44@nixpkgs.nixlore.dev>
-In-Reply-To: <235708@nixpkgs.nixlore.dev>
-References: <235708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 0.17.2 -> 0.18.0
+Date: Sat, 03 Jun 2023 06:10:49 +0000
+Message-ID: <235598.r1458975244@nixpkgs.nixlore.dev>
+In-Reply-To: <235598@nixpkgs.nixlore.dev>
+References: <235598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235708/commits/dc851daecc44e408605659d31a4222e027047edf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235598#pullrequestreview-1458975244
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/orbiton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/orbiton/default.nix b/pkgs/applications/editors/orbiton/default.nix
-index 840fc180e621..878c587e5abd 100644
---- a/pkgs/applications/editors/orbiton/default.nix
-+++ b/pkgs/applications/editors/orbiton/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.62.0";
-+  version = "2.62.1";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     rev = "v${version}";
--    hash = "sha256-DmS0rn1v9zksSzO7FVl5YsIIXvhQ3zhSBC/i7tosdag=";
-+    hash = "sha256-viJlbBzV6zA/RbdF6kTNbER3ECayqS9hIns60kOa47c=";
-   };
- 
-   vendorHash = null;
+Result of `nixpkgs-review pr 235598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nix-update
+- nix-update.dist
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
