@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-4_4: 4.4.19 -> 4.4.22
-Date: Sat, 03 Jun 2023 10:36:57 +0000
-Message-ID: <232281.merged.1685788617@nixpkgs.nixlore.dev>
-In-Reply-To: <232281@nixpkgs.nixlore.dev>
-References: <232281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: hooks support
+Date: Sat, 03 Jun 2023 14:17:41 +0000
+Message-ID: <232250.rc1215559820@nixpkgs.nixlore.dev>
+In-Reply-To: <232250.rc1199165055@nixpkgs.nixlore.dev>
+References: <232250@nixpkgs.nixlore.dev> <232250.rc1199165055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232281
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232250#discussion_r1215559820
+X-GitHub-Login: YBeaugnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c790219b9ebea9ee53a78dd91b6bc4edf13c9be2.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -335,6 +397,15 @@ in
+> [...]
+>            ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
+>          '')}
+> +
+> +        # Symlink hooks to /var/lib/libvirt
+> +        ${concatStringsSep "\n" (map (driver:
+> +          ''
+> +          mkdir -p /var/lib/${dirName}/hooks/${driver}.d
+> +          rm -rf /var/lib/${dirName}/hooks/${driver}.d/*
+
+Marking this as resolved :)
