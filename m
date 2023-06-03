@@ -1,23 +1,19 @@
-From: "mahim01245k" <mahim01245k@users.noreply.github.com>
+From: "amigalemming" <amigalemming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Canvas
-Date: Sat, 03 Jun 2023 05:55:14 +0000
-Message-ID: <235706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell updates numeric
+Date: Sat, 03 Jun 2023 05:58:12 +0000
+Message-ID: <235707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235706
-X-GitHub-Login: mahim01245k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235707
+X-GitHub-Login: amigalemming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-**Metadata**
-
-* homepage URL:https://www.npmjs.com/package/canvas?activeTab=readme
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+add more packages to my maintainers list
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235706
+GitHub: https://github.com/NixOS/nixpkgs/pull/235707
+base-commit: deb66bc50bb1db063686f3d5bb062ac5a1e9fea8
