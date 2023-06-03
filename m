@@ -1,39 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.11] python3Packages.flask: 2.2.2 -> 2.2.5
-Date: Sat, 03 Jun 2023 12:15:32 +0000
-Message-ID: <235755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.flask: 2.2.2 -> 2.2.3
+Date: Sat, 03 Jun 2023 12:15:33 +0000
+Message-ID: <235755.patch.caf9c8f3b3ad@nixpkgs.nixlore.dev>
+In-Reply-To: <235755@nixpkgs.nixlore.dev>
+References: <235755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235755/commits/caf9c8f3b3ad505f10b08bf2bccba8f4c5b025e1
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2023-30861
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5d1aa8d821a9884756ec907acc7806aa39884568)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235755
-base-commit: fb27d076a73ed234360403da8d15766dfa817e02
+ pkgs/development/python-modules/flask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index bc380cd8dbcb..60bb1f3edc4f 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -19,12 +19,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "flask";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchPypi {
+     pname = "Flask";
+     inherit version;
+-    sha256 = "sha256-ZCxFDRnErUgvlnKb0qj20yVUqh4jH09rTn5SZLFsyis=";
++    sha256 = "sha256-frNzmEvxx3ACP86dsWTtDDNTzQtT8TD0aT2gynVqLm0=";
+   };
+ 
+   propagatedBuildInputs = [
