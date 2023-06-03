@@ -1,42 +1,38 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "Ricardo Steijn" <ricardo.steijn97@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayfx: 0.3 -> 0.3.1
-Date: Sat, 03 Jun 2023 20:11:34 +0000
-Message-ID: <235826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayfx: 0.3 -> 0.3.1
+Date: Sat, 03 Jun 2023 20:11:35 +0000
+Message-ID: <235826.patch.a903a11e3809@nixpkgs.nixlore.dev>
+In-Reply-To: <235826@nixpkgs.nixlore.dev>
+References: <235826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235826/commits/a903a11e38092b5f8c683cf7fdad102a7f37c84c
 X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Minor bugfixes.
-
-Diff: https://github.com/WillPower3309/swayfx/compare/0.3...0.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235826
-base-commit: 8d0598da60f5e81748da095cc5eefc31d6e59ec3
+ pkgs/applications/window-managers/sway/fx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/fx.nix b/pkgs/applications/window-managers/sway/fx.nix
+index c77273c13a37..d79c9d59bf21 100644
+--- a/pkgs/applications/window-managers/sway/fx.nix
++++ b/pkgs/applications/window-managers/sway/fx.nix
+@@ -2,13 +2,13 @@
+ 
+ sway-unwrapped.overrideAttrs (oldAttrs: rec {
+   pname = "swayfx";
+-  version = "0.3";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "WillPower3309";
+     repo = "swayfx";
+     rev = version;
+-    sha256 = "sha256-3Odyeb10AGbNf6TI1W79sLiwB4PrszC5VzjCr7FuPz4=";
++    sha256 = "sha256-Ox+ror8sCc4mFOqZ1H9782hWbkTSUs5IVYEubHuyoJQ=";
+   };
+ 
+   # This patch was backported into SwayFX
