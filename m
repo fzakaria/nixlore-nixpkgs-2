@@ -1,42 +1,51 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 1.8.3 -> 1.9.0
-Date: Sat, 03 Jun 2023 03:14:28 +0000
-Message-ID: <235691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 1.8.3 -> 1.9.0
+Date: Sat, 03 Jun 2023 03:14:29 +0000
+Message-ID: <235691.patch.e247f87a6b74@nixpkgs.nixlore.dev>
+In-Reply-To: <235691@nixpkgs.nixlore.dev>
+References: <235691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235691/commits/e247f87a6b741198d6ad7387883bfbbf01e0cc60
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Update sbt from 1.8.3 to [1.9.0][1]
 
 [1]: https://eed3si9n.com/sbt-1.9.0
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235691
-base-commit: ae766d59b07c450e0f1de8a1bfd6529089f40849
+ pkgs/development/tools/build-managers/sbt/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index f819e3020cf1..2678e3735dfd 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -6,13 +6,13 @@
+ , zlib
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "sbt";
+-  version = "1.8.3";
++  version = "1.9.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
+-    sha256 = "sha256-IfQhB4b9aP0V3KP0yO6crg2yScVOGw726Cnp+kk2Qjo=";
++    url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
++    hash = "sha256-zFWTSOr5z75s4i9omx5EDI4FtOSc1r6jmHZHd7N5SMQ=";
+   };
+ 
+   postPatch = ''
+@@ -50,4 +50,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ nequissimus ];
+     platforms = platforms.unix;
+   };
+-}
++})
