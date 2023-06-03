@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odo: 3.10.0 -> 3.11.0
-Date: Sat, 03 Jun 2023 18:48:09 +0000
-Message-ID: <235810.patch.9847358579aa@nixpkgs.nixlore.dev>
-In-Reply-To: <235810@nixpkgs.nixlore.dev>
-References: <235810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sv-ttk: init at 2.4.5
+Date: Sat, 03 Jun 2023 18:48:53 +0000
+Message-ID: <235803.rc1215723182@nixpkgs.nixlore.dev>
+In-Reply-To: <235803.patch.2ca1c7cd5434@nixpkgs.nixlore.dev>
+References: <235803@nixpkgs.nixlore.dev> <235803.patch.2ca1c7cd5434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235810/commits/9847358579aab54965520a742c7c960abece50b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235803#discussion_r1215723182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/odo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib
+> +, pkgs
+> +, python3
+> +, fetchPypi
+> +}:
+> +python3.pkgs.buildPythonPackage rec {
 
-diff --git a/pkgs/applications/networking/cluster/odo/default.nix b/pkgs/applications/networking/cluster/odo/default.nix
-index 10e71f806a5f..1099c1b08195 100644
---- a/pkgs/applications/networking/cluster/odo/default.nix
-+++ b/pkgs/applications/networking/cluster/odo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "odo";
--  version = "3.10.0";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "redhat-developer";
-     repo = "odo";
-     rev = "v${version}";
--    sha256 = "sha256-J8Oiw7/jPwIoPh8erL7auSiQCRzvY7i4COPmtI3qPXY=";
-+    sha256 = "sha256-+5oX6/J/WpJZr/o9l8TZhMJoxonnT0DeIEWffAjZYww=";
-   };
- 
-   vendorHash = null;
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchPypi
+}:
+
+buildPythonPackage rec {
+```
