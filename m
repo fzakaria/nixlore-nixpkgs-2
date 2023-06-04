@@ -1,17 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: add optional support for XOAUTH2 authentication method
-Date: Sun, 04 Jun 2023 13:06:16 +0000
-Message-ID: <235148.c1575563346@nixpkgs.nixlore.dev>
-In-Reply-To: <235148@nixpkgs.nixlore.dev>
-References: <235148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-dock-hyprland: init at 0.1.2
+Date: Sun, 04 Jun 2023 14:03:19 +0000
+Message-ID: <235429.c1575581944@nixpkgs.nixlore.dev>
+In-Reply-To: <235429@nixpkgs.nixlore.dev>
+References: <235429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235148#issuecomment-1575563346
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235429#issuecomment-1575581944
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm currently traveling without a computer. I guess that xoauth2 authentication gets higher priority than other methods. You might be able to disable it by AuthMechs in mbsync config.
+It works, except I get message for `neither 'nwg-drawer' nor 'wggrid' command found, and no other launcher specified; hiding the launcher button.`
 
-I use xoauth2 with https://github.com/harishkrupo/oauth2ms, which gets the authentication token. I'll write more after getting to a computer.
+But I think I'll just install it separately. Thank you so much for this PR, I wanted to use this :)
