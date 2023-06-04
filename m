@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] granted: 0.11.1 -> 0.13.0
-Date: Sun, 04 Jun 2023 00:49:37 +0000
-Message-ID: <235867.patch.11c4eb0873a6@nixpkgs.nixlore.dev>
-In-Reply-To: <235867@nixpkgs.nixlore.dev>
-References: <235867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epilys-bb: init at unstable-2020-12-04
+Date: Sun, 04 Jun 2023 00:51:11 +0000
+Message-ID: <235799.rc1216000602@nixpkgs.nixlore.dev>
+In-Reply-To: <235799.patch.626bf2b598ff@nixpkgs.nixlore.dev>
+References: <235799@nixpkgs.nixlore.dev> <235799.patch.626bf2b598ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235867/commits/11c4eb0873a62618487c6f06f09ad4ac3f49cfaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235799#discussion_r1216000602
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/granted/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/system/epilys-bb/default.nix b/pkgs/tools/system/epilys-bb/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-lVxdTv5H0AGpLZFi1z5XNIjKbMYhp5k3ipw54YCw62s=";
+> +
+> +  meta = with lib; {
+> +    description = "clean simple fast process viewer";
+> +    homepage = "https://nessuent.xyz/bb.html";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
-index c21965aa0bbb..ed2bc901826d 100644
---- a/pkgs/tools/admin/granted/default.nix
-+++ b/pkgs/tools/admin/granted/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "granted";
--  version = "0.11.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "common-fate";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-m6cFAX8FMyv9H1IKm6meWu2yNEZz4g1Q+h2rRijYJsc=";
-+    sha256 = "sha256-UoU2+RBR6vBLRx5gJsVUswoEtZ8chCn+bSv+k4SCGyU=";
-   };
- 
--  vendorSha256 = "sha256-8BPntTgd7QqO2T3vyWXC1z5yE/ovg3D3iilnislqV30=";
-+  vendorHash = "sha256-P7HeJUdVlqrTEMVXGlvcCr9ezEmqIw5AX/+xdcFQoH4=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Seems to be "GNU General Public License v3.0 or later"[^1][^2], so `lib.licenses.gpl3Plus`
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
+
+[^1]: https://github.com/epilys/bb/blob/0.4.3/Cargo.toml#L5
+[^2]: https://github.com/epilys/bb/blob/0.4.3/src/main.rs#L9
