@@ -1,39 +1,32 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpvScripts.thumbfast: unstable-2023-05-12 -> unstable-2023-06-04
-Date: Sun, 04 Jun 2023 11:31:09 +0000
-Message-ID: <235917.patch.d72b1f6ad2ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpvScripts.thumbfast: change license
+Date: Sun, 04 Jun 2023 11:31:10 +0000
+Message-ID: <235917.patch.1e0fa1166b48@nixpkgs.nixlore.dev>
 In-Reply-To: <235917@nixpkgs.nixlore.dev>
 References: <235917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235917/commits/d72b1f6ad2ce6a7eb43b31d183c427c7172eb5b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235917/commits/1e0fa1166b4842304b9a6557e0fd312693a557a7
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thumbfast is now licensed under the Mozilla Public License: https://github.com/po5/thumbfast/commit/6f1d92da25a7b807427f55f085e7ad4d60c4e0d7
 ---
- pkgs/applications/video/mpv/scripts/thumbfast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mpv/scripts/thumbfast.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index 7614cc171e8c..aff2170270f2 100644
+index aff2170270f2..fb231d87ca32 100644
 --- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
 +++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation {
-   name = "mpv-thumbfast";
--  version = "unstable-2023-05-12";
-+  version = "unstable-2023-06-04";
- 
-   src = fetchFromGitHub {
-     owner = "po5";
-     repo = "thumbfast";
--    rev = "10e9f6133d4ea88e3e5d154969abfaee17173570";
--    hash = "sha256-3fzkAR/itgheXQHTr30XPQR3NpYpIVeZfkcBxEoAnGg=";
-+    rev = "6f1d92da25a7b807427f55f085e7ad4d60c4e0d7";
-+    hash = "sha256-7CCxMPmZZRDIcWn+YbV4xzZFL80qZS5UFA25E+Y2P2Q=";
+@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation {
+   meta = {
+     description = "High-performance on-the-fly thumbnailer for mpv";
+     homepage = "https://github.com/po5/thumbfast";
+-    license = lib.licenses.unfree; # no explicit licensing information available at this time
++    license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ apfelkuchen6 ];
    };
- 
-   postPatch = ''
+ }
