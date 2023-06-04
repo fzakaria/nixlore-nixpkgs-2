@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epilys-bb: init at unstable-2020-12-04
-Date: Sun, 04 Jun 2023 11:55:33 +0000
-Message-ID: <235799.c1575539725@nixpkgs.nixlore.dev>
-In-Reply-To: <235799@nixpkgs.nixlore.dev>
-References: <235799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboot: add bootloader-related stuff only if they are available on host platform
+Date: Sun, 04 Jun 2023 12:02:09 +0000
+Message-ID: <235862.c1575541902@nixpkgs.nixlore.dev>
+In-Reply-To: <235862@nixpkgs.nixlore.dev>
+References: <235862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235799#issuecomment-1575539725
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235862#issuecomment-1575541902
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Why does netboot even need GRUB. What "other modules" require it? Can we just fix those?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2300
+I can take the time to figure it out, but I have no idea, maybe it was "default packages" for boot manipulations?
