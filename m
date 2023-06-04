@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] gnugrep: 3.7 -> 3.11
-Date: Sun, 04 Jun 2023 13:37:50 +0000
-Message-ID: <228714.c1575572771@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jun 2023 13:52:05 +0000
+Message-ID: <228714.c1575578058@nixpkgs.nixlore.dev>
 In-Reply-To: <228714@nixpkgs.nixlore.dev>
 References: <228714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1575572771
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1575578058
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How long did it take to run? I left mine going for hours, and it never finished.
+I don't know how to find that.  The log is easy to get, as [the URL](https://hydra.nixos.org/log/43n62clwhbgwxqsg9lijza0d8vajr76x-gnugrep-3.11.drv) doesn't change on retries, but I can't see how to find which job built it (and see the time and machine).
