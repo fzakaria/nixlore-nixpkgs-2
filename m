@@ -1,40 +1,39 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpvScripts.thumbfast: unstable-2023-05-12 -> unstable-2023-06-04, change license
-Date: Sun, 04 Jun 2023 11:31:08 +0000
-Message-ID: <235917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpvScripts.thumbfast: unstable-2023-05-12 -> unstable-2023-06-04
+Date: Sun, 04 Jun 2023 11:31:09 +0000
+Message-ID: <235917.patch.d72b1f6ad2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <235917@nixpkgs.nixlore.dev>
+References: <235917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235917/commits/d72b1f6ad2ce6a7eb43b31d183c427c7172eb5b0
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With https://github.com/po5/thumbfast/commit/6f1d92da25a7b807427f55f085e7ad4d60c4e0d7,  thumbfast is now licensed under the Mozilla Public License.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235917
-base-commit: 4ae814f720030aab86dfd6f4372a57da54da8427
+ pkgs/applications/video/mpv/scripts/thumbfast.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+index 7614cc171e8c..aff2170270f2 100644
+--- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
++++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   name = "mpv-thumbfast";
+-  version = "unstable-2023-05-12";
++  version = "unstable-2023-06-04";
+ 
+   src = fetchFromGitHub {
+     owner = "po5";
+     repo = "thumbfast";
+-    rev = "10e9f6133d4ea88e3e5d154969abfaee17173570";
+-    hash = "sha256-3fzkAR/itgheXQHTr30XPQR3NpYpIVeZfkcBxEoAnGg=";
++    rev = "6f1d92da25a7b807427f55f085e7ad4d60c4e0d7";
++    hash = "sha256-7CCxMPmZZRDIcWn+YbV4xzZFL80qZS5UFA25E+Y2P2Q=";
+   };
+ 
+   postPatch = ''
