@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.reqif: 0.0.27 -> 0.0.35
-Date: Sun, 04 Jun 2023 07:55:42 +0000
-Message-ID: <235896.patch.82707746d3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.reqif: add changelog to meta
+Date: Sun, 04 Jun 2023 07:55:43 +0000
+Message-ID: <235896.patch.7bb810431b6b@nixpkgs.nixlore.dev>
 In-Reply-To: <235896@nixpkgs.nixlore.dev>
 References: <235896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235896/commits/82707746d3accd1cc8cfe3e0861fe950939c49c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235896/commits/7bb810431b6b9d03f5415331c4024caa2693c4f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/reqif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/reqif/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/reqif/default.nix b/pkgs/development/python-modules/reqif/default.nix
-index 12357587b908..7688939863bb 100644
+index 7688939863bb..e0ba5610ebd5 100644
 --- a/pkgs/development/python-modules/reqif/default.nix
 +++ b/pkgs/development/python-modules/reqif/default.nix
-@@ -11,14 +11,14 @@
+@@ -7,6 +7,7 @@
+ , lxml
+ , jinja2
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "reqif";
--  version = "0.0.27";
-+  version = "0.0.35";
+@@ -14,6 +15,8 @@ buildPythonPackage rec {
+   version = "0.0.35";
    format = "pyproject";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchFromGitHub {
      owner = "strictdoc-project";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-K+su1fhXf/fzL+AI/me2imCNI9aWMcv9Qo1dDRNypso=";
-+    hash = "sha256-3yOLOflPqzJRv3qCQXFK3rIFftBq8FkYy7XhOfWH82Y=";
+@@ -49,6 +52,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for ReqIF format";
+     homepage = "https://github.com/strictdoc-project/reqif";
++    changelog = "https://github.com/strictdoc-project/reqif/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ yuu ];
    };
- 
-   postPatch = ''
