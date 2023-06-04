@@ -1,21 +1,22 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
-Date: Sun, 04 Jun 2023 10:08:39 +0000
-Message-ID: <232210.r1461088534@nixpkgs.nixlore.dev>
-In-Reply-To: <232210@nixpkgs.nixlore.dev>
-References: <232210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap.stage0-posix: support x86_64-linux
+Date: Sun, 04 Jun 2023 17:14:55 +0000
+Message-ID: <232329.rc1216925537@nixpkgs.nixlore.dev>
+In-Reply-To: <232329.patch.fd61c0eee06c@nixpkgs.nixlore.dev>
+References: <232329@nixpkgs.nixlore.dev> <232329.patch.fd61c0eee06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#pullrequestreview-1461088534
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232329#discussion_r1216925537
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+> @@ -222,7 +222,6 @@ let
+>      mkdir -p ''${out}/bin
+>  
+>      ${srcPost.bin}/bin/mes-m2 -e main ${srcPost.bin}/bin/mescc.scm -- \
+> -      --base-address 0x08048000 \
 
-Tested again, looks good.
-
-I still suggest backporting the PR since it fixes the security bug, and 1.15.0 and 1.15.1 have no breaking changes as far as I can see
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+In other places you switched this to `--base-address ${baseAddress}`, is it not required here?
