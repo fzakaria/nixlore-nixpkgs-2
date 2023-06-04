@@ -1,17 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-dock-hyprland: init at 0.1.2
-Date: Sun, 04 Jun 2023 14:03:19 +0000
-Message-ID: <235429.c1575581944@nixpkgs.nixlore.dev>
-In-Reply-To: <235429@nixpkgs.nixlore.dev>
-References: <235429@nixpkgs.nixlore.dev>
+Subject: Re: dropbox: No module named 'gi'
+Date: Sun, 04 Jun 2023 14:06:44 +0000
+Message-ID: <235345.c1575583143@nixpkgs.nixlore.dev>
+In-Reply-To: <235345@nixpkgs.nixlore.dev>
+References: <235345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235429#issuecomment-1575581944
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235345#issuecomment-1575583143
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works, except I get message for `neither 'nwg-drawer' nor 'wggrid' command found, and no other launcher specified; hiding the launcher button.`
-
-But I think I'll just install it separately. Thank you so much for this PR, I wanted to use this :)
+Removing this in favour of the version with syntax highlighting. Not sure why this went through as plain text...
