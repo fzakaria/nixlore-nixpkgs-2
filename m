@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.0.0 -> 1.0.1
-Date: Sun, 04 Jun 2023 04:23:59 +0000
-Message-ID: <235878.patch.eacc4e2d2433@nixpkgs.nixlore.dev>
-In-Reply-To: <235878@nixpkgs.nixlore.dev>
-References: <235878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacproxy: init at 2.0.5
+Date: Sun, 04 Jun 2023 04:27:29 +0000
+Message-ID: <235860.rc1216162016@nixpkgs.nixlore.dev>
+In-Reply-To: <235860.rc1216012590@nixpkgs.nixlore.dev>
+References: <235860@nixpkgs.nixlore.dev> <235860.rc1216012590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235878/commits/eacc4e2d243385517aca8fe8924a913c0ebf94c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235860#discussion_r1216162016
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/pacproxy/default.nix b/pkgs/tools/networking/pacproxy/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = "pacproxy";
+> +    rev = "v${version}";
+> +    hash = "sha256-oDSptPihrDIiTCgcP4t2J3vJBNGMViyPAAmBv4ynLNU=";
+> +  };
+> +
+> +  vendorHash = "sha256-0Go+xwzaT1qt+cJfcPkC8ft3eB/OZCvOi2Pnn/A/rtQ=";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index ea639874edd2..27691c748a9a 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-Y/eqkA23gzoCmsFeYqZsK52e6s8ElIdKavL4ay9Q0Zs=";
-+    hash = "sha256-iVN6LpikU+TP4P9ZJUVQR/ZNkRHjYLgdDA0aQeWMZfA=";
-   };
- 
--  cargoHash = "sha256-fr7HuMfuErYyPhAdwvj+HluW/K4mSHW/kKcdnWOW1i4=";
-+  cargoHash = "sha256-iX4cbZ0PV0/o42f1QKNlAkwHEif2fu+RvhdzH7tWOZE=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+I didn't find a changelog, but I saw other packages was using the release page, so I went ahead with that as well.
