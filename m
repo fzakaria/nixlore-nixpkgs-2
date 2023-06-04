@@ -1,71 +1,38 @@
-From: "happysalada" <raphael@megzari.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gluesql: init at 0.14.0
-Date: Sun, 04 Jun 2023 12:47:21 +0000
-Message-ID: <235927.patch.4795a09438f5@nixpkgs.nixlore.dev>
-In-Reply-To: <235927@nixpkgs.nixlore.dev>
-References: <235927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.protoc-gen-swagger: init at b572618d0aadcef63224bf85ebba05270b573a53
+Date: Sun, 04 Jun 2023 13:00:56 +0000
+Message-ID: <235928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235927/commits/4795a09438f55c1a25aaef02e83e39c49930e56d
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235928
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/gluesql/default.nix | 32 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/servers/sql/gluesql/default.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/sql/gluesql/default.nix b/pkgs/servers/sql/gluesql/default.nix
-new file mode 100644
-index 000000000000..1f48d19f7b8d
---- /dev/null
-+++ b/pkgs/servers/sql/gluesql/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, nix-update-script
-+}:
-+
-+let
-+  pname = "gluesql";
-+  version = "0.14.0";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "gluesql";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-z2fpyPJfyPtO13Ly7XRmMW3rp6G3jNLsMMFz83Wmr0E=";
-+  };
-+
-+  cargoHash = "sha256-xInwN/wZpHD3/vKcA+oYL9tmSD7P7/L8ZZOXZq0gkac=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "GlueSQL is quite sticky. It attaches to anywhere.";
-+    homepage = "https://github.com/gluesql/gluesql";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ happysalada ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad848496a9ca..a9e33f007037 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3493,6 +3493,8 @@ with pkgs;
- 
-   glaxnimate = libsForQt5.callPackage ../applications/video/glaxnimate { };
- 
-+  gluesql = callPackage ../servers/sql/gluesql { };
-+
-   gmid = callPackage ../servers/gemini/gmid { };
- 
-   gmni = callPackage ../applications/networking/browsers/gmni { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235928
+base-commit: cbbfccd31277c5689e985204921285857705d4cd
