@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 1.4.16 -> 1.4.19
-Date: Sun, 04 Jun 2023 20:20:19 +0000
-Message-ID: <235366.r1461353190@nixpkgs.nixlore.dev>
-In-Reply-To: <235366@nixpkgs.nixlore.dev>
-References: <235366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] isync: add optional support for XOAUTH2 authentication method
+Date: Sun, 04 Jun 2023 20:28:39 +0000
+Message-ID: <235400.c1575701184@nixpkgs.nixlore.dev>
+In-Reply-To: <235400@nixpkgs.nixlore.dev>
+References: <235400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235366#pullrequestreview-1461353190
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235400#issuecomment-1575701184
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+This should not be merged. At least not without backporting  #235959 too.
