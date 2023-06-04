@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mizani: 0.9.1 -> 0.9.2
-Date: Sun, 04 Jun 2023 10:04:34 +0000
-Message-ID: <235905.merged.1685873074@nixpkgs.nixlore.dev>
-In-Reply-To: <235905@nixpkgs.nixlore.dev>
-References: <235905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.python-nomad: 1.5.0 -> 2.0.0
+Date: Sun, 04 Jun 2023 10:05:49 +0000
+Message-ID: <235884.merged.1685873149@nixpkgs.nixlore.dev>
+In-Reply-To: <235884@nixpkgs.nixlore.dev>
+References: <235884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235884
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a351e6d12e0f05d75677ade70ff3e501a329c3f.
+Merged into master as 962cc00249dd42d748d9b9e7109521978aab8a48.
