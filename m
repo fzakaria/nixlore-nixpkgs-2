@@ -1,115 +1,40 @@
-From: "zendo" <linzway@qq.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thiefmd: 0.2.5 -> 0.2.7
-Date: Sun, 04 Jun 2023 04:55:56 +0000
-Message-ID: <235881.patch.984d7a10d19c@nixpkgs.nixlore.dev>
-In-Reply-To: <235881@nixpkgs.nixlore.dev>
-References: <235881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2023-06-01 -> 2023-06-03
+Date: Sun, 04 Jun 2023 05:15:46 +0000
+Message-ID: <235882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235881/commits/984d7a10d19c89bae91a2fc32cff2f0b4f656bed
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235882
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/thiefmd/default.nix | 69 ++++++++++++-------
- 1 file changed, 46 insertions(+), 23 deletions(-)
+###### Description of changes
+update to 2023-06-03
+commit tagged as 2023-06-03: https://gitlab.com/exploit-database/exploitdb/-/commit/5f38b443479a9d8af79f0937846e30d777719c1e
 
-diff --git a/pkgs/applications/editors/thiefmd/default.nix b/pkgs/applications/editors/thiefmd/default.nix
-index 7f265aefcd02..1b7b4a668b25 100644
---- a/pkgs/applications/editors/thiefmd/default.nix
-+++ b/pkgs/applications/editors/thiefmd/default.nix
-@@ -1,46 +1,69 @@
--{ lib, stdenv, fetchFromGitHub, wrapGAppsHook, cmake, desktop-file-utils, glib
--, meson, ninja, pkg-config, vala, clutter, discount, gtk3, gtksourceview4, gtkspell3
--, libarchive, libgee, libhandy, libsecret, link-grammar, webkitgtk }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, vala
-+, pkg-config
-+, wrapGAppsHook
-+, desktop-file-utils
-+, discount
-+, glib
-+, gtk3
-+, gtksourceview4
-+, gtkspell3
-+, json-glib
-+, libarchive
-+, libgee
-+, libhandy
-+, libsecret
-+, libxml2
-+, link-grammar
-+, webkitgtk_4_1
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "thiefmd";
--  version = "0.2.5-stability";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "kmwallio";
-     repo = "ThiefMD";
-     rev = "v${version}";
--    sha256 = "sha256-cUZ7NVGe4e9ZISo9gjWFuDNCyF3rsQtrDX+ureyqtwM=";
-+    hash = "sha256-noNfGFMeIyKhAgiovJDn91TLELAOQ4nD/5QlQfsKTII=";
-     fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [
--    cmake desktop-file-utils glib meson wrapGAppsHook
--    ninja pkg-config vala
-+    meson
-+    ninja
-+    vala
-+    pkg-config
-+    wrapGAppsHook
-+    desktop-file-utils
-   ];
- 
-   buildInputs = [
--    clutter discount gtk3 gtksourceview4 gtkspell3
--    libarchive libgee libhandy libsecret link-grammar
--    webkitgtk
-+    discount # libmarkdown
-+    glib
-+    gtk3
-+    gtksourceview4
-+    gtkspell3
-+    json-glib
-+    libarchive
-+    libgee
-+    libhandy
-+    libsecret
-+    libxml2
-+    link-grammar
-+    webkitgtk_4_1
-   ];
- 
--  dontUseCmakeConfigure = true;
--
--  postInstall = ''
--    mv $out/share/applications/com.github.kmwallio.thiefmd.desktop \
--      $out/share/applications/thiefmd.desktop
--    substituteInPlace $out/share/applications/thiefmd.desktop \
--      --replace 'Exec=com.github.kmwallio.' Exec=$out/bin/
--
--    makeWrapper $out/bin/com.github.kmwallio.thiefmd \
--      $out/bin/thiefmd \
--      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/"
--  '';
--
-   meta = with lib; {
-     description = "Markdown & Fountain editor that helps with organization and management";
-     homepage = "https://thiefmd.com";
-+    downloadPage = "https://github.com/kmwallio/ThiefMD";
-+    mainProgram = "com.github.kmwallio.thiefmd";
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ wolfangaukang ];
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235882
+base-commit: cb6775760b2ad5549a97e1fe14440ea528fa94ea
