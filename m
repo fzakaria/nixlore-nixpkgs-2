@@ -1,15 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmate: 2.3.0 -> 2.4.0
-Date: Sun, 04 Jun 2023 12:22:12 +0000
-Message-ID: <235880.merged.1685881332@nixpkgs.nixlore.dev>
-In-Reply-To: <235880@nixpkgs.nixlore.dev>
-References: <235880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.wagtail-localize: disable failing test
+Date: Sun, 04 Jun 2023 12:28:56 +0000
+Message-ID: <235919.c1575551098@nixpkgs.nixlore.dev>
+In-Reply-To: <235919@nixpkgs.nixlore.dev>
+References: <235919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235919#issuecomment-1575551098
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbbfccd31277c5689e985204921285857705d4cd.
+Result of `nixpkgs-review pr 235919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.wagtail
+- python310Packages.wagtail-factories
+- python310Packages.wagtail-localize
+- python311Packages.wagtail
+- python311Packages.wagtail-factories
+- python311Packages.wagtail-localize
