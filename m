@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Wed, 24 May 2023 11:46:25 +0000
-Message-ID: <149692.c1560969779@nixpkgs.nixlore.dev>
-In-Reply-To: <149692@nixpkgs.nixlore.dev>
-References: <149692@nixpkgs.nixlore.dev>
+Subject: Re: Polari does not work
+Date: Sun, 04 Jun 2023 21:46:50 +0000
+Message-ID: <149685.c1575745520@nixpkgs.nixlore.dev>
+In-Reply-To: <149685@nixpkgs.nixlore.dev>
+References: <149685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-1560969779
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149685#issuecomment-1575745520
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode The crash is not very consistent. It seemed reproducible for a single nixpkgs revision (if I recall correctly), but would come and go over time due to seemingly unrelated changes. So good news is only tentative…
+This still applies to current NixOS, FWIW. (Though.. Oh, I see Hackint got over their tantrum and restored their Matrix bridge? Then it’s not all that important probably.)
