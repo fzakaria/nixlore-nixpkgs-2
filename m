@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emscripten: 3.1.24 -> 3.1.39, binaryen: 112 -> 113
-Date: Sat, 03 Jun 2023 13:39:15 +0000
-Message-ID: <229718.c1574957668@nixpkgs.nixlore.dev>
-In-Reply-To: <229718@nixpkgs.nixlore.dev>
-References: <229718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts: 2.3.3 -> 3.0.0
+Date: Sun, 04 Jun 2023 08:58:38 +0000
+Message-ID: <229817.c1575477097@nixpkgs.nixlore.dev>
+In-Reply-To: <229817@nixpkgs.nixlore.dev>
+References: <229817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229718#issuecomment-1574957668
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229817#issuecomment-1575477097
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for catching, I guess I'd been working on local pulls and hadn't noticed a change. Updated #235624 accordingly.
+Could we maybe get a mention of this in the NixOS release notes? nerdfonts 3.0 includes two major breaking changes.
