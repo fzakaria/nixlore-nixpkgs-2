@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchMixDeps: sha256 -> hash
-Date: Sun, 04 Jun 2023 21:50:21 +0000
-Message-ID: <235733.c1575746478@nixpkgs.nixlore.dev>
-In-Reply-To: <235733@nixpkgs.nixlore.dev>
-References: <235733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.24.0 -> 1.25.0
+Date: Sun, 04 Jun 2023 22:13:30 +0000
+Message-ID: <235840.merged.1685916810@nixpkgs.nixlore.dev>
+In-Reply-To: <235840@nixpkgs.nixlore.dev>
+References: <235840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235733#issuecomment-1575746478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235840
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of right now the function should support both sha256 and hash
+Merged into master as a4416c8d4b76d754ec4431665124a79486c75299.
