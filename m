@@ -1,17 +1,31 @@
-From: "4JX" <4JX@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: compile schemas if present
-Date: Sun, 04 Jun 2023 17:13:35 +0000
-Message-ID: <235948.c1575643477@nixpkgs.nixlore.dev>
-In-Reply-To: <235948@nixpkgs.nixlore.dev>
-References: <235948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.elpaDevelPackages: init
+Date: Sun, 04 Jun 2023 17:15:54 +0000
+Message-ID: <235947.c1575644486@nixpkgs.nixlore.dev>
+In-Reply-To: <235947@nixpkgs.nixlore.dev>
+References: <235947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235948#issuecomment-1575643477
-X-GitHub-Login: 4JX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235947#issuecomment-1575644486
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built [723 packages](https://gist.github.com/4JX/4665fcf0746ab6b3d40fcc6bca9959ce) via `nixpkgs-review` but I feel like it shouldn't realistically break anything.
+FYI makes this new packages available in `emacsPackage` namespace:
 
-Might be worth a backport/release notes?
+```
+agitate 
+calibre
+face-shift
+firefox-javascript-repl
+package-fixes
+pq
+prefixed-core
+shell-quasiquote
+spacious-padding
+sql-smie
+tree-inspector
+ulisp-repl
+url-http-oaut
+```
