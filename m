@@ -1,27 +1,29 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacproxy: init at 2.0.5
-Date: Sun, 04 Jun 2023 04:27:29 +0000
-Message-ID: <235860.rc1216162016@nixpkgs.nixlore.dev>
-In-Reply-To: <235860.rc1216012590@nixpkgs.nixlore.dev>
-References: <235860@nixpkgs.nixlore.dev> <235860.rc1216012590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epilys-bb: init at unstable-2020-12-04
+Date: Sun, 04 Jun 2023 04:58:48 +0000
+Message-ID: <235799.rc1216192888@nixpkgs.nixlore.dev>
+In-Reply-To: <235799.rc1216013309@nixpkgs.nixlore.dev>
+References: <235799@nixpkgs.nixlore.dev> <235799.rc1216013309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235860#discussion_r1216162016
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235799#discussion_r1216192888
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pacproxy/default.nix b/pkgs/tools/networking/pacproxy/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/tools/system/epilys-bb/default.nix b/pkgs/tools/system/epilys-bb/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    repo = "pacproxy";
-> +    rev = "v${version}";
-> +    hash = "sha256-oDSptPihrDIiTCgcP4t2J3vJBNGMViyPAAmBv4ynLNU=";
-> +  };
-> +
-> +  vendorHash = "sha256-0Go+xwzaT1qt+cJfcPkC8ft3eB/OZCvOi2Pnn/A/rtQ=";
+> +  cargoHash = "sha256-lVxdTv5H0AGpLZFi1z5XNIjKbMYhp5k3ipw54YCw62s=";
 > +
 > +  meta = with lib; {
+> +    description = "clean simple fast process viewer";
+> +    homepage = "https://nessuent.xyz/bb.html";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ cafkafk ];
+> +  };
 
-I didn't find a changelog, but I saw other packages was using the release page, so I went ahead with that as well.
+Thanks for the thorough review! I went with the latter approach, since it doesn't look like it will be stabilized soon.
+
+I'm unsure if/how I should test that this works on `aarch64-linux`?
