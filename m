@@ -1,15 +1,24 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
-Date: Sun, 04 Jun 2023 05:41:06 +0000
-Message-ID: <231229.c1575405275@nixpkgs.nixlore.dev>
-In-Reply-To: <231229@nixpkgs.nixlore.dev>
-References: <231229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS tests: resolve aliases
+Date: Sun, 04 Jun 2023 09:19:54 +0000
+Message-ID: <231287.c1575484615@nixpkgs.nixlore.dev>
+In-Reply-To: <231287@nixpkgs.nixlore.dev>
+References: <231287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#issuecomment-1575405275
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231287#issuecomment-1575484615
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed!
+@ofborg test docker-tools
+@ofborg test iodine
+@ofborg test lvm2
+@ofborg test memcached
+@ofborg test pgjwt
+@ofborg test powerdns
+@ofborg test system-machinectl
+@ofborg test terminal-emulators
+@ofborg test wireguard
+@ofborg build gnome-console.tests
