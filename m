@@ -1,52 +1,48 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.snorkel: init at 0.9.9
-Date: Sun, 04 Jun 2023 17:58:13 +0000
-Message-ID: <235951.patch.892573d54438@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.cleanlab: init at 2.4.0
+Date: Sun, 04 Jun 2023 17:58:14 +0000
+Message-ID: <235951.patch.30b1c915cf36@nixpkgs.nixlore.dev>
 In-Reply-To: <235951@nixpkgs.nixlore.dev>
 References: <235951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235951/commits/892573d54438202befa75f36729d5fd30d1af188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235951/commits/30b1c915cf367494cb774a830aa1eac8a62b3549
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/snorkel/default.nix        | 69 +++++++++++++++++++
+ .../python-modules/cleanlab/default.nix       | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/snorkel/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cleanlab/default.nix
 
-diff --git a/pkgs/development/python-modules/snorkel/default.nix b/pkgs/development/python-modules/snorkel/default.nix
+diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
 new file mode 100644
-index 000000000000..6e918c2f9145
+index 000000000000..0ac79e306c17
 --- /dev/null
-+++ b/pkgs/development/python-modules/snorkel/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/cleanlab/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
-+, tensorboard
-+, scipy
-+, tqdm
 +, scikit-learn
-+, munkres
-+, networkx
-+, torch
++, termcolor
++, tqdm
 +, pandas
 +# test dependencies
-+, pytestCheckHook
-+, spacy
-+, pyspark
-+, dill
-+, dask
-+, spacy_models
++, tensorflow
++, torch
++, datasets
++, torchvision
++, keras
++, fasttext
 +}:
 +let
-+  pname = "snorkel";
-+  version = "0.9.9";
++  pname = "cleanlab";
++  version = "2.4.0";
 +in
 +buildPythonPackage {
 +  inherit pname version;
@@ -55,54 +51,52 @@ index 000000000000..6e918c2f9145
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "snorkel-team";
++    owner = "cleanlab";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-IDWYvblS0Q8ubuHzgIc7fU/gwpJ43Dd7VMWycMfAJxc=";
++    hash = "sha256-XFrjjBJA0OQEAspnQQiSIW4td0USJDXTp9C/91mobp8=";
 +  };
 +
++  # postPatch = ''
++  #   substituteInPlace pyproject.toml \
++  #     --replace '"rich <= 13.0.1"' '"rich"' \
++  #     --replace '"numpy < 1.24.0"' '"numpy"'
++  # '';
++
 +  propagatedBuildInputs = [
-+    tensorboard
-+    scipy
-+    tqdm
 +    scikit-learn
-+    munkres
-+    networkx
-+    torch
++    termcolor
++    tqdm
 +    pandas
 +  ];
 +
-+  # test fail because of some wrong path references
-+  # things like No such file or directory: '/nix/store/8r9x7xv9nfwmd36ca28a39xaharcjdzj-python3.10-pyspark-3.4.0/lib/python3.10/site-packages/pyspark/./bin/spark-submit'
-+  doCheck = false;
-+
 +  nativeCheckInputs = [
-+    pytestCheckHook
-+    spacy
-+    pyspark
-+    dill
-+    dask
-+    spacy_models.en_core_web_sm
-+  ] ++ dask.optional-dependencies.distributed;
++    tensorflow
++    torch
++    datasets
++    torchvision
++    keras
++    fasttext
++  ];
 +
 +  meta = with lib; {
-+    description = "A system for quickly generating training data with weak supervision";
-+    homepage = "https://github.com/snorkel-team/snorkel";
-+    changelog = "https://github.com/snorkel/snorkel/releases/tag/v${version}";
-+    license = licenses.asl20;
++    description = "The standard data-centric AI package for data quality and machine learning with messy, real-world data and labels.";
++    homepage = "https://github.com/cleanlab/cleanlab";
++    changelog = "https://github.com/cleanlab/cleanlab/releases/tag/v${version}";
++    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9168a8790c4..d384df4d4ced 100644
+index d384df4d4ced..81a862242506 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11367,6 +11367,8 @@ self: super: with self; {
+@@ -1861,6 +1861,8 @@ self: super: with self; {
  
-   snitun = callPackage ../development/python-modules/snitun { };
+   clean-fid = callPackage ../development/python-modules/clean-fid { };
  
-+  snorkel = callPackage ../development/python-modules/snorkel { };
++  cleanlab = callPackage ../development/python-modules/cleanlab { };
 +
-   snowballstemmer = callPackage ../development/python-modules/snowballstemmer { };
+   cleo = callPackage ../development/python-modules/cleo { };
  
-   snowflake-connector-python = callPackage ../development/python-modules/snowflake-connector-python { };
+   clevercsv = callPackage ../development/python-modules/clevercsv { };
