@@ -1,67 +1,52 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers: update a few changed GitHub usernames
-Date: Sun, 04 Jun 2023 12:20:54 +0000
-Message-ID: <235923.patch.3788de53f963@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: remove gordias
+Date: Sun, 04 Jun 2023 12:20:55 +0000
+Message-ID: <235923.patch.4bffe265372d@nixpkgs.nixlore.dev>
 In-Reply-To: <235923@nixpkgs.nixlore.dev>
 References: <235923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235923/commits/3788de53f963ee6f0c8815dd47e7eca2b72edc92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235923/commits/4bffe265372dc372bcb2f9540bacb9c3e6429ad4
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+as their GitHub account appears to be deleted
 ---
- maintainers/maintainer-list.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ maintainers/maintainer-list.nix | 9 ---------
+ pkgs/servers/alps/default.nix   | 2 +-
+ 2 files changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f4bc69215c93..d0eb9a6bebc7 100644
+index d0eb9a6bebc7..787525c1cd32 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -2943,7 +2943,7 @@
+@@ -5885,15 +5885,6 @@
+     githubId = 1621335;
+     name = "Andrew Trachenko";
    };
-   citadelcore = {
-     email = "alex@arctarus.co.uk";
--    github = "CitadelCore";
-+    github = "VertexA115";
-     githubId = 5567402;
-     name = "Alex Zero";
-     keys = [{
-@@ -5531,7 +5531,7 @@
+-  gordias = {
+-    name = "Gordias";
+-    email = "gordias@disroot.org";
+-    github = "gordiasdot";
+-    githubId = 94724133;
+-    keys = [{
+-      fingerprint = "C006 B8A0 0618 F3B6 E0E4  2ECD 5D47 2848 30FA A4FA";
+-    }];
+-  };
+   gotcha = {
+     email = "gotcha@bubblenet.be";
+     github = "gotcha";
+diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
+index 7815cedd8c86..e219d5a8c201 100644
+--- a/pkgs/servers/alps/default.nix
++++ b/pkgs/servers/alps/default.nix
+@@ -45,6 +45,6 @@ buildGoModule rec {
+     description = "A simple and extensible webmail.";
+     homepage = "https://git.sr.ht/~migadu/alps";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ gordias booklearner madonius hmenke ];
++    maintainers = with maintainers; [ booklearner madonius hmenke ];
    };
-   fuzen = {
-     email = "me@fuzen.cafe";
--    github = "Fuzen-py";
-+    github = "LovingMelody";
-     githubId = 17859309;
-     name = "Fuzen";
-   };
-@@ -6768,7 +6768,7 @@
-   };
-   ilya-kolpakov = {
-     email = "ilya.kolpakov@gmail.com";
--    github = "ilya-kolpakov";
-+    github = "1pakch";
-     githubId = 592849;
-     name = "Ilya Kolpakov";
-   };
-@@ -7170,7 +7170,7 @@
-   jayesh-bhoot = {
-     name = "Jayesh Bhoot";
-     email = "jb@jayeshbhoot.com";
--    github = "jayeshbhoot";
-+    github = "bhootjb";
-     githubId = 1915507;
-   };
-   jayman2000 = {
-@@ -7988,7 +7988,7 @@
-   };
-   juaningan = {
-     email = "juaningan@gmail.com";
--    github = "uningan";
-+    github = "oneingan";
-     githubId = 810075;
-     name = "Juan Rodal";
-   };
+ }
