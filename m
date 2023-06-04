@@ -1,41 +1,65 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] cups: Apply patch for CVE-2023-32324
-Date: Sun, 04 Jun 2023 13:44:31 +0000
-Message-ID: <235935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: Apply patch for CVE-2023-32324
+Date: Sun, 04 Jun 2023 13:44:32 +0000
+Message-ID: <235935.patch.76788e995cc8@nixpkgs.nixlore.dev>
+In-Reply-To: <235935@nixpkgs.nixlore.dev>
+References: <235935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235935/commits/76788e995cc883cbbde421f173f42a7537f13380
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2023-32324
+Resolves a heap buffer overflow in the log formatter, when the log level
+is set to DEBUG.
 
-Backport of  #235482
+https://www.openwall.com/lists/oss-security/2023/06/01/1
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2023-32324
+(originally cherry picked from commit
+742a54efe2ad6447384baded0d8cb5a29e5a84df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235935
-base-commit: 46ce7d95828781f5e552fa42cf8770b73d262ba9
+ pkgs/misc/cups/CVE-2023-32324.patch | 18 ++++++++++++++++++
+ pkgs/misc/cups/default.nix          |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/misc/cups/CVE-2023-32324.patch
+
+diff --git a/pkgs/misc/cups/CVE-2023-32324.patch b/pkgs/misc/cups/CVE-2023-32324.patch
+new file mode 100644
+index 000000000000..f299d10a9722
+--- /dev/null
++++ b/pkgs/misc/cups/CVE-2023-32324.patch
+@@ -0,0 +1,18 @@
++Upstream fd8bc2d32589d1fd91fe1c0521be2a7c0462109e omitting
++copyright-updating hunk so it applies to both versions we
++carry.
++
++diff --git a/cups/string.c b/cups/string.c
++index 0d4ed0f50..1dfc57436 100644
++--- a/cups/string.c
+++++ b/cups/string.c
++@@ -735,6 +735,9 @@ _cups_strlcpy(char       *dst,		/* O - Destination string */
++   size_t	srclen;			/* Length of source string */
++ 
++ 
+++  if (size == 0)
+++    return (0);
+++
++  /*
++   * Figure out how much room is needed...
++   */
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index c844dbffee40..abd05923c2d6 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -52,6 +52,8 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/OpenPrinting/cups/commit/411b6136f450a583ee08c3880fa09dbe837eb3f1.patch";
+       sha256 = "sha256-dVopmr34c9N5H2ZZz52rXVnHQBuDTNo8M40x9455+jQ=";
+     })
++  ] ++ [
++    ./CVE-2023-32324.patch
+   ];
+ 
+   postPatch = ''
