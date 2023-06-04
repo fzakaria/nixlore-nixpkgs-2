@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] public-inbox: 1.8.0 -> 1.9.0
-Date: Sun, 04 Jun 2023 13:09:29 +0000
-Message-ID: <207879.merged.1685884169@nixpkgs.nixlore.dev>
-In-Reply-To: <207879@nixpkgs.nixlore.dev>
-References: <207879@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jun 2023 21:45:17 +0000
+Message-ID: <207879.rc1217177585@nixpkgs.nixlore.dev>
+In-Reply-To: <207879.patch.cb935ee1b3b5@nixpkgs.nixlore.dev>
+References: <207879@nixpkgs.nixlore.dev> <207879.patch.cb935ee1b3b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207879
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207879#discussion_r1217177585
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6ed3b8f402893df91a8e21ce993520301c2f076.
+> diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
+> @@ -137,12 +149,14 @@ buildPerlPackage rec {
+> [...]
+> -          git
+> -          /* for InlineC */
+> -          gnumake
+> -          stdenv.cc.cc
+> -        ]}
+> +        wrapProgram $prog \
+> +            --set NIX_CFLAGS_COMPILE_${stdenv.cc.suffixSalt} -I${lib.getDev libxcrypt}/include \
+> +            --prefix PATH : ${lib.makeBinPath [
+
+Those should be intended with 2 spaces
