@@ -1,47 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] devbox: 0.5.2 -> 0.5.3
-Date: Sun, 04 Jun 2023 02:56:39 +0000
-Message-ID: <235873.patch.c4c240471602@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] devbox: 0.5.3 -> 0.5.4
+Date: Sun, 04 Jun 2023 02:56:40 +0000
+Message-ID: <235873.patch.962968afce31@nixpkgs.nixlore.dev>
 In-Reply-To: <235873@nixpkgs.nixlore.dev>
 References: <235873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235873/commits/c4c24047160217bb6a874b55e2ff4edeeaf6a000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235873/commits/962968afce31c094a24094434f01f45b9fd5878d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jetpack-io/devbox/compare/0.5.3...0.5.4
 ---
- pkgs/development/tools/devbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/devbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index 595ad5b5c27f..3d0dd73749de 100644
+index 3d0dd73749de..c4cf8e2354ca 100644
 --- a/pkgs/development/tools/devbox/default.nix
 +++ b/pkgs/development/tools/devbox/default.nix
 @@ -5,13 +5,13 @@
  }:
  buildGoModule rec {
    pname = "devbox";
--  version = "0.5.2";
-+  version = "0.5.3";
+-  version = "0.5.3";
++  version = "0.5.4";
  
    src = fetchFromGitHub {
      owner = "jetpack-io";
      repo = pname;
      rev = version;
--    hash = "sha256-fC/cUtuXTxjDv35gJXN7meq/uRFH3nsVULxmOJe8WwY=";
-+    hash = "sha256-D7Oqoc+AWUy+QThl9V3DzD5xcnMXMdB9aK4b3xcxVG8=";
+-    hash = "sha256-D7Oqoc+AWUy+QThl9V3DzD5xcnMXMdB9aK4b3xcxVG8=";
++    hash = "sha256-PcD7VNIB50AD1Ho3agM6DocDgAxrRWjPBpK1NDgE+IU=";
    };
  
    ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   # integration tests want file system access
-   doCheck = false;
- 
--  vendorHash = "sha256-Ct1hftgMYAF8DPdnYTB1QQYD0HGC4wifIbMX+TrgDdk=";
-+  vendorHash = "sha256-SkhV8xcj2Pdt/D650OANbMYaZ2VDkJqziW5Q/NT6Vmc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
