@@ -1,29 +1,22 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "DorZion" <DorZion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epilys-bb: init at unstable-2020-12-04
-Date: Sun, 04 Jun 2023 04:58:48 +0000
-Message-ID: <235799.rc1216192888@nixpkgs.nixlore.dev>
-In-Reply-To: <235799.rc1216013309@nixpkgs.nixlore.dev>
-References: <235799@nixpkgs.nixlore.dev> <235799.rc1216013309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: use cuda compatible libstdc++ when building with cuda support
+Date: Sun, 04 Jun 2023 05:25:45 +0000
+Message-ID: <235655.rc1216221447@nixpkgs.nixlore.dev>
+In-Reply-To: <235655.patch.6e9c733ab5c5@nixpkgs.nixlore.dev>
+References: <235655@nixpkgs.nixlore.dev> <235655.patch.6e9c733ab5c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235799#discussion_r1216192888
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235655#discussion_r1216221447
+X-GitHub-Login: DorZion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/epilys-bb/default.nix b/pkgs/tools/system/epilys-bb/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  cargoHash = "sha256-lVxdTv5H0AGpLZFi1z5XNIjKbMYhp5k3ipw54YCw62s=";
-> +
-> +  meta = with lib; {
-> +    description = "clean simple fast process viewer";
-> +    homepage = "https://nessuent.xyz/bb.html";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ cafkafk ];
-> +  };
+> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
+> @@ -41,8 +41,9 @@ let
+>      url = "https://raw.githubusercontent.com/LizardByte/Sunshine/6702802829869547708dfec98db5b8cbef39be89/cmake/FindFFMPEG.cmake";
+>      sha256 = "sha256:1hl3sffv1z8ghdql5y9flk41v74asvh23y6jmaypll84f1s6k1xa";
+>    };
+> +  stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
 
-Thanks for the thorough review! I went with the latter approach, since it doesn't look like it will be stabilized soon.
-
-I'm unsure if/how I should test that this works on `aarch64-linux`?
+Maybe rename to `fixedStdenv`?
