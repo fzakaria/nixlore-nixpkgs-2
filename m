@@ -1,20 +1,34 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-06-02
-Date: Sun, 04 Jun 2023 14:38:48 +0000
-Message-ID: <235556.c1575593717@nixpkgs.nixlore.dev>
-In-Reply-To: <235556@nixpkgs.nixlore.dev>
-References: <235556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
+Date: Sun, 04 Jun 2023 15:00:33 +0000
+Message-ID: <235798.rc1216782942@nixpkgs.nixlore.dev>
+In-Reply-To: <235798.rc1216047776@nixpkgs.nixlore.dev>
+References: <235798@nixpkgs.nixlore.dev> <235798.rc1216047776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235556#issuecomment-1575593717
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1216782942
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - [ ] `python3Packages.apsw` fails tests, probably after sqlite update (all python versions, all platforms)
->   example log: https://hydra.nixos.org/build/222675808/nixlog/3/tail
->   /cc maintainer @gador
->   Report says that a couple hundred builds depend on this.
+> diff --git a/pkgs/development/python-modules/fugashi/default.nix b/pkgs/development/python-modules/fugashi/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +  propagatedBuildInputs = [ cython ];
+> +
+> +  nativeBuildInputs = [ mecab setuptools-scm ];
+> +
 
-Hi, yes I already have a PR ready #233027
+I can import this manually, so it seems that the directory where the test runs is the problem.
+Please add
+```nix
+preCheck = ''
+  cd fugashi
+'';
+```
+However, this library needs to package [unidic](https://github.com/polm/unidic-py) in order to actually work.
