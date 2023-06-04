@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yor: init at 0.1.177
-Date: Sun, 04 Jun 2023 22:30:19 +0000
-Message-ID: <233612.merged.1685917819@nixpkgs.nixlore.dev>
-In-Reply-To: <233612@nixpkgs.nixlore.dev>
-References: <233612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixosTests: fix tests that relies on an empty rootfs using a bootloader
+Date: Sun, 04 Jun 2023 22:34:11 +0000
+Message-ID: <234030.c1575758123@nixpkgs.nixlore.dev>
+In-Reply-To: <234030@nixpkgs.nixlore.dev>
+References: <234030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030#issuecomment-1575758123
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f74befad2d7f1e3592da010abfd176e1655ed531.
+These tests also need this fix:
+- `nixos/tests/luks.nix`
+- `nixos/tests/lvm2/systemd-stage-1.nix`
