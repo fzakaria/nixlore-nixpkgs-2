@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nestedtext: 3.5 -> 3.6
-Date: Sun, 04 Jun 2023 08:52:27 +0000
-Message-ID: <235845.merged.1685868747@nixpkgs.nixlore.dev>
-In-Reply-To: <235845@nixpkgs.nixlore.dev>
-References: <235845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboot: add bootloader-related stuff only if they are available on host platform
+Date: Sun, 04 Jun 2023 08:55:10 +0000
+Message-ID: <235862.c1575475786@nixpkgs.nixlore.dev>
+In-Reply-To: <235862@nixpkgs.nixlore.dev>
+References: <235862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235845
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235862#issuecomment-1575475786
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92ae69ab72a5269d63c6f068bc084c3771e33612.
+Why does netboot even need GRUB.  What "other modules" require it?  Can we just fix those?
