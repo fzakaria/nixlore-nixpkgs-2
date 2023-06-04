@@ -1,29 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waycorner: init at 0.2.1
-Date: Sun, 04 Jun 2023 13:10:21 +0000
-Message-ID: <235893.rc1216685266@nixpkgs.nixlore.dev>
-In-Reply-To: <235893.patch.5dfcee77945a@nixpkgs.nixlore.dev>
-References: <235893@nixpkgs.nixlore.dev> <235893.patch.5dfcee77945a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: init at 0.6.1
+Date: Sun, 04 Jun 2023 13:12:27 +0000
+Message-ID: <235929.c1575565261@nixpkgs.nixlore.dev>
+In-Reply-To: <235929@nixpkgs.nixlore.dev>
+References: <235929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235893#discussion_r1216685266
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235929#issuecomment-1575565261
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waycorner/default.nix b/pkgs/applications/misc/waycorner/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    makeWrapper
-> +  ];
-> +  postFixup = ''
-> +    # the program looks for libwayland-client.so at runtime
-> +    wrapProgram $out/bin/waycorner \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [wayland]}
+Result of `nixpkgs-review pr 235929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ wayland ]}
-```
+  1 package failed to build:
+
+- quickwit
