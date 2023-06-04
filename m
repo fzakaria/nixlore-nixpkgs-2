@@ -1,27 +1,15 @@
-From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
+From: "joelkoen" <joelkoen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: hooks support
-Date: Sat, 03 Jun 2023 14:17:41 +0000
-Message-ID: <232250.rc1215559820@nixpkgs.nixlore.dev>
-In-Reply-To: <232250.rc1199165055@nixpkgs.nixlore.dev>
-References: <232250@nixpkgs.nixlore.dev> <232250.rc1199165055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
+Date: Sun, 04 Jun 2023 00:46:08 +0000
+Message-ID: <232210.c1575294941@nixpkgs.nixlore.dev>
+In-Reply-To: <232210@nixpkgs.nixlore.dev>
+References: <232210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232250#discussion_r1215559820
-X-GitHub-Login: YBeaugnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#issuecomment-1575294941
+X-GitHub-Login: joelkoen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -335,6 +397,15 @@ in
-> [...]
->            ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
->          '')}
-> +
-> +        # Symlink hooks to /var/lib/libvirt
-> +        ${concatStringsSep "\n" (map (driver:
-> +          ''
-> +          mkdir -p /var/lib/${dirName}/hooks/${driver}.d
-> +          rm -rf /var/lib/${dirName}/hooks/${driver}.d/*
-
-Marking this as resolved :)
+v1.15.1 was just released
