@@ -1,40 +1,43 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shopware-cli: 0.1.74 -> 0.1.78
-Date: Sun, 04 Jun 2023 20:26:46 +0000
-Message-ID: <235969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shopware-cli: 0.1.74 -> 0.1.78
+Date: Sun, 04 Jun 2023 20:26:47 +0000
+Message-ID: <235969.patch.004976464fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <235969@nixpkgs.nixlore.dev>
+References: <235969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235969/commits/004976464fe9baeac38331d9ea21d7aacb33c988
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235969
-base-commit: 6ad2ed2adad82733f97df5c912c1cf3b46687047
+ pkgs/tools/misc/shopware-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/shopware-cli/default.nix b/pkgs/tools/misc/shopware-cli/default.nix
+index c06eb925b6f8..e30ea8e5526e 100644
+--- a/pkgs/tools/misc/shopware-cli/default.nix
++++ b/pkgs/tools/misc/shopware-cli/default.nix
+@@ -8,17 +8,17 @@
+ 
+ buildGoModule rec {
+   pname = "shopware-cli";
+-  version = "0.1.74";
++  version = "0.1.78";
+   src = fetchFromGitHub {
+     repo = "shopware-cli";
+     owner = "FriendsOfShopware";
+     rev = version;
+-    hash = "sha256-2gqmHSQ8ODXKZPD8PUEwazitASDJUxhaeY2ETT7W/G0=";
++    hash = "sha256-IJOT4hnh/ufF8x9EXAJ6TaXVD3qoyv+NqDXqH9XB9C4=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+-  vendorHash = "sha256-AdyT44dh8xNE7CBiInBntz+KnyjrTqDPwnssNNDL/y4=";
++  vendorHash = "sha256-MoqLxEPxApxMyGKGiPfdehdmKacpwL0BqRP7rEC0TdY=";
+ 
+   postInstall = ''
+     export HOME="$(mktemp -d)"
