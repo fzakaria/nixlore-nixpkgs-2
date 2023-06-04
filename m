@@ -1,15 +1,32 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeTextFile: revert workaround for `executable = null`
-Date: Sun, 04 Jun 2023 17:02:55 +0000
-Message-ID: <235204.merged.1685898175@nixpkgs.nixlore.dev>
-In-Reply-To: <235204@nixpkgs.nixlore.dev>
-References: <235204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: add optional support for XOAUTH2 authentication method
+Date: Sun, 04 Jun 2023 17:18:44 +0000
+Message-ID: <235148.c1575645213@nixpkgs.nixlore.dev>
+In-Reply-To: <235148@nixpkgs.nixlore.dev>
+References: <235148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235204
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235148#issuecomment-1575645213
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df34ed41854025f47f8870f044dfeef8661ee194.
+Hi.
+
+I tried using
+```
+AuthMechs PLAIN
+```
+in my `.mbsyncrc`, but then `mbsync` complains:
+```
+IMAP error: selected SASL mechanism(s) not available;
+   selected: PLAIN
+   available: EXTERNAL XOAUTH2
+```
+
+I think this is because this PR overwrites the SASL lib dir, which only provides XOAUTH2. Could that be?
+
+Further, I realized the XOAUTH2 is obsolete: See http://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml.
+
+At the moment, I need to use the override to be able to use `mbsync`. I would think this also affects others.
