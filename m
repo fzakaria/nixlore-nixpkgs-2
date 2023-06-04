@@ -1,17 +1,27 @@
-From: "BeneSim" <BeneSim@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] photoprism: 221118-e58fee0fb -> 230603-378d4746a
-Date: Sun, 04 Jun 2023 17:14:03 +0000
-Message-ID: <230373.c1575643652@nixpkgs.nixlore.dev>
-In-Reply-To: <230373@nixpkgs.nixlore.dev>
-References: <230373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
+Date: Sun, 04 Jun 2023 21:16:24 +0000
+Message-ID: <230380.rc1217150701@nixpkgs.nixlore.dev>
+In-Reply-To: <230380.rc1215629848@nixpkgs.nixlore.dev>
+References: <230380@nixpkgs.nixlore.dev> <230380.rc1215629848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230373#issuecomment-1575643652
-X-GitHub-Login: BeneSim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#discussion_r1217150701
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any blockages for this PR? Also, great job and thank you for your time!
+> diff --git a/nixos/tests/zwave-js.nix b/nixos/tests/zwave-js.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  testScript = ''
+> +    start_all()
+> +
+> +    machine.wait_for_unit("zwave-js.service")
+> +    machine.wait_for_open_port(3000)
 
-Not from my point of view. I'm wondering if I can do something as the package maintainer to speed up the merge process ?
+Yep, done
