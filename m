@@ -1,69 +1,44 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTest: provide a test for lib.extend in nixosTests & runNixOSTest
-Date: Sun, 04 Jun 2023 02:57:24 +0000
-Message-ID: <235874.patch.933851135002@nixpkgs.nixlore.dev>
-In-Reply-To: <235874@nixpkgs.nixlore.dev>
-References: <235874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mindustry-server: enable on aarch64-linux
+Date: Sun, 04 Jun 2023 04:51:08 +0000
+Message-ID: <235879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874/commits/933851135002dcc5564ac51263b5e24a5bb14ecc
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235879
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/nixos-test-driver/lib-extend.nix | 31 ++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 nixos/tests/nixos-test-driver/lib-extend.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1b90b3e13807..02bef2039075 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -87,6 +87,7 @@ in {
-   # Testing the test driver
-   nixos-test-driver = {
-     extra-python-packages = handleTest ./nixos-test-driver/extra-python-packages.nix {};
-+    lib-extend = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./nixos-test-driver/lib-extend.nix {};
-     node-name = runTest ./nixos-test-driver/node-name.nix;
-   };
- 
-diff --git a/nixos/tests/nixos-test-driver/lib-extend.nix b/nixos/tests/nixos-test-driver/lib-extend.nix
-new file mode 100644
-index 000000000000..4fb7cf494aed
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/lib-extend.nix
-@@ -0,0 +1,31 @@
-+{ pkgs, ... }:
-+
-+let
-+  patchedPkgs = pkgs.extend (new: old: {
-+    lib = old.lib.extend (self: super: {
-+      sorry_dave = "sorry dave";
-+    });
-+  });
-+
-+  testBody = {
-+    name = "demo lib overlay";
-+
-+    nodes = {
-+      machine = { lib, ... }: {
-+        environment.etc."got-lib-overlay".text = lib.sorry_dave;
-+      };
-+    };
-+
-+    # We don't need to run an actual test. Instead we build the `machine` configuration
-+    # and call it a day, because that already proves that `lib` is wired up correctly.
-+    # See the attrset returned at the bottom of this file.
-+    testScript = "";
-+  };
-+
-+  inherit (patchedPkgs.testers) nixosTest runNixOSTest;
-+  evaluationNixosTest = nixosTest testBody;
-+  evaluationRunNixOSTest = runNixOSTest testBody;
-+in {
-+  nixosTest = evaluationNixosTest.driver.nodes.machine.system.build.toplevel;
-+  runNixOSTest = evaluationRunNixOSTest.driver.nodes.machine.system.build.toplevel;
-+}
+Per https://github.com/MindustryGame/wiki/blame/fcf0036e94be8095c85b8647002443ea74735845/docs/faq.md#L46-L50 , mindustry-server runs on aarch64-linux.
+
+This PR conditionally enables mindustry for aarch64-linux when only `enableServer` is true.
+
+I tested this by running a mindustry-server on my aarch64 server, and joining that game.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235879
+base-commit: 3233d82674aca208d8cdf924967dbacc6a44ed7c
