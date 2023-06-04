@@ -1,31 +1,32 @@
 From: "LoveIsGrief" <loveisgrief@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] addOpenGLRunpath: add description
-Date: Sun, 04 Jun 2023 15:17:47 +0000
-Message-ID: <235941.patch.23937d720af1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zkfuse: Add description
+Date: Sun, 04 Jun 2023 15:17:48 +0000
+Message-ID: <235941.patch.e061b7cf31bc@nixpkgs.nixlore.dev>
 In-Reply-To: <235941@nixpkgs.nixlore.dev>
 References: <235941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235941/commits/23937d720af1ba81d3144180933a5896725ecfa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235941/commits/e061b7cf31bc00f0daed1be870cefbfbf064cfa8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Couldn't find a homepage for it as it seems to be within the sourcetree of zookeeper
 ---
- pkgs/build-support/add-opengl-runpath/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/filesystems/zkfuse/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/add-opengl-runpath/default.nix b/pkgs/build-support/add-opengl-runpath/default.nix
-index 5cab0937e074..569d92fc5fe1 100644
---- a/pkgs/build-support/add-opengl-runpath/default.nix
-+++ b/pkgs/build-support/add-opengl-runpath/default.nix
-@@ -9,4 +9,8 @@ stdenv.mkDerivation {
-     mkdir -p $out/nix-support
-     substituteAll ${./setup-hook.sh} $out/nix-support/setup-hook
+diff --git a/pkgs/tools/filesystems/zkfuse/default.nix b/pkgs/tools/filesystems/zkfuse/default.nix
+index c58dbff9ac73..cf65c818d110 100644
+--- a/pkgs/tools/filesystems/zkfuse/default.nix
++++ b/pkgs/tools/filesystems/zkfuse/default.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
    '';
-+
-+  meta = {
-+    description = "Build support script to set RUNPATH so that driver libraries in /run/opengl-driver(-32)/lib can be found";
-+  }
- }
+ 
+   meta = with lib; {
++    description = "ZooKeeper FUSE (File System in Userspace)";
++    homepage = "https://zookeeper.apache.org";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ cstrahan ztzg ];
+     license = licenses.asl20;
