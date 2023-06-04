@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waycorner: init at 0.2.1
-Date: Sun, 04 Jun 2023 08:00:36 +0000
-Message-ID: <235893.rc1216363157@nixpkgs.nixlore.dev>
-In-Reply-To: <235893.patch.5dfcee77945a@nixpkgs.nixlore.dev>
-References: <235893@nixpkgs.nixlore.dev> <235893.patch.5dfcee77945a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dae: 0.1.9patch1 -> 0.1.10
+Date: Sun, 04 Jun 2023 08:00:41 +0000
+Message-ID: <235890.merged.1685865641@nixpkgs.nixlore.dev>
+In-Reply-To: <235890@nixpkgs.nixlore.dev>
+References: <235890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235893#discussion_r1216363157
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235890
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waycorner/default.nix b/pkgs/applications/misc/waycorner/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-xvmvtn6dMqt8kUwvn5d5Nl1V84kz1eWa9BSIN/ONkSQ=";
-> +  };
-> +  cargoSha256 = "sha256-Dl+GhJywWhaC4QMS70klazPsFipGVRW+6jrXH2XsEAI=";
-> +  buildInputs = [
-> +    rustc
-> +    cargo
-
-It seems that we don't need these dependencies since this derivation uses `buildRustPackage`.
+Merged into master as 7285c1973d91dc4764efc2dfea077d8df0943475.
