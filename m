@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [Backport staging-23.05] gst_all_1.*,python3Packages.gst-python: 1.22.2 -> 1.22.3
-Date: Sun, 04 Jun 2023 19:12:10 +0000
-Message-ID: <233606.merged.1685905930@nixpkgs.nixlore.dev>
-In-Reply-To: <233606@nixpkgs.nixlore.dev>
-References: <233606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yor: init at 0.1.177
+Date: Sun, 04 Jun 2023 22:30:19 +0000
+Message-ID: <233612.merged.1685917819@nixpkgs.nixlore.dev>
+In-Reply-To: <233612@nixpkgs.nixlore.dev>
+References: <233612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233606
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233612
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as baa30e5e3179fd7204f31f31064cd958f6a387f5.
+Merged into master as f74befad2d7f1e3592da010abfd176e1655ed531.
