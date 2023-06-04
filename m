@@ -1,12 +1,12 @@
 From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTest: adds support for lib.extend
-Date: Sun, 04 Jun 2023 02:57:22 +0000
-Message-ID: <235874.patch.18c734d7f2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] runNixOSTest: adds support for lib.extend
+Date: Sun, 04 Jun 2023 02:57:23 +0000
+Message-ID: <235874.patch.562f879cd173@nixpkgs.nixlore.dev>
 In-Reply-To: <235874@nixpkgs.nixlore.dev>
 References: <235874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874/commits/18c734d7f2ca4e86730808b8b4900363cb705ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874/commits/562f879cd173525076b79fc9b04de77004ad37c8
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +28,7 @@ let
     ];
   };
 in
-pkgs.testers.nixosTest {
+pkgs.testers.runNixOSTest {
   name = "demo lib overlay";
 
   nodes = {
@@ -45,18 +45,21 @@ pkgs.testers.nixosTest {
 }
 ```
 ---
- nixos/lib/testing/nodes.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/testers/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index 6e439fd814db..f58759b4cdba 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -16,6 +16,7 @@ let
- 
-   baseOS =
-     import ../eval-config.nix {
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index 190ce72d0e63..d380dc6f30e1 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -97,7 +97,9 @@
+   # See doc/builders/testers.chapter.md or
+   # https://nixos.org/manual/nixpkgs/unstable/#tester-runNixOSTest
+   runNixOSTest =
+-    let nixos = import ../../../nixos/lib {};
++    let nixos = import ../../../nixos/lib {
 +      inherit lib;
-       system = null; # use modularly defined system
-       inherit (config.node) specialArgs;
-       modules = [ config.defaults ];
++    };
+     in testModule:
+         nixos.runTest {
+           _file = "pkgs.runNixOSTest implementation";
