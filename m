@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Sun, 04 Jun 2023 10:38:54 +0000
-Message-ID: <234859.c1575512058@nixpkgs.nixlore.dev>
-In-Reply-To: <234859@nixpkgs.nixlore.dev>
-References: <234859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] R,rPackages: R 4.2.3 -> 4.3.0
+Date: Sun, 04 Jun 2023 11:23:51 +0000
+Message-ID: <234958.merged.1685877831@nixpkgs.nixlore.dev>
+In-Reply-To: <234958@nixpkgs.nixlore.dev>
+References: <234958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#issuecomment-1575512058
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234958
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode, not macrocheck, `machocheck`.
+Merged into master as 4ae814f720030aab86dfd6f4372a57da54da8427.
