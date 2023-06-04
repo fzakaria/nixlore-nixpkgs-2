@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.google-cloud-bigquery: 3.10.0 -> 3.11.0, python311Packages.google-cloud-bigquery-storage: 2.19.1 -> 2.20.0
-Date: Sun, 04 Jun 2023 08:24:18 +0000
-Message-ID: <235792.merged.1685867058@nixpkgs.nixlore.dev>
-In-Reply-To: <235792@nixpkgs.nixlore.dev>
-References: <235792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-vision: 3.4.1 -> 3.4.2
+Date: Sun, 04 Jun 2023 08:24:29 +0000
+Message-ID: <235789.merged.1685867069@nixpkgs.nixlore.dev>
+In-Reply-To: <235789@nixpkgs.nixlore.dev>
+References: <235789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235789
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6d156304f1f02a41e2676bfecfd5a5c991e8b52.
+Merged into master as f1f197bcb3afd38ee6dd455c772a94496bddcb95.
