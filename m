@@ -1,13 +1,13 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
-Date: Sun, 04 Jun 2023 16:10:06 +0000
-Message-ID: <235798.rc1216860143@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jun 2023 16:34:17 +0000
+Message-ID: <235798.rc1216884339@nixpkgs.nixlore.dev>
 In-Reply-To: <235798.rc1216047776@nixpkgs.nixlore.dev>
 References: <235798@nixpkgs.nixlore.dev> <235798.rc1216047776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1216860143
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1216884339
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ mecab setuptools-scm ];
 > +
 
-Thanks for the tip !
-`fugashi` is now successfully imported, though as you said another package is needed.
+I’m Japanese, so I’m familiar with these kinds of errors.
+We need to add `unidic` to `nativeCheckInputs` too.
 
-I tried to package [`unidic`](https://github.com/polm/unidic-py), but it did not work.
+> Note this will take up 770MB on disk after install. If you want a small package, try [unidic-lite](https://github.com/polm/unidic-lite).
+https://github.com/polm/unidic-py#unidic-py
 
-I also tried to package [`ipadic`](https://github.com/polm/ipadic-py), and now some tests are passing !
-Most other tests result in a :
-```
-UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 0-1: unexpected end of data
-```
+
+(It might be better to use `unidic-lite` here.)
