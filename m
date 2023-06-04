@@ -1,67 +1,38 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] stdenv/setup.sh: deal with Nix < 2.4 structured attrs
-Date: Sun, 04 Jun 2023 19:42:58 +0000
-Message-ID: <235957.patch.ea67e699f24a@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.flask: 2.2.3 -> 2.2.5
+Date: Sun, 04 Jun 2023 19:42:59 +0000
+Message-ID: <235957.patch.91be10dff271@nixpkgs.nixlore.dev>
 In-Reply-To: <235957@nixpkgs.nixlore.dev>
 References: <235957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/ea67e699f24a4f1dbbd382dced71f57198c5d672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/91be10dff271518a9f792a984477b3988c37ec17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix does not (as far it is documented) guarantee that NIX_ATTRS_*_FILE
-is set, the only [documented] guarantee seems to be:
-
-> […] made available to the builder via the file .attrs.json in the
-> builder’s temporary directory.
-
-This guarantee is of course affected by https://github.com/NixOS/nix/issues/6736,
-so it seems to be prudent to fall back to the Nix 2.3 style ATTRS_*_FILE
-env vars before defaulting to the expected location in case neither is
-available.
-
-See also:
-
-- https://github.com/NixOS/nixpkgs/pull/214937#discussion_r1178101895
-- https://github.com/nixos/nixpkgs/commit/afef6588e250
-
-[documented]: https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-structuredAttrs
-
-(cherry picked from commit 1a29857b8a93f5259f0c2e919becc0bf9db24f85)
+(cherry picked from commit f2d0addab63d04e210ec82d25e3de11fa37d07db)
 ---
- pkgs/stdenv/generic/setup.sh | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/flask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 734abb890c24..d3009ae572a2 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -29,13 +29,23 @@ if [ -n "$__structuredAttrs" ]; then
-         export "$outputName=${outputs[$outputName]}"
-     done
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index 03b1873edc5f..4bcb02880671 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -19,12 +19,12 @@
  
-+    # Before Nix 2.4, $NIX_ATTRS_*_FILE was named differently:
-+    # https://github.com/NixOS/nix/commit/27ce722
-+    if [[ -n "${ATTRS_JSON_FILE:-}" ]]; then
-+        export NIX_ATTRS_JSON_FILE="$ATTRS_JSON_FILE"
-+    fi
-+
-+    if [[ -n "${ATTRS_SH_FILE:-}" ]]; then
-+        export NIX_ATTRS_SH_FILE="$ATTRS_SH_FILE"
-+    fi
-+
-     # $NIX_ATTRS_JSON_FILE pointed to the wrong location in sandbox
-     # https://github.com/NixOS/nix/issues/6736; please keep around until the
-     # fix reaches *every patch version* that's >= lib/minver.nix
--    if ! [[ -e "$NIX_ATTRS_JSON_FILE" ]]; then
-+    if ! [[ -e "${NIX_ATTRS_JSON_FILE:-}" ]]; then
-         export NIX_ATTRS_JSON_FILE="$NIX_BUILD_TOP/.attrs.json"
-     fi
--    if ! [[ -e "$NIX_ATTRS_SH_FILE" ]]; then
-+    if ! [[ -e "${NIX_ATTRS_SH_FILE:-}" ]]; then
-         export NIX_ATTRS_SH_FILE="$NIX_BUILD_TOP/.attrs.sh"
-     fi
- else
+ buildPythonPackage rec {
+   pname = "flask";
+-  version = "2.2.3";
++  version = "2.2.5";
+ 
+   src = fetchPypi {
+     pname = "Flask";
+     inherit version;
+-    hash = "sha256-frNzmEvxx3ACP86dsWTtDDNTzQtT8TD0aT2gynVqLm0=";
++    hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
+   };
+ 
+   propagatedBuildInputs = [
