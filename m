@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-cmt-cat: 4.5.0 -> 4.6.0
-Date: Sun, 04 Jun 2023 01:00:28 +0000
-Message-ID: <235869.patch.513dc55db61f@nixpkgs.nixlore.dev>
-In-Reply-To: <235869@nixpkgs.nixlore.dev>
-References: <235869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.7.2 -> 3.7.4
+Date: Sun, 04 Jun 2023 01:03:51 +0000
+Message-ID: <235870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235869/commits/513dc55db61fe9c8a15f862d640b2d3ed724318d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235870
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/intel-cmt-cat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.7.2...v3.7.4
 
-diff --git a/pkgs/os-specific/linux/intel-cmt-cat/default.nix b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-index 16cb022eb6f2..e110d201a2db 100644
---- a/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-+++ b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "4.5.0";
-+  version = "4.6.0";
-   pname = "intel-cmt-cat";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "intel-cmt-cat";
-     rev = "v${version}";
--    sha256 = "sha256-gjJtwEDvPW0JDwlIUXSmv1wm4TknKsE/BLKHiqIgjho=";
-+    sha256 = "sha256-Bw/WY30ytvwBo+OZ27WG2aY3YN9xczdjs4jcHR/Tv/w=";
-   };
- 
-   enableParallelBuilding = true;
+Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.7.4
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235870
+base-commit: 00fa9b899a765db64dd0ae4f0d5649e4aa9cee37
