@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] nixos/gitlab: Fix config reference for registry
-Date: Sun, 04 Jun 2023 00:33:45 +0000
-Message-ID: <235866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Fix config reference for registry
+Date: Sun, 04 Jun 2023 00:33:46 +0000
+Message-ID: <235639.c1575288766@nixpkgs.nixlore.dev>
+In-Reply-To: <235639@nixpkgs.nixlore.dev>
+References: <235639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235639#issuecomment-1575288766
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #235639.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/235866
-base-commit: 3d0dff36a7ed8e4eedbc8a8834808b216e9faf02
+Successfully created backport PR for `release-23.05`:
+- #235866
