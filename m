@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rye: unstable-2023-04-23 -> 0.6.0
-Date: Sun, 04 Jun 2023 08:18:21 +0000
-Message-ID: <235615.rc1216382573@nixpkgs.nixlore.dev>
-In-Reply-To: <235615.patch.78c229b1a694@nixpkgs.nixlore.dev>
-References: <235615@nixpkgs.nixlore.dev> <235615.patch.78c229b1a694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-compute: 29.1.0 -> 30.0.0
+Date: Sun, 04 Jun 2023 08:23:38 +0000
+Message-ID: <235808.r1461034299@nixpkgs.nixlore.dev>
+In-Reply-To: <235808@nixpkgs.nixlore.dev>
+References: <235808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235615#discussion_r1216382573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235808#pullrequestreview-1461034299
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/Cargo.lock b/pkgs/development/tools/rye/Cargo.lock
+Approved.
 
-Take the `Cargo.lock` from `0.6.0`
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
