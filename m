@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackfire: 2.15.0 -> 2.16.1
-Date: Sun, 04 Jun 2023 19:55:38 +0000
-Message-ID: <235723.merged.1685908538@nixpkgs.nixlore.dev>
-In-Reply-To: <235723@nixpkgs.nixlore.dev>
-References: <235723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 2023.4.0 -> 2023.5.0
+Date: Sun, 04 Jun 2023 20:04:53 +0000
+Message-ID: <235756.rc1217071850@nixpkgs.nixlore.dev>
+In-Reply-To: <235756.rc1215562424@nixpkgs.nixlore.dev>
+References: <235756@nixpkgs.nixlore.dev> <235756.rc1215562424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235723
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235756#discussion_r1217071850
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4b3593e24feef8339c811bf34371238716b0ab6.
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -27,29 +27,23 @@ let
+> [...]
+>  
+> -    patches = [
+> -      # Bump electron to 24 and node to 18
+> -      (fetchpatch {
+> -        url = "https://github.com/bitwarden/clients/pull/5205.patch";
+> -        hash = "sha256-sKSrh8RHXtxGczyZScjTeiGZgTZCQ7f45ULj/j9cp6M=";
+> -      })
+> -    ];
+
+Could get rid of the whole `applyPatches` layer too, right?
