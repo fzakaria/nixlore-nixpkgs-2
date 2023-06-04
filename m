@@ -1,43 +1,29 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 24.1.0 -> 24.1.1
-Date: Sun, 04 Jun 2023 16:01:27 +0000
-Message-ID: <235942.patch.1f3cc522ba37@nixpkgs.nixlore.dev>
-In-Reply-To: <235942@nixpkgs.nixlore.dev>
-References: <235942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: init at 0.6.1
+Date: Sun, 04 Jun 2023 16:05:57 +0000
+Message-ID: <235929.c1575623944@nixpkgs.nixlore.dev>
+In-Reply-To: <235929@nixpkgs.nixlore.dev>
+References: <235929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235942/commits/1f3cc522ba37076f4912a5a785cb424003ab4540
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235929#issuecomment-1575623944
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/be5invis/iosevka/compare/v24.1.0...v24.1.1
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is for now stuck on 
+```
+ > Caused by:
+       >   process didn't exit successfully: `/build/source/quickwit/target/release/build/quickwit-ingest-api-e40e5aa9f1f8c52e/build-script-build` (exit status: 101)
+       >   --- stdout
+       >   cargo:rerun-if-changed=src/ingest_service.proto
+       >
+       >   --- stderr
+       >   thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: protoc failed: src/ingest_service.proto: File does not reside within any path specified using --proto_path (or -I).  You must specify a --proto_path which encompasses this file.  Note that the proto_path must be an exact prefix of the .proto file names -- protoc is too dumb to figure out when two paths (e.g. absolute and relative) are equivalent (it's harder than you think).
+       >   ', quickwit-ingest-api/build.rs:30:6
+       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       > warning: build failed, waiting for other jobs to finish...
+```
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index d5bbe3388e5b..0c24c1e5c30e 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = if set != null then "iosevka-${set}" else "iosevka";
--  version = "24.1.0";
-+  version = "24.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-Th4+SUP1gqusGA680Ddh1YHUYJFJIe9zUSNE+NIDl40=";
-+    hash = "sha256-kzf/DFks/Ovhl6uMw5Bqhq+j+alrUd4E49jgSmp2E2k=";
-   };
- 
--  npmDepsHash = "sha256-ChK3fUqPX1F8CljJGNiquS+5ZTlpeBEuYRPGoxSsyuI=";
-+  npmDepsHash = "sha256-FKA3D05E5A0Z3wdCYLzoTyYKLay25sc3O61rOzkIN2E=";
- 
-   nativeBuildInputs = [
-     remarshal
+I'm going to give it some more thoughts.
