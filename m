@@ -1,15 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmark: 2.2.31 -> 2.2.32
-Date: Sun, 04 Jun 2023 19:33:19 +0000
-Message-ID: <235943.merged.1685907199@nixpkgs.nixlore.dev>
-In-Reply-To: <235943@nixpkgs.nixlore.dev>
-References: <235943@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-23.05 - iteration 1 - 2023-06-04
+Date: Sun, 04 Jun 2023 19:41:53 +0000
+Message-ID: <235957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235943
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 502f6f83a94ab1ce11f9222768404467b1151a28.
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.05 PR: none, this is the first one
+- - - 
+##### Significant breakages
+(will be edited in future)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/235957
+base-commit: bdbe3803330045c7b3f84b9df6ab7f8471d909ec
