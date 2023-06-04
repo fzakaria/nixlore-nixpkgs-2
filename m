@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-dl: init at 2022.10.31.1
-Date: Fri, 02 Jun 2023 19:13:07 +0000
-Message-ID: <229121.merged.1685733187@nixpkgs.nixlore.dev>
-In-Reply-To: <229121@nixpkgs.nixlore.dev>
-References: <229121@nixpkgs.nixlore.dev>
+Subject: Re: Sway does not start with Vulkan renderer on AMD GPU
+Date: Sun, 04 Jun 2023 13:51:53 +0000
+Message-ID: <229108.c1575577741@nixpkgs.nixlore.dev>
+In-Reply-To: <229108@nixpkgs.nixlore.dev>
+References: <229108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229121
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229108#issuecomment-1575577741
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a88e75b4fdb229743b29adb400d25a12ea285dbf.
+Try adding:
+
+```
+environment.systemPackages = [ pkgs.vulkan-validation-layers ];
+```
