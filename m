@@ -1,38 +1,80 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Akshat Agarwal" <hey@akshat.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.protoc-gen-swagger: init at b572618d0aadcef63224bf85ebba05270b573a53
-Date: Sun, 04 Jun 2023 13:00:56 +0000
-Message-ID: <235928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.protoc-gen-swagger: init at b572618d0aadcef63224bf85ebba05270b573a53
+Date: Sun, 04 Jun 2023 13:00:57 +0000
+Message-ID: <235928.patch.75dd5ad799c3@nixpkgs.nixlore.dev>
+In-Reply-To: <235928@nixpkgs.nixlore.dev>
+References: <235928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235928/commits/75dd5ad799c36a1f6f1edb396aca111e1920e661
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235928
-base-commit: cbbfccd31277c5689e985204921285857705d4cd
+ .../protoc-gen-swagger/default.nix            | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protoc-gen-swagger/default.nix
+
+diff --git a/pkgs/development/python-modules/protoc-gen-swagger/default.nix b/pkgs/development/python-modules/protoc-gen-swagger/default.nix
+new file mode 100644
+index 000000000000..1b0c0aaa0c22
+--- /dev/null
++++ b/pkgs/development/python-modules/protoc-gen-swagger/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, protobuf
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "protoc-gen-swagger";
++  version = "b572618d0aadcef63224bf85ebba05270b573a53";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "universe-proton";
++    repo = pname;
++    rev = version;
++    hash = "sha256-ooY0W+bgkmrI4lvqile4/4016LJsx5c6gc4rnVmNtVU=";
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++    protobuf
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "protoc_gen_swagger"
++  ];
++
++  meta = with lib; {
++    description = "A python package for swagger annotation proto files";
++    homepage = "https://github.com/universe-proton/protoc-gen-swagger";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ humancalico ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9f21f623872f..de749e53daff 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8028,6 +8028,8 @@ self: super: with self; {
+ 
+   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+ 
++  protoc-gen-swagger = callPackage ../development/python-modules/protoc-gen-swagger { };
++
+   proton-client = callPackage ../development/python-modules/proton-client { };
+ 
+   protonup-ng = callPackage ../development/python-modules/protonup-ng { };
