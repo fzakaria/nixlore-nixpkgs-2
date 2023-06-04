@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.HashSharedMem: fix build on aarch64-linux
-Date: Sun, 04 Jun 2023 17:23:09 +0000
-Message-ID: <235646.c1575646687@nixpkgs.nixlore.dev>
-In-Reply-To: <235646@nixpkgs.nixlore.dev>
-References: <235646@nixpkgs.nixlore.dev>
+Subject: Re: texlive-bin regression update
+Date: Sun, 04 Jun 2023 18:03:33 +0000
+Message-ID: <235872.c1575658749@nixpkgs.nixlore.dev>
+In-Reply-To: <235872@nixpkgs.nixlore.dev>
+References: <235872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235646#issuecomment-1575646687
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235872#issuecomment-1575658749
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #235949
+@gucci-on-fleek Thank you for checking this! We are currently shipping TL2022:
+https://github.com/NixOS/nixpkgs/blob/3f697e808b31a955462bc0b20b229d4072c99aa7/pkgs/tools/typesetting/tex/texlive/default.nix#L122
