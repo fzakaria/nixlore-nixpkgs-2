@@ -1,31 +1,39 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] lz4: fix cross compilation to linux
-Date: Sun, 04 Jun 2023 19:42:34 +0000
-Message-ID: <235957.patch.f6302ae34d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] nghttp3: 0.10.0 -> 0.11.0
+Date: Sun, 04 Jun 2023 19:42:35 +0000
+Message-ID: <235957.patch.5e56557df249@nixpkgs.nixlore.dev>
 In-Reply-To: <235957@nixpkgs.nixlore.dev>
 References: <235957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/f6302ae34d6ff3dfaf660117c800ffa9613b6610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/5e56557df249b8f11c8349c080c79d91bc3cb625
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3cca25ce54b1ad460c3037cc4c0f8d18aecf0a9)
+(cherry picked from commit cc081200b5d88ae92953ecb2831ee7524e3cf00a)
 ---
- pkgs/tools/compression/lz4/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/nghttp3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 584b000a3e29..f745f4f091ab 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
-   ]
-     # TODO make full dictionary
-     ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
-+    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
-     ;
+diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
+index e7d57d457bde..38e996330e71 100644
+--- a/pkgs/development/libraries/nghttp3/default.nix
++++ b/pkgs/development/libraries/nghttp3/default.nix
+@@ -6,13 +6,13 @@
  
-   doCheck = false; # tests take a very long time
+ stdenv.mkDerivation rec {
+   pname = "nghttp3";
+-  version = "0.10.0";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-V0g/d1B9uMn7KZU6ShzyPGXOSAYCbz4ZubnhAwz+Qsc=";
++    hash = "sha256-fZMFSQ8RCVxuoLrisa8lLqjNVe4fIuGqbyKtkC/u02M=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
