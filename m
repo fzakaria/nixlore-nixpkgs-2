@@ -1,61 +1,25 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cctools-apple: fix download source
-Date: Sun, 04 Jun 2023 21:51:38 +0000
-Message-ID: <235975.patch.241f52592899@nixpkgs.nixlore.dev>
-In-Reply-To: <235975@nixpkgs.nixlore.dev>
-References: <235975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs instead of 'then {}'
+Date: Sun, 04 Jun 2023 21:55:12 +0000
+Message-ID: <235924.rc1217186409@nixpkgs.nixlore.dev>
+In-Reply-To: <235924.patch.ed3b102d1e51@nixpkgs.nixlore.dev>
+References: <235924@nixpkgs.nixlore.dev> <235924.patch.ed3b102d1e51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235975/commits/241f52592899b42e42a1bfe861228f4686335203
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235924#discussion_r1217186409
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably hasn’t built for a while. Apple is redirecting to GitHub,
-which results in different hashes for cctools and ld64. While I’m fixing
-the hashes, I also updated the sources to use `fetchFromGitHub`.
----
- pkgs/os-specific/darwin/cctools/apple.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+> @@ -23,9 +23,7 @@
+>      maintainers = [ maintainers.vbgl ];
+>    };
+>  }).overrideAttrs (x:
+> -  if lib.versionAtLeast x.version "20210316"
+> -  then {}
+> -  else {
+> +  lib.optionalAttrs (lib.versionAtLeast x.version "20210316") {
 
-diff --git a/pkgs/os-specific/darwin/cctools/apple.nix b/pkgs/os-specific/darwin/cctools/apple.nix
-index f8ff90dbb13f..7adcfa9539a2 100644
---- a/pkgs/os-specific/darwin/cctools/apple.nix
-+++ b/pkgs/os-specific/darwin/cctools/apple.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
-+{ lib, stdenv, fetchFromGitHub, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
- 
- let
- 
-@@ -6,9 +6,11 @@ cctools = stdenv.mkDerivation rec {
-   pname = "cctools";
-   version = "973.0.1";
- 
--  src = fetchurl {
--    url = "https://opensource.apple.com/tarballs/cctools/cctools-${version}.tar.gz";
--    hash = "sha256-r/6tsyyfi3R/0cLl+lN/B9ZaOaVF+Z7vJ6xj4LzSgiQ=";
-+  src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "cctools";
-+    rev = "${pname}-${version}";
-+    hash = "sha256-0NlDqy3zeg4D0MbDipx0sMYDfzYa63Jxfsckzz/928o=";
-   };
- 
-   patches = [
-@@ -60,9 +62,11 @@ ld64 = stdenv.mkDerivation rec {
-   pname = "ld64";
-   version = "609";
- 
--  src = fetchurl {
--    url = "https://opensource.apple.com/tarballs/ld64/ld64-${version}.tar.gz";
--    hash = "sha256-SqQ7SqmK+uOPijzxOTqtkEu3qYmcth6H7rrQ03R1Q+4=";
-+  src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "ld64";
-+    rev = "${pname}-${version}";
-+    hash = "sha256-WAaphem6NS4eCHL/pISlDXnO1CDYTgSrVGzcothh4/Q=";
-   };
- 
-   postPatch = ''
+I think you need to invert the condition here, don't you?
