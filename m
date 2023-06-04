@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpaks with `DBusActivatable=true` fail to start through menu
-Date: Sat, 03 Jun 2023 14:03:59 +0000
-Message-ID: <138956.c1574969673@nixpkgs.nixlore.dev>
-In-Reply-To: <138956@nixpkgs.nixlore.dev>
-References: <138956@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: wasm3-0.5.0: 1 advisory [7.5]
+Date: Sun, 04 Jun 2023 08:03:43 +0000
+Message-ID: <138701.c1575456469@nixpkgs.nixlore.dev>
+In-Reply-To: <138701@nixpkgs.nixlore.dev>
+References: <138701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956#issuecomment-1574969673
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138701#issuecomment-1575456469
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/boxes-flatpak-wont-start/28702/4
+Marked vulnerable in 25dbfa36fd9c32fee1d15386cc358dfc3885bfd9.
