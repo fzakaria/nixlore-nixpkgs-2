@@ -1,23 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.16.4 -> 0.16.5, add figsoda as a maintainer
-Date: Sun, 04 Jun 2023 21:47:21 +0000
-Message-ID: <235772.rc1217179563@nixpkgs.nixlore.dev>
-In-Reply-To: <235772.patch.604210ed34ed@nixpkgs.nixlore.dev>
-References: <235772@nixpkgs.nixlore.dev> <235772.patch.604210ed34ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchMixDeps: sha256 -> hash
+Date: Sun, 04 Jun 2023 21:50:04 +0000
+Message-ID: <235733.rc1217181980@nixpkgs.nixlore.dev>
+In-Reply-To: <235733.patch.76bb3ee33700@nixpkgs.nixlore.dev>
+References: <235733@nixpkgs.nixlore.dev> <235733.patch.76bb3ee33700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235772#discussion_r1217179563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235733#discussion_r1217181980
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/delta/default.nix b/pkgs/applications/version-management/delta/default.nix
-> @@ -44,6 +53,6 @@ rustPlatform.buildRustPackage rec {
->      description = "A syntax-highlighting pager for git";
->      changelog = "https://github.com/dandavison/delta/releases/tag/${version}";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ marsam zowoq SuperSandro2000 ];
-> +    maintainers = with maintainers; [ marsam zowoq SuperSandro2000 figsoda ];
+> diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
+> @@ -13,6 +13,10 @@
+>  , ...
+>  }@attrs:
+>  
+> +let
+> +  outputHash = if hash != "" then hash else lib.fakeSha256;
+> +  outputHashAlgo = if hash != "" then null else "sha256";
 
-We don't really need 4 super active maintainers here
+This can be left out when hash is used.
