@@ -1,37 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] gst_all_1.gst-vaapi: 1.22.2 -> 1.22.3
-Date: Sun, 04 Jun 2023 19:42:06 +0000
-Message-ID: <235957.patch.a77cbdbf4fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <235957@nixpkgs.nixlore.dev>
-References: <235957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio: 2.4.11.1 -> 2.4.12.0
+Date: Sun, 04 Jun 2023 19:42:07 +0000
+Message-ID: <235953.merged.1685907727@nixpkgs.nixlore.dev>
+In-Reply-To: <235953@nixpkgs.nixlore.dev>
+References: <235953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/a77cbdbf4fbc134137c84249cb6e77316a0d062f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235953
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a1d3ebf39050af28098e7395cb29c71bde2ca99)
----
- pkgs/development/libraries/gstreamer/vaapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-index b2566a60e205..0662cdd8e429 100644
---- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
-+++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gstreamer-vaapi";
--  version = "1.22.2";
-+  version = "1.22.3";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-0uZC+XRfl9n3On9Qhedlmpox/iCbd05uRdrgQbQ13wY=";
-+    hash = "sha256-onhnBi6LaTBfylt9PxPtfDGLcD59cnVslDlb0wXHsyw=";
-   };
- 
-   outputs = [
+Merged into master as cee9a90891332fd13967c9d4fdfa7ddaf9eceb55.
