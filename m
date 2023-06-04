@@ -1,27 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs instead of 'then {}'
-Date: Sun, 04 Jun 2023 19:54:19 +0000
-Message-ID: <235924.rc1217060654@nixpkgs.nixlore.dev>
-In-Reply-To: <235924.patch.ed3b102d1e51@nixpkgs.nixlore.dev>
-References: <235924@nixpkgs.nixlore.dev> <235924.patch.ed3b102d1e51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.16.2 -> 2.16.3
+Date: Sun, 04 Jun 2023 19:54:40 +0000
+Message-ID: <235955.c1575691351@nixpkgs.nixlore.dev>
+In-Reply-To: <235955@nixpkgs.nixlore.dev>
+References: <235955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235924#discussion_r1217060654
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235955#issuecomment-1575691351
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-overrides.nix
-> @@ -4,8 +4,7 @@ let
->    skipBuildPhase = x: {
->      overrides = y: ((x.overrides y) // { buildPhase = "true"; });
->    };
-> -  multiOverride = l: x: if l == [] then {} else
-> -    ((builtins.head l) x) // (multiOverride (builtins.tail l) x);
-> +  multiOverride = l: x: lib.optionalAttrs (l != []) ((builtins.head l) x) // (multiOverride (builtins.tail l) x);
+Result of `nixpkgs-review pr 235955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`lib` isn't in scope here.
-```suggestion
-  multiOverride = l: x: pkgs.lib.optionalAttrs (l != []) ((builtins.head l) x) // (multiOverride (builtins.tail l) x);
-```
+  1 package built:
+
+- okteto
