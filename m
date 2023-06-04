@@ -1,159 +1,58 @@
-From: "happysalada" <raphael@megzari.com>
+From: "waot" <waot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.argilla: init at 1.8.0
-Date: Sun, 04 Jun 2023 17:58:15 +0000
-Message-ID: <235951.patch.dbce6a4505c7@nixpkgs.nixlore.dev>
-In-Reply-To: <235951@nixpkgs.nixlore.dev>
-References: <235951@nixpkgs.nixlore.dev>
+Subject: Bookletimposer throws an GTK3 error
+Date: Sun, 04 Jun 2023 18:01:53 +0000
+Message-ID: <235952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235951/commits/dbce6a4505c74dee53480516a8b19edb4b5c7513
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235952
+X-GitHub-Login: waot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/argilla/default.nix        | 120 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 122 insertions(+)
- create mode 100644 pkgs/development/python-modules/argilla/default.nix
+### Describe the bug
+The package bookletimposer doesn't work, something with GTK not being in the namespace.
 
-diff --git a/pkgs/development/python-modules/argilla/default.nix b/pkgs/development/python-modules/argilla/default.nix
-new file mode 100644
-index 000000000000..ee1f6c7de6cc
---- /dev/null
-+++ b/pkgs/development/python-modules/argilla/default.nix
-@@ -0,0 +1,120 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, deprecated
-+, rich
-+, backoff
-+, packaging
-+, pydantic
-+, typer
-+, tqdm
-+, wrapt
-+, numpy
-+, httpx
-+, pandas
-+, monotonic
-+# test dependencies
-+, pytestCheckHook
-+, fastapi
-+, sqlalchemy
-+, opensearch-py
-+, factory_boy
-+, elasticsearch8
-+, elastic-transport
-+, luqum
-+, pytest-asyncio
-+, passlib
-+, python-jose
-+, alembic
-+, uvicorn
-+, schedule
-+, prodict
-+, datasets
-+, psutil
-+, spacy
-+, cleanlab
-+, snorkel
-+, transformers
-+, faiss
-+}:
-+let
-+  pname = "argilla";
-+  version = "1.8.0";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "argilla-io";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-pUfuwA/+fe1VVWyGxEkvSuJLNxw3sHmp8cQZecW8GWY=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '"rich <= 13.0.1"' '"rich"' \
-+      --replace '"numpy < 1.24.0"' '"numpy"'
-+  '';
-+
-+  propagatedBuildInputs = [
-+    deprecated
-+    rich
-+    backoff
-+    packaging
-+    pydantic
-+    typer
-+    tqdm
-+    wrapt
-+    numpy
-+    pandas
-+    httpx
-+    monotonic
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  # tests require an opensearch instance running and flyingsquid to be packaged
-+  doCheck = false;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    fastapi
-+    sqlalchemy
-+    opensearch-py
-+    factory_boy
-+    elasticsearch8
-+    elastic-transport
-+    luqum
-+    pytest-asyncio
-+    passlib
-+    python-jose
-+    alembic
-+    uvicorn
-+    schedule
-+    prodict
-+    datasets
-+    psutil
-+    spacy
-+    cleanlab
-+    snorkel
-+    transformers
-+    faiss
-+  ] ++ opensearch-py.optional-dependencies.async;
-+
-+  pytestFlagsArray = [ "--ignore=tests/server/datasets/test_dao.py" ];
-+
-+  meta = with lib; {
-+    description = "Argilla: the open-source data curation platform for LLMs";
-+    homepage = "https://github.com/argilla-io/argilla";
-+    changelog = "https://github.com/argilla-io/argilla/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81a862242506..1e36a223fd9e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -606,6 +606,8 @@ self: super: with self; {
- 
-   argh = callPackage ../development/python-modules/argh { };
- 
-+  argilla = callPackage ../development/python-modules/argilla { };
-+
-   argon2-cffi = callPackage ../development/python-modules/argon2-cffi { };
- 
-   argon2-cffi-bindings = callPackage ../development/python-modules/argon2-cffi-bindings { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  nix-shell -p bookletimposer
+2. bookletimposer
+
+### Expected behavior
+It should open the GUI.
+
+### Screenshots
+```
+ <nix-shell> bookletimposer                                                                 
+Traceback (most recent call last):
+  File "/nix/store/5kkr6riy52bq28db6f0vhqxvvbkff8df-bookletimposer-0.3.1/bin/..bookletimposer-wrapped-wrapped", line 166, in <module>
+    main()
+  File "/nix/store/5kkr6riy52bq28db6f0vhqxvvbkff8df-bookletimposer-0.3.1/bin/..bookletimposer-wrapped-wrapped", line 140, in main
+    import bookletimposer.gui as gui
+  File "/nix/store/5kkr6riy52bq28db6f0vhqxvvbkff8df-bookletimposer-0.3.1/lib/python3.10/site-packages/bookletimposer/gui.py", line 37, in <module>
+    gi.require_version('Gtk', '3.0')
+  File "/nix/store/4rqabjjzzxi8dmyh2abvr6lvh6c2iad7-python3-3.10.11-env/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace Gtk not available
+```
+### Notify maintainers
+
+@necessarily-equal
+@afontaine
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.108, NixOS, 22.11 (Raccoon), 22.11.20230424.f536431`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11, nixpkgs"`
+ - channels(wout): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/235952
