@@ -1,25 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rye: unstable-2023-04-23 -> 0.6.0
-Date: Sun, 04 Jun 2023 08:10:39 +0000
-Message-ID: <235615.rc1216373399@nixpkgs.nixlore.dev>
-In-Reply-To: <235615.patch.c46274cf4516@nixpkgs.nixlore.dev>
-References: <235615@nixpkgs.nixlore.dev> <235615.patch.c46274cf4516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacproxy: init at 2.0.5
+Date: Sun, 04 Jun 2023 08:10:40 +0000
+Message-ID: <235860.r1461026070@nixpkgs.nixlore.dev>
+In-Reply-To: <235860@nixpkgs.nixlore.dev>
+References: <235860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235615#discussion_r1216373399
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235860#pullrequestreview-1461026070
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-> @@ -9,24 +11,40 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "rye";
-> -  version = "unstable-2023-04-23";
-> +  version = "0.5.0";
+Approved.
 
-```suggestion
-  version = "0.6.0";
-```
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
