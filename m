@@ -1,28 +1,34 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "Jason Woofenden" <jason@jasonwoof.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] environment.shellAliases: document default
-Date: Sun, 04 Jun 2023 00:19:58 +0000
-Message-ID: <235865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] environment.shellAliases: document default
+Date: Sun, 04 Jun 2023 00:19:59 +0000
+Message-ID: <235865.patch.53dec9f0a89f@nixpkgs.nixlore.dev>
+In-Reply-To: <235865@nixpkgs.nixlore.dev>
+References: <235865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235865/commits/53dec9f0a89fb4a5c4ec09ce84faa9ab462fb3b8
 X-GitHub-Login: JasonWoof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-After upgrading to NixOS my `~/bin/l` no longer worked, so I went digging around for where the shell alias `l` came from.
-
-Seems like it comes from `environment.shellAliases`. It would have been easier to tell if it was documented as the default for this option. I hope that this patch is the best way to add that documentation, so it shows up at:
-
-https://search.nixos.org/options?channel=23.05&show=environment.shellAliases&from=0&size=50&sort=relevance&type=packages&query=environment.shellAliases
-
-
-I don't know how to build this. I'm hoping it's possible for people like me who are newer to nixos to submit documentation updates without figuring out how to build stuff.
-
-That said, if you tell me exactly how to build/test this, I'll probably do that.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235865
-base-commit: dd4982554e18b936790da07c4ea2db7c7600f283
+ nixos/modules/config/shells-environment.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index bc6583442edf..f8076168ef85 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -115,6 +115,11 @@ in
+         aliases are added to all users' shells.
+         Aliases mapped to `null` are ignored.
+       '';
++      default = {
++        ls = "ls --color=tty";
++        ll = "ls -l";
++        l  = "ls -alh";
++      };
+       type = with types; attrsOf (nullOr (either str path));
+     };
+ 
