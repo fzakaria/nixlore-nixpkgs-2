@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-lldb: libcodelldb.so not found
-Date: Sun, 04 Jun 2023 12:59:17 +0000
-Message-ID: <234908.c1575560549@nixpkgs.nixlore.dev>
-In-Reply-To: <234908@nixpkgs.nixlore.dev>
-References: <234908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configd: fix build with newer LLVM and bootstrap
+Date: Sun, 04 Jun 2023 13:37:08 +0000
+Message-ID: <234857.c1575572642@nixpkgs.nixlore.dev>
+In-Reply-To: <234857@nixpkgs.nixlore.dev>
+References: <234857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234908#issuecomment-1575560549
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234857#issuecomment-1575572642
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only changed the fronts, so I don't know the details, but I think it relates to #160874.
+@toonn I think I fixed the infinite recursion. The problem with making configd use SDK headers is building the SDK requires Python, which requires configd. I swapped to a minimal Python and overrode xar not to need Python. Unfortunately, this one slipped through the cracks because the gnugrep issue has made it difficult to continue testing on x86_64-darwin.
