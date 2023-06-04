@@ -1,15 +1,27 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto-rust: init at 0.17.1
-Date: Sun, 04 Jun 2023 13:29:50 +0000
-Message-ID: <235861.c1575570931@nixpkgs.nixlore.dev>
-In-Reply-To: <235861@nixpkgs.nixlore.dev>
-References: <235861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sv-ttk: init at 2.4.5
+Date: Sun, 04 Jun 2023 13:33:39 +0000
+Message-ID: <235803.rc1216707011@nixpkgs.nixlore.dev>
+In-Reply-To: <235803.rc1215723271@nixpkgs.nixlore.dev>
+References: <235803@nixpkgs.nixlore.dev> <235803.rc1215723271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235861#issuecomment-1575570931
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235803#discussion_r1216707011
+X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, didn't realize I could do that...
+> diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    hash = "sha256-ysRhRxrml+wmluH8F5AE7vZYXrTNUg5ZzI+26jwpOpc=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A gorgeous theme for Tkinter/ttk, based on the Sun Valley visual style";
+> +    homepage = "https://github.com/rdbende/Sun-Valley-ttk-theme";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+
+Whoops - that went a bit fast. Good catch :)
