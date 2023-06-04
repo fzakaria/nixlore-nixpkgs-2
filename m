@@ -1,41 +1,101 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] maestral: enable darwin support
-Date: Sun, 04 Jun 2023 01:16:01 +0000
-Message-ID: <235871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.rubicon-objc: init at 0.4.8
+Date: Sun, 04 Jun 2023 01:16:02 +0000
+Message-ID: <235871.patch.600219a3db94@nixpkgs.nixlore.dev>
+In-Reply-To: <235871@nixpkgs.nixlore.dev>
+References: <235871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235871/commits/600219a3db9441ae3c76d8a49eb20beed9c5b9c7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- add `python3Packages.rubicon-objc` as a dependency
-- enable darwin support
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/235871
-base-commit: adc34261a7953b05e41e2d51b243888f2c97a512
+ .../python-modules/rubicon-objc/default.nix   | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rubicon-objc/default.nix
+
+diff --git a/pkgs/development/python-modules/rubicon-objc/default.nix b/pkgs/development/python-modules/rubicon-objc/default.nix
+new file mode 100644
+index 000000000000..f12f08e0ad47
+--- /dev/null
++++ b/pkgs/development/python-modules/rubicon-objc/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, buildPythonPackage
++, darwin
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, setuptools-scm
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "rubicon-objc";
++  version = "0.4.8";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "beeware";
++    repo = "rubicon-objc";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-aFKzLeVYn5u8hTEgXCum3XpZxI7C/Wql41jkWkCF0HQ=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools==69.2.0" "setuptools" \
++      --replace-fail "setuptools_scm==8.0.4" "setuptools_scm"
++  '';
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  preCheck = ''
++    make -C tests/objc
++  '';
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
++
++  checkInputs = [
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  pythonImportsCheck = [
++    "rubicon.objc"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "A bridge interface between Python and Objective-C";
++    homepage = "https://github.com/beeware/rubicon-objc/";
++    changelog = "https://github.com/beeware/rubicon-objc/releases/tag/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ natsukium ];
++    platforms = lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c7893eef50c..e52e6861e402 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13404,6 +13404,8 @@ self: super: with self; {
+ 
+   ruamel-yaml-clib = callPackage ../development/python-modules/ruamel-yaml-clib { };
+ 
++  rubicon-objc = callPackage ../development/python-modules/rubicon-objc { };
++
+   rubymarshal = callPackage ../development/python-modules/rubymarshal { };
+ 
+   ruffus = callPackage ../development/python-modules/ruffus { };
