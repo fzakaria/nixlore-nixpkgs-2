@@ -1,31 +1,24 @@
-From: "dariof4" <dariof4@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nyxt: 2.2.4 -> 3.1.0
-Date: Sun, 04 Jun 2023 14:39:34 +0000
-Message-ID: <235095.c1575594051@nixpkgs.nixlore.dev>
-In-Reply-To: <235095@nixpkgs.nixlore.dev>
-References: <235095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Cinnamon 5.8
+Date: Sun, 04 Jun 2023 14:43:14 +0000
+Message-ID: <235371.c1575594930@nixpkgs.nixlore.dev>
+In-Reply-To: <235371@nixpkgs.nixlore.dev>
+References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235095#issuecomment-1575594051
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371#issuecomment-1575594930
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we use submodules instead of the dependencies from quicklisp or nix packaged ones? Or, we keep two version of nyxt. One is from quicklisp, and the other is manual packaged.
+~~I added **WIP** commit for **unreleasd** ~~Cinnamon~~ (tagged), ~~Mint GTK~~ (tagged) & ~~icon theme~~ (tagged), ~~Pix~~ (tagged), etc. I expect most changes are addressed now.~~ I am running this myself and I think it should be fine to test this in VMs if you wish to (to be clear I won't undraft this before everything gets a tag **and** I finish reading changelogs).
 
-Using submodules instead of quicklisp dependecies is possible, although that would cause some extra building due to not sharing Nyxt's dependecies with other lisp packages.
+@ofborg build hypnotix
 
-> Really good work, @dariof4, it is truly appreciated.
-> 
-> I apologise for being absent on both maintenance front and this PR, but life has been occupying.
-> 
-> Either ways, I've not been using Nyxt for a while now, and don't consider myself qualified enough to maintain nor review. If possible could you please also remove me from the package maintainers? (old name payas, as is present in maintainers, user id is same), TIA!
-> 
-> I will make sure to give the new Nyxt a spin once it reached unstable, quite excited for changes, but my current machine had quite a few troubles in the past so had to stop.
 
-Okay, I'll remove you from the Nyxt maintainers. Thanks for your previous work maintaining it!
+Everything important now gets a tag, now we check for early regression report (from other distros), should be fine to start reviewing this.
 
-> Silly question: how much RAM to load both Nyxt _and_ magicl? (I know the compiler is hungry and so the question is whether it is «max» or «sum» in practice).
+![](https://github.com/NixOS/nixpkgs/assets/20080233/5c66c889-0177-419d-8de9-9242bba74405)
 
-I'm not exactly sure how to test that since trying to build Nyxt and magicl simultaneously (`nix build .#sbclPackges.{nyxt, magicl}`) seems to always fail, I think it's because `sb-ext:save-lisp-and-die` kills the `sbcl` process, since this happens with stumpwm as well.
+*(Screenshot: New pix, refreshed theme settings, new icon theme, gestures support)*
