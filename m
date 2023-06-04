@@ -1,66 +1,40 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] ghc: 9.2.7 -> 9.2.8
-Date: Sun, 04 Jun 2023 19:42:51 +0000
-Message-ID: <235957.patch.4e42c57c5296@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] openssl: 3.0.8 -> 3.0.9 (#235057)
+Date: Sun, 04 Jun 2023 19:42:52 +0000
+Message-ID: <235957.patch.90121bd0a255@nixpkgs.nixlore.dev>
 In-Reply-To: <235957@nixpkgs.nixlore.dev>
 References: <235957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/4e42c57c5296e5d22464a0226b753c4cdbd0d5c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235957/commits/90121bd0a2551a2c1feb805588de81d9561ae0d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9d249b3372c1ecdd8f1b07268c3e10c77267c54)
----
- pkgs/top-level/haskell-packages.nix | 4 ++--
- pkgs/top-level/release-haskell.nix  | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+https://github.com/openssl/openssl/blob/openssl-3.0.9/NEWS.md
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 66bfcbca079a..86da7a6bbc9f 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -250,7 +250,7 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-       llvmPackages = pkgs.llvmPackages_12;
-     };
--    ghc92 = ghc927;
-+    ghc92 = ghc928;
-     ghc942 = callPackage ../development/compilers/ghc/9.4.2.nix {
-       bootPkgs =
-         # Building with 9.2 is broken due to
-@@ -509,7 +509,7 @@ in {
-       ghc = bh.compiler.ghc928;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.2.x.nix { };
-     };
--    ghc92 = ghc927;
-+    ghc92 = ghc928;
-     ghc942 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc942;
-       ghc = bh.compiler.ghc942;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 6c4d20973c46..2cf902702654 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -438,8 +438,8 @@ let
-               ;
-             };
+Fixes: CVE-2023-2650, CVE-2023-1255, CVE-2023-0466, CVE-2023-0465
+       CVE-2023-0464
+(cherry picked from commit 90c3b3f734f5db33c8f1c26e46e45f57e2f766cd)
+
+Co-authored-by: Martin Weinelt <hexa@darmstadt.ccc.de>
+---
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 303016ab8698..0449651090fe 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -240,8 +240,8 @@ in {
+   };
  
--            haskell.packages.native-bignum.ghc927 = {
--              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc927)
-+            haskell.packages.native-bignum.ghc928 = {
-+              inherit (packagePlatforms pkgs.pkgsStatic.haskell.packages.native-bignum.ghc928)
-                 hello
-                 lens
-                 random
-@@ -650,7 +650,7 @@ let
-         };
-         constituents = accumulateDerivations [
-           jobs.pkgsStatic.haskellPackages
--          jobs.pkgsStatic.haskell.packages.native-bignum.ghc927
-+          jobs.pkgsStatic.haskell.packages.native-bignum.ghc928
-         ];
-       };
-     }
+   openssl_3 = common {
+-    version = "3.0.8";
+-    sha256 = "sha256-bBPSvzj98x6sPOKjRwc2c/XWMmM5jx9p0N9KQSU+Sz4=";
++    version = "3.0.9";
++    sha256 = "sha256-6xqwR4FHQ2D3fDGKuJ2MWgOrw45j1lpgPKu/GwCh3JA=";
+     patches = [
+       ./3.0/nix-ssl-cert-file.patch
+ 
