@@ -1,17 +1,20 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: fix optix denoiser
-Date: Mon, 05 Jun 2023 17:59:15 +0000
-Message-ID: <236122.c1577232496@nixpkgs.nixlore.dev>
-In-Reply-To: <236122@nixpkgs.nixlore.dev>
-References: <236122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] bookletimposer: fix "ValueError: Namespace Gtk not available"
+Date: Mon, 05 Jun 2023 18:02:10 +0000
+Message-ID: <236123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236122#issuecomment-1577232496
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236123
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is currently an unrelated bug with blender and CUDA/OptiX: https://forums.developer.nvidia.com/t/regression-535-43-02-breaks-cuda-blender-etc/255092/3
+Bot-based backport to `release-23.05`, triggered by a label in #235974.
 
-If blender crashes with `invalid pointer` then that includes a work-around.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236123
+base-commit: 70f7275b32f49bc67ae3532b758b80cb6c27f98a
