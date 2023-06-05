@@ -1,102 +1,37 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-cts: 1.3.5.2 -> 1.3.6.0
-Date: Mon, 05 Jun 2023 12:33:02 +0000
-Message-ID: <236081.patch.4649e2c604dd@nixpkgs.nixlore.dev>
-In-Reply-To: <236081@nixpkgs.nixlore.dev>
-References: <236081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libssh2: propagate openssl
+Date: Mon, 05 Jun 2023 12:35:45 +0000
+Message-ID: <236082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236081/commits/4649e2c604dd8d5000ffce957e0e687f49bcaab4
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236082
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-cts/default.nix | 33 +++++++++++++---------
- 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-index 9daf21582082..bdbf573a016c 100644
---- a/pkgs/tools/graphics/vulkan-cts/default.nix
-+++ b/pkgs/tools/graphics/vulkan-cts/default.nix
-@@ -35,8 +35,14 @@ let
-   amber = fetchFromGitHub {
-     owner = "google";
-     repo = "amber";
--    rev = "8b145a6c89dcdb4ec28173339dd176fb7b6f43ed";
--    hash = "sha256-+xFYlUs13khT6r475eJJ+XS875h2sb+YbJ8ZN4MOSAA=";
-+    rev = "933ecb4d6288675a92eb1650e0f52b1d7afe8273";
-+    hash = "sha256-v9z4gv/mTjaCkByZn6uDpMteQuIf0FzZXeKyoXfFjXo=";
-+  };
-+  esextractor = fetchFromGitHub {
-+    owner = "Igalia";
-+    repo = "ESExtractor";
-+    rev = "v0.2.5";
-+    hash = "sha256-A3lyTTarR1ZJrXcrLDR5D7H1kBwJNyrPPjEklRM9YBY=";
-   };
-   jsoncpp = fetchFromGitHub {
-     owner = "open-source-parsers";
-@@ -47,20 +53,20 @@ let
-   glslang = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "glslang";
--    rev = "a0ad0d7067521fff880e36acfb8ce453421c3f25";
--    hash = "sha256-ZKkFHGitLjw5LPJW1TswIJ+KulkrS8C4G3dUF5U/F2c=";
-+    rev = "cd2082e0584d4e39d11e3f401184e0d558ab304f";
-+    hash = "sha256-j7O0j4E8lQ9tqAiuhnD/t6VL45OUvntsoKlhiuCXet4=";
-   };
-   spirv-tools = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "f98473ceeb1d33700d01e20910433583e5256030";
--    hash = "sha256-RSUmfp9QZ7yRbLdFygz9mDfrgUUT8og+ZD9/6VkghMo=";
-+    rev = "01828dac778d08f4ebafd2e06bd419f6c84e5984";
-+    hash = "sha256-i1rDMVpUiNdacDe20DsN67/rzK5V434EzfSv97y+xGU=";
-   };
-   spirv-headers = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
--    rev = "87d5b782bec60822aa878941e6b13c0a9a954c9b";
--    hash = "sha256-Bv10LM6YXaH2V64oqAcrps23higHzCjlIYYBob5zS4A=";
-+    rev = "1feaf4414eb2b353764d01d88f8aa4bcc67b60db";
-+    hash = "sha256-VOq3r6ZcbDGGxjqC4IoPMGC5n1APUPUAs9xcRzxdyfk=";
-   };
-   video-parser = fetchFromGitHub {
-     owner = "nvpro-samples";
-@@ -71,29 +77,30 @@ let
-   vulkan-docs = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Docs";
--    rev = "9a2e576a052a1e65a5d41b593e693ff02745604b";
--    hash = "sha256-DBA2FeV0G/HI8GUMtGYO52jk7wM4HMlKLDA4b+Wmo+k=";
-+    rev = "9fff8b252a3688c0231fa78709084bbe677d3bf7";
-+    hash = "sha256-KpKsKTY5xCSZ5Y92roa0fq/iqc1hVJNS7l87RFcxyRQ=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-cts";
--  version = "1.3.5.2";
-+  version = "1.3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "VK-GL-CTS";
-     rev = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-79N0DX+yQhTuAhspBmeqM/iFQpJ1LabKyFfzHoLLbeg=";
-+    hash = "sha256-PWkY5PFoxKosteRgbo6aRqGFHBkoEPFcg6NN8EquD8U=";
-   };
- 
-   outputs = [ "out" "lib" ];
- 
-   prePatch = ''
--    mkdir -p external/renderdoc/src external/spirv-headers external/video-parser external/vulkan-docs
-+    mkdir -p external/ESExtractor external/renderdoc/src external/spirv-headers external/video-parser external/vulkan-docs
- 
-     cp -r ${renderdoc} external/renderdoc/src/renderdoc_app.h
- 
-     cp -r ${amber} external/amber/src
-+    cp -r ${esextractor} external/ESExtractor/src
-     cp -r ${jsoncpp} external/jsoncpp/src
-     cp -r ${glslang} external/glslang/src
-     cp -r ${spirv-tools} external/spirv-tools/src
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236082
+base-commit: 203f3a647117ba98838d5dfc439bda39ee3d7fb5
