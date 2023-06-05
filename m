@@ -1,13 +1,13 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
-Date: Mon, 05 Jun 2023 14:42:51 +0000
-Message-ID: <221318.rc1218176882@nixpkgs.nixlore.dev>
-In-Reply-To: <221318.patch.d2facca5c0c7@nixpkgs.nixlore.dev>
-References: <221318@nixpkgs.nixlore.dev> <221318.patch.d2facca5c0c7@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 16:19:14 +0000
+Message-ID: <221318.rc1218304168@nixpkgs.nixlore.dev>
+In-Reply-To: <221318.rc1218176882@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev> <221318.rc1218176882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1218176882
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1218304168
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = [
 > +          "postgres"
 
-should this be `postgresql`? That's what's in the example
+References the `optional-depencies` group `postgres`. The example is wrong.
