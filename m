@@ -1,25 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Mon, 05 Jun 2023 16:44:52 +0000
-Message-ID: <231447.rc1218331708@nixpkgs.nixlore.dev>
-In-Reply-To: <231447.patch.cb0cb50d4bdc@nixpkgs.nixlore.dev>
-References: <231447@nixpkgs.nixlore.dev> <231447.patch.cb0cb50d4bdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-interceptor: init at 0.15.1
+Date: Mon, 05 Jun 2023 17:20:29 +0000
+Message-ID: <231464.c1577183389@nixpkgs.nixlore.dev>
+In-Reply-To: <231464@nixpkgs.nixlore.dev>
+References: <231464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#discussion_r1218331708
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231464#issuecomment-1577183389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -273,6 +277,8 @@ in
->  
->        systemd.services.freshrss-updater = {
->          description = "FreshRSS feed updater";
-> +        wants = [ "network-online.target" ];
-> +        bindsTo = [ ] ++ optional usePostgresql "postgresql.service" ++ optional useMysql "mysql.service";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-        bindsTo = optional usePostgresql "postgresql.service" ++ optional useMysql "mysql.service";
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2303
