@@ -1,58 +1,52 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] libimobiledevice: 1.3.0+date=2022-05-22 -> 1.3.0+date=2023-04-30
-Date: Mon, 05 Jun 2023 07:03:32 +0000
-Message-ID: <236033.patch.15aa6d820f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] libirecovery: 1.0.0+date=2022-04-04 -> 1.1.0
+Date: Mon, 05 Jun 2023 07:03:33 +0000
+Message-ID: <236033.patch.6cf40e09f2b1@nixpkgs.nixlore.dev>
 In-Reply-To: <236033@nixpkgs.nixlore.dev>
 References: <236033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033/commits/15aa6d820f389935fc2a767aeb1f0de924813fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033/commits/6cf40e09f2b1679fcd950c681fe33c2acf433101
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libimobiledevice/default.nix         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libirecovery/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
-index 8ded220678d0..8ce6bc04df89 100644
---- a/pkgs/development/libraries/libimobiledevice/default.nix
-+++ b/pkgs/development/libraries/libimobiledevice/default.nix
-@@ -15,21 +15,17 @@
+diff --git a/pkgs/development/libraries/libirecovery/default.nix b/pkgs/development/libraries/libirecovery/default.nix
+index 1de958dfb3a5..c2a8e16e1d48 100644
+--- a/pkgs/development/libraries/libirecovery/default.nix
++++ b/pkgs/development/libraries/libirecovery/default.nix
+@@ -10,15 +10,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "libimobiledevice";
--  version = "1.3.0+date=2022-05-22";
-+  version = "1.3.0+date=2023-04-30";
+   pname = "libirecovery";
+-  version = "1.0.0+date=2022-04-04";
++  version = "1.1.0";
  
    outputs = [ "out" "dev" ];
  
    src = fetchFromGitHub {
      owner = "libimobiledevice";
      repo = pname;
--    rev = "12394bc7be588be83c352d7441102072a89dd193";
--    hash = "sha256-2K4gZrFnE4hlGlthcKB4n210bTK3+6NY4TYVIoghXJM=";
-+    rev = "860ffb707af3af94467d2ece4ad258dda957c6cd";
-+    hash = "sha256-mIsB+EaGJlGMOpz3OLrs0nAmhOY1BwMs83saFBaejwc=";
+-    rev = "82d235703044c5af9da8ad8f77351fd2046dac47";
+-    hash = "sha256-OESN9qme+TlSt+ZMbR4F3z/3RN0I12R7fcSyURBqUVk=";
++    rev = version;
++    hash = "sha256-84xwSOLwPU2Py6X2r6FYESxdc1EuuD6xHEXTUUEdvTE=";
    };
  
--  postPatch = ''
--    echo '${version}' > .tarball-version
--  '';
--
    nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-@@ -47,6 +43,10 @@ stdenv.mkDerivation rec {
-     CoreFoundation
+@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
+     libimobiledevice-glue
    ];
  
 +  preAutoreconf = ''
 +    export RELEASE_VERSION=${version}
 +  '';
 +
-   configureFlags = [ "--with-gnutls" "--without-cython" ];
- 
-   meta = with lib; {
+   # Packager note: Not clear whether this needs a NixOS configuration,
+   # as only the `idevicerestore` binary was tested so far (which worked
+   # without further configuration).
