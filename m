@@ -1,36 +1,21 @@
-From: "Alexis211" <Alexis211@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrtlsdr: 0.2.7 -> 0.2.93
-Date: Mon, 05 Jun 2023 09:04:59 +0000
-Message-ID: <235721.rc1217762722@nixpkgs.nixlore.dev>
-In-Reply-To: <235721.rc1216531855@nixpkgs.nixlore.dev>
-References: <235721@nixpkgs.nixlore.dev> <235721.rc1216531855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 0.7.3 -> 0.8.0
+Date: Mon, 05 Jun 2023 09:13:29 +0000
+Message-ID: <235855.c1576427828@nixpkgs.nixlore.dev>
+In-Reply-To: <235855@nixpkgs.nixlore.dev>
+References: <235855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235721#discussion_r1217762722
-X-GitHub-Login: Alexis211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235855#issuecomment-1576427828
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrtlsdr/default.nix b/pkgs/development/python-modules/pyrtlsdr/default.nix
-> @@ -3,32 +3,19 @@
-> [...]
-> -    (fetchpatch {
-> -      url = "${meta.homepage}/commit/97dc3d0.patch";
-> -      sha256 = "1v1j0n91jwpsiam2j34yj71z4h39cvk4gi4565zgjrzsq6xr93i0";
-> -    })
-> -  ];
-> -
-> -  nativeBuildInputs = [ m2r ];
-> +  propagatedBuildInputs = [ setuptools ];
+Code looks okay. Builds as well.
 
-I don't really understand how this works but `setuptools` seems to be required at runtime. If I put it in `nativeBuildInputs` instead, I get this error when trying to use the library:
-```
-$ python myscript.py
-Traceback (most recent call last):
-  File "/path/to/myscript.py", line 6, in <module>
-    from rtlsdr import RtlSdr
-  File "/nix/store/snmxzglk7whjmlnzqw7j67s3hhy07ry7-python3-3.10.11-env/lib/python3.10/site-packages/rtlsdr/__init__.py", line 19, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
+```sh-session
+$ nix build github:soywod/nixpkgs/himalaya-v0.8.0#himalaya
+$ result/bin/himalaya --version
+himalaya 0.8.0
 ```
