@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monotone: unpin boost170
-Date: Mon, 05 Jun 2023 14:08:51 +0000
-Message-ID: <236071.merged.1685974131@nixpkgs.nixlore.dev>
-In-Reply-To: <236071@nixpkgs.nixlore.dev>
-References: <236071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libxc: 6.1.0 -> 6.2.0
+Date: Mon, 05 Jun 2023 14:09:49 +0000
+Message-ID: <236092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236071
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236092
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f2e0e650f6f7ba4b1c3a7ce5cee4d329228bdfd.
+Bot-based backport to `release-23.05`, triggered by a label in #235601.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236092
+base-commit: 70f7275b32f49bc67ae3532b758b80cb6c27f98a
