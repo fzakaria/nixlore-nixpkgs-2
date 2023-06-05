@@ -1,39 +1,61 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/64] signalbackup-tools: 20230531 -> 20230603-2
-Date: Mon, 05 Jun 2023 12:06:26 +0000
-Message-ID: <236079.patch.9d292948c9a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/64] cctools-apple: fix download source
+Date: Mon, 05 Jun 2023 12:06:27 +0000
+Message-ID: <236079.patch.751c4c4af88a@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/9d292948c9a0d1498fa549ffe8598299da267088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/751c4c4af88a40c5c54100de44de50c260680438
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20230531...20230603-2
+This probably hasn’t built for a while. Apple is redirecting to GitHub,
+which results in different hashes for cctools and ld64. While I’m fixing
+the hashes, I also updated the sources to use `fetchFromGitHub`.
 ---
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/cctools/apple.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 8485811f2365..847e6851fa8f 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/os-specific/darwin/cctools/apple.nix b/pkgs/os-specific/darwin/cctools/apple.nix
+index f8ff90dbb13f..7adcfa9539a2 100644
+--- a/pkgs/os-specific/darwin/cctools/apple.nix
++++ b/pkgs/os-specific/darwin/cctools/apple.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
++{ lib, stdenv, fetchFromGitHub, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
  
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20230531";
-+  version = "20230603-2";
+ let
  
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-VK2/LaWO/zXMqSpeEjUM/PBd4MG76HaXY6kENwADN1k=";
-+    hash = "sha256-BcvC50K5yt2aoStyoJ2XZYs3hb2YnVDL3kRpU/Y23Z4=";
+@@ -6,9 +6,11 @@ cctools = stdenv.mkDerivation rec {
+   pname = "cctools";
+   version = "973.0.1";
+ 
+-  src = fetchurl {
+-    url = "https://opensource.apple.com/tarballs/cctools/cctools-${version}.tar.gz";
+-    hash = "sha256-r/6tsyyfi3R/0cLl+lN/B9ZaOaVF+Z7vJ6xj4LzSgiQ=";
++  src = fetchFromGitHub {
++    owner = "apple-oss-distributions";
++    repo = "cctools";
++    rev = "${pname}-${version}";
++    hash = "sha256-0NlDqy3zeg4D0MbDipx0sMYDfzYa63Jxfsckzz/928o=";
+   };
+ 
+   patches = [
+@@ -60,9 +62,11 @@ ld64 = stdenv.mkDerivation rec {
+   pname = "ld64";
+   version = "609";
+ 
+-  src = fetchurl {
+-    url = "https://opensource.apple.com/tarballs/ld64/ld64-${version}.tar.gz";
+-    hash = "sha256-SqQ7SqmK+uOPijzxOTqtkEu3qYmcth6H7rrQ03R1Q+4=";
++  src = fetchFromGitHub {
++    owner = "apple-oss-distributions";
++    repo = "ld64";
++    rev = "${pname}-${version}";
++    hash = "sha256-WAaphem6NS4eCHL/pISlDXnO1CDYTgSrVGzcothh4/Q=";
    };
  
    postPatch = ''
