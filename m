@@ -1,43 +1,40 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump korthout/backport-action from 1.2.0 to 1.3.0
-Date: Mon, 05 Jun 2023 12:00:46 +0000
-Message-ID: <236078.patch.c20235dff5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <236078@nixpkgs.nixlore.dev>
-References: <236078@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/64] haskellPackages.sydtest: Unbreak by disabling test suite.
+Date: Mon, 05 Jun 2023 12:06:08 +0000
+Message-ID: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236078/commits/c20235dff5eb9f6cf9004323c2cb72a1a440cd4e
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 1.2.0 to 1.3.0.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/v1.2.0...v1.3.0)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+If possible, I'd like to see this backported to `23.05`.
 
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 60ceb304ee8a..b20885ae8ce5 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -24,7 +24,7 @@ jobs:
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-       - name: Create backport PRs
--        uses: korthout/backport-action@v1.2.0
-+        uses: korthout/backport-action@v1.3.0
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           copy_labels_pattern: 'severity:\ssecurity'
+GitHub: https://github.com/NixOS/nixpkgs/pull/236079
+base-commit: da072c0d594456cd309f79785b4a97408e3562ac
