@@ -1,45 +1,74 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Update packages from libimobiledevice repository
-Date: Mon, 05 Jun 2023 07:03:29 +0000
-Message-ID: <236033@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] libplist: 2.2.0+date=2022-04-05 -> 2.3.0
+Date: Mon, 05 Jun 2023 07:03:30 +0000
+Message-ID: <236033.patch.bcabf6bc4a57@nixpkgs.nixlore.dev>
+In-Reply-To: <236033@nixpkgs.nixlore.dev>
+References: <236033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033/commits/bcabf6bc4a57691ae4dddeda73af1f5bc158dd44
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-In addition:
-
-1. Specify version in preAutoreconf instead of postPatch. I think it reads clearer.
-2. Enable function that can toggle debug output using "--enable-debug". This is the default in upstream's release process (per their GitHub workflow).
-3. Enable tests.
-4. Add mainProgram attribute so that `nix run nixpkgs#libplist` works.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236033
-base-commit: 0dd3a05f363ac17a0745ae161e426364c09083a5
+ .../libraries/libplist/default.nix            | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/libplist/default.nix b/pkgs/development/libraries/libplist/default.nix
+index 23b1fabce78b..afd28996265c 100644
+--- a/pkgs/development/libraries/libplist/default.nix
++++ b/pkgs/development/libraries/libplist/default.nix
+@@ -10,21 +10,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libplist";
+-  version = "2.2.0+date=2022-04-05";
++  version = "2.3.0";
+ 
+   outputs = [ "bin" "dev" "out" ] ++ lib.optional enablePython "py";
+ 
+   src = fetchFromGitHub {
+     owner = "libimobiledevice";
+     repo = pname;
+-    rev = "db93bae96d64140230ad050061632531644c46ad";
+-    hash = "sha256-8e/PFDhsyrOgmI3vLT1YhcROmbJgArDAJSe8Z2bZafo=";
++    rev = version;
++    hash = "sha256-fZfDSWVRg73dN+WF6LbgRSj8vtyeKeyjC8pWXFxUmBg=";
+   };
+ 
+-  postPatch = ''
+-    echo '${version}' > .tarball-version
+-  '';
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -35,10 +31,18 @@ stdenv.mkDerivation rec {
+     python3.pkgs.cython
+   ];
+ 
+-  configureFlags = lib.optionals (!enablePython) [
++  preAutoreconf = ''
++    export RELEASE_VERSION=${version}
++  '';
++
++  configureFlags = [
++    "--enable-debug"
++  ] ++ lib.optionals (!enablePython) [
+     "--without-cython"
+   ];
+ 
++  doCheck = true;
++
+   postFixup = lib.optionalString enablePython ''
+     moveToOutput "lib/${python3.libPrefix}" "$py"
+   '';
+@@ -49,5 +53,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ infinisil ];
+     platforms = platforms.unix;
++    mainProgram = "plistutil";
+   };
+ }
