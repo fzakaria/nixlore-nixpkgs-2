@@ -1,72 +1,42 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/apfs: clean up code
-Date: Mon, 05 Jun 2023 15:40:16 +0000
-Message-ID: <236104.patch.7573c269a899@nixpkgs.nixlore.dev>
-In-Reply-To: <236104@nixpkgs.nixlore.dev>
-References: <236104@nixpkgs.nixlore.dev>
+Subject: Documentation: Disambiguation of various Bash versions
+Date: Mon, 05 Jun 2023 15:49:50 +0000
+Message-ID: <236105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236104/commits/7573c269a899af49e88007e46154d9a263fac843
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236105
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use `runTest` instead of `handleTest`, which simplifies the code a little
-- Use `lib.maintainers` instead of `pkgs.lib.maintainers`
-- Remove unused function argument `pkgs`
-- Change test name in the kernel module from `test` to `apfs`, since that seems to be a common pattern for the name
----
- nixos/tests/all-tests.nix               | 2 +-
- nixos/tests/apfs.nix                    | 8 ++++----
- pkgs/os-specific/linux/apfs/default.nix | 2 +-
- 3 files changed, 6 insertions(+), 6 deletions(-)
+## Problem
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e597a26f31bb..ba16cd6b883f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -108,7 +108,7 @@ in {
-   alps = handleTest ./alps.nix {};
-   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
-   apcupsd = handleTest ./apcupsd.nix {};
--  apfs = handleTest ./apfs.nix {};
-+  apfs = runTest ./apfs.nix;
-   apparmor = handleTest ./apparmor.nix {};
-   atd = handleTest ./atd.nix {};
-   atop = handleTest ./atop.nix {};
-diff --git a/nixos/tests/apfs.nix b/nixos/tests/apfs.nix
-index 9fe689951c78..15ed5aa7f573 100644
---- a/nixos/tests/apfs.nix
-+++ b/nixos/tests/apfs.nix
-@@ -1,8 +1,8 @@
--import ./make-test-python.nix ({ pkgs, ... }: {
-+{ lib, ... }: {
-   name = "apfs";
--  meta.maintainers = with pkgs.lib.maintainers; [ Luflosi ];
-+  meta.maintainers = with lib.maintainers; [ Luflosi ];
- 
--  nodes.machine = { pkgs, ... }: {
-+  nodes.machine = {
-     virtualisation.emptyDiskImages = [ 1024 ];
- 
-     boot.supportedFilesystems = [ "apfs" ];
-@@ -62,4 +62,4 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-           "apfsck /dev/vdb",
-       )
-   '';
--})
-+}
-diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
-index 70c344903f54..590266fab34b 100644
---- a/pkgs/os-specific/linux/apfs/default.nix
-+++ b/pkgs/os-specific/linux/apfs/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
-     "INSTALL_MOD_PATH=$(out)"
-   ];
- 
--  passthru.tests.test = nixosTests.apfs;
-+  passthru.tests.apfs = nixosTests.apfs;
- 
-   meta = with lib; {
-     description = "APFS module for linux";
+I was recently trying to set up a Nix-dependent Bash script with various sub-dependencies declaratively asserted, and I accidentally specified the `bash` module instead of the `bashInteractive` module. This violates POLS for the vast majority of end-users (for pretty much every other package manager in every other distro, `bash` is the expected interactive variant), but since it's likely too late/too painful to designate `bash` the interactive one in Nix and, say, `bashNoninteractive` the non-interactive one, and since there is also now a `bashInteractiveFHS` variant, I thought it best to just add more documentation for now to the different variants to disambiguate this for Nix-inexperienced users.
+
+Based on tickets like these examples, this misunderstanding seems to be the source of recurring problems:
+https://github.com/NixOS/nixpkgs/issues/59209
+https://github.com/NixOS/nixpkgs/issues/29960
+https://github.com/NixOS/nixpkgs/issues/27126
+
+## Proposal
+
+Alter the documentation logic to account for all 3 variants and document as appropriate: `bash`, `bashInteractive` and `bashInteractiveFHS`.
+
+I actually have the changes ready to go, I just have to figure out what branch to create the PR against as this is my first commit to Nix! The diff/patch looks like this: https://gist.github.com/pmarreck/4b69128c440545c51c47556b64416541
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236105
