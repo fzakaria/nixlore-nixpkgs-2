@@ -1,15 +1,16 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
-Date: Sun, 04 Jun 2023 11:17:26 +0000
-Message-ID: <218803.c1575526730@nixpkgs.nixlore.dev>
-In-Reply-To: <218803@nixpkgs.nixlore.dev>
-References: <218803@nixpkgs.nixlore.dev>
+Subject: Re: bottles: consider backporting to nixos-stable
+Date: Mon, 05 Jun 2023 10:07:22 +0000
+Message-ID: <218642.c1576507308@nixpkgs.nixlore.dev>
+In-Reply-To: <218642@nixpkgs.nixlore.dev>
+References: <218642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#issuecomment-1575526730
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218642#issuecomment-1576507308
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why would I thank them? It's non-constructive, what should I do here? Reopen the PR and remove the arguably unnecessary duplication of a name? I'm not here to get educated or something.
+NixOS 23.05 released, so technically the latest version of Bottles is now on stable.
+Development also massively slowed down, meaning that having that there won't be many changes between NixOS stable and unstable.
