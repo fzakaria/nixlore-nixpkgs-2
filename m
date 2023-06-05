@@ -1,40 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/64] monit: remove libSystem hack
-Date: Mon, 05 Jun 2023 12:07:05 +0000
-Message-ID: <236079.patch.133b04b5112f@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/64] python311Packages.pyipp: 0.13.0 -> 0.14.1
+Date: Mon, 05 Jun 2023 12:07:06 +0000
+Message-ID: <236079.patch.4d51f59e405f@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/133b04b5112f42c8e8ec8462356b056398b6a392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/4d51f59e405f1de0f5effd9cfd0846c9b082cc26
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/monit/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Diff: https://github.com/ctalkington/python-ipp/compare/0.13.0...0.14.1
 
-diff --git a/pkgs/tools/system/monit/default.nix b/pkgs/tools/system/monit/default.nix
-index a5e0a409ffc9..f1ebd6596c5b 100644
---- a/pkgs/tools/system/monit/default.nix
-+++ b/pkgs/tools/system/monit/default.nix
-@@ -24,16 +24,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ bison flex ] ++
-     lib.optionals stdenv.hostPlatform.isDarwin [
-       darwin.apple_sdk.frameworks.DiskArbitration
-+      darwin.apple_sdk.frameworks.System
-     ];
+Changelog: https://github.com/ctalkington/python-ipp/releases/tag/0.14.1
+---
+ pkgs/development/python-modules/pyipp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
+index 15ad2d5a75fa..7970db4cbe3e 100644
+--- a/pkgs/development/python-modules/pyipp/default.nix
++++ b/pkgs/development/python-modules/pyipp/default.nix
+@@ -15,7 +15,7 @@
  
-   buildInputs = [ zlib.dev libxcrypt ] ++
-     lib.optionals useSSL [ openssl ] ++
-     lib.optionals usePAM [ pam ];
+ buildPythonPackage rec {
+   pname = "pyipp";
+-  version = "0.13.0";
++  version = "0.14.1";
+   format = "pyproject";
  
--  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace configure --replace "-framework System" "-lSystem"
--  '';
--
-   configureFlags = [
-     (lib.withFeature usePAM "pam")
-   ] ++ (if useSSL then [
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+    owner = "ctalkington";
+    repo = "python-ipp";
+    rev = version;
+-   hash = "sha256-lVpXtPxZZCyWycmkXZTMo5WTPtlehNY5IX7tiyIb1uM=";
++   hash = "sha256-l8zDgqv8+9r15dt1YeuAYq2GCl9JsrtNRjPlQ9A7H9c=";
+   };
+ 
+   postPatch = ''
