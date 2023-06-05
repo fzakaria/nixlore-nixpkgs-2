@@ -1,38 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.wallbox: 0.4.12 -> 0.4.14
-Date: Mon, 05 Jun 2023 07:21:56 +0000
-Message-ID: <236042.patch.1e0a13349f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.wallbox: add changelog to meta
+Date: Mon, 05 Jun 2023 07:21:57 +0000
+Message-ID: <236042.patch.5567510f9e54@nixpkgs.nixlore.dev>
 In-Reply-To: <236042@nixpkgs.nixlore.dev>
 References: <236042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236042/commits/1e0a13349f70642da520494cb16b223f28cae458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236042/commits/5567510f9e54f33125d3ccad021a63739e318532
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add format
+- update sorting
 ---
- pkgs/development/python-modules/wallbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wallbox/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wallbox/default.nix b/pkgs/development/python-modules/wallbox/default.nix
-index da2b93e9d67b..790762daef9f 100644
+index 790762daef9f..4fe26418ef83 100644
 --- a/pkgs/development/python-modules/wallbox/default.nix
 +++ b/pkgs/development/python-modules/wallbox/default.nix
-@@ -9,13 +9,13 @@
- 
+@@ -1,8 +1,8 @@
+ { lib
++, aenum
+ , buildPythonPackage
+-, pythonOlder
+ , fetchPypi
+-, aenum
++, pythonOlder
+ , requests
+ , simplejson
+ }:
+@@ -10,6 +10,7 @@
  buildPythonPackage rec {
    pname = "wallbox";
--  version = "0.4.12";
-+  version = "0.4.14";
+   version = "0.4.14";
++  format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/RM1tqtGBCUa1fcqh5yvVQMNzaEqpAUPonciEIE6lC4=";
-+    hash = "sha256-HKlq5DPG3HD9i9LLTJdlzEFim+2hBdSfKl43BojhEf8=";
-   };
+@@ -27,11 +28,14 @@ buildPythonPackage rec {
+   # no tests implemented
+   doCheck = false;
  
-   propagatedBuildInputs = [
+-  pythonImportsCheck = [ "wallbox" ];
++  pythonImportsCheck = [
++    "wallbox"
++  ];
+ 
+   meta = with lib; {
+     description = "Module for interacting with Wallbox EV charger api";
+     homepage = "https://github.com/cliviu74/wallbox";
++    changelog = "https://github.com/cliviu74/wallbox/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
