@@ -1,15 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egglog: init at unstable-2023-05-22
-Date: Mon, 05 Jun 2023 16:27:03 +0000
-Message-ID: <235807.merged.1685982423@nixpkgs.nixlore.dev>
-In-Reply-To: <235807@nixpkgs.nixlore.dev>
-References: <235807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
+Date: Mon, 05 Jun 2023 16:42:03 +0000
+Message-ID: <235798.rc1218329053@nixpkgs.nixlore.dev>
+In-Reply-To: <235798.rc1216047776@nixpkgs.nixlore.dev>
+References: <235798@nixpkgs.nixlore.dev> <235798.rc1216047776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235807
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1218329053
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40fbe215ac4301afff1f0100155bbc6fa0ba391c.
+> diff --git a/pkgs/development/python-modules/fugashi/default.nix b/pkgs/development/python-modules/fugashi/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +  propagatedBuildInputs = [ cython ];
+> +
+> +  nativeBuildInputs = [ mecab setuptools-scm ];
+> +
+
+You were right, `unidic-lite` was also needed in `nativeCheckInputs`.
+All tests are now green on my end !
+
+Can you verify the package works on your end @natsukium ?
+I will then clean/squash the commits.
