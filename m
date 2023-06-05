@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-leaflet: add changelog to meta
-Date: Mon, 05 Jun 2023 16:07:06 +0000
-Message-ID: <236107.patch.7d5ddf8b1d12@nixpkgs.nixlore.dev>
-In-Reply-To: <236107@nixpkgs.nixlore.dev>
-References: <236107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composable_kernel: wat
+Date: Mon, 05 Jun 2023 16:09:00 +0000
+Message-ID: <236057.c1577084045@nixpkgs.nixlore.dev>
+In-Reply-To: <236057@nixpkgs.nixlore.dev>
+References: <236057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236107/commits/7d5ddf8b1d1215502bcc6b56fdd42f2351f19e3f
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236057#issuecomment-1577084045
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-leaflet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Turns out it got broken by this glibc change: 
 
-diff --git a/pkgs/development/python-modules/django-leaflet/default.nix b/pkgs/development/python-modules/django-leaflet/default.nix
-index 59c56b2b0a50..7ea1ba4a58d9 100644
---- a/pkgs/development/python-modules/django-leaflet/default.nix
-+++ b/pkgs/development/python-modules/django-leaflet/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
- 
-   # The tests seem to be impure.
-   # They are throwing a error about unset configs:
--  # > django.core.exceptions.ImproperlyConfigured: Requested setting LEAFLET_CONFIG, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
-+  # > django.core.exceptions.ImproperlyConfigured: Requested setting LEAFLET_CONFIG, but settings are not configured.
-   doCheck = false;
- 
-   # This dosn't work either because of the same exception as above
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-   meta = with pkgs.lib; {
-     description = "Allows you to use Leaflet in your Django projects";
-     homepage = "https://github.com/makinacorpus/django-leaflet";
-+    changelog = "https://github.com/makinacorpus/django-leaflet/blob/${version}/CHANGES";
-     license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ janik ];
-   };
+https://git.savannah.gnu.org/gitweb/?p=coreutils.git;a=blob;f=NEWS;h=3d19c3bad44f7d21446561449abd07f3794ff0c0;hb=HEAD#l171
