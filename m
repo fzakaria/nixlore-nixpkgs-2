@@ -1,19 +1,28 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 23.05.0 -> 23.06.0
-Date: Mon, 05 Jun 2023 09:53:00 +0000
-Message-ID: <236004.r1462167300@nixpkgs.nixlore.dev>
-In-Reply-To: <236004@nixpkgs.nixlore.dev>
-References: <236004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymodbus: 3.1.3 -> 3.3.0
+Date: Mon, 05 Jun 2023 09:55:16 +0000
+Message-ID: <236049.c1576487402@nixpkgs.nixlore.dev>
+In-Reply-To: <236049@nixpkgs.nixlore.dev>
+References: <236049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236004#pullrequestreview-1462167300
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236049#issuecomment-1576487402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 236049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-~I'm not sure what ofborg is unhappy about, but~ I was able to build and test this on x86_64-linux, aarch64-linux and x86_64-darwin
+  1 package failed to build:
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+- home-assistant-component-tests.modbus
+
+  6 packages built:
+
+- expliot
+- expliot.dist
+- python310Packages.pymodbus
+- python310Packages.pymodbus.dist
+- python311Packages.pymodbus
+- python311Packages.pymodbus.dist
