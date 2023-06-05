@@ -1,47 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardware/i2c: fix uaccess rule
-Date: Mon, 05 Jun 2023 07:32:28 +0000
-Message-ID: <236048.patch.b4e5de4ba466@nixpkgs.nixlore.dev>
-In-Reply-To: <236048@nixpkgs.nixlore.dev>
-References: <236048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.med-module: reactive examples
+Date: Mon, 05 Jun 2023 07:34:31 +0000
+Message-ID: <236047.c1576224632@nixpkgs.nixlore.dev>
+In-Reply-To: <236047@nixpkgs.nixlore.dev>
+References: <236047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236048/commits/b4e5de4ba4666951e501a01e1d1483531ce32009
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236047#issuecomment-1576224632
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/i2c.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Thanks!
 
-diff --git a/nixos/modules/hardware/i2c.nix b/nixos/modules/hardware/i2c.nix
-index c0423cc5d997..9a5a2e44813e 100644
---- a/nixos/modules/hardware/i2c.nix
-+++ b/nixos/modules/hardware/i2c.nix
-@@ -1,4 +1,4 @@
--{ config, lib, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -31,10 +31,14 @@ in
-       i2c = { };
-     };
- 
--    services.udev.extraRules = ''
--      # allow group ${cfg.group} and users with a seat use of i2c devices
--      ACTION=="add", KERNEL=="i2c-[0-9]*", TAG+="uaccess", GROUP="${cfg.group}", MODE="660"
--    '';
-+    services.udev.packages = lib.singleton (pkgs.writeTextFile
-+      { name = "i2c-udev-rules";
-+        text = ''
-+          # allow group ${cfg.group} and users with a seat use of i2c devices
-+          ACTION=="add", KERNEL=="i2c-[0-9]*", TAG+="uaccess", GROUP="${cfg.group}", MODE="660"
-+        '';
-+        destination = "/etc/udev/rules.d/70-i2c.rules";
-+      });
- 
-   };
- 
+Could you make sure that your PR title and commit message matches the format from https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes?
