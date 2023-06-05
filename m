@@ -1,46 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/64] sccache: 0.5.2 -> 0.5.3
-Date: Mon, 05 Jun 2023 12:06:31 +0000
-Message-ID: <236079.patch.6a4047f3d402@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/64] unifiedpush-common-proxies: 1.3.0 -> 1.5.0
+Date: Mon, 05 Jun 2023 12:06:32 +0000
+Message-ID: <236079.patch.54ac654ad8f9@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/6a4047f3d4023417bbdb1380ee587fd7e3002cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/54ac654ad8f90872ce8f31f533352c82b916f0a0
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mozilla/sccache/compare/v0.5.2...v0.5.3
-
-Changelog: https://github.com/mozilla/sccache/releases/tag/v0.5.3
 ---
- pkgs/development/tools/misc/sccache/default.nix | 6 +++---
+ pkgs/servers/unifiedpush-common-proxies/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-index bca8a508e33c..7511f47f9a6b 100644
---- a/pkgs/development/tools/misc/sccache/default.nix
-+++ b/pkgs/development/tools/misc/sccache/default.nix
-@@ -1,17 +1,17 @@
- { lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, stdenv, Security }:
+diff --git a/pkgs/servers/unifiedpush-common-proxies/default.nix b/pkgs/servers/unifiedpush-common-proxies/default.nix
+index 0198c22baba9..8e2f81fa4ad3 100644
+--- a/pkgs/servers/unifiedpush-common-proxies/default.nix
++++ b/pkgs/servers/unifiedpush-common-proxies/default.nix
+@@ -5,16 +5,16 @@
  
- rustPlatform.buildRustPackage rec {
--  version = "0.5.2";
-+  version = "0.5.3";
-   pname = "sccache";
+ buildGoModule rec {
+   pname = "unifiedpush-common-proxies";
+-  version = "1.3.0";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "sccache";
+     owner = "unifiedpush";
+     repo = "common-proxies";
      rev = "v${version}";
--    sha256 = "sha256-CriVsjxbfe3iJ0FD9HAve3QunBt3rWkzWqQDuJcPR9A=";
-+    sha256 = "sha256-oyuXpb0K2lUnjenYrSHhJ+JaRzfoSSkbPyzA4xersQY=";
+-    sha256 = "sha256-spOLgSqiEySVc7imeTeg83MO5cw5nea0qD6OV8JRI6Y=";
++    sha256 = "sha256-eonKHhaH7mAdW7ouprQivMxKPGFv0s1m/S8jGwid8kM=";
    };
  
--  cargoSha256 = "sha256-/pr+YT0ZejF0EpxZUlUBS21crtuhE/M222kvLAXaoyU=";
-+  cargoSha256 = "sha256-StPUajNtHLd8YcjUDTd+X75PeldWltV9Wp/L3QhB3Vs=";
+-  vendorSha256 = "13mxdjc9fvajl0w78a5g1cqadgmxsx74zz8npp5h2s68zkl8sjxk";
++  vendorSha256 = "sha256-s0uN6PzIaAHLvRb9T07Xvb6mMAuvKHQ4oFJtl5hsvY4=";
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+   meta = with lib; {
+     description = "A set of rewrite proxies and gateways for UnifiedPush";
