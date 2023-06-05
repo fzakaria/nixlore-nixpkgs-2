@@ -1,127 +1,38 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-network not active in stage2 when `boot.initrd.network.flushBeforeStage2 = false`
-Date: Mon, 05 Jun 2023 20:38:39 +0000
-Message-ID: <236146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.62.1 -> 0.63.1
+Date: Mon, 05 Jun 2023 20:46:02 +0000
+Message-ID: <236147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236146
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236147
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When using systemd-networkd to manage network devices together with stage1 systemd, the networkd daemon doesn't survive switching to stage2 if `boot.initrd.network.flushBeforeStage2 = false;`.
+###### Things done
 
-Specifically, `systemd.network.enable = true;` should be enabled and some other networking devices should be configured. I've included a patch for the `systemd-initrd-networkd` test below that formalizes this.
-
-### Steps To Reproduce
-
-Apply this patch to the nixpkgs tests and run `nix-build -A nixosTests.systemd-initrd-networkd`:
-
-```diff
-diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
-index 00ecbec5613..dd77fd2bc8b 100644
---- a/nixos/tests/systemd-initrd-networkd.nix
-+++ b/nixos/tests/systemd-initrd-networkd.nix
-@@ -18,6 +18,45 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         inherit script;
-       };
-     };
-+
-+    mkNetworkdFlushTest = flush: script: { config, lib, ... }: {
-+      networking.useDHCP = lib.mkForce false;
-+      boot.initrd.network.flushBeforeStage2 = flush;
-+      boot.initrd.systemd.network = {
-+        enable = true;
-+        networks = {inherit (config.systemd.network.networks) "10-extra-1";};
-+      };
-+
-+      systemd.network.enable = true;
-+      systemd.network.netdevs."10-extra-1".netdevConfig = {
-+        Name = "extra-1";
-+        Kind = "dummy";
-+      };
-+      systemd.network.networks."10-extra-1" = {
-+        matchConfig.Name = "extra-1";
-+        address = [ "172.31.0.1/32" "fc00:172:31::1/128" ];
-+        linkConfig.RequiredForOnline = "routable";
-+      };
-+
-+      systemd.network.netdevs."10-extra-2".netdevConfig = {
-+        Name = "extra-2";
-+        Kind = "dummy";
-+      };
-+      systemd.network.networks."10-extra-2" = {
-+        matchConfig.Name = "extra-2";
-+        address = [ "172.31.0.2/32" "fc00:172:31::2/128" ];
-+        linkConfig.RequiredForOnline = "routable";
-+      };
-+
-+      systemd.services.check-flush = {
-+        requiredBy = ["multi-user.target"];
-+        before = ["network-pre.target" "multi-user.target"];
-+        unitConfig.DefaultDependencies = false;
-+        serviceConfig.Type = "oneshot";
-+        path = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
-+        inherit script;
-+      };
-+    };
-   in {
-     basic = { ... }: {
-       boot.initrd.network.enable = true;
-@@ -59,6 +98,20 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         exit 1
-       fi
-     '';
-+
-+    networkdDoFlush = mkNetworkdFlushTest true ''
-+      if ip addr | grep 172.31.0.1; then
-+        echo "Network configuration survived switch-root; flushBeforeStage2 failed"
-+        exit 1
-+      fi
-+    '';
-+
-+    networkdDontFlush = mkNetworkdFlushTest false ''
-+      if ! (ip addr | grep 172.31.0.1); then
-+        echo "Network configuration didn't survive switch-root"
-+        exit 1
-+      fi
-+    '';
-   };
-
-   testScript = ''
-@@ -66,9 +119,20 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-     basic.wait_for_unit("multi-user.target")
-     doFlush.wait_for_unit("multi-user.target")
-     dontFlush.wait_for_unit("multi-user.target")
-+
-     # Make sure the systemd-network user was set correctly in initrd
-     basic.succeed("[ $(stat -c '%U,%G' /run/systemd/netif/links) = systemd-network,systemd-network ]")
-     basic.succeed("ip addr show >&2")
-     basic.succeed("ip route show >&2")
-+
-+    networkdDoFlush.wait_for_unit("multi-user.target")
-+    networkdDoFlush.succeed("ip addr show extra-1 >&2")
-+    networkdDoFlush.succeed("ip addr show extra-2 >&2")
-+    networkdDoFlush.succeed("systemctl status systemd-networkd.service | grep 'Active: active'")
-+
-+    networkdDontFlush.wait_for_unit("multi-user.target")
-+    networkdDontFlush.succeed("ip addr show extra-1 >&2")
-+    networkdDontFlush.succeed("ip addr show extra-2 >&2")
-+    networkdDontFlush.succeed("systemctl status systemd-networkd.service | grep 'Active: active'")
-   '';
- })
-```
-
-### Expected behavior
-
-systemd-network lives even if boot.initrd.network.flushBeforeStage2 is false.
-
-### Notify maintainers
-
-CC @ElvishJerricco
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236146
+GitHub: https://github.com/NixOS/nixpkgs/pull/236147
+base-commit: d929ec331e229ee6d2a07666b55e47056bacddf1
