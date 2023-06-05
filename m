@@ -1,28 +1,55 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymodbus: 3.1.3 -> 3.3.0
-Date: Mon, 05 Jun 2023 09:55:16 +0000
-Message-ID: <236049.c1576487402@nixpkgs.nixlore.dev>
-In-Reply-To: <236049@nixpkgs.nixlore.dev>
-References: <236049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.croniter: 1.3.14 -> 1.3.15
+Date: Mon, 05 Jun 2023 10:03:58 +0000
+Message-ID: <236051.c1576501575@nixpkgs.nixlore.dev>
+In-Reply-To: <236051@nixpkgs.nixlore.dev>
+References: <236051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236049#issuecomment-1576487402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236051#issuecomment-1576501575
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 236051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  8 packages marked as broken and skipped:
 
-- home-assistant-component-tests.modbus
+- apache-airflow
+- apache-airflow.dist
+- archivebox
+- archivebox.dist
+- python310Packages.apache-airflow
+- python310Packages.apache-airflow.dist
+- python311Packages.apache-airflow
+- python311Packages.apache-airflow.dist
 
-  6 packages built:
+  26 packages built:
 
-- expliot
-- expliot.dist
-- python310Packages.pymodbus
-- python310Packages.pymodbus.dist
-- python311Packages.pymodbus
-- python311Packages.pymodbus.dist
+- home-assistant-component-tests.utility_meter
+- home-assistant-component-tests.xiaomi_miio
+- mailman-web
+- mailman-web.dist
+- privacyidea
+- privacyidea.dist
+- python310Packages.aiocron
+- python310Packages.aiocron.dist
+- python310Packages.croniter
+- python310Packages.croniter.dist
+- python310Packages.django-q
+- python310Packages.django-q.dist
+- python310Packages.python-miio
+- python310Packages.python-miio.dist
+- python311Packages.aiocron
+- python311Packages.aiocron.dist
+- python311Packages.croniter
+- python311Packages.croniter.dist
+- python311Packages.django-q
+- python311Packages.django-q.dist
+- python311Packages.python-miio
+- python311Packages.python-miio.dist
+- safeeyes
+- safeeyes.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
