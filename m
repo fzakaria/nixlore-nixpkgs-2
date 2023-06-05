@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ios-webkit-debug-proxy: init at 1.9.0
-Date: Sun, 04 Jun 2023 22:29:56 +0000
-Message-ID: <232212.merged.1685917796@nixpkgs.nixlore.dev>
-In-Reply-To: <232212@nixpkgs.nixlore.dev>
-References: <232212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera-dev: init at 101.0.4822.0
+Date: Mon, 05 Jun 2023 01:48:13 +0000
+Message-ID: <232524.c1575919939@nixpkgs.nixlore.dev>
+In-Reply-To: <232524@nixpkgs.nixlore.dev>
+References: <232524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232524#issuecomment-1575919939
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f614105d5d0c0b9f5229d25b5ca367e27c9827ce.
+Have tested this and it works as expected, implementation also looks reasonable
