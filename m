@@ -1,15 +1,23 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Mon, 05 Jun 2023 21:55:08 +0000
-Message-ID: <234859.r1463559824@nixpkgs.nixlore.dev>
-In-Reply-To: <234859@nixpkgs.nixlore.dev>
-References: <234859@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 21:59:38 +0000
+Message-ID: <234859.rc1218639084@nixpkgs.nixlore.dev>
+In-Reply-To: <234859.rc1218634812@nixpkgs.nixlore.dev>
+References: <234859@nixpkgs.nixlore.dev> <234859.rc1218634812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#pullrequestreview-1463559824
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#discussion_r1218639084
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the rationale for keeping the override BTW? We could also drop both altogether, right?
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -651,7 +651,7 @@ rec {
+>          darwin = super.darwin.overrideScope (_: _: {
+>            inherit (darwin) dyld ICU Libsystem Csu libiconv rewrite-tbd;
+>          } // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
+> -          inherit (darwin) binutils binutils-unwrapped cctools;
+> +          inherit (darwin) binutils binutils-unwrapped cctools cctools-port;
+
+I think we’d want the override to make sure darwin.cctools is the same as what’s used in the stdenv. Dropping cctools by itself should be okay though.
