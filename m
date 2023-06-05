@@ -1,38 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/public-inbox: make coderepo paths accessible
-Date: Mon, 05 Jun 2023 20:32:32 +0000
-Message-ID: <236144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/public-inbox: make coderepo paths accessible
+Date: Mon, 05 Jun 2023 20:32:33 +0000
+Message-ID: <236144.patch.6c45127a6cab@nixpkgs.nixlore.dev>
+In-Reply-To: <236144@nixpkgs.nixlore.dev>
+References: <236144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236144/commits/6c45127a6cabcfb7cf2bc3992b3c9d0b6020800d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236144
-base-commit: 07745bbbaf0e24f640be6494bc6ed114c50df05f
+ nixos/modules/services/mail/public-inbox.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+index 099997fa9fe9..6acd61b9e048 100644
+--- a/nixos/modules/services/mail/public-inbox.nix
++++ b/nixos/modules/services/mail/public-inbox.nix
+@@ -461,6 +461,8 @@ in
+           after = [ "public-inbox-init.service" "public-inbox-watch.service" ];
+           requires = [ "public-inbox-init.service" ];
+           serviceConfig = {
++            BindPathsReadOnly =
++              map (c: c.dir) (lib.attrValues cfg.settings.coderepo);
+             ExecStart = escapeShellArgs (
+               [ "${cfg.package}/bin/public-inbox-httpd" ] ++
+               cfg.http.args ++
