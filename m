@@ -1,17 +1,26 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.3.1 -> 1.4.0
-Date: Mon, 05 Jun 2023 07:38:07 +0000
-Message-ID: <235985.r1461893498@nixpkgs.nixlore.dev>
-In-Reply-To: <235985@nixpkgs.nixlore.dev>
-References: <235985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyquil: 3.5.2 -> 3.5.4
+Date: Mon, 05 Jun 2023 07:38:11 +0000
+Message-ID: <236030.c1576232379@nixpkgs.nixlore.dev>
+In-Reply-To: <236030@nixpkgs.nixlore.dev>
+References: <236030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235985#pullrequestreview-1461893498
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236030#issuecomment-1576232379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 236030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: developer-guy <developer-guy@users.noreply.github.com>
+  8 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.cirq-rigetti.dist
+- python310Packages.cirq.dist
+- python310Packages.pyquil
+- python310Packages.pyquil.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
