@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cypthon: moduralize so it can be called with other versions
-Date: Mon, 05 Jun 2023 11:29:52 +0000
-Message-ID: <234797.c1576616516@nixpkgs.nixlore.dev>
-In-Reply-To: <234797@nixpkgs.nixlore.dev>
-References: <234797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: backport gcc-13 fix
+Date: Mon, 05 Jun 2023 12:15:53 +0000
+Message-ID: <234876.merged.1685967353@nixpkgs.nixlore.dev>
+In-Reply-To: <234876@nixpkgs.nixlore.dev>
+References: <234876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234797#issuecomment-1576616516
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234876
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've released https://github.com/cachix/nixpkgs-python that relies on this PR.
+Merged into staging as 992c2ab7df48f42be5b0e164f2f366ec91d70e35.
