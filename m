@@ -1,27 +1,19 @@
-From: "nielsegberts" <nielsegberts@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebrowser: init at 2.23.0
-Date: Mon, 05 Jun 2023 10:16:27 +0000
-Message-ID: <234506.rc1217853921@nixpkgs.nixlore.dev>
-In-Reply-To: <234506.rc1217834575@nixpkgs.nixlore.dev>
-References: <234506@nixpkgs.nixlore.dev> <234506.rc1217834575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2023.Q2.1 -> 2023.Q2.2
+Date: Mon, 05 Jun 2023 12:12:07 +0000
+Message-ID: <234366.r1462393700@nixpkgs.nixlore.dev>
+In-Reply-To: <234366@nixpkgs.nixlore.dev>
+References: <234366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234506#discussion_r1217853921
-X-GitHub-Login: nielsegberts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234366#pullrequestreview-1462393700
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/filebrowser/default.nix b/pkgs/applications/networking/filebrowser/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-MR0ju2Nomb3j78Z+1YcJY+jPd40MZpuOTuQJM94AM8A=";
-> +
-> +  excludedPackages = [ "tools" ];
-> +
-> +  preBuild = ''
-> +    cp -r ${frontend}/dist/* frontend/dist
+Approved.
 
-Yep that works, thanks
+Builds and works, thanks!
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
