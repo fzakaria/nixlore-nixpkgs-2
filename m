@@ -1,40 +1,62 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glfw3: drop libGL on darwin
-Date: Mon, 05 Jun 2023 08:58:36 +0000
-Message-ID: <236055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glfw3: drop libGL on darwin
+Date: Mon, 05 Jun 2023 08:58:37 +0000
+Message-ID: <236055.patch.49cacc1dcd63@nixpkgs.nixlore.dev>
+In-Reply-To: <236055@nixpkgs.nixlore.dev>
+References: <236055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236055/commits/49cacc1dcd63e0621a55a503dca36eef31ee49d9
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Must be nixpkgs-reviewed on `x86_64-darwin` before merging to avoid SDK conflicts.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236055
-base-commit: 0152258d4e083fab35a76cb5b0871d70c717f4c7
+ pkgs/development/libraries/glfw/3.x.nix | 6 +++---
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
+index 1b97bb108a79..15c5e7d9ca58 100644
+--- a/pkgs/development/libraries/glfw/3.x.nix
++++ b/pkgs/development/libraries/glfw/3.x.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, cmake
+ , libGL, libXrandr, libXinerama, libXcursor, libX11, libXi, libXext
+-, Cocoa, Kernel, fixDarwinDylibNames
++, Carbon, Cocoa, Kernel, OpenGL, fixDarwinDylibNames
+ , waylandSupport ? false, extra-cmake-modules, wayland
+ , wayland-protocols, libxkbcommon
+ }:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   # Fix linkage issues on X11 (https://github.com/NixOS/nixpkgs/issues/142583)
+   patches = lib.optional (!waylandSupport) ./x11.patch;
+ 
+-  propagatedBuildInputs = [ libGL ];
++  propagatedBuildInputs = [ (if stdenv.isDarwin then OpenGL else libGL) ];
+ 
+   nativeBuildInputs = [ cmake ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     if waylandSupport
+     then [ wayland wayland-protocols libxkbcommon ]
+     else [ libX11 libXrandr libXinerama libXcursor libXi libXext ]
+-         ++ lib.optionals stdenv.isDarwin [ Cocoa Kernel ];
++         ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa Kernel ];
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 349550028226..a359a04a3e79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20737,7 +20737,7 @@ with pkgs;
+   };
+   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
+   glfw3 = callPackage ../development/libraries/glfw/3.x.nix {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa Kernel;
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa Kernel OpenGL;
+   };
+ 
+   glibc = callPackage ../development/libraries/glibc {
