@@ -1,117 +1,65 @@
-From: "Yaya" <github@uwu.is>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 16.0.1 -> 16.0.2
-Date: Mon, 05 Jun 2023 21:03:33 +0000
-Message-ID: <236150.patch.95905e84bed0@nixpkgs.nixlore.dev>
-In-Reply-To: <236150@nixpkgs.nixlore.dev>
-References: <236150@nixpkgs.nixlore.dev>
+Subject: aws-cdk: Can not initialize project
+Date: Mon, 05 Jun 2023 21:06:56 +0000
+Message-ID: <236151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236150/commits/95905e84bed03de41d7e7fd07d57fab9bd5f0695
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236151
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab/-/blob/v16.0.2-ee/CHANGELOG.md
+### Describe the bug
+When initializing a project with `aws-cdk`, I get the following error:
+```
+nix run nixpkgs#nodePackages.aws-cdk -- init app --language typescript
+Applying project template app for typescript
 
-Fixes CVE-2023-2442
-Fixes CVE-2023-2199
-Fixes CVE-2023-2198
-Fixes CVE-2023-2132
-Fixes CVE-2023-0121
-Fixes CVE-2023-2589
-Fixes CVE-2023-2015
-Fixes CVE-2023-2485
-Fixes CVE-2023-2001
-Fixes CVE-2023-0921
-Fixes CVE-2023-1204
-Fixes CVE-2023-0508
-Fixes CVE-2023-1825
-Fixes CVE-2023-2013
+Cannot read properties of undefined (reading 'replace')
+```
+
+### Expected behavior
+The project is correctly initialized.
+
+### Additional context
+I can initialize the project using `pkgs.nodejs` and `npx aws-cdk init app --language typescript`, which is a bit weird.
+
+### Notify maintainers
+No maintainers are listed.
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.11 (Tapir), 23.11.20230605.7409480`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.0`
+ - nixpkgs: `/nix/store/my1b33f1dm7srg8ngcmk769ahkslgkaz-source`
+```
+
+Thanks!
+
+EDIT: When running the failing command with `--verbose`, I get the following stack trace:
+```
+[22:56:19] Determining if we're on an EC2 instance.
+[22:56:19] Does not look like an EC2 instance.
+[22:56:19] Reading cached notices from /home/dominik/.cdk/cache/notices.json
+[22:56:19] Unable to determine AWS region from environment or AWS configuration (profile: "default"), defaulting to 'us-east-1'
+[22:56:19] Toolkit stack: CDKToolkit
+Applying project template app for typescript
+[22:56:19] Reading cached notices from /home/dominik/.cdk/cache/notices.json
+
+Cannot read properties of undefined (reading 'replace')
+[22:56:20] TypeError: Cannot read properties of undefined (reading 'replace')
+    at InitTemplate.expand (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:402:27303)
+    at InitTemplate.installFiles (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:402:26436)
+    at async InitTemplate.install (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:402:25683)
+    at async initializeProject (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:402:21259)
+    at async cliInit (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:402:19478)
+    at async exec4 (/nix/store/npl84qpcnya069k8389rd81l7jjsll53-aws-cdk-2.82.0/lib/node_modules/aws-cdk/lib/index.js:455:51970)
+```
+
 ---
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-pages/default.nix                  |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index e1f099bb22f1..82996fe58857 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "16.0.1",
--  "repo_hash": "sha256-TApZSavGA361Pue0u21Der6CUABhp/hwewUe9YExLAs=",
-+  "version": "16.0.2",
-+  "repo_hash": "sha256-qAwO/5eyyYdpwSUg3lC8jOFoBc8H6yhgiHUbx+Ww6Uc=",
-   "yarn_hash": "0yy04jnfvn5dgciqd105xiwg7chjwp3w6iqbjpylak9h82ci6wlh",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v16.0.1-ee",
-+  "rev": "v16.0.2-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "16.0.1",
--    "GITLAB_PAGES_VERSION": "16.0.1",
-+    "GITALY_SERVER_VERSION": "16.0.2",
-+    "GITLAB_PAGES_VERSION": "16.0.2",
-     "GITLAB_SHELL_VERSION": "14.20.0",
--    "GITLAB_WORKHORSE_VERSION": "16.0.1"
-+    "GITLAB_WORKHORSE_VERSION": "16.0.2"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index c21d1312a457..e6dc566d4e10 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "16.0.1";
-+  version = "16.0.2";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -24,7 +24,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      sha256 = "sha256-2OlCjwcJ0RydbKI15X4wZ20XVclC44McNig95UndDGg=";
-+      sha256 = "sha256-dtGtWV+lfTp9pKipAHx3FUIPaUobiRLsKYbULpuIgRY=";
-     };
- 
-     vendorSha256 = "sha256-KBhTI70eReZGSd7RxwGXcUGa0wDo7q5tU9fUhrLeFO0=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-index e8b90d5d53f5..3be7ff6f2ce2 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "16.0.1";
-+  version = "16.0.2";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "sha256-RbsPWc3Dc/rMLnSID0dZmHMg3+uK91kI+DXBYPSy81w=";
-+    sha256 = "sha256-AUX6JIkElYZHjy/RFBVXRb3ZnbWkaNyApZNMT6zsBAU=";
-   };
- 
-   vendorHash = "sha256-s3HHoz9URACuVVhePQQFviTqlQU7vCLOjTJPBlus1Vo=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index c4afb9f0a367..b79b88137ddb 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "16.0.1";
-+  version = "16.0.2";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+GitHub: https://github.com/NixOS/nixpkgs/issues/236151
