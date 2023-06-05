@@ -1,41 +1,40 @@
-From: "ERAGON007" <ERAGON007@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't access cache.nixos.org from Iran
-Date: Mon, 05 Jun 2023 00:03:32 +0000
-Message-ID: <235987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20230531 -> 20230603-2
+Date: Mon, 05 Jun 2023 00:12:01 +0000
+Message-ID: <235988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235987
-X-GitHub-Login: ERAGON007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235988
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I don't know if this is the right place to open this issue (if i'm wrong, let me know where should i do it)
+###### Description of changes
 
-But recently i can't access `cache.nixos.org` anymore, btw i'm living in iran so idc if this is a technical problem from my side or from my government censoring things or problems out of country (e.g sanctions etc..)
+Update to latest version. No changes that effect build (diff: https://github.com/bepaald/signalbackup-tools/compare/20230531...20230603-2).
 
-if i `ping cache.nixos.org` it responds back correctly
+###### Things done
 
-but if i ping the resolved name that `cache.nixos.org` leads to (in my case `dualstack.v2.shared.global.fastly.net`) it will timeout!
-
-And to mention i'm using version `23.05.533.c37ca420157-x86_64` (latest by time of opening this issue), i've also tried using `22.11` iso image too, the result was the same
-
-I've also checked that my connection setup is ok or not, and it is ok other websites just working fine on installation media.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. I think most of you guys won't be able to reproduce it because i think the problem is related to my country only (maybe?), but you can try installing NixOS, you'll just need an Iran proxy i think
-
-
-### Expected behavior
-Be accessible to users from Iran (again, idk if other users from Iran have this issue too)
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/235987
+GitHub: https://github.com/NixOS/nixpkgs/pull/235988
+base-commit: 87a0230e64d5100c972de1dec96996bc985a1ebe
