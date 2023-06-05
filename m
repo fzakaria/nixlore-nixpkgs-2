@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/64] berglas: 1.0.2 -> 1.0.3
-Date: Mon, 05 Jun 2023 12:06:24 +0000
-Message-ID: <236079.patch.3df28e5b3467@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/64] hcloud: 1.34.0 -> 1.34.1
+Date: Mon, 05 Jun 2023 12:06:25 +0000
+Message-ID: <236079.patch.ca7a8df453e3@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/3df28e5b34674d0982369cdbd38c5c61041c1fb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/ca7a8df453e3db0e9239cf36c755dcb188d72a14
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/berglas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/hcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
-index c6b8e4993088..113a98b5650f 100644
---- a/pkgs/tools/admin/berglas/default.nix
-+++ b/pkgs/tools/admin/berglas/default.nix
-@@ -27,16 +27,16 @@ in
+diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+index 735e30784963..0fbce0647b3a 100644
+--- a/pkgs/development/tools/hcloud/default.nix
++++ b/pkgs/development/tools/hcloud/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "berglas";
--  version = "1.0.2";
-+  version = "1.0.3";
+   pname = "hcloud";
+-  version = "1.34.0";
++  version = "1.34.1";
  
    src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = pname;
+     owner = "hetznercloud";
+     repo = "cli";
      rev = "v${version}";
--    sha256 = "sha256-OMmvoUzdi5rie/YCkylSKjNm2ty2HnnAuFZrLAgJHZk=";
-+    sha256 = "sha256-4hbRX0kKMWixcu5SWjrM5lVvhLMOaeBdG4GH5NVAh70=";
+-    sha256 = "sha256-9jiRCatd6rWbzrekBgBU6yW56xz3x0jyzdcpB7TI7zI=";
++    sha256 = "sha256-sibLu/lar1up1E0QiNRiWOwHqb8eYtE01tSLh8d2cqs=";
    };
  
--  vendorHash = "sha256-WIbT1N7tRAt5vJO6j06fwUAaFxfAevRo0+r2wyy+feE=";
-+  vendorHash = "sha256-qcFS07gma7GVxhdrYca0E6rcczNcZmU8JcjjcpEaxp0=";
- 
-   postPatch = skipTestsCommand;
- 
+   vendorHash = "sha256-Q9le/jbWkABlobn4qG/h48HEDYAPSkiy1N9YlUo6swQ=";
