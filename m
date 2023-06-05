@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lavat: Init at 2.0.0
-Date: Mon, 05 Jun 2023 21:40:25 +0000
-Message-ID: <196393.rc1218623917@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 21:42:17 +0000
+Message-ID: <196393.rc1218625045@nixpkgs.nixlore.dev>
 In-Reply-To: <196393.rc1218538927@nixpkgs.nixlore.dev>
 References: <196393@nixpkgs.nixlore.dev> <196393.rc1218538927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196393#discussion_r1218623917
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196393#discussion_r1218625045
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "v${version}";
 > +    sha256 = "sha256-xDjqKhwoaqCqo7tkpcEe2MBEpVTJUOpKtu7Fi9aPOPo=";
 
-Cant find anything yet on this with my phone, but I'll fix this tomorrow!
+sure, no worries! both will work so it's just a matter of refinding a bit of documentation saying which is preferred in nixpkgs
