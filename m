@@ -1,42 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyopengl: unbreak on darwin
-Date: Mon, 05 Jun 2023 09:09:41 +0000
-Message-ID: <236059.patch.522463b4f22f@nixpkgs.nixlore.dev>
-In-Reply-To: <236059@nixpkgs.nixlore.dev>
-References: <236059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: compress src to not exceed hydra limit
+Date: Mon, 05 Jun 2023 09:15:47 +0000
+Message-ID: <236060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236059/commits/522463b4f22f04ee870cff8b8eb1c80b0ae3b6a9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236060
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyopengl/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
-index ecc0e307e7f3..94b5d38d3fc8 100644
---- a/pkgs/development/python-modules/pyopengl/default.nix
-+++ b/pkgs/development/python-modules/pyopengl/default.nix
-@@ -18,17 +18,14 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ pillow ];
- 
-   patchPhase = let
--    ext = stdenv.hostPlatform.extensions.sharedLibrary; in ''
-+    ext = stdenv.hostPlatform.extensions.sharedLibrary; in lib.optionalString (!stdenv.isDarwin) ''
-     # Theses lines are patching the name of dynamic libraries
-     # so pyopengl can find them at runtime.
-     substituteInPlace OpenGL/platform/glx.py \
-       --replace "'GL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
-       --replace "'GLU'" "'${pkgs.libGLU}/lib/libGLU${ext}'" \
-       --replace "'glut'" "'${pkgs.freeglut}/lib/libglut${ext}'"
--    substituteInPlace OpenGL/platform/darwin.py \
--      --replace "'OpenGL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
--      --replace "'GLUT'" "'${pkgs.freeglut}/lib/libglut${ext}'"
--
-+  '' + ''
-     # https://github.com/NixOS/nixpkgs/issues/76822
-     # pyopengl introduced a new "robust" way of loading libraries in 3.1.4.
-     # The later patch of the filepath does not work anymore because
+https://hydra.nixos.org/build/221436565
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236060
+base-commit: e8039594435c68eb4f780f3e9bf3972a7399c4b1
