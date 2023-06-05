@@ -1,38 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: unbreak on darwin
-Date: Mon, 05 Jun 2023 08:10:05 +0000
-Message-ID: <236052.patch.f3e5af3683d1@nixpkgs.nixlore.dev>
-In-Reply-To: <236052@nixpkgs.nixlore.dev>
-References: <236052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diesel-cli: 2.0.1 -> 2.1.0
+Date: Mon, 05 Jun 2023 08:11:32 +0000
+Message-ID: <236053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236052/commits/f3e5af3683d16e1fc1ae928f0a41f333f2e64f68
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236053
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/alacritty/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
-index dcddc2f5e187..9f20a2d0576e 100644
---- a/pkgs/applications/terminal-emulators/alacritty/default.nix
-+++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
-@@ -35,6 +35,7 @@ let
-     expat
-     fontconfig
-     freetype
-+  ] ++ lib.optionals stdenv.isLinux [
-     libGL
-     xorg.libX11
-     xorg.libXcursor
-@@ -42,7 +43,6 @@ let
-     xorg.libXrandr
-     xorg.libXxf86vm
-     xorg.libxcb
--  ] ++ lib.optionals stdenv.isLinux [
-     libxkbcommon
-     wayland
-   ];
+Bump `diesel-cli` to the lastest version
+
+https://crates.io/crates/diesel_cli/2.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236053
+base-commit: 90630914a286a4b2c83532d431686a01625638dd
