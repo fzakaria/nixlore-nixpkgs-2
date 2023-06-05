@@ -1,17 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayfire plugins wrapper badly written
-Date: Mon, 05 Jun 2023 08:32:34 +0000
-Message-ID: <235325.c1576356594@nixpkgs.nixlore.dev>
-In-Reply-To: <235325@nixpkgs.nixlore.dev>
-References: <235325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: expose nodejs attribute
+Date: Mon, 05 Jun 2023 10:08:17 +0000
+Message-ID: <235445.c1576508753@nixpkgs.nixlore.dev>
+In-Reply-To: <235445@nixpkgs.nixlore.dev>
+References: <235445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235325#issuecomment-1576356594
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235445#issuecomment-1576508753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wayfire's wrapper really needs improvement, my `wcm` will repeatedly import wf-shell's configuration，and cannot correctly parse `wayfire-plugins-extra`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I refactored part of the code，still work in progress https://github.com/NixOS/nixpkgs/pull/236041
+https://discourse.nixos.org/t/prs-already-reviewed/2617/971
