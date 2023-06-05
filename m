@@ -1,15 +1,17 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
-Date: Mon, 05 Jun 2023 03:19:11 +0000
-Message-ID: <226086.c1575980690@nixpkgs.nixlore.dev>
-In-Reply-To: <226086@nixpkgs.nixlore.dev>
-References: <226086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: add qt5.qtwayland on linux as dependency
+Date: Mon, 05 Jun 2023 09:53:13 +0000
+Message-ID: <226525.c1576484770@nixpkgs.nixlore.dev>
+In-Reply-To: <226525@nixpkgs.nixlore.dev>
+References: <226525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1575980690
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226525#issuecomment-1576484770
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aren't there build options to make packages writeable? According to home-manager, nix-build can accept the `--no-write-lock-file` option, and is it not possible to just enable that for stl in a similar way to how certain nixpkgs have an unwrapped option?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/970
