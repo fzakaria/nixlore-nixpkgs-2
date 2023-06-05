@@ -2,14 +2,14 @@ From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.python-lsp-server: 1.7.2 -> 1.7.3
 Date: Mon, 05 Jun 2023 11:05:04 +0000
-Message-ID: <232095.c1576583847@nixpkgs.nixlore.dev>
+Message-ID: <232095.closed.1685963104@nixpkgs.nixlore.dev>
 In-Reply-To: <232095@nixpkgs.nixlore.dev>
 References: <232095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232095#issuecomment-1576583847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232095
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #233297
+Closed without merging.
