@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argc: 1.2.0 -> 1.3.0
-Date: Mon, 05 Jun 2023 02:33:41 +0000
-Message-ID: <236000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argc: 1.2.0 -> 1.3.0
+Date: Mon, 05 Jun 2023 02:33:42 +0000
+Message-ID: <236000.patch.0427c4cc0906@nixpkgs.nixlore.dev>
+In-Reply-To: <236000@nixpkgs.nixlore.dev>
+References: <236000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236000/commits/0427c4cc090657c7315febd38bc40eebdd21f754
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sigoden/argc/compare/v1.2.0...v1.3.0
 
 Changelog: https://github.com/sigoden/argc/releases/tag/v1.3.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236000
-base-commit: cb1c91382e811de2dbda7f70d12f1f093f805d76
+ pkgs/development/tools/argc/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
+index 853030a025f8..94ab17e4eed2 100644
+--- a/pkgs/development/tools/argc/default.nix
++++ b/pkgs/development/tools/argc/default.nix
+@@ -2,31 +2,20 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
+-, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "argc";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigoden";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-sJINgB1cGtqLPl2RmwgChwnSrJL5TWu5AU6hfLhvmE4=";
++    hash = "sha256-mcJAtcGVqOQNafGu59QNcABvNNkImQ2qydZylf3a2Qs=";
+   };
+ 
+-  cargoHash = "sha256-HrmqARhEKlAjrW6QieVEEKkfda6R69oLcG/6fd3rvWM=";
+-
+-  patches = [
+-    # tests make the assumption that the compiled binary is in target/debug,
+-    # which fails since `cargoBuildHook` uses `--release` and `--target`
+-    (fetchpatch {
+-      name = "fix-tests-with-release-or-target";
+-      url = "https://github.com/sigoden/argc/commit/a4f2db46e27cad14d3251ef0b25b6f2ea9e70f0e.patch";
+-      hash = "sha256-bsHSo11/RVstyzdg0BKFhjuWUTLdKO4qsWIOjTTi+HQ=";
+-    })
+-  ];
++  cargoHash = "sha256-Q7jL+9EwHD0HcRpS6SQ2M625z2h/eA7cUF60zDpekZY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
