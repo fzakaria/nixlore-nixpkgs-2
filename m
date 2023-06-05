@@ -1,64 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/64] sing-geoip.generator: unstable-2022-07-05 -> 20230512
-Date: Mon, 05 Jun 2023 12:06:54 +0000
-Message-ID: <236079.patch.8bf0e63db7a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/64] blink: fix build on x86_64-darwin
+Date: Mon, 05 Jun 2023 12:06:55 +0000
+Message-ID: <236079.patch.cdeacaea6531@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/8bf0e63db7a57285ab65e49e4a29ae467b79e245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/cdeacaea65318a5f463b9a122dbf85ae51bc6d01
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/sing-geoip/default.nix | 13 ++++---------
- pkgs/top-level/all-packages.nix       |  4 +---
- 2 files changed, 5 insertions(+), 12 deletions(-)
+ pkgs/applications/emulators/blink/default.nix | 1 +
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/misc/sing-geoip/default.nix b/pkgs/data/misc/sing-geoip/default.nix
-index 91c485ce1154..b27a61ef0201 100644
---- a/pkgs/data/misc/sing-geoip/default.nix
-+++ b/pkgs/data/misc/sing-geoip/default.nix
-@@ -8,21 +8,16 @@
- let
-   generator = buildGoModule rec {
-     pname = "sing-geoip";
--    version = "unstable-2022-07-05";
-+    version = "20230512";
- 
-     src = fetchFromGitHub {
-       owner = "SagerNet";
-       repo = pname;
--      rev = "2ced72c94da4c9259c40353c375319d9d28a78f3";
--      hash = "sha256-z8aP+OfTuzQNwOT3EEnI9uze/vbHTJLEiCPqIrnNUHw=";
-+      rev = "refs/tags/${version}";
-+      hash = "sha256-Zm+5N/37hoHpH/TLNJrHeaBXI8G1jEpM1jz6Um8edNE=";
-     };
- 
--    vendorHash = "sha256-lr0XMLFxJmLqIqCuGgmsFh324jmZVj71blmStMn41Rs=";
--
--    postPatch = ''
--      # The codes args should start from the third args
--      substituteInPlace main.go --replace "os.Args[2:]" "os.Args[3:]"
--    '';
-+    vendorHash = "sha256-ejXAdsJwXhqet+Ca+pDLWwu0gex79VcIxW6rmhRnbTQ=";
- 
-     meta = with lib; {
-       description = "GeoIP data for sing-box";
+diff --git a/pkgs/applications/emulators/blink/default.nix b/pkgs/applications/emulators/blink/default.nix
+index 403f5a20cf36..48e1a2a3a4ce 100644
+--- a/pkgs/applications/emulators/blink/default.nix
++++ b/pkgs/applications/emulators/blink/default.nix
+@@ -29,5 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/jart/blink";
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ t4ccer ];
++    platforms = lib.platforms.all;
+   };
+ })
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1b530a640a1..28c9fbd69fca 100644
+index 28c9fbd69fca..70940183833d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12454,9 +12454,7 @@ with pkgs;
+@@ -4022,7 +4022,7 @@ with pkgs;
  
-   sing-geosite = callPackage ../data/misc/sing-geosite { };
+   bless = callPackage ../applications/editors/bless { };
  
--  sing-geoip = callPackage ../data/misc/sing-geoip {
--    buildGoModule = buildGo119Module;
--  };
-+  sing-geoip = callPackage ../data/misc/sing-geoip { };
+-  blink = callPackage ../applications/emulators/blink { };
++  blink = darwin.apple_sdk_11_0.callPackage ../applications/emulators/blink { };
  
-   sipcalc = callPackage ../tools/networking/sipcalc { };
+   blink1-tool = callPackage ../tools/misc/blink1-tool { };
  
