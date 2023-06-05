@@ -1,42 +1,52 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pixelfed: Fix missing permissions for nginx serving files
-Date: Mon, 05 Jun 2023 18:52:08 +0000
-Message-ID: <236134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pixelfed: Fix missing permissions for nginx serving files
+Date: Mon, 05 Jun 2023 18:52:09 +0000
+Message-ID: <236134.patch.953ee5df829e@nixpkgs.nixlore.dev>
+In-Reply-To: <236134@nixpkgs.nixlore.dev>
+References: <236134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134/commits/953ee5df829e7dc1e4d7823078c4f564365732e7
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fixes the service `pixelfed-cron` StateDirectory and uses the nginx user instead of group to define nginx appartenance to pixelfed's group
-
-Fixes #235147
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236134
-base-commit: 10c69580f88d13426950c7e063c1081ddbbae742
+ nixos/modules/services/web-apps/pixelfed.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+index 430a368650ec..b0c92aac979f 100644
+--- a/nixos/modules/services/web-apps/pixelfed.nix
++++ b/nixos/modules/services/web-apps/pixelfed.nix
+@@ -356,7 +356,8 @@ in {
+         ExecStart = "${pixelfed-manage}/bin/pixelfed-manage schedule:run";
+         User = user;
+         Group = group;
+-        StateDirectory = cfg.dataDir;
++        StateDirectory =
++          lib.mkIf (cfg.dataDir == "/var/lib/pixelfed") "pixelfed";
+       };
+     };
+ 
+@@ -391,6 +392,9 @@ in {
+         rsync -av --no-perms ${pixelfed}/storage-static/ ${cfg.dataDir}/storage
+         chmod -R +w ${cfg.dataDir}/storage
+ 
++        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
++        chmod -R g+rX ${cfg.dataDir}/storage/app/public
++
+         # Link the app.php in the runtime folder.
+         # We cannot link the cache folder only because bootstrap folder needs to be writeable.
+         ln -sf ${pixelfed}/bootstrap-static/app.php ${cfg.runtimeDir}/app.php
+@@ -441,7 +445,7 @@ in {
+     ];
+ 
+     # Enable NGINX to access our phpfpm-socket.
+-    users.users."${config.services.nginx.group}".extraGroups = [ cfg.group ];
++    users.users."${config.services.nginx.user}".extraGroups = [ cfg.group ];
+     services.nginx = mkIf (cfg.nginx != null) {
+       enable = true;
+       virtualHosts."${cfg.domain}" = mkMerge [
