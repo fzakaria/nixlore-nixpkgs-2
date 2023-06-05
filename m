@@ -1,48 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncoid: unable to destroy snapshots
-Date: Mon, 29 May 2023 21:08:51 +0000
-Message-ID: <216614.c1567519369@nixpkgs.nixlore.dev>
-In-Reply-To: <216614@nixpkgs.nixlore.dev>
-References: <216614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostscript: wrap binaries to add correct PATH
+Date: Mon, 05 Jun 2023 19:56:06 +0000
+Message-ID: <216666.r1463296656@nixpkgs.nixlore.dev>
+In-Reply-To: <216666@nixpkgs.nixlore.dev>
+References: <216666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216614#issuecomment-1567519369
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216666#pullrequestreview-1463296656
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Via trial and error, I seem to have figured out the minimum permissions that were missing, at least in my case:
-
-```nix
-{ options, ...}:
-{
-  services.syncoid = {
-    enable = true;
-    commands.depot_bpool = {
-      source = "spool/depot";
-      target = "bpool/depot";
-      recursive = true;
-      sendOptions = "w";
-    };
-
-    # HERE
-    localSourceAllow = options.services.syncoid.localSourceAllow.default ++ [
-      "mount"
-    ];
-    localTargetAllow = options.services.syncoid.localTargetAllow.default ++ [
-      "destroy"
-    ];
-  };
-}
-```
-
-The `destroy` permission seems to be necessary on the target, as sanoid seems to always leave just one "marker" snapshot on both sides:
-
-```
-# zfs list -t all | grep syncoid
-bpool/depot@syncoid_calor_2023-05-29:21:05:09-GMT00:00     0B      -      890G  -
-spool/depot@syncoid_calor_2023-05-29:21:05:09-GMT00:00     0B      -      890G  -
-```
-
-`mount` on the source also has something to do with managing snapshots (as [also mentioned here](https://zfs-discuss.opensolaris.narkive.com/GuN3T2n9/zfs-allow-destroy-and-rmdir-to-remove-snapshot)).
+This seems to be a legit change, but I would like to have the confirmation of more experienced reviewers.
