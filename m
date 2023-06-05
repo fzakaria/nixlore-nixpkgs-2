@@ -1,27 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
-Date: Mon, 05 Jun 2023 07:27:31 +0000
-Message-ID: <235990.rc1217641909@nixpkgs.nixlore.dev>
-In-Reply-To: <235990.patch.fd8e2ca0df35@nixpkgs.nixlore.dev>
-References: <235990@nixpkgs.nixlore.dev> <235990.patch.fd8e2ca0df35@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.med-module: reactive examples
+Date: Mon, 05 Jun 2023 07:32:03 +0000
+Message-ID: <236047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990#discussion_r1217641909
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236047
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -95,18 +95,20 @@ rec {
->    makeStaticDarwin = stdenv: stdenv.override (old: {
->      # extraBuildInputs are dropped in cross.nix, but darwin still needs them
->      extraBuildInputs = [ pkgs.buildPackages.darwin.CF ];
-> -    mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
-> -      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "")
-> +    mkDerivationFromStdenv = withOldMkDerivation old (stdenv: mkDerivationSuper: args:
-> +    (mkDerivationSuper args).overrideAttrs(finalAttrs: {
+###### Description of changes
 
-```suggestion
-    (mkDerivationSuper args).overrideAttrs (finalAttrs: {
-```
+reactivate examples of med-module
+replaced dependency on hps by HPDF which is contained in Stackage-LTS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236047
+base-commit: 72d19d84a1649f22f5205a6cc15b5c54d4504bb0
