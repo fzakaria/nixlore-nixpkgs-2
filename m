@@ -1,61 +1,43 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/64] cctools-apple: fix download source
-Date: Mon, 05 Jun 2023 12:06:27 +0000
-Message-ID: <236079.patch.751c4c4af88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/64] python311Packages.python-roborock: 0.20.2 -> 0.21.0
+Date: Mon, 05 Jun 2023 12:06:28 +0000
+Message-ID: <236079.patch.f9da89896489@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/751c4c4af88a40c5c54100de44de50c260680438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/f9da898964898b36d4dbf2d4ce67ac43bf0b86f7
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably hasn’t built for a while. Apple is redirecting to GitHub,
-which results in different hashes for cctools and ld64. While I’m fixing
-the hashes, I also updated the sources to use `fetchFromGitHub`.
----
- pkgs/os-specific/darwin/cctools/apple.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v0.20.2...v0.21.0
 
-diff --git a/pkgs/os-specific/darwin/cctools/apple.nix b/pkgs/os-specific/darwin/cctools/apple.nix
-index f8ff90dbb13f..7adcfa9539a2 100644
---- a/pkgs/os-specific/darwin/cctools/apple.nix
-+++ b/pkgs/os-specific/darwin/cctools/apple.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
-+{ lib, stdenv, fetchFromGitHub, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
+Changelog: https://github.com/humbertogontijo/python-roborock/blob/v0.21.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index dbf128ee0ef6..c0b2fbee22d2 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -18,7 +18,7 @@
  
- let
+ buildPythonPackage rec {
+   pname = "python-roborock";
+-  version = "0.20.2";
++  version = "0.21.0";
+   format = "pyproject";
  
-@@ -6,9 +6,11 @@ cctools = stdenv.mkDerivation rec {
-   pname = "cctools";
-   version = "973.0.1";
- 
--  src = fetchurl {
--    url = "https://opensource.apple.com/tarballs/cctools/cctools-${version}.tar.gz";
--    hash = "sha256-r/6tsyyfi3R/0cLl+lN/B9ZaOaVF+Z7vJ6xj4LzSgiQ=";
-+  src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "cctools";
-+    rev = "${pname}-${version}";
-+    hash = "sha256-0NlDqy3zeg4D0MbDipx0sMYDfzYa63Jxfsckzz/928o=";
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "humbertogontijo";
+     repo = "python-roborock";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-AmvUJmvbsVRlKOreF+3JvtLujLqtM04CL94chd85Wk8=";
++    hash = "sha256-H65vINDjv9TZQePhyc3x9COX56qKnqRIzA06txEPizk=";
    };
  
-   patches = [
-@@ -60,9 +62,11 @@ ld64 = stdenv.mkDerivation rec {
-   pname = "ld64";
-   version = "609";
- 
--  src = fetchurl {
--    url = "https://opensource.apple.com/tarballs/ld64/ld64-${version}.tar.gz";
--    hash = "sha256-SqQ7SqmK+uOPijzxOTqtkEu3qYmcth6H7rrQ03R1Q+4=";
-+  src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "ld64";
-+    rev = "${pname}-${version}";
-+    hash = "sha256-WAaphem6NS4eCHL/pISlDXnO1CDYTgSrVGzcothh4/Q=";
-   };
- 
-   postPatch = ''
+   nativeBuildInputs = [
