@@ -1,42 +1,33 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/64] unifiedpush-common-proxies: 1.3.0 -> 1.5.0
-Date: Mon, 05 Jun 2023 12:06:32 +0000
-Message-ID: <236079.patch.54ac654ad8f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/64] unifiedpush-common-proxies: unpin go
+Date: Mon, 05 Jun 2023 12:06:33 +0000
+Message-ID: <236079.patch.80e33e49e312@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/54ac654ad8f90872ce8f31f533352c82b916f0a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/80e33e49e3127edccc8c192a8c0a54581265570b
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/unifiedpush-common-proxies/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/unifiedpush-common-proxies/default.nix b/pkgs/servers/unifiedpush-common-proxies/default.nix
-index 0198c22baba9..8e2f81fa4ad3 100644
---- a/pkgs/servers/unifiedpush-common-proxies/default.nix
-+++ b/pkgs/servers/unifiedpush-common-proxies/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea13de2a8ab0..e1b530a640a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25779,9 +25779,7 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "unifiedpush-common-proxies";
--  version = "1.3.0";
-+  version = "1.5.0";
+   networkaudiod = callPackage ../servers/networkaudiod { };
  
-   src = fetchFromGitHub {
-     owner = "unifiedpush";
-     repo = "common-proxies";
-     rev = "v${version}";
--    sha256 = "sha256-spOLgSqiEySVc7imeTeg83MO5cw5nea0qD6OV8JRI6Y=";
-+    sha256 = "sha256-eonKHhaH7mAdW7ouprQivMxKPGFv0s1m/S8jGwid8kM=";
-   };
+-  unifiedpush-common-proxies = callPackage ../servers/unifiedpush-common-proxies {
+-    buildGoModule = buildGo119Module; # go 1.20 build failure
+-  };
++  unifiedpush-common-proxies = callPackage ../servers/unifiedpush-common-proxies { };
  
--  vendorSha256 = "13mxdjc9fvajl0w78a5g1cqadgmxsx74zz8npp5h2s68zkl8sjxk";
-+  vendorSha256 = "sha256-s0uN6PzIaAHLvRb9T07Xvb6mMAuvKHQ4oFJtl5hsvY4=";
+   unit = callPackage ../servers/http/unit { };
  
-   meta = with lib; {
-     description = "A set of rewrite proxies and gateways for UnifiedPush";
