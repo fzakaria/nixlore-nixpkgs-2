@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 23.05 -> 23.06
-Date: Mon, 05 Jun 2023 03:36:26 +0000
-Message-ID: <236002.patch.0aa6a144bd31@nixpkgs.nixlore.dev>
-In-Reply-To: <236002@nixpkgs.nixlore.dev>
-References: <236002@nixpkgs.nixlore.dev>
+Subject: Package request: OpenUtau
+Date: Mon, 05 Jun 2023 03:45:05 +0000
+Message-ID: <236003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236002/commits/0aa6a144bd31199d2e1904483f43ad579d0620e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236003
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Open singing synthesis platform / Open source UTAU successor
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index 580d7399a961..35da314b340a 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "faudio";
--  version = "23.05";
-+  version = "23.06";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     rev = version;
--    sha256 = "sha256-uZSKbLQ36Kw6useAKyDoxLKD1xtKbigq/ejWErxvkcE=";
-+    sha256 = "sha256-V5t9YliyXxoWNnKwp3TTOCyCIzpcyg1X4DaI0WFlfeQ=";
-   };
- 
-   nativeBuildInputs = [cmake];
+**Metadata**
+
+* homepage URL: http://www.openutau.com/
+* source URL: https://github.com/stakira/OpenUtau
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236003
