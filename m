@@ -1,19 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rye: unstable-2023-04-23 -> 0.6.0
-Date: Mon, 05 Jun 2023 12:25:36 +0000
-Message-ID: <235615.c1576690319@nixpkgs.nixlore.dev>
-In-Reply-To: <235615@nixpkgs.nixlore.dev>
-References: <235615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Emacs refactor - Round II
+Date: Mon, 05 Jun 2023 12:38:52 +0000
+Message-ID: <235859.rc1218015747@nixpkgs.nixlore.dev>
+In-Reply-To: <235859.rc1217624718@nixpkgs.nixlore.dev>
+References: <235859@nixpkgs.nixlore.dev> <235859.rc1217624718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235615#issuecomment-1576690319
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235859#discussion_r1218015747
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+> @@ -110,10 +101,10 @@ runCommand
+>          }
+>          mkdir -p $out/bin
+>          mkdir -p $out/share/emacs/site-lisp
+> -        ${optionalString nativeComp ''
+> +        ${lib.optionalString withNativeCompilation ''
 
-  1 package built:
+One more contender for the Bikeshedding Battle!
 
-- rye
+https://github.com/NixOS/nixpkgs/pull/229030#discussion_r1187632385
