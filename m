@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
-Date: Mon, 05 Jun 2023 11:41:52 +0000
-Message-ID: <235081.rc1217949734@nixpkgs.nixlore.dev>
-In-Reply-To: <235081.rc1217656831@nixpkgs.nixlore.dev>
-References: <235081@nixpkgs.nixlore.dev> <235081.rc1217656831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16: 16.0.1 -> 16.0.5
+Date: Mon, 05 Jun 2023 11:44:04 +0000
+Message-ID: <235219.c1576634061@nixpkgs.nixlore.dev>
+In-Reply-To: <235219@nixpkgs.nixlore.dev>
+References: <235219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#discussion_r1217949734
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235219#issuecomment-1576634061
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/apache-airflow/default.nix b/pkgs/servers/apache-airflow/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  };
-> +in
-> +# See note in ./python-package.nix for
-> +# instructions on manually testing the web UI
-> +with python.pkgs; (toPythonApplication apache-airflow).overrideAttrs (_:{
-> +  # provide access to airflow's modified python package set
-> +  # for the odd case where external scripts need to import
-> +  # airflow modules, though *caveat emptor* because many of
-
-python vs airflow.python is really the only difference when scoping those.
+Apologies — I didn’t do a full rebuild on staging but I can say that this did build locally for me when testing on top of master, at least for Darwin. Will figure out what broke and submit a new PR with fixed patches.
