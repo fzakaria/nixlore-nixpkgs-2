@@ -1,38 +1,35 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "Danila Danko" <br4ch1st0chr0n3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] refmt: init at 1.16.0
-Date: Mon, 05 Jun 2023 08:58:24 +0000
-Message-ID: <236054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add deemp
+Date: Mon, 05 Jun 2023 08:58:25 +0000
+Message-ID: <236054.patch.5d1d55743df5@nixpkgs.nixlore.dev>
+In-Reply-To: <236054@nixpkgs.nixlore.dev>
+References: <236054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236054/commits/5d1d55743df51c49a50110cb8f5c66db8c1e463a
 X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236054
-base-commit: b80586e5cfa435e451c368aca4f9fbbaa4f2eaa9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 38e6e1e00b34..2f85da850dcc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3733,6 +3733,12 @@
+       fingerprint = "9B43 6B14 77A8 79C2 6CDB  6604 C171 2510 02C2 00F2";
+     }];
+   };
++  deemp = {
++    email = "deempleton@gmail.com";
++    github = "deemp";
++    githubId = 48378098;
++    name = "Danila Danko";
++  };
+   deepfire = {
+     email = "_deepfire@feelingofgreen.ru";
+     github = "deepfire";
