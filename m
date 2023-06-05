@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/64] renderdoc: 1.26 -> 1.27
-Date: Mon, 05 Jun 2023 12:06:47 +0000
-Message-ID: <236079.patch.8364ca069ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/64] python311Packages.django-stubs-ext: 4.2.0 -> 4.2.1
+Date: Mon, 05 Jun 2023 12:06:48 +0000
+Message-ID: <236079.patch.298e1c8caab0@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/8364ca069ff449e3e84fc5c538a718500218fb56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/298e1c8caab0b55c80d0c0ea2894cdc65ce80dcb
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/renderdoc/default.nix | 4 ++--
+ pkgs/development/python-modules/django-stubs-ext/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/renderdoc/default.nix b/pkgs/development/tools/renderdoc/default.nix
-index f02700c0b8e4..600d01e9bb59 100644
---- a/pkgs/development/tools/renderdoc/default.nix
-+++ b/pkgs/development/tools/renderdoc/default.nix
-@@ -32,13 +32,13 @@ let
- in
- mkDerivation rec {
-   pname = "renderdoc";
--  version = "1.26";
-+  version = "1.27";
+diff --git a/pkgs/development/python-modules/django-stubs-ext/default.nix b/pkgs/development/python-modules/django-stubs-ext/default.nix
+index 296e394953fc..eafd91212523 100644
+--- a/pkgs/development/python-modules/django-stubs-ext/default.nix
++++ b/pkgs/development/python-modules/django-stubs-ext/default.nix
+@@ -9,14 +9,14 @@
  
-   src = fetchFromGitHub {
-     owner = "baldurk";
-     repo = "renderdoc";
-     rev = "v${version}";
--    sha256 = "sha256-z3qHW7hVde51TkRZO3Ld8DbUODa2Gbnh3zosW2O8eOQ=";
-+    sha256 = "sha256-zkot9LbbZyzQ7CLSEVPsospAo9u7WR2VHjQdnpNiLR0=";
+ buildPythonPackage rec {
+   pname = "django-stubs-ext";
+-  version = "4.2.0";
++  version = "4.2.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-d4nwyuynFS/vB61rlN7HMQoF0Ljat395eeGdsAN7USc=";
++    hash = "sha256-JpbW99hTg0GwYM/6lWXHLqeX6GZofgQLhtKcrYeZ5f4=";
    };
  
-   buildInputs = [
+   # setup.cfg tries to pull in nonexistent LICENSE.txt file
