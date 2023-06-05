@@ -1,60 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unparam: unstable-2021-12-14 -> unstable-2023-03-12
-Date: Mon, 05 Jun 2023 06:41:09 +0000
-Message-ID: <236024.patch.0bc9fe18cfb9@nixpkgs.nixlore.dev>
-In-Reply-To: <236024@nixpkgs.nixlore.dev>
-References: <236024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/invidious: add automaticRestart option
+Date: Mon, 05 Jun 2023 06:41:11 +0000
+Message-ID: <236025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236024/commits/0bc9fe18cfb9d9780c8d08c44c681a3337c5b464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236025
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mvdan/unparam/compare/d0ef000c54e5fbf955d67422b0495b9f29b354da...e84e2d14e3b88193890ff95d72ecb81312f36589
----
- pkgs/tools/misc/unparam/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix     | 4 +---
- 2 files changed, 5 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/unparam/default.nix b/pkgs/tools/misc/unparam/default.nix
-index 5840a0d82be8..30bb408ffae1 100644
---- a/pkgs/tools/misc/unparam/default.nix
-+++ b/pkgs/tools/misc/unparam/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "unparam";
--  version = "unstable-2021-12-14";
-+  version = "unstable-2023-03-12";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "unparam";
--    rev = "d0ef000c54e5fbf955d67422b0495b9f29b354da";
--    sha256 = "sha256-fH/LcshpOk+UFfQ5dE2eHi6Oi5cm8umeXoyHJvhpAbE=";
-+    rev = "e84e2d14e3b88193890ff95d72ecb81312f36589";
-+    sha256 = "sha256-kbEdOqX/p/FrNfWQ2WjXX+lERprSV2EI9l+kapHuFi4=";
-   };
- 
--  vendorSha256 = "sha256-pfIxWvJYAus4DShTcBI1bwn/Q2c5qWvCwPCwfUsv8c0=";
-+  vendorSha256 = "sha256-gEZFAMcr1okqG2IXcS3hDzZKMINohd2JzxezGbzyeBE=";
- 
-   subPackages = [ "." ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1b530a640a1..a335968f0aea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6392,9 +6392,7 @@ with pkgs;
- 
-   unionfs-fuse = callPackage ../tools/filesystems/unionfs-fuse { };
- 
--  unparam = callPackage ../tools/misc/unparam {
--    buildGoModule = buildGo119Module; # go 1.20 build failure
--  };
-+  unparam = callPackage ../tools/misc/unparam { };
- 
-   inherit (nodePackages) uppy-companion;
- 
+The official documentation of Invidious [recommends the user to restart their instance regularly](https://docs.invidious.io/installation/#post-install-configuration).
+This new `automaticRestart` option allows the user to easily enable automatic restart.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236025
+base-commit: eafbb465a91939b9a47bc05fcef0f948903755c1
