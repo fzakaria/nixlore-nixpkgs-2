@@ -1,63 +1,40 @@
-From: "Danila Danko" <br4ch1st0chr0n3@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] refmt: init at 1.16.0
-Date: Mon, 05 Jun 2023 08:58:26 +0000
-Message-ID: <236054.patch.419b83474c24@nixpkgs.nixlore.dev>
-In-Reply-To: <236054@nixpkgs.nixlore.dev>
-References: <236054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glfw3: drop libGL on darwin
+Date: Mon, 05 Jun 2023 08:58:36 +0000
+Message-ID: <236055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236054/commits/419b83474c2465e70c5e983e83cf08b01f658b42
-X-GitHub-Login: deemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236055
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About: Reformat HCL ⇄ JSON ⇄ YAML.
-Release: https://github.com/rjeczalik/refmt/releases/tag/v1.6.1
----
- pkgs/development/tools/refmt/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/refmt/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/refmt/default.nix b/pkgs/development/tools/refmt/default.nix
-new file mode 100644
-index 000000000000..523d14b2a9a3
---- /dev/null
-+++ b/pkgs/development/tools/refmt/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, buildGoModule }:
-+
-+buildGoModule rec {
-+  pname = "refmt";
-+  version = "1.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rjeczalik";
-+    repo = "refmt";
-+    rev = "v${version}";
-+    sha256 = "sha256-HiAWSR2S+3OcIgwdQ0ltW37lcG+OHkDRDUF07rfNcJY=";
-+  };
-+
-+  vendorSha256 = "sha256-MiYUDEF9W0VAiOX6uE8doXtGAekIrA1cfA8A2a7xd2I=";
-+
-+  meta = with lib; {
-+    description = "Reformat HCL <-> JSON <-> YAML";
-+    homepage = "https://github.com/rjeczalik/refmt";
-+    license = licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ deemp ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index de4206e7e1d7..e226552f3064 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39691,6 +39691,8 @@ with pkgs;
- 
-   refind = callPackage ../tools/bootloaders/refind { };
- 
-+  refmt = callPackage ../development/tools/refmt { };
-+
-   spectra = callPackage ../development/libraries/spectra { };
- 
-   spectrojack = callPackage ../applications/audio/spectrojack { };
+Must be nixpkgs-reviewed on `x86_64-darwin` before merging to avoid SDK conflicts.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236055
+base-commit: 0152258d4e083fab35a76cb5b0871d70c717f4c7
