@@ -1,71 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozart2: unpin boost169
-Date: Mon, 05 Jun 2023 21:11:38 +0000
-Message-ID: <236152.patch.fc11013c20ad@nixpkgs.nixlore.dev>
-In-Reply-To: <236152@nixpkgs.nixlore.dev>
-References: <236152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] gitlab: 15.11.6 -> 15.11.7
+Date: Mon, 05 Jun 2023 21:16:10 +0000
+Message-ID: <236153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236152/commits/fc11013c20ad195b78dce984d4b317ac1420cf9b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236153
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mozart/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/mozart/default.nix b/pkgs/development/compilers/mozart/default.nix
-index 8f68487ecf70..521ae2a9b22c 100644
---- a/pkgs/development/compilers/mozart/default.nix
-+++ b/pkgs/development/compilers/mozart/default.nix
-@@ -1,11 +1,10 @@
- { lib
--, fetchFromGitHub
- , fetchurl
-+, fetchpatch
- , cmake
- , unzip
- , makeWrapper
--, boost169
--, pinnedBoost ? boost169
-+, boost
- , llvmPackages
- , gmp
- , emacs
-@@ -33,7 +32,14 @@ in stdenv.mkDerivation rec {
-     sha256 = "1hgh1a8hgzgr6781as4c4rc52m2wbazdlw3646s57c719g5xphjz";
-   };
- 
--  patches = [ ./patch-limits.diff ];
-+  patches = [
-+    ./patch-limits.diff
-+    (fetchpatch {
-+      name = "remove-uses-of-deprecated-boost-apis.patch";
-+      url = "https://github.com/mozart/mozart2/commit/4256d3a9122e1cbb01400a1807bdee66088ff274.patch";
-+      hash = "sha256-AnOrBnxoCxqis+RdCsq8EKBg//jcNHSOFYUvf7vh+Hc=";
-+    })
-+  ];
- 
-   postConfigure = ''
-     cp ${bootcompiler} bootcompiler/bootcompiler.jar
-@@ -55,7 +61,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    pinnedBoost
-+    boost
-     gmp
-     emacs
-     jre_headless
-@@ -68,6 +74,9 @@ in stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ layus h7x4 ];
-     license = licenses.bsd2;
-     homepage = "https://mozart.github.io";
-+    platforms = platforms.all;
-+    # Trace/BPT trap: 5
-+    broken = stdenv.isDarwin;
-   };
- 
- }
+https://gitlab.com/gitlab-org/gitlab/-/blob/v16.0.2-ee/CHANGELOG.md
+
+Fixes [CVE-2023-2442](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2442)
+Fixes [CVE-2023-2199](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2199)
+Fixes [CVE-2023-2198](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2198)
+Fixes [CVE-2023-2132](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2132)
+Fixes [CVE-2023-0121](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-0121)
+Fixes [CVE-2023-2589](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2589)
+Fixes [CVE-2023-2015](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2015)
+Fixes [CVE-2023-2485](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2485)
+Fixes [CVE-2023-2001](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2001)
+Fixes [CVE-2023-0921](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-0921)
+Fixes [CVE-2023-1204](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1204)
+Fixes [CVE-2023-0508](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-0508)
+Fixes [CVE-2023-1825](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-1825)
+Fixes [CVE-2023-2013](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-2013)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236153
+base-commit: d4a9ff82fc18723219b60c66fb2ccb0734c460eb
