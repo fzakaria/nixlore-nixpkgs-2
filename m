@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookletimposer: fix "ValueError: Namespace Gtk not available"
-Date: Mon, 05 Jun 2023 18:02:20 +0000
-Message-ID: <235974.c1577237449@nixpkgs.nixlore.dev>
-In-Reply-To: <235974@nixpkgs.nixlore.dev>
-References: <235974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flrig: 2.0.0 -> 2.0.01
+Date: Mon, 05 Jun 2023 18:21:25 +0000
+Message-ID: <236034.merged.1685989285@nixpkgs.nixlore.dev>
+In-Reply-To: <236034@nixpkgs.nixlore.dev>
+References: <236034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235974#issuecomment-1577237449
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236034
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Merged into master as 0ee5552b53cd4c9b13f646907af00a90835bd130.
