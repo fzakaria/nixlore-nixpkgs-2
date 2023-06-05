@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Mon, 05 Jun 2023 12:42:40 +0000
-Message-ID: <224366.rc1218020191@nixpkgs.nixlore.dev>
-In-Reply-To: <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev> <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 12:46:00 +0000
+Message-ID: <224366.rc1218024333@nixpkgs.nixlore.dev>
+In-Reply-To: <224366.rc1218020191@nixpkgs.nixlore.dev>
+References: <224366@nixpkgs.nixlore.dev> <224366.rc1218020191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1218020191
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1218024333
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -}:
 > +{ lib, runCommand, fetchFromGitHub, rustPlatform, protobuf }:
 
-The file should probably be moved aswell.
+To be coherent with pname?
+But the program/service is ankisyncd, I think folks will look for this name rather than anki-sync-server(-rs) really...
