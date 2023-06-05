@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: msodbc17: TCP Provider: Error code 0x10
-Date: Mon, 05 Jun 2023 15:12:44 +0000
-Message-ID: <235407.c1576991227@nixpkgs.nixlore.dev>
-In-Reply-To: <235407@nixpkgs.nixlore.dev>
-References: <235407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fallback-paths.nix: Create an update script
+Date: Mon, 05 Jun 2023 15:51:51 +0000
+Message-ID: <235463.c1577055304@nixpkgs.nixlore.dev>
+In-Reply-To: <235463@nixpkgs.nixlore.dev>
+References: <235463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235407#issuecomment-1576991227
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235463#issuecomment-1577055304
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mssql17-odbc-cant-connect/28784/1
+@edolstra It should be the Hydra evaluation ID used for the release instead
