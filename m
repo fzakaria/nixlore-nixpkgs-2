@@ -1,25 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Emacs refactor - Round II
-Date: Mon, 05 Jun 2023 00:14:09 +0000
-Message-ID: <235859.rc1217279995@nixpkgs.nixlore.dev>
-In-Reply-To: <235859.rc1217095129@nixpkgs.nixlore.dev>
-References: <235859@nixpkgs.nixlore.dev> <235859.rc1217095129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: fix build
+Date: Mon, 05 Jun 2023 01:11:16 +0000
+Message-ID: <235822.r1461487753@nixpkgs.nixlore.dev>
+In-Reply-To: <235822@nixpkgs.nixlore.dev>
+References: <235822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235859#discussion_r1217279995
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235822#pullrequestreview-1461487753
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -1,7 +1,7 @@
-> -{ pname ? "emacs"
-> +{ pname
->  , version
->  , versionModifier ? ""
-> -, name ? "emacs-${version}${versionModifier}"
-> +, name ? "${pname}-${version}${versionModifier}"
+Approved.
 
-Dunno. I have found no evidence of usage for it on Nixpkgs.
-Do you believe it can be removed?
+Reviewed-by: drupol <drupol@users.noreply.github.com>
