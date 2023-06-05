@@ -1,64 +1,63 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codespelunker: init at 1.0.0
-Date: Mon, 05 Jun 2023 11:13:36 +0000
-Message-ID: <236073.patch.d334c136dedb@nixpkgs.nixlore.dev>
-In-Reply-To: <236073@nixpkgs.nixlore.dev>
-References: <236073@nixpkgs.nixlore.dev>
+Subject: Browserpass native binary doesn't work
+Date: Mon, 05 Jun 2023 11:18:48 +0000
+Message-ID: <236074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236073/commits/d334c136dedb03b4ff8292a2a14d16401ce3abd1
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236074
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/codespelunker/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/tools/codespelunker/default.nix
+### Describe the bug
 
-diff --git a/pkgs/development/tools/codespelunker/default.nix b/pkgs/development/tools/codespelunker/default.nix
-new file mode 100644
-index 000000000000..13258987eb36
---- /dev/null
-+++ b/pkgs/development/tools/codespelunker/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "codespelunker";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "boyter";
-+    repo = "cs";
-+    rev = "v${version}";
-+    hash = "sha256-NN/78paePdvYHQ4J2aQu56PvEciOXY8DxHd4ajfVCFU=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    description = "A command code search tool";
-+    homepage = "https://github.com/boyter/cs";
-+    license = with licenses; [ mit unlicense ];
-+    maintainers = with maintainers; [ viraptor ];
-+    mainProgram = "cs";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6089c2a28597..ac150d7b2178 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18185,6 +18185,8 @@ with pkgs;
- 
-   coder = callPackage ../development/tools/coder { };
- 
-+  codespelunker = callPackage ../development/tools/codespelunker { };
-+
-   compile-daemon = callPackage ../development/tools/compile-daemon { };
- 
-   complexity = callPackage ../development/tools/misc/complexity { };
+After switching the 23.05 I realized the browserpass extension giving a generic error on firefox:
+```
+An unexpected error occurred
+```
+Yet no visible details on neither console log, nor on journal.
+
+Turns out the binary built via [this](https://github.com/NixOS/nixpkgs/blob/be1280ceea8d4b3cd699d7b65007c3aa0898a329/pkgs/tools/security/browserpass/default.nix) doesn't work correctly.
+```
+~> /nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/browserpass
+/nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/browserpass: line 9: /nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/.browserpass-wrapped: cannot execute: required file not found
+
+~> /nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/.browserpass-wrapped
+zsh: no such file or directory: /nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/.browserpass-wrapped
+
+~> file /nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/.browserpass-wrapped
+/nix/store/bfjdzswkw0x8snmdzjpss3f9q6pjff24-browserpass-3.1.0/bin/.browserpass-wrapped: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, Go BuildID=8LVw1JZFOeih4T3dtZvR/Baw78YUx4KpCoEt_cbuG/U7WYov3T1_kl4UC04TTA/mObpBzHeVTJPO7TiqsW8, not stripped
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. enable browserpass native extension for firefox
+2. ...
+3. ...
+
+### Expected behavior
+Overriding the package to use 22.11's nixpkgs seems to make it work again
+
+### Screenshots
+n/a
+
+### Additional context
+A bit more detail [on element](https://matrix.to/#/!YllBCgVdcoakoavZvX:rycee.net/$9Lvr5mLSESKLhCbkHdYJUb0k1Sg_KN8TMpvCKKGeYzM?via=matrix.org&via=tchncs.de&via=envs.net)
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.5, NixOS, 23.05 (Stoat), 23.05.533.c37ca420157`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - channels(gurkan): `"home-manager-23.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236074
