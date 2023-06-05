@@ -1,40 +1,50 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] composable_kernel: wat
-Date: Mon, 05 Jun 2023 09:06:29 +0000
-Message-ID: <236057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] composable_kernel: wat
+Date: Mon, 05 Jun 2023 09:06:30 +0000
+Message-ID: <236057.patch.50bd650e2855@nixpkgs.nixlore.dev>
+In-Reply-To: <236057@nixpkgs.nixlore.dev>
+References: <236057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236057/commits/50bd650e2855a351bb4587402bc1a59a1c63b349
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I have no clue what that was supposed to be doing but it broke Hydra. Remove confusing code, making it build again.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236057
-base-commit: 09720cc41f0dad446f119e3a6259c640d4b33003
+ pkgs/development/libraries/composable_kernel/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
+index e00af9a9755e..531d5d66f3ff 100644
+--- a/pkgs/development/libraries/composable_kernel/default.nix
++++ b/pkgs/development/libraries/composable_kernel/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , unstableGitUpdater
+-, runCommand
+ , cmake
+ , rocm-cmake
+ , hip
+@@ -88,9 +87,6 @@ let
+     };
+   });
+ 
+-  ckProfiler = runCommand "ckProfiler" { preferLocalBuild = true; } ''
+-    cp -a ${ck}/bin/ckProfiler $out
+-  '';
+ in stdenv.mkDerivation {
+   inherit (ck) pname version outputs src passthru requiredSystemFeatures meta;
+ 
+@@ -102,8 +98,7 @@ in stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+-    cp -as ${ckProfiler} $out/bin/ckProfiler
++    mkdir -p $out
+     cp -an ${ck}/* $out
+   '' + lib.optionalString buildTests ''
+     cp -a ${ck.test} $test
