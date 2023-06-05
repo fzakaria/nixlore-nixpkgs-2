@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_16: 16.0.1 -> 16.0.5
-Date: Mon, 05 Jun 2023 11:50:06 +0000
-Message-ID: <235219.c1576641174@nixpkgs.nixlore.dev>
-In-Reply-To: <235219@nixpkgs.nixlore.dev>
-References: <235219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
+Date: Mon, 05 Jun 2023 11:50:33 +0000
+Message-ID: <235081.c1576641695@nixpkgs.nixlore.dev>
+In-Reply-To: <235081@nixpkgs.nixlore.dev>
+References: <235081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235219#issuecomment-1576641174
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#issuecomment-1576641695
+X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't expect the branch changed that, but this amount of rebuilds is small enough to merge directly to master and avoid such complications.
+@risicle it just occurred to me that we should probably mention this change in the release notes too, although I guess this isn't strictly a NixOS change. Maybe there's a better place to mention it?
