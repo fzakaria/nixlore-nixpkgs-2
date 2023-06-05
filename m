@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {xmake-core-sv,tbox,xmake}: init
-Date: Sun, 04 Jun 2023 22:33:14 +0000
-Message-ID: <233523.merged.1685917994@nixpkgs.nixlore.dev>
-In-Reply-To: <233523@nixpkgs.nixlore.dev>
-References: <233523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.7.9 -> 1.7.14
+Date: Mon, 05 Jun 2023 02:30:10 +0000
+Message-ID: <233469.c1575949223@nixpkgs.nixlore.dev>
+In-Reply-To: <233469@nixpkgs.nixlore.dev>
+References: <233469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233469#issuecomment-1575949223
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a96eb6a349a2978438cd365987c5af57751c1edb.
+maybe bump to https://github.com/borgmatic-collective/borgmatic/releases/tag/1.7.14
