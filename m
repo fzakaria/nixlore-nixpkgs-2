@@ -1,39 +1,39 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] idevicerestore: 1.0.0+date=2022-05-22 -> 1.0.0+date=2023-05-23
-Date: Mon, 05 Jun 2023 07:03:35 +0000
-Message-ID: <236033.patch.ef923ead41dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] libusbmuxd: 2.0.2+date=2022-05-04 -> 2.0.2+date=2023-04-30
+Date: Mon, 05 Jun 2023 07:03:36 +0000
+Message-ID: <236033.patch.6eb71c7e623e@nixpkgs.nixlore.dev>
 In-Reply-To: <236033@nixpkgs.nixlore.dev>
 References: <236033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033/commits/ef923ead41dd2212e48a40ca2ad357ec3a937586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033/commits/6eb71c7e623ebdfdf66cf22269e68d3ce5034c36
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/idevicerestore/default.nix | 14 +++++++-------
+ pkgs/development/libraries/libusbmuxd/default.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/idevicerestore/default.nix b/pkgs/tools/misc/idevicerestore/default.nix
-index d874d72ec65d..55b2918aa9ba 100644
---- a/pkgs/tools/misc/idevicerestore/default.nix
-+++ b/pkgs/tools/misc/idevicerestore/default.nix
-@@ -12,19 +12,15 @@
+diff --git a/pkgs/development/libraries/libusbmuxd/default.nix b/pkgs/development/libraries/libusbmuxd/default.nix
+index 28cbd8d8561c..5fa18444d0f4 100644
+--- a/pkgs/development/libraries/libusbmuxd/default.nix
++++ b/pkgs/development/libraries/libusbmuxd/default.nix
+@@ -9,19 +9,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "idevicerestore";
--  version = "1.0.0+date=2022-05-22";
-+  version = "1.0.0+date=2023-05-23";
+   pname = "libusbmuxd";
+-  version = "2.0.2+date=2022-05-04";
++  version = "2.0.2+date=2023-04-30";
  
    src = fetchFromGitHub {
      owner = "libimobiledevice";
      repo = pname;
--    rev = "f80a876b3598de4eb551bafcb279947c527fae33";
--    hash = "sha256-I9zZQcZFd0hfeEJM7jltJtVJ6V5C5rA/S8gINiCnJdY=";
-+    rev = "609f7f058487596597e8e742088119fdd46729df";
-+    hash = "sha256-VXtXAitPC1+pxZlkGBg+u6yYhyM/jVpSgDO/6dXh5V4=";
+-    rev = "36ffb7ab6e2a7e33bd1b56398a88895b7b8c615a";
+-    hash = "sha256-41N5cSLAiPJ9FjdnCQnMvPu9/qhI3Je/M1VmKY+yII4=";
++    rev = "f47c36f5bd2a653a3bd7fb1cf1d2c50b0e6193fb";
++    hash = "sha256-ojFnFD0lcdJLP27oFukwzkG5THx1QE+tRBsaMj4ZCc4=";
    };
  
 -  postPatch = ''
@@ -43,8 +43,8 @@ index d874d72ec65d..55b2918aa9ba 100644
    nativeBuildInputs = [
      autoreconfHook
      pkg-config
-@@ -41,6 +37,10 @@ stdenv.mkDerivation rec {
-     # because they are inherited `libimobiledevice`.
+@@ -32,6 +28,10 @@ stdenv.mkDerivation rec {
+     libimobiledevice-glue
    ];
  
 +  preAutoreconf = ''
@@ -52,5 +52,5 @@ index d874d72ec65d..55b2918aa9ba 100644
 +  '';
 +
    meta = with lib; {
-     homepage = "https://github.com/libimobiledevice/idevicerestore";
-     description = "Restore/upgrade firmware of iOS devices";
+     description = "A client library to multiplex connections from and to iOS devices";
+     homepage = "https://github.com/libimobiledevice/libusbmuxd";
