@@ -1,39 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.functoria:_4.3.4_=E2=86=92_4.3.6?=
-Date: Mon, 05 Jun 2023 06:43:48 +0000
-Message-ID: <236026.patch.002ae2796323@nixpkgs.nixlore.dev>
-In-Reply-To: <236026@nixpkgs.nixlore.dev>
-References: <236026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.18 -> 6.3.19
+Date: Mon, 05 Jun 2023 06:44:10 +0000
+Message-ID: <236020.c1576138092@nixpkgs.nixlore.dev>
+In-Reply-To: <236020@nixpkgs.nixlore.dev>
+References: <236020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236026/commits/002ae27963231e6c4887325496d1a39b53c8d58a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236020#issuecomment-1576138092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/functoria/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 236020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
-index 346083ddadb3..1b4eb502b64a 100644
---- a/pkgs/development/ocaml-modules/functoria/default.nix
-+++ b/pkgs/development/ocaml-modules/functoria/default.nix
-@@ -4,14 +4,13 @@
- 
- buildDunePackage rec {
-   pname   = "functoria";
--  version = "4.3.4";
-+  version = "4.3.6";
- 
--  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage/releases/download/v${version}/mirage-${version}.tbz";
--    hash = "sha256-ZN8La2+N19wVo/vBUfIj17JU6FSp0jX7h2nDoIpR1XY=";
-+    hash = "sha256-i/5sZHfxECoKYMdGje+U21GWxJ6dDZreVcQGtbuo4SE=";
-   };
- 
-   propagatedBuildInputs = [ cmdliner rresult astring fmt logs bos fpath emile uri ];
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit
