@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Fix detection of changed template unit specializations in switch-to-configuration.pl
-Date: Mon, 05 Jun 2023 13:39:54 +0000
-Message-ID: <232230.c1576828382@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 13:44:34 +0000
+Message-ID: <232230.c1576836388@nixpkgs.nixlore.dev>
 In-Reply-To: <232230@nixpkgs.nixlore.dev>
 References: <232230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230#issuecomment-1576828382
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230#issuecomment-1576836388
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2301
+Could you also add respective test cases to `switchTest` to prevent future regressions?
