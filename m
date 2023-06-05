@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rogarb" <rogarb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_10_12.frameworks.System: init
-Date: Mon, 05 Jun 2023 08:43:39 +0000
-Message-ID: <233657.merged.1685954619@nixpkgs.nixlore.dev>
-In-Reply-To: <233657@nixpkgs.nixlore.dev>
-References: <233657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inotify-tools: add fanotify support and refactor package expression
+Date: Mon, 05 Jun 2023 09:25:07 +0000
+Message-ID: <233767.c1576447152@nixpkgs.nixlore.dev>
+In-Reply-To: <233767@nixpkgs.nixlore.dev>
+References: <233767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233657
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233767#issuecomment-1576447152
+X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad7fbd276f900edb945ee72e2c2b5a6d9b048f8a.
+@SCOTT-HAMILTON @MarcWeber @pSub Did you have any chance to review the changes?
