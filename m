@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Mon, 05 Jun 2023 13:28:55 +0000
-Message-ID: <224366.rc1218077401@nixpkgs.nixlore.dev>
-In-Reply-To: <224366.rc1218020191@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev> <224366.rc1218020191@nixpkgs.nixlore.dev>
+Subject: Re: mongodb 4.2 does not start correctly (with unifi-controller)
+Date: Mon, 05 Jun 2023 14:46:25 +0000
+Message-ID: <224201.c1576941905@nixpkgs.nixlore.dev>
+In-Reply-To: <224201@nixpkgs.nixlore.dev>
+References: <224201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1218077401
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224201#issuecomment-1576941905
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -1,68 +1,52 @@
-> -{ lib
-> -, fetchFromGitHub
-> -, python3
-> -}:
-> +{ lib, runCommand, fetchFromGitHub, rustPlatform, protobuf }:
-
-Yes. pname should almost always match the directory name.
-
-I'd do pname and file name as anki-sync-server and the NixOS option as ankisyncd. Then add a package alias `ankisyncd = anki-sync-server;` and also not forget `meta.mainProgram = "ankisyncd";`.
+it's excellent that this works, but at this point we don't have the resources to support databases that aren't supported by official releases. as far as we can tell none of the current maintainers (self included) use unifi in any significant manner any more, or are just inactive. if you want to add this feature and add yourself as a maintainer, all for it! but without someone actively caring this probably isn't going to go anywhere. :(
