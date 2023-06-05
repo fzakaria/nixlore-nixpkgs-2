@@ -1,15 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxc: 6.1.0 -> 6.2.0
-Date: Mon, 05 Jun 2023 12:04:50 +0000
-Message-ID: <235601.c1576661704@nixpkgs.nixlore.dev>
-In-Reply-To: <235601@nixpkgs.nixlore.dev>
-References: <235601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rye: unstable-2023-04-23 -> 0.6.0
+Date: Mon, 05 Jun 2023 12:12:02 +0000
+Message-ID: <235615.r1462393579@nixpkgs.nixlore.dev>
+In-Reply-To: <235615@nixpkgs.nixlore.dev>
+References: <235615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235601#issuecomment-1576661704
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235615#pullrequestreview-1462393579
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cp2k
+Approved.
+
+That is good for me ! Ready to merge :)
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
