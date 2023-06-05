@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ocamlPackages.ocplib-endian and others
-Date: Mon, 05 Jun 2023 05:34:04 +0000
-Message-ID: <235448.c1576071900@nixpkgs.nixlore.dev>
-In-Reply-To: <235448@nixpkgs.nixlore.dev>
-References: <235448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-junos-czerwonk-exporter: init at 0.10.1 + module
+Date: Mon, 05 Jun 2023 06:56:16 +0000
+Message-ID: <235433.rc1217609368@nixpkgs.nixlore.dev>
+In-Reply-To: <235433.rc1216533092@nixpkgs.nixlore.dev>
+References: <235433@nixpkgs.nixlore.dev> <235433.rc1216533092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235448#issuecomment-1576071900
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235433#discussion_r1217609368
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please double-check is still present in more recent nixpkgs/nixos (e.g., 23.05). Should have been fixed there: #234154.
+> diff --git a/pkgs/servers/monitoring/prometheus/junos-exporter.nix b/pkgs/servers/monitoring/prometheus/junos-exporter.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  vendorSha256 = "sha256-IV0FZb1rjOMLf+vkzz/ZxUBMFD8VRDS51Wdud/yz32E=";
+> +
+> +  meta = with lib; {
+> +    description = "Exporter for metrics from devices running JunOS";
+> +    homepage = "https://github.com/czerwonk/junos_exporter";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ netali ];
+> +    platforms = platforms.unix;
+
+Fixed
