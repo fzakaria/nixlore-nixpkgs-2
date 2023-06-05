@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/64] mdbook: 0.4.29 -> 0.4.30
-Date: Mon, 05 Jun 2023 12:06:58 +0000
-Message-ID: <236079.patch.7414aa4b0b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/64] plasma5Packages.kcoreaddons: add darwin support
+Date: Mon, 05 Jun 2023 12:06:59 +0000
+Message-ID: <236079.patch.039bd76900d0@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/7414aa4b0b4f3fc59ff5c8e750e484fbf21b64a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/039bd76900d090e35a93e34cc8546302648c4775
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/kde-frameworks/kcoreaddons.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 0ec4a9746258..4c53b36640be 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.29";
-+  version = "0.4.30";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-81QU1FJ5f23OdS+bzMnHEMbwwzywU38Xoq3DEN0Kgpg=";
-+    sha256 = "sha256-AKGvU8yEgUcLRaf+fPet1kv84m95qrO25P4izP1w9lg=";
-   };
- 
--  cargoHash = "sha256-SyDLC2x1hEyjt+GG50CblTGahJAkEZWkXSPyPvUJNgw=";
-+  cargoHash = "sha256-Jg/+LAxgyGlVcqUdiHnZpwmTrtApWLXFhy0bNcNs0hM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+diff --git a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+index fbd671099465..3e0eeec617b6 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, lib,
++  mkDerivation, lib, stdenv,
+   extra-cmake-modules,
+   qtbase, qttools, shared-mime-info
+ }:
+@@ -18,4 +18,7 @@ mkDerivation ({
+   postInstall = ''
+     moveToOutput "mkspecs" "$dev"
+   '';
++} // lib.optionalAttrs stdenv.isDarwin {
++  # https://invent.kde.org/frameworks/kcoreaddons/-/merge_requests/327
++  env.NIX_CFLAGS_COMPILE = "-DSOCK_CLOEXEC=0";
+ })
