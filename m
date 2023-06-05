@@ -1,48 +1,45 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidia_x11_beta: fix optix denoiser
-Date: Mon, 05 Jun 2023 17:57:20 +0000
-Message-ID: <236122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11_beta: fix optix denoiser
+Date: Mon, 05 Jun 2023 17:57:21 +0000
+Message-ID: <236122.patch.c79b173db5b4@nixpkgs.nixlore.dev>
+In-Reply-To: <236122@nixpkgs.nixlore.dev>
+References: <236122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236122/commits/c79b173db5b4a61782d0afb8a798ac15ff355301
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+OptiX tries loading `$ORIGIN/nvoptix.bin` before
+`/usr/share/nvidia/nvoptix.bin`.
 
-As per #235036 OptiX has separated the denoiser model into a new file called `nvoptix.bin`.
-The documentation only mentions the load path of `/usr/share/nvidia` but it turns out the library also tries a origin-relative load first:
-
-> [pid 23688] openat(AT_FDCWD, "/run/opengl-driver/lib/nvoptix.bin", O_RDONLY) = -1 ENOENT (No such file or directory)
-> [pid 23688] openat(AT_FDCWD, "/usr/share/nvidia/nvoptix.bin", O_RDONLY) = -1 ENOENT (No such file or directory)
-
-This PR puts the file in that origin-relative location so the file can be properly located.
-
-In addition since OptiX doesn't support 32-bit I've removed the `opengl-driver-32` copy of the data file.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally OptiX isn't supported for 32-bit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236122
-base-commit: 31bd7e57ac4c362236f26d030c03c52c1b99a1c5
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index a2ced98b89dc..2b0f55c03879 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -124,12 +124,14 @@ installPhase() {
+         if [ -e nvngx.dll ] && [ -e _nvngx.dll ]; then
+             install -Dm644 -t $i/lib/nvidia/wine/ nvngx.dll _nvngx.dll
+         fi
+-
+-        if [ -e nvoptix.bin ]; then
+-            install -Dm444 -t $i/share/nvidia/ nvoptix.bin
+-        fi
+     done
+ 
++
++    # OptiX tries loading `$ORIGIN/nvoptix.bin` first
++    if [ -e nvoptix.bin ]; then
++        install -Dm444 -t $out/lib/ nvoptix.bin
++    fi
++
+     if [ -n "$bin" ]; then
+         # Install the X drivers.
+         mkdir -p $bin/lib/xorg/modules
