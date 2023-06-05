@@ -1,42 +1,41 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diesel-cli: 2.0.1 -> 2.1.0
-Date: Mon, 05 Jun 2023 08:11:32 +0000
-Message-ID: <236053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diesel-cli: 2.0.1 -> 2.1.0
+Date: Mon, 05 Jun 2023 08:11:33 +0000
+Message-ID: <236053.patch.a68ba8249129@nixpkgs.nixlore.dev>
+In-Reply-To: <236053@nixpkgs.nixlore.dev>
+References: <236053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236053/commits/a68ba8249129c9b48066cc04d16d0cce2bcb71f4
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump `diesel-cli` to the lastest version
-
-https://crates.io/crates/diesel_cli/2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236053
-base-commit: 90630914a286a4b2c83532d431686a01625638dd
+ pkgs/development/tools/diesel-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/diesel-cli/default.nix b/pkgs/development/tools/diesel-cli/default.nix
+index b33d0647cad9..29b98eb77fa5 100644
+--- a/pkgs/development/tools/diesel-cli/default.nix
++++ b/pkgs/development/tools/diesel-cli/default.nix
+@@ -25,15 +25,15 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "diesel-cli";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchCrate {
+     inherit version;
+     crateName = "diesel_cli";
+-    sha256 = "sha256-IHxK5hI0RYNFQQe/Kfao0Zw8L3bs1gdN1xwmO4kKi08=";
++    hash = "sha256-FdmjfywvDD3mo1d1pUQMYvebo5AUTa99gQbQuOWmZZk=";
+   };
+ 
+-  cargoSha256 = "sha256-KoTeDzUk/KbUx+4NLVifX3yehm4V13LJ/YUmzoUSuDM=";
++  cargoHash = "sha256-onPzM9E53VUogZdIu3jAeB4dL3MC2FP3b6QWZ5Tr3j0=";
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
