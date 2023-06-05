@@ -1,38 +1,39 @@
-From: "majidaldo" <majidaldo@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: compose rest of mkShell args
-Date: Mon, 05 Jun 2023 15:53:06 +0000
-Message-ID: <236106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django-leaflet: init at 0.29.0
+Date: Mon, 05 Jun 2023 16:07:04 +0000
+Message-ID: <236107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236106
-X-GitHub-Login: majidaldo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236107
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/63701
+###### Description of changes
+https://pypi.org/project/django-leaflet/
 
-Can mkShell be composed such that
-```
-let
-  pkgs = import <nixpkgs> {};
+###### Things done
 
-  shell1 = pkgs.mkShell {
-        env1 = "env1";
-  };
-
-  shell2 = pkgs.mkShell {
-        env2 = "env2";
-  };
-
-  shell3 = pkgs.mkShell {
-    inputsFrom = [ shell1 shell2 ];
-  };
-in shell3
-```
-gives shell3 with env1 and env2?
-
- i know standard advice would be to put `export envx = "envx" ` in `shellHook` but it's nicer to keep this information structured.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236106
+GitHub: https://github.com/NixOS/nixpkgs/pull/236107
+base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
