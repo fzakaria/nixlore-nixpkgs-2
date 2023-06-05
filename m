@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 USB boot support
-Date: Fri, 02 Jun 2023 16:15:00 +0000
-Message-ID: <122130.c1573991581@nixpkgs.nixlore.dev>
-In-Reply-To: <122130@nixpkgs.nixlore.dev>
-References: <122130@nixpkgs.nixlore.dev>
+Subject: Re: Filebrowser (https://github.com/filebrowser/filebrowser)
+Date: Mon, 05 Jun 2023 20:44:51 +0000
+Message-ID: <122339.closed.1685997891@nixpkgs.nixlore.dev>
+In-Reply-To: <122339@nixpkgs.nixlore.dev>
+References: <122339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-1573991581
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122339
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rpi4-cant-usb-boot-from-btrfs-with-rpi-kernel/28668/1
+Closed.
