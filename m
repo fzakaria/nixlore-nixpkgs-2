@@ -1,19 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-cli: 2.0.1 -> 2.1.0
-Date: Mon, 05 Jun 2023 09:16:06 +0000
-Message-ID: <236053.c1576432488@nixpkgs.nixlore.dev>
-In-Reply-To: <236053@nixpkgs.nixlore.dev>
-References: <236053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.10.6 -> 8.10.7
+Date: Mon, 05 Jun 2023 09:51:03 +0000
+Message-ID: <235900.r1462164051@nixpkgs.nixlore.dev>
+In-Reply-To: <235900@nixpkgs.nixlore.dev>
+References: <235900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236053#issuecomment-1576432488
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235900#pullrequestreview-1462164051
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236053` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- diesel-cli
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>
