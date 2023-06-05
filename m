@@ -1,15 +1,256 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-boot-252 loading initrd renders some systems unbootable with "Error preparing initrd: Bad Buffer Size" (suspected broken EFI implementation)
-Date: Mon, 05 Jun 2023 08:04:00 +0000
-Message-ID: <227431.closed.1685952240@nixpkgs.nixlore.dev>
-In-Reply-To: <227431@nixpkgs.nixlore.dev>
-References: <227431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma5Packages: relax platforms
+Date: Mon, 05 Jun 2023 08:31:27 +0000
+Message-ID: <227274.c1576353665@nixpkgs.nixlore.dev>
+In-Reply-To: <227274@nixpkgs.nixlore.dev>
+References: <227274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227431
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227274#issuecomment-1576353665
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 227274` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  58 packages marked as broken and skipped:
+
+- ajour
+- arianna
+- kaffeine
+- kphotoalbum
+- krunner-pass
+- krunner-translator
+- latte-dock
+- libsForQt5.alkimia
+- libsForQt5.bismuth
+- libsForQt5.falkon
+- libsForQt5.kdelibs4support
+- libsForQt5.kdelibs4support.dev
+- libsForQt5.kpurpose
+- libsForQt5.kpurpose.bin
+- libsForQt5.kpurpose.dev
+- libsForQt5.krohnkite
+- libsForQt5.krunner
+- libsForQt5.krunner.bin
+- libsForQt5.krunner.dev
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.lightly
+- libsForQt5.parachute
+- libsForQt5.plasma-applet-caffeine-plus
+- libsForQt5.plasma-framework
+- libsForQt5.plasma-framework.bin
+- libsForQt5.plasma-framework.dev
+- libsForQt5.tokodon
+- lightly-boehs
+- lightly-qt
+- ludusavi
+- maia-icon-theme
+- plasma-pass
+- plasma5Packages.alkimia
+- plasma5Packages.bismuth
+- plasma5Packages.falkon
+- plasma5Packages.kdelibs4support
+- plasma5Packages.kdelibs4support.dev
+- plasma5Packages.kpurpose
+- plasma5Packages.kpurpose.bin
+- plasma5Packages.kpurpose.dev
+- plasma5Packages.krohnkite
+- plasma5Packages.krunner
+- plasma5Packages.krunner.bin
+- plasma5Packages.krunner.dev
+- plasma5Packages.kwin-dynamic-workspaces
+- plasma5Packages.kwin-tiling
+- plasma5Packages.kzones
+- plasma5Packages.lightly
+- plasma5Packages.parachute
+- plasma5Packages.plasma-applet-caffeine-plus
+- plasma5Packages.plasma-framework
+- plasma5Packages.plasma-framework.bin
+- plasma5Packages.plasma-framework.dev
+- plasma5Packages.tokodon
+- qelectrotech
+- virt-manager-qt
+
+  2 packages failed to build:
+
+- quassel
+- quasselClient
+
+  172 packages built:
+
+- krename
+- libsForQt5.attica (plasma5Packages.attica)
+- libsForQt5.attica.dev (plasma5Packages.attica.dev)
+- libsForQt5.breeze-icons (plasma5Packages.breeze-icons)
+- libsForQt5.frameworkintegration (plasma5Packages.frameworkintegration)
+- libsForQt5.frameworkintegration.bin (plasma5Packages.frameworkintegration.bin)
+- libsForQt5.frameworkintegration.dev (plasma5Packages.frameworkintegration.dev)
+- libsForQt5.kactivities (plasma5Packages.kactivities)
+- libsForQt5.kactivities.bin (plasma5Packages.kactivities.bin)
+- libsForQt5.kactivities.dev (plasma5Packages.kactivities.dev)
+- libsForQt5.kapidox (plasma5Packages.kapidox)
+- libsForQt5.karchive (plasma5Packages.karchive)
+- libsForQt5.karchive.dev (plasma5Packages.karchive.dev)
+- libsForQt5.kauth (plasma5Packages.kauth)
+- libsForQt5.kauth.dev (plasma5Packages.kauth.dev)
+- libsForQt5.kbookmarks (plasma5Packages.kbookmarks)
+- libsForQt5.kbookmarks.dev (plasma5Packages.kbookmarks.dev)
+- libsForQt5.kcalendarcore (plasma5Packages.kcalendarcore)
+- libsForQt5.kcalendarcore.dev (plasma5Packages.kcalendarcore.dev)
+- libsForQt5.kcmutils (plasma5Packages.kcmutils)
+- libsForQt5.kcmutils.bin (plasma5Packages.kcmutils.bin)
+- libsForQt5.kcmutils.dev (plasma5Packages.kcmutils.dev)
+- libsForQt5.kcodecs (plasma5Packages.kcodecs)
+- libsForQt5.kcodecs.dev (plasma5Packages.kcodecs.dev)
+- libsForQt5.kcompletion (plasma5Packages.kcompletion)
+- libsForQt5.kcompletion.dev (plasma5Packages.kcompletion.dev)
+- libsForQt5.kconfig (plasma5Packages.kconfig)
+- libsForQt5.kconfig.bin (plasma5Packages.kconfig.bin)
+- libsForQt5.kconfig.dev (plasma5Packages.kconfig.dev)
+- libsForQt5.kconfigwidgets (plasma5Packages.kconfigwidgets)
+- libsForQt5.kconfigwidgets.dev (plasma5Packages.kconfigwidgets.dev)
+- libsForQt5.kcontacts (plasma5Packages.kcontacts)
+- libsForQt5.kcontacts.dev (plasma5Packages.kcontacts.dev)
+- libsForQt5.kcoreaddons (plasma5Packages.kcoreaddons)
+- libsForQt5.kcoreaddons.bin (plasma5Packages.kcoreaddons.bin)
+- libsForQt5.kcoreaddons.dev (plasma5Packages.kcoreaddons.dev)
+- libsForQt5.kcrash (plasma5Packages.kcrash)
+- libsForQt5.kcrash.dev (plasma5Packages.kcrash.dev)
+- libsForQt5.kdav (plasma5Packages.kdav)
+- libsForQt5.kdav.dev (plasma5Packages.kdav.dev)
+- libsForQt5.kdbusaddons (plasma5Packages.kdbusaddons)
+- libsForQt5.kdbusaddons.bin (plasma5Packages.kdbusaddons.bin)
+- libsForQt5.kdbusaddons.dev (plasma5Packages.kdbusaddons.dev)
+- libsForQt5.kdeclarative (plasma5Packages.kdeclarative)
+- libsForQt5.kdeclarative.bin (plasma5Packages.kdeclarative.bin)
+- libsForQt5.kdeclarative.dev (plasma5Packages.kdeclarative.dev)
+- libsForQt5.kdesignerplugin (plasma5Packages.kdesignerplugin)
+- libsForQt5.kdesignerplugin.bin (plasma5Packages.kdesignerplugin.bin)
+- libsForQt5.kdesignerplugin.dev (plasma5Packages.kdesignerplugin.dev)
+- libsForQt5.kdnssd (plasma5Packages.kdnssd)
+- libsForQt5.kdnssd.dev (plasma5Packages.kdnssd.dev)
+- libsForQt5.kdoctools (plasma5Packages.kdoctools)
+- libsForQt5.kdoctools.dev (plasma5Packages.kdoctools.dev)
+- libsForQt5.kemoticons (plasma5Packages.kemoticons)
+- libsForQt5.kemoticons.bin (plasma5Packages.kemoticons.bin)
+- libsForQt5.kemoticons.dev (plasma5Packages.kemoticons.dev)
+- libsForQt5.kfilemetadata (plasma5Packages.kfilemetadata)
+- libsForQt5.kfilemetadata.bin (plasma5Packages.kfilemetadata.bin)
+- libsForQt5.kfilemetadata.dev (plasma5Packages.kfilemetadata.dev)
+- libsForQt5.kglobalaccel (plasma5Packages.kglobalaccel)
+- libsForQt5.kglobalaccel.dev (plasma5Packages.kglobalaccel.dev)
+- libsForQt5.kguiaddons (plasma5Packages.kguiaddons)
+- libsForQt5.kguiaddons.dev (plasma5Packages.kguiaddons.dev)
+- libsForQt5.kholidays (plasma5Packages.kholidays)
+- libsForQt5.kholidays.dev (plasma5Packages.kholidays.dev)
+- libsForQt5.khtml (plasma5Packages.khtml)
+- libsForQt5.khtml.bin (plasma5Packages.khtml.bin)
+- libsForQt5.khtml.dev (plasma5Packages.khtml.dev)
+- libsForQt5.ki18n (plasma5Packages.ki18n)
+- libsForQt5.ki18n.bin (plasma5Packages.ki18n.bin)
+- libsForQt5.ki18n.dev (plasma5Packages.ki18n.dev)
+- libsForQt5.kiconthemes (plasma5Packages.kiconthemes)
+- libsForQt5.kiconthemes.bin (plasma5Packages.kiconthemes.bin)
+- libsForQt5.kiconthemes.dev (plasma5Packages.kiconthemes.dev)
+- libsForQt5.kidletime (plasma5Packages.kidletime)
+- libsForQt5.kidletime.bin (plasma5Packages.kidletime.bin)
+- libsForQt5.kidletime.dev (plasma5Packages.kidletime.dev)
+- libsForQt5.kimageformats (plasma5Packages.kimageformats)
+- libsForQt5.kinit (plasma5Packages.kinit)
+- libsForQt5.kinit.dev (plasma5Packages.kinit.dev)
+- libsForQt5.kio (plasma5Packages.kio)
+- libsForQt5.kio.dev (plasma5Packages.kio.dev)
+- libsForQt5.kirigami2 (plasma5Packages.kirigami2)
+- libsForQt5.kirigami2.dev (plasma5Packages.kirigami2.dev)
+- libsForQt5.kitemmodels (plasma5Packages.kitemmodels)
+- libsForQt5.kitemmodels.dev (plasma5Packages.kitemmodels.dev)
+- libsForQt5.kitemviews (plasma5Packages.kitemviews)
+- libsForQt5.kitemviews.dev (plasma5Packages.kitemviews.dev)
+- libsForQt5.kjobwidgets (plasma5Packages.kjobwidgets)
+- libsForQt5.kjobwidgets.bin (plasma5Packages.kjobwidgets.bin)
+- libsForQt5.kjobwidgets.dev (plasma5Packages.kjobwidgets.dev)
+- libsForQt5.kjs (plasma5Packages.kjs)
+- libsForQt5.kjs.bin (plasma5Packages.kjs.bin)
+- libsForQt5.kjs.dev (plasma5Packages.kjs.dev)
+- libsForQt5.kjsembed (plasma5Packages.kjsembed)
+- libsForQt5.kjsembed.bin (plasma5Packages.kjsembed.bin)
+- libsForQt5.kjsembed.dev (plasma5Packages.kjsembed.dev)
+- libsForQt5.kmediaplayer (plasma5Packages.kmediaplayer)
+- libsForQt5.kmediaplayer.bin (plasma5Packages.kmediaplayer.bin)
+- libsForQt5.kmediaplayer.dev (plasma5Packages.kmediaplayer.dev)
+- libsForQt5.knewstuff (plasma5Packages.knewstuff)
+- libsForQt5.knewstuff.bin (plasma5Packages.knewstuff.bin)
+- libsForQt5.knewstuff.dev (plasma5Packages.knewstuff.dev)
+- libsForQt5.knotifications (plasma5Packages.knotifications)
+- libsForQt5.knotifications.bin (plasma5Packages.knotifications.bin)
+- libsForQt5.knotifications.dev (plasma5Packages.knotifications.dev)
+- libsForQt5.knotifyconfig (plasma5Packages.knotifyconfig)
+- libsForQt5.knotifyconfig.dev (plasma5Packages.knotifyconfig.dev)
+- libsForQt5.kpackage (plasma5Packages.kpackage)
+- libsForQt5.kpackage.bin (plasma5Packages.kpackage.bin)
+- libsForQt5.kpackage.dev (plasma5Packages.kpackage.dev)
+- libsForQt5.kparts (plasma5Packages.kparts)
+- libsForQt5.kparts.bin (plasma5Packages.kparts.bin)
+- libsForQt5.kparts.dev (plasma5Packages.kparts.dev)
+- libsForQt5.kpeople (plasma5Packages.kpeople)
+- libsForQt5.kpeople.bin (plasma5Packages.kpeople.bin)
+- libsForQt5.kpeople.dev (plasma5Packages.kpeople.dev)
+- libsForQt5.kplotting (plasma5Packages.kplotting)
+- libsForQt5.kplotting.dev (plasma5Packages.kplotting.dev)
+- libsForQt5.kpty (plasma5Packages.kpty)
+- libsForQt5.kpty.dev (plasma5Packages.kpty.dev)
+- libsForQt5.kquickcharts (plasma5Packages.kquickcharts)
+- libsForQt5.kquickcharts.dev (plasma5Packages.kquickcharts.dev)
+- libsForQt5.kross (plasma5Packages.kross)
+- libsForQt5.kross.bin (plasma5Packages.kross.bin)
+- libsForQt5.kross.dev (plasma5Packages.kross.dev)
+- libsForQt5.kservice (plasma5Packages.kservice)
+- libsForQt5.kservice.bin (plasma5Packages.kservice.bin)
+- libsForQt5.kservice.dev (plasma5Packages.kservice.dev)
+- libsForQt5.ktexteditor (plasma5Packages.ktexteditor)
+- libsForQt5.ktexteditor.bin (plasma5Packages.ktexteditor.bin)
+- libsForQt5.ktexteditor.dev (plasma5Packages.ktexteditor.dev)
+- libsForQt5.ktextwidgets (plasma5Packages.ktextwidgets)
+- libsForQt5.ktextwidgets.bin (plasma5Packages.ktextwidgets.bin)
+- libsForQt5.ktextwidgets.dev (plasma5Packages.ktextwidgets.dev)
+- libsForQt5.kunitconversion (plasma5Packages.kunitconversion)
+- libsForQt5.kunitconversion.dev (plasma5Packages.kunitconversion.dev)
+- libsForQt5.kwallet (plasma5Packages.kwallet)
+- libsForQt5.kwallet.bin (plasma5Packages.kwallet.bin)
+- libsForQt5.kwallet.dev (plasma5Packages.kwallet.dev)
+- libsForQt5.kwidgetsaddons (plasma5Packages.kwidgetsaddons)
+- libsForQt5.kwidgetsaddons.dev (plasma5Packages.kwidgetsaddons.dev)
+- libsForQt5.kwindowsystem (plasma5Packages.kwindowsystem)
+- libsForQt5.kwindowsystem.dev (plasma5Packages.kwindowsystem.dev)
+- libsForQt5.kxmlgui (plasma5Packages.kxmlgui)
+- libsForQt5.kxmlgui.bin (plasma5Packages.kxmlgui.bin)
+- libsForQt5.kxmlgui.dev (plasma5Packages.kxmlgui.dev)
+- libsForQt5.kxmlrpcclient (plasma5Packages.kxmlrpcclient)
+- libsForQt5.kxmlrpcclient.dev (plasma5Packages.kxmlrpcclient.dev)
+- libsForQt5.oxygen-icons5 (plasma5Packages.oxygen-icons5)
+- libsForQt5.prison (plasma5Packages.prison)
+- libsForQt5.prison.dev (plasma5Packages.prison.dev)
+- libsForQt5.qqc2-desktop-style (plasma5Packages.qqc2-desktop-style)
+- libsForQt5.qqc2-desktop-style.bin (plasma5Packages.qqc2-desktop-style.bin)
+- libsForQt5.qqc2-desktop-style.dev (plasma5Packages.qqc2-desktop-style.dev)
+- libsForQt5.solid (plasma5Packages.solid)
+- libsForQt5.solid.bin (plasma5Packages.solid.bin)
+- libsForQt5.solid.dev (plasma5Packages.solid.dev)
+- libsForQt5.sonnet (plasma5Packages.sonnet)
+- libsForQt5.sonnet.bin (plasma5Packages.sonnet.bin)
+- libsForQt5.sonnet.dev (plasma5Packages.sonnet.dev)
+- libsForQt5.syndication (plasma5Packages.syndication)
+- libsForQt5.syndication.bin (plasma5Packages.syndication.bin)
+- libsForQt5.syndication.dev (plasma5Packages.syndication.dev)
+- libsForQt5.syntax-highlighting (plasma5Packages.syntax-highlighting)
+- libsForQt5.syntax-highlighting.bin (plasma5Packages.syntax-highlighting.bin)
+- libsForQt5.syntax-highlighting.dev (plasma5Packages.syntax-highlighting.dev)
+- libsForQt5.threadweaver (plasma5Packages.threadweaver)
+- libsForQt5.threadweaver.dev (plasma5Packages.threadweaver.dev)
+- qt6Packages.kcoreaddons
+- qt6Packages.kcoreaddons.bin
+- qt6Packages.kcoreaddons.dev
