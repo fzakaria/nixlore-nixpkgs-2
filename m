@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
-Date: Sun, 04 Jun 2023 22:43:17 +0000
-Message-ID: <224626.merged.1685918597@nixpkgs.nixlore.dev>
-In-Reply-To: <224626@nixpkgs.nixlore.dev>
-References: <224626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Mon, 05 Jun 2023 08:53:09 +0000
+Message-ID: <224927.rc1217746841@nixpkgs.nixlore.dev>
+In-Reply-To: <224927.rc1191967725@nixpkgs.nixlore.dev>
+References: <224927@nixpkgs.nixlore.dev> <224927.rc1191967725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#discussion_r1217746841
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1efae4a9edc0402c1611e86696bc92b33ce75cd.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11692,6 +11698,7 @@ self: super: with self; {
+>  
+>    tensorflowWithCuda = self.tensorflow.override {
+>      cudaSupport = true;
+> +    cudaPackages = pkgs.cudaPackages_11_7;
+
+@nviets maybe you could operate this change so that I can directly test it on my hardware.
