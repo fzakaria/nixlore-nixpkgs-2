@@ -1,68 +1,40 @@
-From: "Leon Schuermann" <leon@is.currently.online>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-synapse: add override for PostgreSQL database assertion
-Date: Mon, 05 Jun 2023 09:40:41 +0000
-Message-ID: <236062.patch.a6ba6ae00ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <236062@nixpkgs.nixlore.dev>
-References: <236062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gremlin-console: unpin openjdk
+Date: Mon, 05 Jun 2023 10:08:31 +0000
+Message-ID: <236063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236062/commits/a6ba6ae00ef28c326d3aebb30ad1eee988595b6e
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236063
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds an option to override the (useful) assertion that PostgreSQL
-must be enabled if Synapse is configured to use a database-connection
-to `localhost` (or `::1`, `127.0.0.1`). It was introduced to ensure
-that an upgrade to NixOS 20.03 does not result in PostgreSQL being
-disabled, as it is no longer automatically enabled in the Synapse
-module.
+###### Description of changes
 
-However, this assertion is problematic in more specific use-cases. For
-instance, we run multiple Synapse instances on a single machine within
-NixOS containers, which share the host's network namespace. In this
-setup, a PostgreSQL service is running on localhost, just not defined
-as part of the container's configuration. Also, this assertion
-prevents running PostgreSQL through means other than the NixOS module,
-or using other more complex network configurations.
+builds with latest, although not tested
 
-Thus, this introduces an option to override this check.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/matrix/synapse.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index 3dca3ff94f21..2cdb6b567d07 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -17,7 +17,9 @@ let
- 
-   usePostgresql = cfg.settings.database.name == "psycopg2";
-   hasLocalPostgresDB = let args = cfg.settings.database.args; in
--    usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
-+    usePostgresql
-+      && !cfg.overrideLocalPostgresCheck
-+      && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
- 
-   registerNewMatrixUser =
-     let
-@@ -189,6 +191,18 @@ in {
-         '';
-       };
- 
-+      overrideLocalPostgresCheck = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          Override the assertion that a local PostgreSQL instance must be
-+          enabled when Synapse is configured to use a PostgreSQL running on
-+          `localhost`, `::1` or `127.0.0.1`. This may be useful when e.g.,
-+          running a Synapse instance in a NixOS container, which shares the
-+          host's network namespace.
-+        '';
-+      };
-+
-       settings = mkOption {
-         default = {};
-         description = mdDoc ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/236063
+base-commit: 4627ee741d12abbe3c401677d330f2e89cfa5d4a
