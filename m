@@ -1,63 +1,40 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.geopandas: 0.13.0 -> 0.13.1
-Date: Mon, 05 Jun 2023 10:16:23 +0000
-Message-ID: <236065.patch.e695f6af1743@nixpkgs.nixlore.dev>
-In-Reply-To: <236065@nixpkgs.nixlore.dev>
-References: <236065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: 76.0 -> 77.0
+Date: Mon, 05 Jun 2023 10:28:17 +0000
+Message-ID: <236066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236065/commits/e695f6af174339c7e3c53ad0254323b8464ea9a9
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236066
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also including following changes:
+###### Description of changes
 
-* Update list of disabled Python tests
-* Set maintainer to Nix Geospatial team (with email approval from
-  @knedlsepp)
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using
+- [x] Tested basic functionality of all binary files
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/geopandas/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
-index 8c24fecb0b57..cc5f8f84b8fc 100644
---- a/pkgs/development/python-modules/geopandas/default.nix
-+++ b/pkgs/development/python-modules/geopandas/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "geopandas";
--  version = "0.13.0";
-+  version = "0.13.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "geopandas";
-     repo = "geopandas";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GYEd679EX+gyGb2fpfyrJlGYPduc+W7I2tjTHegyWi8=";
-+    hash = "sha256-k9/IowWi0jABeNhAjdJqbfcxp4eNzisTqS3RKBK2p58=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -47,8 +47,7 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # Requires network access
--    "test_read_file_remote_geojson_url"
--    "test_read_file_remote_zipfile_url"
-+    "test_read_file_url"
-   ];
- 
-   pytestFlagsArray = [
-@@ -64,6 +63,6 @@ buildPythonPackage rec {
-     homepage = "https://geopandas.org";
-     changelog = "https://github.com/geopandas/geopandas/blob/v${version}/CHANGELOG.md";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ knedlsepp ];
-+    maintainers = teams.geospatial.members;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/236066
+base-commit: 4627ee741d12abbe3c401677d330f2e89cfa5d4a
