@@ -1,43 +1,47 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperwork: also install paperwork-json
-Date: Mon, 05 Jun 2023 18:59:07 +0000
-Message-ID: <236135.patch.c3f3039fe38f@nixpkgs.nixlore.dev>
-In-Reply-To: <236135@nixpkgs.nixlore.dev>
-References: <236135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: 0.13.0 -> 0.13.1
+Date: Mon, 05 Jun 2023 19:01:38 +0000
+Message-ID: <236065.c1577312886@nixpkgs.nixlore.dev>
+In-Reply-To: <236065@nixpkgs.nixlore.dev>
+References: <236065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236135/commits/c3f3039fe38f88f8c4f3e106cbaa2a5f7aec76de
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236065#issuecomment-1577312886
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paperwork/paperwork-gtk.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 236065` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
-index 6c09681137e7..36d3b0056b4a 100644
---- a/pkgs/applications/office/paperwork/paperwork-gtk.nix
-+++ b/pkgs/applications/office/paperwork/paperwork-gtk.nix
-@@ -66,7 +66,9 @@ python3Packages.buildPythonApplication rec {
- 
-   postInstall = ''
-     # paperwork-shell needs to be re-wrapped with access to paperwork
--    cp ${python3Packages.paperwork-shell}/bin/.paperwork-cli-wrapped $out/bin/paperwork-cli
-+    for exe in paperwork-cli paperwork-json; do
-+      cp ${python3Packages.paperwork-shell}/bin/.$exe-wrapped $out/bin/$exe
-+    done
-     # install desktop files and icons
-     XDG_DATA_HOME=$out/share $out/bin/paperwork-gtk install --user
- 
-@@ -120,6 +122,9 @@ python3Packages.buildPythonApplication rec {
-       --config-file=${dbus}/share/dbus-1/session.conf \
-       $out/bin/paperwork-gtk chkdeps
- 
-+    $out/bin/paperwork-cli chkdeps
-+    $out/bin/paperwork-json chkdeps
-+
-     # content of make test, without the dep on make install
-     python -m unittest discover --verbose -s tests
- 
+  6 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  20 packages built:
+
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
