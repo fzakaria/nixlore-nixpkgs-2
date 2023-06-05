@@ -1,42 +1,77 @@
-From: "rogarb" <rogarb@users.noreply.github.com>
+From: "rogarb" <rogarb@rgarbage.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] genesys: init at 1.0.7
-Date: Mon, 05 Jun 2023 09:02:51 +0000
-Message-ID: <236056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] genesys: init at 1.0.7
+Date: Mon, 05 Jun 2023 09:02:52 +0000
+Message-ID: <236056.patch.3d0614dda65a@nixpkgs.nixlore.dev>
+In-Reply-To: <236056@nixpkgs.nixlore.dev>
+References: <236056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236056/commits/3d0614dda65a67adeb82b4a6293d3e253245f816
 X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mrlem/genesys/
-
-A family tree generator.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236056
-base-commit: cc4e1f69ed9c4cce1abc6a9ef0a91b71c4a52004
+ pkgs/applications/misc/genesys/default.nix | 38 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/genesys/default.nix
+
+diff --git a/pkgs/applications/misc/genesys/default.nix b/pkgs/applications/misc/genesys/default.nix
+new file mode 100644
+index 000000000000..b7d8c3796dda
+--- /dev/null
++++ b/pkgs/applications/misc/genesys/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchurl, jre, graphviz, makeWrapper }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "genesys";
++  version = "1.0.7";
++
++  src = fetchurl {
++    url = "https://github.com/mrlem/genesys/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    hash = "sha256-I1lEVvwRiGf1f4zUtqKhSb+it/nC8WAmw5S6edquOj8=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # The package is distributed as a prebuilt JAVA binary
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    mv bin lib $out
++    wrapProgram $out/bin/${finalAttrs.pname} \
++      --set JAVA_HOME "${jre.home}" \
++      --prefix PATH : "${graphviz}/bin"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A simple family tree generator that scales";
++    homepage = "https://github.com/mrlem/genesys";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ rogarb ];
++    platforms = lib.platforms.all;
++  };
++})
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9edab5482655..a0350716a628 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31117,6 +31117,8 @@ with pkgs;
+ 
+   svox = callPackage ../applications/audio/svox { };
+ 
++  genesys = callPackage ../applications/misc/genesys { };
++
+   giada = callPackage ../applications/audio/giada { };
+ 
+   giara = callPackage ../applications/networking/giara { };
