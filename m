@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/64] kora-icon-theme: 1.5.6 -> 1.5.7
-Date: Mon, 05 Jun 2023 12:06:43 +0000
-Message-ID: <236079.patch.58fac767ed69@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/64] intel-cmt-cat: 4.5.0 -> 4.6.0
+Date: Mon, 05 Jun 2023 12:06:44 +0000
+Message-ID: <236079.patch.7016be230c93@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/58fac767ed69a0b5d52384def4755559076b77a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/7016be230c936271dbaa8e180bd10131aaaa5fc9
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/kora-icon-theme/default.nix | 4 ++--
+ pkgs/os-specific/linux/intel-cmt-cat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/icons/kora-icon-theme/default.nix b/pkgs/data/icons/kora-icon-theme/default.nix
-index 880568fe4ff8..a2c705c8f3da 100644
---- a/pkgs/data/icons/kora-icon-theme/default.nix
-+++ b/pkgs/data/icons/kora-icon-theme/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/os-specific/linux/intel-cmt-cat/default.nix b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
+index 16cb022eb6f2..e110d201a2db 100644
+--- a/pkgs/os-specific/linux/intel-cmt-cat/default.nix
++++ b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub }:
  
- stdenvNoCC.mkDerivation rec  {
-   pname = "kora-icon-theme";
--  version = "1.5.6";
-+  version = "1.5.7";
+ stdenv.mkDerivation rec {
+-  version = "4.5.0";
++  version = "4.6.0";
+   pname = "intel-cmt-cat";
  
-   src = fetchFromGitHub  {
-     owner = "bikass";
-     repo = "kora";
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "intel-cmt-cat";
      rev = "v${version}";
--    sha256 = "sha256-vAeml+upESUVlJ95Rm0+vlZ+NQZWEZl00scDkb3W7Yo=";
-+    sha256 = "sha256-VAlfrUWgxcG17ZTlA357gengXTilwuZOBscIzadAsaU=";
+-    sha256 = "sha256-gjJtwEDvPW0JDwlIUXSmv1wm4TknKsE/BLKHiqIgjho=";
++    sha256 = "sha256-Bw/WY30ytvwBo+OZ27WG2aY3YN9xczdjs4jcHR/Tv/w=";
    };
  
-   nativeBuildInputs = [
+   enableParallelBuilding = true;
