@@ -1,15 +1,27 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "4JX" <4JX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffsend segfaults after upload
-Date: Mon, 05 Jun 2023 19:31:44 +0000
-Message-ID: <235936.c1577360781@nixpkgs.nixlore.dev>
-In-Reply-To: <235936@nixpkgs.nixlore.dev>
-References: <235936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: compile schemas if present
+Date: Mon, 05 Jun 2023 20:22:54 +0000
+Message-ID: <235948.rc1218554351@nixpkgs.nixlore.dev>
+In-Reply-To: <235948.rc1218082686@nixpkgs.nixlore.dev>
+References: <235948@nixpkgs.nixlore.dev> <235948.rc1218082686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235936#issuecomment-1577360781
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235948#discussion_r1218554351
+X-GitHub-Login: 4JX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I have performed a bisection on nixpkgs and the regression was introduced in 63f869f5ff10b570fcf3a0d002a7aa25938f6f9f, so I just wanted to check that it could work with the latest rustc
+> diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
+> @@ -36,9 +36,13 @@ let
+> [...]
+>        '';
+>      };
+> +    nativeBuildInputs = with pkgs; [ glib ];
+>      dontBuild = true;
+>      installPhase = ''
+>        runHook preInstall
+> +      if [ -d schemas ]; then
+> +        glib-compile-schemas --strict schemas
+
+As I interpreted it compiling the schemas was part of the "installation" action, though it certainly falls outside of "moving/copying stuff around to it's final place".
