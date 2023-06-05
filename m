@@ -1,17 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pipInstallHook: avoid producing wrong direct_url.json file
-Date: Mon, 05 Jun 2023 11:25:23 +0000
-Message-ID: <232414.c1576611684@nixpkgs.nixlore.dev>
-In-Reply-To: <232414@nixpkgs.nixlore.dev>
-References: <232414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix detection of changed template unit specializations in switch-to-configuration.pl
+Date: Mon, 05 Jun 2023 13:39:54 +0000
+Message-ID: <232230.c1576828382@nixpkgs.nixlore.dev>
+In-Reply-To: <232230@nixpkgs.nixlore.dev>
+References: <232230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232414#issuecomment-1576611684
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230#issuecomment-1576828382
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that 23.05 has born, I've rebased and cherry-picked https://github.com/NixOS/nixpkgs/commit/bff6c67911ed74cf560bd2b00fb1da32bd2fed63 again. This should be mergeable now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If there's any way to know if this patch is breaking other packages, please tell me. Otherwise, this one should be ready to merge IIUC. Thanks!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2301
