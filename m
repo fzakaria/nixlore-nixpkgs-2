@@ -1,37 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-102-unwrapped: 102.11.0esr -> 102.12.0esr
-Date: Mon, 05 Jun 2023 16:09:52 +0000
-Message-ID: <236108.patch.d083027ea596@nixpkgs.nixlore.dev>
-In-Reply-To: <236108@nixpkgs.nixlore.dev>
-References: <236108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composable_kernel: wat
+Date: Mon, 05 Jun 2023 16:15:28 +0000
+Message-ID: <236057.closed.1685981728@nixpkgs.nixlore.dev>
+In-Reply-To: <236057@nixpkgs.nixlore.dev>
+References: <236057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236108/commits/d083027ea596861f06ed3cf4f274fd857047c24a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236057
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.12.0/releasenotes/
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a099170d60ae..36a7822a4b71 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -85,11 +85,11 @@
- 
-   firefox-esr-102 = buildMozillaMach rec {
-     pname = "firefox-esr-102";
--    version = "102.11.0esr";
-+    version = "102.12.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "fdfed404c87f33001c0ab50f9899fa80c897fac645be8ed832e426f412aafbf1468b1c8301bad463b3f5535b6d6f2005a96a748b6e2d6bf5afbc3b5bc10983d6";
-+      sha512 = "2a85cf1e1c83a862c2886a63dcf3e3e8bca9dd3ed72c5d0223db52387fff3796bc0dcbb508adb8c10a30729f20554c5aac37f8ad045b0088a593d28e39d77fe5";
-     };
- 
-     meta = {
+Closed without merging.
