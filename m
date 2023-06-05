@@ -1,27 +1,15 @@
-From: "4JX" <4JX@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: compile schemas if present
-Date: Mon, 05 Jun 2023 20:22:54 +0000
-Message-ID: <235948.rc1218554351@nixpkgs.nixlore.dev>
-In-Reply-To: <235948.rc1218082686@nixpkgs.nixlore.dev>
-References: <235948@nixpkgs.nixlore.dev> <235948.rc1218082686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: require sparseCheckout be a list of strings
+Date: Mon, 05 Jun 2023 20:52:25 +0000
+Message-ID: <235898.c1577457764@nixpkgs.nixlore.dev>
+In-Reply-To: <235898@nixpkgs.nixlore.dev>
+References: <235898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235948#discussion_r1218554351
-X-GitHub-Login: 4JX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235898#issuecomment-1577457764
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-> @@ -36,9 +36,13 @@ let
-> [...]
->        '';
->      };
-> +    nativeBuildInputs = with pkgs; [ glib ];
->      dontBuild = true;
->      installPhase = ''
->        runHook preInstall
-> +      if [ -d schemas ]; then
-> +        glib-compile-schemas --strict schemas
-
-As I interpreted it compiling the schemas was part of the "installation" action, though it certainly falls outside of "moving/copying stuff around to it's final place".
+Thanks for following up on this! I think we gave people enough time to adapt to the new style, so let's go for it.
