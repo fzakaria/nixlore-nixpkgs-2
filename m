@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.4.9 -> 1.4.12
-Date: Mon, 05 Jun 2023 03:04:18 +0000
-Message-ID: <235656.merged.1685934258@nixpkgs.nixlore.dev>
-In-Reply-To: <235656@nixpkgs.nixlore.dev>
-References: <235656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.24 -> 3.1.41, llvmPackages_16: 16.0.1 -> 16.0.6, binaryen: 112 -> 113
+Date: Mon, 05 Jun 2023 04:18:13 +0000
+Message-ID: <235624.c1576019245@nixpkgs.nixlore.dev>
+In-Reply-To: <235624@nixpkgs.nixlore.dev>
+References: <235624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235656
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235624#issuecomment-1576019245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4434201f06cd16b78a6529c52d71e81227865412.
+@ofBorg build emscripten
