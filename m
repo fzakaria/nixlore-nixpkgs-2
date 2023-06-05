@@ -1,55 +1,46 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/64] fclones: 0.30.0 -> 0.31.0, add figsoda as a maintainer
-Date: Mon, 05 Jun 2023 12:06:30 +0000
-Message-ID: <236079.patch.3e9aee402d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/64] sccache: 0.5.2 -> 0.5.3
+Date: Mon, 05 Jun 2023 12:06:31 +0000
+Message-ID: <236079.patch.6a4047f3d402@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/3e9aee402d603e574ced42be9e801a65b6b52798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/6a4047f3d4023417bbdb1380ee587fd7e3002cab
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pkolaczk/fclones/compare/v0.30.0...v0.31.0
+Diff: https://github.com/mozilla/sccache/compare/v0.5.2...v0.5.3
 
-Changelog: https://github.com/pkolaczk/fclones/releases/tag/v0.31.0
+Changelog: https://github.com/mozilla/sccache/releases/tag/v0.5.3
 ---
- pkgs/tools/misc/fclones/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/sccache/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-index 4a22def16c2c..6db99f6a5810 100644
---- a/pkgs/tools/misc/fclones/default.nix
-+++ b/pkgs/tools/misc/fclones/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+index bca8a508e33c..7511f47f9a6b 100644
+--- a/pkgs/development/tools/misc/sccache/default.nix
++++ b/pkgs/development/tools/misc/sccache/default.nix
+@@ -1,17 +1,17 @@
+ { lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, stdenv, Security }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "fclones";
--  version = "0.30.0";
-+  version = "0.31.0";
+-  version = "0.5.2";
++  version = "0.5.3";
+   pname = "sccache";
  
    src = fetchFromGitHub {
-     owner = "pkolaczk";
-     repo = pname;
+     owner = "mozilla";
+     repo = "sccache";
      rev = "v${version}";
--    sha256 = "sha256-eFWFXUARXy3VA53VPSZkJdw6ZvI+FtFnCCGHmCAdTto=";
-+    hash = "sha256-VJU6qfcsV1VO/b8LQmIARGhkB8LrGcGsnfu1rUbK3rA=";
+-    sha256 = "sha256-CriVsjxbfe3iJ0FD9HAve3QunBt3rWkzWqQDuJcPR9A=";
++    sha256 = "sha256-oyuXpb0K2lUnjenYrSHhJ+JaRzfoSSkbPyzA4xersQY=";
    };
  
--  cargoHash = "sha256-C7DKwEMYdypfItflMOL7rjbAdXDRsXDNoPlc9j6aBRA=";
-+  cargoHash = "sha256-KkJyB6Bdy+gjLHFgLML0rX8OF3/2yXO6XAwUOyvbQIE=";
+-  cargoSha256 = "sha256-/pr+YT0ZejF0EpxZUlUBS21crtuhE/M222kvLAXaoyU=";
++  cargoSha256 = "sha256-StPUajNtHLd8YcjUDTd+X75PeldWltV9Wp/L3QhB3Vs=";
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.AppKit
-@@ -33,7 +33,8 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Efficient Duplicate File Finder and Remover";
-     homepage = "https://github.com/pkolaczk/fclones";
-+    changelog = "https://github.com/pkolaczk/fclones/releases/tag/${src.rev}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cyounkins msfjarvis ];
-+    maintainers = with maintainers; [ cyounkins figsoda msfjarvis ];
-   };
- }
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
