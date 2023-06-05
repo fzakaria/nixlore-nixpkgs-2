@@ -1,43 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/64] ttyper: 1.2.0 -> 1.2.1
-Date: Mon, 05 Jun 2023 12:06:23 +0000
-Message-ID: <236079.patch.71a5b94bc9d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/64] berglas: 1.0.2 -> 1.0.3
+Date: Mon, 05 Jun 2023 12:06:24 +0000
+Message-ID: <236079.patch.3df28e5b3467@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/71a5b94bc9d0cd658525e1c3b98234af4cb58a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/3df28e5b34674d0982369cdbd38c5c61041c1fb2
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/max-niederman/ttyper/compare/v1.2.0...v1.2.1
 ---
- pkgs/applications/misc/ttyper/default.nix | 6 +++---
+ pkgs/tools/admin/berglas/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/ttyper/default.nix b/pkgs/applications/misc/ttyper/default.nix
-index 9d56d1366173..b9a5b8b4fa05 100644
---- a/pkgs/applications/misc/ttyper/default.nix
-+++ b/pkgs/applications/misc/ttyper/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
+index c6b8e4993088..113a98b5650f 100644
+--- a/pkgs/tools/admin/berglas/default.nix
++++ b/pkgs/tools/admin/berglas/default.nix
+@@ -27,16 +27,16 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "ttyper";
--  version = "1.2.0";
-+  version = "1.2.1";
+ buildGoModule rec {
+   pname = "berglas";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    src = fetchFromGitHub {
-     owner = "max-niederman";
+     owner = "GoogleCloudPlatform";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-puChbaLjpm5FmpYIrb+3eKO9BSFu99R5j4ymKH5359Y=";
-+    sha256 = "sha256-1frm41Vbo4t1BELq0rNGb1hY7RQLt8IJaEhtyNfNNdU=";
+-    sha256 = "sha256-OMmvoUzdi5rie/YCkylSKjNm2ty2HnnAuFZrLAgJHZk=";
++    sha256 = "sha256-4hbRX0kKMWixcu5SWjrM5lVvhLMOaeBdG4GH5NVAh70=";
    };
  
--  cargoSha256 = "sha256-DKpZQZgMR+gbcxxAD8ru5O4o7vr6n4seBVqor3HrYtY=";
-+  cargoSha256 = "sha256-UyO8oX54qVQA7nFx6Y/cSgb33Cz3M0kFeiYqUrSbCe0=";
+-  vendorHash = "sha256-WIbT1N7tRAt5vJO6j06fwUAaFxfAevRo0+r2wyy+feE=";
++  vendorHash = "sha256-qcFS07gma7GVxhdrYca0E6rcczNcZmU8JcjjcpEaxp0=";
  
-   meta = with lib; {
-     description = "Terminal-based typing test";
+   postPatch = skipTestsCommand;
+ 
