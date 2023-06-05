@@ -1,15 +1,17 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blink: init at 1.0.0
-Date: Sun, 04 Jun 2023 21:12:15 +0000
-Message-ID: <226381.c1575725897@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2023 01:09:37 +0000
+Message-ID: <226381.r1461487101@nixpkgs.nixlore.dev>
 In-Reply-To: <226381@nixpkgs.nixlore.dev>
 References: <226381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226381#issuecomment-1575725897
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226381#pullrequestreview-1461487101
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it just worked
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
