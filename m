@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: add bash completion
-Date: Mon, 05 Jun 2023 04:13:49 +0000
-Message-ID: <234939.c1576016477@nixpkgs.nixlore.dev>
-In-Reply-To: <234939@nixpkgs.nixlore.dev>
-References: <234939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: backport gcc-13 fix
+Date: Mon, 05 Jun 2023 07:02:58 +0000
+Message-ID: <234876.c1576160395@nixpkgs.nixlore.dev>
+In-Reply-To: <234876@nixpkgs.nixlore.dev>
+References: <234876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234939#issuecomment-1576016477
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234876#issuecomment-1576160395
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236007
+Rebased past `staging` conflict.
