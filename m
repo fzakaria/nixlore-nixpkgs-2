@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litecoin: unpin boost174
-Date: Mon, 05 Jun 2023 15:00:44 +0000
-Message-ID: <236101.closed.1685977244@nixpkgs.nixlore.dev>
-In-Reply-To: <236101@nixpkgs.nixlore.dev>
-References: <236101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] vyper: 0.3.8 -> 0.3.9
+Date: Mon, 05 Jun 2023 15:02:36 +0000
+Message-ID: <236102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236101
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236102
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-23.05`, triggered by a label in #193253.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236102
+base-commit: 70f7275b32f49bc67ae3532b758b80cb6c27f98a
