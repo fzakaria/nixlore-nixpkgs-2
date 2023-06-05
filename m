@@ -1,23 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyipp: 0.13.0 -> 0.14.1
-Date: Mon, 05 Jun 2023 08:08:47 +0000
-Message-ID: <236036.c1576301488@nixpkgs.nixlore.dev>
-In-Reply-To: <236036@nixpkgs.nixlore.dev>
-References: <236036@nixpkgs.nixlore.dev>
+Subject: Re: Can't access cache.nixos.org from Iran
+Date: Mon, 05 Jun 2023 08:09:38 +0000
+Message-ID: <235987.c1576303430@nixpkgs.nixlore.dev>
+In-Reply-To: <235987@nixpkgs.nixlore.dev>
+References: <235987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236036#issuecomment-1576301488
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235987#issuecomment-1576303430
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fastly (which is our (apparently not so) global CDN) might very well be blocking traffic from Iran due to export restrictions as they're a US company.
 
-  5 packages built:
-
-- home-assistant-component-tests.ipp
-- python310Packages.pyipp
-- python310Packages.pyipp.dist
-- python311Packages.pyipp
-- python311Packages.pyipp.dist
+There's a community mirror in China which you might be able to use instead. Instructions here:
+https://github.com/dramforever/mirror-web/blob/d7e263d4fe9a9e3078f819468cec18e1c11cf832/_posts/help/2019-02-17-nix.md
