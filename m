@@ -1,40 +1,74 @@
-From: "rouven0" <rouven0@users.noreply.github.com>
+From: "Rouven Seifert" <rouven@rfive.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pww: init at 0.0.6
-Date: Mon, 05 Jun 2023 11:32:03 +0000
-Message-ID: <236075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pww: init at 0.0.6
+Date: Mon, 05 Jun 2023 11:32:04 +0000
+Message-ID: <236075.patch.f7aaef709a92@nixpkgs.nixlore.dev>
+In-Reply-To: <236075@nixpkgs.nixlore.dev>
+References: <236075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236075/commits/f7aaef709a92d85129a3e90ade9c634da99a02fc
 X-GitHub-Login: rouven0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/abenz1267/pww
-> Simple program that emits a json with metadata info you can use in f.e. [Waybar](https://github.com/Alexays/Waybar). Additionally you can let it auto-pause media players you provide, f.e. starting a video in your browser will pause spotify.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236075
-base-commit: 5e87e91405ebcd66f13a7ad4f3c720d4ccf8dc53
+ pkgs/tools/wayland/pww/default.nix | 35 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/wayland/pww/default.nix
+
+diff --git a/pkgs/tools/wayland/pww/default.nix b/pkgs/tools/wayland/pww/default.nix
+new file mode 100644
+index 000000000000..47ec2667b4aa
+--- /dev/null
++++ b/pkgs/tools/wayland/pww/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, makeWrapper
++, fetchFromGitHub
++, playerctl
++}:
++buildGoModule rec {
++  pname = "pww";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "abenz1267";
++    repo = "pww";
++    rev = "v${version}";
++    hash = "sha256-nqNSzipOa0gj9qF49f/1R5QZMSY9xmjBnAVkiXdrSa4=";
++  };
++
++  vendorSha256 = "sha256-3PnXB8AfZtgmYEPJuh0fwvG38dtngoS/lxyx3H+rvFs=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/${pname} \
++      --prefix PATH : "${lib.makeBinPath [ playerctl ]}"
++  '';
++
++  meta = with lib; {
++    description = "Utility wrapper around playerctl";
++    homepage = "https://github.com/abenz1267/pww";
++    changelog = "https://github.com/abenz1267/pww/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ therealr5 ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6089c2a28597..1a610f5abc48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4380,6 +4380,8 @@ with pkgs;
+ 
+   oguri = callPackage  ../tools/wayland/oguri { };
+ 
++  pww = callPackage ../tools/wayland/pww { };
++
+   shikane = callPackage ../tools/wayland/shikane { };
+ 
+   shotman = callPackage ../tools/wayland/shotman { };
