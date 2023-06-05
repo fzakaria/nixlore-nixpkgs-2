@@ -1,31 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] easysnap: don't use -n
-Date: Mon, 05 Jun 2023 16:16:36 +0000
-Message-ID: <236109.patch.5a54b575784f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] metals: don't use cp -n
+Date: Mon, 05 Jun 2023 16:16:37 +0000
+Message-ID: <236109.patch.afe337e62e36@nixpkgs.nixlore.dev>
 In-Reply-To: <236109@nixpkgs.nixlore.dev>
 References: <236109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109/commits/5a54b575784f168ec8b6d4f001ab23d0c26913b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109/commits/afe337e62e361c8028bcf066f07d49d79abf696d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/easysnap/default.nix | 2 +-
+ pkgs/development/tools/language-servers/metals/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
-index c9b70ee3735d..46952ce5327a 100644
---- a/pkgs/tools/backup/easysnap/default.nix
-+++ b/pkgs/tools/backup/easysnap/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp -n easysnap* $out/bin/
-+    cp easysnap* $out/bin/
- 
-     for i in $out/bin/*; do
-       substituteInPlace $i \
+diff --git a/pkgs/development/tools/language-servers/metals/default.nix b/pkgs/development/tools/language-servers/metals/default.nix
+index f0c1e92fe0ec..20a14a095167 100644
+--- a/pkgs/development/tools/language-servers/metals/default.nix
++++ b/pkgs/development/tools/language-servers/metals/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+         -r bintray:scalacenter/releases \
+         -r sonatype:snapshots > deps
+       mkdir -p $out/share/java
+-      cp -n $(< deps) $out/share/java/
++      cp $(< deps) $out/share/java/
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
