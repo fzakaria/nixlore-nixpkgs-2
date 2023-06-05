@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pymodbus: 3.1.3 -> 3.3.0
-Date: Mon, 05 Jun 2023 07:39:24 +0000
-Message-ID: <236049.patch.133e9a6b8536@nixpkgs.nixlore.dev>
-In-Reply-To: <236049@nixpkgs.nixlore.dev>
-References: <236049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unparam: unstable-2021-12-14 -> unstable-2023-03-12
+Date: Mon, 05 Jun 2023 07:40:32 +0000
+Message-ID: <236024.c1576237260@nixpkgs.nixlore.dev>
+In-Reply-To: <236024@nixpkgs.nixlore.dev>
+References: <236024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236049/commits/133e9a6b8536807551a7b48c8538c4638ec29f86
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236024#issuecomment-1576237260
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymodbus-dev/pymodbus/compare/refs/tags/v3.1.3...v3.3.0
+Result of `nixpkgs-review pr 236024` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.3.0
----
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index bc2fa19032f2..db3666fd0d1a 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.1.3";
-+  version = "3.3.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "pymodbus-dev";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GHyDlt046v4KP9KQRnXH6F+3ikoCjbhVHEQuSdm99a8=";
-+    hash = "sha256-ri/QODKawLjaXSiOGIFxKWAuIc2qIG8aIsoXUDOYq2U=";
-   };
- 
-   # Twisted asynchronous version is not supported due to a missing dependency
+- unparam
