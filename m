@@ -1,50 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] composable_kernel: wat
-Date: Mon, 05 Jun 2023 09:06:30 +0000
-Message-ID: <236057.patch.50bd650e2855@nixpkgs.nixlore.dev>
-In-Reply-To: <236057@nixpkgs.nixlore.dev>
-References: <236057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sc-controller: 0.4.8.9 -> 0.4.8.11
+Date: Mon, 05 Jun 2023 09:08:19 +0000
+Message-ID: <236058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236057/commits/50bd650e2855a351bb4587402bc1a59a1c63b349
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236058
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/composable_kernel/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-index e00af9a9755e..531d5d66f3ff 100644
---- a/pkgs/development/libraries/composable_kernel/default.nix
-+++ b/pkgs/development/libraries/composable_kernel/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitHub
- , unstableGitUpdater
--, runCommand
- , cmake
- , rocm-cmake
- , hip
-@@ -88,9 +87,6 @@ let
-     };
-   });
- 
--  ckProfiler = runCommand "ckProfiler" { preferLocalBuild = true; } ''
--    cp -a ${ck}/bin/ckProfiler $out
--  '';
- in stdenv.mkDerivation {
-   inherit (ck) pname version outputs src passthru requiredSystemFeatures meta;
- 
-@@ -102,8 +98,7 @@ in stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/bin
--    cp -as ${ckProfiler} $out/bin/ckProfiler
-+    mkdir -p $out
-     cp -an ${ck}/* $out
-   '' + lib.optionalString buildTests ''
-     cp -a ${ck.test} $test
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236058
+base-commit: ad7fbd276f900edb945ee72e2c2b5a6d9b048f8a
