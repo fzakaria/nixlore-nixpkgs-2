@@ -1,39 +1,81 @@
 From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.apache-airflow: 2.5.1 -> 2.6.0
-Date: Mon, 05 Jun 2023 18:41:30 +0000
-Message-ID: <236131.patch.93ef0e157a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rich-argparse: init at 1.1.0
+Date: Mon, 05 Jun 2023 18:41:31 +0000
+Message-ID: <236131.patch.d1415e61e9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <236131@nixpkgs.nixlore.dev>
 References: <236131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236131/commits/93ef0e157a4b445e28ed2cf4b62599169e8052c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236131/commits/d1415e61e9ee4f658af34ef60b0f02ee4cdd4a05
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48a0434ae792d78c343bc6cdae14250537ea8348)
+(cherry picked from commit f95992929d5e17427322a6997a236316bedcc05c)
 ---
- .../python-modules/apache-airflow/default.nix |   21 +-
- .../apache-airflow/package.json               |   28 +-
- .../apache-airflow/providers.nix              |   82 +-
- .../apache-airflow/update-providers.py        |    1 +
- .../python-modules/apache-airflow/yarn.lock   | 1940 +++++++++++++---
- .../python-modules/apache-airflow/yarn.nix    | 1952 ++++++++++++++---
- pkgs/servers/apache-airflow/default.nix       |   39 +
- pkgs/top-level/all-packages.nix               |    2 +-
- 8 files changed, 3450 insertions(+), 615 deletions(-)
- create mode 100644 pkgs/servers/apache-airflow/default.nix
+ .../python-modules/rich-argparse/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rich-argparse/default.nix
 
-[nixlore: this patch is 350405 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-diff --git a/pkgs/development/python-modules/apache-airflow/package.json b/pkgs/development/python-modules/apache-airflow/package.json
-diff --git a/pkgs/development/python-modules/apache-airflow/providers.nix b/pkgs/development/python-modules/apache-airflow/providers.nix
-diff --git a/pkgs/development/python-modules/apache-airflow/update-providers.py b/pkgs/development/python-modules/apache-airflow/update-providers.py
-diff --git a/pkgs/development/python-modules/apache-airflow/yarn.lock b/pkgs/development/python-modules/apache-airflow/yarn.lock
-diff --git a/pkgs/development/python-modules/apache-airflow/yarn.nix b/pkgs/development/python-modules/apache-airflow/yarn.nix
-diff --git a/pkgs/servers/apache-airflow/default.nix b/pkgs/servers/apache-airflow/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/93ef0e157a4b445e28ed2cf4b62599169e8052c6.patch
+diff --git a/pkgs/development/python-modules/rich-argparse/default.nix b/pkgs/development/python-modules/rich-argparse/default.nix
+new file mode 100644
+index 000000000000..5578acbe5b69
+--- /dev/null
++++ b/pkgs/development/python-modules/rich-argparse/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, hatchling
++, rich
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "rich-argparse";
++  version = "1.1.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "hamdanal";
++    repo = "rich-argparse";
++    rev = "v${version}";
++    hash = "sha256-Rnv4A9pZ5VHpNjrWnsKyxQ4ISCLjIUu3tbbOzP4uFuw=";
++  };
++
++  propagatedBuildInputs = [
++    hatchling
++    rich
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "rich_argparse"
++  ];
++
++  meta = with lib; {
++    description = "Format argparse help output using rich.";
++    homepage = "https://github.com/hamdanal/rich-argparse";
++    changelog = "https://github.com/hamdanal/rich-argparse/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ graham33 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4f35925d5617..6e6bd905aa40 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10550,6 +10550,8 @@ self: super: with self; {
+ 
+   rich = callPackage ../development/python-modules/rich { };
+ 
++  rich-argparse = callPackage ../development/python-modules/rich-argparse { };
++
+   rich-argparse-plus = callPackage ../development/python-modules/rich-argparse-plus { };
+ 
+   rich-click = callPackage ../development/python-modules/rich-click { };
