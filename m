@@ -1,39 +1,108 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wayfire-plugins-extra: init at 0.7.5; wayfire: refactor
-Date: Mon, 05 Jun 2023 07:21:38 +0000
-Message-ID: <236041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wayfire-plugins-extra: init at 0.7.5
+Date: Mon, 05 Jun 2023 07:21:39 +0000
+Message-ID: <236041.patch.732d177c0c58@nixpkgs.nixlore.dev>
+In-Reply-To: <236041@nixpkgs.nixlore.dev>
+References: <236041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236041/commits/732d177c0c586ea965d617f71d30598d541b50f2
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fix: https://github.com/NixOS/nixpkgs/issues/235325
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236041
-base-commit: 66714bb9307bf6bcf501095abf9f1ddc05755805
+ .../window-managers/wayfire/plugins.nix       |  1 +
+ .../wayfire/wayfire-plugins-extra.nix         | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 58 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+
+diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
+index 830a918fcb7e..f03cf5255c8f 100644
+--- a/pkgs/applications/window-managers/wayfire/plugins.nix
++++ b/pkgs/applications/window-managers/wayfire/plugins.nix
+@@ -7,6 +7,7 @@ let
+     callPackage = newScope self;
+ 
+     wf-shell = callPackage ./wf-shell.nix { };
++    wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
+   };
+ in
+ self
+diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+new file mode 100644
+index 000000000000..110fcfe75ff8
+--- /dev/null
++++ b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wayfire
++, wf-config
++, gtkmm3
++, gtk-layer-shell
++, libxkbcommon
++, xcbutilwm
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wayfire-plugins-extra";
++  version = "0.7.5";
++
++  src = fetchFromGitHub {
++    owner = "WayfireWM";
++    repo = "wayfire-plugins-extra";
++    rev = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-hnsRwIrl0+pRKhRlrF/Wdlu6HkzLfYukGk4Hzx3wNeo=";
++  };
++
++  postPatch = ''
++    substituteInPlace metadata/meson.build \
++      --replace "wayfire.get_variable(pkgconfig: 'metadatadir')" "join_paths(get_option('prefix'), 'share/wayfire/metadata')"
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    wayfire
++    wf-config
++    libxkbcommon
++    xcbutilwm
++    gtkmm3
++    gtk-layer-shell
++  ];
++
++  mesonFlags = [ "--sysconfdir /etc" ];
++
++  meta = {
++    homepage = "https://github.com/WayfireWM/wayfire-plugins-extra";
++    description = "Additional plugins for Wayfire";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ rewine ];
++    inherit (wayfire.meta) platforms;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bc30d8e8e76..f603e58db16b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35813,7 +35813,7 @@ with pkgs;
+ 
+   wapiti = callPackage ../tools/security/wapiti { };
+ 
+-  wayfireApplications = wayfireApplications-unwrapped.withPlugins (plugins: [ plugins.wf-shell ]);
++  wayfireApplications = wayfireApplications-unwrapped.withPlugins (plugins: [ plugins.wf-shell plugins.wayfire-plugins-extra ]);
+   inherit (wayfireApplications) wayfire wcm;
+   wayfireApplications-unwrapped = recurseIntoAttrs (
+     (callPackage ../applications/window-managers/wayfire/applications.nix { }).
