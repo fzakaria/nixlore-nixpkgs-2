@@ -1,15 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mastodon module regression 23.05
-Date: Mon, 05 Jun 2023 13:27:29 +0000
-Message-ID: <236085.c1576808071@nixpkgs.nixlore.dev>
-In-Reply-To: <236085@nixpkgs.nixlore.dev>
-References: <236085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] haskellPackages.sydtest: Unbreak by disabling test suite.
+Date: Mon, 05 Jun 2023 13:34:50 +0000
+Message-ID: <236079.rc1218086216@nixpkgs.nixlore.dev>
+In-Reply-To: <236079.patch.333d39c9212e@nixpkgs.nixlore.dev>
+References: <236079@nixpkgs.nixlore.dev> <236079.patch.333d39c9212e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236085#issuecomment-1576808071
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079#discussion_r1218086216
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When creating the PR, I wanted to anticipate errors in the database settings and immediately warn about them.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -283228,7 +283228,6 @@ self: {
+>         description = "A modern testing framework for Haskell with good defaults and advanced testing features";
+>         license = "unknown";
+>         hydraPlatforms = lib.platforms.none;
+
+You'll also need to remove this line as well, otherwise Hydra won't build the package.
+
+```suggestion
+```
