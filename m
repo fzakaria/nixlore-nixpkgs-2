@@ -1,34 +1,49 @@
-From: "Juanjo Presa" <juanjop@gmail.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/64] emacsPackages.elpaDevelPackages: init
-Date: Mon, 05 Jun 2023 12:06:39 +0000
-Message-ID: <236079.patch.c7eb6eefbc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/64] nomad: add bash completion
+Date: Mon, 05 Jun 2023 12:06:40 +0000
+Message-ID: <236079.patch.c36b90c5a686@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/c7eb6eefbc6b679b906430cd111fa1d6c7675d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/c36b90c5a6869e288312189b4e7a67d7d3c99688
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/elpa-devel-generated.nix   | 6775 +++++++++++++++++
- .../elisp-packages/elpa-devel-packages.nix    |   62 +
- .../emacs/elisp-packages/emacs2nix.nix        |    4 +-
- .../emacs/elisp-packages/update-elpa-devel    |    4 +
- pkgs/top-level/emacs-packages.nix             |    7 +
- 5 files changed, 6850 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
- create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
+ pkgs/applications/networking/cluster/nomad/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-[nixlore: this patch is 264949 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel b/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c7eb6eefbc6b679b906430cd111fa1d6c7675d61.patch
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index ce0ee37849cc..998f7f6069a0 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -3,6 +3,7 @@
+ , buildGo120Module
+ , fetchFromGitHub
+ , nixosTests
++, installShellFiles
+ }:
+ 
+ let
+@@ -23,11 +24,18 @@ let
+         inherit sha256;
+       };
+ 
++      nativeBuildInputs = [ installShellFiles ];
++
+       # ui:
+       #  Nomad release commits include the compiled version of the UI, but the file
+       #  is only included if we build with the ui tag.
+       tags = [ "ui" ];
+ 
++      postInstall = ''
++        echo "complete -C $out/bin/nomad nomad" > nomad.bash
++        installShellCompletion nomad.bash
++      '';
++
+       meta = with lib; {
+         homepage = "https://www.nomadproject.io/";
+         description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
