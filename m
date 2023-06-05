@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/64] wasmtime: 9.0.2 -> 9.0.3
-Date: Mon, 05 Jun 2023 12:06:41 +0000
-Message-ID: <236079.patch.c1ba88754d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/64] exploitdb: 2023-06-03 -> 2023-06-05
+Date: Mon, 05 Jun 2023 12:06:42 +0000
+Message-ID: <236079.patch.10f1b13842ee@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/c1ba88754d0283f892fdb4c82cb14edbe63486ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/10f1b13842ee98b962b3d623bd2814aec6cd6d71
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-06-03...2023-06-05
 ---
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 1361da4b2899..7e40b1d4adb4 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index d8429647e469..c3a13904b119 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "9.0.2";
-+  version = "9.0.3";
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2023-06-03";
++  version = "2023-06-05";
  
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
+   src = fetchFromGitLab {
+     owner = "exploit-database";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Fnc3iepxHr7WjorFoabHE6ZM/zK1T5W/gkxL+AEcVgU=";
-+    hash = "sha256-b/GioFixPpbCUiYfOLwJ1NCsLGqIm+v9ODuq6kD8JeE=";
-     fetchSubmodules = true;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-qyrQMNrCn6HaqMM1ikzx/KGquBOa71XNPHcu5aNnSYg=";
++    hash = "sha256-OhcYBct+ADyEk3VszQr/A+igB4mI/1BBedNzAfuHQ+k=";
    };
  
--  cargoHash = "sha256-7Q5aJU0sYzRLgjiSNLIrydYRJ3ozABjDo4VtmexS3po=";
-+  cargoHash = "sha256-AYb6dbmvoFYbvgik9rdyOnxdHdnhR8thnrQShGxRLFA=";
- 
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
+   nativeBuildInputs = [
