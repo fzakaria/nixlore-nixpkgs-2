@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/64] dufs: 0.33.0 -> 0.34.1
-Date: Mon, 05 Jun 2023 12:06:52 +0000
-Message-ID: <236079.patch.ee35a59ddd23@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/64] nebula: 1.7.1 -> 1.7.2
+Date: Mon, 05 Jun 2023 12:06:53 +0000
+Message-ID: <236079.patch.77bd0bbb470a@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/ee35a59ddd23e103d17894373cc6e6d65e80530a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/77bd0bbb470a7e364852af7f1dff1019b8e376b6
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/dufs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/nebula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/dufs/default.nix b/pkgs/servers/http/dufs/default.nix
-index 11a313477b5a..2676216ebcb4 100644
---- a/pkgs/servers/http/dufs/default.nix
-+++ b/pkgs/servers/http/dufs/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
+index c20a6dd38e1d..4147adf50749 100644
+--- a/pkgs/tools/networking/nebula/default.nix
++++ b/pkgs/tools/networking/nebula/default.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "dufs";
--  version = "0.33.0";
-+  version = "0.34.1";
+ buildGoModule rec {
+   pname = "nebula";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
-     owner = "sigoden";
+     owner = "slackhq";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZcKNpKlyGMFPNiWA28zG5gh0gWxI4IKGP6vs9OBhxQU=";
-+    sha256 = "sha256-WSTY9j7wfoAqovLb9reNe7LXTjy40QObJNfgiidOINQ=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2FQ/mX1Y2UBl9SiIBVkll0W7P9RWAWJpQwEGKTtplrU=";
++    hash = "sha256-/kEXrcMFnrnnD+6754EDoOvn4czh0rJGEjlXkmCzb1w=";
    };
  
--  cargoHash = "sha256-Ihq00dfjsJX2rNclfyYKp8a0U120+0YLZyvMO1yvBYw=";
-+  cargoHash = "sha256-sQQUpbvr5IpsUTTznAfUJ5MvGh8rZ0tuZQkxMVpI2wM=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-     pkg-config
+   vendorHash = "sha256-VZzSdl8R1y7rCF2vz7e+5nAkb3wlJymNWCXwZZUvg4A=";
