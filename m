@@ -1,60 +1,67 @@
-From: "Lars Jellema" <lars.jellema@gmail.com>
+From: "Henning Thielemann" <git@henning-thielemann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/64] haskellPackages.clash-prelude: Mark broken only for GHC 9.2
-Date: Mon, 05 Jun 2023 12:06:16 +0000
-Message-ID: <236079.patch.ddb341942c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/64] haskellPackages: maint. coinor-clp, linear-programming, comfort-blas
+Date: Mon, 05 Jun 2023 12:06:17 +0000
+Message-ID: <236079.patch.59d55eab4c36@nixpkgs.nixlore.dev>
 In-Reply-To: <236079@nixpkgs.nixlore.dev>
 References: <236079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/ddb341942c1a72198eceabc0024ce37c90cd6766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236079/commits/59d55eab4c36efcf20b4586c3cfe2b4df212d2da
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix  | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- 3 files changed, 4 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index ca7080c821b4..206add606da7 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -78,6 +78,10 @@ self: super: {
-   # https://github.com/sjakobi/bsb-http-chunked/issues/38
-   bsb-http-chunked = dontCheck super.bsb-http-chunked;
- 
-+  # https://github.com/NixOS/cabal2nix/issues/554
-+  # https://github.com/clash-lang/clash-compiler/blob/f0f6275e19b8c672f042026c478484c5fd45191d/README.md#ghc-compatibility
-+  clash-prelude = dontDistribute (markBroken super.clash-prelude);
-+
-   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
-   hiedb = dontCheck super.hiedb;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 62eb388064b3..5ebb6e27efd6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -703,7 +703,6 @@ broken-packages:
-   - clanki
-   - clarifai
-   - CLASE
--  - clash-prelude
-   - Clash-Royale-Hack-Cheats
-   - ClassLaws
-   - classy-influxdb-simple
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 839a73fbebce..d95c5af8db03 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -459,6 +459,7 @@ package-maintainers:
+     - calendar-recycling
+     - checksum
+     - check-pvp
++    - coinor-clp
+     - combinatorial
+     - comfort-graph
+     - comfort-array
+@@ -490,6 +491,7 @@ package-maintainers:
+     - jack
+     - latex
+     - lazyio
++    - linear-programming
+     - markov-chain
+     - midi
+     - midi-alsa
+@@ -548,6 +550,7 @@ package-maintainers:
+     - netlib-comfort-array
+     - blas-comfort-array
+     - lapack-comfort-array
++    - comfort-blas
+     - lapack
+     - lapack-hmatrix
+     - hmm-lapack
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 6d4136c05ce6..8d4f08e178cb 100644
+index 8d4f08e178cb..bf4f0b4ac35e 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -60722,8 +60722,6 @@ self: {
+@@ -63756,6 +63756,7 @@ self: {
+        description = "Linear Programming using COIN-OR/CLP and comfort-array";
+        license = lib.licenses.bsd3;
+        badPlatforms = [ "aarch64-linux" ];
++       maintainers = [ lib.maintainers.thielema ];
+      }) {inherit (pkgs) clp;};
+ 
+   "cointracking-imports" = callPackage
+@@ -182986,6 +182987,7 @@ self: {
         ];
-        description = "Clash: a functional hardware description language - Prelude library";
-        license = lib.licenses.bsd2;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
+        description = "Linear Programming basic definitions";
+        license = lib.licenses.bsd3;
++       maintainers = [ lib.maintainers.thielema ];
       }) {};
  
-   "clash-prelude-hedgehog" = callPackage
+   "linear-smc" = callPackage
