@@ -1,31 +1,20 @@
 From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
-Date: Mon, 05 Jun 2023 16:42:03 +0000
-Message-ID: <235798.rc1218329053@nixpkgs.nixlore.dev>
-In-Reply-To: <235798.rc1216047776@nixpkgs.nixlore.dev>
-References: <235798@nixpkgs.nixlore.dev> <235798.rc1216047776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: init at 0.1.11
+Date: Mon, 05 Jun 2023 16:51:38 +0000
+Message-ID: <235797.c1577141392@nixpkgs.nixlore.dev>
+In-Reply-To: <235797@nixpkgs.nixlore.dev>
+References: <235797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1218329053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235797#issuecomment-1577141392
 X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fugashi/default.nix b/pkgs/development/python-modules/fugashi/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  propagatedBuildInputs = [ cython ];
-> +
-> +  nativeBuildInputs = [ mecab setuptools-scm ];
-> +
+Hi @teto !
 
-You were right, `unidic-lite` was also needed in `nativeCheckInputs`.
-All tests are now green on my end !
+Converting the project to poetry is a great idea, and I'd love to help.
+I simply wanted to try and package the software "as is" :)
 
-Can you verify the package works on your end @natsukium ?
-I will then clean/squash the commits.
+Also, did you try running the OCR on CPU ? I personally have my GPU disabled and it works just fine !
