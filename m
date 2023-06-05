@@ -1,15 +1,27 @@
-From: "rogarb" <rogarb@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inotify-tools: add fanotify support and refactor package expression
-Date: Mon, 05 Jun 2023 09:25:07 +0000
-Message-ID: <233767.c1576447152@nixpkgs.nixlore.dev>
-In-Reply-To: <233767@nixpkgs.nixlore.dev>
-References: <233767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slskd: init module
+Date: Mon, 05 Jun 2023 14:14:08 +0000
+Message-ID: <233648.rc1218136910@nixpkgs.nixlore.dev>
+In-Reply-To: <233648.rc1214139140@nixpkgs.nixlore.dev>
+References: <233648@nixpkgs.nixlore.dev> <233648.rc1214139140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233767#issuecomment-1576447152
-X-GitHub-Login: rogarb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233648#discussion_r1218136910
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SCOTT-HAMILTON @MarcWeber @pSub Did you have any chance to review the changes?
+> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = let
+> +    cfg = config.services.slskd;
+> +
+> +    confWithoutNullValues = (lib.filterAttrs (key: value: value != null) cfg.settings);
+> +    updatedConf = confWithoutNullValues; # { web.url_base = cfg.nginx.contextPath; } // confWithoutNullValues;
+
+It's something I forgot to clean up!
