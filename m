@@ -1,33 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/etc: keep directories in derivation name
-Date: Tue, 06 Jun 2023 22:09:11 +0000
-Message-ID: <236368.patch.fadc824f205c@nixpkgs.nixlore.dev>
-In-Reply-To: <236368@nixpkgs.nixlore.dev>
-References: <236368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.21.1 -> 0.23.4
+Date: Tue, 06 Jun 2023 22:10:06 +0000
+Message-ID: <236343.c1579522031@nixpkgs.nixlore.dev>
+In-Reply-To: <236343@nixpkgs.nixlore.dev>
+References: <236343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236368/commits/fadc824f205cb2bc34d06997c9efe155be1308cc
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236343#issuecomment-1579522031
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes eg. etc-timesyncd.conf to etc-systemd-timesyncd.conf which
-better reflects the actual location of the config file.
----
- nixos/modules/system/etc/etc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 236343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index cfb9c39458ea..ea61e7384e60 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -173,7 +173,7 @@ in
-           config = {
-             target = mkDefault name;
-             source = mkIf (config.text != null) (
--              let name' = "etc-" + baseNameOf name;
-+              let name' = "etc-" + lib.replaceStrings ["/"] ["-"] name;
-               in mkDerivedConfig options.text (pkgs.writeText name')
-             );
-           };
+  4 packages built:
+
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
