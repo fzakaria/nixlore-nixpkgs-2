@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 113.0-3 -> 113.0.2-1
-Date: Tue, 06 Jun 2023 09:49:42 +0000
-Message-ID: <236015.c1578315547@nixpkgs.nixlore.dev>
-In-Reply-To: <236015@nixpkgs.nixlore.dev>
-References: <236015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_akkoma:_3.8.0_=E2=86=92_3.9.3?=
+Date: Tue, 06 Jun 2023 10:53:01 +0000
+Message-ID: <236012.merged.1686048781@nixpkgs.nixlore.dev>
+In-Reply-To: <236012@nixpkgs.nixlore.dev>
+References: <236012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236015#issuecomment-1578315547
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236012
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Merged into master as 6d92aa6397b33fc85d646f7c854db32461b3b5d5.
