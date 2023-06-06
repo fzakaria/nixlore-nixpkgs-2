@@ -1,47 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.14.2 -> 1.15.0
-Date: Tue, 06 Jun 2023 20:24:20 +0000
-Message-ID: <236298.r1466022752@nixpkgs.nixlore.dev>
-In-Reply-To: <236298@nixpkgs.nixlore.dev>
-References: <236298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 113.0.5672.126 -> 114.0.5735.90
+Date: Tue, 06 Jun 2023 20:28:34 +0000
+Message-ID: <236338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236298#pullrequestreview-1466022752
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236338
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #235970.
 
-Result of `nixpkgs-review pr 236298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-  1 package built:
-
-- starship
-
------
-
-Result of `nixpkgs-review pr 236298` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- starship
-
------
-
-Result of `nixpkgs-review pr 236298` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- starship
-
------
-
-Result of `nixpkgs-review pr 236298` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- starship
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236338
+base-commit: d83945caa7624015f11b152bf5c6c4363ffe9f7c
