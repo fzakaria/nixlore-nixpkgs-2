@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sfepy: 2022.3 -> 2023.1
-Date: Tue, 06 Jun 2023 08:47:27 +0000
-Message-ID: <236113.c1578209247@nixpkgs.nixlore.dev>
-In-Reply-To: <236113@nixpkgs.nixlore.dev>
-References: <236113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 2.4.1 -> 2.5.0
+Date: Tue, 06 Jun 2023 08:54:39 +0000
+Message-ID: <236210.r1464654744@nixpkgs.nixlore.dev>
+In-Reply-To: <236210@nixpkgs.nixlore.dev>
+References: <236210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236113#issuecomment-1578209247
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236210#pullrequestreview-1464654744
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.sfepy python3Packages.sfepy.passthru.tests
+Approved.
+
+Diff and ofborg LGTM.
+
+Thanks bot!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
