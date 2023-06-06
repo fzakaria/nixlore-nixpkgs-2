@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.deep-translator: 1.10.1 -> 1.11.1
-Date: Tue, 06 Jun 2023 21:30:45 +0000
-Message-ID: <236362.c1579477166@nixpkgs.nixlore.dev>
-In-Reply-To: <236362@nixpkgs.nixlore.dev>
-References: <236362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libLAS: unpin boost172
+Date: Tue, 06 Jun 2023 21:32:12 +0000
+Message-ID: <236319.c1579478442@nixpkgs.nixlore.dev>
+In-Reply-To: <236319@nixpkgs.nixlore.dev>
+References: <236319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236362#issuecomment-1579477166
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236319#issuecomment-1579478442
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 236319` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package built:
 
-- deep-translator (python310Packages.deep-translator)
-- python311Packages.deep-translator
+- libLAS
