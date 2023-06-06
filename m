@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Sat, 03 Jun 2023 15:25:52 +0000
-Message-ID: <223554.rc1215602717@nixpkgs.nixlore.dev>
-In-Reply-To: <223554.rc1215596811@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev> <223554.rc1215596811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtstyleplugin-kvantum: init at 1.0.10
+Date: Tue, 06 Jun 2023 08:02:20 +0000
+Message-ID: <223380.c1578134100@nixpkgs.nixlore.dev>
+In-Reply-To: <223380@nixpkgs.nixlore.dev>
+References: <223380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1215602717
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223380#issuecomment-1578134100
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/notes/default.nix b/pkgs/applications/office/notes/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A fast and beautiful note-taking app";
-> +    homepage = "https://www.get-notes.com";
-> +    downloadPage = "https://github.com/nuttyartist/notes";
-> +    license = licenses.mpl20;
-> +    platforms = platforms.linux;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe we could just enable the platform and see if it builds in here?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/976
