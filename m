@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mzabani" <mzabani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 3.51 -> 3.52
+Subject: [PATCH 027/100] Merge pull request #234301 from NixOS/backport-234272-to-release-23.05
 Date: Tue, 06 Jun 2023 21:17:04 +0000
-Message-ID: <236253.merged.1686086224@nixpkgs.nixlore.dev>
-In-Reply-To: <236253@nixpkgs.nixlore.dev>
-References: <236253@nixpkgs.nixlore.dev>
+Message-ID: <236361.patch.b672dde5136a@nixpkgs.nixlore.dev>
+In-Reply-To: <236361@nixpkgs.nixlore.dev>
+References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236253
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/b672dde5136ad1b165fb631a7bda426c85c3709a
+X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5399c9ac5a484e2673d7ef01e271907b965571a9.
+[nixlore: commit b672dde5136ad1b165fb631a7bda426c85c3709a is a merge and has no patch of its own.]
