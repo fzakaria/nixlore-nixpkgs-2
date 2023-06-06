@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: fix execution of Python test suite
-Date: Tue, 06 Jun 2023 03:36:05 +0000
-Message-ID: <234961.merged.1686022565@nixpkgs.nixlore.dev>
-In-Reply-To: <234961@nixpkgs.nixlore.dev>
-References: <234961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: fix CVE-2021-3933, enable tests
+Date: Tue, 06 Jun 2023 03:51:51 +0000
+Message-ID: <234754.c1577861345@nixpkgs.nixlore.dev>
+In-Reply-To: <234754@nixpkgs.nixlore.dev>
+References: <234754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234961
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234754#issuecomment-1577861345
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4fa8f7a3c44a8b71df61e8eb96574631dbef320.
+@risicle : backport for 23.05 without the test additions is in https://github.com/NixOS/nixpkgs/pull/236043.
+Do you still want this for 22.11 also?
