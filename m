@@ -1,27 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/invidious: add automaticRestart option
-Date: Tue, 06 Jun 2023 20:38:01 +0000
-Message-ID: <236025.rc1220311562@nixpkgs.nixlore.dev>
-In-Reply-To: <236025.rc1219881971@nixpkgs.nixlore.dev>
-References: <236025@nixpkgs.nixlore.dev> <236025.rc1219881971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs instead of 'then {}'
+Date: Tue, 06 Jun 2023 20:54:53 +0000
+Message-ID: <235924.rc1220345821@nixpkgs.nixlore.dev>
+In-Reply-To: <235924.rc1220190522@nixpkgs.nixlore.dev>
+References: <235924@nixpkgs.nixlore.dev> <235924.rc1220190522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236025#discussion_r1220311562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235924#discussion_r1220345821
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-> @@ -155,6 +159,27 @@ in
-> [...]
-> +          Because of various issues Invidious must be restarted often, at least once a day, ideally every hour.
-> +          This option enables the automatic restarting of the Invidious instance.
-> +        '';
-> +      };
-> +
-> +      delay = lib.mkOption {
-> +        type = types.str;
-> +        default = "1d";
+> diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+> @@ -23,9 +23,7 @@
+>      maintainers = [ maintainers.vbgl ];
+>    };
+>  }).overrideAttrs (x:
+> -  if lib.versionAtLeast x.version "20210316"
+> -  then {}
+> -  else {
+> +  lib.optionalAttrs (!(lib.versionAtLeast x.version "20210316")) {
 
-Yes sure. Now corrected.
+that is much better thanks.
