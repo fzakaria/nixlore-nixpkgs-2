@@ -1,56 +1,50 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_087/100]_ocamlPackages.iter:_1.6_=E2=86=92_1.7?=
-Date: Tue, 06 Jun 2023 17:10:59 +0000
-Message-ID: <236310.patch.35a6f5fba6e7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_alt-ergo:_2.4.2_=E2=86=92_2.4.3?=
+Date: Tue, 06 Jun 2023 17:11:00 +0000
+Message-ID: <236310.patch.8b26f67c6cea@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/35a6f5fba6e7e6a239825bb95ba2e30a7cc098ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/8b26f67c6cea58676f4141bbc2f0696aaf3979d9
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56376c4eee79d43725bccff13258aaefa0ac8199)
+(cherry picked from commit 1f7e936bb928c76c406999b26edaa2ecc8ad139f)
 ---
- .../ocaml-modules/iter/default.nix            | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ pkgs/applications/science/logic/alt-ergo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
-index 7d0f9366a554..167f3739d269 100644
---- a/pkgs/development/ocaml-modules/iter/default.nix
-+++ b/pkgs/development/ocaml-modules/iter/default.nix
-@@ -1,25 +1,19 @@
--{ lib, fetchFromGitHub, buildDunePackage, ocaml, dune-configurator
--, result, seq
-+{ lib, fetchurl, buildDunePackage
- , mdx, ounit2, qcheck-core
- }:
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+index 75288b5ff80b..ce084c1f4a73 100644
+--- a/pkgs/applications/science/logic/alt-ergo/default.nix
++++ b/pkgs/applications/science/logic/alt-ergo/default.nix
+@@ -2,7 +2,7 @@
  
- buildDunePackage rec {
-   pname = "iter";
--  version = "1.6";
-+  version = "1.7";
+ let
+   pname = "alt-ergo";
+-  version = "2.4.2";
++  version = "2.4.3";
  
--  duneVersion = "3";
-+  minimalOCamlVersion = "4.08";
+   configureScript = "ocaml unix.cma configure.ml";
  
--  src = fetchFromGitHub {
--    owner = "c-cube";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-FbM/Vk/h4wkrBjyf9/QXTvTOA0nNqsdHP1mDnVkg1is=";
-+  src = fetchurl {
-+    url = "https://github.com/c-cube/iter/releases/download/v${version}/iter-${version}.tbz";
-+    hash = "sha256-vtcSnPMxpBwDve1zsR6cEnUsyu3JELPt2Kwu4OEEtzA=";
+@@ -10,7 +10,7 @@ let
+     owner = "OCamlPro";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-8pJ/1UAbheQaLFs5Uubmmf5D0oFJiPxF6e2WTZgRyAc=";
++    hash = "sha256-2XARGr8rLiPMOM0rBBoRv5tZvKYtkLkJctGqLYkMe7Q=";
    };
+ in
  
--  buildInputs = [ dune-configurator ];
--  propagatedBuildInputs = [ result seq ];
--
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
-   nativeCheckInputs = [ mdx.bin ];
-   checkInputs = [ ounit2 qcheck-core ];
- 
+@@ -20,7 +20,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
+   configureFlags = [ pname ];
+   nativeBuildInputs = [ which ];
+   buildInputs = with ocamlPackages; [ dune-configurator ];
+-  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex seq stdlib-shims zarith ];
++  propagatedBuildInputs = with ocamlPackages; [ dune-build-info num ocplib-simplex seq stdlib-shims zarith ];
+   preBuild = ''
+     substituteInPlace src/lib/util/version.ml --replace 'version="dev"' 'version="${version}"'
+   '';
