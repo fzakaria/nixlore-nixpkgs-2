@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiofile: 3.8.5 -> 3.8.6
-Date: Tue, 06 Jun 2023 22:10:08 +0000
-Message-ID: <236349.c1579522070@nixpkgs.nixlore.dev>
-In-Reply-To: <236349@nixpkgs.nixlore.dev>
-References: <236349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/grafana: add jsonData datasource option
+Date: Tue, 06 Jun 2023 22:11:45 +0000
+Message-ID: <236369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236349#issuecomment-1579522070
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236369
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #234364.
 
-  9 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.bmw_connected_drive
-- python310Packages.aiofile
-- python310Packages.aiofile.dist
-- python310Packages.bimmer-connected
-- python310Packages.bimmer-connected.dist
-- python311Packages.aiofile
-- python311Packages.aiofile.dist
-- python311Packages.bimmer-connected
-- python311Packages.bimmer-connected.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236369
+base-commit: 9ea6dd599d2781168e36486745b5d17e826ab015
