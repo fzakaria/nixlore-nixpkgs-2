@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Slime90" <Slime90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/opensnitch: Add support for EPBF process monitor
-Date: Tue, 06 Jun 2023 17:54:27 +0000
-Message-ID: <229627.c1579213321@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jun 2023 18:14:52 +0000
+Message-ID: <229627.c1579241376@nixpkgs.nixlore.dev>
 In-Reply-To: <229627@nixpkgs.nixlore.dev>
 References: <229627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229627#issuecomment-1579213321
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229627#issuecomment-1579241376
+X-GitHub-Login: Slime90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that would be really good, not sure yet when I can find time to test and improve it. Please take over if you have the time, will be happy to review it
+@onny I can take over but unless I misunderstand something, I would need to merge changes from my dev branch into yours, before they appear here would I not? Or is it possible to delegate me edit permissions through the github webui to modify the files directly?
