@@ -1,42 +1,62 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "Niols" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.memtrace: init at 0.2.2
-Date: Tue, 06 Jun 2023 12:41:35 +0000
-Message-ID: <236273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.memtrace: init at 0.2.2
+Date: Tue, 06 Jun 2023 12:41:36 +0000
+Message-ID: <236273.patch.5f80361ad468@nixpkgs.nixlore.dev>
+In-Reply-To: <236273@nixpkgs.nixlore.dev>
+References: <236273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236273/commits/5f80361ad4684bcf1356d9383cb51f6ade50e85c
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Streaming client for OCaml's Memprof
-
-https://github.com/janestreet/memtrace/blob/v0.2.2/CHANGES.md
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236273
-base-commit: 4607765abcff4f5a053cfc6fdbb4e3b525ac1f4c
+ .../ocaml-modules/memtrace/default.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/memtrace/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/memtrace/default.nix b/pkgs/development/ocaml-modules/memtrace/default.nix
+new file mode 100644
+index 000000000000..ff08139de063
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/memtrace/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildDunePackage, fetchFromGitHub
++}:
++
++buildDunePackage rec {
++  pname = "memtrace";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "janestreet";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-y/Xz04CMFfRIzrDzGot16zEQsBMNc4J5s/q0VERcj04=";
++  };
++
++  duneVersion = "3";
++
++  meta = with lib; {
++    homepage = "https://github.com/janestreet/${pname}";
++    description = "Streaming client for OCaml's Memprof";
++    license = licenses.mit;
++    maintainers = with maintainers; [ niols ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ef5f5d1e7aae..d9ff56ca05aa 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -936,6 +936,8 @@ let
+ 
+     mec = callPackage ../development/ocaml-modules/mec { };
+ 
++    memtrace = callPackage ../development/ocaml-modules/memtrace { };
++
+     menhir = callPackage ../development/ocaml-modules/menhir { };
+ 
+     menhirLib = callPackage ../development/ocaml-modules/menhir/lib.nix { };
