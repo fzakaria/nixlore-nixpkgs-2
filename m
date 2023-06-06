@@ -1,65 +1,35 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] furnace: 0.6pre4-hotfix -> 0.6pre5
-Date: Tue, 06 Jun 2023 17:09:53 +0000
-Message-ID: <236310.patch.5991c8c87954@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python310Packages.jupyterhub: mark broken
+Date: Tue, 06 Jun 2023 17:09:54 +0000
+Message-ID: <236310.patch.c5fba7d0cc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/5991c8c8795488597ace06e4c36a77383b22a924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/c5fba7d0cc5d3617ccb965943dbb0f8f9bfe213a
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d200470be831e4c99609a19b3d1ab97cfa260025)
----
- pkgs/applications/audio/furnace/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Not compatible with SQLAlchemy 2.0.
 
-diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
-index 372a873ca580..d916e68292e2 100644
---- a/pkgs/applications/audio/furnace/default.nix
-+++ b/pkgs/applications/audio/furnace/default.nix
-@@ -10,6 +10,7 @@
- , fftw
- , fmt_8
- , libsndfile
-+, libX11
- , rtmidi
- , SDL2
- , zlib
-@@ -21,16 +22,23 @@
+(cherry picked from commit 4b41ea8cbedbb8abd5cbbb7a834e34cdce81470f)
+---
+ pkgs/development/python-modules/jupyterhub/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 8424d5add916..9dea973b042f 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -154,8 +154,7 @@ buildPythonPackage rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "furnace";
--  version = "0.6pre4-hotfix";
-+  version = "0.6pre5";
- 
-   src = fetchFromGitHub {
-     owner = "tildearrow";
-     repo = "furnace";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-lJtV/0GnWN5mSjv2LaPEMnkuThaNeijBMjLGFPOJX4k=";
-+    sha256 = "sha256-6KiG7nfQUdPW+EkBW3PPM141kOmolAgrrqhEGH/Azg4=";
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    # To offer scaling detection on X11, furnace checks if libX11.so is available via dlopen and uses some of its functions
-+    # But it's being linked against a versioned libX11.so.VERSION via SDL, so the unversioned one is not on the rpath
-+    substituteInPlace src/gui/scaling.cpp \
-+      --replace 'libX11.so' '${lib.getLib libX11}/lib/libX11.so'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -97,6 +105,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "Multi-system chiptune tracker compatible with DefleMask modules";
-     homepage = "https://github.com/tildearrow/furnace";
-+    changelog = "https://github.com/tildearrow/furnace/releases/tag/v${version}";
-     license = with licenses; [ gpl2Plus ];
-     maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.all;
+-    # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
++    broken = lib.versionAtLeast sqlalchemy.version "2.0";
+     description = "Serves multiple Jupyter notebook instances";
+     homepage = "https://jupyter.org/";
+     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/changelog.md";
