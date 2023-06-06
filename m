@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: remove hard-coding executable dep paths
-Date: Tue, 06 Jun 2023 22:09:31 +0000
-Message-ID: <208229.closed.1686089371@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jun 2023 22:09:46 +0000
+Message-ID: <208229.reopened.1686089386@nixpkgs.nixlore.dev>
 In-Reply-To: <208229@nixpkgs.nixlore.dev>
 References: <208229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
