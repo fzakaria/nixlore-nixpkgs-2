@@ -1,40 +1,108 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nova-filters: refactor
-Date: Tue, 06 Jun 2023 15:56:07 +0000
-Message-ID: <236300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nova-filters: refactor
+Date: Tue, 06 Jun 2023 15:56:08 +0000
+Message-ID: <236300.patch.4779646dd0be@nixpkgs.nixlore.dev>
+In-Reply-To: <236300@nixpkgs.nixlore.dev>
+References: <236300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236300/commits/4779646dd0bee783ee1c6c0b30af6edc4054aeff
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-🤮
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236300
-base-commit: b652c5afea65cacd75795beef74cecd188f04819
+ .../audio/nova-filters/default.nix            | 55 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 37 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/audio/nova-filters/default.nix b/pkgs/applications/audio/nova-filters/default.nix
+index 4400535a931b..1c457c8a0e7b 100644
+--- a/pkgs/applications/audio/nova-filters/default.nix
++++ b/pkgs/applications/audio/nova-filters/default.nix
+@@ -1,33 +1,50 @@
+-{lib, stdenv, fetchurl, scons, boost, ladspaH, pkg-config }:
++{ lib
++, stdenv
++, fetchurl
++, scons
++, boost
++, ladspaH
++, libcxxabi
++}:
+ 
+-stdenv.mkDerivation {
+-  version = "0.2-2";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "nova-filters";
++  version = "0.2-2";
+ 
+   src = fetchurl {
+-    url = "https://klingt.org/~tim/nova-filters/nova-filters_0.2-2.tar.gz";
+-    sha256 = "16064vvl2w5lz4xi3lyjk4xx7fphwsxc14ajykvndiz170q32s6i";
++    url = "https://klingt.org/~tim/nova-filters/nova-filters_${finalAttrs.version}.tar.gz";
++    hash = "sha256-0WgxMDjhx2b39FKRwLrm8LrTO5nS0xE7+bRwQfcmBpg=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config scons ];
+-  buildInputs = [ boost ladspaH ];
+-
+-  patchPhase = ''
+-    # remove TERM:
+-    sed -i -e '4d' SConstruct
+-    sed -i 's@Options@Variables@g' SConstruct
+-    sed -i "s@-fomit-frame-pointer -ffast-math -mfpmath=sse@-I ${boost.dev}/include@g" SConstruct
+-    sed -i "s@env.has_key('cxx')@'cxx' in env@g" SConstruct
+-    sed -i "s@ladspa.h@${ladspaH}/include/ladspa.h@g" filters.cpp
+-    sed -i "s@LADSPA_HINT_SAMPLE_RATE, 0, 0.5@LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5@g" filters.cpp
+-    sed -i "s/= check/= detail::filter_base<internal_type, checked>::check/" nova/source/dsp/filter.hpp
++  postPatch = ''
++    substituteInPlace SConstruct \
++      --replace "'TERM' : os.environ['TERM']," "" \
++      --replace "Options" "Variables" \
++      --replace "-fomit-frame-pointer -ffast-math -mfpmath=sse" "-I${boost.dev}/include -I${ladspaH}/include" \
++      --replace "env.has_key('cxx')" "True" \
++      --replace "env['cxx']" "'${stdenv.cc.targetPrefix}c++'" \
++      --replace "-Wl,--strip-all" "${lib.optionalString stdenv.isDarwin "-L${libcxxabi}/lib"}"
++
++    substituteInPlace filters.cpp \
++      --replace "LADSPA_HINT_SAMPLE_RATE, 0, 0.5" "LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5"
++
++    substituteInPlace nova/source/dsp/filter.hpp \
++      --replace "= check" "= detail::filter_base<internal_type, checked>::check"
++
++    substituteInPlace nova/source/primitives/float.hpp \
++      --replace "boost/detail/endian.hpp" "boost/predef/other/endian.h" \
++      --replace "BOOST_LITTLE_ENDIAN" "BOOST_ENDIAN_LITTLE_BYTE"
+   '';
+ 
++  nativeBuildInputs = [
++    scons
++  ];
++
+   meta = with lib; {
+     description = "LADSPA plugins based on filters of nova";
+     homepage = "http://klingt.org/~tim/nova-filters/";
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.magnetophon ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 349550028226..ad9a3b4cb341 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33274,9 +33274,7 @@ with pkgs;
+ 
+   notmuch-addrlookup = callPackage ../applications/networking/mailreaders/notmuch-addrlookup { };
+ 
+-  nova-filters =  callPackage ../applications/audio/nova-filters {
+-    boost = boost172;
+-  };
++  nova-filters = callPackage ../applications/audio/nova-filters { };
+ 
+   nvi = callPackage ../applications/editors/nvi { };
+ 
