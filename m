@@ -1,107 +1,42 @@
-From: =?utf-8?q?Yannik_B=C3=B6ttcher?= <yannikboettcher@outlook.de>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensycl: init at 0.9.4
-Date: Tue, 06 Jun 2023 12:42:23 +0000
-Message-ID: <236274.patch.925cfb87a335@nixpkgs.nixlore.dev>
-In-Reply-To: <236274@nixpkgs.nixlore.dev>
-References: <236274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.tdigest: init at 2.1.1
+Date: Tue, 06 Jun 2023 12:42:57 +0000
+Message-ID: <236276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274/commits/925cfb87a3353c5dec4a9435fbb8ea7b9a9b10c9
-X-GitHub-Login: yboettcher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236276
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/opensycl/default.nix            | 67 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/compilers/opensycl/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/opensycl/default.nix b/pkgs/development/compilers/opensycl/default.nix
-new file mode 100644
-index 000000000000..d6f11798f199
---- /dev/null
-+++ b/pkgs/development/compilers/opensycl/default.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, fetchFromGitHub
-+, llvmPackages_15
-+, lld_15
-+, rocm-device-libs
-+, python3
-+, rocm-runtime
-+, cmake
-+, boost
-+, libxml2
-+, libffi
-+, makeWrapper
-+, hip
-+, rocmSupport ? false
-+}:
-+let
-+  inherit (llvmPackages_15) stdenv;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "OpenSYCL";
-+  version = "0.9.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenSYCL";
-+    repo = "OpenSYCL";
-+    rev = "v${version}";
-+    sha256 = "sha256-5YkuUOAnvoAD5xDKxKMPq0B7+1pb6hVisPAhs0Za1ls=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+    libffi
-+    boost
-+    llvmPackages_15.openmp
-+    llvmPackages_15.libclang.dev
-+    llvmPackages_15.llvm
-+  ] ++ lib.optionals rocmSupport [
-+    hip
-+    rocm-runtime
-+  ];
-+
-+  # opensycl makes use of clangs internal headers. Its cmake does not successfully discover them automatically on nixos, so we supply the path manually
-+  cmakeFlags = [
-+    "-DCLANG_INCLUDE_PATH=${llvmPackages_15.libclang.dev}/include"
-+  ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/syclcc-clang \
-+      --prefix PATH : ${lib.makeBinPath [ python3 lld_15 ]} \
-+      --add-flags "-L${llvmPackages_15.openmp}/lib" \
-+      --add-flags "-I${llvmPackages_15.openmp.dev}/include" \
-+  '' + lib.optionalString rocmSupport ''
-+    --add-flags "--rocm-device-lib-path=${rocm-device-libs}/amdgcn/bitcode"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/OpenSYCL/OpenSYCL";
-+    description = "Multi-backend implementation of SYCL for CPUs and GPUs";
-+    maintainers = with maintainers; [ yboettcher ];
-+    license = licenses.bsd2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc3904692e41..0b6dd1420c7c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16902,6 +16902,9 @@ with pkgs;
- 
-   opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
- 
-+  opensycl = darwin.apple_sdk_11_0.callPackage ../development/compilers/opensycl { };
-+  opensyclWithRocm = opensycl.override { rocmSupport = true; };
-+
-   ravedude = callPackage ../development/tools/rust/ravedude { };
- 
-   rhack = callPackage ../development/tools/rust/rhack { };
+OCaml implementation of the T-Digest algorithm
+
+https://github.com/SGrondin/tdigest/tree/2.1.1
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236276
+base-commit: 0b33d24a1c5f81da1e6e5dd05c2850b8fe892ffc
