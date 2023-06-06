@@ -1,36 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] doc: clarify that meta.timeout is only for Hydra
-Date: Tue, 06 Jun 2023 17:10:22 +0000
-Message-ID: <236310.patch.701cdfea201d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] release-notes: mention that powerpc64 now uses IEEE-standard floats
+Date: Tue, 06 Jun 2023 17:10:23 +0000
+Message-ID: <236310.patch.7f2b788a7d46@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/701cdfea201d335193fa6b62be1d29a6e427a780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/7f2b788a7d4649f0164e995d6ac18a4f55d3e98a
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read this and expected it to be a timeout that was always applied
-when building the derivation, but it's actually a Hydra-specific
-thing.
-
-(cherry picked from commit c64d9a3878535fc0bff2c430e43d881bb7776cbd)
+(cherry picked from commit c87e1115d75fffc0b83a0f94f32c93e47f13cc15)
 ---
- doc/stdenv/meta.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 2e0cae67d50d..a21dfd0821af 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -182,7 +182,7 @@ runCommand "my-package-test" {
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 573d235d9443..0623e812e7d8 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -526,6 +526,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- ### `timeout` {#var-meta-timeout}
+ - The `services.fwupd` module now allows arbitrary daemon settings to be configured in a structured manner ([`services.fwupd.daemonSettings`](#opt-services.fwupd.daemonSettings)).
  
--A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, it can fail due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
-+A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, Hydra will fail it due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
++- Nixpkgs now uses [IEEE-standard floating point arithmetic](https://github.com/NixOS/nixpkgs/pull/170215) on `powerpc64le-linux`.
++
+ - `services.xserver.desktopManager.plasma5.phononBackend` now defaults to vlc according to [upstrean recommendation](https://community.kde.org/Distributions/Packaging_Recommendations#Non-Plasma_packages)
  
- `meta` attributes are not stored in the instantiated derivation.
- Therefore, this setting may be lost when the package is used as a dependency.
+ - The `zramSwap` is now implemented with `zram-generator`, and the option `zramSwap.numDevices` for using ZRAM devices as general purpose ephemeral block devices has been removed.
