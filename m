@@ -1,15 +1,33 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
-Date: Thu, 01 Jun 2023 09:26:16 +0000
-Message-ID: <123725.c1571679666@nixpkgs.nixlore.dev>
-In-Reply-To: <123725@nixpkgs.nixlore.dev>
-References: <123725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1config: init at 0.21.0
+Date: Tue, 06 Jun 2023 08:25:30 +0000
+Message-ID: <123716.rc1219165723@nixpkgs.nixlore.dev>
+In-Reply-To: <123716.patch.08a0c7ede4bc@nixpkgs.nixlore.dev>
+References: <123716@nixpkgs.nixlore.dev> <123716.patch.08a0c7ede4bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-1571679666
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123716#discussion_r1219165723
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tstat Thanks for trying! Unfortunately it's not working for me. I'm guessing this is because I'm doing this on aarch64-darwin and based on the narHash issue I filed on your repo it looks like the linux source is affected by being unpacked and hashed on APFS, which presumably changes the resulting out path. I'm attempting to get access to a `big-parallel` builder so hopefully I'll be able to build it myself.
+> diff --git a/pkgs/tools/misc/1config/default.nix b/pkgs/tools/misc/1config/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib, stdenv
+> +, autoPatchelfHook
+> +, fetchurl
+> +, zlib
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+I think we should use the `finalAttrs` pattern here.
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+
+Cheers.
