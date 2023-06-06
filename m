@@ -1,15 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd.enable on 23.05 breaks raid configurations
-Date: Tue, 06 Jun 2023 12:16:34 +0000
-Message-ID: <236213.c1578653731@nixpkgs.nixlore.dev>
-In-Reply-To: <236213@nixpkgs.nixlore.dev>
-References: <236213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffsend: Fix segmentation fault
+Date: Tue, 06 Jun 2023 12:17:52 +0000
+Message-ID: <236269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236213#issuecomment-1578653731
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236269
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we provide the adequate asserts/warnings for this?
+###### Description of changes
+
+This applies a patch updating prettytable-rs, the other three patches are needed to merge the final patch cleanly
+
+fixes https://github.com/NixOS/nixpkgs/issues/235936
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236269
+base-commit: 7b85b3a362a7001840bab4472302ff52c85f610c
