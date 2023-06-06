@@ -1,42 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Kernel updates for 2023-06-06
-Date: Tue, 06 Jun 2023 15:39:56 +0000
-Message-ID: <236296@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] linux: 5.10.181 -> 5.10.182
+Date: Tue, 06 Jun 2023 15:39:57 +0000
+Message-ID: <236296.patch.7dbcfa1a0265@nixpkgs.nixlore.dev>
+In-Reply-To: <236296@nixpkgs.nixlore.dev>
+References: <236296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236296/commits/7dbcfa1a02656cb2092d91119a521755b26db454
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some interesting amd_pstate fixes.
-
-https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.3.6
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236296
-base-commit: b652c5afea65cacd75795beef74cecd188f04819
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index df9ab8a61089..62753537837e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.10.181";
++  version = "5.10.182";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1rx43dkxspris9529vl11blzhvsxnpaqr6yb3fy089az7yvwxrmc";
++    sha256 = "1xp9bxk2vyw29bq3z854ly4cj94z8i52yl5hq4a3l3j6564wb3ny";
+   };
+ } // (args.argsOverride or {}))
