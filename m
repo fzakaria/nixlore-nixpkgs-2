@@ -1,56 +1,38 @@
-From: "kilianar" <mail@kilianar.de>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: 1.14.2 -> 1.15.0
-Date: Tue, 06 Jun 2023 15:48:43 +0000
-Message-ID: <236298.patch.9ff9f4935abf@nixpkgs.nixlore.dev>
-In-Reply-To: <236298@nixpkgs.nixlore.dev>
-References: <236298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.32.2.7100-248a2daf0 -> 1.32.3.7162-b0a36929b
+Date: Tue, 06 Jun 2023 15:51:27 +0000
+Message-ID: <236299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236298/commits/9ff9f4935abf895c788fc27ff7b43e56110cc9b6
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236299
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starship/starship/releases/tag/v1.15.0
----
- pkgs/tools/misc/starship/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index d343ad9917c9..1100a62b0947 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -4,7 +4,6 @@
- , rustPlatform
- , installShellFiles
- , cmake
--, fetchpatch
- , git
- , nixosTests
- , Security
-@@ -14,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "1.14.2";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-t+Ur6QmemMz6WAZnii7f2O+9R7hPp+5oej4PuaifznE=";
-+    hash = "sha256-aINiWzkt4sAWgcGdkHTb2KRMh2z+LiOhDdTJbzbXwR4=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles cmake ];
-@@ -36,7 +35,7 @@ rustPlatform.buildRustPackage rec {
-       --zsh <($out/bin/starship completions zsh)
-   '';
- 
--  cargoHash = "sha256-NSUId0CXTRF1Qqo9XPDgxY2vMyMBuJtJYGGuQ0HHk90=";
-+  cargoHash = "sha256-XT2kgiITtG1FNyztNvos/r01pvdF1xPhHA4+YhFGFEU=";
- 
-   nativeCheckInputs = [ git ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236299
+base-commit: b652c5afea65cacd75795beef74cecd188f04819
