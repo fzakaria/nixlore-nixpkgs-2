@@ -1,48 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "joee" <joee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixos/maddy: change secrets option to accept a list of paths
-Date: Tue, 06 Jun 2023 17:10:44 +0000
-Message-ID: <236310.patch.1c9ddfaf79c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Merge pull request #234999 from NixOS/backport-234930-to-release-23.05
+Date: Tue, 06 Jun 2023 17:10:45 +0000
+Message-ID: <236310.patch.0491e5b06c2d@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/1c9ddfaf79c93b591c4b8f1d4468b571176064cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/0491e5b06c2d36c939cc4b48a15564b36fdd4030
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63f73b3295d165a6d60cc3322ec46b2c37f646d0)
----
- nixos/modules/services/mail/maddy.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
-index 701d57f18e0c..3b4a517fb859 100644
---- a/nixos/modules/services/mail/maddy.nix
-+++ b/nixos/modules/services/mail/maddy.nix
-@@ -335,12 +335,13 @@ in {
-       };
- 
-       secrets = lib.mkOption {
--        type = lib.types.path;
-+        type = with types; listOf path;
-         description = lib.mdDoc ''
--          A file containing the various secrets. Should be in the format
-+          A list of files containing the various secrets. Should be in the format
-           expected by systemd's `EnvironmentFile` directory. Secrets can be
-           referenced in the format `{env:VAR}`.
-         '';
-+        default = [ ];
-       };
- 
-     };
-@@ -379,7 +380,7 @@ in {
-             User = cfg.user;
-             Group = cfg.group;
-             StateDirectory = [ "maddy" ];
--            EnvironmentFile = lib.mkIf (cfg.secrets != null) "${cfg.secrets}";
-+            EnvironmentFile = cfg.secrets;
-           };
-           restartTriggers = [ config.environment.etc."maddy/maddy.conf".source ];
-           wantedBy = [ "multi-user.target" ];
+[nixlore: commit 0491e5b06c2d36c939cc4b48a15564b36fdd4030 is a merge and has no patch of its own.]
