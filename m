@@ -1,32 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build of some GUI apps when cudaSupport is enabled
-Date: Tue, 06 Jun 2023 16:38:32 +0000
-Message-ID: <234731.rc1219973343@nixpkgs.nixlore.dev>
-In-Reply-To: <234731.patch.fe12b14ffdad@nixpkgs.nixlore.dev>
-References: <234731@nixpkgs.nixlore.dev> <234731.patch.fe12b14ffdad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
+Date: Tue, 06 Jun 2023 18:18:17 +0000
+Message-ID: <234859.r1465810129@nixpkgs.nixlore.dev>
+In-Reply-To: <234859@nixpkgs.nixlore.dev>
+References: <234859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234731#discussion_r1219973343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859#pullrequestreview-1465810129
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
-> @@ -63,7 +66,14 @@ mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    doxygen
-> +    extra-cmake-modules
-> +    kdoctools
-> +    wrapGAppsHook ] ++ lib.optionals cudaSupport (with cudaPackages; [
-> +    cuda_nvcc
-> +  ]);
+Hmm, am I wrong in expecting this to give me the man pages?
 
-```suggestion
-    wrapGAppsHook
-  ] ++ lib.optionals cudaSupport (with cudaPackages; [
-    cuda_nvcc
-  ]);
+```
+> nix-build --no-out-link --pure -E 'let ps = (import ./. {}); in ps.lib.getMan ps.darwin.cctools-llvm'
+/nix/store/s8vk4mzjzq6q06fja0rd4ainb9ck0wbi-cctools-llvm-11.1.0-973.0.1-man
+> ls -a /nix/store/s8vk4mzjzq6q06fja0rd4ainb9ck0wbi-cctools-llvm-11.1.0-973.0.1-man
+./  ../
 ```
