@@ -1,16 +1,28 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: clean up usages of `cp -n`
-Date: Tue, 06 Jun 2023 02:13:47 +0000
-Message-ID: <236109.c1577789055@nixpkgs.nixlore.dev>
-In-Reply-To: <236109@nixpkgs.nixlore.dev>
-References: <236109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composable_kernel: revert split output workaround
+Date: Tue, 06 Jun 2023 02:14:58 +0000
+Message-ID: <236183.rc1218785662@nixpkgs.nixlore.dev>
+In-Reply-To: <236183.rc1218768197@nixpkgs.nixlore.dev>
+References: <236183@nixpkgs.nixlore.dev> <236183.rc1218768197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109#issuecomment-1577789055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236183#discussion_r1218785662
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could just push and fix it later, I could be wrong.
-I just remember the total output size being an issue.
+> diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
+> @@ -14,108 +13,73 @@
+> [...]
+> -    ];
+> -
+> -    cmakeFlags = [
+> -      "-DCMAKE_C_COMPILER=hipcc"
+> -      "-DCMAKE_CXX_COMPILER=hipcc"
+> -    ] ++ lib.optionals (gpuTargets != [ ]) [
+> -      "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+> -      "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+
+IIRC, AMDGPU_TARGETS is just to ensure it doesn't mess up.
+I remember having some sort of problem.
