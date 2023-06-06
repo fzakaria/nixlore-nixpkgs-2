@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.dataspell: init at 2022.3.1
-Date: Fri, 02 Jun 2023 21:47:44 +0000
-Message-ID: <148037.closed.1685742464@nixpkgs.nixlore.dev>
-In-Reply-To: <148037@nixpkgs.nixlore.dev>
-References: <148037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/syncoid: enable N:N dataset mappings
+Date: Tue, 06 Jun 2023 18:07:58 +0000
+Message-ID: <147559.closed.1686074878@nixpkgs.nixlore.dev>
+In-Reply-To: <147559@nixpkgs.nixlore.dev>
+References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148037
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
