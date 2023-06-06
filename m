@@ -1,142 +1,124 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] lomiri.lomiri-api: init at 0.2.0
-Date: Tue, 06 Jun 2023 13:14:02 +0000
-Message-ID: <236282.patch.cd3383596b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] lomiri.gmenuharness: init at 0.1.4
+Date: Tue, 06 Jun 2023 13:14:03 +0000
+Message-ID: <236282.patch.79892d9c4f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <236282@nixpkgs.nixlore.dev>
 References: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/cd3383596b2837ea168f7daf83f407b77e12aef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/79892d9c4f4e787f36a6dab08b54fc26c8ecbe71
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              |   1 +
- .../lomiri/development/lomiri-api/default.nix | 104 ++++++++++++++++++
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/development/lomiri-api/default.nix
+ pkgs/desktops/lomiri/default.nix              |  1 +
+ .../development/gmenuharness/default.nix      | 86 +++++++++++++++++++
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/development/gmenuharness/default.nix
 
 diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
-index bfeed045f9bd..efee2d982629 100644
+index efee2d982629..f4308a5dc530 100644
 --- a/pkgs/desktops/lomiri/default.nix
 +++ b/pkgs/desktops/lomiri/default.nix
 @@ -9,6 +9,7 @@ let
    in {
      #### Development tools / libraries
      cmake-extras = callPackage ./development/cmake-extras { };
-+    lomiri-api = callPackage ./development/lomiri-api { };
++    gmenuharness = callPackage ./development/gmenuharness { };
+     lomiri-api = callPackage ./development/lomiri-api { };
    };
  in
-   lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/development/lomiri-api/default.nix b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
+diff --git a/pkgs/desktops/lomiri/development/gmenuharness/default.nix b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
 new file mode 100644
-index 000000000000..4a7392de4065
+index 000000000000..5edd9ccd7af9
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-@@ -0,0 +1,104 @@
++++ b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
+@@ -0,0 +1,86 @@
 +{ stdenv
 +, lib
 +, fetchFromGitLab
-+, makeFontsConf
++, gitUpdater
 +, testers
 +, cmake
 +, cmake-extras
 +, dbus
-+, doxygen
++, dbus-test-runner
 +, glib
-+, graphviz
 +, gtest
 +, libqtdbustest
++, lomiri-api
 +, pkg-config
-+, python3
 +, qtbase
-+, qtdeclarative
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "lomiri-api";
-+  version = "0.2.0";
++  pname = "gmenuharness";
++  version = "0.1.4";
 +
 +  src = fetchFromGitLab {
 +    owner = "ubports";
-+    repo = "development/core/lomiri-api";
++    repo = "development/core/gmenuharness";
 +    rev = finalAttrs.version;
-+    hash = "sha256-84iM4N6vEn6nmZMTBsUOCtR0WkYfoowsJhhIlQoaq1c=";
++    hash = "sha256-MswB8cQvz3JvcJL2zj7szUOBzKRjxzJO7/x+87m7E7c=";
 +  };
-+
-+  outputs = [ "out" "dev" "doc" ];
-+
-+  postPatch = ''
-+    patchShebangs $(find test -name '*.py')
-+
-+    substituteInPlace data/*.pc.in \
-+      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "\''${prefix}/lib"
-+
-+    # Variable is queried via pkg-config by reverse dependencies
-+    # TODO This is likely not supposed to be the regular Qt QML import prefix
-+    # but otherwise i.e. lomiri-notifications cannot be found in lomiri
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'SHELL_PLUGINDIR ''${CMAKE_INSTALL_LIBDIR}/lomiri/qml' 'SHELL_PLUGINDIR ${qtbase.qtQmlPrefix}'
-+  '';
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    cmake
-+    doxygen
-+    graphviz
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
 +    cmake-extras
 +    glib
-+    gtest
-+    libqtdbustest
++    lomiri-api
 +    qtbase
-+    qtdeclarative
 +  ];
 +
 +  nativeCheckInputs = [
 +    dbus
-+    python3
++    dbus-test-runner
++  ];
++
++  checkInputs = [
++    gtest
++    libqtdbustest
++  ];
++
++  cmakeFlags = [
++    "-Denable_tests=${lib.boolToString finalAttrs.doCheck}"
 +  ];
 +
 +  dontWrapQtApps = true;
 +
-+  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+
-+  preBuild = ''
-+    # Makes fontconfig produce less noise in logs
-+    export HOME=$TMPDIR
-+  '';
-+
 +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
-+  preCheck = ''
-+    # needs minimal plugin and QtTest QML
-+    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-+    export QML2_IMPORT_PATH=${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}
++  enableParallelChecking = false;
++
++  checkPhase = ''
++    runHook preCheck
++
++    dbus-test-runner -t make -p test -p "''${enableParallelChecking:+-j $NIX_BUILD_CORES}"
++
++    runHook postCheck
 +  '';
 +
 +  passthru = {
 +    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = gitUpdater { };
 +  };
 +
 +  meta = with lib; {
-+    description = "Lomiri API Library for integrating with the Lomiri shell";
-+    homepage = "https://gitlab.com/ubports/development/core/lomiri-api";
-+    license = with licenses; [ lgpl3Only gpl3Only ];
++    description = "Library to test GMenuModel structures";
++    homepage = "https://gitlab.com/ubports/development/core/gmenuharness";
++    license = licenses.gpl3Only;
 +    maintainers = teams.lomiri.members;
-+    platforms = platforms.linux;
++    platforms = platforms.unix;
 +    pkgConfigModules = [
-+      "liblomiri-api"
-+      "lomiri-shell-api"
-+      "lomiri-shell-application"
-+      "lomiri-shell-launcher"
-+      "lomiri-shell-notifications"
++      "libgmenuharness"
 +    ];
 +  };
 +})
