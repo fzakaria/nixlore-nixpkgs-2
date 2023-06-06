@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browserpass: fix dynamic loader
-Date: Tue, 06 Jun 2023 13:07:40 +0000
-Message-ID: <236258.merged.1686056860@nixpkgs.nixlore.dev>
-In-Reply-To: <236258@nixpkgs.nixlore.dev>
-References: <236258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] browserpass: fix dynamic loader
+Date: Tue, 06 Jun 2023 13:08:15 +0000
+Message-ID: <236280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236258
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236280
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0e32fbaf5f75cddfe8c3091d8b0c5acef323a2c.
+Bot-based backport to `release-23.05`, triggered by a label in #236258.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236280
+base-commit: 0012f88ff749aabe297240afefbe48d32550f32e
