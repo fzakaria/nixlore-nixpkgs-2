@@ -1,33 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "joee" <joee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] release-notes: mention shattered-pixel-dungeon
-Date: Tue, 06 Jun 2023 17:09:48 +0000
-Message-ID: <236310.patch.91e5c9cd6d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge pull request #234793 from NixOS/backport-234614-to-release-23.05
+Date: Tue, 06 Jun 2023 17:09:49 +0000
+Message-ID: <236310.patch.577d6a07708c@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/91e5c9cd6d6e04249c7c5692f6d8c75c6ad461e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/577d6a07708cb763a488a7c4ff709b8e2e2c4c96
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 9d7387a75af6..573d235d9443 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -347,6 +347,10 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `pict-rs` package was updated from an 0.3 alpha release to 0.3 stable, and related environment variables now require two underscores instead of one.
- 
-+- The `shattered-pixel-dungeon` game was updated from 1.1.2 to 2.0.2.
-+  - The location of game data has changed. To migrate it, run `mv ~/.shatteredpixel ~/.local/share/.shatteredpixel`
-+  - The update will delete all your in-progress games.
-+
- - `espanso` has been updated to major version 2. Therefore, migration steps may need to be performed. See [the official migration instructions](https://espanso.org/docs/migration/overview/) for how to perform these migrations. Further, `espanso-wayland` can now be used for Wayland support.
- 
- ## Other Notable Changes {#sec-release-23.05-notable-changes}
+[nixlore: commit 577d6a07708cb763a488a7c4ff709b8e2e2c4c96 is a merge and has no patch of its own.]
