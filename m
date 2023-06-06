@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] r2modman: init at 3.1.42
-Date: Tue, 06 Jun 2023 16:37:29 +0000
-Message-ID: <229551.rc1219971987@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jun 2023 16:37:42 +0000
+Message-ID: <229551.rc1219972270@nixpkgs.nixlore.dev>
 In-Reply-To: <229551.patch.d5ee2c96ec7d@nixpkgs.nixlore.dev>
 References: <229551@nixpkgs.nixlore.dev> <229551.patch.d5ee2c96ec7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229551#discussion_r1219971987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229551#discussion_r1219972270
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,114 @@
 > [...]
 > +
-> +    runHook postBuild
-> +  '';
-> +
 > +  installPhase = ''
 > +    runHook preInstall
 > +
 > +    mkdir -p $out/share/${pname}
+> +    cp -r dist/electron/UnPackaged/. \
+> +      node_modules \
+> +      $out/share/${pname}
 
 ```suggestion
-    mkdir -p $out/share/r2modman
+    cp -r dist/electron/UnPackaged/. node_modules $out/share/r2modman
 ```
