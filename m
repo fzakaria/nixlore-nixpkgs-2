@@ -1,39 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ircdog: 0.4.0 -> 0.5.0
-Date: Tue, 06 Jun 2023 22:49:47 +0000
-Message-ID: <236371.patch.9b15169b0128@nixpkgs.nixlore.dev>
-In-Reply-To: <236371@nixpkgs.nixlore.dev>
-References: <236371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-pgrx: init at 0.9.2
+Date: Tue, 06 Jun 2023 22:51:20 +0000
+Message-ID: <236372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236371/commits/9b15169b01285fb51737eebd08e19f49ae687fb9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236372
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ergochat/ircdog/releases/tag/v0.5.0
----
- pkgs/applications/networking/irc/ircdog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/irc/ircdog/default.nix b/pkgs/applications/networking/irc/ircdog/default.nix
-index 6d1f534877e9..df797ebd3ce2 100644
---- a/pkgs/applications/networking/irc/ircdog/default.nix
-+++ b/pkgs/applications/networking/irc/ircdog/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ircdog";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "goshuirc";
-     repo = "ircdog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uqqgXmEpGEJHnd1mtgpp13jFhKP5fbhE5wtcZNZL8t4=";
-+    hash = "sha256-3fOui17ZederpnB7jZh7GsYa12VKvhb3wwOnVFi23wM=";
-   };
- 
-   vendorSha256 = null;
+cargo-pgx has been renamed to cargo-pgrx, we need to keep the old cargo-pgx for a while until all the extensions transition to the new pgrx.
+@typetetris maybe you are interested in being a maintainer of this package too ?
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236372
+base-commit: a4b903646ce5f446877662a851ab1cc206b4d708
