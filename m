@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/exim: apply privilege restrictions
-Date: Tue, 06 Jun 2023 05:54:38 +0000
-Message-ID: <236126.c1577958652@nixpkgs.nixlore.dev>
-In-Reply-To: <236126@nixpkgs.nixlore.dev>
-References: <236126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-keyboard-configurator: 1.3.3 -> 1.3.4
+Date: Tue, 06 Jun 2023 05:54:59 +0000
+Message-ID: <236191.r1464320270@nixpkgs.nixlore.dev>
+In-Reply-To: <236191@nixpkgs.nixlore.dev>
+References: <236191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236126#issuecomment-1577958652
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236191#pullrequestreview-1464320270
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/975
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
