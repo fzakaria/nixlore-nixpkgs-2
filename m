@@ -1,40 +1,40 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "joee" <joee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linux: 6.1.30 -> 6.1.31
-Date: Tue, 06 Jun 2023 17:11:12 +0000
-Message-ID: <236310.patch.375ecfd8633a@nixpkgs.nixlore.dev>
-In-Reply-To: <236310@nixpkgs.nixlore.dev>
-References: <236310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules/web-servers/nginx/default.nix: fix minor typo
+Date: Tue, 06 Jun 2023 17:13:10 +0000
+Message-ID: <236311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/375ecfd8633ac70bac27e8fbe15e112a73c43d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236311
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe5f9c273260a3be42bebc7a94d852568b7dfeb0)
----
- pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Minor grammar/typo fix.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-index 1bdb9aac5cf1..26063a44e16e 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.1.30";
-+  version = "6.1.31";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "04w8c2j3gfxmn3gc270cmqsxcyp8nm7mi5l268jwpg4yrb259whv";
-+    sha256 = "1hbkw290kmf1dj8a255ik1gk5fk458c88m348dwrc3lrl6xifsg8";
-   };
- } // (args.argsOverride or { }))
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236311
+base-commit: a2271ff3d305af6dee1ae3aa481276b3debb8853
