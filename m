@@ -1,54 +1,46 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] lomiri.lomiri-api: 0.2.0 -> 0.2.1
-Date: Tue, 06 Jun 2023 13:14:04 +0000
-Message-ID: <236282.patch.da75051bd007@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] lomiri.gmenuharness: Fetch widget attribute rename patch
+Date: Tue, 06 Jun 2023 13:14:05 +0000
+Message-ID: <236282.patch.4a010408a92b@nixpkgs.nixlore.dev>
 In-Reply-To: <236282@nixpkgs.nixlore.dev>
 References: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/da75051bd0079fe015e3f2d95dc99bac4378a07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/4a010408a92bb4d87cd616837f702914068d109a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/development/lomiri-api/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../lomiri/development/gmenuharness/default.nix        | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-api/default.nix b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-index 4a7392de4065..f4a7c968c66f 100644
---- a/pkgs/desktops/lomiri/development/lomiri-api/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
+diff --git a/pkgs/desktops/lomiri/development/gmenuharness/default.nix b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
+index 5edd9ccd7af9..d5143e94d914 100644
+--- a/pkgs/desktops/lomiri/development/gmenuharness/default.nix
++++ b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
 @@ -1,6 +1,7 @@
  { stdenv
  , lib
  , fetchFromGitLab
-+, gitUpdater
- , makeFontsConf
++, fetchpatch
+ , gitUpdater
  , testers
  , cmake
-@@ -19,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-api";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-api";
-     rev = finalAttrs.version;
--    hash = "sha256-84iM4N6vEn6nmZMTBsUOCtR0WkYfoowsJhhIlQoaq1c=";
-+    hash = "sha256-UTl0vObSlEvHuLmDt7vS3yEqZWGklJ9tVwlUAtRSTlU=";
+@@ -26,6 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-MswB8cQvz3JvcJL2zj7szUOBzKRjxzJO7/x+87m7E7c=";
    };
  
-   outputs = [ "out" "dev" "doc" ];
-@@ -85,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
++  patches = [
++    # Remove when version > 0.1.4
++    (fetchpatch {
++      name = "0001-gmenuharness-Rename-type-attribute-from-x-canonical-type-to-x-lomiri-type.patch";
++      url = "https://gitlab.com/ubports/development/core/gmenuharness/-/commit/70e9ed85792a6ac1950faaf26391ce91e69486ab.patch";
++      hash = "sha256-jeue0qrl2JZCt/Yfj4jT210wsF/E+MlbtNT/yFTcw5I=";
++    })
++  ];
++
+   strictDeps = true;
  
-   passthru = {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = gitUpdater { };
-   };
- 
-   meta = with lib; {
+   nativeBuildInputs = [
