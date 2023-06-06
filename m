@@ -1,38 +1,55 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libLAS: unpin boost172
-Date: Tue, 06 Jun 2023 17:50:24 +0000
-Message-ID: <236319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libLAS: unpin boost172
+Date: Tue, 06 Jun 2023 17:50:25 +0000
+Message-ID: <236319.patch.7123725134f1@nixpkgs.nixlore.dev>
+In-Reply-To: <236319@nixpkgs.nixlore.dev>
+References: <236319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236319/commits/7123725134f153cb069bba16f12f9b15b10c90eb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236319
-base-commit: 90326adef488d63ea705ed899007a41c1d32921f
+ pkgs/development/libraries/libLAS/default.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libLAS/default.nix b/pkgs/development/libraries/libLAS/default.nix
+index 3fd247dc4e82..fc55f14f118e 100644
+--- a/pkgs/development/libraries/libLAS/default.nix
++++ b/pkgs/development/libraries/libLAS/default.nix
+@@ -15,6 +15,16 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/libLAS/libLAS/commit/ded463732db1f9baf461be6f3fe5b8bb683c41cd.patch";
+       sha256 = "sha256-aWMpazeefDHE9OzuLR3FJ8+oXeGhEsk1igEm6j2DUnw=";
+     })
++    (fetchpatch {
++      name = "fix-build-with-boost-1.73-1.patch";
++      url = "https://github.com/libLAS/libLAS/commit/af431abce95076b59f4eb7c6ef0930ca57c8a063.patch";
++      hash = "sha256-2lr028t5hq3oOLZFXnvIJXCUsoVHbG/Mus93OZvi5ZU=";
++    })
++    (fetchpatch {
++      name = "fix-build-with-boost-1.73-2.patch";
++      url = "https://github.com/libLAS/libLAS/commit/0d3b8d75f371a6b7c605bbe5293091cb64a7e2d3.patch";
++      hash = "sha256-gtNIazR+l1h+Xef+4qQc7EVi+Nlht3F8CrwkINothtA=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 349550028226..59af08fce333 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21975,9 +21975,7 @@ with pkgs;
+ 
+   libgtop = callPackage ../development/libraries/libgtop { };
+ 
+-  libLAS = callPackage ../development/libraries/libLAS {
+-    boost = boost172;
+-  };
++  libLAS = callPackage ../development/libraries/libLAS { };
+ 
+   liblaxjson = callPackage ../development/libraries/liblaxjson { };
+ 
