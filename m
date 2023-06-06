@@ -1,65 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] python3Packages.mypy: 1.0.1 -> 1.3.0
-Date: Tue, 06 Jun 2023 11:52:57 +0000
-Message-ID: <236265.patch.f357d8d5054a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] python310Packages.aiokef: remove linters and coverage collecting
+Date: Tue, 06 Jun 2023 11:52:58 +0000
+Message-ID: <236265.patch.cecdc295024b@nixpkgs.nixlore.dev>
 In-Reply-To: <236265@nixpkgs.nixlore.dev>
 References: <236265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/f357d8d5054a05eb4b942eb539fc5b016826a2ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/cecdc295024b660d5111f3a3934f21e311889040
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mypy/default.nix           | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/aiokef/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 012c952a9800..47a7ad7916dd 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
+diff --git a/pkgs/development/python-modules/aiokef/default.nix b/pkgs/development/python-modules/aiokef/default.nix
+index b2858b5b835c..0fb7f161436f 100644
+--- a/pkgs/development/python-modules/aiokef/default.nix
++++ b/pkgs/development/python-modules/aiokef/default.nix
+@@ -2,9 +2,7 @@
+ , async-timeout
  , buildPythonPackage
  , fetchFromGitHub
--, fetchpatch
+-, pytest-cov
+ , pytestCheckHook
+-, pytest-mypy
  , pythonOlder
- 
- # build-system
-@@ -32,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "1.0.1";
-+  version = "1.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -41,24 +40,9 @@ buildPythonPackage rec {
-     owner = "python";
-     repo = "mypy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vxPEUDC6fkYYiOl5nHf0qwMgPDC+9Vw56eTUQ174raQ=";
-+    hash = "sha256-dfKuIyzgZo5hAZHighpXH78dHJ1PMbyCakyxF34CnMQ=";
+ , tenacity
+ }:
+@@ -21,14 +19,18 @@ buildPythonPackage rec {
+     sha256 = "0ms0dwrpj80w55svcppbnp7vyl5ipnjfp1c436k5c7pph4q5pxk9";
    };
  
--  patches = [
--    # Fix compatibility with setupptools>=67.4.0
--    (fetchpatch {
--      # https://github.com/python/mypy/pull/14781
--      url = "https://github.com/python/mypy/commit/ab7b69a0532a5fe976c9c2a1b713d82d630692a4.patch";
--      hash = "sha256-dtzmoOZP3tOtxrBVhgqpdv+rnrTjTKHxQhBieuJXRtA=";
--    })
--    (fetchpatch {
--      # https://github.com/python/mypy/pull/14787
--      url = "https://github.com/python/mypy/commit/243f584d43e6eb316920f3155067ce7c1b65d473.patch";
--      hash = "sha256-uuh3S5ZyuJeTXyMvav2uSEao2qq23xMjK8rJjkY8RCY=";
--      includes = [ "mypyc/build.py" ];
--    })
--  ];
--
-   nativeBuildInputs = [
-     mypy-extensions
-     setuptools
++  postPatch = ''
++    substituteInPlace tox.ini \
++      --replace "--cov --cov-append --cov-fail-under=30 --cov-report=" "" \
++      --replace "--mypy" ""
++  '';
++
+   propagatedBuildInputs = [
+     async-timeout
+     tenacity
+   ];
+ 
+   nativeCheckInputs = [
+-    pytest-cov
+-    pytest-mypy
+     pytestCheckHook
+   ];
+ 
