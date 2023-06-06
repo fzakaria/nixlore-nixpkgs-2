@@ -1,37 +1,22 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_20: 1.20.4 -> 1.20.5
-Date: Tue, 06 Jun 2023 21:11:17 +0000
-Message-ID: <236359.patch.deb3d80ae0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <236359@nixpkgs.nixlore.dev>
-References: <236359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.waqiasync: 1.0.0 -> 1.1.0
+Date: Tue, 06 Jun 2023 21:14:12 +0000
+Message-ID: <236347.c1579460968@nixpkgs.nixlore.dev>
+In-Reply-To: <236347@nixpkgs.nixlore.dev>
+References: <236347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236359/commits/deb3d80ae0ccafe4f19d3edf32e2eb7fda283978
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236347#issuecomment-1579460968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.20
----
- pkgs/development/compilers/go/1.20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 236347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index ad5a5e5944a9..7eb40c23691e 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.20.4";
-+  version = "1.20.5";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    hash = "sha256-nzSs4Sh2S3o6SyOLgFhWzBshhDBN+eVpCCWwcQ9CAtY=";
-+    hash = "sha256-mhXBM7os+v55ZS9IFbYufPwmf2jfG5RUxqsqPKi5aog=";
-   };
- 
-   strictDeps = true;
+  4 packages built:
+
+- python310Packages.waqiasync
+- python310Packages.waqiasync.dist
+- python311Packages.waqiasync
+- python311Packages.waqiasync.dist
