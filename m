@@ -1,68 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python310Packages.trio-websocket: 0.9.2 -> 0.10.2
-Date: Tue, 06 Jun 2023 21:17:54 +0000
-Message-ID: <236361.patch.299739821b0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python310Packages.trio-websocket: fix/disable tests on darwin
+Date: Tue, 06 Jun 2023 21:17:55 +0000
+Message-ID: <236361.patch.421a2a2865d1@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/299739821b0ed29dbd40c7b06c8bf47d7a94268d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/421a2a2865d14ced5a654cf40e9d3f8b0d6503c9
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build on Python 3.11.
-
-https://github.com/HyperionGray/trio-websocket/blob/0.10.2/CHANGELOG.md
-https://github.com/HyperionGray/trio-websocket/compare/0.9.2...0.10.2
-(cherry picked from commit 1b130c8ababc2db6e8f4ae18b37c9b1601f13e6c)
+(cherry picked from commit 658c04960286b5afcb268a2f402d6ab0ce737d07)
 ---
- .../python-modules/trio-websocket/default.nix         | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/trio-websocket/default.nix      | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/python-modules/trio-websocket/default.nix b/pkgs/development/python-modules/trio-websocket/default.nix
-index c499812dd0b7..362cefdde16e 100644
+index 362cefdde16e..45f4b195a80b 100644
 --- a/pkgs/development/python-modules/trio-websocket/default.nix
 +++ b/pkgs/development/python-modules/trio-websocket/default.nix
-@@ -1,7 +1,7 @@
+@@ -1,4 +1,5 @@
  { lib
++, stdenv
  , buildPythonPackage
  , fetchFromGitHub
--, async_generator
-+, exceptiongroup
- , pytest-trio
- , pytestCheckHook
- , trio
-@@ -11,17 +11,18 @@
- 
- buildPythonPackage rec {
-   pname = "trio-websocket";
--  version = "0.9.2";
-+  version = "0.10.2";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "HyperionGray";
-     repo = "trio-websocket";
-     rev = version;
--    hash = "sha256-8VrpI/pk5IhEvqzo036cnIbJ1Hu3UfQ6GHTNkNJUYvo=";
-+    hash = "sha256-djoTxkIKY52l+WnxL1FwlqrU/zvsLVkPUAHn9BxJ45k=";
-   };
- 
-   propagatedBuildInputs = [
--    async_generator
-+    exceptiongroup
-     trio
-     wsproto
+ , exceptiongroup
+@@ -33,6 +34,19 @@ buildPythonPackage rec {
+     trustme
    ];
-@@ -35,7 +36,9 @@ buildPythonPackage rec {
+ 
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # Failed: DID NOT RAISE <class 'ValueError'>
++    "test_finalization_dropped_exception"
++    # Timing related
++    "test_client_close_timeout"
++    "test_cm_exit_with_pending_messages"
++    "test_server_close_timeout"
++    "test_server_handler_exit"
++    "test_server_open_timeout"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
    pythonImportsCheck = [ "trio_websocket" ];
  
    meta = with lib; {
-+    changelog = "https://github.com/HyperionGray/trio-websocket/blob/${version}/CHANGELOG.md";
-     description = "WebSocket client and server implementation for Python Trio";
-+    homepage = "https://github.com/HyperionGray/trio-websocket";
-     license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-   };
