@@ -1,38 +1,51 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-icon-theme: 2023-02-01 -> 2023-06-07
-Date: Tue, 06 Jun 2023 20:09:54 +0000
-Message-ID: <236335.patch.13182e662ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <236335@nixpkgs.nixlore.dev>
-References: <236335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surrealdb-migrations: 0.9.8 -> 0.9.9
+Date: Tue, 06 Jun 2023 20:14:23 +0000
+Message-ID: <236336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236335/commits/13182e662ab753c4f360dbb41693a257f66af48e
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236336
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/fluent-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/icons/fluent-icon-theme/default.nix b/pkgs/data/icons/fluent-icon-theme/default.nix
-index 50c11d7b3a8c..6933a0ecb928 100644
---- a/pkgs/data/icons/fluent-icon-theme/default.nix
-+++ b/pkgs/data/icons/fluent-icon-theme/default.nix
-@@ -16,13 +16,13 @@ lib.checkListOfEnum "${pname}: available color variants" [ "standard" "green" "g
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2023-02-01";
-+  version = "2023-06-07";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Plm05+5r6p9MabLmmh8kWitALGFalruBbhAgBhPCjRo=";
-+    hash = "sha256-drEAjIY/lacqncSeVeNmeRX6v4PnLvGo66Na1fuFXRg=";
-   };
- 
-   nativeBuildInputs = [ gtk3 jdupes ];
+for anyone else having a look at this. I need to add the cargo.lock here since the cargoHash is giving me a weird download error
+```
+ > error: failed to sync
+       >
+       > Caused by:
+       >   failed to download packages
+       >
+       > Caused by:
+       >   failed to download replaced source registry `crates-io`
+       >
+       > Caused by:
+       >   failed to verify the checksum of `surrealdb v1.0.0-beta.9+20230402`
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236336
+base-commit: b04c9c31472624e0ebf5c6ae51df91fb8e58a062
