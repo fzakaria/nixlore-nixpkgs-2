@@ -1,43 +1,47 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "Martin" <stackshadow@evilbrain.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: Fix missing getconf
-Date: Tue, 06 Jun 2023 12:48:36 +0000
-Message-ID: <236277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix missing getconf in gitlab.nix
+Date: Tue, 06 Jun 2023 12:48:37 +0000
+Message-ID: <236277.patch.3724b0e10962@nixpkgs.nixlore.dev>
+In-Reply-To: <236277@nixpkgs.nixlore.dev>
+References: <236277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236277/commits/3724b0e1096265338f6d4c8744aa754f4612b17b
 X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add getconf to fix fail of gitlab startup.
-
-We use prometheus plugin in our gitlab-ee. Since 16.X gitlab fails to startup, because rake can not find getconf used for example in prometheus-client-mmap-0.23.1/lib/prometheus/client/page_size.rb
-```
-require 'open3'
-
-module Prometheus
-  module Client
-    module PageSize
-      def self.page_size(fallback_page_size: 4096)
-        stdout, status = Open3.capture2('getconf PAGESIZE')
-        return fallback_page_size if status.nil? || !status.success?
-
-        page_size = stdout.chomp.to_i
-        return fallback_page_size if page_size <= 0
-
-        page_size
-      end
-    end
-  end
-end
-```
-###### Things done
-
-Tested on our gitlab-ee instance in production :)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236277
-base-commit: 2c2c0ca4a9375096a339990fd9febdc0c9fcda85
+ nixos/modules/services/misc/gitlab.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 9c18a2eed1c6..e175b41b0517 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -184,6 +184,7 @@ let
+     coreutils
+     procps
+     findutils # Needed for gitlab:cleanup:orphan_job_artifact_files
++    getconf
+   ];
+ 
+   gitlab-rake = pkgs.stdenv.mkDerivation {
+@@ -1463,6 +1464,8 @@ in {
+         gzip
+ 
+         procps # Sidekiq MemoryKiller
++
++        getconf # needed by prometheus exporter
+       ];
+       serviceConfig = {
+         Type = "simple";
+@@ -1643,6 +1646,7 @@ in {
+         nodejs
+         procps
+         gnupg
++        getconf
+       ];
+       serviceConfig = {
+         Type = "notify";
