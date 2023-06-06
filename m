@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.62.2 -> 0.62.3
-Date: Tue, 06 Jun 2023 13:59:58 +0000
-Message-ID: <236227.merged.1686059998@nixpkgs.nixlore.dev>
-In-Reply-To: <236227@nixpkgs.nixlore.dev>
-References: <236227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_16: 2.16 -> 2.16.1
+Date: Tue, 06 Jun 2023 14:01:09 +0000
+Message-ID: <236285.c1578826401@nixpkgs.nixlore.dev>
+In-Reply-To: <236285@nixpkgs.nixlore.dev>
+References: <236285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236227
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236285#issuecomment-1578826401
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5963a9dca3a41b866fd08cfa5af7a41a30591eb1.
+Duplicate of #236268.
