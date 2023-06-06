@@ -1,27 +1,21 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Mon, 05 Jun 2023 22:06:51 +0000
-Message-ID: <224366.rc1218644289@nixpkgs.nixlore.dev>
-In-Reply-To: <224366.rc1218020191@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev> <224366.rc1218020191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: provide NixOS module options for macos-builder.nix
+Date: Tue, 06 Jun 2023 07:53:27 +0000
+Message-ID: <224479.c1578118792@nixpkgs.nixlore.dev>
+In-Reply-To: <224479@nixpkgs.nixlore.dev>
+References: <224479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1218644289
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224479#issuecomment-1578118792
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -1,68 +1,52 @@
-> -{ lib
-> -, fetchFromGitHub
-> -, python3
-> -}:
-> +{ lib, runCommand, fetchFromGitHub, rustPlatform, protobuf }:
+Sorry for being off-topic.
 
-Hmm, I'm just really not convinced people would look for anki-sync-server at all -- that's the github repo name alright, but I've always seen it written ankisyncd everywhere else, and I think it is easier to find if package/service directory names match.
+The documentation of `darwin.builder` has been placing at the wrong part of the Nixpkgs manual while working on #234651. The current `Builders` part is about Nix expression functions that produce derivations but not about remote builders.
 
-I didn't realize pname/directory name should match so I've just reverted pname back to "ankiysncd", and I'd rather just keep it like this for now: the old package's repo was also anki-sync-server packaged as ankisyncd, this just replaces the outdated python implem with the more up to date rust one.
+I opened an issue #235858 to track this, but couldn't find a maintainer to tag due to the lack of `pkgs.darwin.builder.meta.maintainers`.
 
-Sorry for the extra round-trips!
+BTW, #234651 will rename the `Builder` part to `Build helpers` to avoid similar confusion. The file paths are kept unchanged so far to avoid breaking other PRs.
