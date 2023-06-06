@@ -1,41 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-panel-profiles: 1.0.13 -> 1.0.14
-Date: Tue, 06 Jun 2023 05:25:20 +0000
-Message-ID: <236207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-panel-profiles: 1.0.13 -> 1.0.14
+Date: Tue, 06 Jun 2023 05:25:21 +0000
+Message-ID: <236207.patch.181398d1de64@nixpkgs.nixlore.dev>
+In-Reply-To: <236207@nixpkgs.nixlore.dev>
+References: <236207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236207/commits/181398d1de64d8b77005996158337426493254f4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-https://github.com/xfce-mirror/xfce4-panel-profiles/compare/xfce4-panel-profiles-1.0.13...xfce4-panel-profiles-1.0.14
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/apps/xfce4-panel-profiles/-/compare/xfce4-panel-profiles-1.0.13...xfce4-panel-profiles-1.0.14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236207
-base-commit: 22467e240f390f029d6c745ce031f0ffbdc40916
+ .../xfce/applications/xfce4-panel-profiles/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix b/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+index bb8ff12c3137..f4a2a4ef0d44 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+@@ -2,14 +2,14 @@
+  gtk3, libxfce4ui, libxfce4util, pango, harfbuzz, gdk-pixbuf, atk }:
+ 
+ let
+-  pythonEnv = python3.withPackages(ps: [ ps.pygobject3 ]);
++  pythonEnv = python3.withPackages(ps: [ ps.pygobject3 ps.psutil ]);
+   makeTypelibPath = lib.makeSearchPathOutput "lib/girepository-1.0" "lib/girepository-1.0";
+ in mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-panel-profiles";
+-  version = "1.0.13";
++  version = "1.0.14";
+ 
+-  sha256 = "sha256-B3Q5d3KBN5m8wY82CIbIugJC8nNS+OcgKchn+TGrDhc=";
++  sha256 = "sha256-mGA70t2U4mqEbcrj/DDsPl++EKWyZ8YXzKzzVOrH5h8=";
+ 
+   nativeBuildInputs = [ intltool gettext ];
+   propagatedBuildInputs = [ pythonEnv ];
