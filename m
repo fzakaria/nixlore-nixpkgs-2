@@ -1,131 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/netbox: make systemd units more consistent with upstream
-Date: Tue, 06 Jun 2023 12:57:51 +0000
-Message-ID: <236279.patch.a46c5ee816eb@nixpkgs.nixlore.dev>
-In-Reply-To: <236279@nixpkgs.nixlore.dev>
-References: <236279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: fix dynamic loader
+Date: Tue, 06 Jun 2023 13:07:40 +0000
+Message-ID: <236258.merged.1686056860@nixpkgs.nixlore.dev>
+In-Reply-To: <236258@nixpkgs.nixlore.dev>
+References: <236258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236279/commits/a46c5ee816eb042b299ac9ca1c765c48a54d7424
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236258
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/netbox.nix | 42 +++++++++++++++-------
- 1 file changed, 29 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 0ecb20e8c2c0..e2ef350ba4e5 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, buildEnv, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -261,6 +261,7 @@ in {
-         StateDirectory = "netbox";
-         StateDirectoryMode = "0750";
-         Restart = "on-failure";
-+        RestartSec = 30;
-       };
-     in {
-       netbox-migration = {
-@@ -276,13 +277,18 @@ in {
-           ExecStart = ''
-             ${pkg}/bin/netbox migrate
-           '';
-+          PrivateTmp = true;
-         };
-       };
- 
-       netbox = {
-         description = "NetBox WSGI Service";
-+        documentation = [ "https://docs.netbox.dev/" ];
-+
-         wantedBy = [ "netbox.target" ];
--        after = [ "netbox-migration.service" ];
-+
-+        after = [ "network-online.target" "netbox-migration.service" ];
-+        wants = [ "network-online.target" ];
- 
-         preStart = ''
-           ${pkg}/bin/netbox trace_paths --no-input
-@@ -290,9 +296,7 @@ in {
-           ${pkg}/bin/netbox remove_stale_contenttypes --no-input
-         '';
- 
--        environment = {
--          PYTHONPATH = pkg.pythonPath;
--        };
-+        environment.PYTHONPATH = pkg.pythonPath;
- 
-         serviceConfig = defaultServiceConfig // {
-           ExecStart = ''
-@@ -300,32 +304,37 @@ in {
-               --bind ${cfg.listenAddress}:${toString cfg.port} \
-               --pythonpath ${pkg}/opt/netbox/netbox
-           '';
-+          PrivateTmp = true;
-         };
-       };
- 
-       netbox-rq = {
-         description = "NetBox Request Queue Worker";
-+        documentation = [ "https://docs.netbox.dev/" ];
-+
-         wantedBy = [ "netbox.target" ];
-         after = [ "netbox.service" ];
- 
--        environment = {
--          PYTHONPATH = pkg.pythonPath;
--        };
-+        environment.PYTHONPATH = pkg.pythonPath;
- 
-         serviceConfig = defaultServiceConfig // {
-           ExecStart = ''
-             ${pkg}/bin/netbox rqworker high default low
-           '';
-+          PrivateTmp = true;
-         };
-       };
- 
-       netbox-housekeeping = {
-         description = "NetBox housekeeping job";
--        after = [ "netbox.service" ];
-+        documentation = [ "https://docs.netbox.dev/" ];
- 
--        environment = {
--          PYTHONPATH = pkg.pythonPath;
--        };
-+        wantedBy = [ "multi-user.target" ];
-+
-+        after = [ "network-online.target" ];
-+        wants = [ "network-online.target" ];
-+
-+        environment.PYTHONPATH = pkg.pythonPath;
- 
-         serviceConfig = defaultServiceConfig // {
-           Type = "oneshot";
-@@ -338,10 +347,17 @@ in {
- 
-     systemd.timers.netbox-housekeeping = {
-       description = "Run NetBox housekeeping job";
--      wantedBy = [ "timers.target" ];
-+      documentation = [ "https://docs.netbox.dev/" ];
-+
-+      wantedBy = [ "multi-user.target" ];
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
- 
-       timerConfig = {
-         OnCalendar = "daily";
-+        AccuracySec = "1h";
-+        Persistent = true;
-       };
-     };
- 
+Merged into master as e0e32fbaf5f75cddfe8c3091d8b0c5acef323a2c.
