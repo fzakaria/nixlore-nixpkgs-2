@@ -1,36 +1,62 @@
 From: "Andres Navarro" <git@andresnav.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] maintainers: add andresnav
-Date: Tue, 06 Jun 2023 21:17:39 +0000
-Message-ID: <236361.patch.d1c9b778de55@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] openbugs: init at 3.2.3
+Date: Tue, 06 Jun 2023 21:17:40 +0000
+Message-ID: <236361.patch.3406dd8fc36d@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/d1c9b778de550e3a9cd8bc4aa00cac8c87dd7d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/3406dd8fc36dfe3d17be161afce9185d6164cf90
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59b3572a6715770ef28206dbee0e26cc4b4c322b)
+(cherry picked from commit cfbff1faffc96af3dc4223fa12f6f4da6077decc)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../machine-learning/openbugs/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/science/machine-learning/openbugs/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 29387d37b1a9..491a800f7c0d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -931,6 +931,12 @@
-     githubId = 123550;
-     name = "André Silva";
-   };
-+  andresnav = {
-+    email = "nix@andresnav.com";
-+    github = "andres-nav";
-+    githubId = 118762770;
-+    name = "Andres Navarro";
+diff --git a/pkgs/applications/science/machine-learning/openbugs/default.nix b/pkgs/applications/science/machine-learning/openbugs/default.nix
+new file mode 100644
+index 000000000000..8d49534a11f8
+--- /dev/null
++++ b/pkgs/applications/science/machine-learning/openbugs/default.nix
+@@ -0,0 +1,22 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "OpenBUGS";
++  version = "3.2.3";
++
++  src = fetchurl {
++    url = "https://www.mrc-bsu.cam.ac.uk/wp-content/uploads/2018/04/${pname}-${version}.tar.gz";
++    sha256 = "sha256-oonE2gxKw3H4ATImyF69Cp4d7F3puFiVDkhUy4FLTtg=";
 +  };
-   andrestylianos = {
-     email = "andre.stylianos@gmail.com";
-     github = "andrestylianos";
++
++  meta = with lib; {
++    description = "Open source program for Bayesian modelling based on MCMC";
++    homepage = "https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/";
++    maintainers = with maintainers; [ andresnav ];
++    license = licenses.gpl3Only;
++    platforms = [ "i686-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff8c8ce5fc8e..41ecd2d329fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1665,6 +1665,8 @@ with pkgs;
+ 
+   ocs-url = libsForQt5.callPackage ../tools/misc/ocs-url { };
+ 
++  openbugs = pkgsi686Linux.callPackage ../applications/science/machine-learning/openbugs { };
++
+   paperview = callPackage ../tools/X11/paperview { };
+ 
+   pferd = callPackage ../tools/misc/pferd { };
