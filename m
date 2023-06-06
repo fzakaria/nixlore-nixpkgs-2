@@ -1,40 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [23.05] Backport Discord Vencord integration
-Date: Tue, 06 Jun 2023 08:57:04 +0000
-Message-ID: <236237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vencord-web-extension: init at 1.1.6
+Date: Tue, 06 Jun 2023 08:57:05 +0000
+Message-ID: <236237.patch.3300946810a8@nixpkgs.nixlore.dev>
+In-Reply-To: <236237@nixpkgs.nixlore.dev>
+References: <236237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236237/commits/3300946810a84e123f50688fd57f9b8bc451b41b
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports #229173, #234892 and #238455
+vencord-web-extension was previously a part of webcord (to build
+webcord-vencord). As we want to use this for Discord as well, move it to
+a top-level package.
 
-There are no breaking changes. These PRs can be useful for Discord users.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 14a00b2d20fa78f10f4d72df336454c8cd18ef21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236237
-base-commit: ff76e6a1d35df81c20a1629940db1cd5a764e51d
+ .../webcord/webcord-vencord/default.nix       |    4 +-
+ .../vencord-web-extension/default.nix         |   60 -
+ .../vencord-web-extension/package-lock.json   | 4983 -----------------
+ .../vencord-web-extension/replace-git.patch   |   26 -
+ pkgs/misc/vencord-web-extension/default.nix   |   60 +
+ .../vencord-web-extension/package-lock.json   | 4983 +++++++++++++++++
+ .../vencord-web-extension/replace-git.patch   |   26 +
+ pkgs/top-level/all-packages.nix               |    2 +
+ 8 files changed, 5073 insertions(+), 5071 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/default.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/package-lock.json
+ delete mode 100644 pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/replace-git.patch
+ create mode 100644 pkgs/misc/vencord-web-extension/default.nix
+ create mode 100644 pkgs/misc/vencord-web-extension/package-lock.json
+ create mode 100644 pkgs/misc/vencord-web-extension/replace-git.patch
+
+[nixlore: this patch is 448218 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/package-lock.json b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/package-lock.json
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/replace-git.patch b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/replace-git.patch
+diff --git a/pkgs/misc/vencord-web-extension/default.nix b/pkgs/misc/vencord-web-extension/default.nix
+diff --git a/pkgs/misc/vencord-web-extension/package-lock.json b/pkgs/misc/vencord-web-extension/package-lock.json
+diff --git a/pkgs/misc/vencord-web-extension/replace-git.patch b/pkgs/misc/vencord-web-extension/replace-git.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3300946810a84e123f50688fd57f9b8bc451b41b.patch
