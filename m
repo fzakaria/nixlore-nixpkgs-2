@@ -1,40 +1,44 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ppsspp-{sdl,sdl-wayland,qt}: Install desktop icons
-Date: Tue, 06 Jun 2023 21:17:44 +0000
-Message-ID: <236361.patch.ad665ad345b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python311Packages.opentracing: disable
+Date: Tue, 06 Jun 2023 21:17:45 +0000
+Message-ID: <236361.patch.ea94a9a03f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/ad665ad345b9b4ae78213c2f100b69d95bf5ddf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/ea94a9a03f4ea5e9058edf2fe6259c7f6e76cb5a
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef7ced6fd6d4fc6315c9ef32f71b11af136aaf51)
----
- pkgs/applications/emulators/ppsspp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The upstream project has been archived.
 
-diff --git a/pkgs/applications/emulators/ppsspp/default.nix b/pkgs/applications/emulators/ppsspp/default.nix
-index d72d0f433e9f..656c57f0a17e 100644
---- a/pkgs/applications/emulators/ppsspp/default.nix
-+++ b/pkgs/applications/emulators/ppsspp/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-       runHook preInstall
+(cherry picked from commit 1b2c716b6801654686a5e86efce70eb4eae46ba1)
+---
+ pkgs/development/python-modules/opentracing/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
+index f21bf4aa7825..706c47714afe 100644
+--- a/pkgs/development/python-modules/opentracing/default.nix
++++ b/pkgs/development/python-modules/opentracing/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonAtLeast
+ , isPy27
+ , futures ? null
+ , gevent
+@@ -15,6 +16,10 @@ buildPythonPackage rec {
+   version = "2.4.0";
+   format = "setuptools";
  
--      mkdir -p $out/share/{applications,ppsspp}
-+      mkdir -p $out/share/{applications,ppsspp,icons}
-     '' + (if enableQt then ''
-       install -Dm555 PPSSPPQt $out/bin/ppsspp
-       wrapProgram $out/bin/ppsspp \
-@@ -110,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
-         --prefix LD_LIBRARY_PATH : ${vulkanPath} \
-     '' + "\n" + ''
-       mv assets $out/share/ppsspp
-+      mv ../icons/hicolor $out/share/icons
- 
-       runHook postInstall
-     '';
++  # incompatible with asyncio changes in 3.11 and deprecated
++  # https://github.com/opentracing/specification/issues/163
++  disabled = pythonAtLeast "3.11";
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "a173117e6ef580d55874734d1fa7ecb6f3655160b8b8974a2a1e98e5ec9c840d";
