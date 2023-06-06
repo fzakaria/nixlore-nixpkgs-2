@@ -1,58 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ispike: unpin boost16x
-Date: Tue, 06 Jun 2023 10:07:36 +0000
-Message-ID: <236247.patch.84b084b884a8@nixpkgs.nixlore.dev>
-In-Reply-To: <236247@nixpkgs.nixlore.dev>
-References: <236247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dae: 0.1.10 -> 0.1.10.p1
+Date: Tue, 06 Jun 2023 10:10:31 +0000
+Message-ID: <236248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236247/commits/84b084b884a880abd4fe6b9556cb192e05ff478f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236248
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/robotics/ispike/default.nix           | 6 +++++-
- pkgs/top-level/all-packages.nix                             | 4 +---
- 2 files changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/science/robotics/ispike/default.nix b/pkgs/development/libraries/science/robotics/ispike/default.nix
-index b3eed2e326e6..28a38b7056dd 100644
---- a/pkgs/development/libraries/science/robotics/ispike/default.nix
-+++ b/pkgs/development/libraries/science/robotics/ispike/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0khrxp43bi5kisr8j4lp9fl4r5marzf7b4inys62ac108sfb28lp";
-   };
- 
-+  postPatch = ''
-+    sed -i "1i #include <map>" include/iSpike/YarpConnection.hpp
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ boost ];
- 
-@@ -16,7 +20,7 @@ stdenv.mkDerivation rec {
-     description = "Spiking neural interface between iCub and a spiking neural simulator";
-     homepage = "https://sourceforge.net/projects/ispike/";
-     license = lib.licenses.lgpl3;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.nico202 ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb09ae7e5de9..8a41d7ec2193 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8894,9 +8894,7 @@ with pkgs;
-   isl_0_20 = callPackage ../development/libraries/isl/0.20.0.nix { };
-   isl_0_24 = callPackage ../development/libraries/isl/0.24.0.nix { };
- 
--  ispike = callPackage ../development/libraries/science/robotics/ispike {
--    boost = boost16x;
--  };
-+  ispike = callPackage ../development/libraries/science/robotics/ispike { };
- 
-   isrcsubmit = callPackage ../tools/audio/isrcsubmit { stdenv = gcc10StdenvCompat; };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236248
+base-commit: 945982a4a97c672f98c198c2654e6dab04cc75ec
