@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.84.1 -> 1.85.1
-Date: Tue, 06 Jun 2023 17:28:25 +0000
-Message-ID: <236288.c1579179996@nixpkgs.nixlore.dev>
-In-Reply-To: <236288@nixpkgs.nixlore.dev>
-References: <236288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: 0.8.4 -> 0.8.6
+Date: Tue, 06 Jun 2023 17:34:18 +0000
+Message-ID: <236221.c1579187116@nixpkgs.nixlore.dev>
+In-Reply-To: <236221@nixpkgs.nixlore.dev>
+References: <236221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236288#issuecomment-1579179996
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236221#issuecomment-1579187116
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fails in ofborg on aarch64-linux, but I can not reproduce this on my local aarch64-linux machine.
+Result of `nixpkgs-review pr 236221` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- martin
