@@ -1,39 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.libsixel: fix build on darwin
-Date: Tue, 06 Jun 2023 21:18:08 +0000
-Message-ID: <236361.patch.bf0b59d28a24@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] ocamlPackages.ocamlfuse: 2.7.1_cvs7 -> 2.7.1_cvs8
+Date: Tue, 06 Jun 2023 21:18:09 +0000
+Message-ID: <236361.patch.e0fcf8d4734f@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/bf0b59d28a24cd971d59ba63f95b92acb9565e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/e0fcf8d4734f6440814513d2f4fac71fe41b27af
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21a36d6727c6a5f2921e8265252edc5c20d472f3)
----
- pkgs/development/python-modules/libsixel/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/astrada/ocamlfuse/compare/v2.7.1_cvs7...v2.7.1_cvs8
 
-diff --git a/pkgs/development/python-modules/libsixel/default.nix b/pkgs/development/python-modules/libsixel/default.nix
-index 7760bb867479..c061b51ab849 100644
---- a/pkgs/development/python-modules/libsixel/default.nix
-+++ b/pkgs/development/python-modules/libsixel/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , lib
-+, stdenv
- , libsixel
- }:
+Changelog: https://github.com/astrada/ocamlfuse/releases/tag/v2.7.1_cvs8
+(cherry picked from commit c74e6fa66fc7cef5752e1cb9f4815f61bcb6be52)
+---
+ pkgs/development/ocaml-modules/ocamlfuse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+index 1efcbf382dbf..27e16c6ad0fc 100644
+--- a/pkgs/development/ocaml-modules/ocamlfuse/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+@@ -2,13 +2,13 @@
  
-@@ -13,7 +14,7 @@ buildPythonPackage rec {
-   prePatch = ''
-     substituteInPlace libsixel/__init__.py --replace \
-       'from ctypes.util import find_library' \
--      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel.so"'
-+      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel${stdenv.hostPlatform.extensions.sharedLibrary}"'
-   '';
+ buildDunePackage rec {
+   pname = "ocamlfuse";
+-  version = "2.7.1_cvs7";
++  version = "2.7.1_cvs8";
  
-   # no tests
+   src = fetchFromGitHub {
+     owner = "astrada";
+     repo = "ocamlfuse";
+     rev = "v${version}";
+-    sha256 = "6nmPXZx38hBGlg+gV9nnlRpPfeSAqDj4zBPcjUNvTRo=";
++    hash = "sha256-Cm9mdYzpKnYoNyAJvjJkiDBP/O4n1JiTkhXQO3w7+hA=";
+   };
+ 
+   nativeBuildInputs = [ camlidl ];
