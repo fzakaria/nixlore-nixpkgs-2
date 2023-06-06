@@ -1,20 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] PlistCpp: unpin boost172
-Date: Tue, 06 Jun 2023 22:14:44 +0000
-Message-ID: <236314.c1579526279@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jun 2023 22:15:07 +0000
+Message-ID: <236314.merged.1686089707@nixpkgs.nixlore.dev>
 In-Reply-To: <236314@nixpkgs.nixlore.dev>
 References: <236314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236314#issuecomment-1579526279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236314
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236314` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- PlistCpp
-- xib2nib
+Merged into master as af21c31b2a1ec5d361ed8050edd0303c31306397.
