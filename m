@@ -1,42 +1,36 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] libb64: Fix i686-linux build failure
-Date: Tue, 06 Jun 2023 21:17:14 +0000
-Message-ID: <236361.patch.058e009d6956@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.fenics: fixed tests for FIAT
+Date: Tue, 06 Jun 2023 21:17:15 +0000
+Message-ID: <236361.patch.cc293490696f@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/058e009d6956896d335cf62c43adc8950c9aa0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/cc293490696f2978fd8192a295a9d543ad88b7cf
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/221506062
-(cherry picked from commit 015722217e0cdf61410170c116554fabdbfc9215)
+(cherry picked from commit 3579ce8c72be41faf0dff2282d8274d3c1143eb2)
 ---
- pkgs/development/libraries/libb64/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/fenics/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/libb64/default.nix b/pkgs/development/libraries/libb64/default.nix
-index 88bc059892cf..38f16fa5bb1f 100644
---- a/pkgs/development/libraries/libb64/default.nix
-+++ b/pkgs/development/libraries/libb64/default.nix
-@@ -19,6 +19,17 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/libb64/libb64/commit/4fe47c052e9123da8f751545deb48be08c3411f6.patch";
-       sha256 = "18b3np3gpyzimqmk6001riqv5n70wfbclky6zzsrvj5zl1dj4ljf";
-     })
-+    # Fix i686-linux build failure.
-+    (fetchpatch {
-+      name = "elif.patch";
-+      url = "https://github.com/libb64/libb64/commit/819e43c8b34261ea3ee694bdc27865a033966083.patch";
-+      hash = "sha256-r2jI6Q3rWDtArLlkAuyy7vcjsuRvX+2fBd5yk8XOMcc";
-+    })
-+    (fetchpatch {
-+      name = "size_t.patch";
-+      url = "https://github.com/libb64/libb64/commit/b5edeafc89853c48fa41a4c16393a1fdc8638ab6.patch";
-+      hash = "sha256-+bqfOOlT/t0FLQEMHuxW1BxJcx9rk0yYM3wD43mcymo";
-+    })
-   ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) (fetchpatch {
-     name = "0001-example-Do-not-run-the-tests.patch";
-     url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-support/libb64/libb64/0001-example-Do-not-run-the-tests.patch?id=484e0de1e4ee107f21ae2a5c5f976ed987978baf";
+diff --git a/pkgs/development/python-modules/fenics/default.nix b/pkgs/development/python-modules/fenics/default.nix
+index 277d28997e6e..edb726a0997e 100644
+--- a/pkgs/development/python-modules/fenics/default.nix
++++ b/pkgs/development/python-modules/fenics/default.nix
+@@ -73,6 +73,12 @@ let
+       rm test/unit/test_quadrature.py
+       rm test/unit/test_reference_element.py
+       rm test/unit/test_fiat.py
++
++      # Fix `np.float` deprecation in Numpy 1.20
++      grep -lr 'np.float(' test/ | while read -r fn; do
++        substituteInPlace "$fn" \
++          --replace "np.float(" "np.float64("
++      done
+     '';
+     checkPhase = ''
+       runHook preCheck
