@@ -1,59 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] python310Packages.immutables: remove mypy linter
-Date: Tue, 06 Jun 2023 11:53:14 +0000
-Message-ID: <236265.patch.c4719492f412@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] python310Packages.nptyping: remove mypy linter
+Date: Tue, 06 Jun 2023 11:53:15 +0000
+Message-ID: <236265.patch.339fb98f6276@nixpkgs.nixlore.dev>
 In-Reply-To: <236265@nixpkgs.nixlore.dev>
 References: <236265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/c4719492f4124f8b0bc4d03179e9327e9a2a43b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/339fb98f627685239bc5b9443ebd49d7f8b1cdba
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/immutables/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nptyping/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/immutables/default.nix b/pkgs/development/python-modules/immutables/default.nix
-index a490d7ac8ce5..02f89f237b74 100644
---- a/pkgs/development/python-modules/immutables/default.nix
-+++ b/pkgs/development/python-modules/immutables/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/nptyping/default.nix b/pkgs/development/python-modules/nptyping/default.nix
+index c449c8b0ec17..ac823c2e45ad 100644
+--- a/pkgs/development/python-modules/nptyping/default.nix
++++ b/pkgs/development/python-modules/nptyping/default.nix
+@@ -5,7 +5,6 @@
  , pytestCheckHook
- , pythonOlder
+ , beartype
+ , invoke
 -, mypy
- , typing-extensions
- }:
- 
-@@ -21,12 +20,15 @@ buildPythonPackage rec {
-     hash = "sha256-yW+pmAryBp6bvjolN91ACDkk5zxvKfu4nRLQSy71kqs=";
-   };
- 
-+  postPatch = ''
-+    rm tests/conftest.py
-+  '';
-+
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-     typing-extensions
-   ];
- 
-   nativeCheckInputs = [
+ , numpy
+ , pandas
+ , feedparser
+@@ -34,7 +33,6 @@ buildPythonPackage rec {
+     beartype
+     feedparser
+     invoke
 -    mypy
+     pandas
      pytestCheckHook
-   ];
- 
-@@ -35,6 +37,11 @@ buildPythonPackage rec {
-     "testMypyImmu"
-   ];
- 
-+  disabledTestPaths = [
-+    # avoid dependency on mypy
-+    "tests/test_mypy.py"
-+  ];
-+
-   pythonImportsCheck = [
-     "immutables"
-   ];
+     typeguard
