@@ -1,134 +1,142 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] libqtdbusmock: init at unstable-2017-03-16
-Date: Tue, 06 Jun 2023 13:14:01 +0000
-Message-ID: <236282.patch.45a995e16125@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] lomiri.lomiri-api: init at 0.2.0
+Date: Tue, 06 Jun 2023 13:14:02 +0000
+Message-ID: <236282.patch.cd3383596b28@nixpkgs.nixlore.dev>
 In-Reply-To: <236282@nixpkgs.nixlore.dev>
 References: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/45a995e1612588b0a7f7341a2d43484cef4f3545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/cd3383596b2837ea168f7daf83f407b77e12aef3
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libqtdbusmock/default.nix       | 93 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/libraries/libqtdbusmock/default.nix
+ pkgs/desktops/lomiri/default.nix              |   1 +
+ .../lomiri/development/lomiri-api/default.nix | 104 ++++++++++++++++++
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/development/lomiri-api/default.nix
 
-diff --git a/pkgs/development/libraries/libqtdbusmock/default.nix b/pkgs/development/libraries/libqtdbusmock/default.nix
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index bfeed045f9bd..efee2d982629 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -9,6 +9,7 @@ let
+   in {
+     #### Development tools / libraries
+     cmake-extras = callPackage ./development/cmake-extras { };
++    lomiri-api = callPackage ./development/lomiri-api { };
+   };
+ in
+   lib.makeScope libsForQt5.newScope packages
+diff --git a/pkgs/desktops/lomiri/development/lomiri-api/default.nix b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
 new file mode 100644
-index 000000000000..491b8583fc93
+index 000000000000..4a7392de4065
 --- /dev/null
-+++ b/pkgs/development/libraries/libqtdbusmock/default.nix
-@@ -0,0 +1,93 @@
++++ b/pkgs/desktops/lomiri/development/lomiri-api/default.nix
+@@ -0,0 +1,104 @@
 +{ stdenv
 +, lib
-+, fetchbzr
++, fetchFromGitLab
++, makeFontsConf
 +, testers
 +, cmake
 +, cmake-extras
 +, dbus
-+, dbus-test-runner
++, doxygen
++, glib
++, graphviz
 +, gtest
 +, libqtdbustest
-+, networkmanager
 +, pkg-config
-+, procps
 +, python3
 +, qtbase
++, qtdeclarative
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libqtdbusmock";
-+  version = "unstable-2017-03-16";
++  pname = "lomiri-api";
++  version = "0.2.0";
 +
-+  src = fetchbzr {
-+    url = "lp:libqtdbusmock";
-+    rev = "49";
-+    sha256 = "sha256-q3jL8yGLgcNxXHPh9M9cTVtUvonrBUPNxuPJIvu7Q/s=";
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/core/lomiri-api";
++    rev = finalAttrs.version;
++    hash = "sha256-84iM4N6vEn6nmZMTBsUOCtR0WkYfoowsJhhIlQoaq1c=";
 +  };
 +
-+  postPatch = ''
-+    # Look for the new(?) name
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'NetworkManager' 'libnm'
++  outputs = [ "out" "dev" "doc" ];
 +
-+    # Workaround for "error: expected unqualified-id before 'public'" on "**signals"
-+    sed -i -e '/add_definitions/a -DQT_NO_KEYWORDS' CMakeLists.txt
-+  '' + lib.optionalString (!finalAttrs.doCheck) ''
-+    # Don't build tests when we're not running them
-+    sed -i -e '/add_subdirectory(tests)/d' CMakeLists.txt
++  postPatch = ''
++    patchShebangs $(find test -name '*.py')
++
++    substituteInPlace data/*.pc.in \
++      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "\''${prefix}/lib"
++
++    # Variable is queried via pkg-config by reverse dependencies
++    # TODO This is likely not supposed to be the regular Qt QML import prefix
++    # but otherwise i.e. lomiri-notifications cannot be found in lomiri
++    substituteInPlace CMakeLists.txt \
++      --replace 'SHELL_PLUGINDIR ''${CMAKE_INSTALL_LIBDIR}/lomiri/qml' 'SHELL_PLUGINDIR ${qtbase.qtQmlPrefix}'
 +  '';
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    cmake
++    doxygen
++    graphviz
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
 +    cmake-extras
++    glib
++    gtest
 +    libqtdbustest
-+    networkmanager
 +    qtbase
++    qtdeclarative
 +  ];
 +
 +  nativeCheckInputs = [
 +    dbus
-+    dbus-test-runner
-+    procps
-+    (python3.withPackages (ps: with ps; [
-+      python-dbusmock
-+    ]))
-+  ];
-+
-+  checkInputs = [
-+    gtest
++    python3
 +  ];
 +
 +  dontWrapQtApps = true;
 +
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
 +
-+  enableParallelChecking = false;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    dbus-test-runner -t make -p test -p "''${enableParallelChecking:+-j $NIX_BUILD_CORES}"
-+
-+    runHook postCheck
++  preBuild = ''
++    # Makes fontconfig produce less noise in logs
++    export HOME=$TMPDIR
 +  '';
 +
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  preCheck = ''
++    # needs minimal plugin and QtTest QML
++    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
++    export QML2_IMPORT_PATH=${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}
++  '';
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
 +
 +  meta = with lib; {
-+    description = "Library for mocking DBus interactions using Qt";
-+    homepage = "https://launchpad.net/libqtdbusmock";
-+    license = licenses.lgpl3Only;
-+    platforms = platforms.unix;
++    description = "Lomiri API Library for integrating with the Lomiri shell";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-api";
++    license = with licenses; [ lgpl3Only gpl3Only ];
 +    maintainers = teams.lomiri.members;
++    platforms = platforms.linux;
 +    pkgConfigModules = [
-+      "libqtdbusmock-1"
++      "liblomiri-api"
++      "lomiri-shell-api"
++      "lomiri-shell-application"
++      "lomiri-shell-launcher"
++      "lomiri-shell-notifications"
 +    ];
 +  };
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d073c025bbfd..6c3db48b0703 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22241,6 +22241,10 @@ with pkgs;
- 
-   libplist = callPackage ../development/libraries/libplist { };
- 
-+  libqtdbusmock = libsForQt5.callPackage ../development/libraries/libqtdbusmock {
-+    inherit (lomiri) cmake-extras;
-+  };
-+
-   libqtdbustest = libsForQt5.callPackage ../development/libraries/libqtdbustest {
-     inherit (lomiri) cmake-extras;
-   };
