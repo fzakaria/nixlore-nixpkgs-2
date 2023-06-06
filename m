@@ -1,27 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer8: 8.2.0 -> 8.2.1, refactor
-Date: Tue, 06 Jun 2023 16:54:36 +0000
-Message-ID: <231195.rc1219998475@nixpkgs.nixlore.dev>
-In-Reply-To: <231195.rc1190579035@nixpkgs.nixlore.dev>
-References: <231195@nixpkgs.nixlore.dev> <231195.rc1190579035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] abseil-cpp_202301: init at 20230125.3
+Date: Tue, 06 Jun 2023 17:14:32 +0000
+Message-ID: <231286.c1579157503@nixpkgs.nixlore.dev>
+In-Reply-To: <231286@nixpkgs.nixlore.dev>
+References: <231286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231195#discussion_r1219998475
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231286#issuecomment-1579157503
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cisco-packet-tracer/8.nix b/pkgs/applications/networking/cisco-packet-tracer/8.nix
-> @@ -21,106 +22,96 @@
-> [...]
-> -        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
-> -
-> -      # Keep source archive cached, to avoid re-downloading
-> -      ln -s $src $out/usr/share/
-> -    '';
-> +  hashes = {
-> +    "8.2.0" = "1b19885d59f6130ee55414fb02e211a1773460689db38bfd1ac7f0d45117ed16";
-> +    "8.2.1" = "1fh79r4fnh9gjxjh39gcp4j7npgs5hh3qhrhx74x8x546an3i0s2";
+I've tracked all usages of the default version and pinned them back to avoid the huge rebuild.
 
-Actually is to help people that download it outside of netacad because uni issues. The class might use a specific CPT version.
+Should we create an issue to unpin them, or should we continue in this PR?
+I'll check if some of the pins are easy to remove, but I had quite a lot of issues that seemed unrelated to the change. For example redpanda fails on
+> Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR)
+
+which doesn't really seem related
