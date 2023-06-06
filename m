@@ -1,37 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.11.31 -> 1.11.32
-Date: Tue, 06 Jun 2023 17:17:06 +0000
-Message-ID: <236312.patch.1ce26e10dbaa@nixpkgs.nixlore.dev>
-In-Reply-To: <236312@nixpkgs.nixlore.dev>
-References: <236312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nova-filters: refactor
+Date: Tue, 06 Jun 2023 17:21:10 +0000
+Message-ID: <236300.merged.1686072070@nixpkgs.nixlore.dev>
+In-Reply-To: <236300@nixpkgs.nixlore.dev>
+References: <236300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236312/commits/1ce26e10dbaa3407e583ef1d8482b439281e7537
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236300
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 0cb0dfb5993b..689888e3c9f2 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.31";
-+  "version" = "1.11.32";
-   "hashes" = {
--    "desktopSrcHash" = "urCMClvyJx6e0UXDAcZysZvw3Qb6cnPjiy/aR4Uqtzs=";
--    "desktopYarnHash" = "1yrdg7fn533qg6wzg99s2si68nlzgvp9wiyallq0s2b665bznqxj";
--    "webSrcHash" = "eVZ3SaUqM2YQehQNIS5kVQ98HrNwovYsZwHCndCcFa4=";
--    "webYarnHash" = "0xzwvhpvxzslvcybyn3si91fyi6a7xnrgib5dj6v5lcha1xd32w7";
-+    "desktopSrcHash" = "eUxqai6DZ18D67dGZQNxly6/wP0lEdkxR4H9oWUr8lI=";
-+    "desktopYarnHash" = "09qcp69jgl5dcwhpvwcx8q60m2xr1paq0dih8a3zyjydrq9kggda";
-+    "webSrcHash" = "JyYC7VmnXZ2w3uXgCFv6iVSZBkPHl243+fCsymgqwzk=";
-+    "webYarnHash" = "037airq21dvr6rbsc94xmdcd30yvqc5ffz4sz2avfky6g1y84nq7";
-   };
- }
+Merged into master as c651ca23fd425765b28990478b0d1fe93692fde3.
