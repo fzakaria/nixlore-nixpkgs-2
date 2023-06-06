@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 47 -> 48
-Date: Tue, 06 Jun 2023 09:33:17 +0000
-Message-ID: <236242.c1578291983@nixpkgs.nixlore.dev>
-In-Reply-To: <236242@nixpkgs.nixlore.dev>
-References: <236242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 17.0.2 -> 17.0.3
+Date: Tue, 06 Jun 2023 09:37:52 +0000
+Message-ID: <236234.merged.1686044272@nixpkgs.nixlore.dev>
+In-Reply-To: <236234@nixpkgs.nixlore.dev>
+References: <236234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236242#issuecomment-1578291983
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236234
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.unifi
-- python310Packages.aiounifi
-- python310Packages.aiounifi.dist
-- python311Packages.aiounifi
-- python311Packages.aiounifi.dist
+Merged into master as e8ba6dc805601e717a2744c15131082d7e36b553.
