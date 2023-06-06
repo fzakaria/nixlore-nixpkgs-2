@@ -1,17 +1,20 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: clean up usages of `cp -n`
-Date: Tue, 06 Jun 2023 01:13:25 +0000
-Message-ID: <236109.c1577752432@nixpkgs.nixlore.dev>
-In-Reply-To: <236109@nixpkgs.nixlore.dev>
-References: <236109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] streamdeck-ui: add qt5.qtwayland on linux as dependency
+Date: Tue, 06 Jun 2023 01:20:28 +0000
+Message-ID: <236180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109#issuecomment-1577752432
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236180
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yep, so it looks like it was building before the workaround: https://hydra.nixos.org/build/197920823, but it takes a crazy amount of time, so it timed out a lot.
+Bot-based backport to `release-23.05`, triggered by a label in #226525.
 
-I think we can just revert the workaround and mark it to build under `big-parallel`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236180
+base-commit: 3c2ece52424573c7f236ebeb1d4635e9a17108d7
