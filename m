@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecs-agent: 1.71.1 -> 1.71.2
-Date: Tue, 06 Jun 2023 11:28:47 +0000
-Message-ID: <236260.patch.38deb5dceacf@nixpkgs.nixlore.dev>
-In-Reply-To: <236260@nixpkgs.nixlore.dev>
-References: <236260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: fix dynamic loader
+Date: Tue, 06 Jun 2023 11:31:48 +0000
+Message-ID: <236258.rc1219466577@nixpkgs.nixlore.dev>
+In-Reply-To: <236258.rc1219460134@nixpkgs.nixlore.dev>
+References: <236258@nixpkgs.nixlore.dev> <236258.rc1219460134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236260/commits/38deb5dceacfbe1355e0e7262712c3164b0b7210
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236258#discussion_r1219466577
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/ecs-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
+> @@ -46,7 +46,7 @@ buildGoModule rec {
+>  
+>    installPhase = ''
+>      make install
+> -
+> +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/browserpass
 
-diff --git a/pkgs/applications/virtualization/ecs-agent/default.nix b/pkgs/applications/virtualization/ecs-agent/default.nix
-index f6717ddb576b..edb2101235cf 100644
---- a/pkgs/applications/virtualization/ecs-agent/default.nix
-+++ b/pkgs/applications/virtualization/ecs-agent/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "amazon-ecs-agent";
--  version = "1.71.1";
-+  version = "1.71.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aws";
-     repo = pname;
--    hash = "sha256-v3sICXijHStJDPYJq0VHd3CY1G1dlPwSdyPzpEHpc90=";
-+    hash = "sha256-RCLBQgqbpNVqKiXP/gKP1iOn23A/poFUjFH8KxYbPCc=";
-   };
- 
-   vendorHash = null;
+works indeed
