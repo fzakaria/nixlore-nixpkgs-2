@@ -1,15 +1,35 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge pull request #234682 from NixOS/backport-234074-to-release-23.05
-Date: Tue, 06 Jun 2023 21:17:57 +0000
-Message-ID: <236361.patch.d5ecf1448555@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nextcloud26: 26.0.1 -> 26.0.2
+Date: Tue, 06 Jun 2023 21:17:58 +0000
+Message-ID: <236361.patch.72a91b65a0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/d5ecf1448555ea6cd433c218845c45a140897cfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/72a91b65a0d2f1d6a4e67005266d5265f239aa38
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d5ecf1448555ea6cd433c218845c45a140897cfc is a merge and has no patch of its own.]
+https://nextcloud.com/changelog/#26-0-2
+(cherry picked from commit 2ede3cb62147cc3a6b46d143187610a8eab59dcb)
+---
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 7c22008e8dbc..44b1083400f5 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -57,8 +57,8 @@ in {
+   };
+ 
+   nextcloud26 = generic {
+-    version = "26.0.1";
+-    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
++    version = "26.0.2";
++    sha256 = "sha256-89sOxeCq/3wIjrNPdS1315kTvGeE4PxHqEzaoo5WejM=";
+   };
+ 
+   # tip: get the sha with:
