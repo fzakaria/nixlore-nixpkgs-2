@@ -1,21 +1,27 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: clean up usages of `cp -n`
-Date: Tue, 06 Jun 2023 01:39:36 +0000
-Message-ID: <236109.c1577766692@nixpkgs.nixlore.dev>
-In-Reply-To: <236109@nixpkgs.nixlore.dev>
-References: <236109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composable_kernel: revert split output workaround
+Date: Tue, 06 Jun 2023 01:40:40 +0000
+Message-ID: <236183.rc1218770583@nixpkgs.nixlore.dev>
+In-Reply-To: <236183.rc1218768197@nixpkgs.nixlore.dev>
+References: <236183@nixpkgs.nixlore.dev> <236183.rc1218768197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109#issuecomment-1577766692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236183#discussion_r1218770583
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Madouura Do you know if `composable_kernel` was hitting the size limit before the workaround? I'm pretty convinced the workaround wasn't working in `rocfft` because hydra was considering all outputs for one derivation as part of the limit (I'm not 100% certain though).
-> 
-> and I'm pretty sure the separate derivation approach would still work if we replicated how `rocfft` quarters the generated source files by default, but I found it way simpler to just split by GPU target instead.
-> 
-> I think we might just be able to revert the workaround? Which would be easier maintenance-wise than adding patches to try to split out the build into multiple derivations.
+> diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
+> @@ -14,108 +13,73 @@
+> [...]
+> -    ];
+> -
+> -    cmakeFlags = [
+> -      "-DCMAKE_C_COMPILER=hipcc"
+> -      "-DCMAKE_CXX_COMPILER=hipcc"
+> -    ] ++ lib.optionals (gpuTargets != [ ]) [
+> -      "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+> -      "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
 
-If we don't put `ckProfiler` into it's own output, or just include it in the main output, yes it will hit the output limit.
+We include this in case someone only wants to build for one or more GPU target(s), same for most other ROCm derivations.
