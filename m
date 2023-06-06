@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] terraform-providers.datadog: 3.25.0 -> 3.26.0
-Date: Tue, 06 Jun 2023 03:25:54 +0000
-Message-ID: <236193.patch.5fdaea1f4285@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] terraform-providers.equinix: 1.14.2 -> 1.14.3
+Date: Tue, 06 Jun 2023 03:25:55 +0000
+Message-ID: <236193.patch.f4035806c0db@nixpkgs.nixlore.dev>
 In-Reply-To: <236193@nixpkgs.nixlore.dev>
 References: <236193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236193/commits/5fdaea1f428504edd08cbbc529809d38583efb88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236193/commits/f4035806c0db87a67676c7ac171ba83929f5f7f9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 498d557ff020..1b4803b7740f 100644
+index 1b4803b7740f..a8377d0120e4 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -282,13 +282,13 @@
-     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
+@@ -354,13 +354,13 @@
+     "vendorHash": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw="
    },
-   "datadog": {
--    "hash": "sha256-bay1hBIfgYBqY1SSpbezPMW4L6ZpJIYfH/5up13wgUo=",
-+    "hash": "sha256-1vGpPvsy3SztlreNy0kcpTFtRaeq34G3B+Zo3obdHIw=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.25.0",
-+    "rev": "v3.26.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-0KuoVcM/pvXMxdLL1HO6XsVTUOfQylzl6yGfQF6HdvQ="
-+    "vendorHash": "sha256-w0UcFUlpS6j/q2xKCFghgL+kcy1zBVvEqQjigtzzfks="
+   "equinix": {
+-    "hash": "sha256-mMkwJyZL1ll26ZfJ7Whk/upyfh1xNl+5S1mtVM1ZMuM=",
++    "hash": "sha256-mS2o0AyOG2Z3tadv036we2J10S1JvNz3gdoykIjCSq0=",
+     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
+     "owner": "equinix",
+     "repo": "terraform-provider-equinix",
+-    "rev": "v1.14.2",
++    "rev": "v1.14.3",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-rJev48aS0nd8DRWmUN4i0LgDYvfjdfoO67N6AiWeg+k="
++    "vendorHash": "sha256-2iVEcpESaEdgTcmlQ6Wynuxv8RmPFlhF+BVDSjHmclM="
    },
-   "dhall": {
-     "hash": "sha256-K0j90YAzYqdyJD4aofyxAJF9QBYNMbhSVm/s1GvWuJ4=",
+   "exoscale": {
+     "hash": "sha256-wWGqEwo8dMD+2UeaHSzoo+uXrsHNZRDrGhgneACScPM=",
