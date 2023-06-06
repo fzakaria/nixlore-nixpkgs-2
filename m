@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtstyleplugin-kvantum: init at 1.0.10
-Date: Tue, 06 Jun 2023 08:02:20 +0000
-Message-ID: <223380.c1578134100@nixpkgs.nixlore.dev>
-In-Reply-To: <223380@nixpkgs.nixlore.dev>
-References: <223380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pigz: 2.6 -> 2.7
+Date: Tue, 06 Jun 2023 08:27:30 +0000
+Message-ID: <223504.rc1219168919@nixpkgs.nixlore.dev>
+In-Reply-To: <223504.patch.fc1d09c5549f@nixpkgs.nixlore.dev>
+References: <223504@nixpkgs.nixlore.dev> <223504.patch.fc1d09c5549f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223380#issuecomment-1578134100
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223504#discussion_r1219168919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/compression/pigz/default.nix b/pkgs/tools/compression/pigz/default.nix
+> @@ -1,16 +1,24 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "pigz";
+> -  version = "2.6";
+> +  version = "2.7";
+>  
+>    src = fetchFromGitHub {
+>        owner = "madler";
+>        repo = "${pname}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/976
+```suggestion
+      repo = pname;
+```
