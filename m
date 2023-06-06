@@ -1,91 +1,40 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] haskell.compiler.ghc96: 9.6.1 -> 9.6.2
-Date: Tue, 06 Jun 2023 17:11:06 +0000
-Message-ID: <236310.patch.f789a1782539@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] linux: 4.14.315 -> 4.14.316
+Date: Tue, 06 Jun 2023 17:11:07 +0000
+Message-ID: <236310.patch.08d8ab0ac0cd@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/f789a17825396ff2cc7713344b0db86672a51910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/08d8ab0ac0cd0dea15c89fe43f784cd203afbb36
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 082fc4cdffdc0bb202b267d75ead85c847a0d2ec)
 ---
- pkgs/top-level/haskell-packages.nix | 4 ++--
- pkgs/top-level/release-haskell.nix  | 8 ++++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 0529d415c98e..23648b58cfa5 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -371,7 +371,7 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-       llvmPackages = pkgs.llvmPackages_15;
-     };
--    ghc96 = ghc961;
-+    ghc96 = ghc962;
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
-       bootPkgs =
-         # For GHC 9.2 no armv7l bindists are available.
-@@ -539,7 +539,7 @@ in {
-       ghc = bh.compiler.ghc962;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
-     };
--    ghc96 = ghc961;
-+    ghc96 = ghc962;
-     ghcHEAD = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghcHEAD;
-       ghc = bh.compiler.ghcHEAD;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index cc8c1b24640b..82968a342d8f 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -69,6 +69,7 @@ let
-     ghc927
-     ghc945
-     ghc961
-+    ghc962
-   ];
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 7a7ea25d6e85..424561d455b5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-   # packagePlatforms applied to `haskell.packages.*`
-@@ -487,12 +488,15 @@ let
-       Cabal-syntax_3_10_1_0 = released;
-       cabal2nix = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       cabal2nix-unstable = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       funcmp = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       haskell-language-server = lib.subtractLists [
-         # Support ceased as of 1.9.0.0
-@@ -500,17 +504,21 @@ let
-       ] released;
-       hoogle = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       hlint = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       hpack = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       hsdns = released;
-       jailbreak-cabal = released;
-       language-nix = lib.subtractLists [
-         compilerNames.ghc961
-+        compilerNames.ghc962
-       ] released;
-       nix-paths = released;
-       titlecase = released;
+ buildLinux (args // rec {
+-  version = "4.14.315";
++  version = "4.14.316";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "17f9cbinysazllrxkv1qlhgi3x61isi7jqrv0qlfpjh69k1waim3";
++    sha256 = "0xlg93va7dbz2w428kiw7vr2sds3542fqq57rwyf51ykq7qii0xc";
+   };
+ } // (args.argsOverride or {}))
