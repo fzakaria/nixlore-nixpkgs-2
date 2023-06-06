@@ -1,33 +1,91 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_092/100]_ocamlPackages.virtual=5Fdom:_0.15.0_=E2=86=92_0?= =?utf-8?q?.15.1?=
-Date: Tue, 06 Jun 2023 17:11:04 +0000
-Message-ID: <236310.patch.f088e9e4bffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] haskell.compiler.ghc962: init at 9.6.2
+Date: Tue, 06 Jun 2023 17:11:05 +0000
+Message-ID: <236310.patch.cdfdc7a73d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/f088e9e4bffa4903aebecc27f9f0c7dbbd56c7f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/cdfdc7a73d6eed67f28e2dff053d055bd8b037fb
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a572ce9cab30d88ceb4857330db2653a223a79cd)
+https://www.haskell.org/ghc/blog/20230523-ghc-9.6.2-released.html
+(cherry picked from commit 08f19f55206a7bc3d68853a3ede53dffaed1b42e)
 ---
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/9.6.2.nix |  4 ++++
+ pkgs/top-level/haskell-packages.nix      | 27 ++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/9.6.2.nix
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index a0d5edc7bf87..969dadb9f55a 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -1060,7 +1060,8 @@ with self;
+diff --git a/pkgs/development/compilers/ghc/9.6.2.nix b/pkgs/development/compilers/ghc/9.6.2.nix
+new file mode 100644
+index 000000000000..a0f764d016b5
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/9.6.2.nix
+@@ -0,0 +1,4 @@
++import ./common-hadrian.nix rec {
++  version = "9.6.2";
++  sha256 = "1b510c5f8753c3ba24851702c6c9da7d81dc5e47fe3ecb7af39c7c2613abf170";
++}
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 3ed35bf46059..0529d415c98e 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -28,6 +28,7 @@ let
+     "ghc94"
+     "ghc96"
+     "ghc961"
++    "ghc962"
+     "ghcHEAD"
+   ];
  
-   virtual_dom = janePackage {
-     pname = "virtual_dom";
--    hash = "15xia9v4ighzm0gv3vbqk9nvg47cvzqmfnl2zr67yxv4b98kyzv3";
-+    version = "0.15.1";
-+    hash = "sha256-Uv6ZDxz2/H0nHjiycUKNQwy/zZyHHmwDEHknFHwDuDs=";
-     meta.description = "OCaml bindings for the virtual-dom library";
-     buildInputs = [ js_of_ocaml-ppx ];
-     propagatedBuildInputs = [ core_kernel gen_js_api js_of_ocaml lambdasoup tyxml ];
+@@ -46,6 +47,7 @@ let
+     "ghc945"
+     "ghc96"
+     "ghc961"
++    "ghc962"
+     "ghcHEAD"
+   ];
+ 
+@@ -349,6 +351,26 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_14;
+       llvmPackages = pkgs.llvmPackages_14;
+     };
++    ghc962 = callPackage ../development/compilers/ghc/9.6.2.nix {
++      bootPkgs =
++        # For GHC 9.2 no armv7l bindists are available.
++        if stdenv.hostPlatform.isAarch32 then
++          packages.ghc924
++        else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
++          packages.ghc924
++        else if stdenv.isAarch64 then
++          packages.ghc924BinaryMinimal
++        else
++          packages.ghc924Binary;
++      inherit (buildPackages.python3Packages) sphinx;
++      # Need to use apple's patched xattr until
++      # https://github.com/xattr/xattr/issues/44 and
++      # https://github.com/xattr/xattr/issues/55 are solved.
++      inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
++      # Support range >= 11 && < 16
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
++      llvmPackages = pkgs.llvmPackages_15;
++    };
+     ghc96 = ghc961;
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs =
+@@ -512,6 +534,11 @@ in {
+       ghc = bh.compiler.ghc961;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
+     };
++    ghc962 = callPackage ../development/haskell-modules {
++      buildHaskellPackages = bh.packages.ghc962;
++      ghc = bh.compiler.ghc962;
++      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
++    };
+     ghc96 = ghc961;
+     ghcHEAD = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghcHEAD;
