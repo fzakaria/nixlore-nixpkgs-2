@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
-Date: Tue, 06 Jun 2023 16:30:19 +0000
-Message-ID: <220054.rc1219962105@nixpkgs.nixlore.dev>
-In-Reply-To: <220054.patch.2e12fc11c5b8@nixpkgs.nixlore.dev>
-References: <220054@nixpkgs.nixlore.dev> <220054.patch.2e12fc11c5b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
+Date: Tue, 06 Jun 2023 16:58:12 +0000
+Message-ID: <219825.c1579135594@nixpkgs.nixlore.dev>
+In-Reply-To: <219825@nixpkgs.nixlore.dev>
+References: <219825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#discussion_r1219962105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#issuecomment-1579135594
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1410,6 +1410,7 @@ mapAliases ({
->    qt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
->    qt515 = qt5;  # Added 2022-11-24
->    qt5ct = libsForQt5.qt5ct; # Added 2021-12-27
-> +  qt6ct = qt6Packages.qt6ct; # Added 2023-03-07
-
-New packages should not immediately get an alias.
+@06kellyjac, the patch I applied in the file is to solve a vendor error. Using it, the build has succeeded.
