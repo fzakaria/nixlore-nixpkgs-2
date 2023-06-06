@@ -1,42 +1,51 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 2.10.18 -> 2.10.19
-Date: Tue, 06 Jun 2023 12:26:05 +0000
-Message-ID: <236271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 2.10.18 -> 2.10.19
+Date: Tue, 06 Jun 2023 12:26:06 +0000
+Message-ID: <236271.patch.5153f78041cc@nixpkgs.nixlore.dev>
+In-Reply-To: <236271@nixpkgs.nixlore.dev>
+References: <236271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236271/commits/5153f78041cc9aa3a38ed13251af39570048b30d
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Improved: Improved handling of items with duplicate IDs when synchronising with Joplin Cloud or Server (https://github.com/laurent22/joplin/commit/d4c43a8b677ff6a75cbd0dd833a334804c8c5a04)
-    Security: Fixed possible XSS injection (CVE-2023-33726) (https://github.com/laurent22/joplin/commit/b26bc9ed5f16ff9bbd7a8fb8cc4942e461a9827a) (Discovery and PoC by [@maple3142](https://twitter.com/maple3142))
-    Security: Prevent XSS and potential RCE when using a special HTML tag (CVE-2023-33727) (https://github.com/laurent22/joplin/commit/19bdda25c64c3cde01d196d53ac30bee56087f70) (Discovery and PoC by [Yaniv Nizry](https://twitter.com/YNizry) ([SonarSource](https://www.sonarsource.com/)))
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236271
-base-commit: 7b85b3a362a7001840bab4472302ff52c85f610c
+ pkgs/applications/misc/joplin-desktop/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index aa148297c35f..8cc35538a766 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "2.10.18";
++  version = "2.10.19";
+   name = "${pname}-${version}";
+ 
+   inherit (stdenv.hostPlatform) system;
+@@ -16,8 +16,8 @@ let
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
+     sha256 = {
+-      x86_64-linux = "sha256-oo3li8w1uem9lyFqwnrZ7Fl1R7Hrd8W+PHcIiaL2/+U=";
+-      x86_64-darwin = "sha256-xYNp6WW8uPBrfuUgE5LI+1PuQK+vTA11eOtkz2ogpk0=";
++      x86_64-linux = "sha256-+QvaEB+4eA3grnqbLfFMEtNyizlvovtV/BvTa9gSZGU=";
++      x86_64-darwin = "sha256-BK951HLf+L1x9TDlqW11mNnnrnHfZ4qbKk25OIVXnuM=";
+     }.${system} or throwSystem;
+   };
+ 
+@@ -36,7 +36,7 @@ let
+     '';
+     homepage = "https://joplinapp.org";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ hugoreeves ];
++    maintainers = with maintainers; [ hugoreeves qjoly ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+   };
+ 
