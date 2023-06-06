@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix cloudflare tunnel originRequest ignored and remove unused warp-routing
-Date: Tue, 06 Jun 2023 21:19:25 +0000
-Message-ID: <236361.c1579466320@nixpkgs.nixlore.dev>
-In-Reply-To: <236361@nixpkgs.nixlore.dev>
-References: <236361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
+Date: Tue, 06 Jun 2023 21:21:26 +0000
+Message-ID: <236266.c1579468436@nixpkgs.nixlore.dev>
+In-Reply-To: <236266@nixpkgs.nixlore.dev>
+References: <236266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361#issuecomment-1579466320
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#issuecomment-1579468436
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When rebasing, please set the PR to draft status. That way you can see the codeowners you would request, once undrafted. Locking to prevent further notifications.
+Result of `nixpkgs-review pr 236266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Feel free to open a new PR!
+  2 packages built:
+
+- lemmy-server
+- lemmy-ui
