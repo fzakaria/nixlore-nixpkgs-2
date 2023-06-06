@@ -1,66 +1,107 @@
-From: "Niols" <niols@niols.fr>
+From: =?utf-8?q?Yannik_B=C3=B6ttcher?= <yannikboettcher@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_show: init at 0.2.1
-Date: Tue, 06 Jun 2023 12:42:22 +0000
-Message-ID: <236275.patch.177ffc69fe83@nixpkgs.nixlore.dev>
-In-Reply-To: <236275@nixpkgs.nixlore.dev>
-References: <236275@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opensycl: init at 0.9.4
+Date: Tue, 06 Jun 2023 12:42:23 +0000
+Message-ID: <236274.patch.925cfb87a335@nixpkgs.nixlore.dev>
+In-Reply-To: <236274@nixpkgs.nixlore.dev>
+References: <236274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236275/commits/177ffc69fe83f4fcd395ca6491f54a7aa5ff4f54
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236274/commits/925cfb87a3353c5dec4a9435fbb8ea7b9a9b10c9
+X-GitHub-Login: yboettcher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ppx_show/default.nix        | 27 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ppx_show/default.nix
+ .../compilers/opensycl/default.nix            | 67 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/compilers/opensycl/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ppx_show/default.nix b/pkgs/development/ocaml-modules/ppx_show/default.nix
+diff --git a/pkgs/development/compilers/opensycl/default.nix b/pkgs/development/compilers/opensycl/default.nix
 new file mode 100644
-index 000000000000..6d33e0f0c163
+index 000000000000..d6f11798f199
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ppx_show/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildDunePackage, fetchFromGitHub
-+, stdcompat, ppxlib
++++ b/pkgs/development/compilers/opensycl/default.nix
+@@ -0,0 +1,67 @@
++{ lib
++, fetchFromGitHub
++, llvmPackages_15
++, lld_15
++, rocm-device-libs
++, python3
++, rocm-runtime
++, cmake
++, boost
++, libxml2
++, libffi
++, makeWrapper
++, hip
++, rocmSupport ? false
 +}:
-+
-+buildDunePackage rec {
-+  pname = "ppx_show";
-+  version = "0.2.1";
++let
++  inherit (llvmPackages_15) stdenv;
++in
++stdenv.mkDerivation rec {
++  pname = "OpenSYCL";
++  version = "0.9.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "thierry-martinez";
-+    repo = pname;
++    owner = "OpenSYCL";
++    repo = "OpenSYCL";
 +    rev = "v${version}";
-+    sha256 = "sha256-YwWAdOtb0zg2hqNkGRiigz/Pci8Jy/QD+WyUEohEsns=";
++    sha256 = "sha256-5YkuUOAnvoAD5xDKxKMPq0B7+1pb6hVisPAhs0Za1ls=";
 +  };
 +
-+  buildInputs = [
-+    stdcompat
-+    ppxlib
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
 +  ];
 +
++  buildInputs = [
++    libxml2
++    libffi
++    boost
++    llvmPackages_15.openmp
++    llvmPackages_15.libclang.dev
++    llvmPackages_15.llvm
++  ] ++ lib.optionals rocmSupport [
++    hip
++    rocm-runtime
++  ];
++
++  # opensycl makes use of clangs internal headers. Its cmake does not successfully discover them automatically on nixos, so we supply the path manually
++  cmakeFlags = [
++    "-DCLANG_INCLUDE_PATH=${llvmPackages_15.libclang.dev}/include"
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/syclcc-clang \
++      --prefix PATH : ${lib.makeBinPath [ python3 lld_15 ]} \
++      --add-flags "-L${llvmPackages_15.openmp}/lib" \
++      --add-flags "-I${llvmPackages_15.openmp.dev}/include" \
++  '' + lib.optionalString rocmSupport ''
++    --add-flags "--rocm-device-lib-path=${rocm-device-libs}/amdgcn/bitcode"
++  '';
++
 +  meta = with lib; {
-+    homepage = "https://github.com/thierry-martinez/${pname}";
-+    description = "OCaml PPX deriver for deriving show based on ppxlib";
++    homepage = "https://github.com/OpenSYCL/OpenSYCL";
++    description = "Multi-backend implementation of SYCL for CPUs and GPUs";
++    maintainers = with maintainers; [ yboettcher ];
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ niols ];
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index ef5f5d1e7aae..d80eabe8c6bf 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1373,6 +1373,8 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc3904692e41..0b6dd1420c7c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16902,6 +16902,9 @@ with pkgs;
  
-     ppx_repr = callPackage ../development/ocaml-modules/repr/ppx.nix { };
+   opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
  
-+    ppx_show = callPackage ../development/ocaml-modules/ppx_show { };
++  opensycl = darwin.apple_sdk_11_0.callPackage ../development/compilers/opensycl { };
++  opensyclWithRocm = opensycl.override { rocmSupport = true; };
 +
-     ppx_tools =
-       if lib.versionAtLeast ocaml.version "4.02"
-       then callPackage ../development/ocaml-modules/ppx_tools {}
+   ravedude = callPackage ../development/tools/rust/ravedude { };
+ 
+   rhack = callPackage ../development/tools/rust/rhack { };
