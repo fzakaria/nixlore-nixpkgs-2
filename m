@@ -1,36 +1,31 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] sftpgo: Include openapi, static and templates folders
-Date: Tue, 06 Jun 2023 17:10:35 +0000
-Message-ID: <236310.patch.7f4bf644848a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] sftpgo: add yayayayaka to maintainers
+Date: Tue, 06 Jun 2023 17:10:36 +0000
+Message-ID: <236310.patch.302fb6f669e2@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/7f4bf644848a4c823174391c71e3840d6178989e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/302fb6f669e269b5aee660270d64dadea3303c7e
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are needed for serving the web client
-
-(cherry picked from commit 12c32b5583e03ac3834b5e9fc60c76ff66151b5b)
+(cherry picked from commit b28e72ec46b671a64f5e0223acde127661235f03)
 ---
- pkgs/servers/sftpgo/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/sftpgo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
-index 74bb33d4d957..3e673deb2d94 100644
+index 3e673deb2d94..f361f4e505ef 100644
 --- a/pkgs/servers/sftpgo/default.nix
 +++ b/pkgs/servers/sftpgo/default.nix
-@@ -38,6 +38,10 @@ buildGoModule rec {
-       --bash <($out/bin/sftpgo gen completion bash) \
-       --zsh <($out/bin/sftpgo gen completion zsh) \
-       --fish <($out/bin/sftpgo gen completion fish)
-+
-+    shareDirectory="$out/share/sftpgo"
-+    mkdir -p "$shareDirectory"
-+    cp -r ./{openapi,static,templates} "$shareDirectory"
-   '';
- 
-   meta = with lib; {
+@@ -56,6 +56,6 @@ buildGoModule rec {
+       Google Cloud Storage, Azure Blob Storage, SFTP.
+     '';
+     license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ thenonameguy ];
++    maintainers = with maintainers; [ thenonameguy yayayayaka ];
+   };
+ }
