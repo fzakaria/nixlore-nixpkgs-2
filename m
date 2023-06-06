@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNU Screen + Sshd Artifacts
-Date: Sat, 03 Jun 2023 20:55:46 +0000
-Message-ID: <187597.closed.1685825746@nixpkgs.nixlore.dev>
-In-Reply-To: <187597@nixpkgs.nixlore.dev>
-References: <187597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.diff-cover: Disable failing tests
+Date: Tue, 06 Jun 2023 21:14:38 +0000
+Message-ID: <187706.c1579461439@nixpkgs.nixlore.dev>
+In-Reply-To: <187706@nixpkgs.nixlore.dev>
+References: <187706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187706#issuecomment-1579461439
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Package and disabled tests list have since been updated, obsoleting this PR.
