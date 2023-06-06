@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] kodi.packages.steam-library: 0.8.1 -> 0.9.0
-Date: Tue, 06 Jun 2023 11:44:18 +0000
-Message-ID: <236263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.steam-library: 0.8.1 -> 0.9.0
+Date: Tue, 06 Jun 2023 11:44:19 +0000
+Message-ID: <236178.c1578582381@nixpkgs.nixlore.dev>
+In-Reply-To: <236178@nixpkgs.nixlore.dev>
+References: <236178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236178#issuecomment-1578582381
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #236178.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/236263
-base-commit: 96f8f4a038a190f7511da79ef7e77bec5e4b811a
+Successfully created backport PR for `release-23.05`:
+- #236263
