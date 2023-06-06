@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] knot-dns: 3.2.6 -> 3.2.7
-Date: Tue, 06 Jun 2023 09:17:24 +0000
-Message-ID: <236241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.2.6 -> 3.2.7
+Date: Tue, 06 Jun 2023 09:17:25 +0000
+Message-ID: <236219.c1578269050@nixpkgs.nixlore.dev>
+In-Reply-To: <236219@nixpkgs.nixlore.dev>
+References: <236219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236219#issuecomment-1578269050
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #236219.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/236241
-base-commit: ff76e6a1d35df81c20a1629940db1cd5a764e51d
+Successfully created backport PR for `release-23.05`:
+- #236241
