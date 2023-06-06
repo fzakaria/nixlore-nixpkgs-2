@@ -1,39 +1,30 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] linux/hardened/patches/6.1: 6.1.29-hardened1 -> 6.1.31-hardened1
-Date: Tue, 06 Jun 2023 15:40:08 +0000
-Message-ID: <236296.patch.672e1610aab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] linux_rt_5_10: drop merged patch
+Date: Tue, 06 Jun 2023 15:40:09 +0000
+Message-ID: <236296.patch.54dc023f7ba5@nixpkgs.nixlore.dev>
 In-Reply-To: <236296@nixpkgs.nixlore.dev>
 References: <236296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236296/commits/672e1610aab78859b5ed94674e4577cbd8c7d58a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236296/commits/54dc023f7ba5999cc4e494744e7bd64a9e1c71b2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/linux-kernels.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 0b5f3d42016f..079f83549d91 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.1": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.1.29-hardened1.patch",
--            "sha256": "09g7hk30hdjgbni02k4zrzh8i2lhcmb6fbif6n101wmcrnrf8c80",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.29-hardened1/linux-hardened-6.1.29-hardened1.patch"
-+            "name": "linux-hardened-6.1.31-hardened1.patch",
-+            "sha256": "04baw5z9nk4fjinnj1plg47b8wi8fqwj0v8si91zz19mzgpkfkkz",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.31-hardened1/linux-hardened-6.1.31-hardened1.patch"
-         },
--        "sha256": "1yzwp0496j63c6lhvsni1ynr8b2cpn552pli3nd3fdk0pp4nqwqy",
--        "version": "6.1.29"
-+        "sha256": "1hbkw290kmf1dj8a255ik1gk5fk458c88m348dwrc3lrl6xifsg8",
-+        "version": "6.1.31"
-     }
- }
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 4c0d727f5a17..8321fe79251e 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -146,7 +146,6 @@ in {
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+         kernelPatches.export-rt-sched-migrate
+-        kernelPatches.CVE-2023-32233
+       ];
+     };
+ 
