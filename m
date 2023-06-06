@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipyard: 0.5.2 -> 0.5.27
-Date: Tue, 06 Jun 2023 07:59:46 +0000
-Message-ID: <236009.merged.1686038386@nixpkgs.nixlore.dev>
-In-Reply-To: <236009@nixpkgs.nixlore.dev>
-References: <236009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.6.2 -> 0.6.3
+Date: Tue, 06 Jun 2023 08:17:49 +0000
+Message-ID: <235991.merged.1686039469@nixpkgs.nixlore.dev>
+In-Reply-To: <235991@nixpkgs.nixlore.dev>
+References: <235991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235991
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0182ee0d98e257c40f0937c79b39da02964ae79.
+Merged into master as 6e5666b2235804aa5dc6820e3a047c52035c8428.
