@@ -1,80 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] python310Packages.returns: remove linters, coverage, update homepage
-Date: Tue, 06 Jun 2023 11:52:59 +0000
-Message-ID: <236265.patch.dd9c0b8da5fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] python310Packages.pixelmatch: remove mypy linter
+Date: Tue, 06 Jun 2023 11:53:00 +0000
+Message-ID: <236265.patch.27c96be0409e@nixpkgs.nixlore.dev>
 In-Reply-To: <236265@nixpkgs.nixlore.dev>
 References: <236265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/dd9c0b8da5fa0b7e41b024eee2588db2523481a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265/commits/27c96be0409e910131bad8fa33c5f5797abf7a75
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/returns/default.nix        | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pixelmatch/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/returns/default.nix b/pkgs/development/python-modules/returns/default.nix
-index c9fcac37f932..d12e4ccf1f5e 100644
---- a/pkgs/development/python-modules/returns/default.nix
-+++ b/pkgs/development/python-modules/returns/default.nix
-@@ -5,13 +5,9 @@
- , fetchFromGitHub
- , httpx
- , hypothesis
--, mypy
+diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+index c0187f4838f7..b6a7b74701cb 100644
+--- a/pkgs/development/python-modules/pixelmatch/default.nix
++++ b/pkgs/development/python-modules/pixelmatch/default.nix
+@@ -4,7 +4,6 @@
+ , pillow
  , poetry-core
- , pytestCheckHook
- , pytest-aio
--, pytest-cov
+ , pytest-benchmark
 -, pytest-mypy
--, pytest-mypy-plugins
- , pytest-subtests
- , setuptools
- , trio
-@@ -30,6 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-28WYjrjmu3hQ8+Snuvl3ykTd86eWYI97AE60p6SVwDQ=";
-   };
- 
-+  postPatch = ''
-+    sed -i setup.cfg \
-+      -e '/--cov.*/d' \
-+      -e '/--mypy.*/d'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -38,17 +40,17 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
-+  preCheck = ''
-+    rm -rf returns/contrib/mypy
-+  '';
-+
+ , pytestCheckHook
+ , pythonOlder
+ }:
+@@ -31,13 +30,10 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     anyio
-     curio
-     httpx
-     hypothesis
--    mypy
-     pytestCheckHook
-     pytest-aio
--    pytest-cov
+     pillow
+     pytest-benchmark
 -    pytest-mypy
--    pytest-mypy-plugins
-     pytest-subtests
-     setuptools
-     trio
-@@ -58,7 +60,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   meta = with lib; {
-     description = "Make your functions return something meaningful, typed, and safe!";
--    homepage = "returns.rtfd.io";
-+    homepage = "https://github.com/dry-python/returns";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.jessemoore ];
-   };
+   pytestFlagsArray = [
+-    # Incompatible types in assignment
+-    #"--mypy"
+     "--benchmark-disable"
+   ];
+ 
