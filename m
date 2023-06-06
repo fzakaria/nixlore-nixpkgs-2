@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ical2orgpy: init at 0.4.0
-Date: Sat, 03 Jun 2023 09:06:24 +0000
-Message-ID: <203015.r1459109084@nixpkgs.nixlore.dev>
-In-Reply-To: <203015@nixpkgs.nixlore.dev>
-References: <203015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] go-ethereum service: Added option to enable IPC
+Date: Tue, 06 Jun 2023 07:39:48 +0000
+Message-ID: <202679.closed.1686037188@nixpkgs.nixlore.dev>
+In-Reply-To: <202679@nixpkgs.nixlore.dev>
+References: <202679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203015#pullrequestreview-1459109084
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
