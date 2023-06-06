@@ -1,19 +1,40 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
-Date: Tue, 06 Jun 2023 16:38:59 +0000
-Message-ID: <236266.c1579104301@nixpkgs.nixlore.dev>
-In-Reply-To: <236266@nixpkgs.nixlore.dev>
-References: <236266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20230603-2 -> 20230606-1
+Date: Tue, 06 Jun 2023 16:46:17 +0000
+Message-ID: <236307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#issuecomment-1579104301
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236307
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works on my machine if I remove both `$` in the oil update script: `latest_version === current_version`
-The trailing } showing up in the sha is because node14 is now deprecated.
-In pkgs/top-level/all-packages.nix, line 25653, lemmy-ui is set to nodejs_14. @happysalada I forgot why we did this, probably an error at the time.
-If you remove it the update script works properly and has different hashes when I run it (I get the same `serverCargoSha256` tho).
-`lemmy-ui = callPackage ../servers/web-apps/lemmy/ui.nix { };`
+###### Description of changes
+
+Update to latest version. No changes that effect build (diff: https://github.com/bepaald/signalbackup-tools/compare/20230603-2...20230606-1)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236307
+base-commit: c0dc1bbc25165c2c6db8be91654cb0687580375f
