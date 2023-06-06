@@ -1,134 +1,873 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ArchiSteamFarm: 5.4.5.2 -> 5.4.6.3
-Date: Tue, 06 Jun 2023 20:39:17 +0000
-Message-ID: <236341.patch.163844f3131b@nixpkgs.nixlore.dev>
-In-Reply-To: <236341@nixpkgs.nixlore.dev>
-References: <236341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] python3Packages.mypy: 1.0.1 -> 1.3.0
+Date: Tue, 06 Jun 2023 20:44:06 +0000
+Message-ID: <236265.c1579421776@nixpkgs.nixlore.dev>
+In-Reply-To: <236265@nixpkgs.nixlore.dev>
+References: <236265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236341/commits/163844f3131b5234369c5a8dd216e6e249b85da3
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265#issuecomment-1579421776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ArchiSteamFarm/default.nix  |  6 ++----
- pkgs/applications/misc/ArchiSteamFarm/deps.nix     | 12 ++++++------
- .../misc/ArchiSteamFarm/web-ui/default.nix         |  6 +++---
- .../misc/ArchiSteamFarm/web-ui/update.sh           | 14 ++++----------
- 4 files changed, 15 insertions(+), 23 deletions(-)
+Result of `nixpkgs-review pr 236265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-index 85e3ba805ccb..591dc738e916 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, stdenv
- , buildDotnetModule
- , fetchFromGitHub
- , dotnetCorePackages
-@@ -7,19 +6,18 @@
- , zlib
- , openssl
- , callPackage
--, stdenvNoCC
- }:
- 
- buildDotnetModule rec {
-   pname = "archisteamfarm";
-   # nixpkgs-update: no auto update
--  version = "5.4.5.2";
-+  version = "5.4.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "justarchinet";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-l3qcdgTTpbI4Jdy1jpzyCiAFglJfzBHkb6hLIZ4hDKQ=";
-+    hash = "sha256-TAGb3LPS0Jpm3dGGkQbrtTBFCE/xos2ZbNq5UwnrGZY=";
-   };
- 
-   dotnet-runtime = dotnetCorePackages.aspnetcore_7_0;
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/deps.nix b/pkgs/applications/misc/ArchiSteamFarm/deps.nix
-index 89995685b4c8..8c4bbf9c686b 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/deps.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/deps.nix
-@@ -61,7 +61,7 @@
-   (fetchNuGet { pname = "Microsoft.AspNetCore.JsonPatch"; version = "7.0.0"; sha256 = "1f13vsfs1rp9bmdp3khk4mk2fif932d72yxm2wszpsr239x4s2bf"; })
-   (fetchNuGet { pname = "Microsoft.AspNetCore.Mvc.NewtonsoftJson"; version = "7.0.0"; sha256 = "1w49rg0n5wb1m5wnays2mmym7qy7bsi2b1zxz97af2rkbw3s3hbd"; })
-   (fetchNuGet { pname = "Microsoft.Bcl.AsyncInterfaces"; version = "6.0.0"; sha256 = "15gqy2m14fdlvy1g59207h5kisznm355kbw010gy19vh47z8gpz3"; })
--  (fetchNuGet { pname = "Microsoft.CodeCoverage"; version = "17.5.0"; sha256 = "0briw00gb5bz9k9kx00p6ghq47w501db7gb6ig5zzmz9hb8lw4a4"; })
-+  (fetchNuGet { pname = "Microsoft.CodeCoverage"; version = "17.6.0"; sha256 = "02s98d8nwz5mg4mymcr86qdamy71a29g2091xg452czmd3s3x2di"; })
-   (fetchNuGet { pname = "Microsoft.CSharp"; version = "4.7.0"; sha256 = "0gd67zlw554j098kabg887b5a6pq9kzavpa3jjy5w53ccjzjfy8j"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.ApiDescription.Server"; version = "6.0.5"; sha256 = "1pi2bm3cm0a7jzqzmfc2r7bpcdkmk3hhjfvb2c81j7wl7xdw3624"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.Configuration.Abstractions"; version = "6.0.0"; sha256 = "0w6wwxv12nbc3sghvr68847wc9skkdgsicrz3fx4chgng1i3xy0j"; })
-@@ -71,14 +71,14 @@
-   (fetchNuGet { pname = "Microsoft.Extensions.Logging.Abstractions"; version = "6.0.0"; sha256 = "0b75fmins171zi6bfdcq1kcvyrirs8n91mknjnxy4c3ygi1rrnj0"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.Options"; version = "6.0.0"; sha256 = "008pnk2p50i594ahz308v81a41mbjz9mwcarqhmrjpl2d20c868g"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "6.0.0"; sha256 = "1kjiw6s4yfz9gm7mx3wkhp06ghnbs95icj9hi505shz9rjrg42q2"; })
--  (fetchNuGet { pname = "Microsoft.NET.Test.Sdk"; version = "17.5.0"; sha256 = "00gz2i8kx4mlq1ywj3imvf7wc6qzh0bsnynhw06z0mgyha1a21jy"; })
-+  (fetchNuGet { pname = "Microsoft.NET.Test.Sdk"; version = "17.6.0"; sha256 = "1bnwpwg7k72z06027ip4yi222863r8sv14ck9nj8h64ckiw2r256"; })
-   (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "5.0.0"; sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc"; })
-   (fetchNuGet { pname = "Microsoft.OpenApi"; version = "1.2.3"; sha256 = "07b19k89whj69j87afkz86gp9b3iybw8jqwvlgcn43m7fb2y99rr"; })
--  (fetchNuGet { pname = "Microsoft.TestPlatform.ObjectModel"; version = "17.5.0"; sha256 = "0qkjyf3ky6xpjg5is2sdsawm99ka7fzgid2bvpglwmmawqgm8gls"; })
--  (fetchNuGet { pname = "Microsoft.TestPlatform.TestHost"; version = "17.5.0"; sha256 = "17g0k3r5n8grba8kg4nghjyhnq9w8v0w6c2nkyyygvfh8k8x9wh3"; })
-+  (fetchNuGet { pname = "Microsoft.TestPlatform.ObjectModel"; version = "17.6.0"; sha256 = "1rz22chnis11dwjrqrcvvmfw80fi2a7756a7ahwy6jlnr250zr61"; })
-+  (fetchNuGet { pname = "Microsoft.TestPlatform.TestHost"; version = "17.6.0"; sha256 = "16vpicp4q2kbpgr3qwpsxg7srabxqszx23x6smjvvrvz7qmr5v8i"; })
-   (fetchNuGet { pname = "Microsoft.Win32.Registry"; version = "5.0.0"; sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n"; })
--  (fetchNuGet { pname = "MSTest.TestAdapter"; version = "3.0.2"; sha256 = "1pzn95nhmprfvchwshyy87jifzjpvdny21b5yhkqafr150nxlz77"; })
--  (fetchNuGet { pname = "MSTest.TestFramework"; version = "3.0.2"; sha256 = "1yiwi0hi8pn9dv90vz1yw13izap8dv13asxvr9axcliis0ad5iaq"; })
-+  (fetchNuGet { pname = "MSTest.TestAdapter"; version = "3.0.3"; sha256 = "12f5h28115vv7j17whq7f9fwnww3p7iwfbkq3m24m0si303cgqbw"; })
-+  (fetchNuGet { pname = "MSTest.TestFramework"; version = "3.0.3"; sha256 = "0d9nmgj97qpd4w8x609amcawmcywm2q0r2w1p2hvyah0p5s9m0f3"; })
-   (fetchNuGet { pname = "Newtonsoft.Json"; version = "13.0.1"; sha256 = "0fijg0w6iwap8gvzyjnndds0q4b8anwxxvik7y8vgq97dram4srb"; })
-   (fetchNuGet { pname = "Newtonsoft.Json"; version = "13.0.3"; sha256 = "0xrwysmrn4midrjal8g2hr1bbg38iyisl0svamb11arqws4w2bw7"; })
-   (fetchNuGet { pname = "Newtonsoft.Json.Bson"; version = "1.0.2"; sha256 = "0c27bhy9x3c2n26inq32kmp6drpm71n6mqnmcr19wrlcaihglj35"; })
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix b/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix
-index d158f60f4539..783a9fe3b6bc 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/web-ui/default.nix
-@@ -9,11 +9,11 @@ buildNpmPackage {
-     repo = "ASF-ui";
-     # updated by the update script
-     # this is always the commit that should be used with asf-ui from the latest asf version
--    rev = "114c390c92a889b86cf560def28fb8f39bc4fe54";
--    sha256 = "1ajmi2l6xhv3nlnag2kmkblny925irp4gngdc3mniiimw364p826";
-+    rev = "3078d92e8b8d79571b771f452a53d1789330c541";
-+    hash = "sha256-K3YTgsde9aqtmKuFKjXpoWe6USGpKBlC6eeazuOYTqk=";
-   };
- 
--  npmDepsHash = "sha256-AY1DFuZkB8tOQd2FzHuNZ31rtLlWujP+3AqsMMB2BhU=";
-+  npmDepsHash = "sha256-L+aWsGMUmIsPJRQ4XPg8WOWOqHKcfDQTqUK+vGBHi0Y=";
- 
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/web-ui/update.sh b/pkgs/applications/misc/ArchiSteamFarm/web-ui/update.sh
-index a0c296900e39..7f026383383d 100755
---- a/pkgs/applications/misc/ArchiSteamFarm/web-ui/update.sh
-+++ b/pkgs/applications/misc/ArchiSteamFarm/web-ui/update.sh
-@@ -10,20 +10,14 @@ pushd "$(dirname "$0")"
- ui=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "https://api.github.com/repos/JustArchiNET/ArchiSteamFarm/contents/ASF-ui?ref=$version" | jq -r .sha)
- 
- curl "https://raw.githubusercontent.com/JustArchiNET/ASF-ui/$ui/package-lock.json" -o package-lock.json
--curl "https://raw.githubusercontent.com/JustArchiNET/ASF-ui/$ui/package.json" -o package.json
- 
- # update-source-version doesn't work for some reason
- sed -i "s/rev\\s*=\\s*.*/rev = \"$ui\";/" default.nix
--sed -i "s/sha256\\s*=\\s*.*/sha256 = \"$(nix-prefetch-url --unpack "https://github.com/JustArchiNET/ASF-ui/archive/$ui.tar.gz")\";/" default.nix
-+sed -i "s/hash\\s*=\\s*.*/hash = \"$(nix-prefetch fetchurl --url "https://github.com/JustArchiNET/ASF-ui/archive/$ui.tar.gz")\";/" default.nix
- 
--node2nix \
--  --nodejs-14 \
--  --development \
--  --lock package-lock.json \
--  --node-env ../../../../development/node-packages/node-env.nix \
--  --output node-packages.nix \
--  --composition node-composition.nix \
-+npmDepsHash=$(prefetch-npm-deps ./package-lock.json)
-+sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' -i default.nix
- 
--rm package.json package-lock.json
-+rm package-lock.json
- 
- popd
+  4 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+
+  17 packages failed to build:
+
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.zimports
+- python311Packages.zimports.dist
+- refurb
+- refurb.dist
+- tandoor-recipes
+
+  828 packages built:
+
+- activitywatch
+- adl
+- anime-downloader
+- anime-downloader.dist
+- ansible-lint
+- ansible-lint.dist
+- apache-airflow
+- apache-airflow.dist
+- autosuspend
+- autosuspend.dist
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- azure-cli
+- azure-cli.dist
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- bitwarden-menu
+- bitwarden-menu.dist
+- black (python310Packages.black)
+- black-macchiato (python310Packages.black-macchiato)
+- black-macchiato.dist (python310Packages.black-macchiato.dist)
+- black.dist (python310Packages.black.dist)
+- browsr
+- browsr.dist
+- buildbot
+- buildbot-full
+- buildbot-ui
+- buildbot-worker
+- buildbot-worker.dist
+- buildbot.dist
+- buku
+- buku.dist
+- calcure
+- calcure.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- chia
+- chia-dev-tools
+- chia-dev-tools.dist
+- chia.dist
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+- coconut (python310Packages.coconut)
+- coconut.dist (python310Packages.coconut.dist)
+- conan
+- conan.dist
+- cryptop
+- cryptop.dist
+- cura
+- cve-bin-tool
+- cve-bin-tool.dist
+- cwltool
+- cwltool.dist
+- datadog-agent
+- datadog-process-agent
+- deltachat-cursed
+- deltachat-cursed.dist
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- flexget
+- flexget.dist
+- flitter
+- gnome-keysign
+- gnome-keysign.dist
+- grab-site
+- grab-site.dist
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.hive
+- home-assistant-component-tests.nest
+- home-assistant-component-tests.plugwise
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.sia
+- isort (python310Packages.isort)
+- isort.dist (python310Packages.isort.dist)
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python310Packages.json-schema-for-humans.dist)
+- keepmenu
+- keepmenu.dist
+- magic-wormhole (python310Packages.magic-wormhole)
+- magic-wormhole.dist (python310Packages.magic-wormhole.dist)
+- mnamer
+- mnamer.dist
+- mpdevil
+- mycli
+- mycli.dist
+- mypy (python310Packages.mypy)
+- mypy.dist (python310Packages.mypy.dist)
+- napalm
+- napalm.dist
+- napari (python310Packages.napari)
+- napari.dist (python310Packages.napari.dist)
+- nix-pin
+- openai-full
+- openai-full.dist
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- patray
+- patray.dist
+- peering-manager
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pokete
+- portmod
+- portmod.dist
+- prospector
+- prospector.dist
+- pylint (python310Packages.pylint)
+- pylint.dist (python310Packages.pylint.dist)
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.aiokef
+- python310Packages.aiokef.dist
+- python310Packages.algebraic-data-types
+- python310Packages.algebraic-data-types.dist
+- python310Packages.angr
+- python310Packages.angr.dist
+- python310Packages.angrcli
+- python310Packages.angrcli.dist
+- python310Packages.angrop
+- python310Packages.angrop.dist
+- python310Packages.app-model
+- python310Packages.app-model.dist
+- python310Packages.applicationinsights
+- python310Packages.applicationinsights.dist
+- python310Packages.aria2p
+- python310Packages.aria2p.dist
+- python310Packages.autobahn
+- python310Packages.autobahn.dist
+- python310Packages.avro-python3
+- python310Packages.avro-python3.dist
+- python310Packages.awkward
+- python310Packages.awkward-cpp
+- python310Packages.awkward-cpp.dist
+- python310Packages.awkward.dist
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python310Packages.azure-identity
+- python310Packages.azure-identity.dist
+- python310Packages.baselines
+- python310Packages.baselines.dist
+- python310Packages.betterproto
+- python310Packages.betterproto.dist
+- python310Packages.cairo-lang
+- python310Packages.cairo-lang.dist
+- python310Packages.cattrs
+- python310Packages.cattrs.dist
+- python310Packages.chalice
+- python310Packages.chalice.dist
+- python310Packages.channels
+- python310Packages.channels-redis
+- python310Packages.channels-redis.dist
+- python310Packages.channels.dist
+- python310Packages.ciscoconfparse
+- python310Packages.ciscoconfparse.dist
+- python310Packages.concurrent-log-handler
+- python310Packages.concurrent-log-handler.dist
+- python310Packages.cwl-upgrader
+- python310Packages.cwl-upgrader.dist
+- python310Packages.cwl-utils
+- python310Packages.cwl-utils.dist
+- python310Packages.daphne
+- python310Packages.daphne.dist
+- python310Packages.dataclasses-json
+- python310Packages.dataclasses-json.dist
+- python310Packages.dataclasses-serialization
+- python310Packages.dataclasses-serialization.dist
+- python310Packages.diff-cover
+- python310Packages.diff-cover.dist
+- python310Packages.diofant
+- python310Packages.diofant.dist
+- python310Packages.django-storages
+- python310Packages.django-storages.dist
+- python310Packages.django-stubs
+- python310Packages.django-stubs.dist
+- python310Packages.dragonfly
+- python310Packages.dragonfly.dist
+- python310Packages.duckdb
+- python310Packages.duckdb-engine
+- python310Packages.duckdb-engine.dist
+- python310Packages.duckdb.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.fingerprints
+- python310Packages.fingerprints.dist
+- python310Packages.flake8-bugbear
+- python310Packages.flake8-bugbear.dist
+- python310Packages.flake8-import-order
+- python310Packages.flake8-import-order.dist
+- python310Packages.fontmake
+- python310Packages.fontmake.dist
+- python310Packages.fuzzytm
+- python310Packages.fuzzytm.dist
+- python310Packages.gcsfs
+- python310Packages.gcsfs.dist
+- python310Packages.gensim
+- python310Packages.gensim.dist
+- python310Packages.globus-sdk
+- python310Packages.globus-sdk.dist
+- python310Packages.glyphslib
+- python310Packages.glyphslib.dist
+- python310Packages.google-cloud-asset
+- python310Packages.google-cloud-asset.dist
+- python310Packages.google-cloud-automl
+- python310Packages.google-cloud-automl.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery-datatransfer
+- python310Packages.google-cloud-bigquery-datatransfer.dist
+- python310Packages.google-cloud-bigquery.dist
+- python310Packages.google-cloud-container
+- python310Packages.google-cloud-container.dist
+- python310Packages.google-cloud-datacatalog
+- python310Packages.google-cloud-datacatalog.dist
+- python310Packages.google-cloud-dataproc
+- python310Packages.google-cloud-dataproc.dist
+- python310Packages.google-cloud-iam
+- python310Packages.google-cloud-iam.dist
+- python310Packages.google-cloud-iot
+- python310Packages.google-cloud-iot.dist
+- python310Packages.google-cloud-pubsub
+- python310Packages.google-cloud-pubsub.dist
+- python310Packages.google-cloud-storage
+- python310Packages.google-cloud-storage.dist
+- python310Packages.google-nest-sdm
+- python310Packages.google-nest-sdm.dist
+- python310Packages.gradient
+- python310Packages.gradient.dist
+- python310Packages.hypothesmith
+- python310Packages.hypothesmith.dist
+- python310Packages.ics
+- python310Packages.ics.dist
+- python310Packages.immutables
+- python310Packages.immutables.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.labgrid
+- python310Packages.labgrid.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.laspy
+- python310Packages.laspy.dist
+- python310Packages.laszip
+- python310Packages.laszip.dist
+- python310Packages.lektor
+- python310Packages.lektor.dist
+- python310Packages.libcst
+- python310Packages.libcst.dist
+- python310Packages.logilab-common
+- python310Packages.logilab-common.dist
+- python310Packages.logilab-constraint
+- python310Packages.logilab-constraint.dist
+- python310Packages.loguru
+- python310Packages.loguru.dist
+- python310Packages.lsprotocol
+- python310Packages.lsprotocol.dist
+- python310Packages.magic-wormhole-mailbox-server
+- python310Packages.magic-wormhole-mailbox-server.dist
+- python310Packages.magic-wormhole-transit-relay
+- python310Packages.magic-wormhole-transit-relay.dist
+- python310Packages.magicgui
+- python310Packages.magicgui.dist
+- python310Packages.marshmallow-dataclass
+- python310Packages.marshmallow-dataclass.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.msal-extensions
+- python310Packages.msal-extensions.dist
+- python310Packages.mypy-boto3-builder
+- python310Packages.mypy-boto3-builder.dist
+- python310Packages.mypy-extensions
+- python310Packages.mypy-extensions.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.napari-npe2
+- python310Packages.napari-npe2.dist
+- python310Packages.notify-py
+- python310Packages.notify-py.dist
+- python310Packages.nptyping
+- python310Packages.nptyping.dist
+- python310Packages.numpy-stl
+- python310Packages.numpy-stl.dist
+- python310Packages.opencensus-ext-azure
+- python310Packages.opencensus-ext-azure.dist
+- python310Packages.pathy
+- python310Packages.pathy.dist
+- python310Packages.pinecone-client
+- python310Packages.pinecone-client.dist
+- python310Packages.pipdeptree
+- python310Packages.pipdeptree.dist
+- python310Packages.pixelmatch
+- python310Packages.pixelmatch.dist
+- python310Packages.plugwise
+- python310Packages.plugwise.dist
+- python310Packages.portalocker
+- python310Packages.portalocker.dist
+- python310Packages.progressbar2
+- python310Packages.progressbar2.dist
+- python310Packages.psygnal
+- python310Packages.psygnal.dist
+- python310Packages.ptpython
+- python310Packages.ptpython.dist
+- python310Packages.py-ecc
+- python310Packages.py-ecc.dist
+- python310Packages.py-eth-sig-utils
+- python310Packages.py-eth-sig-utils.dist
+- python310Packages.pyannotate
+- python310Packages.pyannotate.dist
+- python310Packages.pyaussiebb
+- python310Packages.pyaussiebb.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python310Packages.pyhiveapi
+- python310Packages.pyhiveapi.dist
+- python310Packages.pylama
+- python310Packages.pylama.dist
+- python310Packages.pylint-celery
+- python310Packages.pylint-celery.dist
+- python310Packages.pylint-django
+- python310Packages.pylint-django.dist
+- python310Packages.pylint-flask
+- python310Packages.pylint-flask.dist
+- python310Packages.pylint-plugin-utils
+- python310Packages.pylint-plugin-utils.dist
+- python310Packages.pyls-flake8
+- python310Packages.pyls-flake8.dist
+- python310Packages.pyls-isort
+- python310Packages.pyls-isort.dist
+- python310Packages.pyls-memestra
+- python310Packages.pyls-memestra.dist
+- python310Packages.pyls-spyder
+- python310Packages.pyls-spyder.dist
+- python310Packages.pylsp-mypy
+- python310Packages.pylsp-mypy.dist
+- python310Packages.pylsp-rope
+- python310Packages.pylsp-rope.dist
+- python310Packages.pynput
+- python310Packages.pynput.dist
+- python310Packages.pynrrd
+- python310Packages.pynrrd.dist
+- python310Packages.pysiaalarm
+- python310Packages.pysiaalarm.dist
+- python310Packages.pysychonaut
+- python310Packages.pysychonaut.dist
+- python310Packages.pytest-annotate
+- python310Packages.pytest-annotate.dist
+- python310Packages.pytest-black
+- python310Packages.pytest-black.dist
+- python310Packages.pytest-isort
+- python310Packages.pytest-isort.dist
+- python310Packages.pytest-mypy
+- python310Packages.pytest-mypy-plugins
+- python310Packages.pytest-mypy-plugins.dist
+- python310Packages.pytest-mypy.dist
+- python310Packages.pytest-pylint
+- python310Packages.pytest-pylint.dist
+- python310Packages.python-fx
+- python310Packages.python-fx.dist
+- python310Packages.python-lsp-black
+- python310Packages.python-lsp-black.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.python-lsp-server
+- python310Packages.python-lsp-server.dist
+- python310Packages.python-utils
+- python310Packages.python-utils.dist
+- python310Packages.qiling
+- python310Packages.qiling.dist
+- python310Packages.qtile
+- python310Packages.qtile-extras
+- python310Packages.qtile-extras.dist
+- python310Packages.qtile.dist
+- python310Packages.ray
+- python310Packages.ray.dist
+- python310Packages.renault-api
+- python310Packages.renault-api.dist
+- python310Packages.requests-cache
+- python310Packages.requests-cache.dist
+- python310Packages.returns
+- python310Packages.returns.dist
+- python310Packages.ruff-lsp
+- python310Packages.ruff-lsp.dist
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python310Packages.schema-salad
+- python310Packages.schema-salad.dist
+- python310Packages.scikit-build-core
+- python310Packages.scikit-build-core.dist
+- python310Packages.setuptools-lint
+- python310Packages.setuptools-lint.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.smart-open
+- python310Packages.smart-open.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- spyder (python310Packages.spyder)
+- spyder.dist (python310Packages.spyder.dist)
+- python310Packages.spyse-python
+- python310Packages.spyse-python.dist
+- python310Packages.sqlglot
+- python310Packages.sqlglot.dist
+- python310Packages.statmake
+- python310Packages.statmake.dist
+- python310Packages.strawberry-graphql
+- python310Packages.strawberry-graphql.dist
+- python310Packages.tatsu
+- python310Packages.tatsu.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.toggl-cli
+- python310Packages.toggl-cli.dist
+- python310Packages.tvdb_api
+- python310Packages.tvdb_api.dist
+- python310Packages.typed-settings
+- python310Packages.typed-settings.dist
+- python310Packages.typical
+- python310Packages.typical.dist
+- python310Packages.typing-inspect
+- python310Packages.typing-inspect.dist
+- python310Packages.ufo2ft
+- python310Packages.ufo2ft.dist
+- python310Packages.ufoLib2
+- python310Packages.ufoLib2.dist
+- python310Packages.uproot
+- python310Packages.uproot.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python310Packages.voluptuous-stubs
+- python310Packages.voluptuous-stubs.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python310Packages.xnatpy
+- python310Packages.xnatpy.dist
+- python310Packages.zimports
+- python310Packages.zimports.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.aiokef
+- python311Packages.aiokef.dist
+- python311Packages.algebraic-data-types
+- python311Packages.algebraic-data-types.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.app-model
+- python311Packages.app-model.dist
+- python311Packages.applicationinsights
+- python311Packages.applicationinsights.dist
+- python311Packages.aria2p
+- python311Packages.aria2p.dist
+- python311Packages.autobahn
+- python311Packages.autobahn.dist
+- python311Packages.avro-python3
+- python311Packages.avro-python3.dist
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.betterproto
+- python311Packages.betterproto.dist
+- python311Packages.black
+- python311Packages.black-macchiato
+- python311Packages.black-macchiato.dist
+- python311Packages.black.dist
+- python311Packages.cairo-lang
+- python311Packages.cairo-lang.dist
+- python311Packages.cattrs
+- python311Packages.cattrs.dist
+- python311Packages.chalice
+- python311Packages.chalice.dist
+- python311Packages.channels
+- python311Packages.channels-redis
+- python311Packages.channels-redis.dist
+- python311Packages.channels.dist
+- python311Packages.ciscoconfparse
+- python311Packages.ciscoconfparse.dist
+- python311Packages.coconut
+- python311Packages.coconut.dist
+- python311Packages.concurrent-log-handler
+- python311Packages.concurrent-log-handler.dist
+- python311Packages.daphne
+- python311Packages.daphne.dist
+- python311Packages.dataclasses-json
+- python311Packages.dataclasses-json.dist
+- python311Packages.dataclasses-serialization
+- python311Packages.dataclasses-serialization.dist
+- python311Packages.diff-cover
+- python311Packages.diff-cover.dist
+- python311Packages.diofant
+- python311Packages.diofant.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs.dist
+- python311Packages.dragonfly
+- python311Packages.dragonfly.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.fingerprints
+- python311Packages.fingerprints.dist
+- python311Packages.flake8-bugbear
+- python311Packages.flake8-bugbear.dist
+- python311Packages.flake8-import-order
+- python311Packages.flake8-import-order.dist
+- python311Packages.fontmake
+- python311Packages.fontmake.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.globus-sdk
+- python311Packages.globus-sdk.dist
+- python311Packages.glyphslib
+- python311Packages.glyphslib.dist
+- python311Packages.google-cloud-asset
+- python311Packages.google-cloud-asset.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-datatransfer
+- python311Packages.google-cloud-bigquery-datatransfer.dist
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.google-cloud-container
+- python311Packages.google-cloud-container.dist
+- python311Packages.google-cloud-datacatalog
+- python311Packages.google-cloud-datacatalog.dist
+- python311Packages.google-cloud-dataproc
+- python311Packages.google-cloud-dataproc.dist
+- python311Packages.google-cloud-iam
+- python311Packages.google-cloud-iam.dist
+- python311Packages.google-cloud-iot
+- python311Packages.google-cloud-iot.dist
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.hypothesmith
+- python311Packages.hypothesmith.dist
+- python311Packages.ics
+- python311Packages.ics.dist
+- python311Packages.immutables
+- python311Packages.immutables.dist
+- python311Packages.isort
+- python311Packages.isort.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.json-schema-for-humans
+- python311Packages.json-schema-for-humans.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.labgrid
+- python311Packages.labgrid.dist
+- python311Packages.laspy
+- python311Packages.laspy.dist
+- python311Packages.laszip
+- python311Packages.laszip.dist
+- python311Packages.lektor
+- python311Packages.lektor.dist
+- python311Packages.libcst
+- python311Packages.libcst.dist
+- python311Packages.logilab-common
+- python311Packages.logilab-common.dist
+- python311Packages.logilab-constraint
+- python311Packages.logilab-constraint.dist
+- python311Packages.loguru
+- python311Packages.loguru.dist
+- python311Packages.lsprotocol
+- python311Packages.lsprotocol.dist
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-mailbox-server
+- python311Packages.magic-wormhole-mailbox-server.dist
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python311Packages.marshmallow-dataclass
+- python311Packages.marshmallow-dataclass.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.mypy
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python311Packages.mypy-extensions
+- python311Packages.mypy-extensions.dist
+- python311Packages.mypy.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.notify-py
+- python311Packages.notify-py.dist
+- python311Packages.nptyping
+- python311Packages.nptyping.dist
+- python311Packages.numpy-stl
+- python311Packages.numpy-stl.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.pinecone-client
+- python311Packages.pinecone-client.dist
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- python311Packages.pixelmatch
+- python311Packages.pixelmatch.dist
+- python311Packages.plugwise
+- python311Packages.plugwise.dist
+- python311Packages.portalocker
+- python311Packages.portalocker.dist
+- python311Packages.progressbar2
+- python311Packages.progressbar2.dist
+- python311Packages.psygnal
+- python311Packages.psygnal.dist
+- python311Packages.ptpython
+- python311Packages.ptpython.dist
+- python311Packages.py-ecc
+- python311Packages.py-ecc.dist
+- python311Packages.py-eth-sig-utils
+- python311Packages.py-eth-sig-utils.dist
+- python311Packages.pyannotate
+- python311Packages.pyannotate.dist
+- python311Packages.pyaussiebb
+- python311Packages.pyaussiebb.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.pyhiveapi
+- python311Packages.pyhiveapi.dist
+- python311Packages.pylama
+- python311Packages.pylama.dist
+- python311Packages.pylint
+- python311Packages.pylint-celery
+- python311Packages.pylint-celery.dist
+- python311Packages.pylint-django
+- python311Packages.pylint-django.dist
+- python311Packages.pylint-flask
+- python311Packages.pylint-flask.dist
+- python311Packages.pylint-plugin-utils
+- python311Packages.pylint-plugin-utils.dist
+- python311Packages.pylint.dist
+- python311Packages.pyls-flake8
+- python311Packages.pyls-flake8.dist
+- python311Packages.pyls-isort
+- python311Packages.pyls-isort.dist
+- python311Packages.pyls-memestra
+- python311Packages.pyls-memestra.dist
+- python311Packages.pyls-spyder
+- python311Packages.pyls-spyder.dist
+- python311Packages.pylsp-mypy
+- python311Packages.pylsp-mypy.dist
+- python311Packages.pylsp-rope
+- python311Packages.pylsp-rope.dist
+- python311Packages.pynput
+- python311Packages.pynput.dist
+- python311Packages.pynrrd
+- python311Packages.pynrrd.dist
+- python311Packages.pysiaalarm
+- python311Packages.pysiaalarm.dist
+- python311Packages.pysychonaut
+- python311Packages.pysychonaut.dist
+- python311Packages.pytest-annotate
+- python311Packages.pytest-annotate.dist
+- python311Packages.pytest-black
+- python311Packages.pytest-black.dist
+- python311Packages.pytest-isort
+- python311Packages.pytest-isort.dist
+- python311Packages.pytest-mypy
+- python311Packages.pytest-mypy-plugins
+- python311Packages.pytest-mypy-plugins.dist
+- python311Packages.pytest-mypy.dist
+- python311Packages.pytest-pylint
+- python311Packages.pytest-pylint.dist
+- python311Packages.python-fx
+- python311Packages.python-fx.dist
+- python311Packages.python-lsp-black
+- python311Packages.python-lsp-black.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.python-lsp-server
+- python311Packages.python-lsp-server.dist
+- python311Packages.python-utils
+- python311Packages.python-utils.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.qtile
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.qtile.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.requests-cache
+- python311Packages.requests-cache.dist
+- python311Packages.returns
+- python311Packages.returns.dist
+- python311Packages.ruff-lsp
+- python311Packages.ruff-lsp.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+- python311Packages.scikit-build-core
+- python311Packages.scikit-build-core.dist
+- python311Packages.setuptools-lint
+- python311Packages.setuptools-lint.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- python311Packages.spyder
+- python311Packages.spyder.dist
+- python311Packages.spyse-python
+- python311Packages.spyse-python.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python311Packages.statmake
+- python311Packages.statmake.dist
+- python311Packages.strawberry-graphql
+- python311Packages.strawberry-graphql.dist
+- python311Packages.tatsu
+- python311Packages.tatsu.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.tvdb_api
+- python311Packages.tvdb_api.dist
+- python311Packages.typed-settings
+- python311Packages.typed-settings.dist
+- python311Packages.typical
+- python311Packages.typical.dist
+- python311Packages.typing-inspect
+- python311Packages.typing-inspect.dist
+- python311Packages.ufo2ft
+- python311Packages.ufo2ft.dist
+- python311Packages.ufoLib2
+- python311Packages.ufoLib2.dist
+- python311Packages.voluptuous-stubs
+- python311Packages.voluptuous-stubs.dist
+- python311Packages.xnatpy
+- python311Packages.xnatpy.dist
+- qmake2cmake
+- qmake2cmake.dist
+- qtile
+- remarkable-mouse
+- remarkable-mouse.dist
+- rstfmt
+- rstfmt.dist
+- snakemake
+- snakemake.dist
+- sqlfluff
+- sqlfluff.dist
+- streamdeck-ui
+- streamdeck-ui.dist
+- sublime-music
+- sublime-music.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- thonny
+- thonny.dist
+- todoman
+- todoman.dist
+- tts
+- tts.dist
+- tvnamer
+- tvnamer.dist
+- ulauncher
+- ulauncher.dist
+- vimPlugins.YouCompleteMe
+- vimPlugins.vim-isort
+- vscode-extensions.ms-python.python
+- wal_e
+- wal_e.dist
+- wapiti
+- wapiti.dist
+- ycmd
+- zfs-replicate
+- zfs-replicate.dist
