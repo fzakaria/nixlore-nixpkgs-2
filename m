@@ -1,27 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composable_kernel: revert split output workaround
-Date: Tue, 06 Jun 2023 01:41:35 +0000
-Message-ID: <236183.rc1218770905@nixpkgs.nixlore.dev>
-In-Reply-To: <236183.rc1218768197@nixpkgs.nixlore.dev>
-References: <236183@nixpkgs.nixlore.dev> <236183.rc1218768197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: 1.4.2 -> 1.4.6
+Date: Tue, 06 Jun 2023 01:41:38 +0000
+Message-ID: <236157.r1464021696@nixpkgs.nixlore.dev>
+In-Reply-To: <236157@nixpkgs.nixlore.dev>
+References: <236157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236183#discussion_r1218770905
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236157#pullrequestreview-1464021696
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-> @@ -14,108 +13,73 @@
-> [...]
-> -    ];
-> -
-> -    cmakeFlags = [
-> -      "-DCMAKE_C_COMPILER=hipcc"
-> -      "-DCMAKE_CXX_COMPILER=hipcc"
-> -    ] ++ lib.optionals (gpuTargets != [ ]) [
-> -      "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-> -      "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+Approved.
 
-Oh yep, but I think `GPU_TARGETS` should already cover that for this project, right?
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
