@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_2.0_=E2=86=92_2.1?=
-Date: Tue, 06 Jun 2023 08:28:59 +0000
-Message-ID: <234932.c1578177813@nixpkgs.nixlore.dev>
-In-Reply-To: <234932@nixpkgs.nixlore.dev>
-References: <234932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 3.1.2-12912 -> 3.1.2-13107
+Date: Tue, 06 Jun 2023 13:39:38 +0000
+Message-ID: <235007.c1578790971@nixpkgs.nixlore.dev>
+In-Reply-To: <235007@nixpkgs.nixlore.dev>
+References: <235007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234932#issuecomment-1578177813
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235007#issuecomment-1578790971
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236232
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/978
