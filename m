@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build of some GUI apps when cudaSupport is enabled
-Date: Tue, 06 Jun 2023 02:27:43 +0000
-Message-ID: <234731.c1577799169@nixpkgs.nixlore.dev>
-In-Reply-To: <234731@nixpkgs.nixlore.dev>
-References: <234731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: fix execution of Python test suite
+Date: Tue, 06 Jun 2023 03:34:39 +0000
+Message-ID: <234961.r1464194002@nixpkgs.nixlore.dev>
+In-Reply-To: <234961@nixpkgs.nixlore.dev>
+References: <234961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234731#issuecomment-1577799169
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234961#pullrequestreview-1464194002
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/973
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
