@@ -1,26 +1,16 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zitadel-tools: init at 0.4.0
-Date: Tue, 06 Jun 2023 14:58:28 +0000
-Message-ID: <234501.rc1219810589@nixpkgs.nixlore.dev>
-In-Reply-To: <234501.patch.9d519307e3fe@nixpkgs.nixlore.dev>
-References: <234501@nixpkgs.nixlore.dev> <234501.patch.9d519307e3fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add grafanaPlugins.grafana-clickhouse-datasource
+Date: Tue, 06 Jun 2023 19:37:57 +0000
+Message-ID: <234347.c1579340874@nixpkgs.nixlore.dev>
+In-Reply-To: <234347@nixpkgs.nixlore.dev>
+References: <234347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234501#discussion_r1219810589
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234347#issuecomment-1579340874
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zitadel-tools/default.nix b/pkgs/tools/misc/zitadel-tools/default.nix
-
-You could set the version by setting the `ldflags` with `-X main.version=${version}`.
-
-```nix
-ldflags = [
-  "-s" "-w"
-  "-X main.version=${version}"
-];
-```
-
-You could also set the other variables (i.e., `date`, `commit`) in this way.
+Hi! I happen to need the same thing. Your approach is fine for downloading the appropriate zipfile, however I would always prefer building things from source. In this case maybe a compromise of downloading the x86_64-linux zipfile (regardless of our platform), then building the go binary from source and replacing it in the zipfile.
+Let me know if you want to try this, or if you would like me to pick this up in a separate PR.
