@@ -1,27 +1,37 @@
-From: "punkeel" <punkeel@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kcov on Darwin
-Date: Tue, 06 Jun 2023 18:15:32 +0000
-Message-ID: <236321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/udev: silence harmless warnings
+Date: Tue, 06 Jun 2023 18:20:01 +0000
+Message-ID: <236322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236321
-X-GitHub-Login: punkeel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236322
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-Code coverage tester for compiled programs, Python, and shell scripts
+This is something I had on my list for a while.
 
-kcov is already supported by Nix on Linux: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/analysis/kcov/default.nix, but not on Darwin
+`udevRulesFor` generates a lot of warnings like:
 
+    substituteStream(): WARNING: pattern '"/sbin/modprobe' doesn't match anything
+    in file '/nix/store/.../95-dm-notify.rules'
 
-This package is supported by [Brew](https://github.com/Homebrew/homebrew-core/blob/69f3a9e0ed6e972f58113d2178fb150c5c953d94/Formula/kcov.rb) **on macOS**, and they don't seem to be patching it?
+due to the (preemptive) substitution of common paths in the default udev rules.
+In this case a file having no matches is not unepected and poses no issue at
+all.
 
+###### Things done
 
-**Maintainers**
-cc @gal_bolle @ekleog
+- [x] Tested with `nixosTests.simple`, not sure what else to do
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236321
+GitHub: https://github.com/NixOS/nixpkgs/pull/236322
+base-commit: 9328447b76c8499916a2c24f036683d6327b9693
