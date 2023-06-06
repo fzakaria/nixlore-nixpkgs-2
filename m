@@ -1,55 +1,51 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libLAS: unpin boost172
-Date: Tue, 06 Jun 2023 17:50:25 +0000
-Message-ID: <236319.patch.7123725134f1@nixpkgs.nixlore.dev>
-In-Reply-To: <236319@nixpkgs.nixlore.dev>
-References: <236319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: 0.13.1 -> 0.13.2
+Date: Tue, 06 Jun 2023 17:54:43 +0000
+Message-ID: <236264.r1465772614@nixpkgs.nixlore.dev>
+In-Reply-To: <236264@nixpkgs.nixlore.dev>
+References: <236264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236319/commits/7123725134f153cb069bba16f12f9b15b10c90eb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236264#pullrequestreview-1465772614
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libLAS/default.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 11 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libLAS/default.nix b/pkgs/development/libraries/libLAS/default.nix
-index 3fd247dc4e82..fc55f14f118e 100644
---- a/pkgs/development/libraries/libLAS/default.nix
-+++ b/pkgs/development/libraries/libLAS/default.nix
-@@ -15,6 +15,16 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/libLAS/libLAS/commit/ded463732db1f9baf461be6f3fe5b8bb683c41cd.patch";
-       sha256 = "sha256-aWMpazeefDHE9OzuLR3FJ8+oXeGhEsk1igEm6j2DUnw=";
-     })
-+    (fetchpatch {
-+      name = "fix-build-with-boost-1.73-1.patch";
-+      url = "https://github.com/libLAS/libLAS/commit/af431abce95076b59f4eb7c6ef0930ca57c8a063.patch";
-+      hash = "sha256-2lr028t5hq3oOLZFXnvIJXCUsoVHbG/Mus93OZvi5ZU=";
-+    })
-+    (fetchpatch {
-+      name = "fix-build-with-boost-1.73-2.patch";
-+      url = "https://github.com/libLAS/libLAS/commit/0d3b8d75f371a6b7c605bbe5293091cb64a7e2d3.patch";
-+      hash = "sha256-gtNIazR+l1h+Xef+4qQc7EVi+Nlht3F8CrwkINothtA=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 349550028226..59af08fce333 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21975,9 +21975,7 @@ with pkgs;
- 
-   libgtop = callPackage ../development/libraries/libgtop { };
- 
--  libLAS = callPackage ../development/libraries/libLAS {
--    boost = boost172;
--  };
-+  libLAS = callPackage ../development/libraries/libLAS { };
- 
-   liblaxjson = callPackage ../development/libraries/liblaxjson { };
- 
+Result of `nixpkgs-review pr 236264` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  20 packages built:
+
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
