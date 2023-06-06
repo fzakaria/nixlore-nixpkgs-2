@@ -1,37 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
-Date: Tue, 06 Jun 2023 19:13:57 +0000
-Message-ID: <236229.c1579313592@nixpkgs.nixlore.dev>
-In-Reply-To: <236229@nixpkgs.nixlore.dev>
-References: <236229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] onlykey: 5.3.4 -> 5.5.0 and use NodeJS-18
+Date: Tue, 06 Jun 2023 19:15:24 +0000
+Message-ID: <236329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#issuecomment-1579313592
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236329
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added ` gnugrep: disable gnulib tests on x86_64-darwin as well`. It's a slightly different but equivalent patch that uses equivalent helpers:
+###### Description of changes
 
-```diff
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -19,2 +19,4 @@ stdenv.mkDerivation {
--  # Some gnulib tests fail on Musl: https://github.com/NixOS/nixpkgs/pull/228714
--  postPatch = if stdenv.hostPlatform.isMusl then ''
-+  # Some gnulib tests fail
-+  # - on Musl: https://github.com/NixOS/nixpkgs/pull/228714
-+  # - on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1576826330
-+  postPatch = if stdenv.hostPlatform.isMusl || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) then ''
-```
+The previous package was built with NodeJS 14 which is EOL. I've also taken this opportunity to update the package to its latest version.
 
-Tested eval as:
+###### Things done
 
-```
-$ nix repl . --argstr system x86_64-darwin
-nix-repl> gnugrep.postPatch
-"sed -i 's:gnulib-tests::g' Makefile.in\n"
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Looks expected.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236329
+base-commit: 5399c9ac5a484e2673d7ef01e271907b965571a9
