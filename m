@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnugrep: enable parallel build and tests
-Date: Tue, 06 Jun 2023 08:07:14 +0000
-Message-ID: <236229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnugrep: enable parallel build and tests
+Date: Tue, 06 Jun 2023 08:07:15 +0000
+Message-ID: <236229.patch.e27de0051702@nixpkgs.nixlore.dev>
+In-Reply-To: <236229@nixpkgs.nixlore.dev>
+References: <236229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229/commits/e27de0051702e7c134b2e5746e116b44302dc15e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,22 @@ On a 16-core system number changes are:
 - before: 1m34s
 - after: 39s
 
-2.5x speedup. If ./configure phase was faster the change would be even more substantial.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+2.5x speedup. If ./configure phase was faster the change would be even
+more substantial.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236229
-base-commit: 57d43eef309e7febffd9723c5dc380a29bdac2fb
+ pkgs/tools/text/gnugrep/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 75c6f6950737..e0f4e5f8d4aa 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation {
+     export MKDIR_P="mkdir -p"
+   '';
+ 
++  enableParallelBuilding = true;
++
+   # Fix reference to sh in bootstrap-tools, and invoke grep via
+   # absolute path rather than looking at argv[0].
+   postInstall =
