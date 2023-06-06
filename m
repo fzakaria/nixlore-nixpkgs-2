@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim: install desktop application icon
-Date: Tue, 06 Jun 2023 02:27:45 +0000
-Message-ID: <231952.c1577799179@nixpkgs.nixlore.dev>
-In-Reply-To: <231952@nixpkgs.nixlore.dev>
-References: <231952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduinoOTA: init at 1.4.1
+Date: Tue, 06 Jun 2023 10:16:21 +0000
+Message-ID: <232055.r1464831817@nixpkgs.nixlore.dev>
+In-Reply-To: <232055@nixpkgs.nixlore.dev>
+References: <232055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231952#issuecomment-1577799179
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232055#pullrequestreview-1464831817
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/973
+LGTM
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
