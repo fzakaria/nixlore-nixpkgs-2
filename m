@@ -1,27 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pufferpanel: build frontend from source
-Date: Tue, 06 Jun 2023 09:18:20 +0000
-Message-ID: <234124.rc1219260511@nixpkgs.nixlore.dev>
-In-Reply-To: <234124.rc1219142105@nixpkgs.nixlore.dev>
-References: <234124@nixpkgs.nixlore.dev> <234124.rc1219142105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] questdb: init at 7.1.3
+Date: Tue, 06 Jun 2023 11:06:54 +0000
+Message-ID: <234069.c1578489891@nixpkgs.nixlore.dev>
+In-Reply-To: <234069@nixpkgs.nixlore.dev>
+References: <234069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234124#discussion_r1219260511
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234069#issuecomment-1578489891
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pufferpanel/default.nix b/pkgs/servers/pufferpanel/default.nix
-> @@ -1,43 +1,59 @@
-> [...]
-> -, pathDeps ? [ ]
-> +, applyPatches
-> +, buildGoModule
-> +, pkgsBuildBuild # buildNpmPackage
-> +, makeWrapper
-> +, go-swag
->  , nixosTests
-> +, pathDeps ? [ ]
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This was added in #128243 when package was introduced, not sure why though. If this won’t be considered a breaking change for backport, I’m all in for removing it.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2307
