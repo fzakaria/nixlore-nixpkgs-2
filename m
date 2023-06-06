@@ -1,42 +1,37 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] variety: fix script shell
-Date: Tue, 06 Jun 2023 16:01:14 +0000
-Message-ID: <236302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] variety: fix script shell
+Date: Tue, 06 Jun 2023 16:01:15 +0000
+Message-ID: <236302.patch.31da5313e08e@nixpkgs.nixlore.dev>
+In-Reply-To: <236302@nixpkgs.nixlore.dev>
+References: <236302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236302/commits/31da5313e08ea9a464b1211206988935ce3105f9
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The scripts are copied to the user directory and they are not updated with the package. When the bash path is changed, the shebang will stop working. This patch change the code so that the bash is called directly instead of relying on the shebang.
-
-https://github.com/NixOS/nixpkgs/pull/154891 doesn't work. This fixes https://github.com/NixOS/nixpkgs/issues/154840 actually.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236302
-base-commit: c14dac6f253bc601405f935b0b2f0d1436c9504c
+ pkgs/applications/misc/variety/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/variety/default.nix b/pkgs/applications/misc/variety/default.nix
+index 5d9965c0d14a..da6d7b48696a 100644
+--- a/pkgs/applications/misc/variety/default.nix
++++ b/pkgs/applications/misc/variety/default.nix
+@@ -75,10 +75,9 @@ python3.pkgs.buildPythonApplication rec {
+     substituteInPlace variety_lib/varietyconfig.py \
+       --replace "__variety_data_directory__ = \"../data\"" \
+                 "__variety_data_directory__ = \"$out/share/variety\""
+-    substituteInPlace data/scripts/set_wallpaper \
+-      --replace /bin/bash ${runtimeShell}
+-    substituteInPlace data/scripts/get_wallpaper \
+-      --replace /bin/bash ${runtimeShell}
++    substituteInPlace variety/VarietyWindow.py \
++      --replace '[script,' '["${runtimeShell}", script,' \
++      --replace 'check_output(script)' 'check_output(["${runtimeShell}", script])'
+   '';
+ 
+   meta = with lib; {
