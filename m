@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/caddy: change `acmeCA` default to `null`, omit empty `bind` directive
-Date: Mon, 05 Jun 2023 16:04:04 +0000
-Message-ID: <219791.c1577075547@nixpkgs.nixlore.dev>
-In-Reply-To: <219791@nixpkgs.nixlore.dev>
-References: <219791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
+Date: Tue, 06 Jun 2023 08:02:19 +0000
+Message-ID: <220054.c1578134078@nixpkgs.nixlore.dev>
+In-Reply-To: <220054@nixpkgs.nixlore.dev>
+References: <220054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219791#issuecomment-1577075547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#issuecomment-1578134078
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2302
+https://discourse.nixos.org/t/prs-already-reviewed/2617/976
