@@ -1,40 +1,46 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi: drop pennae from maintainers
-Date: Tue, 06 Jun 2023 21:33:21 +0000
-Message-ID: <236363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi: drop pennae from maintainers
+Date: Tue, 06 Jun 2023 21:33:22 +0000
+Message-ID: <236363.patch.912caf09f73d@nixpkgs.nixlore.dev>
+In-Reply-To: <236363@nixpkgs.nixlore.dev>
+References: <236363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236363/commits/912caf09f73d79d788ed8212d98b69134c1dd8fc
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-not using this any more, and really don't have the energy to deal with neither the fallout of ubnt not officially supporting mongodb newer than 3.6, nor the hacks nixpkgs contains to work around that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+not using this any more, and really don't have the energy to deal with
+neither the fallout of ubnt not officially supporting mongodb newer than
+3.6, nor the hacks nixpkgs contains to work around that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236363
-base-commit: 4dfd05a0ca47405e1ded5409c19cb57110c0960b
+ nixos/modules/services/networking/unifi.nix | 2 --
+ pkgs/servers/unifi/default.nix              | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 73adf5572b35..a22ae692e138 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -193,6 +193,4 @@ in
+     (mkRemovedOptionModule [ "services" "unifi" "dataDir" ] "You should move contents of dataDir to /var/lib/unifi/data" )
+     (mkRenamedOptionModule [ "services" "unifi" "openPorts" ] [ "services" "unifi" "openFirewall" ])
+   ];
+-
+-  meta.maintainers = with lib.maintainers; [ pennae ];
+ }
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index a62c4d23d238..6618840bfeb7 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -38,7 +38,7 @@ let
+       sourceProvenance = with sourceTypes; [ binaryBytecode ];
+       license = licenses.unfree;
+       platforms = platforms.unix;
+-      maintainers = with maintainers; [ globin patryk27 pennae ];
++      maintainers = with maintainers; [ globin patryk27 ];
+     };
+   });
+ 
