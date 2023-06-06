@@ -1,22 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libremines: init at 1.9.1
-Date: Tue, 06 Jun 2023 14:51:43 +0000
-Message-ID: <236291.rc1219799222@nixpkgs.nixlore.dev>
-In-Reply-To: <236291.patch.71580b8cbb8f@nixpkgs.nixlore.dev>
-References: <236291@nixpkgs.nixlore.dev> <236291.patch.71580b8cbb8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pixelfed: Fix missing permissions for nginx serving files
+Date: Tue, 06 Jun 2023 14:51:48 +0000
+Message-ID: <236134.rc1219799354@nixpkgs.nixlore.dev>
+In-Reply-To: <236134.rc1219707570@nixpkgs.nixlore.dev>
+References: <236134@nixpkgs.nixlore.dev> <236134.rc1219707570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236291#discussion_r1219799222
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134#discussion_r1219799354
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22214,6 +22214,8 @@ with pkgs;
->          CoreServices;
->    };
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -391,6 +392,9 @@ in {
+>          rsync -av --no-perms ${pixelfed}/storage-static/ ${cfg.dataDir}/storage
+>          chmod -R +w ${cfg.dataDir}/storage
 >  
-> +  libremines = libsForQt5.callPackage ../games/libremines { };
+> +        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
+> +        chmod -R g+rX ${cfg.dataDir}/storage/app/public
 
-Looks like upstream [supports Qt 6](https://github.com/Bollos00/LibreMines/blob/fe9c638d4af2555d2e1315314a60b7987ec44e1d/CMakeLists.txt#L27)?
+The most important thing here is correctness anyway and it seems more fragile to do the chmod/chown dance ourselves to ensure they are there rather than letting systemd doing the work, which can be as slow as doing it ourselves but maybe faster?
