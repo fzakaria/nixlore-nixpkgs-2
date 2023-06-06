@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
-Date: Tue, 06 Jun 2023 08:44:11 +0000
-Message-ID: <236229.r1464619482@nixpkgs.nixlore.dev>
-In-Reply-To: <236229@nixpkgs.nixlore.dev>
-References: <236229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sfepy: 2022.3 -> 2023.1
+Date: Tue, 06 Jun 2023 08:47:27 +0000
+Message-ID: <236113.c1578209247@nixpkgs.nixlore.dev>
+In-Reply-To: <236113@nixpkgs.nixlore.dev>
+References: <236113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#pullrequestreview-1464619482
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236113#issuecomment-1578209247
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+@ofborg build python3Packages.sfepy python3Packages.sfepy.passthru.tests
