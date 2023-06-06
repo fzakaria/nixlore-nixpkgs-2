@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
-Date: Mon, 05 Jun 2023 23:23:16 +0000
-Message-ID: <235081.c1577678359@nixpkgs.nixlore.dev>
-In-Reply-To: <235081@nixpkgs.nixlore.dev>
-References: <235081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeromq: fix build on clang 16 and GCC 13
+Date: Tue, 06 Jun 2023 01:30:37 +0000
+Message-ID: <235503.c1577761821@nixpkgs.nixlore.dev>
+In-Reply-To: <235503@nixpkgs.nixlore.dev>
+References: <235503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#issuecomment-1577678359
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235503#issuecomment-1577761821
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also forgot the release notes addition. Tomorrow.
+This was addressed by #234879.
