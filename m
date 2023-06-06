@@ -1,15 +1,15 @@
-From: "tartavull" <tartavull@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hmm: Adds h-m-m.
-Date: Mon, 08 May 2023 13:27:09 +0000
-Message-ID: <191826.c1538360791@nixpkgs.nixlore.dev>
-In-Reply-To: <191826@nixpkgs.nixlore.dev>
-References: <191826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pathspec: add key reverse dependencies to `passthru.tests`
+Date: Tue, 06 Jun 2023 21:26:56 +0000
+Message-ID: <191558.c1579473710@nixpkgs.nixlore.dev>
+In-Reply-To: <191558@nixpkgs.nixlore.dev>
+References: <191558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191826#issuecomment-1538360791
-X-GitHub-Login: tartavull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191558#issuecomment-1579473710
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there a reason this hasn't being merged?
+Needs a rebase.
