@@ -1,54 +1,40 @@
-From: "Tommy Bidne" <tbidne@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc94.gtk2hs-buildtools: remove patch for upstream fix
-Date: Tue, 06 Jun 2023 22:07:46 +0000
-Message-ID: <236366.patch.679542641122@nixpkgs.nixlore.dev>
-In-Reply-To: <236366@nixpkgs.nixlore.dev>
-References: <236366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-lib: discard string context for X-Restart-Triggers
+Date: Tue, 06 Jun 2023 22:08:28 +0000
+Message-ID: <236367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236366/commits/679542641122765010da85ec7cbdb73d40297463
-X-GitHub-Login: tbidne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-ghc-9.4.x.nix      |  5 -----
- .../patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch    | 12 ------------
- 2 files changed, 17 deletions(-)
- delete mode 100644 pkgs/development/haskell-modules/patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch
+The files only track if the service unit should be restarted, the actual contents are irrelevant.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 2d02849c4caa..230e0f324f63 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -205,11 +205,6 @@ in {
-   cairo = __CabalEagerPkgConfigWorkaround (doJailbreak super.cairo);
-   pango = __CabalEagerPkgConfigWorkaround (doJailbreak super.pango);
- 
--  # The gtk2hs setup hook provided by this package lacks the ppOrdering field that
--  # recent versions of Cabal require. This leads to builds like cairo and glib
--  # failing during the Setup.hs phase: https://github.com/gtk2hs/gtk2hs/issues/323.
--  gtk2hs-buildtools = appendPatch ./patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch super.gtk2hs-buildtools;
--
-   # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
-   gtk = doJailbreak super.gtk;
- }
-diff --git a/pkgs/development/haskell-modules/patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch b/pkgs/development/haskell-modules/patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch
-deleted file mode 100644
-index 948a0366ca4e..000000000000
---- a/pkgs/development/haskell-modules/patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/src/Gtk2HsSetup.hs b/src/Gtk2HsSetup.hs
--index 598048f..b652b76 100644
----- a/src/Gtk2HsSetup.hs
--+++ b/src/Gtk2HsSetup.hs
--@@ -300,6 +300,7 @@ ourC2hs :: BuildInfo -> LocalBuildInfo -> PreProcessor
-- ourC2hs bi lbi = PreProcessor {
-- #endif
--   platformIndependent = False,
--+  ppOrdering = (\ _ _ ms -> return ms),
--   runPreProcessor = runC2HS bi lbi
-- }
-- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236367
+base-commit: 06227275ae681d3964fe52035f27af46f190d2df
