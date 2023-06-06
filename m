@@ -1,41 +1,32 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.uptime-kuma-api: 0.13.0 -> 1.0.1
-Date: Tue, 06 Jun 2023 21:17:12 +0000
-Message-ID: <236361.patch.3d622da1d397@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.uptime-kuma-api: update disabled
+Date: Tue, 06 Jun 2023 21:17:13 +0000
+Message-ID: <236361.patch.69983d044b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/3d622da1d397d0d7f61502987603b6d70638d7ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/69983d044b8e89db088401a17ef5980aa60c3aaa
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e29436ee4df21ca8386a3fa3f350093c3181b45a)
+(cherry picked from commit fa10919cd027b5535fda6c5a7269bdd863e209ba)
 ---
- pkgs/development/python-modules/uptime-kuma-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uptime-kuma-api/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/uptime-kuma-api/default.nix b/pkgs/development/python-modules/uptime-kuma-api/default.nix
-index 48bbbf84aa11..f9de280dad46 100644
+index f9de280dad46..613d9f75e84f 100644
 --- a/pkgs/development/python-modules/uptime-kuma-api/default.nix
 +++ b/pkgs/development/python-modules/uptime-kuma-api/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "uptime-kuma-api";
--  version = "0.13.0";
-+  version = "1.0.1";
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   version = "1.0.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
      pname = "uptime_kuma_api";
-     inherit version;
--    hash = "sha256-MoHE6Y7x1F1l70tuCHNIPt+vpqfJ00EUIMHnE4476Co=";
-+    hash = "sha256-6Cwo71pgwBk5B6MaFFs9XlbocJLL/s4+7m7Gi13ddlM=";
-   };
- 
-   propagatedBuildInputs = [
