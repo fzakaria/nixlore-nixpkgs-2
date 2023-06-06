@@ -1,30 +1,31 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
-Date: Tue, 06 Jun 2023 15:05:16 +0000
-Message-ID: <236266.c1578940992@nixpkgs.nixlore.dev>
-In-Reply-To: <236266@nixpkgs.nixlore.dev>
-References: <236266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronin: 2.0.1 -> 2.0.3
+Date: Tue, 06 Jun 2023 15:06:27 +0000
+Message-ID: <236278.rc1219823796@nixpkgs.nixlore.dev>
+In-Reply-To: <236278.patch.a18dd04d4670@nixpkgs.nixlore.dev>
+References: <236278@nixpkgs.nixlore.dev> <236278.patch.a18dd04d4670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#issuecomment-1578940992
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236278#discussion_r1219823796
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes look good, thanks for doing this!
+> diff --git a/pkgs/tools/security/ronin/default.nix b/pkgs/tools/security/ronin/default.nix
+> @@ -12,8 +12,18 @@ bundlerApp {
+> [...]
+> +    # ruby-yasm requires that yasm binary is in $PATH
+> +    "yasm"
+>    ];
+>  
+> +  buildInputs = [ pkgs.yasm ];
+> +
+> +  postBuild = ''
+> +    cp ${lib.makeBinPath [ pkgs.yasm ]}/yasm $out/bin
 
-I'm noticing something different when I try running the upgrade script locally.
-Running `$ nix-build -A lemmy-ui` fails for me with a warning that the nodejs version is insecure.
-FYI @happysalada the oil script should probably fail rather than set the sha to "           }"
+If I am to understand everything here correctly, this line (and adding to `exes` above) are the meat of the changes here.
 
-My upgrade results of pin.json are
-```
-{
-  "version": "0.17.3",
-  "serverSha256": "sha256-1ut0Crs5DAS/AjX7aZzFAIqmmeYlZu6xaRZZaUdT6Pk=",
-  "serverCargoSha256": "sha256-gYWcaSIPR8FXk6blzEnuN27v5fushwk4LJEl6g3W+W8=",
-  "uiSha256": "sha256-Y5CzPITLZ2+S2WOGNwDgDSqg9FzWgztnbUWYGk2PzoU=",
-  "uiYarnDepsSha256": "            }"
-}
-```
+If that is so, I would like to see a different approach using `makeWrapper`. See here for an explanation of what I mean: https://nixos.org/manual/nixpkgs/stable/#packaging-executables-that-require-wrapping
+
+You're 90% of the way there. I think you can just swap the `cp` here for a suitable `makeWrapper` invocation (and add `makeWrapper` to `nativeBuildInputs`) and be off to the races.
