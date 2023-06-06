@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] netbird-ui: 0.20.3 -> 0.20.5
-Date: Tue, 06 Jun 2023 17:10:21 +0000
-Message-ID: <236310.patch.e8e6dd43cc8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] doc: clarify that meta.timeout is only for Hydra
+Date: Tue, 06 Jun 2023 17:10:22 +0000
+Message-ID: <236310.patch.701cdfea201d@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/e8e6dd43cc8fac71858454360426584d0348c7b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/701cdfea201d335193fa6b62be1d29a6e427a780
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2f30e50a87d221ed0cc16b6566d653f1e8ad9b1)
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I read this and expected it to be a timeout that was always applied
+when building the derivation, but it's actually a Hydra-specific
+thing.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index b75b7e98918f..3922fa53ca3b 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.20.3";
-+  version = "0.20.5";
+(cherry picked from commit c64d9a3878535fc0bff2c430e43d881bb7776cbd)
+---
+ doc/stdenv/meta.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 2e0cae67d50d..a21dfd0821af 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -182,7 +182,7 @@ runCommand "my-package-test" {
  
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aKgqkmNM+NQ2BujOG7tVyYees0Gxwf8LzrFft4FCLZk=";
-+    sha256 = "sha256-Di3Y5Pa4A6Iw0rXp0VdAPUuzFO3SnpV6Ip6N1gyFuoU=";
-   };
+ ### `timeout` {#var-meta-timeout}
  
--  vendorHash = "sha256-mO0I0+nT1eL4DbUpgS8wCKjXH80ca6q6RLoagz9W5uI=";
-+  vendorHash = "sha256-wgiDwf1aV8hM33ADgqAbmeLu9lDKdvw0d88IrVg0fmo=";
+-A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, it can fail due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
++A timeout (in seconds) for building the derivation. If the derivation takes longer than this time to build, Hydra will fail it due to breaking the timeout. However, all computers do not have the same computing power, hence some builders may decide to apply a multiplicative factor to this value. When filling this value in, try to keep it approximately consistent with other values already present in `nixpkgs`.
  
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+ `meta` attributes are not stored in the instantiated derivation.
+ Therefore, this setting may be lost when the package is used as a dependency.
