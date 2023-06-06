@@ -1,54 +1,40 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nc4nix: unstable-2023-05-25 -> unstable-2023-06-05
-Date: Tue, 06 Jun 2023 19:02:07 +0000
-Message-ID: <236327.patch.b12f615b7e21@nixpkgs.nixlore.dev>
-In-Reply-To: <236327@nixpkgs.nixlore.dev>
-References: <236327@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] abseil-cpp: unpin used version
+Date: Tue, 06 Jun 2023 19:03:28 +0000
+Message-ID: <236328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236327/commits/b12f615b7e21d4d0dfb57f239d714bfc4f853dc6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236328
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a64e32f981af7d202580080a593448b501c0e20b)
----
- pkgs/development/tools/nc4nix/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/nc4nix/default.nix b/pkgs/development/tools/nc4nix/default.nix
-index 56bad1812938..84c7c2bb7602 100644
---- a/pkgs/development/tools/nc4nix/default.nix
-+++ b/pkgs/development/tools/nc4nix/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "nc4nix";
--  version = "unstable-2023-05-25";
-+  version = "unstable-2023-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "helsinki-systems";
-     repo = "nc4nix";
--    rev = "14cab9b2f8628ae6668c1d01519f558069f7f675";
--    sha256 = "sha256-iy9jJMRu0SkfrDufO6WAObqdiusvwhyv+GGHVrD3CV4=";
-+    rev = "b7fa87cb9b21aceaf0cb0f9b612dde4f91ca6655";
-+    sha256 = "sha256-fVB8l1HyBL7Xq99MgsnnlU4a+ZM7R1ImsAg4czajwCA=";
-   };
- 
-   patches = [
-@@ -32,13 +32,6 @@ buildGoModule rec {
-       sha256 = "sha256-qAAbR1G748+2vwwfAhpe8luVEIKNGifqXqTV9QqaUFc=";
-       name = "add_package_selection_command_line_arg.patch";
-     })
--    # Only consider (new) stable releases of NC apps
--    # https://github.com/helsinki-systems/nc4nix/issues/4
--    (fetchpatch {
--      url = "https://github.com/helsinki-systems/nc4nix/pull/5/commits/076a188bf30203ddea0217d83f2e3b16f3b9392b.patch";
--      sha256 = "sha256-N7X9j0tWD8ZAWjXXCXGITl/EBbrIbKbHJHyskT1rVTs=";
--      name = "only_consider_stable_releases.patch";
--    })
-   ];
- 
-   vendorSha256 = "sha256-uhINWxFny/OY7M2vV3ehFzP90J6Z8cn5IZHWOuEg91M=";
+Followup of #231286 where the default version was upgraded, but usages were kept back. This aims to reduce the number of pinned older versions and possibly remove some of them.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236328
+base-commit: a7b22181a5123d27576e87d2edf1089ae39f0d53
