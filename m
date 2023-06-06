@@ -1,189 +1,117 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixos/vmalert: init
-Date: Tue, 06 Jun 2023 17:10:39 +0000
-Message-ID: <236310.patch.d124449613a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] snagboot: init at 1.0
+Date: Tue, 06 Jun 2023 17:10:40 +0000
+Message-ID: <236310.patch.c8cc8f57b6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/d124449613a88918cbd30110f20fb4cd0a2f338d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/c8cc8f57b6f58f9b7fba119370018e15d4995f62
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d098eec2da9b8150582340ba2aa7ad62b56faa53)
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+(cherry picked from commit cf377038df027b2e676c15b813d0e0fffd2c552d)
 ---
- .../manual/release-notes/rl-2305.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/monitoring/vmalert.nix | 136 ++++++++++++++++++
- 3 files changed, 139 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/vmalert.nix
+ pkgs/applications/misc/snagboot/default.nix | 76 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/misc/snagboot/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 3baec9a4390e..d27659d3eb5f 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -97,6 +97,8 @@ In addition to numerous new and updated packages, this release has the following
- 
- - [ivpn](https://www.ivpn.net/), a secure, private VPN with fast WireGuard connections. Available as [services.ivpn](#opt-services.ivpn.enable).
- 
-+- [vmalert](https://victoriametrics.com/), an alerting engine for VictoriaMetrics. Available as [services.vmalert](#opt-services.vmalert.enable).
-+
- - [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
- 
- - [kavita](https://kavitareader.com), a self-hosted digital library. Available as [services.kavita](options.html#opt-services.kavita.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ff06a72ff9dd..a45e64a454f3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -776,6 +776,7 @@
-   ./services/monitoring/uptime-kuma.nix
-   ./services/monitoring/uptime.nix
-   ./services/monitoring/vmagent.nix
-+  ./services/monitoring/vmalert.nix
-   ./services/monitoring/vnstat.nix
-   ./services/monitoring/zabbix-agent.nix
-   ./services/monitoring/zabbix-proxy.nix
-diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
+diff --git a/pkgs/applications/misc/snagboot/default.nix b/pkgs/applications/misc/snagboot/default.nix
 new file mode 100644
-index 000000000000..27fb34e199b5
+index 000000000000..143b5c1c6a41
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/vmalert.nix
-@@ -0,0 +1,136 @@
-+{ config, pkgs, lib, ... }: with lib;
-+let
-+  cfg = config.services.vmalert;
++++ b/pkgs/applications/misc/snagboot/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenv
++, fetchPypi
++, pythonRelaxDepsHook
++, python3
++, snagboot
++, testers
++, gitUpdater
++}:
 +
-+  format = pkgs.formats.yaml {};
++python3.pkgs.buildPythonApplication rec {
++  pname = "snagboot";
++  version = "1.0";
++  format = "pyproject";
 +
-+  confOpts = concatStringsSep " \\\n" (mapAttrsToList mkLine (filterAttrs (_: v: v != false) cfg.settings));
-+  confType = with types;
-+    let
-+      valueType = oneOf [ bool int path str ];
-+    in
-+    attrsOf (either valueType (listOf valueType));
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-wtIcrd3s/ZfdYqi2a2+IvVYnJie5txJy6d2m+GjuhxU=";
++  };
 +
-+  mkLine = key: value:
-+    if value == true then "-${key}"
-+    else if isList value then concatMapStringsSep " " (v: "-${key}=${escapeShellArg (toString v)}") value
-+    else "-${key}=${escapeShellArg (toString value)}"
-+  ;
-+in
-+{
-+  # interface
-+  options.services.vmalert = {
-+    enable = mkEnableOption (mdDoc "vmalert");
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.victoriametrics;
-+      defaultText = "pkgs.victoriametrics";
-+      description = mdDoc ''
-+        The VictoriaMetrics derivation to use.
-+      '';
++  passthru = {
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++      ignoredVersions = ".(rc|beta).*";
 +    };
 +
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = confType;
-+        options = {
-+
-+          "datasource.url" = mkOption {
-+            type = types.nonEmptyStr;
-+            example = "http://localhost:8428";
-+            description = mdDoc ''
-+              Datasource compatible with Prometheus HTTP API.
-+            '';
-+          };
-+
-+          "notifier.url" = mkOption {
-+            type = with types; listOf nonEmptyStr;
-+            default = [];
-+            example = [ "http://127.0.0.1:9093" ];
-+            description = mdDoc ''
-+              Prometheus Alertmanager URL. List all Alertmanager URLs if it runs in the cluster mode to ensure high availability.
-+            '';
-+          };
-+
-+          "rule" = mkOption {
-+            type = with types; listOf path;
-+            description = mdDoc ''
-+              Path to the files with alerting and/or recording rules.
-+
-+              ::: {.note}
-+              Consider using the {option}`services.vmalert.rules` option as a convenient alternative for declaring rules
-+              directly in the `nix` language.
-+              :::
-+            '';
-+          };
-+
-+        };
-+      };
-+      default = { };
-+      example = {
-+        "datasource.url" = "http://localhost:8428";
-+        "datasource.disableKeepAlive" = true;
-+        "datasource.showURL" = false;
-+        "rule" = [
-+          "http://<some-server-addr>/path/to/rules"
-+          "dir/*.yaml"
-+        ];
-+      };
-+      description = mdDoc ''
-+        `vmalert` configuration, passed via command line flags. Refer to
-+        <https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/app/vmalert/README.md#configuration>
-+        for details on supported values.
-+      '';
-+    };
-+
-+    rules = mkOption {
-+      type = format.type;
-+      default = {};
-+      example = {
-+        group = [
-+          { name = "TestGroup";
-+            rules = [
-+              { alert = "ExampleAlertAlwaysFiring";
-+                expr = ''
-+                  sum by(job)
-+                  (up == 1)
-+                '';
-+              }
-+            ];
-+          }
-+        ];
-+      };
-+      description = mdDoc ''
-+        A list of the given alerting or recording rules against configured `"datasource.url"` compatible with
-+        Prometheus HTTP API for `vmalert` to execute. Refer to
-+        <https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/app/vmalert/README.md#rules>
-+        for details on supported values.
-+      '';
++    tests.version = testers.testVersion {
++      package = snagboot;
++      command = "snagrecover --version";
++      version = "v${version}";
 +    };
 +  };
 +
-+  # implementation
-+  config = mkIf cfg.enable {
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
 +
-+    environment.etc."vmalert/rules.yml".source = format.generate "rules.yml" cfg.rules;
++  pythonRemoveDeps = [
++    "pylibfdt"
++    "swig"
++  ];
 +
-+    services.vmalert.settings.rule = [
-+      "/etc/vmalert/rules.yml"
-+    ];
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    pyusb
++    pyserial
++    hid
++    crccheck
++    six
++    xmodem
++    pyyaml
++    libfdt
++    tftpy
++  ];
 +
-+    systemd.services.vmalert = {
-+      description = "vmalert service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      reloadTriggers = [ config.environment.etc."vmalert/rules.yml".source ];
++  postInstall = lib.optionalString stdenv.isLinux ''
++    rules="src/snagrecover/80-snagboot.rules"
++    if [ ! -f "$rules" ]; then
++        echo "$rules is missing, must update the Nix file."
++        exit 1
++    fi
 +
-+      serviceConfig = {
-+        DynamicUser = true;
-+        Restart = "on-failure";
-+        ExecStart = "${cfg.package}/bin/vmalert ${confOpts}";
-+        ExecReload = ''${pkgs.coreutils}/bin/kill -SIGHUP "$MAINPID"'';
-+      };
-+    };
++    mkdir -p "$out/lib/udev/rules.d"
++    cp "$rules" "$out/lib/udev/rules.d/80-snagboot.rules"
++  '';
++
++  # There are no tests
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/bootlin/snagboot";
++    description = "Generic recovery and reflashing tool for embedded platforms";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ otavio ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f23cb279bd5..1815ca07902c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1699,6 +1699,8 @@ with pkgs;
+ 
+   shell-genie = callPackage  ../applications/misc/shell-genie { };
+ 
++  snagboot = python3.pkgs.callPackage  ../applications/misc/snagboot { };
++
+   simple-dlna-browser = callPackage ../tools/networking/simple-dlna-browser { };
+ 
+   sorted-grep = callPackage ../tools/text/sorted-grep { };
