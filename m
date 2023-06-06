@@ -1,50 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.2.6 -> 3.2.7
-Date: Tue, 06 Jun 2023 07:31:08 +0000
-Message-ID: <236219.patch.7cd71872549f@nixpkgs.nixlore.dev>
-In-Reply-To: <236219@nixpkgs.nixlore.dev>
-References: <236219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.112.7 -> 0.113.0
+Date: Tue, 06 Jun 2023 07:33:23 +0000
+Message-ID: <236199.merged.1686036803@nixpkgs.nixlore.dev>
+In-Reply-To: <236199@nixpkgs.nixlore.dev>
+References: <236199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236219/commits/7cd71872549f1e6aa992dd74ec0402ce73c18b74
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236199
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.2.7
----
- pkgs/servers/dns/knot-dns/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 594db03f2c62..f5a3dec64e5e 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.2.6";
-+  version = "3.2.7";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "ac124fb17dbc4ac5310a30a396245a6ba304b3c89abed0f8a47d727462c8da4d";
-+    sha256 = "d3b7872ac8aa80f7f54ddb1bb3b1e2f90ec55f7270a2c4a9338eab42b7d2767b";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
-@@ -29,6 +29,12 @@ stdenv.mkDerivation rec {
-     ./runtime-deps.patch
-   ];
- 
-+  # Upstream mistake in 3.2.7: too strict constraint.
-+  postPatch = ''
-+    substituteInPlace configure.ac \
-+      --replace 'libngtcp2 = 0.13.0' 'libngtcp2 = 0.13.1'
-+  '';
-+
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [
-     gnutls liburcu libidn2 libunistring
+Merged into master as c351bfa640f8e6eab23c0a044f5a1f961b1ae0a4.
