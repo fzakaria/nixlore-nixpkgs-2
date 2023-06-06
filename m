@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plasma5Packages: relax platforms
-Date: Mon, 05 Jun 2023 08:38:21 +0000
-Message-ID: <227274.merged.1685954301@nixpkgs.nixlore.dev>
-In-Reply-To: <227274@nixpkgs.nixlore.dev>
-References: <227274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/smokeping: fix smokeping symbolic links
+Date: Tue, 06 Jun 2023 14:02:37 +0000
+Message-ID: <227203.r1465292487@nixpkgs.nixlore.dev>
+In-Reply-To: <227203@nixpkgs.nixlore.dev>
+References: <227203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227274
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227203#pullrequestreview-1465292487
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eb13af563898b3b9ba14f0c6f021373c268ffbd.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
