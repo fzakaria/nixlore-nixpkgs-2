@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btcpayserver-altcoins: 1.10.0 -> 1.10.1
-Date: Tue, 06 Jun 2023 03:25:42 +0000
-Message-ID: <236192.patch.6ae9c6462ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <236192@nixpkgs.nixlore.dev>
-References: <236192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] terraform-providers: update 2023-06-06
+Date: Tue, 06 Jun 2023 03:25:52 +0000
+Message-ID: <236193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236192/commits/6ae9c6462ee79056447c784581ece6caff82a0a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236193
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/btcpayserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-index d65979a3ef52..3d63ba4858c0 100644
---- a/pkgs/applications/blockchains/btcpayserver/default.nix
-+++ b/pkgs/applications/blockchains/btcpayserver/default.nix
-@@ -6,13 +6,13 @@
- 
- buildDotnetModule rec {
-   pname = "btcpayserver";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-UJvpEWR49m1B21eMrh0LiJ2bguM7hNux0ywDj6oJbDU=";
-+    sha256 = "sha256-3FbrNSwVNrxf++7C23XSWmeTfTRP56/7QeQOlggVpao=";
-   };
- 
-   projectFile = "BTCPayServer/BTCPayServer.csproj";
+https://github.com/NixOS/nixpkgs/actions/runs/5184139672
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236193
+base-commit: 4729ffac6fd12e26e5a8de002781ffc49b0e94b7
