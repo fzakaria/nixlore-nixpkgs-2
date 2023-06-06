@@ -1,35 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "punkeel" <punkeel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-network not active in stage2 when `boot.initrd.network.flushBeforeStage2 = false`
-Date: Tue, 06 Jun 2023 18:12:03 +0000
-Message-ID: <236146.c1579237718@nixpkgs.nixlore.dev>
-In-Reply-To: <236146@nixpkgs.nixlore.dev>
-References: <236146@nixpkgs.nixlore.dev>
+Subject: Package request: kcov on Darwin
+Date: Tue, 06 Jun 2023 18:15:32 +0000
+Message-ID: <236321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236146#issuecomment-1579237718
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236321
+X-GitHub-Login: punkeel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Update from discussion over on matrix)
+**Project description**
 
-- systemd-networkd.service is not correctly stopped before switch-root
-- It's currently unclear why this happens on some systems and not on others
-- Related systemd issue: https://github.com/systemd/systemd/issues/27718, temporary workaround:
+Code coverage tester for compiled programs, Python, and shell scripts
 
-Temporary workaround:
+kcov is already supported by Nix on Linux: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/analysis/kcov/default.nix, but not on Darwin
 
-```nix
-boot.initrd.network.flushBeforeStage2 = false;
-boot.initrd.systemd = {
-  services.systemd-networkd = {
-    before = ["initrd-switch-root.target"];
-    conflicts = ["initrd-switch-root.target"];
-  };
-  sockets.systemd-networkd = {
-    before = ["initrd-switch-root.target"];
-    conflicts = ["initrd-switch-root.target"];
-  };
-};
-```
+
+This package is supported by [Brew](https://github.com/Homebrew/homebrew-core/blob/69f3a9e0ed6e972f58113d2178fb150c5c953d94/Formula/kcov.rb) **on macOS**, and they don't seem to be patching it?
+
+
+**Maintainers**
+cc @gal_bolle @ekleog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236321
