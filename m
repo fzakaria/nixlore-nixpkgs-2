@@ -1,36 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] terraform-providers.spotinst: 1.121.0 -> 1.122.0
-Date: Tue, 06 Jun 2023 03:26:01 +0000
-Message-ID: <236193.patch.0b4644904134@nixpkgs.nixlore.dev>
-In-Reply-To: <236193@nixpkgs.nixlore.dev>
-References: <236193@nixpkgs.nixlore.dev>
+Subject: Re: systemd-network not active in stage2 when `boot.initrd.network.flushBeforeStage2 = false`
+Date: Tue, 06 Jun 2023 03:26:34 +0000
+Message-ID: <236146.c1577842268@nixpkgs.nixlore.dev>
+In-Reply-To: <236146@nixpkgs.nixlore.dev>
+References: <236146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236193/commits/0b4644904134dbd7098b512f5b4806111951cc8f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236146#issuecomment-1577842268
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> When using systemd-networkd to manage network devices together with stage1 systemd, the networkd daemon doesn't survive switching to stage2 if boot.initrd.network.flushBeforeStage2 = false;.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7d5c277e8c64..3809100715a5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1044,11 +1044,11 @@
-     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
-   },
-   "spotinst": {
--    "hash": "sha256-gaQN06gJIsJVRmURzs7cWQEX7bM0LCMJfzR10PslFh4=",
-+    "hash": "sha256-0Y9fJFiPLIuurA6OKKnbTvuUe0xFoSyZLQFPkh/LIvY=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.121.0",
-+    "rev": "v1.122.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-hfg3XyBf5V+NJTzCoHbnTU4HkEdQsllqcH2NjeTmlf0="
-   },
+So the daemon isn't actually supposed to survive across switch-root. It just leaves the interfaces intact when it's stopped. Then when it starts up again in stage 2 it picks back up managing things.
+
+And your test is missing a few things.
+
+1. It doesn't actually enable systemd stage 1.
+2. `boot.initrd.systemd.network.netdevs` needs to inherit the `extra-1` netdev from `systemd.network.netdevs`.
+3. It needs to include `"dummy"` in `boot.initrd.availableKernelModules`.
+4. I think `check-flush.service` needs to add `wants = ["network-pre.target"];`, since that's not enabled by default.
+
+With those changes, the test passes as expected for me.
