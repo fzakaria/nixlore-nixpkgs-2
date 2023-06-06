@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydrive2: 1.15.3 -> 1.15.4
-Date: Tue, 06 Jun 2023 02:38:02 +0000
-Message-ID: <236149.merged.1686019082@nixpkgs.nixlore.dev>
-In-Reply-To: <236149@nixpkgs.nixlore.dev>
-References: <236149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-testmon: 2.0.6 -> 2.0.8
+Date: Tue, 06 Jun 2023 02:38:35 +0000
+Message-ID: <236148.r1464119105@nixpkgs.nixlore.dev>
+In-Reply-To: <236148@nixpkgs.nixlore.dev>
+References: <236148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236148#pullrequestreview-1464119105
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df8993c0b34c2eaa0b810575f262c18ed727e146.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
