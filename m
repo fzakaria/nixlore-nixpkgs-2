@@ -1,77 +1,27 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy: 0.17.2 -> 0.17.3
-Date: Tue, 06 Jun 2023 12:01:10 +0000
-Message-ID: <236266.patch.6457a173e3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <236266@nixpkgs.nixlore.dev>
-References: <236266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] python3Packages.mypy: 1.0.1 -> 1.3.0
+Date: Tue, 06 Jun 2023 12:05:31 +0000
+Message-ID: <236265.rc1219516684@nixpkgs.nixlore.dev>
+In-Reply-To: <236265.patch.f357d8d5054a@nixpkgs.nixlore.dev>
+References: <236265@nixpkgs.nixlore.dev> <236265.patch.f357d8d5054a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266/commits/6457a173e3cb8052f76f0acbc67f119cdc87416c
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265#discussion_r1219516684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/lemmy/package.json | 2 +-
- pkgs/servers/web-apps/lemmy/pin.json     | 8 ++++----
- pkgs/servers/web-apps/lemmy/update.sh    | 3 ++-
- pkgs/top-level/all-packages.nix          | 2 +-
- 4 files changed, 8 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+> @@ -41,24 +41,9 @@ buildPythonPackage rec {
+> [...]
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-vxPEUDC6fkYYiOl5nHf0qwMgPDC+9Vw56eTUQ174raQ=";
+> +    hash = "sha256-dfKuIyzgZo5hAZHighpXH78dHJ1PMbyCakyxF34CnMQ=";
+>    };
+>  
+> -  patches = [
+> -    # Fix compatibility with setupptools>=67.4.0
+> -    (fetchpatch {
 
-diff --git a/pkgs/servers/web-apps/lemmy/package.json b/pkgs/servers/web-apps/lemmy/package.json
-index 5ba480ea5cf5..e774447f7caa 100644
---- a/pkgs/servers/web-apps/lemmy/package.json
-+++ b/pkgs/servers/web-apps/lemmy/package.json
-@@ -1,7 +1,7 @@
- {
-   "name": "lemmy-ui",
-   "description": "An isomorphic UI for lemmy",
--  "version": "0.17.2",
-+  "version": "0.17.3",
-   "author": "Dessalines <tyhou13@gmx.com>",
-   "license": "AGPL-3.0",
-   "scripts": {
-diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
-index b2a1f1923ce6..5b7b9aa49a58 100644
---- a/pkgs/servers/web-apps/lemmy/pin.json
-+++ b/pkgs/servers/web-apps/lemmy/pin.json
-@@ -1,7 +1,7 @@
- {
--  "version": "0.17.2",
--  "serverSha256": "sha256-fkpMVm52XLyrk9RfzJpthT8fctIilawAIgfK+4TXHvU=",
--  "serverCargoSha256": "sha256-AC6EP612uaeGfqHbrHrz89h0tsNlMceEg6GxEsm1QMA=",
--  "uiSha256": "sha256-0Zhm6Jgc6rlN4c7ryRnR45+fZEdzQhuOXSwU8Wz0D5g=",
-+  "version": "0.17.3",
-+  "serverSha256": "sha256-BOYJQLxamzfHKzfbzJEL3BEwPAlJegc+BBi0eSxuTW4=",
-+  "serverCargoSha256": "sha256-gYWcaSIPR8FXk6blzEnuN27v5fushwk4LJEl6g3W+W8=",
-+  "uiSha256": "sha256-MsQjfX0hS1eZMQql7xWQZKAM2H4EzbbLKZcAw4mfiCE=",
-   "uiYarnDepsSha256": "sha256-aZAclSaFZJvuK+FpCBWboGaVEOEJTxq2jnWk0A6iAFw="
- }
-diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
-index a2657025a0e2..6b18221e2672 100755
---- a/pkgs/servers/web-apps/lemmy/update.sh
-+++ b/pkgs/servers/web-apps/lemmy/update.sh
-@@ -14,7 +14,8 @@ const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo
-   jq -r '.tag_name')
- const latest_version = $(echo $latest_rev)
- const current_version = $(jq -r '.version' $directory/pin.json)
--if (latest_version === $current_version) {
-+echo "latest version: $latest_version, current version: $current_version"
-+if ("$latest_version" === "$current_version") {
-   echo "lemmy is already up-to-date"
-   return 0
- } else {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad848496a9ca..54ae9927eb7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25626,7 +25626,7 @@ with pkgs;
-   };
- 
-   lemmy-ui = callPackage ../servers/web-apps/lemmy/ui.nix {
--    nodejs = nodejs_14;
-+    nodejs = nodejs_18;
-   };
- 
-   lightgbm = callPackage ../development/libraries/lightgbm { };
+Please remove the unused fetchpatch from inputs.
