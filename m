@@ -1,15 +1,17 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into lighthouse
-Date: Tue, 06 Jun 2023 13:50:05 +0000
-Message-ID: <236286.patch.cfc516de20be@nixpkgs.nixlore.dev>
-In-Reply-To: <236286@nixpkgs.nixlore.dev>
-References: <236286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird: 0.20.8 -> 0.21.0
+Date: Tue, 06 Jun 2023 13:54:40 +0000
+Message-ID: <236223.r1465273871@nixpkgs.nixlore.dev>
+In-Reply-To: <236223@nixpkgs.nixlore.dev>
+References: <236223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236286/commits/cfc516de20bea77f89cd9106b9265611c03b82ff
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236223#pullrequestreview-1465273871
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cfc516de20bea77f89cd9106b9265611c03b82ff is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
