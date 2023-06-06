@@ -1,15 +1,40 @@
-From: "joee" <joee@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Merge pull request #235118 from NixOS/backport-234154-to-release-23.05
-Date: Tue, 06 Jun 2023 17:11:01 +0000
-Message-ID: <236310.patch.9f3c48eea5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] blueberry: add missing libnotify
+Date: Tue, 06 Jun 2023 17:11:02 +0000
+Message-ID: <236310.patch.f83d0ac0dd43@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/9f3c48eea5ef58eeeb022e0bcc63b18ae3745969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/f83d0ac0dd4325447e1baaa28418bf9f939d84b1
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9f3c48eea5ef58eeeb022e0bcc63b18ae3745969 is a merge and has no patch of its own.]
+ref: https://github.com/NixOS/nixpkgs/issues/234833
+(cherry picked from commit 990e429f0693329d3deb7fb482ecb5e9bbbc780e)
+---
+ pkgs/tools/bluetooth/blueberry/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/bluetooth/blueberry/default.nix b/pkgs/tools/bluetooth/blueberry/default.nix
+index a9c45f27abcd..ac64242fe646 100644
+--- a/pkgs/tools/bluetooth/blueberry/default.nix
++++ b/pkgs/tools/bluetooth/blueberry/default.nix
+@@ -6,6 +6,7 @@
+ , gnome
+ , gobject-introspection
+ , intltool
++, libnotify
+ , pavucontrol
+ , python3Packages
+ , util-linux
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+     bluez-tools
+     cinnamon.xapp
+     gnome.gnome-bluetooth_1_0
++    libnotify
+     python3Packages.python
+     util-linux
+   ];
