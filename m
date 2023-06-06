@@ -1,40 +1,39 @@
-From: "joee" <joee@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Patch 3
-Date: Tue, 06 Jun 2023 17:09:32 +0000
-Message-ID: <236310@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.libsixel: fix build on darwin
+Date: Tue, 06 Jun 2023 17:09:33 +0000
+Message-ID: <236310.patch.bf0b59d28a24@nixpkgs.nixlore.dev>
+In-Reply-To: <236310@nixpkgs.nixlore.dev>
+References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/bf0b59d28a24cd971d59ba63f95b92acb9565e1f
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-minor typo fix
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 21a36d6727c6a5f2921e8265252edc5c20d472f3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236310
-base-commit: b52f6ac65d27e21516e78bd87b41ea1c81eef8b6
+ pkgs/development/python-modules/libsixel/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/libsixel/default.nix b/pkgs/development/python-modules/libsixel/default.nix
+index 7760bb867479..c061b51ab849 100644
+--- a/pkgs/development/python-modules/libsixel/default.nix
++++ b/pkgs/development/python-modules/libsixel/default.nix
+@@ -1,5 +1,6 @@
+ { buildPythonPackage
+ , lib
++, stdenv
+ , libsixel
+ }:
+ 
+@@ -13,7 +14,7 @@ buildPythonPackage rec {
+   prePatch = ''
+     substituteInPlace libsixel/__init__.py --replace \
+       'from ctypes.util import find_library' \
+-      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel.so"'
++      'find_library = lambda _x: "${lib.getLib libsixel}/lib/libsixel${stdenv.hostPlatform.extensions.sharedLibrary}"'
+   '';
+ 
+   # no tests
