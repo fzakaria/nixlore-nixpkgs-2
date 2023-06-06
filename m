@@ -1,35 +1,36 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mangoiv" <mail@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] vector: enable sources-dnstap feature
-Date: Tue, 06 Jun 2023 21:17:08 +0000
-Message-ID: <236361.patch.35db04da3292@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] adds mangoiv to maintainers
+Date: Tue, 06 Jun 2023 21:17:09 +0000
+Message-ID: <236361.patch.6e175cb03432@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/35db04da32921971a09e94847f2476f9829f5409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/6e175cb03432f7a815cdbd8056780cd2976f8f75
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feature is enabled in the official build:
-https://github.com/vectordotdev/vector/blob/v0.30.0/Cargo.toml#L376
-
-(cherry picked from commit fc9211ea940a2444a647324b74f42f52826853bc)
+(cherry picked from commit 28ac9c2cf1d4a85f84a3bcf90b621b2e7dc97794)
 ---
- pkgs/tools/misc/vector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 1bf5b6595118..87a1710882f1 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -24,7 +24,7 @@
-   # TODO investigate adding "vrl-cli" and various "vendor-*"
-   # "disk-buffer" is using leveldb TODO: investigate how useful
-   # it would be, perhaps only for massive scale?
--, features ? ([ "api" "api-client" "enrichment-tables" "sinks" "sources" "transforms" "vrl-cli" ]
-+, features ? ([ "api" "api-client" "enrichment-tables" "sinks" "sources" "sources-dnstap" "transforms" "vrl-cli" ]
-     # the second feature flag is passed to the rdkafka dependency
-     # building on linux fails without this feature flag (both x86_64 and AArch64)
-     ++ lib.optionals enableKafka [ "rdkafka?/gssapi-vendored" ]
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c3360eb6e7e..29387d37b1a9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9652,6 +9652,12 @@
+     githubId = 346094;
+     name = "Michael Alyn Miller";
+   };
++  mangoiv = {
++    email = "contact@mangoiv.com";
++    github = "mangoiv";
++    githubId = 40720523;
++    name = "MangoIV";
++  };
+   manojkarthick = {
+     email = "smanojkarthick@gmail.com";
+     github = "manojkarthick";
