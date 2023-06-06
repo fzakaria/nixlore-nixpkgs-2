@@ -1,42 +1,70 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffsend: Fix segmentation fault
-Date: Tue, 06 Jun 2023 12:17:52 +0000
-Message-ID: <236269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffsend: Fix segmentation fault
+Date: Tue, 06 Jun 2023 12:17:53 +0000
+Message-ID: <236269.patch.7ca12d5f710d@nixpkgs.nixlore.dev>
+In-Reply-To: <236269@nixpkgs.nixlore.dev>
+References: <236269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236269/commits/7ca12d5f710da18d1c0199bd5c0c91347913eeb0
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This applies a patch updating prettytable-rs, the other three patches are needed to merge the final patch cleanly
-
-fixes https://github.com/NixOS/nixpkgs/issues/235936
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This applies a patch updating prettytable-rs, the other three patches
+are needed to merge the final patch cleanly
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236269
-base-commit: 7b85b3a362a7001840bab4472302ff52c85f610c
+ pkgs/tools/misc/ffsend/default.nix | 35 ++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
+index a96492246d21..309abb973d31 100644
+--- a/pkgs/tools/misc/ffsend/default.nix
++++ b/pkgs/tools/misc/ffsend/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitLab, rustPlatform, pkg-config, openssl
++{ lib, stdenv, fetchFromGitLab, fetchpatch, rustPlatform, pkg-config, openssl
+ , installShellFiles
+ , Security, AppKit
+ 
+@@ -24,7 +24,38 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-L1j1lXPxy9nWMeED9uzQHV5y7XTE6+DB57rDnXa4kMo=";
+   };
+ 
+-  cargoSha256 = "sha256-zNLU9QnBGna5qb+iu2imOUvCIw3ZWRFsQlpFo5ECtKo=";
++  cargoHash = "sha256-r1yIPV2sW/EpHJpdaJyi6pzE+rtNkBIxSUJF+XA8kbA=";
++
++  cargoPatches = [
++
++    # Update dependencies (needed for the below patch to merge cleanly)
++    (fetchpatch {
++      name = "Update-dependencies-1";
++      url = "https://github.com/timvisee/ffsend/commit/afb004680b9ed672c7e87ff23f16bb2c51fea06e.patch";
++      hash = "sha256-eDcbyi05aOq+muVWdLmlLzLXUKcrv/9Y0R+0aHgL4+s=";
++    })
++
++    # Disable unused features in prettytable-rs crate (needed for the below patch to merge cleanly)
++    (fetchpatch {
++      name = "Disable-unused-features";
++      url = "https://github.com/timvisee/ffsend/commit/9b8dee12ea839f911ed207ff9602d929cab5d34b.patch";
++      hash = "sha256-6LK1Fqov+zEbPZ4+B6JCLXtXmgSad9vr9YO2oYodBSM=";
++    })
++
++    # Update dependencies (needed for the below patch to merge cleanly)
++    (fetchpatch {
++      name = "Update-dependencies-2";
++      url = "https://github.com/timvisee/ffsend/commit/fd5b38f9ab9cbc5f962d1024f4809eb36ba8986c.patch";
++      hash = "sha256-BDZKrVtQHpOewmB2Lb6kUfy02swcNK+CYZ3lj3kwFV4=";
++    })
++
++    # Fix seg fault
++    (fetchpatch {
++      name = "Fix-segfault";
++      url = "https://github.com/timvisee/ffsend/commit/3c1c2dc28ca1d88c45f87496a7a96052f5c37858.patch";
++      hash = "sha256-2hWlFXDopNy26Df74nJoB1J8qzPEOpf61wEOEtxOVx8=";
++    })
++  ];
+ 
+   nativeBuildInputs = [ installShellFiles ]
+     ++ lib.optionals stdenv.isLinux [ pkg-config ];
