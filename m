@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: fix execution of Python test suite
-Date: Tue, 06 Jun 2023 07:57:59 +0000
-Message-ID: <234961.c1578125773@nixpkgs.nixlore.dev>
-In-Reply-To: <234961@nixpkgs.nixlore.dev>
-References: <234961@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_2.0_=E2=86=92_2.1?=
+Date: Tue, 06 Jun 2023 08:28:20 +0000
+Message-ID: <234932.merged.1686040100@nixpkgs.nixlore.dev>
+In-Reply-To: <234932@nixpkgs.nixlore.dev>
+References: <234932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234961#issuecomment-1578125773
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234932
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @sikmir
+Merged into master as 04c41a12cfcf2ec67a88e3ace841f1b51863a063.
