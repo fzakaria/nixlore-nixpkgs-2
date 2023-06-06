@@ -1,15 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifimanager: 2.3.4 -> 3.0.0
-Date: Tue, 06 Jun 2023 20:50:29 +0000
-Message-ID: <235635.c1579428891@nixpkgs.nixlore.dev>
-In-Reply-To: <235635@nixpkgs.nixlore.dev>
-References: <235635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lenpaste: init at 1.3
+Date: Tue, 06 Jun 2023 21:33:04 +0000
+Message-ID: <235623.c1579479288@nixpkgs.nixlore.dev>
+In-Reply-To: <235623@nixpkgs.nixlore.dev>
+References: <235623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235635#issuecomment-1579428891
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235623#issuecomment-1579479288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it could also be backported, doesn't have any breaking changes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2308
