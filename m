@@ -1,47 +1,55 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psycopg: disable timing sensitive test
-Date: Tue, 06 Jun 2023 13:11:59 +0000
-Message-ID: <236281.patch.725885819e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <236281@nixpkgs.nixlore.dev>
-References: <236281@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] lomiri: init basic development stuff
+Date: Tue, 06 Jun 2023 13:13:56 +0000
+Message-ID: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236281/commits/725885819e2f7b2aff92ed2cf1c0a531d0b5087c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure was observed on WSL under high load.
+###### Description of changes
 
-psycopg> =================================== FAILURES ===================================
-psycopg> _____________________________ test_ctrl_c_handler ______________________________
-psycopg>         t0 = time.time()
-psycopg>         proc = sp.Popen([sys.executable, "-s", "-c", script], creationflags=creationflags)
-psycopg>         proc.communicate()
-psycopg>         t = time.time() - t0
-psycopg>         assert proc.returncode == 0
-psycopg> >       assert 1 < t < 2
-psycopg> E       assert 3.7456982135772705 < 2
-psycopg>
-psycopg> tests/test_concurrency.py:293: AssertionError
+Working towards #99090, in more digestible steps than last time. This one is abit bigger, but the followups can be done more or less package-by-package with all of these present.
+
+- create a maintainers team & package scope for Lomiri
+  - if anyone wishes to join, add yourself and/or let me know :slightly_smiling_face:
+- init Lomiri-belonging things
+  - [cmake-extras](https://gitlab.com/ubports/development/core/cmake-extras): A set of CMake modules commonly used by Lomiri packages
+  - [lomiri-api](https://gitlab.com/ubports/development/core/lomiri-api): An API for integrating with the Lomiri shell
+  - [gmenuharness](https://gitlab.com/ubports/development/core/gmenuharness): A library to test GLib GMenuModels
+- init some non-Lomiri things that are commonly used to drive tests
+  - [libqtdbustest](https://launchpad.net/libqtdbustest): Library to test D-Bus interactions with Qt
+  - [libqtdbusmock](https://launchpad.net/libqtdbusmock): Library to mock D-Bus interactions with Qt
+  - [dbus-test-runner](https://launchpad.net/dbus-test-runner): Tool to run tasks under independent D-Bus sessions
+
+~~The last 2 commits I still need to test on my system with all the Lomiri stuff, just threw them in here so those packages are less stale on arrival.~~
+
+Working fine, keeping them in.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/psycopg/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-index a61468b5eaca..02b2808837c0 100644
---- a/pkgs/development/python-modules/psycopg/default.nix
-+++ b/pkgs/development/python-modules/psycopg/default.nix
-@@ -50,6 +50,11 @@ let
-       libpq = "${postgresql.lib}/lib/libpq${stdenv.hostPlatform.extensions.sharedLibrary}";
-       libc = "${stdenv.cc.libc}/lib/libc.so.6";
-     })
-+    # mark additional tests as timing sensitive
-+    (fetchpatch {
-+      url = "https://github.com/psycopg/psycopg/commit/762bb2e4c840886acca12a3676296e10a7114fa2.patch";
-+      hash = "sha256-1uAcZqLhCAM9oOd7oOZDjyhKpo59fscEJ+L8KSWhnzM=";
-+    })
-   ];
- 
-   baseMeta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/236282
+base-commit: e9e3f2e7362aba3ef709173d1777f0b893fc0ebf
