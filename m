@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
-Date: Fri, 21 Apr 2023 14:34:16 +0000
-Message-ID: <185327.closed.1682087656@nixpkgs.nixlore.dev>
-In-Reply-To: <185327@nixpkgs.nixlore.dev>
-References: <185327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
+Date: Tue, 06 Jun 2023 21:36:30 +0000
+Message-ID: <185148.rc1220401328@nixpkgs.nixlore.dev>
+In-Reply-To: <185148.rc939054785@nixpkgs.nixlore.dev>
+References: <185148@nixpkgs.nixlore.dev> <185148.rc939054785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148#discussion_r1220401328
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/accessibility/nerd-dictation/default.nix b/pkgs/applications/accessibility/nerd-dictation/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  postPatch = ''
+> +    cd package/python
+> +  '';
+> +
+> +  # No tests.
+> +  doCheck = false;
+> +
+> +  # Broken for some reason.
+
+Looks like there is something for that here: https://github.com/ideasman42/nerd-dictation/pull/79
