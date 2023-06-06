@@ -1,33 +1,31 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.boa-api: disable checkPhase
-Date: Tue, 06 Jun 2023 17:10:03 +0000
-Message-ID: <236310.patch.e2696767a755@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.boa-api: add changelog to meta
+Date: Tue, 06 Jun 2023 17:10:04 +0000
+Message-ID: <236310.patch.df86485a0aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/e2696767a75553c682d3d5c132522894a7494309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/df86485a0aafb2fe2fd9b8a0335f8617d6ede508
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2294f9f88e8a044765d2a7bad508da582e3dd44)
+(cherry picked from commit 5c06b08329e561233c24b0ebde8e0c74e7f1ba2f)
 ---
- pkgs/development/python-modules/boa-api/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/boa-api/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/boa-api/default.nix b/pkgs/development/python-modules/boa-api/default.nix
-index 038d9b2c65ab..033da9dffb75 100644
+index 033da9dffb75..6c7083252dfa 100644
 --- a/pkgs/development/python-modules/boa-api/default.nix
 +++ b/pkgs/development/python-modules/boa-api/default.nix
-@@ -14,6 +14,9 @@ buildPythonPackage rec {
-     sha256 = "sha256-8tt68NLi5ewSKiHdu3gDawTBPylbDmB4zlUUqa7EQuY=";
-   };
- 
-+  # upstream has no tests
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "boaapi" ];
- 
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
    meta = {
+     homepage = "https://github.com/boalang/api-python";
+     description = "Python client API for communicating with Boa's (https://boa.cs.iastate.edu/) XML-RPC based services";
++    changelog = "https://github.com/boalang/api-python/blob/${src.rev}/Changes.txt";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ swflint ];
+   };
