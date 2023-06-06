@@ -1,15 +1,15 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libwacom: 2.6.0 -> 2.7.0
-Date: Tue, 06 Jun 2023 13:09:42 +0000
-Message-ID: <232711.c1578740948@nixpkgs.nixlore.dev>
-In-Reply-To: <232711@nixpkgs.nixlore.dev>
-References: <232711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duckdb: 0.7.1 -> 0.8.0
+Date: Tue, 06 Jun 2023 14:42:35 +0000
+Message-ID: <232602.c1578900124@nixpkgs.nixlore.dev>
+In-Reply-To: <232602@nixpkgs.nixlore.dev>
+References: <232602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232711#issuecomment-1578740948
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232602#issuecomment-1578900124
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clicked the wrong backport tag, corrected it now. :+1:
+@njaremko Rebased!
