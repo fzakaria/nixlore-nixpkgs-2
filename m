@@ -1,42 +1,15 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "mzabani" <mzabani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] tailscale: 1.40.1 -> 1.42.0
-Date: Tue, 06 Jun 2023 21:16:44 +0000
-Message-ID: <236361.patch.857fe6edc940@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] Merge pull request #234222 from NixOS/backport-234188-to-release-23.05
+Date: Tue, 06 Jun 2023 21:16:45 +0000
+Message-ID: <236361.patch.e7c76f733ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/857fe6edc940fcaadf7e11a8d351fb9780d57a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/e7c76f733ab578400a46a51885e57590d2fbe9e9
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 532f47f28b4a7883100f2e6ef544e4d397a3c842)
----
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 77727c3ad341..01ccb843b124 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.40.1";
-+  version = "1.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-OCKWr62peDrh6zQVAS2iPPzgB1uZb1Fev23szvNNPkE=";
-+    hash = "sha256-J7seajRoUOG/nm5iYuiv3lcS5vTT1XxZTxiSmf/TjGI=";
-   };
--  vendorHash = "sha256-lirn07XE3JOS6oiwZBMwxzywkbXHowOJUMWWLrZtccY=";
-+  vendorHash = "sha256-7L+dvS++UNfMVcPUCbK/xuBPwtrzW4RpZTtcl7VCwQs=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
- 
+[nixlore: commit e7c76f733ab578400a46a51885e57590d2fbe9e9 is a merge and has no patch of its own.]
