@@ -1,50 +1,38 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfautomv: 0.5.1 -> 0.5.2
-Date: Tue, 06 Jun 2023 12:08:16 +0000
-Message-ID: <236267.patch.3a9522220fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <236267@nixpkgs.nixlore.dev>
-References: <236267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libssh2: propagate openssl
+Date: Tue, 06 Jun 2023 12:11:05 +0000
+Message-ID: <236082.r1465032458@nixpkgs.nixlore.dev>
+In-Reply-To: <236082@nixpkgs.nixlore.dev>
+References: <236082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236267/commits/3a9522220fd72b66058a1c35d63af5312ec198ed
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236082#pullrequestreview-1465032458
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change ownership of repo
----
- .../networking/cluster/tfautomv/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/tfautomv/default.nix b/pkgs/applications/networking/cluster/tfautomv/default.nix
-index 94dc0754ff70..1374bfe08f36 100644
---- a/pkgs/applications/networking/cluster/tfautomv/default.nix
-+++ b/pkgs/applications/networking/cluster/tfautomv/default.nix
-@@ -5,21 +5,21 @@
- 
- buildGoModule rec {
-   pname = "tfautomv";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
--    owner = "padok-team";
-+    owner = "busser";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-shpoi/N/gfzisjj1tvZGSEuorqaoOJMhYOjx+Y8F/Ds=";
-+    hash = "sha256-/Pli1gTG/68BtPdvF+BAwxFaeBrjj69h6Mtcbfm7UZ8=";
-   };
- 
--  vendorHash = "sha256-BjmtUamecTSwT7gHM/6uz1r/P8O0TWzp9Dk43rdmxXU=";
-+  vendorHash = "sha256-zAshnSqZT9lx9EWvJsMwi6rqvhUWJ/3uJnk+44TGzlU=";
- 
-   ldflags = [ "-s" "-w" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/padok-team/tfautomv";
-+    homepage = "https://github.com/busser/tfautomv";
-     description = "When refactoring a Terraform codebase, you often need to write moved blocks. This can be tedious. Let tfautomv do it for you";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ qjoly ];
+```
+ ▶ cat result-dev/lib/pkgconfig/libssh2.pc
+###########################################################################
+# libssh2 installation details
+###########################################################################
+
+prefix=/nix/store/l4jh5c7bcyinkzb6dvizy9xhqznikcmw-libssh2-1.11.0
+exec_prefix=${prefix}
+libdir=/nix/store/l4jh5c7bcyinkzb6dvizy9xhqznikcmw-libssh2-1.11.0/lib
+includedir=/nix/store/kbilbx2fcyfjlwx2l19xyrky1pvmr027-libssh2-1.11.0-dev/include
+
+Name: libssh2
+URL: https://www.libssh2.org/
+Description: Library for SSH-based communication
+Version: 1.11.0
+Requires.private: libssl libcrypto zlib
+Libs: -L${libdir} -lssh2  -lssl -lcrypto
+Libs.private:  -lssl -lcrypto
+Cflags: -I${includedir}
+```
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
