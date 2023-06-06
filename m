@@ -1,62 +1,40 @@
-From: "Andres Navarro" <git@andresnav.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] openbugs: init at 3.2.3
-Date: Tue, 06 Jun 2023 21:17:40 +0000
-Message-ID: <236361.patch.3406dd8fc36d@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] netdata: 1.39.0 -> 1.39.1
+Date: Tue, 06 Jun 2023 21:17:41 +0000
+Message-ID: <236361.patch.6d756d681100@nixpkgs.nixlore.dev>
 In-Reply-To: <236361@nixpkgs.nixlore.dev>
 References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/3406dd8fc36dfe3d17be161afce9185d6164cf90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/6d756d681100e4bd643ca117432faa9f03a94e81
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfbff1faffc96af3dc4223fa12f6f4da6077decc)
+(cherry picked from commit b56c79d1cb985b025e726e2681a11371ed5bd3bf)
 ---
- .../machine-learning/openbugs/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/science/machine-learning/openbugs/default.nix
+ pkgs/tools/system/netdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/machine-learning/openbugs/default.nix b/pkgs/applications/science/machine-learning/openbugs/default.nix
-new file mode 100644
-index 000000000000..8d49534a11f8
---- /dev/null
-+++ b/pkgs/applications/science/machine-learning/openbugs/default.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "OpenBUGS";
-+  version = "3.2.3";
-+
-+  src = fetchurl {
-+    url = "https://www.mrc-bsu.cam.ac.uk/wp-content/uploads/2018/04/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-oonE2gxKw3H4ATImyF69Cp4d7F3puFiVDkhUy4FLTtg=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Open source program for Bayesian modelling based on MCMC";
-+    homepage = "https://www.mrc-bsu.cam.ac.uk/software/bugs/openbugs/";
-+    maintainers = with maintainers; [ andresnav ];
-+    license = licenses.gpl3Only;
-+    platforms = [ "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff8c8ce5fc8e..41ecd2d329fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1665,6 +1665,8 @@ with pkgs;
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 00c3449accca..896dac3137e4 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -17,14 +17,14 @@
  
-   ocs-url = libsForQt5.callPackage ../tools/misc/ocs-url { };
+ stdenv.mkDerivation rec {
+   # Don't forget to update go.d.plugin.nix as well
+-  version = "1.39.0";
++  version = "1.39.1";
+   pname = "netdata";
  
-+  openbugs = pkgsi686Linux.callPackage ../applications/science/machine-learning/openbugs { };
-+
-   paperview = callPackage ../tools/X11/paperview { };
+   src = fetchFromGitHub {
+     owner = "netdata";
+     repo = "netdata";
+     rev = "v${version}";
+-    sha256 = "sha256-YegHgyj9X8YDSsEV65v8oSnRDv57oz3PCkLA1vy+LYA=";
++    sha256 = "sha256-jioQAUBc9jKmLgu9117TCqI/v+VMSD0CIMzEzG8J0OA=";
+     fetchSubmodules = true;
+   };
  
-   pferd = callPackage ../tools/misc/pferd { };
