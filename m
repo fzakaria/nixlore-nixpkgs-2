@@ -1,39 +1,27 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: fix dynamic loader
-Date: Tue, 06 Jun 2023 11:19:47 +0000
-Message-ID: <236258.patch.33c50b885b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <236258@nixpkgs.nixlore.dev>
-References: <236258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland: 1.1.11 -> 1.1.12
+Date: Tue, 06 Jun 2023 11:21:04 +0000
+Message-ID: <236067.rc1219450386@nixpkgs.nixlore.dev>
+In-Reply-To: <236067.rc1218498288@nixpkgs.nixlore.dev>
+References: <236067@nixpkgs.nixlore.dev> <236067.rc1218498288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236258/commits/33c50b885b0e8b64e7f3e0f08638f18caa8638cb
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236067#discussion_r1219450386
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/browserpass/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
+> @@ -16,26 +16,17 @@
+> [...]
+>    outputs = [ "out" "dev" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "Nvidia";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-xb0d8spr4GoGZl/8C8BoPMPN7PAlzuQV11tEJbOQQ4U=";
+> +    sha256 = "sha256-KxlUuoj2HJhkqkIX+Pic/0+36g/N3qfAAlnvYO2Y6uQ=";
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index 83f34e2f066f..ee774172f912 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , gnupg
- , makeWrapper
-+, autoPatchelfHook
- }:
- 
- buildGoModule rec {
-@@ -17,7 +18,7 @@ buildGoModule rec {
-     sha256 = "sha256-UZzOPRRiCUIG7uSSp9AEPMDN/+4cgyK47RhrI8oUx8U=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
- 
-   vendorHash = "sha256-CjuH4ANP2bJDeA+o+1j+obbtk5/NVLet/OFS3Rms4r0=";
- 
+Done
