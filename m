@@ -1,22 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libremines: init at 1.9.1
-Date: Tue, 06 Jun 2023 15:18:19 +0000
-Message-ID: <236291.rc1219843109@nixpkgs.nixlore.dev>
-In-Reply-To: <236291.rc1219799222@nixpkgs.nixlore.dev>
-References: <236291@nixpkgs.nixlore.dev> <236291.rc1219799222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve `fetchFromGitLab` manual
+Date: Tue, 06 Jun 2023 15:19:01 +0000
+Message-ID: <236111.r1465467283@nixpkgs.nixlore.dev>
+In-Reply-To: <236111@nixpkgs.nixlore.dev>
+References: <236111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236291#discussion_r1219843109
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236111#pullrequestreview-1465467283
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22214,6 +22214,8 @@ with pkgs;
->          CoreServices;
->    };
->  
-> +  libremines = libsForQt5.callPackage ../games/libremines { };
+Changes requested.
 
-It's time to ask @NickCao why Qt libraries aren't propagated with the hook in Qt 6...
+I believe your commit log message should look like:
+
+`doc/builders: update fetchers documentation`
+
+And I think you're right, `squash and merge` could have been done, but I think it's up to the contributor to comply to the contribution guidelines.
