@@ -1,103 +1,22 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
-Date: Tue, 06 Jun 2023 16:17:55 +0000
-Message-ID: <219825.c1579074707@nixpkgs.nixlore.dev>
-In-Reply-To: <219825@nixpkgs.nixlore.dev>
-References: <219825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
+Date: Tue, 06 Jun 2023 16:30:19 +0000
+Message-ID: <220054.rc1219962105@nixpkgs.nixlore.dev>
+In-Reply-To: <220054.patch.2e12fc11c5b8@nixpkgs.nixlore.dev>
+References: <220054@nixpkgs.nixlore.dev> <220054.patch.2e12fc11c5b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#issuecomment-1579074707
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#discussion_r1219962105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added 5.5.1 in an overlay, which could help avoid work duplication. See below:
-```nix
-{ lib
-, buildGoModule
-, fetchpatch
-, fetchFromGitHub
-, installShellFiles
-, k3sVersion ? "1.25.6-k3s1"
-}:
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1410,6 +1410,7 @@ mapAliases ({
+>    qt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream and have been removed";  # Added 2022-11-24
+>    qt515 = qt5;  # Added 2022-11-24
+>    qt5ct = libsForQt5.qt5ct; # Added 2021-12-27
+> +  qt6ct = qt6Packages.qt6ct; # Added 2023-03-07
 
-let
-  hasVPrefix = ver: (builtins.elemAt (lib.stringToCharacters ver) 0) == "v";
-  k3sVersionSet =
-    if k3sVersion != null then
-      if hasVPrefix k3sVersion then throw "k3sVersion should not have a v prefix" else true
-    else
-      false;
-in
-buildGoModule rec {
-  pname = "kube3d";
-  version = "5.5.1";
-
-  src = fetchFromGitHub {
-    owner = "k3d-io";
-    repo = "k3d";
-    rev = "v${version}";
-    sha256 = "sha256-cXUuWR5ALgCgr1bK/Qpdpo978p3PRL3/H6j1T7DKrT4=";
-  };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/k3d-io/k3d/commit/d7fee0ef4e90b04be889423bd61aa8517c55cf79.patch";
-      hash = "sha256-yXaATIiuXmVi2cFvLDauCG4+ZhOx8MQyAhI53GnPlBE=";
-    })
-  ];
-
-  # the committed vendor dir is out of sync
-  # https://github.com/k3d-io/k3d/issues/1237
-  deleteVendor = true;
-  vendorSha256 = "sha256-QhB23oGiiRBF4c+FcdN3/PCuBjPtU+EqIRPqEzKRgTY=";
-  # needs go workspaces to successfully compile due to docker/cli dependency
-  proxyVendor = true;
-
-  nativeBuildInputs = [ installShellFiles ];
-
-  excludedPackages = [ "tools" "docgen" ];
-
-  ldflags =
-    let t = "github.com/k3d-io/k3d/v5/version"; in
-    [ "-s" "-w" "-X ${t}.Version=v${version}" ] ++ lib.optionals k3sVersionSet [ "-X ${t}.K3sVersion=v${k3sVersion}" ];
-
-  preCheck = ''
-    # skip test that uses networking
-    substituteInPlace version/version_test.go \
-      --replace "TestGetK3sVersion" "SkipGetK3sVersion"
-  '';
-
-  postInstall = ''
-    installShellCompletion --cmd k3d \
-      --bash <($out/bin/k3d completion bash) \
-      --fish <($out/bin/k3d completion fish) \
-      --zsh <($out/bin/k3d completion zsh)
-  '';
-
-  doInstallCheck = true;
-  installCheckPhase = ''
-    runHook preInstallCheck
-    $out/bin/k3d --help
-    $out/bin/k3d --version | grep -e "k3d version v${version}" ${lib.optionalString k3sVersionSet "-e \"k3s version v${k3sVersion}\""}
-    runHook postInstallCheck
-  '';
-
-  meta = with lib; {
-    homepage = "https://github.com/k3d-io/k3d/";
-    changelog = "https://github.com/k3d-io/k3d/blob/v${version}/CHANGELOG.md";
-    description = "A helper to run k3s (Lightweight Kubernetes. 5 less than k8s) in a docker container - k3d";
-    longDescription = ''
-      k3s is the lightweight Kubernetes distribution by Rancher: rancher/k3s
-
-      k3d creates containerized k3s clusters. This means, that you can spin up a
-      multi-node k3s cluster on a single machine using docker.
-    '';
-    license = licenses.mit;
-    maintainers = with maintainers; [ kuznero jlesquembre ngerstle jk ricochet ];
-    platforms = platforms.linux ++ platforms.darwin;
-    mainProgram = "k3d";
-  };
-}
-```
+New packages should not immediately get an alias.
