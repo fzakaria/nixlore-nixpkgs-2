@@ -1,35 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python310Packages.jupyterhub: mark broken
-Date: Tue, 06 Jun 2023 17:09:54 +0000
-Message-ID: <236310.patch.c5fba7d0cc5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python310Packages.pontos: disable failing test
+Date: Tue, 06 Jun 2023 17:09:55 +0000
+Message-ID: <236310.patch.9bad46c9e2a6@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/c5fba7d0cc5d3617ccb965943dbb0f8f9bfe213a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/9bad46c9e2a66acfe2bc3bab4fe6f0b320589567
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not compatible with SQLAlchemy 2.0.
+Expects to be executed in a Git repository, but we remove .git for
+reproducibility.
 
-(cherry picked from commit 4b41ea8cbedbb8abd5cbbb7a834e34cdce81470f)
+(cherry picked from commit 179f7614ae02beef5b4b9496dc09b6365ba1fec5)
 ---
- pkgs/development/python-modules/jupyterhub/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/pontos/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-index 8424d5add916..9dea973b042f 100644
---- a/pkgs/development/python-modules/jupyterhub/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub/default.nix
-@@ -154,8 +154,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+index d8a2a3f0ef03..b069d8e1598d 100644
+--- a/pkgs/development/python-modules/pontos/default.nix
++++ b/pkgs/development/python-modules/pontos/default.nix
+@@ -65,6 +65,8 @@ buildPythonPackage rec {
+     # Network access
+     "test_fail_sign_on_upload_fail"
+     "test_successfully_sign"
++    # calls git log, but our fetcher removes .git
++    "test_git_error"
    ];
  
-   meta = with lib; {
--    # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
--    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-+    broken = lib.versionAtLeast sqlalchemy.version "2.0";
-     description = "Serves multiple Jupyter notebook instances";
-     homepage = "https://jupyter.org/";
-     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/changelog.md";
+   pythonImportsCheck = [
