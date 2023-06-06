@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx 1.13. on unstable branch not working on stable
-Date: Sat, 03 Jun 2023 18:33:58 +0000
-Message-ID: <228415.closed.1685817238@nixpkgs.nixlore.dev>
-In-Reply-To: <228415@nixpkgs.nixlore.dev>
-References: <228415@nixpkgs.nixlore.dev>
+Subject: Re: Bug: gnomeExtensions.extension-list - GLib.FileError
+Date: Tue, 06 Jun 2023 11:42:24 +0000
+Message-ID: <228504.closed.1686051744@nixpkgs.nixlore.dev>
+In-Reply-To: <228504@nixpkgs.nixlore.dev>
+References: <228504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228415
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228504
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.
