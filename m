@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: specify mainProgram
-Date: Tue, 06 Jun 2023 22:52:35 +0000
-Message-ID: <236320.merged.1686091955@nixpkgs.nixlore.dev>
-In-Reply-To: <236320@nixpkgs.nixlore.dev>
-References: <236320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: keep directories in derivation name
+Date: Tue, 06 Jun 2023 22:52:38 +0000
+Message-ID: <236368.r1466261221@nixpkgs.nixlore.dev>
+In-Reply-To: <236368@nixpkgs.nixlore.dev>
+References: <236368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236320
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236368#pullrequestreview-1466261221
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b903646ce5f446877662a851ab1cc206b4d708.
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>
