@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joee" <joee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pomerium: 0.22.1 -> 0.22.2
-Date: Tue, 06 Jun 2023 17:09:50 +0000
-Message-ID: <236310.patch.89b62b7d9c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] Merge pull request #234831 from NixOS/backport-234756-to-release-23.05
+Date: Tue, 06 Jun 2023 17:09:51 +0000
+Message-ID: <236310.patch.82fbf4ed445c@nixpkgs.nixlore.dev>
 In-Reply-To: <236310@nixpkgs.nixlore.dev>
 References: <236310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/89b62b7d9c1001b533edca03f99d59f071f98d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236310/commits/82fbf4ed445ccbb8dc9502728c64875a05994d4c
 X-GitHub-Login: joee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc62398c925d6f4482d640242a7076841902bb66)
----
- pkgs/servers/http/pomerium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-index 9cd49e98d984..ced6200641a4 100644
---- a/pkgs/servers/http/pomerium/default.nix
-+++ b/pkgs/servers/http/pomerium/default.nix
-@@ -14,12 +14,12 @@ let
- in
- buildGoModule rec {
-   pname = "pomerium";
--  version = "0.22.1";
-+  version = "0.22.2";
-   src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    sha256 = "sha256-Z3mnBPFF354QQ/oswzvlsHoBmQ4QRYltAnsBKmjQ3Hc=";
-+    sha256 = "sha256-EcAzj2VLbBPu5afKZcf2fGBbw2kTOYGgSemD70msrqw=";
-   };
- 
-   vendorSha256 = "sha256-xe8as7OY1+tTSqgpwk2Q1jcBnn89latJpMyx4KG7zg8=";
+[nixlore: commit 82fbf4ed445ccbb8dc9502728c64875a05994d4c is a merge and has no patch of its own.]
