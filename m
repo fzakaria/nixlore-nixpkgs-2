@@ -1,15 +1,23 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Dart Sass
-Date: Thu, 04 May 2023 22:52:32 +0000
-Message-ID: <144600.closed.1683240752@nixpkgs.nixlore.dev>
-In-Reply-To: <144600@nixpkgs.nixlore.dev>
-References: <144600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Document how to leverages packages with extensions.
+Date: Tue, 06 Jun 2023 09:42:58 +0000
+Message-ID: <145011.r1464750577@nixpkgs.nixlore.dev>
+In-Reply-To: <145011@nixpkgs.nixlore.dev>
+References: <145011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144600
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145011#pullrequestreview-1464750577
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Dear @x10an14,
+
+Is this PR still relevant for you? None of the feedback has been addressed yet, do you think should close it?
+
+Feel free to close it if you think it should be.
+
+Thanks!
