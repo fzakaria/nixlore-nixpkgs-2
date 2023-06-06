@@ -1,25 +1,19 @@
-From: "mjarosie" <mjarosie@users.noreply.github.com>
+From: "billewanick" <billewanick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: insomnia for platforms other than `x86_64-linux`
-Date: Tue, 06 Jun 2023 16:32:39 +0000
-Message-ID: <236306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
+Date: Tue, 06 Jun 2023 16:38:59 +0000
+Message-ID: <236266.c1579104301@nixpkgs.nixlore.dev>
+In-Reply-To: <236266@nixpkgs.nixlore.dev>
+References: <236266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236306
-X-GitHub-Login: mjarosie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#issuecomment-1579104301
+X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Insomnia (introduced [here](https://github.com/NixOS/nixpkgs/pull/35354)) is already supported, [but just for `x86_64-linux` platform](https://github.com/NixOS/nixpkgs/blob/9d0fdbe350baa14be08f3630b2b575a7f0b5bf53/pkgs/development/web/insomnia/default.nix#L93). That'd be great if it could be added for darwin as well.
-
-**Metadata**
-
-* homepage URL: https://insomnia.rest/
-* source URL: https://github.com/Kong/insomnia
-* license: MIT
-* platforms: cross-platform
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/236306
+It works on my machine if I remove both `$` in the oil update script: `latest_version === current_version`
+The trailing } showing up in the sha is because node14 is now deprecated.
+In pkgs/top-level/all-packages.nix, line 25653, lemmy-ui is set to nodejs_14. @happysalada I forgot why we did this, probably an error at the time.
+If you remove it the update script works properly and has different hashes when I run it (I get the same `serverCargoSha256` tho).
+`lemmy-ui = callPackage ../servers/web-apps/lemmy/ui.nix { };`
