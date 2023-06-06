@@ -1,31 +1,29 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos/shadowsocks: wait for nginx to prevent race condition
-Date: Tue, 06 Jun 2023 21:18:01 +0000
-Message-ID: <236361.patch.0f7dc597a19e@nixpkgs.nixlore.dev>
-In-Reply-To: <236361@nixpkgs.nixlore.dev>
-References: <236361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.3.1 -> 0.4.0
+Date: Tue, 06 Jun 2023 21:18:02 +0000
+Message-ID: <236346.c1579464982@nixpkgs.nixlore.dev>
+In-Reply-To: <236346@nixpkgs.nixlore.dev>
+References: <236346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/0f7dc597a19efbcbb7aacb66dae389dfc8b6e265
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236346#issuecomment-1579464982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d621d6be533025270fcb59fd65445a789233648)
----
- nixos/tests/shadowsocks/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 236346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/shadowsocks/common.nix b/nixos/tests/shadowsocks/common.nix
-index 8cbbc3f20684..82a63771b03a 100644
---- a/nixos/tests/shadowsocks/common.nix
-+++ b/nixos/tests/shadowsocks/common.nix
-@@ -69,6 +69,7 @@ import ../make-test-python.nix ({ pkgs, lib, ... }: {
-       start_all()
- 
-       server.wait_for_unit("shadowsocks-libev.service")
-+      server.wait_for_unit("nginx.service")
-       client.wait_for_unit("shadowsocks-client.service")
- 
-       client.fail(
+  1 package failed to build:
+
+- python311Packages.dvclive
+
+  7 packages built:
+
+- dvc
+- dvc-with-remotes
+- python310Packages.dvc-data
+- python310Packages.dvclive
+- python310Packages.sqltrie
+- python311Packages.dvc-data
+- python311Packages.sqltrie
