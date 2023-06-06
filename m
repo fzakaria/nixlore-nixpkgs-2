@@ -1,110 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext-gtk: 1.194.4 -> 1.195.0
-Date: Tue, 06 Jun 2023 07:58:10 +0000
-Message-ID: <236226.patch.993a787b22ed@nixpkgs.nixlore.dev>
-In-Reply-To: <236226@nixpkgs.nixlore.dev>
-References: <236226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grype: 0.62.2 -> 0.62.3
+Date: Tue, 06 Jun 2023 08:04:38 +0000
+Message-ID: <236227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236226/commits/993a787b22ed1aa483d712c7c5ffb83caf36a4c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236227
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/cudatext/default.nix |  4 +--
- pkgs/applications/editors/cudatext/deps.json  | 32 +++++++++----------
- 2 files changed, 18 insertions(+), 18 deletions(-)
+Diff: https://github.com/anchore/grype/compare/refs/tags/v0.62.2...v0.62.3
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 292156ef5483..ec7d4e249765 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.194.4";
-+  version = "1.195.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    hash = "sha256-suZROvrbi02jRnueoet2wT2+dxNuWgv8X6tIvlOPHPI=";
-+    hash = "sha256-7KAT7rWq4jjSz/oxw8K+WrWwJWf0Dq8cR0oyHtA4R9g=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index d2cf2fc59a1e..763a29a503a0 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -1,8 +1,8 @@
- {
-   "EncConv": {
-     "owner": "Alexey-T",
--    "rev": "2023.01.02",
--    "hash": "sha256-4/ih4sBDel2wm+YFpNcwHoOrK8AgHe3Jbqxl+CYrQFM="
-+    "rev": "2023.04.16",
-+    "hash": "sha256-6KaYv4OO6Ctk+vgow67LKGkbEEd1+lFJ9B1wSk4m3pc="
-   },
-   "ATBinHex-Lazarus": {
-     "owner": "Alexey-T",
-@@ -11,33 +11,33 @@
-   },
-   "ATFlatControls": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.17",
--    "hash": "sha256-yt5i3txXqHs7MoQepY+tbzv1wxwAegm9C+rWZtxJ4zE="
-+    "rev": "2023.05.31",
-+    "hash": "sha256-/CN6wa5XN5ERdFnqOXxxtT08ObtlToqe3YsLpiog40w="
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.17",
--    "hash": "sha256-6hz1oOnappiXktvvEBWXsaI/hnJ9mbnS5hWnyCVN2Ys="
-+    "rev": "2023.05.31",
-+    "hash": "sha256-N+ypCg9Tmg+/Y7KMXTZR4aiRqbsHZwKIUidVPthEJvI="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.12",
--    "hash": "sha256-/BAWc5RR7hZCNjyuLqiq9OdJxvRqliMWiC7o0tCtELY="
-+    "rev": "2023.05.31",
-+    "hash": "sha256-QXu/p3o0RSwMyntFYrjIQBtOBGvL9rAsINaglG3fZvo="
-   },
-   "EControl": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.17",
--    "hash": "sha256-tzQEL23k7ZhnOxN9IOD0lG/2FNOdjuS8vP+0f6IU8Ks="
-+    "rev": "2023.05.31",
-+    "hash": "sha256-sejyNiPmTboP6HlXao+RaMaEf67tAv4mXDHVkkMErPE="
-   },
-   "ATSynEdit_Ex": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.12",
--    "hash": "sha256-Y+F/pdPzmXqqCqB0TCOboA4md/2QMHhzlVxR5NJF3+0="
-+    "rev": "2023.05.31",
-+    "hash": "sha256-z0RGk0/oWTPpp/VSM4PBPLWIIQ5cVkQXlQyciW++SH0="
-   },
-   "Python-for-Lazarus": {
-     "owner": "Alexey-T",
--    "rev": "2023.01.02",
--    "hash": "sha256-NnPrQAqmKg3Lh16Qp/LZVS4JRtAxXi3qRovLTbzUyYQ="
-+    "rev": "2023.05.15",
-+    "hash": "sha256-8dWitKZB4nLcJ3fIN40jfNnyAGcRPLfA0iKNZ0zWFWo="
-   },
-   "Emmet-Pascal": {
-     "owner": "Alexey-T",
-@@ -51,7 +51,7 @@
-   },
-   "bgrabitmap": {
-     "owner": "bgrabitmap",
--    "rev": "v11.5.3",
--    "hash": "sha256-qjBD9TVZQy1tKWHFWkuu6vdLjASzQb3+HRy0FLdd9a8="
-+    "rev": "v11.5.4",
-+    "hash": "sha256-Js7MQ1JYAl2cpnjgDOXeLcWBCrjjCnDORayRpSFoFhM="
-   }
- }
+Changelog: https://github.com/anchore/grype/releases/tag/v0.62.3
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236227
+base-commit: b0182ee0d98e257c40f0937c79b39da02964ae79
