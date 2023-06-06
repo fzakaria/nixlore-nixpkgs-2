@@ -1,29 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.3.1 -> 0.4.0
+Subject: [PATCH 085/100] python310Packages.ariadne: fix build
 Date: Tue, 06 Jun 2023 21:18:02 +0000
-Message-ID: <236346.c1579464982@nixpkgs.nixlore.dev>
-In-Reply-To: <236346@nixpkgs.nixlore.dev>
-References: <236346@nixpkgs.nixlore.dev>
+Message-ID: <236361.patch.6b1d2713ba56@nixpkgs.nixlore.dev>
+In-Reply-To: <236361@nixpkgs.nixlore.dev>
+References: <236361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236346#issuecomment-1579464982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236361/commits/6b1d2713ba562f5c7dbaf7a875a2bedd245ec272
+X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fix the format and disable tests that require an unpackaged dependency.
 
-  1 package failed to build:
+(cherry picked from commit e39ea12e317807cf2af3f26f4889a838544bc228)
+---
+ pkgs/development/python-modules/ariadne/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-- python311Packages.dvclive
-
-  7 packages built:
-
-- dvc
-- dvc-with-remotes
-- python310Packages.dvc-data
-- python310Packages.dvclive
-- python310Packages.sqltrie
-- python311Packages.dvc-data
-- python311Packages.sqltrie
+diff --git a/pkgs/development/python-modules/ariadne/default.nix b/pkgs/development/python-modules/ariadne/default.nix
+index 9397cd7765c4..23d45893fe4f 100644
+--- a/pkgs/development/python-modules/ariadne/default.nix
++++ b/pkgs/development/python-modules/ariadne/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, hatchling
+ , freezegun
+ , graphql-core
+ , opentracing
+@@ -17,7 +18,7 @@
+ buildPythonPackage rec {
+   pname = "ariadne";
+   version = "0.18.1";
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -28,6 +29,10 @@ buildPythonPackage rec {
+     hash = "sha256-E7uC+l0Yjol8UPLF4CV+PN49tOUJXNUS5yYdF1oyfwU=";
+   };
+ 
++  nativeBuildInputs = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     graphql-core
+     starlette
+@@ -55,6 +60,12 @@ buildPythonPackage rec {
+     "test_attempt_parse_non_json_request_body_raises_bad_request_error"
+   ];
+ 
++  disabledTestPaths = [
++    # missing graphql-sync-dataloader test dep
++    "tests/test_dataloaders.py"
++    "tests/wsgi/test_configuration.py"
++  ];
++
+   meta = with lib; {
+     description = "Python library for implementing GraphQL servers using schema-first approach";
+     homepage = "https://ariadnegraphql.org";
