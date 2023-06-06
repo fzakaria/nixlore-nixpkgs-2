@@ -1,56 +1,44 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ciftilib: unpin boost16x
-Date: Tue, 06 Jun 2023 10:15:14 +0000
-Message-ID: <236249.patch.a97ce4912be9@nixpkgs.nixlore.dev>
-In-Reply-To: <236249@nixpkgs.nixlore.dev>
-References: <236249@nixpkgs.nixlore.dev>
+Subject: Oxidized won't start with NixOS 23.05
+Date: Tue, 06 Jun 2023 10:18:48 +0000
+Message-ID: <236250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236249/commits/a97ce4912be9f02bab63c6ba927578119ab750f8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236250
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/biology/ciftilib/default.nix           | 5 ++++-
- pkgs/top-level/all-packages.nix                              | 4 +---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+### Describe the bug
+Oxidized reports "Error loading config: Tried to load unspecified class: Regexp" with the same config which has worked in 22.11 (and version of oxidized did not change between NixOS versions)
 
-diff --git a/pkgs/development/libraries/science/biology/ciftilib/default.nix b/pkgs/development/libraries/science/biology/ciftilib/default.nix
-index 797607ed8f54..85b0b1c8a0e5 100644
---- a/pkgs/development/libraries/science/biology/ciftilib/default.nix
-+++ b/pkgs/development/libraries/science/biology/ciftilib/default.nix
-@@ -24,13 +24,16 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;'big|datatype-md5'" ];
- 
-+  # error: no member named 'file_string' in 'boost::filesystem::path'
-+  env.NIX_CFLAGS_COMPILE = "-UCIFTILIB_BOOST_NO_FSV3";
-+
-   doCheck = true;
- 
-   meta = with lib; {
-     homepage = "https://github.com/Washington-University/CiftiLib";
-     description = "Library for reading and writing CIFTI files";
-     maintainers = with maintainers; [ bcdarwin ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     license = licenses.bsd2;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb09ae7e5de9..c87862e69d5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37711,9 +37711,7 @@ with pkgs;
-     inherit (llvmPackages) openmp;
-   };
- 
--  ciftilib = callPackage ../development/libraries/science/biology/ciftilib {
--    boost = boost16x;
--  };
-+  ciftilib = callPackage ../development/libraries/science/biology/ciftilib { };
- 
-   cmtk = callPackage ../applications/science/biology/cmtk { };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. start oxidized on NixOS 23.05
+2. oxidized does not start and journal shows the error mentioned above
+
+### Additional context
+The configuration line which probably causes it is either prompt: !ruby/regexp /^([\w.@-]+[#>]\s?)$/
+or delimiter: !ruby/regexp /:/ (under source: csv:)
+There is some old issue in Oxidized github which mentiones the error coming up when upgrading Psych from 3.1.0 to 4.0.3: https://github.com/ytti/oxidized/issues/2462 
+Since the oxidized package in NixOS is quite old, maybe upgrading to current version might fix the issue. 
+
+### Notify maintainers
+@WilliButz 
+@nicknovitski 
+
+### Metadata
+
+```console 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236250
