@@ -1,110 +1,119 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] lomiri.cmake-extras: init at unstable-2022-11-21
-Date: Tue, 06 Jun 2023 13:13:58 +0000
-Message-ID: <236282.patch.8b3e7893acb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] dbus-test-runner: init at unstable-2019-10-02
+Date: Tue, 06 Jun 2023 13:13:59 +0000
+Message-ID: <236282.patch.01aee17eea83@nixpkgs.nixlore.dev>
 In-Reply-To: <236282@nixpkgs.nixlore.dev>
 References: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/8b3e7893acb79a178eefcb03485e905ba1fd3a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282/commits/01aee17eea837454532d669553a11bd4030c8bfe
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix              | 14 ++++++
- .../development/cmake-extras/default.nix      | 49 +++++++++++++++++++
+ .../tools/dbus-test-runner/default.nix        | 80 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 65 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/default.nix
- create mode 100644 pkgs/desktops/lomiri/development/cmake-extras/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/tools/dbus-test-runner/default.nix
 
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+diff --git a/pkgs/development/tools/dbus-test-runner/default.nix b/pkgs/development/tools/dbus-test-runner/default.nix
 new file mode 100644
-index 000000000000..bfeed045f9bd
+index 000000000000..c4951f0193c5
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -0,0 +1,14 @@
-+{ lib
-+, pkgs
-+, libsForQt5
-+}:
-+
-+let
-+  packages = self: let
-+    inherit (self) callPackage;
-+  in {
-+    #### Development tools / libraries
-+    cmake-extras = callPackage ./development/cmake-extras { };
-+  };
-+in
-+  lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/lomiri/development/cmake-extras/default.nix b/pkgs/desktops/lomiri/development/cmake-extras/default.nix
-new file mode 100644
-index 000000000000..ee5665cd668f
---- /dev/null
-+++ b/pkgs/desktops/lomiri/development/cmake-extras/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenvNoCC
++++ b/pkgs/development/tools/dbus-test-runner/default.nix
+@@ -0,0 +1,80 @@
++{ stdenv
 +, lib
-+, fetchFromGitLab
-+, cmake
-+, qtbase
++, fetchbzr
++, testers
++, autoreconfHook
++, bash
++, coreutils
++, dbus
++, dbus-glib
++, glib
++, intltool
++, pkg-config
++, python3
++, xvfb-run
 +}:
 +
-+stdenvNoCC.mkDerivation {
-+  pname = "cmake-extras";
-+  version = "unstable-2022-11-21";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dbus-test-runner";
++  version = "unstable-2019-10-02";
 +
-+  src = fetchFromGitLab {
-+    owner = "ubports";
-+    repo = "development/core/cmake-extras";
-+    rev = "99aab4514ee182cb7a94821b4b51e4d8cb9a82ef";
-+    hash = "sha256-axj5QxgDrHy0HiZkfrbm22hVvSCKkWFoQC8MdQMm9tg=";
++  src = fetchbzr {
++    url = "lp:dbus-test-runner";
++    rev = "109";
++    sha256 = "sha256-4yH19X98SVqpviCBIWzIX6FYHWxCbREpuKCNjQuTFDk=";
 +  };
 +
 +  postPatch = ''
-+    # We have nothing to build here, no need to depend on a C compiler
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'project(cmake-extras)' 'project(cmake-extras NONE)'
++    patchShebangs tests/test-wait-outputer
 +
-+    # This is in a function that reverse dependencies use to determine where to install their files to
-+    substituteInPlace src/QmlPlugins/QmlPluginsConfig.cmake \
-+      --replace "\''${CMAKE_INSTALL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
++    # Tests `cat` together build shell scripts
++    # true is a PATHable call, bash a shebang
++    substituteInPlace tests/Makefile.am \
++      --replace '/bin/true' 'true' \
++      --replace '/bin/bash' '${lib.getExe bash}'
 +  '';
 +
 +  strictDeps = true;
 +
-+  # Produces no binaries
-+  dontWrapQtApps = true;
-+
 +  nativeBuildInputs = [
-+    cmake
++    autoreconfHook
++    glib # for autoconf macro, gtester, gdbus
++    intltool
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    qtbase
++    dbus-glib
++    glib
 +  ];
 +
++  nativeCheckInputs = [
++    bash
++    dbus
++    (python3.withPackages (ps: with ps; [
++      python-dbusmock
++    ]))
++    xvfb-run
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  checkFlags = [
++    "XVFB_RUN=${lib.getExe xvfb-run}"
++  ];
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
 +  meta = with lib; {
-+    description = "A collection of add-ons for the CMake build tool";
-+    homepage = "https://gitlab.com/ubports/development/core/cmake-extras/";
++    description = "A small little utility to run a couple of executables under a new DBus session for testing";
++    homepage = "https://launchpad.net/dbus-test-runner";
 +    license = licenses.gpl3Only;
++    platforms = platforms.unix;
 +    maintainers = teams.lomiri.members;
-+    platforms = platforms.all;
++    pkgConfigModules = [
++      "dbustest-1"
++    ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e08e59367e72..d8ee8e0d78e9 100644
+index d8ee8e0d78e9..1230cac32f9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -37582,6 +37582,8 @@ with pkgs;
+@@ -17726,6 +17726,8 @@ with pkgs;
  
-   gnustep = recurseIntoAttrs (callPackage ../desktops/gnustep { });
+   ansible-doctor = callPackage ../tools/admin/ansible/doctor.nix { };
  
-+  lomiri = recurseIntoAttrs (callPackage ../desktops/lomiri { });
++  dbus-test-runner = callPackage ../development/tools/dbus-test-runner { };
 +
-   lumina = recurseIntoAttrs (callPackage ../desktops/lumina { });
+   phpunit = callPackage ../development/tools/misc/phpunit { };
  
-   ### DESKTOPS/LXDE
+   ### DEVELOPMENT / TOOLS / LANGUAGE-SERVERS
