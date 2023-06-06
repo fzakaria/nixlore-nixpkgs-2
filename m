@@ -1,19 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-migrations: 0.9.8 -> 0.9.9
-Date: Tue, 06 Jun 2023 20:21:10 +0000
-Message-ID: <236336.c1579391667@nixpkgs.nixlore.dev>
-In-Reply-To: <236336@nixpkgs.nixlore.dev>
-References: <236336@nixpkgs.nixlore.dev>
+Subject: Package request: Syphon
+Date: Tue, 06 Jun 2023 20:22:00 +0000
+Message-ID: <236337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236336#issuecomment-1579391667
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236337
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Syphon is a privacy centric, cross-platform matrix client.
 
-  1 package built:
+**Metadata**
 
-- surrealdb-migrations
+* homepage URL: https://syphon.org/
+* source URL: https://github.com/syphon-org/syphon
+* license: gpl v3
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236337
