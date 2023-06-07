@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.miniaudio: 1.58 -> 1.59
-Date: Wed, 07 Jun 2023 20:44:54 +0000
-Message-ID: <236495.merged.1686170694@nixpkgs.nixlore.dev>
-In-Reply-To: <236495@nixpkgs.nixlore.dev>
-References: <236495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] recoll: use catdvi
+Date: Wed, 07 Jun 2023 20:45:16 +0000
+Message-ID: <236519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236495
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236519
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b367c1eee86d84b45c7af7fb4e91ebfd2a578a.
+###### Description of changes
+
+Includes:
+
+- https://github.com/NixOS/nixpkgs/pull/236518
+- https://github.com/NixOS/nixpkgs/pull/236509
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236519
+base-commit: 95f29b40089976c321f730dee74b0e4e1772726b
