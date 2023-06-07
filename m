@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/web-servers/nginx/default.nix: fix minor typo
-Date: Wed, 07 Jun 2023 07:05:37 +0000
-Message-ID: <236311.c1580058277@nixpkgs.nixlore.dev>
-In-Reply-To: <236311@nixpkgs.nixlore.dev>
-References: <236311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slic3r: unpin boost172
+Date: Wed, 07 Jun 2023 07:06:03 +0000
+Message-ID: <236317.rc1221005278@nixpkgs.nixlore.dev>
+In-Reply-To: <236317.rc1220146631@nixpkgs.nixlore.dev>
+References: <236317@nixpkgs.nixlore.dev> <236317.rc1220146631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236311#issuecomment-1580058277
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236317#discussion_r1221005278
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
+> @@ -42,10 +42,20 @@ stdenv.mkDerivation rec {
+> [...]
+> 
+> -  # note the boost-compile-error is fixed in
+> -  # https://github.com/slic3r/Slic3r/commit/90f108ae8e7a4315f82e317f2141733418d86a68
+> -  # this patch can be probably be removed in the next version after 1.3.0
+> -  patches = lib.optional (lib.versionAtLeast boost.version "1.56.0") ./boost-compile-error.patch;
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/s/slic3r/1.3.0%2Bdfsg1-5/debian/patches/Drop-error-admesh-works-correctly-on-little-endian-machin.patch";
+
+Updated the links.
