@@ -1,39 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insync does not start
-Date: Wed, 07 Jun 2023 13:55:41 +0000
-Message-ID: <236365.c1580878356@nixpkgs.nixlore.dev>
-In-Reply-To: <236365@nixpkgs.nixlore.dev>
-References: <236365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartoMinimal: init at 1.2.475
+Date: Wed, 07 Jun 2023 13:55:58 +0000
+Message-ID: <236422.r1467749195@nixpkgs.nixlore.dev>
+In-Reply-To: <236422@nixpkgs.nixlore.dev>
+References: <236422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236365#issuecomment-1580878356
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236422#pullrequestreview-1467749195
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ git diff
-diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-index 968770ecd0b..9ed431cf318 100644
---- a/pkgs/applications/networking/insync/default.nix
-+++ b/pkgs/applications/networking/insync/default.nix
-@@ -9,6 +9,7 @@
- , libvorbis
- , libdrm
- , libGL
-+, libxkbcommon
- , wayland
- , libthai
- }:
-@@ -52,6 +53,7 @@ let
-       libvorbis
-       libdrm
-       libGL
-+      libxkbcommon
-       wayland
-       libthai
-     ];
-```
+Approved.
 
-Would you be able to test this patch yourself? Otherwise since I don't use wayland, I would need to find another time to test myself.,
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
