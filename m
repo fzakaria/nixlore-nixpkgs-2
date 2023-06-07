@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.84.1 -> 1.85.1
-Date: Wed, 07 Jun 2023 15:57:58 +0000
-Message-ID: <236288.c1581114490@nixpkgs.nixlore.dev>
-In-Reply-To: <236288@nixpkgs.nixlore.dev>
-References: <236288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] furtherance: 1.7.0 -> 1.8.0
+Date: Wed, 07 Jun 2023 15:59:53 +0000
+Message-ID: <236384.c1581117639@nixpkgs.nixlore.dev>
+In-Reply-To: <236384@nixpkgs.nixlore.dev>
+References: <236384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236288#issuecomment-1581114490
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236384#issuecomment-1581117639
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236474
+Uh why is Ofborg failing? what did I break :S
