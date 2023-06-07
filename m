@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.20.0_=E2=86=92_1.21.0?=
+Subject: Re: [PATCH 0/1] ludusavi: 0.17.1 -> 0.19.0
 Date: Wed, 07 Jun 2023 18:32:00 +0000
-Message-ID: <236429.merged.1686162720@nixpkgs.nixlore.dev>
-In-Reply-To: <236429@nixpkgs.nixlore.dev>
-References: <236429@nixpkgs.nixlore.dev>
+Message-ID: <236438.r1468324889@nixpkgs.nixlore.dev>
+In-Reply-To: <236438@nixpkgs.nixlore.dev>
+References: <236438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236429
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236438#pullrequestreview-1468324889
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2658a4f7c9a8803940ef4e426e6df877d61c0381.
+Changes requested.
