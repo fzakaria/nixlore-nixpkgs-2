@@ -1,39 +1,86 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer: 3.1.1 -> 4.0.0
-Date: Wed, 07 Jun 2023 13:13:31 +0000
-Message-ID: <236452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer: 3.1.1 -> 4.0.0
+Date: Wed, 07 Jun 2023 13:13:32 +0000
+Message-ID: <236452.patch.275360d32753@nixpkgs.nixlore.dev>
+In-Reply-To: <236452@nixpkgs.nixlore.dev>
+References: <236452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236452/commits/275360d327535373bda442ed139b5f02cc9d9a0e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-in preparation for the big update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236452
-base-commit: 83805599a9f347b9f37735f960dd7ef5a69836f3
+ .../interpreters/wasmer/default.nix           | 20 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index 5666b078b4c3..f5a334c4165c 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -14,18 +14,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmer";
+-  version = "3.1.1";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wasmerio";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-797I3FBBfnAgNfOdMajm3WNkMo3MUXb1347LBggXrLk=";
++    hash = "sha256-vpIvoKvIqXgJ6MtuqM3dryR8nxLB/diLyQYcuGkZDLU=";
+   };
+ 
+-  cargoHash = "sha256-zUTwhfRLKUixgj3JXiz2QOuwbFhfget+GcFSRL1QJ3w=";
++  cargoHash = "sha256-1Gx8MLPAA/LV9jdK8gkztcsjltju0ousETLEiTEAaEo=";
+ 
+-  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++  ];
+ 
+   buildInputs = lib.optionals withLLVM [
+     llvmPackages.llvm
+@@ -37,14 +39,8 @@ rustPlatform.buildRustPackage rec {
+     Security
+   ];
+ 
+-  LLVM_SYS_120_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
+-
+   # check references to `compiler_features` in Makefile on update
+-  buildFeatures = checkFeatures ++ [
+-    "webc_runner"
+-  ];
+-
+-  checkFeatures = [
++  buildFeatures = [
+     "cranelift"
+     "wasmer-artifact-create"
+     "static-artifact-create"
+@@ -56,6 +52,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoBuildFlags = [ "--manifest-path" "lib/cli/Cargo.toml" "--bin" "wasmer" ];
+ 
++  env.LLVM_SYS_140_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
++
+   meta = with lib; {
+     description = "The Universal WebAssembly Runtime";
+     longDescription = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fb6531ac1fa..9693c83e1ae6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40267,7 +40267,7 @@ with pkgs;
+   wamr = callPackage ../development/interpreters/wamr { };
+ 
+   wasmer = callPackage ../development/interpreters/wasmer {
+-    llvmPackages = llvmPackages_12;
++    llvmPackages = llvmPackages_14;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
+   };
+ 
