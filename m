@@ -1,34 +1,40 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] evcxr.withPackages for Rust package environments
-Date: Wed, 07 Jun 2023 10:37:24 +0000
-Message-ID: <236407.c1580475559@nixpkgs.nixlore.dev>
-In-Reply-To: <236407@nixpkgs.nixlore.dev>
-References: <236407@nixpkgs.nixlore.dev>
+Subject: Re: Browserpass native binary doesn't work
+Date: Wed, 07 Jun 2023 10:38:19 +0000
+Message-ID: <236074.c1580478424@nixpkgs.nixlore.dev>
+In-Reply-To: <236074@nixpkgs.nixlore.dev>
+References: <236074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1580475559
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236074#issuecomment-1580478424
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is indeed really cool.
+I still have the issue on `master` (unstable) using Chromium and home manager:
+```
+Error: Error: Native host has exited.
 
-If I understand correctly, your approach is:
-
-1. Transform crate names into a Cargo.toml referencing them at the latest version.
-2. Fetch the crates.io index and use that to generate a Cargo.lock.
-3. Vendor the dependencies.
-4. Crawl the vendored directory to get (crate name, vendored crate path) pairs.
-5. Generate an init script that loads those (name, path) pairs.
-
-Here are some (personal) opinions:
-
-1. From what I have seen, `withPackages` expects nix packages, so I suggest `withCrates` as an alternative.
-2. For organization, generating the Cargo.toml and the Cargo.lock could live as separate derivations.
-3. Generating the Cargo.toml can leverage [`writeText`](https://nixos.org/manual/nixpkgs/stable/#trivial-builder-writeText), and concatenating the crates into the dependencies section can maybe leverage `lib.strings.concatMapStringsSep` to avoid some Bash scripting.
-4. To parse the vendored directory, I wonder if we can skip the Python dependency by using [`pkgs.fd`](https://github.com/sharkdp/fd) and [`pkgs.yq-go`](https://github.com/mikefarah/yq) to do the heavy lifting.
-
-And a question posed to everyone:
-
-If we add this crates-io index, how do we manage it, considering that it is updated every couple of minutes?
+/nix/store/dnpx8d8d3yayd3ly05cw0dfp50djnz2h-browserpass-3.1.0/bin/browserpass: line 9: /nix/store/dnpx8d8d3yayd3ly05cw0dfp50djnz2h-browserpass-3.1.0/bin/.browserpass-wrapped: cannot execute: required file not found
+```
+Using the package from `22.11` fixes back the issue:
+```nix
+{
+  nixpkgs.overlays = [
+    (final: previous: {
+      browserpass = (import <nixos-22.11> { }).browserpass;
+    })
+  ];
+}
+```
+```
+$ uname --all
+Linux soywod 6.1.31 #1-NixOS SMP PREEMPT_DYNAMIC Tue May 30 13:03:33 UTC 2023 x86_64 GNU/Linux
+```
+```
+$ sudo nix-channel --list
+home-manager https://github.com/nix-community/home-manager/archive/master.tar.gz
+nixos https://nixos.org/channels/nixos-unstable
+nixos-22.11 https://nixos.org/channels/nixos-22.11
+```
