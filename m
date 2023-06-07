@@ -1,40 +1,54 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] persist-queue: 0.8.0 -> 0.8.1
-Date: Wed, 07 Jun 2023 23:51:22 +0000
-Message-ID: <236551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] persist-queue: 0.8.0 -> 0.8.1
+Date: Wed, 07 Jun 2023 23:51:23 +0000
+Message-ID: <236551.patch.dceec6158987@nixpkgs.nixlore.dev>
+In-Reply-To: <236551@nixpkgs.nixlore.dev>
+References: <236551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236551/commits/dceec61589874828cb295646d44f7d423d1695dd
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update adds support for cbor2, which is now a test dependency. I've shuffled around the check inputs so that the testing framework is followed by additional testing dependencies.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This update adds support for cbor2, which is now a test dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236551
-base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
+ .../python-modules/persist-queue/default.nix           | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
+index 4a34e6e7eb72..6d29659f8ffd 100644
+--- a/pkgs/development/python-modules/persist-queue/default.nix
++++ b/pkgs/development/python-modules/persist-queue/default.nix
+@@ -2,24 +2,26 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, msgpack
+ , nose2
++, msgpack
++, cbor2
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "persist-queue";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-vapNz8SyCpzh9cttoxFrbLj+N1J9mR/SQoVu8szNIY4=";
++    sha256 = "sha256-4ZONOsbZthaSwRX43crajZox8iUGeCWF45WIpB7Ppao=";
+   };
+ 
+   disabled = pythonOlder "3.6";
+ 
+   nativeCheckInputs = [
+-    msgpack
+     nose2
++    msgpack
++    cbor2
+   ];
+ 
+   checkPhase = ''
