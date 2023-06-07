@@ -1,13 +1,13 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] furtherance: 1.7.0 -> 1.8.0
-Date: Wed, 07 Jun 2023 14:50:46 +0000
-Message-ID: <236384.rc1221735802@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 14:51:24 +0000
+Message-ID: <236384.rc1221736724@nixpkgs.nixlore.dev>
 In-Reply-To: <236384.rc1221652596@nixpkgs.nixlore.dev>
 References: <236384@nixpkgs.nixlore.dev> <236384.rc1221652596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236384#discussion_r1221735802
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236384#discussion_r1221736724
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,5 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  stdenv.mkDerivation rec {
 
-
-i'll give it a shot!
+Excellent, thanks !
