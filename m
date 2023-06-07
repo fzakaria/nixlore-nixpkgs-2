@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tempest: 34.1.0 -> 34.2.0
-Date: Wed, 07 Jun 2023 12:06:10 +0000
-Message-ID: <236421.merged.1686139570@nixpkgs.nixlore.dev>
-In-Reply-To: <236421@nixpkgs.nixlore.dev>
-References: <236421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
+Date: Wed, 07 Jun 2023 12:06:16 +0000
+Message-ID: <236229.c1580673489@nixpkgs.nixlore.dev>
+In-Reply-To: <236229@nixpkgs.nixlore.dev>
+References: <236229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#issuecomment-1580673489
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0663e8287c301aca2fc155514699c9f27c67c059.
+> Looks like an emulator deficiency. Is it generally able to run testsuites of most other programs?
+
+Normally, yes.
+
+This particular test creates a pathological file with a million left-parens then tries to grep it. The test wants grep to crash, but it doesn’t crash with the expected error message (`grep: stack overflow`), so the test fails.
+
+If you perform the test manually (create the file, try to grep it), it does crash in the expected way. There’s something about the test environment it sets up that causes the Rosetta 2 error.
