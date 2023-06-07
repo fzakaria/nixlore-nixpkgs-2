@@ -1,38 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] past-time: migrate to python3.pkgs.buildPythonApplication
-Date: Wed, 07 Jun 2023 22:06:01 +0000
-Message-ID: <236537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] past-time: add changelog to meta
+Date: Wed, 07 Jun 2023 22:06:02 +0000
+Message-ID: <236537.patch.e2167c6ff096@nixpkgs.nixlore.dev>
+In-Reply-To: <236537@nixpkgs.nixlore.dev>
+References: <236537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236537/commits/e2167c6ff096d8b92442a15768d7aa93acb34951
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add format
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236537
-base-commit: f7fe2e5fae0a739d6f46f995f847b8a3f81a6a24
+ pkgs/tools/misc/past-time/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/past-time/default.nix b/pkgs/tools/misc/past-time/default.nix
+index cc4a40078624..3079b69ad348 100644
+--- a/pkgs/tools/misc/past-time/default.nix
++++ b/pkgs/tools/misc/past-time/default.nix
+@@ -10,11 +10,12 @@
+ buildPythonApplication rec {
+   pname = "past-time";
+   version = "0.2.1";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "fabaff";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "0yhc0630rmcx4ia9y6klpx002mavfmqf1s3jb2gz54jlccwqbfgl";
+   };
+ 
+@@ -28,11 +29,14 @@ buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "past_time" ];
++  pythonImportsCheck = [
++    "past_time"
++  ];
+ 
+   meta = with lib; {
+     description = "Tool to visualize the progress of the year based on the past days";
+     homepage = "https://github.com/fabaff/past-time";
++    changelog = "https://github.com/fabaff/past-time/releases/tag/${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };
