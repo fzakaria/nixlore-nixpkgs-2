@@ -1,12 +1,12 @@
 From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_20: 1.20.4 -> 1.20.5
-Date: Wed, 07 Jun 2023 13:12:04 +0000
-Message-ID: <236359.r1467626774@nixpkgs.nixlore.dev>
-In-Reply-To: <236359@nixpkgs.nixlore.dev>
-References: <236359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: 1.19.9 -> 1.19.10
+Date: Wed, 07 Jun 2023 13:12:31 +0000
+Message-ID: <236358.r1467627727@nixpkgs.nixlore.dev>
+In-Reply-To: <236358@nixpkgs.nixlore.dev>
+References: <236358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236359#pullrequestreview-1467626774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236358#pullrequestreview-1467627727
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
