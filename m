@@ -1,46 +1,91 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] recoll: replace antiword with abiword
-Date: Wed, 07 Jun 2023 20:07:43 +0000
-Message-ID: <236512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] recoll: factor out dependency list
+Date: Wed, 07 Jun 2023 20:07:44 +0000
+Message-ID: <236512.patch.7fff50634358@nixpkgs.nixlore.dev>
+In-Reply-To: <236512@nixpkgs.nixlore.dev>
+References: <236512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236512/commits/7fff5063435877793b3b783dd4aaa91cccc3f456
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This cherry-picks a submitted-but-unmerged upstream patch to use abiword instead of antiword.
-
-Antiword does not understand the majority of MSWORD files, which are "quick-saved".  Abiword does.
-
-Includes:
-
-- https://github.com/NixOS/nixpkgs/pull/236509
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit factors out a long repetitive list of `wrapProgram`
+invocations into a Nix list which can be iterated upon for other
+purposes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236512
-base-commit: 24b367c1eee86d84b45c7af7fb4e91ebfd2a578a
+ pkgs/applications/search/recoll/default.nix | 51 +++++++++++++--------
+ 1 file changed, 32 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index cccb5680042d..de44614e1fce 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -35,6 +35,34 @@
+ , withGui ? true
+ }:
+ 
++let filters = {
++      # "binary-name = package" where:
++      #  - "${package}/bin/${binary-name}" is the full path to the binary
++      #  - occurrences of `"${binary-name}"` in recoll's filters should be fixed up
++      awk = gawk;
++      antiword = antiword;
++      catppt = catdoc;
++      djvused = djvulibre;
++      djvutxt = djvulibre;
++      egrep = gnugrep;
++      groff = groff;
++      gunzip = gzip;
++      iconv = libiconv;
++      pdftotext = poppler_utils;
++      ps2ascii = ghostscript;
++      sed = gnused;
++      tar = gnutar;
++      unzip = unzip;
++      xls2csv = catdoc;
++      xsltproc = libxslt;
++      unrtf = unrtf;
++      untex = untex;
++      wpd2html = libwpd;
++      perl = perl.passthru.withPackages (p: [ p.ImageExifTool ]);
++    };
++    filterPath = lib.makeBinPath (map lib.getBin (builtins.attrValues filters));
++in
++
+ mkDerivation rec {
+   pname = "recoll";
+   version = "1.33.4";
+@@ -93,26 +121,11 @@ mkDerivation rec {
+     substituteInPlace $out/share/recoll/filters/rclconfig.py       --replace /usr/share/recoll $out/share/recoll
+     for f in $out/share/recoll/filters/* ; do
+       if [[ ! "$f" =~ \.zip$ ]]; then
+-        substituteInPlace $f --replace '"antiword"'  '"${lib.getBin antiword}/bin/antiword"'
+-        substituteInPlace $f --replace '"awk"'       '"${lib.getBin gawk}/bin/awk"'
+-        substituteInPlace $f --replace '"catppt"'    '"${lib.getBin catdoc}/bin/catppt"'
+-        substituteInPlace $f --replace '"djvused"'   '"${lib.getBin djvulibre}/bin/djvused"'
+-        substituteInPlace $f --replace '"djvutxt"'   '"${lib.getBin djvulibre}/bin/djvutxt"'
+-        substituteInPlace $f --replace '"egrep"'     '"${lib.getBin gnugrep}/bin/egrep"'
+-        substituteInPlace $f --replace '"groff"'     '"${lib.getBin groff}/bin/groff"'
+-        substituteInPlace $f --replace '"gunzip"'    '"${lib.getBin gzip}/bin/gunzip"'
+-        substituteInPlace $f --replace '"iconv"'     '"${lib.getBin libiconv}/bin/iconv"'
+-        substituteInPlace $f --replace '"pdftotext"' '"${lib.getBin poppler_utils}/bin/pdftotext"'
++  '' + lib.concatStrings (lib.mapAttrsToList (k: v: (''
++        substituteInPlace $f --replace '"${k}"'  '"${lib.getBin v}/bin/${k}"'
++  '')) filters) + ''
+         substituteInPlace $f --replace '"pstotext"'  '"${lib.getBin ghostscript}/bin/ps2ascii"'
+-        substituteInPlace $f --replace '"sed"'       '"${lib.getBin gnused}/bin/sed"'
+-        substituteInPlace $f --replace '"tar"'       '"${lib.getBin gnutar}/bin/tar"'
+-        substituteInPlace $f --replace '"unzip"'     '"${lib.getBin unzip}/bin/unzip"'
+-        substituteInPlace $f --replace '"xls2csv"'   '"${lib.getBin catdoc}/bin/xls2csv"'
+-        substituteInPlace $f --replace '"xsltproc"'  '"${lib.getBin libxslt}/bin/xsltproc"'
+-        substituteInPlace $f --replace '"unrtf"'     '"${lib.getBin unrtf}/bin/unrtf"'
+-        substituteInPlace $f --replace '"untex"'     '"${lib.getBin untex}/bin/untex"'
+-        substituteInPlace $f --replace '"wpd2html"'  '"${lib.getBin libwpd}/bin/wpd2html"'
+-        substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin perl}/bin/perl
++        substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin (perl.passthru.withPackages (p: [ p.ImageExifTool ]))}/bin/perl
+       fi
+     done
+     wrapProgram $out/share/recoll/filters/rclaudio.py \
