@@ -1,63 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.keepalive: remove use_2to3
-Date: Wed, 07 Jun 2023 05:27:26 +0000
-Message-ID: <236395.patch.e7be5d2733e4@nixpkgs.nixlore.dev>
-In-Reply-To: <236395@nixpkgs.nixlore.dev>
-References: <236395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcj: fix compiler
+Date: Wed, 07 Jun 2023 05:40:18 +0000
+Message-ID: <236396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236395/commits/e7be5d2733e467a0a07a657c126b753db3564c30
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236396
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/keepalive/default.nix      | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/keepalive/default.nix b/pkgs/development/python-modules/keepalive/default.nix
-index 6a4fcdb265f4..94a9b413c4fd 100644
---- a/pkgs/development/python-modules/keepalive/default.nix
-+++ b/pkgs/development/python-modules/keepalive/default.nix
-@@ -1,25 +1,35 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- }:
- 
- buildPythonPackage rec {
-   pname = "keepalive";
-   version = "0.5";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3c6b96f9062a5a76022f0c9d41e9ef5552d80b1cadd4fccc1bf8f183ba1d1ec1";
-+    hash = "sha256-PGuW+QYqWnYCLwydQenvVVLYCxyt1PzMG/jxg7odHsE=";
-   };
- 
-+  patches = [
-+    # https://github.com/wikier/keepalive/pull/11
-+    (fetchpatch {
-+      name = "remove-use_2to3.patch";
-+      url = "https://github.com/wikier/keepalive/commit/64393f6c5bf9c69d946b584fd664dd4df72604e6.patch";
-+      hash = "sha256-/G1eEt8a4Qz7x5oQnDZZD/PIQwo9+oPZoy9OrXGHvR4=";
-+      excludes = ["README.md"];
-+    })
-+  ];
-+
-   # No tests included
-   doCheck = false;
- 
-   meta = with lib; {
--    description = "An HTTP handler for `urllib2` that supports HTTP 1.1 and keepalive";
-+    description = "An HTTP handler for `urllib` that supports HTTP 1.1 and keepalive";
-     homepage = "https://github.com/wikier/keepalive";
--    license = licenses.asl20;
--    broken = true; # uses use_2to3, which is no longer supported for setuptools>=58
-+    license = licenses.lgpl21Plus;
-   };
--
- }
+Closes #132607. Fix `gcj` support in `cc-wrapper` by linking zlib.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236396
+base-commit: a2271ff3d305af6dee1ae3aa481276b3debb8853
