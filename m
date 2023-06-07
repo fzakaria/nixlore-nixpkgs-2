@@ -1,40 +1,27 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] recoll: use catdvi
-Date: Wed, 07 Jun 2023 20:45:18 +0000
-Message-ID: <236519.patch.e2dd0e1c7b22@nixpkgs.nixlore.dev>
-In-Reply-To: <236519@nixpkgs.nixlore.dev>
-References: <236519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
+Date: Wed, 07 Jun 2023 20:48:46 +0000
+Message-ID: <236494.rc1222141144@nixpkgs.nixlore.dev>
+In-Reply-To: <236494.patch.344daa4cb825@nixpkgs.nixlore.dev>
+References: <236494@nixpkgs.nixlore.dev> <236494.patch.344daa4cb825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236519/commits/e2dd0e1c7b2279c40a0bfeb26b215cd257c353cb
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#discussion_r1222141144
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds catdvi as a dependency of recoll.  According to the
-comments in recoll, "dvitext no longer works".
----
- pkgs/applications/search/recoll/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+> @@ -1,25 +1,25 @@
+> [...]
+> -, verilog
+> -, zlib
+> -, yosys
+> -, yosys-bluespec
+> -, yosys-ghdl
+> -, yosys-symbiflow
+> +{
+> +  stdenv,
 
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index 55d636b8651c..9bd47dd805b9 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -5,6 +5,7 @@
- , antiword
- , bison
- , catdoc
-+, catdvi
- , chmlib
- , djvulibre
- , file
-@@ -43,6 +44,7 @@ let filters = {
-       awk = gawk;
-       antiword = antiword;
-       catppt = catdoc;
-+      catdvi = catdvi;
-       djvused = djvulibre;
-       djvutxt = djvulibre;
-       egrep = gnugrep;
+The reformatting looks opinionated and should be reverted for a cleaner diff.
