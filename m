@@ -1,26 +1,42 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sseclient: remove pytest-runner
-Date: Wed, 07 Jun 2023 22:49:42 +0000
-Message-ID: <236542.c1581611147@nixpkgs.nixlore.dev>
-In-Reply-To: <236542@nixpkgs.nixlore.dev>
-References: <236542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.fastpair: remove pytest-runner
+Date: Wed, 07 Jun 2023 22:54:21 +0000
+Message-ID: <236543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236542#issuecomment-1581611147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236543
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- adjust version
+- disable on unsupported Python releases
+- remove unneeded inputs
 
-  8 packages built:
+###### Description of changes
 
-- python310Packages.ritassist
-- python310Packages.ritassist.dist
-- python310Packages.sseclient
-- python310Packages.sseclient.dist
-- python311Packages.ritassist
-- python311Packages.ritassist.dist
-- python311Packages.sseclient
-- python311Packages.sseclient.dist
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236543
+base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
