@@ -1,32 +1,25 @@
 From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.glualint: init at 1.24.3
-Date: Wed, 07 Jun 2023 13:52:30 +0000
-Message-ID: <233112.c1580871378@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 14:18:44 +0000
+Message-ID: <233112.c1580917895@nixpkgs.nixlore.dev>
 In-Reply-To: <233112@nixpkgs.nixlore.dev>
 References: <233112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233112#issuecomment-1580871378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233112#issuecomment-1580917895
 X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! I see one of the marked broken dependencies is `uuagc-cabal`. This package builds on the latest `haskell-updates` branch commit though:
-
-On commit: 3620f98a2a10312d1839f78a38b2b1382184b9ff
-On x86_64-linux
+Update:
 
 ```
-nix-repl> :b haskell.lib.markUnbroken haskellPackages.uuagc-cabal
+nix-repl> :b (haskellPackages.extend (final: previous: {uuagc-cabal = haskell.lib.markUnbroken previous.uuagc-cabal; vector = haskell.lib.dontCheck previous.vector; aeson = haskell.lib.dontCheck previous.aeson;})).glualint
 
 This derivation produced the following outputs:
-  doc -> /nix/store/iz9bw3xw6iacgpjcdy9xgvf3f6hffxqi-uuagc-cabal-1.3.0.0-doc
-  out -> /nix/store/lmy8v1jpaxyj6b6ba6x86qkyy5m4z58d-uuagc-cabal-1.3.0.0
+  doc -> /nix/store/5f7q9cw1ih6fim96gy6ljwdz1d24fabl-glualint-1.24.6-doc
+  out -> /nix/store/1vd5yw7vks0zzhq7hcxbi6i6bfxr3f4f-glualint-1.24.6
 ```
 
-I know this package was incompatible with GHC 9.2 and 9.4, but that was fixed in version 1.3.0.0. Would it be possible to unmark this package as broken?
-
----
-
-Another package marked broken is `uuagc` itself, but it fails to build due to a build error in `vector`, but it had the same problem as `uuagc-cabal`, and also has it fixed in the latest version.
+Glualint builds if I simply mark `uuagc-cabal` as unbroken, and disable tests for `vector` and `aeson`. Assuming `vector` and `aeson` get their own love somewhere, I think it's safe to say `glualint` will build when the broken flag for `uuagc-cabal` is removed :+1:
