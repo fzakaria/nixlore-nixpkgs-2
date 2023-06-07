@@ -1,29 +1,38 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] evcxr.withPackages for Rust package environments
-Date: Wed, 07 Jun 2023 11:14:07 +0000
-Message-ID: <236407.c1580562358@nixpkgs.nixlore.dev>
-In-Reply-To: <236407@nixpkgs.nixlore.dev>
-References: <236407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aeon: unpin boost172
+Date: Wed, 07 Jun 2023 11:15:42 +0000
+Message-ID: <236437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236407#issuecomment-1580562358
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236437
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Transform crate names into a Cargo.toml referencing them at the latest version.
+###### Description of changes
 
-Not quite the latest version, I set the dependency constraint to `*` for all of them and let Cargo solve. I think this will always lead to the latest versions, subject to the constraints. You could imagine an extension of this allowing you to specify nontrivial constraints.
+###### Things done
 
-> Generate an init script that loads those (name, path) pairs.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Right, but at the moment I'm only loading the pairs corresponding to top-level dependencies in the `Cargo.toml`. The idea being that these are the only ones you should be able to call `use` on.
-
-I've just been noticing that `evcxr` may still be hitting the network when you type `use rand` in the example above. I think I need to either a) add the full set of dependencies to the init script, in an appropriate topological order, or b) somehow set the Cargo config so that it uses a local registry and index. I'm slightly confused because the result of `importCargoLock` is similar to but not quite the same as the result of `cargo vendor`. Still trying to figure this out, any help would be appreciated.
-
-Thanks for the feedback! I'll look into incorporating that tomorrow.
-
-> If we add this crates-io index, how do we manage it, considering that it is updated every couple of minutes?
-
-I'm told this sort of thing can be done with a bot called `r-ryantm`...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236437
+base-commit: 9295d6bab0a57aa8a05111ae2cc416c288e0de46
