@@ -1,16 +1,32 @@
-From: "G3zz" <G3zz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perl: fix modules for compatibility with miniperl
-Date: Wed, 07 Jun 2023 15:22:54 +0000
-Message-ID: <225640.c1581052578@nixpkgs.nixlore.dev>
-In-Reply-To: <225640@nixpkgs.nixlore.dev>
-References: <225640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pandas: 1.5.3 -> 2.0.3
+Date: Wed, 07 Jun 2023 19:46:49 +0000
+Message-ID: <225662.rc1222082316@nixpkgs.nixlore.dev>
+In-Reply-To: <225662.patch.d1b784a32f87@nixpkgs.nixlore.dev>
+References: <225662@nixpkgs.nixlore.dev> <225662.patch.d1b784a32f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225640#issuecomment-1581052578
-X-GitHub-Login: G3zz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225662#discussion_r1222082316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased over master on my nixpkgs fork: https://github.com/G3zz/nixpkgs/commit/f5c7e6e55860a9d43d9d7eb8896e867122205bf4 
-I am currently trying to cross-compile nixos on this branch to see if this fixes the issue I was getting with `File::Temp`
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -2,115 +2,221 @@
+> [...]
+>  
+> -  doCheck = !stdenv.isAarch32 && !stdenv.isAarch64; # upstream doesn't test this architecture
+> +  nativeCheckInputs = let
+> +    # hypothesis indirectly depends on pandas to build its documentation
+> +    hypothesis' = hypothesis.override { enableDocumentation = false; };
+> +  in [
+> +    glibcLocales
+> +    hypothesis'
+
+```suggestion
+  nativeCheckInputs = [
+    glibcLocales
+    hypothesis
+```
+Since #233447 it should no longer directly
