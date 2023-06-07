@@ -1,33 +1,41 @@
 From: "Marcelo Zabani" <mzabani@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Clarify privileges of credentials file
-Date: Wed, 07 Jun 2023 22:27:14 +0000
-Message-ID: <236539.patch.89d095f8c297@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Remove `warp-routing` option as it is unused
+Date: Wed, 07 Jun 2023 22:27:15 +0000
+Message-ID: <236539.patch.ae4a916517bc@nixpkgs.nixlore.dev>
 In-Reply-To: <236539@nixpkgs.nixlore.dev>
 References: <236539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236539/commits/89d095f8c29775575b6dc52c8b90f0a9a237609c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236539/commits/ae4a916517bcc55f139cef1757685ca01e2ad7e8
 X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should perhaps be obvious, but it bit me. The extra words
-probably won't hurt.
 ---
- nixos/modules/services/networking/cloudflared.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/cloudflared.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
-index c552b76d19c8..841e48b2b755 100644
+index 841e48b2b755..6433620aa54a 100644
 --- a/nixos/modules/services/networking/cloudflared.nix
 +++ b/nixos/modules/services/networking/cloudflared.nix
-@@ -170,7 +170,7 @@ in
-           credentialsFile = mkOption {
+@@ -176,18 +176,6 @@ in
+             '';
+           };
+ 
+-          warp-routing = {
+-            enabled = mkOption {
+-              type = with types; nullOr bool;
+-              default = null;
+-              description = lib.mdDoc ''
+-                Enable warp routing.
+-
+-                See [https://developers.cloudflare.com/cloudflare-one/tutorials/warp-to-tunnel/](Connect from WARP to a private network on Cloudflare using Cloudflare Tunnel).
+-              '';
+-            };
+-          };
+-
+           default = mkOption {
              type = types.str;
              description = lib.mdDoc ''
--              Credential file.
-+              Credential file. The account that runs cloudflared needs to have access to this file.
- 
-               See [https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/tunnel-useful-terms/#credentials-file](Credentials file).
-             '';
