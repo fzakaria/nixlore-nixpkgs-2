@@ -1,62 +1,140 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/79] haskellPackages.mkDerivation: profiling depends on hostPlatform
-Date: Wed, 07 Jun 2023 10:46:35 +0000
-Message-ID: <236431.patch.9dbcebd15430@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/79] haskell.compiler.ghc961: remove at 9.6.1
+Date: Wed, 07 Jun 2023 10:46:36 +0000
+Message-ID: <236431.patch.f1ad5052729c@nixpkgs.nixlore.dev>
 In-Reply-To: <236431@nixpkgs.nixlore.dev>
 References: <236431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236431/commits/9dbcebd15430ba55fc99647319ba34dcfa2fa4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236431/commits/f1ad5052729c70587ea2d357ba3258c73e5ee3a6
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whether profiling should or should not be enabled does indeed depend on
-GHC's target platform (or GHC in general, i.e. if it happens to be
-ghcjs, we need to disable it). The profiling objects it produces are
-excessively big if it is producing them for aarch64.
-
-However, in a Haskell packages' derivation, GHC's and the resulting
-derivation's platforms are offset
-
-    GHC:  BUILD--HOST---TARGET
-    DRV:         BUILD--HOST--(TARGET)
-
-since we need to execute GHC in the derivation (so its host is our build
-platform) and the machine code it produces need to be executable on the
-host platform we are targeting. Unless our derivation is building a
-compiler (or similar), the target platform of the derivation doesn't
-matter.
-
-stdenv exposes the platforms of the current derivation, not of GHC, so
-checking the host platform is prudent. Changing this doesn't have a lot
-of impact, since when cross-compiling Haskell packages (e.g. via
-pkgsCross), host and target platform will usually be the same.
-It does save unnecessary rebuilds in the buildHaskellPackages set
-though, since most of the packages in here don't care about the target
-platform, so they should be the same as their corresponding packages in
-the ordinary (natively compiled) haskellPackages set. In short, after
-this change
-
-     pkgsCross.aarch64-multiplatform.hoogle == haskellPackages.hoogle
-
-holds whereas it would erroneously be compiled with different profiling
-settings before.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/9.6.1.nix |  4 ----
+ pkgs/top-level/haskell-packages.nix      | 27 ------------------------
+ pkgs/top-level/release-haskell.nix       |  8 -------
+ 3 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/9.6.1.nix
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 53ba217ed19b..382f6715dc9f 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -34,7 +34,7 @@ in
- , doInstallIntermediates ? false
- , editedCabalFile ? null
- # aarch64 outputs otherwise exceed 2GB limit
--, enableLibraryProfiling ? !(ghc.isGhcjs or stdenv.targetPlatform.isAarch64 or false)
-+, enableLibraryProfiling ? !(ghc.isGhcjs or stdenv.hostPlatform.isAarch64 or false)
- , enableExecutableProfiling ? false
- , profilingDetail ? "exported-functions"
- # TODO enable shared libs for cross-compiling
+diff --git a/pkgs/development/compilers/ghc/9.6.1.nix b/pkgs/development/compilers/ghc/9.6.1.nix
+deleted file mode 100644
+index 7e8622f218cb..000000000000
+--- a/pkgs/development/compilers/ghc/9.6.1.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common-hadrian.nix rec {
+-  version = "9.6.1";
+-  sha256 = "fe5ac909cb8bb087e235de97fa63aff47a8ae650efaa37a2140f4780e21f34cb";
+-}
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 6001039689c4..32e1c346a970 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -28,7 +28,6 @@ let
+     "ghc945"
+     "ghc94"
+     "ghc96"
+-    "ghc961"
+     "ghc962"
+     "ghcHEAD"
+   ];
+@@ -48,7 +47,6 @@ let
+     "ghc944"
+     "ghc945"
+     "ghc96"
+-    "ghc961"
+     "ghc962"
+     "ghcHEAD"
+   ];
+@@ -350,26 +348,6 @@ in {
+       llvmPackages = pkgs.llvmPackages_12;
+     };
+     ghc94 = ghc945;
+-    ghc961 = callPackage ../development/compilers/ghc/9.6.1.nix {
+-      bootPkgs =
+-        # For GHC 9.2 no armv7l bindists are available.
+-        if stdenv.hostPlatform.isAarch32 then
+-          packages.ghc924
+-        else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
+-          packages.ghc924
+-        else if stdenv.isAarch64 then
+-          packages.ghc924BinaryMinimal
+-        else
+-          packages.ghc924Binary;
+-      inherit (buildPackages.python3Packages) sphinx;
+-      # Need to use apple's patched xattr until
+-      # https://github.com/xattr/xattr/issues/44 and
+-      # https://github.com/xattr/xattr/issues/55 are solved.
+-      inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      # Support range >= 10 && < 15
+-      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_14;
+-      llvmPackages = pkgs.llvmPackages_14;
+-    };
+     ghc962 = callPackage ../development/compilers/ghc/9.6.2.nix {
+       bootPkgs =
+         # For GHC 9.2 no armv7l bindists are available.
+@@ -553,11 +531,6 @@ in {
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.4.x.nix { };
+     };
+     ghc94 = ghc945;
+-    ghc961 = callPackage ../development/haskell-modules {
+-      buildHaskellPackages = bh.packages.ghc961;
+-      ghc = bh.compiler.ghc961;
+-      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
+-    };
+     ghc962 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc962;
+       ghc = bh.compiler.ghc962;
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 09087a3c73e1..6113dcdb121d 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -69,7 +69,6 @@ let
+     ghc927
+     ghc928
+     ghc945
+-    ghc961
+     ghc962
+   ];
+ 
+@@ -487,15 +486,12 @@ let
+       Cabal_3_10_1_0 = released;
+       Cabal-syntax_3_10_1_0 = released;
+       cabal2nix = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       cabal2nix-unstable = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       funcmp = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       haskell-language-server = lib.subtractLists [
+@@ -503,21 +499,17 @@ let
+         compilerNames.ghc884
+       ] released;
+       hoogle = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       hlint = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       hpack = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       hsdns = released;
+       jailbreak-cabal = released;
+       language-nix = lib.subtractLists [
+-        compilerNames.ghc961
+         compilerNames.ghc962
+       ] released;
+       nix-paths = released;
