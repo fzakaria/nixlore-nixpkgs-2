@@ -1,8 +1,8 @@
 From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shipwright: init at 7.0.2
-Date: Wed, 07 Jun 2023 22:43:19 +0000
-Message-ID: <207770.closed.1686177799@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 23:04:38 +0000
+Message-ID: <207770.reopened.1686179078@nixpkgs.nixlore.dev>
 In-Reply-To: <207770@nixpkgs.nixlore.dev>
 References: <207770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
