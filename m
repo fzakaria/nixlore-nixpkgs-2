@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.ruuvitag-ble: 0.1.1 -> 0.1.2
-Date: Wed, 07 Jun 2023 08:21:25 +0000
-Message-ID: <236415.patch.65b66d88a717@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.bluetooth-data-tools: 0.4.0 -> 1.0.0
+Date: Wed, 07 Jun 2023 08:21:26 +0000
+Message-ID: <236415.patch.7a3d7bd06771@nixpkgs.nixlore.dev>
 In-Reply-To: <236415@nixpkgs.nixlore.dev>
 References: <236415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236415/commits/65b66d88a71714dbfd88f739d331f7f3a284d304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236415/commits/7a3d7bd067710b4a543b501ca0823aaddd920c35
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/ruuvitag-ble/compare/refs/tags/v0.1.1...v0.1.2
+Diff: https://github.com/Bluetooth-Devices/bluetooth-data-tools/compare/refs/tags/v0.4.0...v1.0.0
+
+Changelog: https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.0.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/ruuvitag-ble/default.nix | 4 ++--
+ .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ruuvitag-ble/default.nix b/pkgs/development/python-modules/ruuvitag-ble/default.nix
-index 8280f62723d9..d69e92636aef 100644
---- a/pkgs/development/python-modules/ruuvitag-ble/default.nix
-+++ b/pkgs/development/python-modules/ruuvitag-ble/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index 1466d435d3c8..963867f422db 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "ruuvitag-ble";
--  version = "0.1.1";
-+  version = "0.1.2";
+   pname = "bluetooth-data-tools";
+-  version = "0.4.0";
++  version = "1.0.0";
    format = "pyproject";
  
    disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-WkPYlEkUH1xvGjBVr6JkLx5CfIPvAa9vX50OjCOmTME=";
-+    hash = "sha256-J+807p2mE+VZ0oqldFtjdcNGsRTkAU54s6byQSGrng4=";
+-    hash = "sha256-Zu2tD5isiOKOn1/bNgVo1F2/CbFFj5wVp1CUO+6btBc=";
++    hash = "sha256-D788rypEEzi/lvQ/cmHh9Qt+GaHhcZIEhPtar73j2pk=";
    };
  
    nativeBuildInputs = [
