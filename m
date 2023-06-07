@@ -1,40 +1,72 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bisect-rustc: 0.6.5 -> 0.6.6
-Date: Wed, 07 Jun 2023 19:40:49 +0000
-Message-ID: <236506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bisect-rustc: 0.6.5 -> 0.6.6
+Date: Wed, 07 Jun 2023 19:40:50 +0000
+Message-ID: <236506.patch.66b7d07c8529@nixpkgs.nixlore.dev>
+In-Reply-To: <236506@nixpkgs.nixlore.dev>
+References: <236506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236506/commits/66b7d07c852995cd84b9550071659e5f065c5f90
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/rust-lang/cargo-bisect-rustc/releases/tag/v0.6.6
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236506
-base-commit: b39bfdc033e1d79f2b58e1630530e5d54b19e698
+ .../tools/rust/cargo-bisect-rustc/default.nix    | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
+index 563a8cceccd2..af514c250401 100644
+--- a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
++++ b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , rustPlatform
+ , pkg-config
+ , openssl
+@@ -13,13 +12,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-bisect-rustc";
+-  version = "0.6.5";
++  version = "0.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-E9birF4HmyDZKmwuTb5K4AMmvZQFTmnhFGSxD5bS2qQ=";
++    hash = "sha256-i/MZslGbv72MZmd31SQFc2QdDRigs8edyN2/T5V5r4k=";
+   };
+ 
+   patches =
+@@ -38,22 +37,17 @@ rustPlatform.buildRustPackage rec {
+             --subst-var libPath
+         '';
+     in
+-    lib.optionals stdenv.isLinux [ patchelfPatch ] ++ [
+-      (fetchpatch {
+-        name = "fix-cli-date-bounds-checking.patch";
+-        url = "https://github.com/rust-lang/cargo-bisect-rustc/commit/baffa98e1a1ae53f6f3605303e0d765015d9d3ae.patch";
+-        hash = "sha256-IQlwQvaPUzPK5T4Mbsrdt7Ea3elaPCw2pBCCdBhjtzM=";
+-      })
+-    ];
++    lib.optionals stdenv.isLinux [ patchelfPatch ];
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
+   ];
+ 
+-  cargoHash = "sha256-7tqo8cxAzoDfTU372uW1qUhm+qqyRhz8bQ7oMiRU528=";
++  cargoHash = "sha256-dnR0V2MvW4Z3jtsjXSboCRFNb22fDGu01fC40N2Deho=";
+ 
+   checkFlags = [
+     "--skip test_github"  # requires internet
