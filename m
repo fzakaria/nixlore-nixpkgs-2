@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mzabani" <mzabani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] evcxr: fix build with rust 1.70
-Date: Wed, 07 Jun 2023 22:36:45 +0000
-Message-ID: <236140.merged.1686177405@nixpkgs.nixlore.dev>
-In-Reply-To: <236140@nixpkgs.nixlore.dev>
-References: <236140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix cloudflare tunnel ignored attrs
+Date: Wed, 07 Jun 2023 22:37:28 +0000
+Message-ID: <236539.c1581602473@nixpkgs.nixlore.dev>
+In-Reply-To: <236539@nixpkgs.nixlore.dev>
+References: <236539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236140
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236539#issuecomment-1581602473
+X-GitHub-Login: mzabani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 920fac706f122998764498060725f4065de6ca80.
+@bbigras pinging you for a review as you seem to be the maintainer of cloudflare. Please let me know if this PR is inadequate in any way; this is my first contribution to nixpkgs.
