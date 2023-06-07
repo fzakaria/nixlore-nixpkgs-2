@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "aabedraba" <aabedraba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nano: refactor nanorc creation
-Date: Tue, 06 Jun 2023 19:35:26 +0000
-Message-ID: <220481.merged.1686080126@nixpkgs.nixlore.dev>
-In-Reply-To: <220481@nixpkgs.nixlore.dev>
-References: <220481@nixpkgs.nixlore.dev>
+Subject: Re: testkube client
+Date: Wed, 07 Jun 2023 12:07:30 +0000
+Message-ID: <220191.c1580675233@nixpkgs.nixlore.dev>
+In-Reply-To: <220191@nixpkgs.nixlore.dev>
+References: <220191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220481
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220191#issuecomment-1580675233
+X-GitHub-Login: aabedraba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43b346ea1ec4d39137dc4787dac0cbf63efe2651.
+Hey @matttrach
+
+I work at the Testkube team and just found this nice surprise :) 
+
+Could you tell me a bit more about how you're intending to use Testkube? Happy to support in any way we can!
