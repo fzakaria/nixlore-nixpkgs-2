@@ -1,56 +1,43 @@
-From: "Danilo Reyes" <CaptainJawZ@outlook.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] furtherance 1.8.0 changed rec into finalAttrs
-Date: Wed, 07 Jun 2023 02:05:05 +0000
-Message-ID: <236384.patch.a1768a41da3b@nixpkgs.nixlore.dev>
-In-Reply-To: <236384@nixpkgs.nixlore.dev>
-References: <236384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai: 0.27.7 -> 0.27.8
+Date: Wed, 07 Jun 2023 02:09:33 +0000
+Message-ID: <236383.c1579759241@nixpkgs.nixlore.dev>
+In-Reply-To: <236383@nixpkgs.nixlore.dev>
+References: <236383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236384/commits/a1768a41da3b01767b7249fbb09903660c3f671e
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236383#issuecomment-1579759241
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/furtherance/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 236383` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
-index 3e7432d6cd3e..e9c8a28950fd 100644
---- a/pkgs/applications/misc/furtherance/default.nix
-+++ b/pkgs/applications/misc/furtherance/default.nix
-@@ -4,21 +4,21 @@
- , dbus, gtk4, sqlite
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "furtherance";
-   version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "lakoliu";
-     repo = "Furtherance";
--    rev = "v${version}";
--    sha256 = "sha256-l62k7aFyKfYWO+Z85KR8tpwts28pamINHYp/oKuHkhc=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-l62k7aFyKfYWO+Z85KR8tpwts28pamINHYp/oKuHkhc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
--    sha256 = "sha256-AuXSX+64rJcTChpsE5tqk67bihKkSyimFAMhb1VdbBs=";
-+    inherit (finalAttrs) src;
-+    name = "${finalAttrs.pname}-${finalAttrs.version}";
-+    hash = "sha256-AuXSX+64rJcTChpsE5tqk67bihKkSyimFAMhb1VdbBs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,4 +48,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ CaptainJawZ ];
-   };
--}
-+})
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  2 packages failed to build:
+
+- checkov
+- checkov.dist
+
+  15 packages built:
+
+- chatblade
+- chatblade.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- imaginer
+- openai (python310Packages.openai)
+- openai-full
+- openai-full.dist
+- openai.dist (python310Packages.openai.dist)
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- shell-genie
+- shell-genie.dist
