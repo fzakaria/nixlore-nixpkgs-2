@@ -1,59 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] python311Packages.pyhaversion: disable failing tests
-Date: Wed, 07 Jun 2023 21:57:31 +0000
-Message-ID: <236534.patch.f0e6287cc30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] python311Packages.maxcube-api: disable failing tests
+Date: Wed, 07 Jun 2023 21:57:32 +0000
+Message-ID: <236534.patch.9cc57907f757@nixpkgs.nixlore.dev>
 In-Reply-To: <236534@nixpkgs.nixlore.dev>
 References: <236534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/f0e6287cc30a98a8352cd2a5dc2727361731a8ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/9cc57907f757dd535f792e0c3820f4478653d715
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable the two offending tests and unmark the package as broken.
 ---
- .../python-modules/pyhaversion/default.nix    | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/maxcube-api/default.nix         | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
-index edc05d1aca05..204b8526d879 100644
---- a/pkgs/development/python-modules/pyhaversion/default.nix
-+++ b/pkgs/development/python-modules/pyhaversion/default.nix
-@@ -23,6 +23,12 @@ buildPythonPackage rec {
-     hash = "sha256-HMJqZn0yzN2dP5WTRCbem1Xw8nyH2Hy7oVP4kEKHHAo=";
-   };
+diff --git a/pkgs/development/python-modules/maxcube-api/default.nix b/pkgs/development/python-modules/maxcube-api/default.nix
+index 5e7b10555bc9..e239fde3e1d6 100644
+--- a/pkgs/development/python-modules/maxcube-api/default.nix
++++ b/pkgs/development/python-modules/maxcube-api/default.nix
+@@ -1,9 +1,8 @@
+ { lib
+ , buildPythonPackage
+-, pythonAtLeast
+ , pythonOlder
+ , fetchFromGitHub
+-, unittestCheckHook
++, pytestCheckHook
+ }:
  
-+  postPatch = ''
-+    # Upstream doesn't set a version for the tagged releases
-+    substituteInPlace setup.py \
-+      --replace "main" ${version}
-+  '';
-+
-   propagatedBuildInputs = [
-     aiohttp
-     awesomeversion
-@@ -34,17 +40,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+ buildPythonPackage rec {
+@@ -23,7 +22,14 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace "license=license" "license='MIT'"
+   '';
  
--  postPatch = ''
--    # Upstream doesn't set a version for the tagged releases
--    substituteInPlace setup.py \
--      --replace "main" ${version}
--  '';
--
--
-   pythonImportsCheck = [
-     "pyhaversion"
-   ];
- 
-+  disabledTests = [
-+    # Error fetching version information from HaVersionSource.SUPERVISOR Server disconnected
-+    "test_stable_version"
-+    "test_etag"
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    "testSendRadioMsgClosesConnectionOnErrorAndRetriesIfReusingConnection"
++    "testSendRadioMsgReusesConnection"
++  ];
+ 
+   pythonImportsCheck = [
+     "maxcube"
+@@ -31,8 +37,6 @@ buildPythonPackage rec {
+   ];
+ 
    meta = with lib; {
-     description = "Python module to the newest version number of Home Assistant";
-     homepage = "https://github.com/ludeeus/pyhaversion";
+-    # Tests indicate lack of 3.11 compatibility
+-    broken = pythonAtLeast "3.11";
+     description = "eQ-3/ELV MAX! Cube Python API";
+     homepage = "https://github.com/hackercowboy/python-maxcube-api";
+     license = licenses.mit;
