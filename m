@@ -1,34 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] recoll: fix cross
-Date: Wed, 07 Jun 2023 17:52:05 +0000
-Message-ID: <236492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] recoll: add withPython parameter
+Date: Wed, 07 Jun 2023 17:52:06 +0000
+Message-ID: <236492.patch.d0f448982be9@nixpkgs.nixlore.dev>
+In-Reply-To: <236492@nixpkgs.nixlore.dev>
+References: <236492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492/commits/d0f448982be9b2d8cfba9a521d1f97f00526613b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This commit fixes cross-compilation of recoll by:
-
-1. Disabling the python module when cross compiling
-
-2. Removing `file` from `nativeBuildInputs`, since it leaks into    recoll-*.so, and forcing use of the hostPlatform `file` by adding    the configureFlag that does that.
-
-3. Adding `qtbase` to `nativeBuildInputs` if `withGui`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross from `x86_64-linux`)
-  - [x] powerpc64le-linux
-  - [ ] mips64el-linux (in progress)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cross-compiling the recoll python modules does not work and is not
+easy to fix; for now we disable them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236492
-base-commit: ebd6b2457c6f7e7b45f2d0c5876affe975721de0
+ pkgs/applications/search/recoll/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index cccb5680042d..daf611b91f7c 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -33,6 +33,7 @@
+ , xapian
+ , zlib
+ , withGui ? true
++, withPython ? with stdenv; buildPlatform.canExecute hostPlatform
+ }:
+ 
+ mkDerivation rec {
+@@ -48,6 +49,9 @@ mkDerivation rec {
+     "--enable-recollq"
+     "--disable-webkit"
+     "--without-systemd"
++  ] ++ lib.optionals (!withPython) [
++    "--disable-python-module"
++    "--disable-python-chm"
+   ] ++ lib.optionals (!withGui) [
+     "--disable-qtgui"
+     "--disable-x11mon"
+@@ -67,7 +71,9 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     file
+     pkg-config
++  ] ++ lib.optionals withPython [
+     python3Packages.setuptools
++  ] ++ [
+     makeWrapper
+     which
+   ];
+@@ -75,8 +81,10 @@ mkDerivation rec {
+   buildInputs = [
+     bison
+     chmlib
++  ] ++ lib.optionals withPython [
+     python3Packages.python
+     python3Packages.mutagen
++  ] ++ [
+     xapian
+     zlib
+   ] ++ lib.optionals withGui [
+@@ -139,5 +147,8 @@ mkDerivation rec {
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ jcumming ehmry ];
++
++    # `Makefile.am` assumes the ability to run the hostPlatform's python binary at build time
++    broken = withPython && (with stdenv; !buildPlatform.canExecute hostPlatform);
+   };
+ }
