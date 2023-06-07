@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotdown: init at 0.3.0
-Date: Wed, 07 Jun 2023 20:17:00 +0000
-Message-ID: <236124.merged.1686169020@nixpkgs.nixlore.dev>
-In-Reply-To: <236124@nixpkgs.nixlore.dev>
-References: <236124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-keyboard 3.1.4 -> 3.2.5
+Date: Wed, 07 Jun 2023 20:19:47 +0000
+Message-ID: <236069.rc1222114227@nixpkgs.nixlore.dev>
+In-Reply-To: <236069.rc1221976048@nixpkgs.nixlore.dev>
+References: <236069@nixpkgs.nixlore.dev> <236069.rc1221976048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236124
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236069#discussion_r1222114227
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8114bf63ad9a629ffe3c3a0c15a25e00f8b24301.
+> diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "3.2.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "tuxedocomputers";
+>      repo = "tuxedo-keyboard";
+>      rev = "v${version}";
+> -    sha256 = "h6+br+JPEItym83MaVt+xo6o/zMtTv8+wsBoTeYa2AM=";
+> +    sha256 = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
+
+thanks for the pointers!
