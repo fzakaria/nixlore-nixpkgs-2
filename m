@@ -1,17 +1,25 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Wed, 07 Jun 2023 02:33:14 +0000
-Message-ID: <223554.c1579774848@nixpkgs.nixlore.dev>
-In-Reply-To: <223554@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtstyleplugin-kvantum: init at 1.0.10
+Date: Wed, 07 Jun 2023 06:48:55 +0000
+Message-ID: <223380.rc1220966021@nixpkgs.nixlore.dev>
+In-Reply-To: <223380.rc1219962898@nixpkgs.nixlore.dev>
+References: <223380@nixpkgs.nixlore.dev> <223380.rc1219962898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#issuecomment-1579774848
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223380#discussion_r1220966021
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not understand why [this](https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1151971060) comment is marked as resolved.
+> diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+> @@ -5,8 +5,9 @@
+>  , qmake
+>  , qtbase
+>  , qtsvg
+> -, qtx11extras
+> -, kwindowsystem
+> +, qtx11extras ? null
+> +, kwindowsystem ? null
 
-FYI, you do not have to mark every comment as resolved to get a PR merged.
+These are still used for Qt 5 builds (we share the derivation here)
