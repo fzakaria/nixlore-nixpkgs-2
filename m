@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] collectd: added interval option to collectd
-Date: Tue, 25 Apr 2023 12:39:06 +0000
-Message-ID: <97007.merged.1682426346@nixpkgs.nixlore.dev>
-In-Reply-To: <97007@nixpkgs.nixlore.dev>
-References: <97007@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: update OpenRA
+Date: Wed, 07 Jun 2023 02:26:44 +0000
+Message-ID: <96600.closed.1686104804@nixpkgs.nixlore.dev>
+In-Reply-To: <96600@nixpkgs.nixlore.dev>
+References: <96600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97007
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96600
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed312cb4f78d3d79c11769cb07880fcfaf582377.
+Closed.
