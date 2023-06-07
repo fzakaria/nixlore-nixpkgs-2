@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] treewide: fix nodejs-18_x references
-Date: Wed, 07 Jun 2023 10:25:36 +0000
-Message-ID: <236424.c1580440860@nixpkgs.nixlore.dev>
-In-Reply-To: <236424@nixpkgs.nixlore.dev>
-References: <236424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/grafana: add jsonData datasource option
+Date: Wed, 07 Jun 2023 10:25:49 +0000
+Message-ID: <236369.merged.1686133549@nixpkgs.nixlore.dev>
+In-Reply-To: <236369@nixpkgs.nixlore.dev>
+References: <236369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236424#issuecomment-1580440860
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236369
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tarball` looks good again for me.
+Merged into release-23.05 as d74cfd00c9478f97acde764c60c936ff4844f3db.
