@@ -1,63 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] python310Packages.python-tado: 0.12.0 -> 0.15.0
-Date: Wed, 07 Jun 2023 21:57:34 +0000
-Message-ID: <236534.patch.c0ef3e612122@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] python311Packages.pyzerproc: disable failing tests
+Date: Wed, 07 Jun 2023 21:57:35 +0000
+Message-ID: <236534.patch.5975b3f92ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <236534@nixpkgs.nixlore.dev>
 References: <236534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/c0ef3e612122f0874ab149df1c2b20e1140ef706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/5975b3f92ab21e708c4b504ef2e2642b4ee65600
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-tado/default.nix    | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyzerproc/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 2e518b6eced9..4f4f62cea912 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -1,20 +1,33 @@
--{ buildPythonPackage, fetchFromGitHub, lib, pytestCheckHook, pythonOlder, requests }:
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+}:
+diff --git a/pkgs/development/python-modules/pyzerproc/default.nix b/pkgs/development/python-modules/pyzerproc/default.nix
+index a453014fe8be..b5eb54916717 100644
+--- a/pkgs/development/python-modules/pyzerproc/default.nix
++++ b/pkgs/development/python-modules/pyzerproc/default.nix
+@@ -5,6 +5,7 @@
+ , fetchFromGitHub
+ , pytest-asyncio
+ , pytest-mock
++, pythonAtLeast
+ , pytestCheckHook
+ , pythonOlder
+ }:
+@@ -38,6 +39,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "python-tado";
--  version = "0.12.0";
-+  version = "0.15.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "wmalgadey";
-     repo = "PyTado";
--    rev = version;
--    hash = "sha256-n+H6H2ORLizv9cn1P5Cd8wHDWMNonPrs+x+XMQbEzZQ=";
-+    # https://github.com/wmalgadey/PyTado/issues/62
-+    rev = "674dbc450170a380e76460c22d6ba943dfedb8e9";
-+    hash = "sha256-gduqQVw/a64aDzTHFmgZu7OVB53jZb7L5vofzL3Ho6s=";
-   };
- 
--  propagatedBuildInputs = [ requests ];
--  nativeCheckInputs = [ pytestCheckHook ];
-+  propagatedBuildInputs = [
-+    requests
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.11") [
++    # unittest.mock.InvalidSpecError: Cannot spec a Mock object.
++    "tests/test_light.py"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description =
+   pythonImportsCheck = [
+     "pyzerproc"
+   ];
