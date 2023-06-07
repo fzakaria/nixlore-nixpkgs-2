@@ -1,38 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.fenics: unpin boost172
-Date: Wed, 07 Jun 2023 14:28:48 +0000
-Message-ID: <236461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.fenics: unpin boost172
+Date: Wed, 07 Jun 2023 14:28:49 +0000
+Message-ID: <236461.patch.bef5331d3cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <236461@nixpkgs.nixlore.dev>
+References: <236461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236461/commits/bef5331d3cd9a6142c20736f6d6f9eaeeaeb37a3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236461
-base-commit: 15c2e24dc8bfda5bf034e4b13ade3ca1d0200074
+ pkgs/development/python-modules/fenics/default.nix | 10 ++++++++++
+ pkgs/top-level/python-packages.nix                 |  1 -
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/fenics/default.nix b/pkgs/development/python-modules/fenics/default.nix
+index edb726a0997e..e9aa27bd9e21 100644
+--- a/pkgs/development/python-modules/fenics/default.nix
++++ b/pkgs/development/python-modules/fenics/default.nix
+@@ -164,7 +164,17 @@ let
+         url = "https://bitbucket.org/josef_kemetmueller/dolfin/commits/328e94acd426ebaf2243c072b806be3379fd4340/raw";
+         sha256 = "1zj7k3y7vsx0hz3gwwlxhq6gdqamqpcw90d4ishwx5ps5ckcsb9r";
+       })
++      (fetchpatch {
++        url = "https://bitbucket.org/fenics-project/dolfin/issues/attachments/1116/fenics-project/dolfin/1602778118.04/1116/0001-Use-__BYTE_ORDER__-instead-of-removed-Boost-endian.h.patch";
++        hash = "sha256-wPaDmPU+jaD3ce3nNEbvM5p8e3zBdLozamLTJ/0ai2c=";
++      })
+     ];
++    # https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=dolfin&id=a965ad934f7b3d49a5e77fa6fb5e3c710ec2163e
++    postPatch = ''
++      sed -i '20 a #include <algorithm>' dolfin/geometry/IntersectionConstruction.cpp
++      sed -i '26 a #include <algorithm>' dolfin/mesh/MeshFunction.h
++      sed -i '25 a #include <cstdint>' dolfin/mesh/MeshConnectivity.h
++    '';
+     propagatedBuildInputs = [
+       dijitso
+       fiat
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a1693f83d0e..d24acd32caa9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3530,7 +3530,6 @@ self: super: with self; {
+ 
+   fenics = callPackage ../development/python-modules/fenics {
+     hdf5 = pkgs.hdf5_1_10;
+-    boost = pkgs.boost172;
+   };
+ 
+   ffcv = callPackage ../development/python-modules/ffcv { };
