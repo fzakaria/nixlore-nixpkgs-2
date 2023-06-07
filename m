@@ -1,45 +1,38 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ticker: 4.5.13 -> 4.5.14
-Date: Wed, 07 Jun 2023 06:55:40 +0000
-Message-ID: <236402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ticker: 4.5.13 -> 4.5.14
+Date: Wed, 07 Jun 2023 06:55:41 +0000
+Message-ID: <236402.patch.bd4eff886e28@nixpkgs.nixlore.dev>
+In-Reply-To: <236402@nixpkgs.nixlore.dev>
+References: <236402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236402/commits/bd4eff886e280a8a678b7554c8c7a8f178ba6dd1
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ticker: 4.5.13 -> 4.5.14
-- ticker: add maintainer sarcasticadmin
-
-###### Description of changes
-
-New version of `ticker` to fix outstanding issue (https://github.com/achannarasappa/ticker/issues/247#issuecomment-1579741355) with version 4.5.13 resulting in application displaying no ticker data.
-
-Adding a backport into 23.05 as well since this is broken for me in the current 23.05 release branch which is on version ~4.5.13~ 4.5.10 (had incorrect version initial).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236402
-base-commit: fe2fb24a00ec510d29ccd4e36af72a0c55d81ec0
+ pkgs/applications/misc/ticker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
+index b7fdb8797b51..00cf216cb0b4 100644
+--- a/pkgs/applications/misc/ticker/default.nix
++++ b/pkgs/applications/misc/ticker/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "ticker";
+-  version = "4.5.13";
++  version = "4.5.14";
+ 
+   src = fetchFromGitHub {
+     owner = "achannarasappa";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0T4Cl9o21Tt4ZFeY7kUe4Obu4IY9JMLBwUqgs4rZx1U=";
++    hash = "sha256-WpU0fxkdNqr8zF6eGOlbaV9dp6sZyNZ1J7Uq+yGBnUs=";
+   };
+ 
+   vendorHash = "sha256-c7wU9LLRlS9kOhE4yAiKAs/npQe8lvSwPcd+/D8o9rk=";
