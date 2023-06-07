@@ -1,15 +1,33 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
-Date: Wed, 07 Jun 2023 07:08:13 +0000
-Message-ID: <236229.c1580062145@nixpkgs.nixlore.dev>
-In-Reply-To: <236229@nixpkgs.nixlore.dev>
-References: <236229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
+Date: Wed, 07 Jun 2023 07:08:35 +0000
+Message-ID: <236266.rc1221009365@nixpkgs.nixlore.dev>
+In-Reply-To: <236266.rc1220655645@nixpkgs.nixlore.dev>
+References: <236266@nixpkgs.nixlore.dev> <236266.rc1220655645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#issuecomment-1580062145
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#discussion_r1221009365
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like an emulator deficiency. Is it generally able to run testsuites of most other programs?
+> diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
+> @@ -14,7 +14,8 @@ const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo
+>    jq -r '.tag_name')
+>  const latest_version = $(echo $latest_rev)
+>  const current_version = $(jq -r '.version' $directory/pin.json)
+> -if (latest_version === $current_version) {
+> +echo "latest version: $latest_version, current version: $current_version"
+> +if ($latest_version == $current_version) {
+
+Interesting. For me that fails completely :D 
+
+```
+. builtin echo 'latest version: 0.17.3, current version: 0.17.3'
+latest version: 0.17.3, current version: 0.17.3
+  if (latest_version === current_version) {
+
+./pkgs/servers/web-apps/lemmy/update.sh:18: Syntax error in expression (near Id.Arith_Equal)
+```
+It works the way it's in this branch tho.
