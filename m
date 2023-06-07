@@ -1,64 +1,29 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] recoll: fix cross
-Date: Wed, 07 Jun 2023 17:52:07 +0000
-Message-ID: <236492.patch.4826ccae5ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <236492@nixpkgs.nixlore.dev>
-References: <236492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: change sha256 to hash and don't use pname
+Date: Wed, 07 Jun 2023 17:52:14 +0000
+Message-ID: <236215.rc1221973119@nixpkgs.nixlore.dev>
+In-Reply-To: <236215.patch.116e050d768f@nixpkgs.nixlore.dev>
+References: <236215@nixpkgs.nixlore.dev> <236215.patch.116e050d768f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492/commits/4826ccae5ed096d5643ec97609ba0c07364d8175
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236215#discussion_r1221973119
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes cross-compilation of recoll by:
+> diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "2.20.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "spicetify";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-ax1e4M+BReVjudcmR1fatMzH/zTNCPG4BWoSNJPQFts=";
+> +    sha256 = "sha256-6pOFDQqzxA1eHI66BHL9Yst1PtGyJzhmFveCErBA2pU=";
 
-1. Disabling the python module when cross compiling
-
-2. Removing `file` from `nativeBuildInputs`, since it leaks into
-   recoll-*.so, and forcing use of the hostPlatform `file` by adding
-   the configureFlag that does that.
-
-3. Adding `qtbase` to `nativeBuildInputs` if `withGui`
----
- pkgs/applications/search/recoll/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index daf611b91f7c..898f1040d591 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -49,6 +49,12 @@ mkDerivation rec {
-     "--enable-recollq"
-     "--disable-webkit"
-     "--without-systemd"
-+
-+    # this leaks into the final `librecoll-*.so` binary, so we need
-+    # to be sure it is taken from `pkgs.file` rather than `stdenv`,
-+    # especially when cross-compiling
-+    "--with-file-command=${file}/bin/file"
-+
-   ] ++ lib.optionals (!withPython) [
-     "--disable-python-module"
-     "--disable-python-chm"
-@@ -68,8 +74,9 @@ mkDerivation rec {
-     ./fix-datadir.patch
-   ];
- 
--  nativeBuildInputs = [
--    file
-+  nativeBuildInputs = lib.optionals withGui [
-+    qtbase
-+  ] ++ [
-     pkg-config
-   ] ++ lib.optionals withPython [
-     python3Packages.setuptools
-@@ -87,6 +94,7 @@ mkDerivation rec {
-   ] ++ [
-     xapian
-     zlib
-+    file
-   ] ++ lib.optionals withGui [
-     qtbase
-   ] ++ lib.optionals stdenv.isDarwin [
+```suggestion
+    hash = "sha256-6pOFDQqzxA1eHI66BHL9Yst1PtGyJzhmFveCErBA2pU=";
+```
