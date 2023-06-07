@@ -1,23 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skhd: 0.3.5 -> 0.3.9
-Date: Wed, 07 Jun 2023 17:51:20 +0000
-Message-ID: <236188.r1468264507@nixpkgs.nixlore.dev>
-In-Reply-To: <236188@nixpkgs.nixlore.dev>
-References: <236188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] recoll: fix cross
+Date: Wed, 07 Jun 2023 17:52:05 +0000
+Message-ID: <236492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236188#pullrequestreview-1468264507
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+###### Description of changes
 
-The PR LGTM.
+This commit fixes cross-compilation of recoll by:
 
-Do you think you could make a new commit and switch to using `finalAttrs` pattern?
+1. Disabling the python module when cross compiling
 
-It's fine if you don't, but it would be greatly appreciated.
+2. Removing `file` from `nativeBuildInputs`, since it leaks into    recoll-*.so, and forcing use of the hostPlatform `file` by adding    the configureFlag that does that.
 
-Just let me know.
+3. Adding `qtbase` to `nativeBuildInputs` if `withGui`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross from `x86_64-linux`)
+  - [x] powerpc64le-linux
+  - [ ] mips64el-linux (in progress)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236492
+base-commit: ebd6b2457c6f7e7b45f2d0c5876affe975721de0
