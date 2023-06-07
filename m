@@ -1,13 +1,13 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.tdigest: init at 2.1.1
-Date: Wed, 07 Jun 2023 14:09:17 +0000
-Message-ID: <236276.rc1221667033@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 14:12:06 +0000
+Message-ID: <236276.rc1221671291@nixpkgs.nixlore.dev>
 In-Reply-To: <236276.rc1221557098@nixpkgs.nixlore.dev>
 References: <236276@nixpkgs.nixlore.dev> <236276.rc1221557098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236276#discussion_r1221667033
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236276#discussion_r1221671291
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [
 
-So basically we should always mark all the OCaml library dependencies as propagated and compile-time tooling as native build inputs, correct?
-
-Done in 011e5ba1b29.
+That would be too easy…
