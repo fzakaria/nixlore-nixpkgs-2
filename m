@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Juliaria08" <Juliaria08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
-Date: Fri, 12 May 2023 07:31:33 +0000
-Message-ID: <194908.c1545305728@nixpkgs.nixlore.dev>
-In-Reply-To: <194908@nixpkgs.nixlore.dev>
-References: <194908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: init at 4.20230120.0
+Date: Wed, 07 Jun 2023 21:58:33 +0000
+Message-ID: <194841.c1581562390@nixpkgs.nixlore.dev>
+In-Reply-To: <194841@nixpkgs.nixlore.dev>
+References: <194841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#issuecomment-1545305728
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841#issuecomment-1581562390
+X-GitHub-Login: Juliaria08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar can you take a look at this PR when you get a chance?
+@czapek1337 What happened? Why wasn't it reviewed? (if you don't mind telling), as I haven't seen any other limine package requests nor the presence of limine in nixos' repo.
