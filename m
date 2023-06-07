@@ -1,44 +1,82 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] texlive_latest: init at 2023.20230606
-Date: Wed, 07 Jun 2023 01:36:45 +0000
-Message-ID: <236382@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] texlive: move combinePkgs from default.nix to combine.nix
+Date: Wed, 07 Jun 2023 01:36:46 +0000
+Message-ID: <236382.patch.b9d147b5ddb6@nixpkgs.nixlore.dev>
+In-Reply-To: <236382@nixpkgs.nixlore.dev>
+References: <236382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382/commits/b9d147b5ddb6b29014f384e7db086476330d16d3
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is an alternative approach to #222142 suggested by @xworld21 in https://github.com/NixOS/nixpkgs/pull/222142#issuecomment-1577449380: This adds texlive-2023 in addition to the old version instead of replacing it.
-
-I also noticed the following:
-- the procedure described in UPGRADING.md is no longer applicable since `texlive.scheme-full.pkgs` is empty since #218331. As this will be resolved/changed by #223104 anyway, I haven't bothered with updating the instructions yet.
-- `dvisvgm`'s pdf conversion feature is incompatible with `ghostscript >= 10`. We have a test for that, but the test isn't good enough: It just successfully creates an empty svg file. The `dvisvgm` version shipped with texlive-2023 also has a `mupdf`-backend as a workaround. I'm not sure what to do about the old version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236382
-base-commit: 43a72edefbdcc3991e27b979c7b581a4b28523eb
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 16 ++++++++++++++++
+ pkgs/tools/typesetting/tex/texlive/default.nix | 18 +-----------------
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 1821d1c090de..a39b9da2309e 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -8,6 +8,22 @@ args@{
+ , ...
+ }:
+ let
++  # combine a set of TL packages into a single TL meta-package
++  combinePkgs = pkgList: lib.catAttrs "pkg" (
++    let
++      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
++      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
++      tlPkgToSets = { pkgs, ... }: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
++          # outputName required to distinguish among bin.core-big outputs
++          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
++          inherit pkg;
++        }) pkgs;
++      pkgListToSets = lib.concatMap tlPkgToSets; in
++    builtins.genericClosure {
++      startSet = pkgListToSets pkgList;
++      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
++    });
++
+   pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ];
+   pkgList = rec {
+     combined = combinePkgs (lib.attrValues pkgSet);
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 9839d764adf4..6e7a8f3a6afd 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -23,7 +23,7 @@ let
+ 
+   # function for creating a working environment from a set of TL packages
+   combine = import ./combine.nix {
+-    inherit bin combinePkgs buildEnv lib makeWrapper writeText runCommand
++    inherit bin buildEnv lib makeWrapper writeText runCommand
+       stdenv perl libfaketime makeFontsConf bash tl coreutils gawk gnugrep gnused;
+     ghostscript = ghostscript_headless;
+   };
+@@ -478,22 +478,6 @@ let
+       // lib.optionalAttrs (args ? deps) { deps = map (n: tl.${n}) (args.deps or [ ]); })
+   ) overriddenTlpdb;
+ 
+-  # combine a set of TL packages into a single TL meta-package
+-  combinePkgs = pkgList: lib.catAttrs "pkg" (
+-    let
+-      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
+-      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
+-      tlPkgToSets = { pkgs, ... }: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
+-          # outputName required to distinguish among bin.core-big outputs
+-          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
+-          inherit pkg;
+-        }) pkgs;
+-      pkgListToSets = lib.concatMap tlPkgToSets; in
+-    builtins.genericClosure {
+-      startSet = pkgListToSets pkgList;
+-      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
+-    });
+-
+   assertions = with lib;
+     assertMsg (tlpdbVersion.year == version.texliveYear) "TeX Live year in texlive does not match tlpdb.nix, refusing to evaluate" &&
+     assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate" &&
