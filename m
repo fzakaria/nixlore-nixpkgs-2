@@ -1,53 +1,42 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/mediawiki: harded non-default name for apache group
-Date: Wed, 07 Jun 2023 12:41:05 +0000
-Message-ID: <236446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cairo-lang: init at 1.1.0
+Date: Wed, 07 Jun 2023 12:41:07 +0000
+Message-ID: <236447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236446
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236447
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Since 23.05 (likely since https://github.com/NixOS/nixpkgs/pull/227990), `mediawiki` sets `/var/lib/mediawiki/uploads` to be owned by `mediawiki`/`apache`, but apache’s group is `wwwdata` by default.
+`cairo-lang` is a general purpose language for provable computations using PCP (probabilistically checkable proofs — https://en.wikipedia.org/wiki/Probabilistically_checkable_proof)
 
+This is the v1 Rust-based compiler version of the project.
 
-### Steps To Reproduce
+###### Things done
 
-Steps to reproduce the behavior:
-1. Activate mediawiki
-2. Notice that `/var/lib/mediawiki/uploads` has the wrong group, also in `/etc/tmpfiles.d/00-nixos.conf`
-
-### Expected behavior
-
-I’d expect `/var/lib/mediawiki/uploads` to be owned by a group that the httpd process is in.
-
-### Additional context
-
-I assume that using `cfg.httpd.group` instead of `"apache"` here might help:
-
-https://github.com/nixOS/nixpkgs/commit/d309952a5ddc3a97b7d126463281f63c3bb74505#diff-d5ebcb76b79f99356a6bcdf00640a1be79d4976df4c99a33ee8802d6bee133f6L11
-
-### Notify maintainers
-
-@Mic92
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[root@richard:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.30, NixOS, 23.05 (Stoat), 23.05.20230529.0f7f5ca`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236446
+GitHub: https://github.com/NixOS/nixpkgs/pull/236447
+base-commit: 15c2e24dc8bfda5bf034e4b13ade3ca1d0200074
