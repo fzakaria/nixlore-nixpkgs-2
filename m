@@ -1,27 +1,24 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo-keyboard 3.1.4 -> 3.2.5
-Date: Wed, 07 Jun 2023 19:41:35 +0000
-Message-ID: <236069.rc1222078027@nixpkgs.nixlore.dev>
-In-Reply-To: <236069.rc1221976048@nixpkgs.nixlore.dev>
-References: <236069@nixpkgs.nixlore.dev> <236069.rc1221976048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatorm.cargoBuildHook: don't let cargo strip
+Date: Wed, 07 Jun 2023 19:51:54 +0000
+Message-ID: <236490.rc1222087010@nixpkgs.nixlore.dev>
+In-Reply-To: <236490.rc1222012823@nixpkgs.nixlore.dev>
+References: <236490@nixpkgs.nixlore.dev> <236490.rc1222012823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236069#discussion_r1222078027
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236490#discussion_r1222087010
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "3.2.5";
+> diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+> @@ -5,6 +5,10 @@ cargoBuildHook() {
 >  
->    src = fetchFromGitHub {
->      owner = "tuxedocomputers";
->      repo = "tuxedo-keyboard";
->      rev = "v${version}";
-> -    sha256 = "h6+br+JPEItym83MaVt+xo6o/zMtTv8+wsBoTeYa2AM=";
-> +    sha256 = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
+>      runHook preBuild
+>  
+> +    # Let stdenv handle stripping, for consistency and to not break
+> +    # separateDebugInfo.
+> +    export "CARGO_PROFILE_${cargoBuildType@U}_STRIP"=false
 
-I can change this, but do you have a reference for this being the preferred way?
+It's documented [here](https://doc.rust-lang.org/cargo/reference/config.html#environment-variables)
