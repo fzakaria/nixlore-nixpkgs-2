@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.52.117 -> 1.52.122
-Date: Wed, 07 Jun 2023 18:29:55 +0000
-Message-ID: <236472.c1581316863@nixpkgs.nixlore.dev>
-In-Reply-To: <236472@nixpkgs.nixlore.dev>
-References: <236472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carla: 2.5.4 -> 2.5.5
+Date: Wed, 07 Jun 2023 18:30:06 +0000
+Message-ID: <236406.c1581317092@nixpkgs.nixlore.dev>
+In-Reply-To: <236406@nixpkgs.nixlore.dev>
+References: <236406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236472#issuecomment-1581316863
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236406#issuecomment-1581317092
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236497
+@drupol sure, good call! Done.
