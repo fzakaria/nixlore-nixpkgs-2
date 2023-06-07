@@ -1,32 +1,40 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "meppu" <meppu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] nixVersions: 2.15.0 -> 2.15.1, nixVersions: add 2.16.1, nixVersions.minver: init
-Date: Wed, 07 Jun 2023 21:40:44 +0000
-Message-ID: <236430.c1581547298@nixpkgs.nixlore.dev>
-In-Reply-To: <236430@nixpkgs.nixlore.dev>
-References: <236430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: 25.3.2.1 -> 25.3.2.2
+Date: Wed, 07 Jun 2023 21:41:57 +0000
+Message-ID: <236526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236430#issuecomment-1581547298
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236526
+X-GitHub-Login: meppu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236430` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  14 packages built:
+Erlang/OTP from 25.3.2.1 to [25.3.2.2](https://github.com/erlang/otp/releases/tag/OTP-25.3.2.2)
 
-- nix-init
-- nixVersions.minimum
-- nixVersions.minimum.dev
-- nixVersions.minimum.doc
-- nixVersions.minimum.man
-- nixVersions.nix_2_15 (nixVersions.unstable)
-- nixVersions.nix_2_15.dev (nixVersions.unstable.dev)
-- nixVersions.nix_2_15.doc (nixVersions.unstable.doc)
-- nixVersions.nix_2_15.man (nixVersions.unstable.man)
-- nixVersions.nix_2_16
-- nixVersions.nix_2_16.dev
-- nixVersions.nix_2_16.doc
-- nixVersions.nix_2_16.man
-- nurl
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236526
+base-commit: 88fd5b52ad05161abdb355109a400c80144974cf
