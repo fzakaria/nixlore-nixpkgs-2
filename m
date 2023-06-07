@@ -1,38 +1,49 @@
-From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
+From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki-bin: 2.1.64 -> 2.1.65
-Date: Wed, 07 Jun 2023 08:42:13 +0000
-Message-ID: <236419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki-bin: 2.1.64 -> 2.1.65
+Date: Wed, 07 Jun 2023 08:42:14 +0000
+Message-ID: <236419.patch.22d66165a941@nixpkgs.nixlore.dev>
+In-Reply-To: <236419@nixpkgs.nixlore.dev>
+References: <236419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236419/commits/22d66165a941c2a2f57b00be50dccafaa2fb7ee1
 X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236419
-base-commit: e9da2bac9606619825941fcc4a011a17ee9f5324
+ pkgs/games/anki/bin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+index 234cba439c7e..2e97bb91d65f 100644
+--- a/pkgs/games/anki/bin.nix
++++ b/pkgs/games/anki/bin.nix
+@@ -3,22 +3,22 @@
+ let
+   pname = "anki-bin";
+   # Update hashes for both Linux and Darwin!
+-  version = "2.1.64";
++  version = "2.1.65";
+ 
+   sources = {
+     linux = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
+-      sha256 = "sha256-J3bfqqleE5DSfEUnzbWBYdMg653MokW9LYN3rnLd/mU=";
++      sha256 = "sha256-JBqW/aCMUyR0H52WMYuVkcE3/t/joLxfvFho64IzvDg=";
+     };
+ 
+     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
+     darwin-x86_64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
+-      sha256 = "sha256-5vve6eiH/OlCqa2HINQfuwmGDpjc1uiiVJSc6iF5rlo=";
++      sha256 = "sha256-zmCI77yLdoJm/znUgy+xZ8Jd77F3CPlzq3ceBzckA4U=";
+     };
+     darwin-aarch64 = fetchurl {
+       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
+-      sha256 = "sha256-SJWRAI1Xi92pIcOUaW8c4sLAAJTUWteL4oqXm66OWvs=";
++      sha256 = "sha256-1owbeL28dnOYD7nR9uZt9EHvFK75GFGRe6S9oV85Eoo=";
+     };
+   };
+ 
