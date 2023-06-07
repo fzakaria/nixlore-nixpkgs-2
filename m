@@ -1,41 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] python310Packages.zwave-js-server-python: 0.48.1 -> 0.49.0
-Date: Wed, 07 Jun 2023 21:57:24 +0000
-Message-ID: <236534.patch.64131f06f21a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] python310Packages.knx-frontend: init at 2023.5.31.141540
+Date: Wed, 07 Jun 2023 21:57:25 +0000
+Message-ID: <236534.patch.9c5f25911caa@nixpkgs.nixlore.dev>
 In-Reply-To: <236534@nixpkgs.nixlore.dev>
 References: <236534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/64131f06f21a7fbbd6552f935c92a373a59a6fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/9c5f25911caa1ccbb2a1b1cc642b8289f244e257
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.49.0
 ---
- .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/knx-frontend/default.nix   | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/knx-frontend/default.nix
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index 56a33cec33af..7c9de5a6fbef 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
+new file mode 100644
+index 000000000000..15797260ad3d
+--- /dev/null
++++ b/pkgs/development/python-modules/knx-frontend/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "knx-frontend";
++  version = "2023.5.31.141540";
++  format = "pyproject";
++
++  # TODO: source build, uses yarn.lock
++  src = fetchPypi {
++    pname = "knx_frontend";
++    inherit version;
++    hash = "sha256-j0p3PUYnKsyuDaN+nMrIHhxLYhNXVkZQkgsp//ZTsXE=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "knx_frontend"
++  ];
++
++  # no tests
++  doCheck = false;
++
++  meta = with lib; {
++    changelog = "https://github.com/XKNX/knx-frontend/releases/tag/${version}";
++    description = "Home Assistant Panel for managing the KNX integration";
++    homepage = "https://github.com/XKNX/knx-frontend";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a1693f83d0e..8f25ae5b8622 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5495,6 +5495,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.48.1";
-+  version = "0.49.0";
-   format = "setuptools";
+   kneed = callPackage ../development/python-modules/kneed { };
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-fkOzt5dFDbteMMuNAxOfdlsT83dB1528gQooTqv4WB8=";
-+    hash = "sha256-6CN2Smwm693RUuRUdqrNKa7j2I3pjmR+QoPfpjti+h8=";
-   };
++  knx-frontend = callPackage ../development/python-modules/knx-frontend { };
++
+   kombu = callPackage ../development/python-modules/kombu { };
  
-   propagatedBuildInputs = [
+   konnected = callPackage ../development/python-modules/konnected { };
