@@ -1,39 +1,40 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 2.1.11 -> 2.1.12
-Date: Wed, 07 Jun 2023 13:41:30 +0000
-Message-ID: <236459.patch.900c093e2741@nixpkgs.nixlore.dev>
-In-Reply-To: <236459@nixpkgs.nixlore.dev>
-References: <236459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird*: 102.10.1 -> 102.11.2
+Date: Wed, 07 Jun 2023 13:45:30 +0000
+Message-ID: <236460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236459/commits/900c093e27418bc97b50e085154bc0100bcdff23
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236460
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://www.thunderbird.net/en-US/thunderbird/102.11.0/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/102.11.1/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/102.11.2/releasenotes/
 
-diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-index 9a46e3d66b78..77ea4bb84b4b 100644
---- a/pkgs/os-specific/linux/zfs/stable.nix
-+++ b/pkgs/os-specific/linux/zfs/stable.nix
-@@ -12,12 +12,12 @@ callPackage ./generic.nix args {
-   # check the release notes for compatible kernels
-   kernelCompatible =
-     if stdenv'.isx86_64
--    then kernel.kernelOlder "6.3"
-+    then kernel.kernelOlder "6.4"
-     else kernel.kernelOlder "6.2";
--  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
-+  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_3;
- 
-   # this package should point to the latest release.
--  version = "2.1.11";
-+  version = "2.1.12";
- 
--  sha256 = "tJLwyqUj1l5F0WKZDeMGrEFa8fc/axKqm31xtN51a5M=";
-+  sha256 = "eYUR5d4gpTrlFu6j1uL83DWL9uPGgAUDRdSEb73V5i4=";
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236460
+base-commit: 710aa8e0883960ce0bc0ede0a9c5967059abb952
