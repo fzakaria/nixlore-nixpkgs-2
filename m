@@ -1,27 +1,42 @@
-From: "Ch1keen" <Ch1keen@users.noreply.github.com>
+From: "janvogt" <janvogt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ronin: 2.0.1 -> 2.0.3
-Date: Wed, 07 Jun 2023 13:22:10 +0000
-Message-ID: <236278.rc1221595101@nixpkgs.nixlore.dev>
-In-Reply-To: <236278.rc1219825661@nixpkgs.nixlore.dev>
-References: <236278@nixpkgs.nixlore.dev> <236278.rc1219825661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-ld: set NIX_LD as session variable
+Date: Wed, 07 Jun 2023 13:26:59 +0000
+Message-ID: <236455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236278#discussion_r1221595101
-X-GitHub-Login: Ch1keen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236455
+X-GitHub-Login: janvogt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ronin/default.nix b/pkgs/tools/security/ronin/default.nix
-> @@ -12,8 +12,18 @@ bundlerApp {
-> [...]
->      "ronin-web"
-> +
-> +    # ronin-code-asm is a ruby library, which depends on ruby-yasm.
-> +    # ruby-yasm requires that yasm binary is in $PATH
-> +    "yasm"
->    ];
->  
-> +  buildInputs = [ pkgs.yasm ];
+This makes it possible to run binaries that require nix-ld outside of a shell session. E.g. via directly via SSH.
 
-So in most of the case, `buildInputs` should be empty or only `makeWrapper` which have to be used in `postBuild` script?
+They do not need to be set as environment.variables as well, since this is done in nixos/modules/config/shells-environment.nix anyways.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236455
+base-commit: a558f7ac29f50c4b937fb5c102f587678ae1c9fb
