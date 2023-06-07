@@ -1,15 +1,17 @@
 From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.84.1 -> 1.85.1
-Date: Wed, 07 Jun 2023 15:07:26 +0000
-Message-ID: <236288.c1581019921@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 15:07:34 +0000
+Message-ID: <236288.r1467937989@nixpkgs.nixlore.dev>
 In-Reply-To: <236288@nixpkgs.nixlore.dev>
 References: <236288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236288#issuecomment-1581019921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236288#pullrequestreview-1467937989
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything seems to be working as expected on my homeserver!
+Approved.
+
+Reviewed-by: qbit <qbit@users.noreply.github.com>
