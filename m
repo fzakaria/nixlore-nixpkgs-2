@@ -1,15 +1,21 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc94.gtk2hs-buildtools: remove patch for upstream fix
-Date: Wed, 07 Jun 2023 00:37:24 +0000
-Message-ID: <236366.merged.1686098244@nixpkgs.nixlore.dev>
-In-Reply-To: <236366@nixpkgs.nixlore.dev>
-References: <236366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: profiling depends on hostPlatform
+Date: Wed, 07 Jun 2023 00:39:21 +0000
+Message-ID: <236254.r1466363653@nixpkgs.nixlore.dev>
+In-Reply-To: <236254@nixpkgs.nixlore.dev>
+References: <236254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236254#pullrequestreview-1466363653
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as a433cd1da129ba0e0162a920fcb7e468f6c400aa.
+Approved.
+
+I'm not super familiar with the cross-compiling stuff, but the explanation does make sense to me.
+
+Thanks!
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
