@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genymotion: 3.3.3 -> 3.4.0
-Date: Wed, 07 Jun 2023 05:00:40 +0000
-Message-ID: <236394.patch.73a685871264@nixpkgs.nixlore.dev>
-In-Reply-To: <236394@nixpkgs.nixlore.dev>
-References: <236394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
+Date: Wed, 07 Jun 2023 05:09:55 +0000
+Message-ID: <236229.c1579904031@nixpkgs.nixlore.dev>
+In-Reply-To: <236229@nixpkgs.nixlore.dev>
+References: <236229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236394/commits/73a6858712641595cfd8f998024d009003334999
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#issuecomment-1579904031
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/genymotion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+gnugrep no longer hangs with the Darwin patch, but I get a test failure (Rosetta 2, macOS 13.4).
 
-diff --git a/pkgs/development/mobile/genymotion/default.nix b/pkgs/development/mobile/genymotion/default.nix
-index 065904695001..01caa76f67b7 100644
---- a/pkgs/development/mobile/genymotion/default.nix
-+++ b/pkgs/development/mobile/genymotion/default.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "genymotion";
--  version = "3.3.3";
-+  version = "3.4.0";
-   src = fetchurl {
-     url = "https://dl.genymotion.com/releases/genymotion-${version}/genymotion-${version}-linux_x64.bin";
-     name = "genymotion-${version}-linux_x64.bin";
--    sha256 = "sha256-8NJgYILOR63tWZc3tHDie79uM1hBnAwJNwGp/h2RHCo=";
-+    sha256 = "sha256-2pYnjjskmIxQXLXwQpSz/HxoCqvK0TuRDBoh/KrVTpM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```
+FAIL: stack-overflow
+====================
+
+./stack-overflow: line 31: 23183 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23195 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23208 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23220 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23233 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23245 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23257 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23270 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23285 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23300 Abort trap: 6           grep -E -f in > out 2> err
+./stack-overflow: line 31: 23325 Abort trap: 6           grep -E -f in > out 2> err
+stack-overflow: failed test: grep never printed "stack overflow"
+FAIL stack-overflow (exit status: 1)
+```
+
+I modified the test script to cat the actual contents of `err`. It doesn’t look like this test plays very nicely with Rosetta 2. This is what it shows:
+
+```
+rosetta error: unexpectedly need to EmulateForward on a synchronous exception x86_rip=0x4303486096 arm_pc=0x4303949136 num_insts=6 inst_index=4 x86 instruction bytes: 0x6215344901283465301 0x17041981987679720769
+```
