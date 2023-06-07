@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.fastpair: remove pytest-runner
-Date: Wed, 07 Jun 2023 22:54:21 +0000
-Message-ID: <236543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.fastpair: remove pytest-runner
+Date: Wed, 07 Jun 2023 22:54:22 +0000
+Message-ID: <236543.patch.a3492a94eaf2@nixpkgs.nixlore.dev>
+In-Reply-To: <236543@nixpkgs.nixlore.dev>
+References: <236543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236543/commits/a3492a94eaf25934b4604ea8ad4cab913b3b9642
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,59 @@ Content-Transfer-Encoding: 8bit
 - adjust version
 - disable on unsupported Python releases
 - remove unneeded inputs
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236543
-base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
+ .../python-modules/fastpair/default.nix       | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastpair/default.nix b/pkgs/development/python-modules/fastpair/default.nix
+index 4cdf1115e9fa..57be00cb91bf 100644
+--- a/pkgs/development/python-modules/fastpair/default.nix
++++ b/pkgs/development/python-modules/fastpair/default.nix
+@@ -1,27 +1,41 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pytest-runner, pytest, scipy, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, scipy
++, pythonOlder
++}:
+ 
+ buildPythonPackage {
+   pname = "fastpair";
+-  version = "2021-05-19";
++  version = "unstable-2021-05-19";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "carsonfarmer";
+     repo = "fastpair";
+     rev = "d3170fd7e4d6e95312e7e1cb02e84077a3f06379";
+-    sha256 = "1l8zgr8awg27lhlkpa2dsvghrb7b12jl1bkgpzg5q7pg8nizl9mx";
++    hash = "sha256-vSb6o0XvHlzev2+uQKUI66wM39ZNqDsppEc8rlB+H9E=";
+   };
+ 
+-  nativeBuildInputs = [ pytest-runner ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"pytest-runner",' ""
++  '';
+ 
+-  nativeCheckInputs = [ pytest pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   propagatedBuildInputs = [
+     scipy
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/carsonfarmer/fastpair";
+     description = "Data-structure for the dynamic closest-pair problem";
++    homepage = "https://github.com/carsonfarmer/fastpair";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
+   };
