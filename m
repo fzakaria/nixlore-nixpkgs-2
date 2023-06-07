@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_20: 1.20.4 -> 1.20.5
-Date: Wed, 07 Jun 2023 17:46:16 +0000
-Message-ID: <236359.r1468258794@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 17:46:31 +0000
+Message-ID: <236359.merged.1686159991@nixpkgs.nixlore.dev>
 In-Reply-To: <236359@nixpkgs.nixlore.dev>
 References: <236359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236359#pullrequestreview-1468258794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236359
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into staging as 428c26aba304bd4f139e615a4fec086e0d855e46.
