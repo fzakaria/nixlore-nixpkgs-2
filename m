@@ -1,17 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.numpyro: 0.11.0 -> 0.12.0
-Date: Wed, 07 Jun 2023 21:51:06 +0000
-Message-ID: <235296.c1581555999@nixpkgs.nixlore.dev>
-In-Reply-To: <235296@nixpkgs.nixlore.dev>
-References: <235296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-bad: remove opencv to improve build time
+Date: Wed, 07 Jun 2023 22:13:53 +0000
+Message-ID: <235481.rc1222236743@nixpkgs.nixlore.dev>
+In-Reply-To: <235481.patch.42abe23c1354@nixpkgs.nixlore.dev>
+References: <235481@nixpkgs.nixlore.dev> <235481.patch.42abe23c1354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235296#issuecomment-1581555999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235481#discussion_r1222236743
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on:
+> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+> @@ -11,6 +11,7 @@
+>  , orc
+>  , gstreamer
+>  , gobject-introspection
+> +, enableOpencv ? false
 
-- https://github.com/NixOS/nixpkgs/pull/236373
+This might be a bit too nitpicky, but could you rename this to `opencvSupport` and move it down around where `microdnsSupport` is?
+
+Most of the plugin-based switches use `<plugin>Support` rather than `enable<Plugin>`
+
+Otherwise this looks good for me, thank you!
