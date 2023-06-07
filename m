@@ -1,61 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] python310Packages.zigpy-znp: Remove xdist, rerun failed tests
-Date: Wed, 07 Jun 2023 21:57:37 +0000
-Message-ID: <236534.patch.6b40b65cca73@nixpkgs.nixlore.dev>
-In-Reply-To: <236534@nixpkgs.nixlore.dev>
-References: <236534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch-bin: only include Linux-specific dependencies when building on Linux
+Date: Wed, 07 Jun 2023 21:58:15 +0000
+Message-ID: <236535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534/commits/6b40b65cca732d0931978d72252a44ccb2290165
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236535
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean out disabled tests, remove xdist because on aarch64-linux I could
-see racy tests that were run on an already closed event loop.
+This fixes a build regression on aarch64-darwin that has prevented torch-bin from being buildable since the merge of #227420.
 
-Then there was some flakyness, for which rerunfailures made sense to
-use, ultimately making the test suite more stable.
+###### Description of changes
+
+Since the update to 2.0, the torch-bin package has depended on CUDA dependencies that are x86_64- and Linux-only.
+
+However, this package was installable _and working_ on Darwin before the update to 2.0, and remains so after if we conditionalize the CUDA-referencing logic.
+
+Demonstrating [Apple's suggested logic](https://developer.apple.com/metal/pytorch/) for doing a quick MPS test on a M1-based host, with this PR applied:
+```
+$ /nix/store/8gk2334l6bkqkrf99rm448pvqz0sqsyw-python3-3.10.11-env/bin/python
+Python 3.10.11 (main, May 10 2023, 11:30:20) [Clang 11.1.0 ] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+>>> if torch.backends.mps.is_available():
+...     mps_device = torch.device("mps")
+...     x = torch.ones(1, device=mps_device)
+...     print (x)
+... else:
+...     print ("MPS device not found.")
+...
+tensor([1.], device='mps:0')
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/zigpy-znp/default.nix          | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index 859bb451203a..e110e001c616 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -6,8 +6,8 @@
- , jsonschema
- , pytest-asyncio
- , pytest-mock
-+, pytest-rerunfailures
- , pytest-timeout
--, pytest-xdist
- , pytestCheckHook
- , pythonOlder
- , voluptuous
-@@ -44,20 +44,13 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-mock
-+    pytest-rerunfailures
-     pytest-timeout
--    pytest-xdist
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # https://github.com/zigpy/zigpy-znp/issues/209
--    "test_join_device"
--    "test_permit_join"
--    "test_request_recovery_route_rediscovery_af"
--    "test_request_recovery_route_rediscovery_zdo"
--    "test_zigpy_request"
--    "test_zigpy_request_failure"
--    "test_mgmt_nwk_update_req"
-+  pytestFlagsArray = [
-+    "--reruns=3"
-   ];
- 
-   pythonImportsCheck = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/236535
+base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
