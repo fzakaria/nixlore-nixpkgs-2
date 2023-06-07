@@ -1,38 +1,48 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mariadb: init at 11.0.2 + upgrade default from 10.6 to 10.11
-Date: Wed, 07 Jun 2023 11:11:31 +0000
-Message-ID: <236436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mariadb_110: init at 11.0.2
+Date: Wed, 07 Jun 2023 11:11:32 +0000
+Message-ID: <236436.patch.e547013e69f8@nixpkgs.nixlore.dev>
+In-Reply-To: <236436@nixpkgs.nixlore.dev>
+References: <236436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236436/commits/e547013e69f8bf0fdb5aa7fd80e55509c63242cd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://mariadb.com/kb/en/changes-improvements-in-mariadb-11-0/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236436
-base-commit: 381e92a35e2d196fdd6077680dca0cd0197e75cb
+ pkgs/servers/sql/mariadb/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix      | 1 +
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 163b2672eaa1..8965cf465b4c 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -276,4 +276,11 @@ in
+       inherit (self.darwin) cctools;
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
++    mariadb_110 = self.callPackage generic {
++      # Supported until 2024-06-07
++      version = "11.0.2";
++      hash = "sha256-PHFXbK0OpBaIInDjg/lMyJaTt/vM4fpPMG/j6THkZK4=";
++      inherit (self.darwin) cctools;
++      inherit (self.darwin.apple_sdk.frameworks) CoreServices;
++    };
+   }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45b6c8d90e58..dccd0bf974d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25977,6 +25977,7 @@ with pkgs;
+     mariadb_106
+     mariadb_1010
+     mariadb_1011
++    mariadb_110
+   ;
+   mariadb = mariadb_106;
+   mariadb-embedded = mariadb.override { withEmbedded = true; };
