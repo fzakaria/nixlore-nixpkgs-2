@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] nc4nix: unstable-2023-05-25 -> unstable-2023-06-05
-Date: Wed, 07 Jun 2023 10:13:26 +0000
-Message-ID: <236327.merged.1686132806@nixpkgs.nixlore.dev>
-In-Reply-To: <236327@nixpkgs.nixlore.dev>
-References: <236327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuraft: unpin boost172
+Date: Wed, 07 Jun 2023 10:14:33 +0000
+Message-ID: <236411.c1580397568@nixpkgs.nixlore.dev>
+In-Reply-To: <236411@nixpkgs.nixlore.dev>
+References: <236411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236327
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236411#issuecomment-1580397568
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f32644289d31b4e9cd504f24e422688145ca749b.
+Result of `nixpkgs-review pr 236411` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuraft
