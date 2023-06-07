@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "theduke" <theduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duckdb: 0.7.1 -> 0.8.0
-Date: Wed, 07 Jun 2023 19:59:52 +0000
-Message-ID: <232602.rc1222095238@nixpkgs.nixlore.dev>
-In-Reply-To: <232602.rc1222079292@nixpkgs.nixlore.dev>
-References: <232602@nixpkgs.nixlore.dev> <232602.rc1222079292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 22.8.5.29 -> 23.3.1.2823, clean up
+Date: Wed, 07 Jun 2023 22:51:02 +0000
+Message-ID: <232612.c1581612039@nixpkgs.nixlore.dev>
+In-Reply-To: <232612@nixpkgs.nixlore.dev>
+References: <232612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232602#discussion_r1222095238
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232612#issuecomment-1581612039
+X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-> @@ -139,13 +139,28 @@ buildPythonPackage rec {
-> [...]
-> +    "--deselect=ibis/tests/sql/test_sqlalchemy.py::test_no_cart_join"
-> +    "--deselect=ibis/backends/tests/test_temporal.py::test_temporal_binop"
-> +    "--deselect=ibis/backends/tests/test_temporal.py::test_interval_literal"
->    ];
->  
->    # patch out tests that check formatting with black
->    postPatch = ''
->      find ibis/tests -type f -name '*.py' -exec sed -i \
-
-I'd prefer not to add a comment in a way that affects the output if I change it. I'll leave this as is.
+@yu-re-ka thanks for finishing this!
