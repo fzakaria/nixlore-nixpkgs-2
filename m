@@ -1,16 +1,25 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unityhub on unstable(3.4.2) can't open Unity Editor 2019.4.39f1
-Date: Wed, 07 Jun 2023 03:20:26 +0000
-Message-ID: <236381.c1579811591@nixpkgs.nixlore.dev>
-In-Reply-To: <236381@nixpkgs.nixlore.dev>
-References: <236381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
+Date: Wed, 07 Jun 2023 03:40:28 +0000
+Message-ID: <236295.rc1220789114@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.patch.a3527512d7a9@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.patch.a3527512d7a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236381#issuecomment-1579811591
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1220789114
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No Editor.log file was generated for 2019.4.39f1. I also tried with the overridden package but same result. 
-Edit: I only have logs from trying to open projects with 2021.3.26f1, if those are helpful.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -47,10 +69,6 @@ in
+>            description = lib.mdDoc "Port where lemmy should listen for incoming requests.";
+>          };
+>  
+> -        options.federation = {
+> -          enabled = mkEnableOption (lib.mdDoc "activitypub federation");
+> -        };
+> -
+
+I tried to add a `mkRemovedOptionModule` for this but it caused evals to fail. Is there something else I need to use for this, or is it okay to just remove the option?
