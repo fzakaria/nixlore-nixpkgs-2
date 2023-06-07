@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dweipert-3138720606" <dweipert-3138720606@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpDocumentor: init at 3.3.1
-Date: Fri, 02 Jun 2023 09:37:27 +0000
-Message-ID: <221985.c1573444796@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2023 18:58:57 +0000
+Message-ID: <221985.closed.1686164337@nixpkgs.nixlore.dev>
 In-Reply-To: <221985@nixpkgs.nixlore.dev>
 References: <221985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221985#issuecomment-1573444796
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221985
+X-GitHub-Login: dweipert-3138720606
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Thank you :)
+Closed without merging.
