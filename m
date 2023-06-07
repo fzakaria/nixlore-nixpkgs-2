@@ -1,63 +1,45 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd stage 1 networking: Stop systemd-networkd on switch-root
-Date: Wed, 07 Jun 2023 02:54:11 +0000
-Message-ID: <236388.patch.5d6ea734a182@nixpkgs.nixlore.dev>
-In-Reply-To: <236388@nixpkgs.nixlore.dev>
-References: <236388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] darwin-builder: use port 31022 by default
+Date: Wed, 07 Jun 2023 03:08:12 +0000
+Message-ID: <236389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236388/commits/5d6ea734a18203895360f6ea767ee47f7be22e00
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This essentially backports
-https://github.com/systemd/systemd/pull/27791. `systemd-networkd.service`
-is sent the `SIGTERM` signal, but it is not required to be stopped
-before `initrd-switch-root.target` is reached, despite the use of
-`systemctl isolate initrd-switch-root.target`. This is because when
-there is no ordering at all between two units, and a transaction stops
-one and starts the other, the two operations can happen
-simultaneously. This means the service could still be running when
-`switch-root` actually occurs. Then, stage 2 systemd will see the
-service still running and decide it doesn't need to add a start
-operation for it to its initial transaction. Finally, the service
-exits, but only after it's already too late. If, however, there is any
-ordering at all between a stopping unit and a starting unit, then the
-stop operation will be done first. This way, we ensure that the
-service is properly exited before doing `switch-root`.
+###### Description of changes
 
-This is something to keep in mind going forward. There may be other
-services that need this treatment. These `before` and `conflicts`
-definitions are the correct way to ensure a unit is actually stopped
-before you reach initrd-switch-root
+- [darwin.builder: use port 31022 by default](https://github.com/Enzime/nixpkgs/commit/darwin-builder~3)
+- [nixos/qemu-vm: use CA certificates from host](https://github.com/Enzime/nixpkgs/commit/darwin-builder~2)
+- [darwin.builder: allow overriding configuration](https://github.com/Enzime/nixpkgs/commit/darwin-builder~1)
+- [darwin.linux-builder: rename from darwin.builder](https://github.com/Enzime/nixpkgs/commit/darwin-builder)
+
+This PR makes it so that `darwin.builder` no longer conflicts with `sshd` on macOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/networkd.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 463e2b8d90b0..d88f88f9fdaf 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -3188,7 +3188,19 @@ let
- 
-       systemd.contents."/etc/systemd/networkd.conf" = renderConfig cfg.config;
- 
--      systemd.services.systemd-networkd.wantedBy = [ "initrd.target" ];
-+      systemd.services.systemd-networkd = {
-+        wantedBy = [ "initrd.target" ];
-+        # These before and conflicts lines can be removed when this PR makes it into a release:
-+        # https://github.com/systemd/systemd/pull/27791
-+        before = ["initrd-switch-root.target"];
-+        conflicts = ["initrd-switch-root.target"];
-+      };
-+      systemd.sockets.systemd-networkd = {
-+        wantedBy = [ "initrd.target" ];
-+        before = ["initrd-switch-root.target"];
-+        conflicts = ["initrd-switch-root.target"];
-+      };
-+
-       systemd.services.systemd-network-generator.wantedBy = [ "sysinit.target" ];
- 
-       systemd.storePaths = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/236389
+base-commit: 91ab6bf49e043c585246f7350c49dbf0ba6aee83
