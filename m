@@ -1,34 +1,33 @@
-From: "Jan Vogt" <janvogt@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-ld: set NIX_LD as session variable
-Date: Wed, 07 Jun 2023 14:48:49 +0000
-Message-ID: <236465.patch.45fa6347380a@nixpkgs.nixlore.dev>
-In-Reply-To: <236465@nixpkgs.nixlore.dev>
-References: <236465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcj: fix compiler
+Date: Wed, 07 Jun 2023 14:50:05 +0000
+Message-ID: <236396.c1580985843@nixpkgs.nixlore.dev>
+In-Reply-To: <236396@nixpkgs.nixlore.dev>
+References: <236396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236465/commits/45fa6347380a22c4d661c6acc08ef42eaf42a6e7
-X-GitHub-Login: janvogt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236396#issuecomment-1580985843
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to run binaries that require nix-ld outside of a shell session. E.g. via directly via SSH.
+Testing:
+```nix
+with import <nixpkgs> { };
 
-They do not need to be set as environment.variables as well, since this is done in nixos/modules/config/shells-environment.nix anyways.
----
- nixos/modules/programs/nix-ld.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
-index f0c265f0e5a3..618bf0ca2767 100644
---- a/nixos/modules/programs/nix-ld.nix
-+++ b/nixos/modules/programs/nix-ld.nix
-@@ -59,7 +59,7 @@ in
- 
-     environment.pathsToLink = [ "/share/nix-ld" ];
- 
--    environment.variables = {
-+    environment.sessionVariables = {
-       NIX_LD = toString nix-ld-so;
-       NIX_LD_LIBRARY_PATH = "/run/current-system/sw/share/nix-ld/lib";
-     };
+runCommandNoCC "gjc-test" {
+  buildInputs = [ gcj ];
+  file = writeText "HelloWorld.java" ''
+    public class HelloWorld {
+      public static void main(String [] args) {
+        System.out.println("Hello");
+      }
+    }
+  '';
+} ''
+  cp $file HelloWorld.java
+  gcj --main=HelloWorld -o hello HelloWorld.java
+  install -Dm555 ./hello "$out"
+''
+```
