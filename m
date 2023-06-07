@@ -1,27 +1,17 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.memtrace: init at 0.2.2
-Date: Wed, 07 Jun 2023 11:35:16 +0000
-Message-ID: <236273.rc1221431267@nixpkgs.nixlore.dev>
-In-Reply-To: <236273.rc1221153019@nixpkgs.nixlore.dev>
-References: <236273@nixpkgs.nixlore.dev> <236273.rc1221153019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.14.2 -> 1.15.0
+Date: Wed, 07 Jun 2023 11:35:50 +0000
+Message-ID: <236298.r1467418937@nixpkgs.nixlore.dev>
+In-Reply-To: <236298@nixpkgs.nixlore.dev>
+References: <236298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236273#discussion_r1221431267
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236298#pullrequestreview-1467418937
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/memtrace/default.nix b/pkgs/development/ocaml-modules/memtrace/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "janestreet";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-y/Xz04CMFfRIzrDzGot16zEQsBMNc4J5s/q0VERcj04=";
-> +  };
-> +
-> +  duneVersion = "3";
+Approved.
 
-Makes sense; thanks!
+Reviewed-by: marsam <marsam@users.noreply.github.com>
