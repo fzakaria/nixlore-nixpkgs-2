@@ -1,17 +1,28 @@
-From: "asonix" <asonix@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uboot: 2023.01 -> 2023.07
-Date: Tue, 06 Jun 2023 02:29:18 +0000
-Message-ID: <227947.c1577800197@nixpkgs.nixlore.dev>
-In-Reply-To: <227947@nixpkgs.nixlore.dev>
-References: <227947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresml: init at 2.5.1
+Date: Wed, 07 Jun 2023 02:27:53 +0000
+Message-ID: <227858.rc1220724212@nixpkgs.nixlore.dev>
+In-Reply-To: <227858.patch.54ce8000fd3d@nixpkgs.nixlore.dev>
+References: <227858@nixpkgs.nixlore.dev> <227858.patch.54ce8000fd3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227947#issuecomment-1577800197
-X-GitHub-Login: asonix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227858#discussion_r1220724212
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there! I'm doing fun things with uboot 2023.07-rc3 right now and I hit the relative path vs absolute path bug. Is there a reason it can't be hardcoded to `/boot/nixos`? if extlinux.conf is always in `/boot/extlinux` and the path is always `../nixos` then it would seem like that implies it's always in the same location 
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgml/default.nix b/pkgs/servers/sql/postgresql/ext/pgml/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  buildInputs = [ openssl ];
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = with lib; {
+> +    longDescription = "An is an end-to-end machine learning system. It enables you to train models and make online predictions using only SQL, without your data ever leaving your favorite database. ";
 
-For reference I'm booting on SoQuartz Blade & PineTab2
+1. multiline this
+2. short description too
