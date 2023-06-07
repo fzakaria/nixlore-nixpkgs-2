@@ -1,21 +1,23 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] abseil-cpp_202301: init at 20230125.3
-Date: Tue, 06 Jun 2023 19:04:35 +0000
-Message-ID: <231286.c1579301724@nixpkgs.nixlore.dev>
-In-Reply-To: <231286@nixpkgs.nixlore.dev>
-References: <231286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
+Date: Wed, 07 Jun 2023 05:13:05 +0000
+Message-ID: <231229.rc1220857196@nixpkgs.nixlore.dev>
+In-Reply-To: <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
+References: <231229@nixpkgs.nixlore.dev> <231229.patch.d5994dc91c22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231286#issuecomment-1579301724
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#discussion_r1220857196
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Protobuf is probably the main cause of the huge number of rebuilds
-> 1 package added:
->abseil-cpp_202103 (init at 20210324.2)
->
->3368 packages updated:
+> diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, fetchurl, fetchPypi, buildPythonPackage, typing-extensions }:
+> +let
+> +  version = "16.0.19";
+> +  devkit = fetchurl {
+> +    url = "https://github.com/frida/frida/releases/download/${version}/frida-core-devkit-${version}-linux-x86_64.tar.xz";
 
-I've created a draft https://github.com/NixOS/nixpkgs/pull/236328 to try to eliminate some of the older versions
+Would it be possible to make this a source build? It looks like you download and unpack a prebuilt binary here.
