@@ -1,17 +1,28 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: init at 0.4.1
-Date: Wed, 07 Jun 2023 14:04:40 +0000
-Message-ID: <236398.r1467771051@nixpkgs.nixlore.dev>
-In-Reply-To: <236398@nixpkgs.nixlore.dev>
-References: <236398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: init at 1.1.0
+Date: Wed, 07 Jun 2023 14:04:48 +0000
+Message-ID: <236447.rc1221660597@nixpkgs.nixlore.dev>
+In-Reply-To: <236447.patch.2ef54182a394@nixpkgs.nixlore.dev>
+References: <236447@nixpkgs.nixlore.dev> <236447.patch.2ef54182a394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236398#pullrequestreview-1467771051
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236447#discussion_r1221660597
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/cairo/default.nix b/pkgs/development/compilers/cairo/default.nix
+> @@ -0,0 +1,40 @@
+> +{ lib
+> +, rustfmt
+> +, rustPlatform
+> +, fetchFromGitHub
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+```suggestion
+, rustPlatform
+, fetchFromGitHub
+, rustfmt
+```
+
+> [Arguments should be listed in the order they are used, with the exception of `lib`, which always goes first.](https://nixos.org/manual/nixpkgs/unstable/#sec-syntax)
