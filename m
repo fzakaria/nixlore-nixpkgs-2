@@ -1,39 +1,21 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] recoll: use wrapProgram to set $PATH for recoll, recollindex
-Date: Wed, 07 Jun 2023 19:57:55 +0000
-Message-ID: <236509.patch.52b9f35d0b33@nixpkgs.nixlore.dev>
-In-Reply-To: <236509@nixpkgs.nixlore.dev>
-References: <236509@nixpkgs.nixlore.dev>
+Subject: Re: Cemu: crash with Vulkan
+Date: Wed, 07 Jun 2023 20:00:39 +0000
+Message-ID: <236482.c1581428404@nixpkgs.nixlore.dev>
+In-Reply-To: <236482@nixpkgs.nixlore.dev>
+References: <236482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236509/commits/52b9f35d0b338325a626aa01a05720c5bb6e908f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236482#issuecomment-1581428404
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many recoll filters assume that $PATH contains all their
-dependencies.  Our current patching approach is a game of
-whack-a-mole, and while we will continue trying to play it we ought
-to set the $PATH as well.
+When i set RADV in the settings, i get the same crash stacktrace (with amdvlk).
 
-This commit eliminates a huge number of extraneous error messages
-from recoll's log, making it easier to see the remaining ones which
-really matter.
----
- pkgs/applications/search/recoll/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+![Screenshot from 2023-06-07 21-52-44](https://github.com/NixOS/nixpkgs/assets/91113/17292859-f4e7-41fa-8b19-5bd3f3a74bd8)
 
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index de44614e1fce..600900bb5d30 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -128,6 +128,8 @@ mkDerivation rec {
-         substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin (perl.passthru.withPackages (p: [ p.ImageExifTool ]))}/bin/perl
-       fi
-     done
-+    wrapProgram $out/bin/recoll      --prefix PATH : "${filterPath}"
-+    wrapProgram $out/bin/recollindex --prefix PATH : "${filterPath}"
-     wrapProgram $out/share/recoll/filters/rclaudio.py \
-       --prefix PYTHONPATH : $PYTHONPATH
-     wrapProgram $out/share/recoll/filters/rclimg \
+Also when i start it with: `AMD_VULKAN_ICD=RADV cemu`
+
+But when i uninstall amdvlk, the game works with RADV!
