@@ -1,67 +1,44 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Build jsonnet with cmake
-Date: Wed, 07 Jun 2023 20:04:52 +0000
-Message-ID: <236510.patch.9640ca232dde@nixpkgs.nixlore.dev>
-In-Reply-To: <236510@nixpkgs.nixlore.dev>
-References: <236510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-deb: 1.42.2 -> 1.44.0
+Date: Wed, 07 Jun 2023 20:06:14 +0000
+Message-ID: <236511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236510/commits/9640ca232ddebb8e6baa3e2f0ecff64744ff4d3b
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236511
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current build doesn't install all necessary libraries to
-use jsonnet from c/c++
----
- .../development/compilers/jsonnet/default.nix | 25 +++++++------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/jsonnet/default.nix b/pkgs/development/compilers/jsonnet/default.nix
-index 20bde279be48..a4aec00711fb 100644
---- a/pkgs/development/compilers/jsonnet/default.nix
-+++ b/pkgs/development/compilers/jsonnet/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, jekyll, fetchFromGitHub }:
-+{ stdenv, lib, jekyll, cmake, fetchFromGitHub, gtest }:
- 
- stdenv.mkDerivation rec {
-   pname = "jsonnet";
-@@ -12,28 +12,21 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-FtVJE9alEl56Uik+nCpJMV5DMVVmRCnE1xMAiWdK39Y=";
-   };
- 
--  nativeBuildInputs = [ jekyll ];
-+  nativeBuildInputs = [ jekyll cmake ];
-+  buildInputs = [ gtest ];
- 
--  enableParallelBuilding = true;
-+  cmakeFlags = ["-DBUILD_STATIC_LIBS=ON" "-DUSE_SYSTEM_GTEST=ON" ];
- 
--  makeFlags = [
--    "jsonnet"
--    "jsonnetfmt"
--    "libjsonnet.so"
--  ];
-+  enableParallelBuilding = true;
- 
-   # Upstream writes documentation in html, not in markdown/rst, so no
-   # other output formats, sorry.
--  preBuild = ''
--    jekyll build --source ./doc --destination ./html
-+  postBuild = ''
-+    jekyll build --source ../doc --destination ./html
-   '';
- 
--  installPhase = ''
--    mkdir -p $out/bin $out/lib $out/include $out/share/doc/jsonnet
--    cp jsonnet $out/bin/
--    cp jsonnetfmt $out/bin/
--    cp libjsonnet*.so $out/lib/
--    cp -a include/*.h $out/include/
-+  postInstall = ''
-+    mkdir -p $out/share/doc/jsonnet
-     cp -r ./html $out/share/doc/jsonnet
-   '';
- 
+https://github.com/kornelski/cargo-deb/compare/v1.42.2...v1.44.0
+
+A new test enabled on OSX in v1.44.0 revealed that `cargo-deb` needs `strip` and `objcopy` to be in its `PATH`, so this is now added to the final wrapper as well as prior to running tests.
+
+In OSX, this cannot be Apple's `strip` because it does not support the `--strip-unneeded` flag that `cargo-deb` uses.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236511
+base-commit: 296758401d5f02dc244e1d95038ebe2d8d8a1c52
