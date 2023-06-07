@@ -1,52 +1,29 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-c: 0.9.13 -> 0.9.20
-Date: Wed, 07 Jun 2023 19:54:38 +0000
-Message-ID: <236508.patch.6045c3973a39@nixpkgs.nixlore.dev>
-In-Reply-To: <236508@nixpkgs.nixlore.dev>
-References: <236508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-keyboard 3.1.4 -> 3.2.5
+Date: Wed, 07 Jun 2023 19:55:25 +0000
+Message-ID: <236069.rc1222091176@nixpkgs.nixlore.dev>
+In-Reply-To: <236069.rc1221976048@nixpkgs.nixlore.dev>
+References: <236069@nixpkgs.nixlore.dev> <236069.rc1221976048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236508/commits/6045c3973a3985c159577866513dababc106afa9
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236069#discussion_r1222091176
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-c/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "3.2.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "tuxedocomputers";
+>      repo = "tuxedo-keyboard";
+>      rev = "v${version}";
+> -    sha256 = "h6+br+JPEItym83MaVt+xo6o/zMtTv8+wsBoTeYa2AM=";
+> +    sha256 = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
 
-diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
-index e478f909a243..a3fb8ea57c67 100644
---- a/pkgs/development/tools/rust/cargo-c/default.nix
-+++ b/pkgs/development/tools/rust/cargo-c/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-c";
--  version = "0.9.13";
-+  version = "0.9.20";
- 
-   src = fetchCrate {
-     inherit pname;
-     # this version may need to be updated along with package version
--    version = "${version}+cargo-0.65";
--    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
-+    version = "${version}+cargo-0.71";
-+    hash = "sha256-T0/gqzeJxDSZDoi8tl4vgYEAFbJDlCoxuqoi6rnf5U4=";
-   };
- 
--  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
-+  cargoHash = "sha256-tArfCEGFRgJPERZW1HzfdDedc+FD8bpc+LX4wNwdv6Q=";
- 
-   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
-   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "A cargo subcommand to build and install C-ABI compatibile dynamic and static libraries";
-+    description = "A cargo subcommand to build and install C-ABI compatible dynamic and static libraries";
-     longDescription = ''
-       Cargo C-ABI helpers. A cargo applet that produces and installs a correct
-       pkg-config file, a static library and a dynamic library, and a C header
+Find some discussions here: https://github.com/NixOS/rfcs/pull/131
+Some others here: https://github.com/NixOS/nix/pull/7690
+While there is no official url where you can find all the best practices rules, I invite you to check the merged PR where many committers are asking the same thing to contributors.
