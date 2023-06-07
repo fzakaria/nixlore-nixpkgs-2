@@ -1,28 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
-Date: Wed, 07 Jun 2023 10:58:22 +0000
-Message-ID: <236389.rc1221387251@nixpkgs.nixlore.dev>
-In-Reply-To: <236389.patch.98d970bc375c@nixpkgs.nixlore.dev>
-References: <236389@nixpkgs.nixlore.dev> <236389.patch.98d970bc375c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.05]_jasmin-compiler:_2022.09.2?= =?utf-8?q?_=E2=86=92_2022.09.3?=
+Date: Wed, 07 Jun 2023 11:00:01 +0000
+Message-ID: <236433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1221387251
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236433
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -166,6 +166,16 @@ let
-> [...]
->  
-> +      ${lib.optionalString cfg.useHostCerts
-> +      ''
-> +        mkdir -p "$TMPDIR/certs"
-> +        if [ -e "$NIX_SSL_CERT_FILE" ]; then
-> +          cp -L "$NIX_SSL_CERT_FILE" "$TMPDIR"/certs/ca-certificates.crt
-> +        else
-> +          cp ${cfg.host.pkgs.cacert}/etc/ssl/certs/ca-bundle.crt "$TMPDIR"/certs/ca-certificates.crt
+Bot-based backport to `release-23.05`, triggered by a label in #235188.
 
-This is a bad fallback. It does not behave as specified! If we can't find the certificates on the host, we should fail with an error message.
-That way the implementation can improve over time to actually work, rather than silently using potentially outdated ca roots.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236433
+base-commit: d74cfd00c9478f97acde764c60c936ff4844f3db
