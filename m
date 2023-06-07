@@ -1,54 +1,33 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-crystal: init at 2023-03-15
-Date: Wed, 07 Jun 2023 17:49:02 +0000
-Message-ID: <236491.patch.d6e6d694c32a@nixpkgs.nixlore.dev>
-In-Reply-To: <236491@nixpkgs.nixlore.dev>
-References: <236491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skhd: 0.3.5 -> 0.3.9
+Date: Wed, 07 Jun 2023 17:50:29 +0000
+Message-ID: <236188.rc1221971535@nixpkgs.nixlore.dev>
+In-Reply-To: <236188.patch.844c40b489a6@nixpkgs.nixlore.dev>
+References: <236188@nixpkgs.nixlore.dev> <236188.patch.844c40b489a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236491/commits/d6e6d694c32a3ae664bab5a756ee2e13dba93450
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236188#discussion_r1221971535
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/pkgs/os-specific/darwin/skhd/default.nix b/pkgs/os-specific/darwin/skhd/default.nix
+> @@ -1,17 +1,25 @@
+> [...]
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, Cocoa
+> +, CoreFoundation
+> +}:
+>  
+>  stdenv.mkDerivation rec {
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 3fea724bb40e..306cc2963440 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -10614,6 +10614,18 @@ final: prev:
-     meta.homepage = "https://github.com/mhinz/vim-crates/";
-   };
- 
-+  vim-crystal = buildVimPluginFrom2Nix {
-+    pname = "vim-crystal";
-+    version = "2023-03-15";
-+    src = fetchFromGitHub {
-+      owner = "vim-crystal";
-+      repo = "vim-crystal";
-+      rev = "dc21188ec8c2ee77bb81dffca02e1a29d87cfd9f";
-+      sha256 = "1r7nr1g471h875p97yhz29z0w9kngf7vxs8b943cvyid0cr4ysxq";
-+    };
-+    meta.homepage = "https://github.com/vim-crystal/vim-crystal/";
-+  };
-+
-   vim-csharp = buildVimPluginFrom2Nix {
-     pname = "vim-csharp";
-     version = "2017-03-29";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index cd3869af402a..f8a5e1d66f8d 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -896,6 +896,7 @@ https://github.com/luan/vim-concourse/,,
- https://github.com/romainl/vim-cool/,,
- https://github.com/octol/vim-cpp-enhanced-highlight/,,
- https://github.com/mhinz/vim-crates/,,
-+https://github.com/vim-crystal/vim-crystal/,HEAD,
- https://github.com/OrangeT/vim-csharp/,,
- https://github.com/ap/vim-css-color/,,
- https://github.com/jjo/vim-cue/,,
+I think we should use the `finalAttrs` pattern here.
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
