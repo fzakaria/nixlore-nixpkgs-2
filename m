@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "garaiza-93" <garaiza-93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamdeck-ui: add qt5.qtwayland on linux as dependency
-Date: Tue, 06 Jun 2023 01:20:29 +0000
-Message-ID: <226525.c1577756447@nixpkgs.nixlore.dev>
-In-Reply-To: <226525@nixpkgs.nixlore.dev>
-References: <226525@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: Missing `xxd` dependency and write protections
+Date: Wed, 07 Jun 2023 00:37:10 +0000
+Message-ID: <226086.c1579655956@nixpkgs.nixlore.dev>
+In-Reply-To: <226086@nixpkgs.nixlore.dev>
+References: <226086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226525#issuecomment-1577756447
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226086#issuecomment-1579655956
+X-GitHub-Login: garaiza-93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236180
+@daemonspudguy
+> when installed through nixpkgs
+
+Did you happen to get STL to work outside of nixpkgs? A flake, maybe?
