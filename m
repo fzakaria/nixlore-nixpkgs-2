@@ -1,25 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: 1.69.0 -> 1.70.0
-Date: Wed, 07 Jun 2023 09:09:28 +0000
-Message-ID: <235438.rc1221219507@nixpkgs.nixlore.dev>
-In-Reply-To: <235438.rc1221096450@nixpkgs.nixlore.dev>
-References: <235438@nixpkgs.nixlore.dev> <235438.rc1221096450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: requires postgres
+Date: Wed, 07 Jun 2023 09:35:05 +0000
+Message-ID: <235364.c1580308001@nixpkgs.nixlore.dev>
+In-Reply-To: <235364@nixpkgs.nixlore.dev>
+References: <235364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235438#discussion_r1221219507
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235364#issuecomment-1580308001
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16339,20 +16339,20 @@ with pkgs;
->      inherit (darwin) apple_sdk;
->    };
->  
-> -  rust_1_69 = callPackage ../development/compilers/rust/1_69.nix {
-> +  rust_1_70 = callPackage ../development/compilers/rust/1_70.nix {
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
->      llvm_15 = llvmPackages_15.libllvm;
-
-#236420
+I'm going to merge this for now as this is broken, but I'll come back later with a more complete solution if I have time.
+Thank you for the review.
