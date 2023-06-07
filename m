@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntlmrecon: add changelog to meta
-Date: Wed, 07 Jun 2023 21:43:35 +0000
-Message-ID: <236527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntlmrecon: add changelog to meta
+Date: Wed, 07 Jun 2023 21:43:36 +0000
+Message-ID: <236527.patch.400465427d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <236527@nixpkgs.nixlore.dev>
+References: <236527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236527/commits/400465427d6e69f4b39cbcdc8be74b276e4ef369
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 - add format
 - remove disabled
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236527
-base-commit: 88fd5b52ad05161abdb355109a400c80144974cf
+ pkgs/tools/security/ntlmrecon/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/ntlmrecon/default.nix b/pkgs/tools/security/ntlmrecon/default.nix
+index d24d4ed4d683..648e2d585e09 100644
+--- a/pkgs/tools/security/ntlmrecon/default.nix
++++ b/pkgs/tools/security/ntlmrecon/default.nix
+@@ -6,12 +6,12 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ntlmrecon";
+   version = "0.4";
+-  disabled = python3.pythonOlder "3.6";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "pwnfoo";
+     repo = "NTLMRecon";
+-    rev = "v-${version}";
++    rev = "refs/tags/v-${version}";
+     sha256 = "0rrx49li2l9xlcax84qxjf60nbzp3fgq77c36yqmsp0pc9i89ah6";
+   };
+ 
+@@ -24,11 +24,15 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "ntlmrecon" ];
++
++  pythonImportsCheck = [
++    "ntlmrecon"
++  ];
+ 
+   meta = with lib; {
+     description = "Information enumerator for NTLM authentication enabled web endpoints";
+     homepage = "https://github.com/pwnfoo/NTLMRecon";
++    changelog = "https://github.com/pwnfoo/NTLMRecon/releases/tag/v-${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
