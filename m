@@ -1,52 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.fft: unmark broken
-Date: Wed, 07 Jun 2023 18:59:21 +0000
-Message-ID: <233884.c1581353180@nixpkgs.nixlore.dev>
-In-Reply-To: <233884@nixpkgs.nixlore.dev>
-References: <233884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rokuecp: 0.17.1 -> 0.18.0
+Date: Wed, 07 Jun 2023 19:29:05 +0000
+Message-ID: <233753.merged.1686166145@nixpkgs.nixlore.dev>
+In-Reply-To: <233753@nixpkgs.nixlore.dev>
+References: <233753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233884#issuecomment-1581353180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233753
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce that when merging this branch into haskell-updates, building directly on this branch works. There is no error so I am not sure what I should tell upstream
-
-Contents of fft-0.1.8.7-test-fft.log:
-
-```
-Float
-dft idem 1D              : +++ OK, passed 1000 tests.
-dftRC/CR idem  1D        : +++ OK, passed 1000 tests.
-dftRC dft 1D             : +++ OK, passed 1000 tests.
-dht idem 1D              : +++ OK, passed 1000 tests.
-dft idem 2D              : +++ OK, passed 1000 tests.
-dft idem 2D/2            : +++ OK, passed 1000 tests.
-dft idem 2D/2'           : +++ OK, passed 1000 tests.
-dftRC/CR idem  2D        : +++ OK, passed 1000 tests.
-dftRC dft 2D             : +++ OK, passed 1000 tests.
-dftRC dft 2D/2           : +++ OK, passed 1000 tests.
-dht idem 2D              : +++ OK, passed 1000 tests.
-dft idem 3D              : +++ OK, passed 1000 tests.
-dft idem 3D/2            : +++ OK, passed 1000 tests.
-dft idem 3D/2'           : +++ OK, passed 1000 tests.
-dft idem 3D/3            : +++ OK, passed 1000 tests.
-dft idem 3D/3'           : +++ OK, passed 1000 tests.
-dft idem 3D/3''          : +++ OK, passed 1000 tests.
-Double
-dft idem 1D              : +++ OK, passed 1000 tests.
-dftRC/CR idem  1D        : +++ OK, passed 1000 tests.
-dftRC dft 1D             : +++ OK, passed 1000 tests.
-dht idem 1D              : +++ OK, passed 1000 tests.
-dft idem 2D              : +++ OK, passed 1000 tests.
-dft idem 2D/2            : +++ OK, passed 1000 tests.
-dft idem 2D/2'           : +++ OK, passed 1000 tests.
-dftRC/CR idem  2D        : +++ OK, passed 1000 tests.
-dftRC dft 2D             : +++ OK, passed 1000 tests.
-dftRC dft 2D/2           : +++ OK, passed 1000 tests.
-dht idem 2D              : +++ OK, passed 1000 tests.
-Test suite test-fft: FAIL
-Test suite logged to: dist/test/fft-0.1.8.7-test-fft.log
-```
+Merged into home-assistant as 7e39159f27f05dabae4b597ae90795faea5ea5cb.
