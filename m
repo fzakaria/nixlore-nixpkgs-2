@@ -1,38 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyosf: remove pytest-runner
-Date: Wed, 07 Jun 2023 23:03:16 +0000
-Message-ID: <236545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyosf: remove pytest-runner
+Date: Wed, 07 Jun 2023 23:03:17 +0000
+Message-ID: <236545.patch.71efe02ca3cd@nixpkgs.nixlore.dev>
+In-Reply-To: <236545@nixpkgs.nixlore.dev>
+References: <236545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236545/commits/71efe02ca3cd7599e0eadfc104aa4491b036582c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236545
-base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
+ .../python-modules/pyosf/default.nix          | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyosf/default.nix b/pkgs/development/python-modules/pyosf/default.nix
+index 07c657bf226e..3a23d687b8e1 100644
+--- a/pkgs/development/python-modules/pyosf/default.nix
++++ b/pkgs/development/python-modules/pyosf/default.nix
+@@ -1,33 +1,46 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
+-, pytest-runner
++, pythonOlder
+ , requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyosf";
+   version = "1.0.5";
+-  disabled = isPy27;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "psychopy";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1fkpmylpcbqa9ky111mz4qr1n8pik49gs7pblbb5qx6b54fzl5k2";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Yhb6HSnLdFzWouse/RKZ8SIbMia/hhD8TAovdqmvd7o=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pytest-runner', " ""
++  '';
++
+   preBuild = "export HOME=$TMP";
+-  buildInputs = [ pytest-runner ];  # required via `setup_requires`
+-  propagatedBuildInputs = [ requests ];
+ 
+-  doCheck = false;  # requires network access
+-  pythonImportsCheck = [ "pyosf" ];
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # Tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pyosf"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/psychopy/pyosf";
+     description = "Pure Python library for simple sync with Open Science Framework";
++    homepage = "https://github.com/psychopy/pyosf";
++    changelog = "https://github.com/psychopy/pyosf/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bcdarwin ];
+   };
