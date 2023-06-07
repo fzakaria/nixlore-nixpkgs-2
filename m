@@ -1,15 +1,23 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "nielsegberts" <nielsegberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] nixVersions: 2.15.0 -> 2.15.1, nixVersions: add 2.16.1, nixVersions.minver: init
-Date: Wed, 07 Jun 2023 12:24:27 +0000
-Message-ID: <236430.c1580710362@nixpkgs.nixlore.dev>
-In-Reply-To: <236430@nixpkgs.nixlore.dev>
-References: <236430@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python-prctl
+Date: Wed, 07 Jun 2023 12:26:18 +0000
+Message-ID: <236443.c1580713460@nixpkgs.nixlore.dev>
+In-Reply-To: <236443@nixpkgs.nixlore.dev>
+References: <236443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236430#issuecomment-1580710362
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236443#issuecomment-1580713460
+X-GitHub-Login: nielsegberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I dropped 95b82210876197d231f81c6be34320c56c04be31
+@mweinelt 
+
+This fixes it. Is it the right solution?
+
+```
+patchPhase = ''
+    substituteInPlace test_prctl.py --replace 'sys.version[0:3]' '"cpython-%d%d" % (sys.version_info.major, sys.version_info.minor)'
+  '';
+```
