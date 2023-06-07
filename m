@@ -1,33 +1,40 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
-Date: Wed, 07 Jun 2023 07:08:35 +0000
-Message-ID: <236266.rc1221009365@nixpkgs.nixlore.dev>
-In-Reply-To: <236266.rc1220655645@nixpkgs.nixlore.dev>
-References: <236266@nixpkgs.nixlore.dev> <236266.rc1220655645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-hookshot: 4.1.0 -> 4.2.0
+Date: Wed, 07 Jun 2023 07:10:38 +0000
+Message-ID: <236404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#discussion_r1221009365
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236404
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
-> @@ -14,7 +14,8 @@ const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo
->    jq -r '.tag_name')
->  const latest_version = $(echo $latest_rev)
->  const current_version = $(jq -r '.version' $directory/pin.json)
-> -if (latest_version === $current_version) {
-> +echo "latest version: $latest_version, current version: $current_version"
-> +if ($latest_version == $current_version) {
+###### Description of changes
 
-Interesting. For me that fails completely :D 
+https://github.com/matrix-org/matrix-hookshot/releases/tag/4.2.0
 
-```
-. builtin echo 'latest version: 0.17.3, current version: 0.17.3'
-latest version: 0.17.3, current version: 0.17.3
-  if (latest_version === current_version) {
+###### Things done
 
-./pkgs/servers/web-apps/lemmy/update.sh:18: Syntax error in expression (near Id.Arith_Equal)
-```
-It works the way it's in this branch tho.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236404
+base-commit: 996dd1c645045ccc40d3cfd77e4d54b948f2e36c
