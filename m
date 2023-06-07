@@ -1,68 +1,315 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] tests.texlive.fixedHashes: init
-Date: Wed, 07 Jun 2023 01:36:49 +0000
-Message-ID: <236382.patch.60b9879dfed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] texlive: make scope
+Date: Wed, 07 Jun 2023 01:36:50 +0000
+Message-ID: <236382.patch.dbbf86e692fe@nixpkgs.nixlore.dev>
 In-Reply-To: <236382@nixpkgs.nixlore.dev>
 References: <236382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382/commits/60b9879dfed594429aa4f96c8219d2069e5574d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382/commits/dbbf86e692fef8c27090c241368901d6033e1b90
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The assertion that all TeX Live packages have a fixed hash is time
-consuming and should only be checked when running tests.
 ---
- pkgs/test/texlive/default.nix                 | 21 +++++++++++++++++++
- .../tools/typesetting/tex/texlive/default.nix |  6 +-----
- 2 files changed, 22 insertions(+), 5 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix    |  14 +--
+ .../tools/typesetting/tex/texlive/combine.nix |  10 +-
+ .../tools/typesetting/tex/texlive/default.nix | 117 ++++++++++--------
+ .../tex/texlive/tlpdb-overrides.nix           |   8 +-
+ 4 files changed, 82 insertions(+), 67 deletions(-)
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 32a503b51bdd..469be09a6ed5 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -511,4 +511,25 @@
-           echo "$errorText"
-           false
-         '');
-+
-+  # verify that all fixed hashes are present
-+  # this is effectively an eval-time assertion, converted into a derivation for
-+  # ease of testing
-+  fixedHashes = with lib; let
-+    combine = findFirst (p: (head p.pkgs).pname == "combine") { pkgs = []; } (head texlive.collection-latexextra.pkgs).tlDeps;
-+    all = concatLists (map (p: p.pkgs or []) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ]))) ++ combine.pkgs;
-+    fods = filter (p: isDerivation p && p.tlType != "bin") all;
-+    errorText = concatMapStrings (p: optionalString (! p ? outputHash) "${p.pname + optionalString (p.tlType != "run") ("." + p.tlType)} does not have a fixed output hash\n") fods;
-+  in runCommand "texlive-test-fixed-hashes" {
-+    inherit errorText;
-+    passAsFile = [ "errorText" ];
-+  } ''
-+    if [[ -s "$errorTextPath" ]] ; then
-+      cat "$errorTextPath"
-+      echo Failed: some TeX Live packages do not have fixed output hashes. Please read UPGRADING.md for how to generate a new fixed-hashes.nix.
-+      exit 1
-+    else
-+      touch "$out"
-+    fi
-+  '';
- }
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index dd1822de4925..2929aef24893 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, buildPackages
+-, texlive
++, bin, combine, pkgs
+ , zlib, libiconv, libpng, libX11
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+ , perl, perlPackages, python3Packages, pkg-config
+@@ -93,8 +93,8 @@ core = stdenv.mkDerivation rec {
+   ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     # configure: error: tangle was not found but is required when cross-compiling.
+     # dev (himktables) is used when building hitex to generate the additional source file hitables.c
+-    texlive.bin.core
+-    texlive.bin.core.dev
++    bin.core
++    bin.core.dev
+   ];
+ 
+   buildInputs = [
+@@ -196,7 +196,7 @@ core = stdenv.mkDerivation rec {
+ };
+ 
+ 
+-inherit (core-big) metafont mflua metapost luatex luahbtex luajittex xetex;
++inherit (bin.core-big) metafont mflua metapost luatex luahbtex luajittex xetex;
+ core-big = stdenv.mkDerivation { #TODO: upmendex
+   pname = "texlive-core-big.bin";
+   inherit version;
+@@ -394,7 +394,7 @@ pygmentex = python3Packages.buildPythonApplication rec {
+   inherit (src) version;
+   format = "other";
+ 
+-  src = assertFixedHash pname (lib.head (builtins.filter (p: p.tlType == "run") texlive.pygmentex.pkgs));
++  src = assertFixedHash pname (lib.head (builtins.filter (p: p.tlType == "run") pkgs.pygmentex.pkgs));
+ 
+   propagatedBuildInputs = with python3Packages; [ pygments chardet ];
+ 
+@@ -475,7 +475,7 @@ xdvi = stdenv.mkDerivation {
+ 
+ xpdfopen = stdenv.mkDerivation {
+   pname = "texlive-xpdfopen.bin";
+-  inherit (lib.head texlive.xpdfopen.pkgs) version;
++  inherit (lib.head pkgs.xpdfopen.pkgs) version;
+ 
+   inherit (common) src;
+ 
+@@ -510,7 +510,7 @@ xindy = stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     pkg-config perl
+-    (texlive.combine { inherit (texlive) scheme-basic cyrillic ec; })
++    (combine { inherit (pkgs) scheme-basic cyrillic ec; })
+   ];
+   buildInputs = [ clisp libiconv perl ];
+ 
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 8a3265727168..09aaba4e275c 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -1,6 +1,6 @@
+ { lib, buildEnv, runCommand, writeText, makeWrapper, libfaketime, makeFontsConf
+ , perl, bash, coreutils, gnused, gnugrep, gawk, ghostscript
+-, bin, tl }:
++, bin, pkgs }:
+ # combine =
+ args@{
+   pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core"
+@@ -49,7 +49,7 @@ let
+     paths = lib.catAttrs "outPath" pkgList.nonbin;
+ 
+     # mktexlsr
+-    nativeBuildInputs = [ (lib.last tl."texlive.infra".pkgs) ];
++    nativeBuildInputs = [ (lib.last pkgs."texlive.infra".pkgs) ];
+ 
+     postBuild = # generate ls-R database
+     ''
+@@ -107,9 +107,9 @@ in (buildEnv {
+   nativeBuildInputs = [
+     makeWrapper
+     libfaketime
+-    (lib.last tl."texlive.infra".pkgs) # mktexlsr
+-    (lib.last tl.texlive-scripts.pkgs) # fmtutil, updmap
+-    (lib.last tl.texlive-scripts-extra.pkgs) # texlinks
++    (lib.last pkgs."texlive.infra".pkgs) # mktexlsr
++    (lib.last pkgs.texlive-scripts.pkgs) # fmtutil, updmap
++    (lib.last pkgs.texlive-scripts-extra.pkgs) # texlinks
+     perl
+   ];
+ 
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 7d245e7cc6c4..d4b19aeb0b15 100644
+index d4b19aeb0b15..df973a03742f 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -96,11 +96,7 @@ let
+@@ -2,41 +2,16 @@
+   - source: ../../../../../doc/languages-frameworks/texlive.xml
+   - current html: https://nixos.org/nixpkgs/manual/#sec-language-texlive
+ */
+-{ stdenv, lib, fetchurl, runCommand, writeText, buildEnv
+-, callPackage, ghostscript_headless, harfbuzz
+-, makeWrapper
+-, python3, ruby, perl, tk, jdk, bash, snobol4
+-, coreutils, findutils, gawk, getopt, gnugrep, gnumake, gnupg, gnused, gzip, ncurses, zip
+-, libfaketime, asymptote, biber-ms, makeFontsConf
+-, useFixedHashes ? true
++{ lib
++, makeScopeWithSplicing', generateSplicesForMkScope
+ , recurseIntoAttrs
++, fetchurl, runCommand
++, ghostscript_headless, harfbuzz, biber, asymptote
++, useFixedHashes ? true
+ }:
+ let
+-  # various binaries (compiled)
+-  bin = callPackage ./bin.nix {
+-    ghostscript = ghostscript_headless;
+-    harfbuzz = harfbuzz.override {
+-      withIcu = true; withGraphite2 = true;
+-    };
+-    inherit useFixedHashes;
+-  };
+-
+-  # function for creating a working environment from a set of TL packages
+-  combine = import ./combine.nix {
+-    inherit bin buildEnv lib makeWrapper writeText runCommand
+-      perl libfaketime makeFontsConf bash tl coreutils gawk gnugrep gnused;
+-    ghostscript = ghostscript_headless;
+-  };
+-
+   tlpdb = import ./tlpdb.nix;
+ 
+-  tlpdbVersion = tlpdb."00texlive.config";
+-
+-  # the set of TeX Live packages, collections, and schemes; using upstream naming
+-  overriddenTlpdb = let
+-    overrides = callPackage ./tlpdb-overrides.nix { inherit bin tlpdb tlpdbxz tl; };
+-  in overrides tlpdb;
+-
+   version = {
+     # day of the snapshot being taken
+     year = "2023";
+@@ -82,24 +57,28 @@ let
+   # map: name -> fixed-output hash
+   fixedHashes = lib.optionalAttrs useFixedHashes (import ./fixed-hashes.nix);
+ 
+-  buildTeXLivePackage = import ./build-texlive-package.nix {
+-    inherit lib fetchurl runCommand bash jdk perl python3 ruby snobol4 tk;
+-    texliveBinaries = bin;
+-  };
+-
+-  tl = lib.mapAttrs (pname: { revision, extraRevision ? "", ... }@args:
+-    buildTeXLivePackage (args
+-      # NOTE: the fixed naming scheme must match generate-fixed-hashes.nix
+-      // { inherit mirrors pname; fixedHashes = fixedHashes."${pname}-${toString revision}${extraRevision}" or { }; }
+-      // lib.optionalAttrs (args ? deps) { deps = map (n: tl.${n}) (args.deps or [ ]); })
+-  ) overriddenTlpdb;
++  tlpdbVersion = tlpdb."00texlive.config";
  
    assertions = with lib;
      assertMsg (tlpdbVersion.year == version.texliveYear) "TeX Live year in texlive does not match tlpdb.nix, refusing to evaluate" &&
--    assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate" &&
--    (!useFixedHashes ||
--      (let all = concatLists (catAttrs "pkgs" (attrValues tl));
--         fods = filter (p: isDerivation p && p.tlType != "bin") all;
--      in builtins.all (p: assertMsg (p ? outputHash) "The TeX Live package '${p.pname + lib.optionalString (p.tlType != "run") ("." + p.tlType)}' does not have a fixed output hash. Please read UPGRADING.md on how to build a new 'fixed-hashes.nix'.") fods));
-+    assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate";
+     assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate";
  
- in
-   tl // {
+-in
+-  tl // {
++  # the function defining the recursive attribute set that eventually makes up the texlive scope
++  addPackages = self:
++    let
++      callPackage = self.newScope {
++        biber = biber.override { texlive = self; };
++        asymptote = asymptote.override { texLive = self.combine { inherit (self.pkgs) scheme-small epsf cm-super texinfo media9 ocgx2 collection-latexextra; }; };
++        ghostscript = ghostscript_headless;
++        harfbuzz = harfbuzz.override { withIcu = true; withGraphite2 = true; };
++        inherit useFixedHashes;
++        # make the tlpdb used by callPackage the "source" tlpdb above, not the one in the scope
++        # TODO: rename one of them to make things less confusing
++        inherit tlpdb;
++      };
++    in  {
++
++    inherit callPackage;
+ 
+     tlpdb = {
+       # nested in an attribute set to prevent them from appearing in search
+@@ -107,12 +86,27 @@ in
+       xz = tlpdbxz;
+     };
+ 
+-    bin = assert assertions; bin // {
+-      # for backward compatibility
+-      latexindent = lib.findFirst (p: p.tlType == "bin") tl.latexindent.pkgs;
+-    };
++    bin = assert assertions; callPackage ./bin.nix { };
++
++    combine = assert assertions; callPackage ./combine.nix { };
++
++    pkgs = let
++      buildTeXLivePackage = callPackage ./build-texlive-package.nix { texliveBinaries = self.bin; };
++
++      overrides = callPackage ./tlpdb-overrides.nix { tlpdbxz = self.tlpdb.xz; };
++
++      overriddenTlpdb = overrides tlpdb;
++
++      makePackageSet = tlpdb:
++        lib.mapAttrs (pname: { revision, extraRevision ? "", ... }@args:
++          buildTeXLivePackage (args
++            # NOTE: the fixed naming scheme must match generate-fixed-hashes.nix
++            // { inherit mirrors pname; fixedHashes = fixedHashes."${pname}-${toString revision}${extraRevision}" or { }; }
++            // lib.optionalAttrs (args ? deps) { deps = map (n: self.pkgs.${n}) (args.deps or [ ]); })
++        ) tlpdb;
++
++    in lib.makeOverridable makePackageSet overriddenTlpdb;
+ 
+-    combine = assert assertions; combine;
+ 
+     # Pre-defined combined packages for TeX Live schemes,
+     # to make nix-env usage more comfortable and build selected on Hydra.
+@@ -149,15 +143,36 @@ in
+             maintainers = with lib.maintainers;  [ veprbl ];
+             license = licenses.${pname};
+           }
+-          (combine {
++          (self.combine {
+             ${pname} = attrs;
+             extraName = "combined" + lib.removePrefix "scheme" pname;
+             extraVersion = with version; if final then "-final" else ".${year}${month}${day}";
+           })
+         )
+-        { inherit (tl)
++        { inherit (self.pkgs)
+             scheme-basic scheme-context scheme-full scheme-gust scheme-infraonly
+             scheme-medium scheme-minimal scheme-small scheme-tetex;
+         }
+     );
+-  }
++  };
++
++  texlive = makeScopeWithSplicing' {
++    otherSplices = generateSplicesForMkScope "texlive";
++    f = addPackages;
++  };
++
++  applyOverScope = f: scope: f (scope // {
++      overrideScope = g: applyOverScope f (scope.overrideScope g);
++  });
++
++  # for backward compability
++  compatFixups = scope:
++    # TODO
++    scope.pkgs // # remove this line to fix cross
++    scope // {
++      bin = scope.bin // {
++        latexindent = lib.findFirst (p: p.tlType == "bin") scope.pkgs.latexindent.pkgs;
++      };
++    };
++
++in applyOverScope compatFixups texlive
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+index a874aa0ad15b..f1329c644170 100644
+--- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
++++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+@@ -1,4 +1,4 @@
+-{ lib, tlpdb, bin, tlpdbxz, tl
++{ lib, tlpdb, bin, tlpdbxz, pkgs
+ , coreutils, findutils, gawk, getopt, ghostscript_headless, gnugrep
+ , gnumake, gnupg, gnused, gzip, ncurses, perl, ps2eps, python3, ruby, zip
+ }:
+@@ -133,7 +133,7 @@ in lib.recursiveUpdate orig rec {
+ 
+   texlive-scripts.binlinks = {
+     mktexfmt = "fmtutil";
+-    texhash = (lib.last tl."texlive.infra".pkgs) + "/bin/mktexlsr";
++    texhash = (lib.last pkgs."texlive.infra".pkgs) + "/bin/mktexlsr";
+   };
+ 
+   texlive-scripts-extra.binlinks = {
+@@ -376,14 +376,14 @@ in lib.recursiveUpdate orig rec {
+     license = [ "gpl2Plus" ] ++ lib.toList bin.core.meta.license.shortName ++ orig."texlive.infra".license or [ ];
+ 
+     scriptsFolder = "texlive";
+-    extraBuildInputs = [ coreutils gnused gnupg (lib.last tl.kpathsea.pkgs) (perl.withPackages (ps: with ps; [ Tk ])) ];
++    extraBuildInputs = [ coreutils gnused gnupg (lib.last pkgs.kpathsea.pkgs) (perl.withPackages (ps: with ps; [ Tk ])) ];
+ 
+     # make tlmgr believe it can use kpsewhich to evaluate TEXMFROOT
+     postFixup = ''
+       substituteInPlace "$out"/bin/tlmgr \
+         --replace 'if (-r "$bindir/$kpsewhichname")' 'if (1)'
+       sed -i '2i$ENV{PATH}='"'"'${lib.makeBinPath [ gnupg ]}'"'"' . ($ENV{PATH} ? ":$ENV{PATH}" : '"'''"');' "$out"/bin/tlmgr
+-      sed -i '2iPATH="${lib.makeBinPath [ coreutils gnused (lib.last tl.kpathsea.pkgs) ]}''${PATH:+:$PATH}"' "$out"/bin/mktexlsr
++      sed -i '2iPATH="${lib.makeBinPath [ coreutils gnused (lib.last pkgs.kpathsea.pkgs) ]}''${PATH:+:$PATH}"' "$out"/bin/mktexlsr
+     '';
+ 
+     # add minimal texlive.tlpdb
