@@ -1,21 +1,53 @@
-From: "nielsegberts" <nielsegberts@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python-prctl
-Date: Wed, 07 Jun 2023 12:12:20 +0000
-Message-ID: <236443.c1580683199@nixpkgs.nixlore.dev>
-In-Reply-To: <236443@nixpkgs.nixlore.dev>
-References: <236443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.zigpy: 0.55.0 -> 0.56.0, python311Packages.zha-quirks: 0.0.100 -> 0.0.101
+Date: Wed, 07 Jun 2023 12:16:55 +0000
+Message-ID: <236444.c1580690212@nixpkgs.nixlore.dev>
+In-Reply-To: <236444@nixpkgs.nixlore.dev>
+References: <236444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236443#issuecomment-1580683199
-X-GitHub-Login: nielsegberts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236444#issuecomment-1580690212
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe the extension does not get build anymore, or we're testing against the source, not the build result.
+Result of `nixpkgs-review pr 236444` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It does seem to be in the wrong directory. It looks for the existence of a directory called `/build/python-prctl-1.8.1/build/lib.linux-x86_64-3.9`, but only `bdist.linux-x86_64`, `lib.linux-x86_64-cpython-39` and `temp.linux-x86_64-cpython-39` exist.
+  10 packages failed to build:
 
-I'm going to attempt patching it.
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python310Packages.zigpy-xbee
+- python310Packages.zigpy-xbee.dist
+- python311Packages.zigpy-znp
+- python311Packages.zigpy-znp.dist
 
-For added context. I don't think anything in nixpkgs depends on python-prctl anymore. But I was looking into packaging picarmera2 (https://github.com/NixOS/nixpkgs/issues/230426) which depends on python-prctl.
+  22 packages built:
+
+- python310Packages.bellows
+- python310Packages.bellows.dist
+- python310Packages.zha-quirks
+- python310Packages.zha-quirks.dist
+- python310Packages.zigpy
+- python310Packages.zigpy-cc
+- python310Packages.zigpy-cc.dist
+- python310Packages.zigpy-deconz
+- python310Packages.zigpy-deconz.dist
+- python310Packages.zigpy-zigate
+- python310Packages.zigpy-zigate.dist
+- python310Packages.zigpy-znp
+- python310Packages.zigpy-znp.dist
+- python310Packages.zigpy.dist
+- python311Packages.bellows
+- python311Packages.bellows.dist
+- python311Packages.zha-quirks
+- python311Packages.zha-quirks.dist
+- python311Packages.zigpy
+- python311Packages.zigpy-zigate
+- python311Packages.zigpy-zigate.dist
+- python311Packages.zigpy.dist
