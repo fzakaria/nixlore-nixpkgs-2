@@ -1,21 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: profiling depends on hostPlatform
-Date: Wed, 07 Jun 2023 00:39:21 +0000
-Message-ID: <236254.r1466363653@nixpkgs.nixlore.dev>
-In-Reply-To: <236254@nixpkgs.nixlore.dev>
-References: <236254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tidalapi: 0.7.0 -> 0.7.1
+Date: Wed, 07 Jun 2023 01:17:02 +0000
+Message-ID: <236115.r1466405797@nixpkgs.nixlore.dev>
+In-Reply-To: <236115@nixpkgs.nixlore.dev>
+References: <236115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236254#pullrequestreview-1466363653
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236115#pullrequestreview-1466405797
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm not super familiar with the cross-compiling stuff, but the explanation does make sense to me.
-
-Thanks!
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+Reviewed-by: rodrgz <rodrgz@users.noreply.github.com>
