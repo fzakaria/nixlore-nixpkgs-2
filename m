@@ -1,15 +1,17 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: Fix missing getconf
-Date: Wed, 07 Jun 2023 15:48:09 +0000
-Message-ID: <236277.closed.1686152889@nixpkgs.nixlore.dev>
-In-Reply-To: <236277@nixpkgs.nixlore.dev>
-References: <236277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] starship: 1.14.2 -> 1.15.0
+Date: Wed, 07 Jun 2023 15:49:24 +0000
+Message-ID: <236442.r1468045039@nixpkgs.nixlore.dev>
+In-Reply-To: <236442@nixpkgs.nixlore.dev>
+References: <236442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236277
-X-GitHub-Login: stackshadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236442#pullrequestreview-1468045039
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
