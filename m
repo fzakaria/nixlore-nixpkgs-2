@@ -1,15 +1,15 @@
-From: "bclement-ocp" <bclement-ocp@users.noreply.github.com>
+From: "G3zz" <G3zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Tue, 06 Jun 2023 14:00:26 +0000
-Message-ID: <225743.c1578825126@nixpkgs.nixlore.dev>
-In-Reply-To: <225743@nixpkgs.nixlore.dev>
-References: <225743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perl: fix modules for compatibility with miniperl
+Date: Wed, 07 Jun 2023 09:39:07 +0000
+Message-ID: <225640.c1580314575@nixpkgs.nixlore.dev>
+In-Reply-To: <225640@nixpkgs.nixlore.dev>
+References: <225640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1578825126
-X-GitHub-Login: bclement-ocp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225640#issuecomment-1580314575
+X-GitHub-Login: G3zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Something* broke permanently on my  `Lenovo X1 Carbon Gen 10 21CBCTO1WW`. I was in a meeting, my webcam froze, and since then it no longer works, even after rebooting multiple times. Same behavior with the updated drivers and with the old drivers: the hardware LED works but the camera output is black.
+I can help test this on aarch64. What commands should I run?
