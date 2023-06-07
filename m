@@ -1,23 +1,29 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Browserpass native binary doesn't work
-Date: Wed, 07 Jun 2023 13:00:43 +0000
-Message-ID: <236074.c1580769638@nixpkgs.nixlore.dev>
-In-Reply-To: <236074@nixpkgs.nixlore.dev>
-References: <236074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tdigest: init at 2.1.1
+Date: Wed, 07 Jun 2023 13:01:49 +0000
+Message-ID: <236276.rc1221557098@nixpkgs.nixlore.dev>
+In-Reply-To: <236276.patch.011e5ba1b297@nixpkgs.nixlore.dev>
+References: <236276@nixpkgs.nixlore.dev> <236276.patch.011e5ba1b297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236074#issuecomment-1580769638
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236276#discussion_r1221557098
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> greetings !
+> diff --git a/pkgs/development/ocaml-modules/tdigest/default.nix b/pkgs/development/ocaml-modules/tdigest/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "SGrondin";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-R1uaCN/6NiW+jdGQiflwfihaidngvaWjJM7UFyR4vxs=";
+> +  };
+> +
+> +  buildInputs = [
 
-:wave: 
-
-> master and unstable are not the same thing
-> 
-> https://nixpk.gs/pr-tracker.html?pr=236258
-
-I was not aware of the delay between master and unstable, my apologies. I will wait then. Thank you for the useful link :slightly_smiling_face:
+```suggestion
+  propagatedBuildInputs = [
+```
