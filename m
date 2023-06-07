@@ -1,116 +1,42 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsp-bridge: 20230603.345 -> 20230607.135
-Date: Wed, 07 Jun 2023 16:59:03 +0000
-Message-ID: <236480.patch.3f9a4f843c4a@nixpkgs.nixlore.dev>
-In-Reply-To: <236480@nixpkgs.nixlore.dev>
-References: <236480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: bump june 2023
+Date: Wed, 07 Jun 2023 17:05:41 +0000
+Message-ID: <236481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236480/commits/3f9a4f843c4aa7554277fd622e86bf506455b919
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236481
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/lsp-bridge/default.nix    | 26 ++++++++++---------
- .../lsp-bridge/hardcode-dependencies.patch    | 19 ++++++++++++++
- 2 files changed, 33 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
+PHP 8.0.29: https://www.php.net/ChangeLog-8.php#8.0.29 (security release)
+PHP 8.1.20: https://www.php.net/ChangeLog-8.php#8.1.20 (security release)
+PHP 8.2.7: https://www.php.net/ChangeLog-8.php#8.2.7 (security release)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index 2ff13345999d..ae7eb76ee719 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -10,13 +10,14 @@
- , go
- , gopls
- , pyright
-+, ruff
- , tempel
- , writeText
- , unstableGitUpdater
- }:
- 
- let
--  rev = "8de85f9967fec6a8e447e5b5f3021e5e1f95b445";
-+  rev = "6f93deb32ebb3799dfedd896a17a0428a9b461bb";
-   python = python3.withPackages (ps: with ps; [
-     epc
-     orjson
-@@ -26,24 +27,25 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "20230603.345"; # 3:45 UTC
-+  version = "20230607.135"; # 1:35 UTC
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
-     inherit rev;
--    sha256 = "sha256-08DFgZaYdlz9f9eqZuG760vpmO3D4QN9V66YqVyVsV4=";
-+    hash = "sha256-4AKKsU+yuLA9qv6mhYPpjBJ8wrbGPMuzN98JXcVPAHg=";
-   };
- 
-   commit = rev;
- 
--  # Hardcode the python dependencies needed for lsp-bridge, so users
--  # don't have to modify their global environment
--  postPatch = ''
--    substituteInPlace lsp-bridge.el --replace \
--     '(defcustom lsp-bridge-python-command (if (memq system-type '"'"'(cygwin windows-nt ms-dos)) "python.exe" "python3")' \
--     '(defcustom lsp-bridge-python-command "${python.interpreter}"'
--  '';
-+  patches = [
-+    # Hardcode the python dependencies needed for lsp-bridge, so users
-+    # don't have to modify their global environment
-+    (substituteAll {
-+      src = ./hardcode-dependencies.patch;
-+      python = python.interpreter;
-+    })
-+  ];
- 
-   packageRequires = [
-     acm
-@@ -51,13 +53,13 @@ melpaBuild {
-     posframe
-   ];
- 
--  buildInputs = [ python ];
--
-   checkInputs = [
-     git
-     go
-     gopls
-     pyright
-+    python
-+    ruff
-     tempel
-   ];
- 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
-new file mode 100644
-index 000000000000..765a6c717770
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
-@@ -0,0 +1,19 @@
-+diff --git a/lsp-bridge.el b/lsp-bridge.el
-+index 3a7ff0b..ea5e496 100644
-+--- a/lsp-bridge.el
-++++ b/lsp-bridge.el
-+@@ -326,13 +326,7 @@ Setting this to nil or 0 will turn off the indicator."
-+   "Name of LSP-Bridge buffer."
-+   :type 'string)
-+ 
-+-(defcustom lsp-bridge-python-command (cond ((memq system-type '(cygwin windows-nt ms-dos))
-+-                                            (if (executable-find "pypy3.exe")
-+-                                                "pypy3.exe"
-+-                                              "python3.exe"))
-+-                                           (t (if (executable-find "pypy3")
-+-                                                  "pypy3"
-+-                                                "python3")))
-++(defcustom lsp-bridge-python-command "@python@"
-+   "The Python interpreter used to run lsp_bridge.py."
-+   :type 'string)
-+ 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236481
+base-commit: 3a1e7765172c444c348dde552ab4fa549ef59b27
