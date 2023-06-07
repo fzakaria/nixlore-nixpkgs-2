@@ -1,34 +1,39 @@
-From: "Jan Vogt" <janvogt@users.noreply.github.com>
+From: "billewanick" <billewanick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-ld: set NIX_LD as session variable
-Date: Wed, 07 Jun 2023 13:27:00 +0000
-Message-ID: <236455.patch.94ee5d215b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <236455@nixpkgs.nixlore.dev>
-References: <236455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 0.17.2 -> 0.17.3
+Date: Wed, 07 Jun 2023 13:29:28 +0000
+Message-ID: <236266.rc1221607452@nixpkgs.nixlore.dev>
+In-Reply-To: <236266.rc1220655645@nixpkgs.nixlore.dev>
+References: <236266@nixpkgs.nixlore.dev> <236266.rc1220655645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236455/commits/94ee5d215b6a59eed1ef2a6fdd696cbd0de63ca5
-X-GitHub-Login: janvogt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236266#discussion_r1221607452
+X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to run binaries that require nix-ld outside of a shell session. E.g. via directly via SSH.
+> diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
+> @@ -14,7 +14,8 @@ const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo
+>    jq -r '.tag_name')
+>  const latest_version = $(echo $latest_rev)
+>  const current_version = $(jq -r '.version' $directory/pin.json)
+> -if (latest_version === $current_version) {
+> +echo "latest version: $latest_version, current version: $current_version"
+> +if ($latest_version == $current_version) {
 
-They do not need to be set as environment.variables as well, since this is done in nixos/modules/config/shells-environment.nix anyways.
----
- nixos/modules/programs/nix-ld.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have version `Oil version 0.12.9`, the code above works for me.
+I'd be fine changing it to this:
 
-diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
-index f0c265f0e5a3..618bf0ca2767 100644
---- a/nixos/modules/programs/nix-ld.nix
-+++ b/nixos/modules/programs/nix-ld.nix
-@@ -59,7 +59,7 @@ in
- 
-     environment.pathsToLink = [ "/share/nix-ld" ];
- 
--    environment.variables = {
-+    environment.sessionVariables = {
-       NIX_LD = toString nix-ld-so;
-       NIX_LD_LIBRARY_PATH = "/run/current-system/sw/share/nix-ld/lib";
-     };
+```
+❯ nix-shell -p oil --run oil
+oil$ const latest_version = "0.17.3"
+oil$ const current_version = "0.17.2"
+oil$ if ("$latest_version" === "$current_version") { echo "true" } else { echo "false" }
+false
+oil$ 
+```
+
+
+>  I realise now that making a script with a non standard shell can be confusing.
+
+Ah but that's also where all the fun is. We knew we'd run into something like this eventually.
