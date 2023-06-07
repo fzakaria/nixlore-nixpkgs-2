@@ -1,17 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "jakub-pravda" <jakub-pravda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] acme-dns: init at 1.0; nixos/acme-dns: init; nixos/acme-dns: init
-Date: Tue, 06 Jun 2023 22:26:18 +0000
-Message-ID: <234207.c1579538334@nixpkgs.nixlore.dev>
-In-Reply-To: <234207@nixpkgs.nixlore.dev>
-References: <234207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] questdb: init at 7.1.3
+Date: Wed, 07 Jun 2023 10:19:08 +0000
+Message-ID: <234069.rc1221333138@nixpkgs.nixlore.dev>
+In-Reply-To: <234069.rc1219512980@nixpkgs.nixlore.dev>
+References: <234069@nixpkgs.nixlore.dev> <234069.rc1219512980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234207#issuecomment-1579538334
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234069#discussion_r1221333138
+X-GitHub-Login: jakub-pravda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's possible (and simple enough) to use acme-dns to replace the BIND-based workflow, then I think it would be nice to document how to do that, at least as an alternative.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40630,4 +40630,6 @@ with pkgs;
+>    isolate = callPackage ../tools/security/isolate { };
+>  
+>    reindeer = callPackage ../development/tools/reindeer { };
+> +
+> +  questdb = callPackage ../servers/nosql/questdb { };
 
-However I am not familiar with the process at all; it seems like you might also need to use [acme-dns-client](https://github.com/acme-dns/acme-dns-client)?
+I have moved it, hopefully to the right place (but not sure, the file is pretty large and little bit messy)
