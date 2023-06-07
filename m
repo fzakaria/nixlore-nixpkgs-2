@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.iso3166: 2.0.2 -> 2.1.1
-Date: Wed, 07 Jun 2023 21:48:09 +0000
-Message-ID: <236529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.iso3166: 2.0.2 -> 2.1.1
+Date: Wed, 07 Jun 2023 21:48:10 +0000
+Message-ID: <236529.patch.13f13b8302de@nixpkgs.nixlore.dev>
+In-Reply-To: <236529@nixpkgs.nixlore.dev>
+References: <236529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236529/commits/13f13b8302deb544359cc36cb964f75e0c0d3c22
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/deactivated/python-iso3166/compare/refs/tags/v2.0.2...v2.1.1
 
 Changelog: https://github.com/deactivated/python-iso3166/blob/v2.1.1/CHANGES
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236529
-base-commit: 401fc60145dd6d5d146104b314f24aca808b62d3
+ pkgs/development/python-modules/iso3166/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iso3166/default.nix b/pkgs/development/python-modules/iso3166/default.nix
+index 27cca09990b6..d166ea496fca 100644
+--- a/pkgs/development/python-modules/iso3166/default.nix
++++ b/pkgs/development/python-modules/iso3166/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "iso3166";
+-  version = "2.0.2";
++  version = "2.1.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "deactivated";
+     repo = "python-iso3166";
+-    rev = version;
++    rev = "refs/tags/v${version}";
+     hash = "sha256-/y7c2qSA6+WKUP9YTSaMBjBxtqAuF4nB3MKvL5P6vL0=";
+   };
+ 
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Self-contained ISO 3166-1 country definitions";
+     homepage = "https://github.com/deactivated/python-iso3166";
++    changelog = "https://github.com/deactivated/python-iso3166/blob/v${version}/CHANGES";
+     license = licenses.mit;
+     maintainers = with maintainers; [ zraexy ];
+   };
