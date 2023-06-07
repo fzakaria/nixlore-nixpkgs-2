@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: unset verifyCargoDeps
-Date: Wed, 07 Jun 2023 02:27:48 +0000
-Message-ID: <236130.merged.1686104868@nixpkgs.nixlore.dev>
-In-Reply-To: <236130@nixpkgs.nixlore.dev>
-References: <236130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 5.24.0 -> 5.25.0
+Date: Wed, 07 Jun 2023 02:30:24 +0000
+Message-ID: <236360.r1466480637@nixpkgs.nixlore.dev>
+In-Reply-To: <236360@nixpkgs.nixlore.dev>
+References: <236360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236360#pullrequestreview-1466480637
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c123fb09be9fe70d0a590cc1c76aff8193687e49.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
