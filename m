@@ -1,27 +1,29 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: init at 0.4.1
-Date: Wed, 07 Jun 2023 13:48:32 +0000
-Message-ID: <236398.rc1221635339@nixpkgs.nixlore.dev>
-In-Reply-To: <236398.rc1221441423@nixpkgs.nixlore.dev>
-References: <236398@nixpkgs.nixlore.dev> <236398.rc1221441423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] texlive_latest: init at 2023.20230606
+Date: Wed, 07 Jun 2023 13:49:27 +0000
+Message-ID: <236382.rc1221636762@nixpkgs.nixlore.dev>
+In-Reply-To: <236382.patch.5506618237a6@nixpkgs.nixlore.dev>
+References: <236382@nixpkgs.nixlore.dev> <236382.patch.5506618237a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236398#discussion_r1221635339
-X-GitHub-Login: cameronfyfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236382#discussion_r1221636762
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -202,20 +196,29 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
 > [...]
-> +    ]
-> +  );
-> +
-> +  # Some tests require network access which is not available in nix build sandbox.
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Efficient IPFS for the whole world right now.";
+> +    })
+> +  ;
+>  
+>    hardeningDisable = [ "format" ];
+>  
+>    inherit (core) nativeBuildInputs depsBuildBuild;
+> -  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ];
+> +  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ] ++ lib.optional (version >= "2023") potrace;
 
-amended this commit to remove the period
+```suggestion
+  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ] ++ lib.optional (lib.versionAtLeast "2023" version) potrace;
+```
