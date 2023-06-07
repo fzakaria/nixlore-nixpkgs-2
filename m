@@ -1,72 +1,64 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] recoll: add withPython parameter
-Date: Wed, 07 Jun 2023 17:52:06 +0000
-Message-ID: <236492.patch.d0f448982be9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] recoll: fix cross
+Date: Wed, 07 Jun 2023 17:52:07 +0000
+Message-ID: <236492.patch.4826ccae5ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <236492@nixpkgs.nixlore.dev>
 References: <236492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492/commits/d0f448982be9b2d8cfba9a521d1f97f00526613b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236492/commits/4826ccae5ed096d5643ec97609ba0c07364d8175
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compiling the recoll python modules does not work and is not
-easy to fix; for now we disable them.
+This commit fixes cross-compilation of recoll by:
+
+1. Disabling the python module when cross compiling
+
+2. Removing `file` from `nativeBuildInputs`, since it leaks into
+   recoll-*.so, and forcing use of the hostPlatform `file` by adding
+   the configureFlag that does that.
+
+3. Adding `qtbase` to `nativeBuildInputs` if `withGui`
 ---
- pkgs/applications/search/recoll/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/search/recoll/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index cccb5680042d..daf611b91f7c 100644
+index daf611b91f7c..898f1040d591 100644
 --- a/pkgs/applications/search/recoll/default.nix
 +++ b/pkgs/applications/search/recoll/default.nix
-@@ -33,6 +33,7 @@
- , xapian
- , zlib
- , withGui ? true
-+, withPython ? with stdenv; buildPlatform.canExecute hostPlatform
- }:
- 
- mkDerivation rec {
-@@ -48,6 +49,9 @@ mkDerivation rec {
+@@ -49,6 +49,12 @@ mkDerivation rec {
      "--enable-recollq"
      "--disable-webkit"
      "--without-systemd"
-+  ] ++ lib.optionals (!withPython) [
-+    "--disable-python-module"
-+    "--disable-python-chm"
-   ] ++ lib.optionals (!withGui) [
-     "--disable-qtgui"
-     "--disable-x11mon"
-@@ -67,7 +71,9 @@ mkDerivation rec {
-   nativeBuildInputs = [
-     file
-     pkg-config
-+  ] ++ lib.optionals withPython [
-     python3Packages.setuptools
-+  ] ++ [
-     makeWrapper
-     which
++
++    # this leaks into the final `librecoll-*.so` binary, so we need
++    # to be sure it is taken from `pkgs.file` rather than `stdenv`,
++    # especially when cross-compiling
++    "--with-file-command=${file}/bin/file"
++
+   ] ++ lib.optionals (!withPython) [
+     "--disable-python-module"
+     "--disable-python-chm"
+@@ -68,8 +74,9 @@ mkDerivation rec {
+     ./fix-datadir.patch
    ];
-@@ -75,8 +81,10 @@ mkDerivation rec {
-   buildInputs = [
-     bison
-     chmlib
-+  ] ++ lib.optionals withPython [
-     python3Packages.python
-     python3Packages.mutagen
+ 
+-  nativeBuildInputs = [
+-    file
++  nativeBuildInputs = lib.optionals withGui [
++    qtbase
 +  ] ++ [
+     pkg-config
+   ] ++ lib.optionals withPython [
+     python3Packages.setuptools
+@@ -87,6 +94,7 @@ mkDerivation rec {
+   ] ++ [
      xapian
      zlib
++    file
    ] ++ lib.optionals withGui [
-@@ -139,5 +147,8 @@ mkDerivation rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ jcumming ehmry ];
-+
-+    # `Makefile.am` assumes the ability to run the hostPlatform's python binary at build time
-+    broken = withPython && (with stdenv; !buildPlatform.canExecute hostPlatform);
-   };
- }
+     qtbase
+   ] ++ lib.optionals stdenv.isDarwin [
