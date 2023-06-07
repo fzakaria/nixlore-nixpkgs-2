@@ -1,43 +1,23 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browserpass: add testVersion
-Date: Wed, 07 Jun 2023 20:40:52 +0000
-Message-ID: <236517.patch.91f1a5e42927@nixpkgs.nixlore.dev>
-In-Reply-To: <236517@nixpkgs.nixlore.dev>
-References: <236517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catdvi: init at 0.14
+Date: Wed, 07 Jun 2023 20:44:03 +0000
+Message-ID: <236518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236517/commits/91f1a5e429277ae9a86d0c2a34661b11a3f47978
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236518
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/browserpass/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index ee774172f912..2cb983f599ac 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -5,6 +5,8 @@
- , gnupg
- , makeWrapper
- , autoPatchelfHook
-+, testers
-+, browserpass
- }:
- 
- buildGoModule rec {
-@@ -56,6 +58,11 @@ buildGoModule rec {
-     ln -s $out/lib/browserpass/hosts/firefox/*.json $out/lib/mozilla/native-messaging-hosts
-   '';
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = browserpass;
-+    command = "browserpass --version";
-+  };
-+
-   meta = with lib; {
-     description = "Browserpass native client app";
-     homepage = "https://github.com/browserpass/browserpass-native";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236518
+base-commit: cc5586f88cdb9c3c0c8b244ae875216dcdf0b34f
