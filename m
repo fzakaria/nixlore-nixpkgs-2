@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bisect-rustc: 0.6.5 -> 0.6.6
-Date: Wed, 07 Jun 2023 22:41:54 +0000
-Message-ID: <236506.merged.1686177714@nixpkgs.nixlore.dev>
-In-Reply-To: <236506@nixpkgs.nixlore.dev>
-References: <236506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
+Date: Wed, 07 Jun 2023 22:42:47 +0000
+Message-ID: <236494.r1468695857@nixpkgs.nixlore.dev>
+In-Reply-To: <236494@nixpkgs.nixlore.dev>
+References: <236494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236506
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#pullrequestreview-1468695857
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2bafbb7a39fa58bbd61be3d5f3aa7b2d2736c99.
+Approved.
+
+lgtm
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
