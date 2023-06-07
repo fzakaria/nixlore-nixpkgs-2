@@ -1,31 +1,62 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/79] haskell.compiler.ghcHEAD: 9.7.20230505 -> 9.7.20230527
-Date: Wed, 07 Jun 2023 10:46:34 +0000
-Message-ID: <236431.patch.271e7a9d82d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/79] haskellPackages.mkDerivation: profiling depends on hostPlatform
+Date: Wed, 07 Jun 2023 10:46:35 +0000
+Message-ID: <236431.patch.9dbcebd15430@nixpkgs.nixlore.dev>
 In-Reply-To: <236431@nixpkgs.nixlore.dev>
 References: <236431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236431/commits/271e7a9d82d09e39ece124c7a6cb94fb78762fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236431/commits/9dbcebd15430ba55fc99647319ba34dcfa2fa4fc
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/head.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Whether profiling should or should not be enabled does indeed depend on
+GHC's target platform (or GHC in general, i.e. if it happens to be
+ghcjs, we need to disable it). The profiling objects it produces are
+excessively big if it is producing them for aarch64.
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 76d63c9d695d..951b708381f1 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,5 +1,5 @@
- import ./common-hadrian.nix {
--  version = "9.7.20230505";
--  rev = "983ce55815f2dd57f84ee86eee97febf7d80b470";
--  sha256 = "sha256-U+LZIe9WbF/DF5Zn8w8wkRf4JJHxgdY2ahM517bwRo4=";
-+  version = "9.7.20230527";
-+  rev = "69fdbece5f6ca0a718bb9f1fef7b0ab57cf6b664";
-+  sha256 = "13rf1d27wdich0kmbds55by9vj3wz0v9clba9p8qpwz7x7wpcjz2";
- }
+However, in a Haskell packages' derivation, GHC's and the resulting
+derivation's platforms are offset
+
+    GHC:  BUILD--HOST---TARGET
+    DRV:         BUILD--HOST--(TARGET)
+
+since we need to execute GHC in the derivation (so its host is our build
+platform) and the machine code it produces need to be executable on the
+host platform we are targeting. Unless our derivation is building a
+compiler (or similar), the target platform of the derivation doesn't
+matter.
+
+stdenv exposes the platforms of the current derivation, not of GHC, so
+checking the host platform is prudent. Changing this doesn't have a lot
+of impact, since when cross-compiling Haskell packages (e.g. via
+pkgsCross), host and target platform will usually be the same.
+It does save unnecessary rebuilds in the buildHaskellPackages set
+though, since most of the packages in here don't care about the target
+platform, so they should be the same as their corresponding packages in
+the ordinary (natively compiled) haskellPackages set. In short, after
+this change
+
+     pkgsCross.aarch64-multiplatform.hoogle == haskellPackages.hoogle
+
+holds whereas it would erroneously be compiled with different profiling
+settings before.
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 53ba217ed19b..382f6715dc9f 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -34,7 +34,7 @@ in
+ , doInstallIntermediates ? false
+ , editedCabalFile ? null
+ # aarch64 outputs otherwise exceed 2GB limit
+-, enableLibraryProfiling ? !(ghc.isGhcjs or stdenv.targetPlatform.isAarch64 or false)
++, enableLibraryProfiling ? !(ghc.isGhcjs or stdenv.hostPlatform.isAarch64 or false)
+ , enableExecutableProfiling ? false
+ , profilingDetail ? "exported-functions"
+ # TODO enable shared libs for cross-compiling
