@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-bridge: 20230603.345 -> 20230607.135
-Date: Wed, 07 Jun 2023 22:07:12 +0000
-Message-ID: <236480.merged.1686175632@nixpkgs.nixlore.dev>
-In-Reply-To: <236480@nixpkgs.nixlore.dev>
-References: <236480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnugrep: enable parallel build and tests
+Date: Wed, 07 Jun 2023 22:08:44 +0000
+Message-ID: <236229.c1581573596@nixpkgs.nixlore.dev>
+In-Reply-To: <236229@nixpkgs.nixlore.dev>
+References: <236229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236480
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236229#issuecomment-1581573596
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8820dd8b7b1e71c3b65ff8887ff1405812237f65.
+Darwin support sandboxing, which normally works with Rosetta 2. However, while I normally have the sandbox enabled, it was disabled when I captured the output with the Rosetta 2 error.
