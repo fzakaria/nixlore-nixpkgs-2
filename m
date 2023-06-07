@@ -1,17 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] paperwork: also install paperwork-json
-Date: Wed, 07 Jun 2023 18:43:24 +0000
-Message-ID: <236304.r1468342610@nixpkgs.nixlore.dev>
-In-Reply-To: <236304@nixpkgs.nixlore.dev>
-References: <236304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castnow: wrap with ffmpeg
+Date: Wed, 07 Jun 2023 18:44:04 +0000
+Message-ID: <236297.r1468343505@nixpkgs.nixlore.dev>
+In-Reply-To: <236297@nixpkgs.nixlore.dev>
+References: <236297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236304#pullrequestreview-1468342610
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236297#pullrequestreview-1468343505
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
