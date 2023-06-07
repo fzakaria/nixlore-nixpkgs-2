@@ -1,27 +1,19 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tdigest: init at 2.1.1
-Date: Wed, 07 Jun 2023 13:03:58 +0000
-Message-ID: <236276.rc1221559995@nixpkgs.nixlore.dev>
-In-Reply-To: <236276.rc1221557098@nixpkgs.nixlore.dev>
-References: <236276@nixpkgs.nixlore.dev> <236276.rc1221557098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carla: 2.5.4 -> 2.5.5
+Date: Wed, 07 Jun 2023 13:04:20 +0000
+Message-ID: <236406.c1580775455@nixpkgs.nixlore.dev>
+In-Reply-To: <236406@nixpkgs.nixlore.dev>
+References: <236406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236276#discussion_r1221559995
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236406#issuecomment-1580775455
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/tdigest/default.nix b/pkgs/development/ocaml-modules/tdigest/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "SGrondin";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-R1uaCN/6NiW+jdGQiflwfihaidngvaWjJM7UFyR4vxs=";
-> +  };
-> +
-> +  buildInputs = [
+Result of `nixpkgs-review pr 236406` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't understand this change. As I understood it, I should try to get it to work with `buildInputs` and only use `propagatedBuildInputs` otherwise.
+  1 package built:
+
+- carla
