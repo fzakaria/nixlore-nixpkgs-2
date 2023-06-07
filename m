@@ -1,44 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtiofsd: fix SIGSYS when seccomp is turned on
-Date: Wed, 07 Jun 2023 18:33:07 +0000
-Message-ID: <236498.patch.b87c330a1ed7@nixpkgs.nixlore.dev>
-In-Reply-To: <236498@nixpkgs.nixlore.dev>
-References: <236498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carla: 2.5.4 -> 2.5.5
+Date: Wed, 07 Jun 2023 18:33:22 +0000
+Message-ID: <236406.r1468326960@nixpkgs.nixlore.dev>
+In-Reply-To: <236406@nixpkgs.nixlore.dev>
+References: <236406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236498/commits/b87c330a1ed7ac439fd35fa942e64b1688b8c4ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236406#pullrequestreview-1468326960
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/virtiofsd/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/misc/virtiofsd/default.nix b/pkgs/servers/misc/virtiofsd/default.nix
-index 66a9b5dcc41c..7079e61593b3 100644
---- a/pkgs/servers/misc/virtiofsd/default.nix
-+++ b/pkgs/servers/misc/virtiofsd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, rustPlatform, fetchFromGitLab, libcap_ng, libseccomp }:
-+{ lib, stdenv, rustPlatform, fetchFromGitLab, fetchpatch, libcap_ng, libseccomp }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
-@@ -11,6 +11,15 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "/KL1LH/3txWrZPjvuYmSkNb93euB+Whd2YofIuf/cMg=";
-   };
- 
-+  patches = [
-+    # fixes SIGSYS when seccomp filtering is on
-+    # https://gitlab.com/virtio-fs/virtiofsd/-/issues/104
-+    (fetchpatch {
-+      url = "https://gitlab.com/virtio-fs/virtiofsd/-/commit/a9141cae72e6785ca10a758c22c7a5690a1fc955.patch";
-+      hash = "sha256-uO8nVdNMGOkd3ThTTw23BykDP9w4I+lEx91447zxcgo=";
-+    })
-+  ];
-+
-   cargoHash = "sha256-EkDop9v75IIIWEK+QI5v58lO20RxgJab/scFmn26idU=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
+LGTM!
+
+Thanks for making the change.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
