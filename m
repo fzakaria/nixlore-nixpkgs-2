@@ -1,17 +1,63 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: input-remapper service does not start
-Date: Thu, 08 Jun 2023 00:49:05 +0000
-Message-ID: <236441.c1581717096@nixpkgs.nixlore.dev>
-In-Reply-To: <236441@nixpkgs.nixlore.dev>
-References: <236441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.52.1 -> 1.53.0
+Date: Thu, 08 Jun 2023 00:49:53 +0000
+Message-ID: <236553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236441#issuecomment-1581717096
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236553
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.input-remapper.enable = true;` should be all you need in your nixos config, adhoc installation without the module isn't expected to work.
+###### Description of changes
 
-In general if a service has a nixos module that's the supported way to use it.
+raycast: 1.52.1 -> 1.53.0:
+```diff
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index e37620d5701..796d3912f97 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -6,7 +6,7 @@
+
+ stdenvNoCC.mkDerivation rec {
+   pname = "raycast";
+-  version = "1.52.1";
++  version = "1.53.0";
+
+   src = fetchurl {
+     # https://github.com/NixOS/nixpkgs/pull/223495
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+     # to host GitHub Actions to periodically check for updates
+     # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
+     url = "https://archive.org/download/raycast/raycast-${version}.dmg";
+-    sha256 = "sha256-BaZZxzbaDJrC/hrBIQbz/w6kZxBn5hFd7UhEjolmKgM=";
++    sha256 = "sha256-IkLbfuzkgO/E8U8PjZ6NQ28WEVeBumKYbbKpK/LPwNY=";
+   };
+
+   dontPatch = true;
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236553
+base-commit: b9e05544c9b0a382d3416d602791a63ec2e63217
