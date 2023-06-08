@@ -1,39 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311: 3.11.3 -> 3.11.4
-Date: Thu, 08 Jun 2023 12:55:14 +0000
-Message-ID: <236647.patch.e4f66c4b32c2@nixpkgs.nixlore.dev>
-In-Reply-To: <236647@nixpkgs.nixlore.dev>
-References: <236647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phira: init at 0.3.3
+Date: Thu, 08 Jun 2023 12:56:17 +0000
+Message-ID: <236648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236647/commits/e4f66c4b32c229b85396caf72e2172b344169c42
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236648
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.11.4/whatsnew/changelog.html
+###### Description of changes
 
-Fixes: CVE-2023-24329
-(cherry picked from commit 342ba7d647dfffe82961da54830feef2a4c52441)
+https://github.com/TeamFlos/phira
+
+Yet another open source rhythm game with Linux support.
+
+This package (and the app itself) is still in early state. It doesn't take with the assets, and the program will find the assets in current folder.
+
+It runs btw.
+![2023-06-08T20:17:45,534361969+08:00](https://github.com/NixOS/nixpkgs/assets/42209822/0b5bdf19-1774-440b-8075-db08e63bda7d)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 351888dc317e..b2629a3fa52f 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -131,10 +131,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "11";
--        patch = "3";
-+        patch = "4";
-         suffix = "";
-       };
--      hash = "sha256-il25nJYafs8nx1lWGJyWAslodR8R2+riuQDb/xwIW14=";
-+      hash = "sha256-Lw5AnfKrV6qfxMvd+5dq9E5OVb9vYZ7ua8XCKXJkp/Y=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/236648
+base-commit: 926314334a782ccc3ae88ea771d02d5c87d2a8d9
