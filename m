@@ -1,151 +1,48 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: bubblewrap and disable gamemodeSupport by default
-Date: Thu, 08 Jun 2023 13:46:43 +0000
-Message-ID: <236655.patch.656d6da1ac73@nixpkgs.nixlore.dev>
-In-Reply-To: <236655@nixpkgs.nixlore.dev>
-References: <236655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
+Date: Thu, 08 Jun 2023 13:54:48 +0000
+Message-ID: <236656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236655/commits/656d6da1ac7367cb29ab2e9efb95218aee119e68
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/prismlauncher/wrapper.nix | 90 ++++++++++++++++++++++++----
- 1 file changed, 80 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-index 57d85f4800d3..7e968eaeae15 100644
---- a/pkgs/games/prismlauncher/wrapper.nix
-+++ b/pkgs/games/prismlauncher/wrapper.nix
-@@ -1,8 +1,10 @@
- { lib
- , stdenv
--, symlinkJoin
- , prismlauncher-unwrapped
-+, runCommandLocal
- , wrapQtAppsHook
-+, makeWrapper
-+, bubblewrap
- , qtbase  # needed for wrapQtAppsHook
- , qtsvg
- , qtwayland
-@@ -15,23 +17,27 @@
- , jdk17
- , gamemode
- 
-+, enableBubblewrap ? lib.meta.availableOn stdenv.hostPlatform bubblewrap
- , msaClientID ? null
--, gamemodeSupport ? true
-+, gamemodeSupport ? false
- , jdks ? [ jdk17 jdk8 ]
- , additionalLibs ? [ ]
- }:
-+# `gamemodeSupport` requires session D-Bus access, which is blocked by the sandbox.
-+assert enableBubblewrap -> !gamemodeSupport;
-+
- let
-   prismlauncherFinal = prismlauncher-unwrapped.override {
-     inherit msaClientID gamemodeSupport;
-   };
--in
--symlinkJoin {
--  name = "prismlauncher-${prismlauncherFinal.version}";
--
--  paths = [ prismlauncherFinal ];
- 
-+in
-+runCommandLocal "prismlauncher-${prismlauncherFinal.version}" {
-   nativeBuildInputs = [
-     wrapQtAppsHook
-+
-+    # Force to use the shell wrapper instead of the binary wrapper. We have scripts.
-+    makeWrapper
-   ];
- 
-   buildInputs = [
-@@ -40,10 +46,66 @@ symlinkJoin {
-   ]
-   ++ lib.optional (lib.versionAtLeast qtbase.version "6") qtwayland;
- 
--  postBuild = ''
--    wrapQtAppsHook
-+  # Passthrough
-+  # Ref: https://github.com/NixOS/nixpkgs/blob/5e871d8aa6f57cc8e0dc087d1c5013f6e212b4ce/pkgs/build-support/build-fhsenv-bubblewrap/default.nix#L170
-+  wrapperPreExec = lib.optionalString enableBubblewrap ''
-+    args=()
-+    if [[ "$DISPLAY" == :* ]]; then
-+        local_socket="/tmp/.X11-unix/X''${DISPLAY#?}"
-+        args+=(--ro-bind-try "$local_socket" "$local_socket")
-+    fi
-+    if [[ "$WAYLAND_DISPLAY" = /* ]]; then
-+        args+=(--ro-bind-try "$WAYLAND_DISPLAY" "$WAYLAND_DISPLAY")
-+    elif [[ -n "$WAYLAND_DISPLAY" ]]; then
-+        args+=(--ro-bind-try "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" "/tmp/$WAYLAND_DISPLAY")
-+    fi
-   '';
- 
-+  bwrapArgs = lib.optionals enableBubblewrap [
-+    "--unshare-user"
-+    "--unshare-ipc"
-+    "--unshare-pid"
-+    "--unshare-uts"
-+    "--unshare-cgroup"
-+    "--die-with-parent"
-+
-+    "--dev /dev"
-+    "--proc /proc"
-+    "--ro-bind /nix /nix"
-+    "--ro-bind /etc /etc"
-+    "--tmpfs /tmp"
-+
-+    # Network is required.
-+    "--share-net"
-+    "--ro-bind /run/systemd/resolve /run/systemd/resolve"
-+
-+    # Mesa & OpenGL.
-+    "--ro-bind /run/opengl-driver /run/opengl-driver"
-+    "--dev-bind-try /dev/dri /dev/dri"
-+    "--ro-bind-try /sys/class /sys/class"
-+    "--ro-bind-try /sys/dev/char /sys/dev/char"
-+    "--ro-bind-try /sys/devices/pci0000:00 /sys/devices/pci0000:00"
-+    "--ro-bind-try /sys/devices/system/cpu /sys/devices/system/cpu"
-+
-+    # Audio.
-+    "--setenv XDG_RUNTIME_DIR /tmp"
-+    ''--ro-bind-try "$XDG_RUNTIME_DIR/pulse" /tmp/pulse''
-+    ''--ro-bind-try "$XDG_RUNTIME_DIR/pipewire-0" /tmp/pipewire-0''
-+
-+    # Runtime args from `wrapperPreExec`.
-+    ''"''${args[@]}"''
-+
-+    # Data storage.
-+    ''--bind "''${XDG_DATA_HOME:-$HOME/.local/share}/PrismLauncher" $HOME/.local/share/PrismLauncher''
-+    "--unsetenv XDG_DATA_HOME"
-+
-+    # Block dangerous D-Bus.
-+    "--unsetenv DBUS_SESSION_BUS_ADDRESS"
-+
-+    "--"
-+    "${prismlauncherFinal}/bin/prismlauncher"
-+  ];
-+
-   qtWrapperArgs =
-     let
-       libs = (with xorg; [
-@@ -72,4 +134,12 @@ symlinkJoin {
-     ];
- 
-   inherit (prismlauncherFinal) meta;
--}
-+} ''
-+  ${if enableBubblewrap then ''
-+    qtWrapperArgs+=(--run "$wrapperPreExec" --add-flags "$bwrapArgs")
-+    makeQtWrapper ${bubblewrap}/bin/bwrap $out/bin/prismlauncher
-+  '' else ''
-+    makeQtWrapper ${prismlauncherFinal}/bin/prismlauncher $out/bin/prismlauncher
-+  ''}
-+  ln -s ${prismlauncherFinal}/share $out/share
-+''
+This change removes the bespoke logic around identifying block devices. Instead of trying to find the right device by iterating over `qemu.drives` and guessing the right partition number (e.g. /dev/vda{1,2}), devices are now identified by persistent names provided by udev in /dev/disk/by-*.
+
+Before this change, the root device was formatted on demand in the initrd. However, this makes it impossible to use filesystem identifiers to identify devices. Now, the formatting step is performed before the VM is started. Because some tests, however, rely on this behaviour, a utility function to replace this behaviour in added in /nixos/tests/common/auto-format-root-device.nix.
+
+Devices that contain neither a partition table nor a filesystem are identified by their hardware serial number which is injecetd via QEMU (and is thus persistent and predictable). PCI paths are not a reliably way to identify devices because their availability and numbering depends on the QEMU machine type.
+
+This change makes the module more robust against changes in QEMU and the kernel (non-persistent device naming) and by decoupling abstractions (i.e. rootDevice, bootPartition, and bootLoaderDevice) enables further improvement down the line.
+
+~~For all the tests to succeed, depends on https://github.com/NixOS/nixpkgs/pull/234030.~~
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236656
+base-commit: eaebbdf59ac1c9dd72011854d8bbad18b22e4cff
