@@ -1,23 +1,27 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcompare: 4.4.4.27058 -> 4.4.6.27348 https://www.scootersoftware.com/download/v4changelog
-Date: Thu, 08 Jun 2023 06:19:03 +0000
-Message-ID: <232504.rc1222507492@nixpkgs.nixlore.dev>
-In-Reply-To: <232504.rc1222506360@nixpkgs.nixlore.dev>
-References: <232504@nixpkgs.nixlore.dev> <232504.rc1222506360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.7 -> 5.0.18
+Date: Thu, 08 Jun 2023 07:54:55 +0000
+Message-ID: <232301.rc1222600464@nixpkgs.nixlore.dev>
+In-Reply-To: <232301.patch.64bc856b5829@nixpkgs.nixlore.dev>
+References: <232301@nixpkgs.nixlore.dev> <232301.patch.64bc856b5829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232504#discussion_r1222507492
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232301#discussion_r1222600464
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-> @@ -4,19 +4,19 @@
->  
->  let
->    pname = "bcompare";
-> -  version = "4.4.4.27058";
-> +  version = "4.4.6.27348";
+> diff --git a/pkgs/servers/nosql/mongodb/5.0.nix b/pkgs/servers/nosql/mongodb/5.0.nix
+> @@ -6,22 +6,24 @@ let
+> [...]
+>      {
+> -      version = "5.0.7";
+> -      sha256 = "sha256-1PeDBZJNqJXHH/cSh2e+WR0PfS/b7XuJEzkkbrRT/gc=";
+> +      version = "5.0.18";
+> +      sha256 = "sha256-tvQkDBwXYRZbIuST49JJ5T9zzYe/4BQ8ul1vUGlXHxI=";
+> +      patches = [ ./fix-build-with-boost-1.79-5_0-linux.patch ];
+>      }
+> -  else
 
-review
+The elseif was good: it handle netbsd https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix#L37-40 here we get an empty attr set and `variants.patches` cause a missing attribute on non-Darwin/non-Linux platforms. If you tested on such platforms and it doesn't build consider throwing to avoid eval error, if the patches is not needed consider putting an empty list instead.
