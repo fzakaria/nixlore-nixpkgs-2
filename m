@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.33.2 -> 0.34.0
-Date: Thu, 08 Jun 2023 16:28:21 +0000
-Message-ID: <236680.merged.1686241701@nixpkgs.nixlore.dev>
-In-Reply-To: <236680@nixpkgs.nixlore.dev>
-References: <236680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
+Date: Thu, 08 Jun 2023 16:28:22 +0000
+Message-ID: <236675.rc1223292941@nixpkgs.nixlore.dev>
+In-Reply-To: <236675.rc1223259634@nixpkgs.nixlore.dev>
+References: <236675@nixpkgs.nixlore.dev> <236675.rc1223259634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236680
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1223292941
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 308ab862b4ef9e5a88db70dc1d16f1fa60e514d0.
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +    # Testing only
+> +    lit
+> +
+> +    nixUnstable.dev
+> +    boost182.dev
+> +    gtest.dev
+> +    llvmPackages.llvm.dev
+
+Do we need these `.dev` outputs because they provide `.pc` files & headers (for meson)?
