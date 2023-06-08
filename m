@@ -1,13 +1,13 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Thu, 08 Jun 2023 14:49:57 +0000
-Message-ID: <235024.rc1223155897@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 15:03:05 +0000
+Message-ID: <235024.rc1223180177@nixpkgs.nixlore.dev>
 In-Reply-To: <235024.rc1222633983@nixpkgs.nixlore.dev>
 References: <235024@nixpkgs.nixlore.dev> <235024.rc1222633983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1223155897
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1223180177
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +# Allow builds targeting non-NixOS distros to adjust where libcuda.so is found
 
-I suppose I could override addOpenGLRunpath too. If you prefer I can just use that.
+That honestly sounds better since `addOpenGLRunpath` should be enough for NixOS and gives a single parameter to override for your specific use-case.
