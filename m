@@ -1,38 +1,63 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xconq: add darwin support
-Date: Thu, 08 Jun 2023 14:58:03 +0000
-Message-ID: <236677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xconq: add darwin support
+Date: Thu, 08 Jun 2023 14:58:04 +0000
+Message-ID: <236677.patch.97a5d1c93afc@nixpkgs.nixlore.dev>
+In-Reply-To: <236677@nixpkgs.nixlore.dev>
+References: <236677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236677/commits/97a5d1c93afc02b2b29e13fd7449855576b5504e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236677
-base-commit: c184a80efa7cd66bb98e207e25cc182771c71be6
+ pkgs/games/xconq/default.nix    | 10 ++++++++--
+ pkgs/top-level/all-packages.nix |  5 +----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/xconq/default.nix b/pkgs/games/xconq/default.nix
+index ee6748676bd3..78a7949d1a91 100644
+--- a/pkgs/games/xconq/default.nix
++++ b/pkgs/games/xconq/default.nix
+@@ -19,7 +19,13 @@ stdenv.mkDerivation rec {
+     "--with-tkconfig=${tk}/lib"
+   ];
+ 
+-  CXXFLAGS = " --std=c++11 ";
++  env.CXXFLAGS = toString [
++    "-std=c++11"
++    "-DUSE_INTERP_RESULT"
++    "-Wno-writable-strings"
++  ];
++
++  enableParallelBuilding = true;
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -49,7 +55,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A programmable turn-based strategy game";
+     maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.gpl2;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68f9f4b56ff2..a2b243f3867b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37379,10 +37379,7 @@ with pkgs;
+ 
+   xbomb = callPackage ../games/xbomb { };
+ 
+-  xconq = callPackage ../games/xconq {
+-    tcl = tcl-8_5;
+-    tk = tk-8_5;
+-  };
++  xconq = callPackage ../games/xconq { };
+ 
+   xcowsay = callPackage ../games/xcowsay { };
+ 
