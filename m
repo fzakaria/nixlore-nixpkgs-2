@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unison: M4h -> M4i
-Date: Thu, 08 Jun 2023 16:02:16 +0000
-Message-ID: <235282.merged.1686240136@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 16:02:58 +0000
+Message-ID: <235282.c1582929612@nixpkgs.nixlore.dev>
 In-Reply-To: <235282@nixpkgs.nixlore.dev>
 References: <235282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282#issuecomment-1582929612
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 609733b94ba5a4e32b96a86ce27d6680d0271f3f.
+Successfully created backport PR for `release-23.05`:
+- #236691
