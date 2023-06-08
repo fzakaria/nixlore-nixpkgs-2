@@ -1,40 +1,56 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rxvt-unicode: 9.30 -> 9.31
-Date: Thu, 08 Jun 2023 14:46:10 +0000
-Message-ID: <236673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rxvt-unicode: 9.30 -> 9.31
+Date: Thu, 08 Jun 2023 14:46:11 +0000
+Message-ID: <236673.patch.c05f72e9babe@nixpkgs.nixlore.dev>
+In-Reply-To: <236673@nixpkgs.nixlore.dev>
+References: <236673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236673/commits/c05f72e9babe0cdd4eaea15e1f42ca6afa8b5996
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bug fix release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested `rxvt-unicode` and `rxvt-unicode-emoji`
-- [x] Tested basic functionality of all binary files
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236673
-base-commit: 63410a777937c467a194e90feb8628fc6ce01564
+ .../terminal-emulators/rxvt-unicode/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+index ede0638e7a04..47cd84d94825 100644
+--- a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
++++ b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, makeDesktopItem
+-, libX11, libXt, libXft, libXrender
++, libX11, libXt, libXft, libXrender, libXext
+ , ncurses, fontconfig, freetype
+ , pkg-config, gdk-pixbuf, perl
+ , libptytty
+@@ -12,7 +12,7 @@
+ 
+ let
+   pname = "rxvt-unicode";
+-  version = "9.30";
++  version = "9.31";
+   description = "A clone of the well-known terminal emulator rxvt";
+ 
+   desktopItem = makeDesktopItem {
+@@ -41,7 +41,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://dist.schmorp.de/rxvt-unicode/Attic/rxvt-unicode-${version}.tar.bz2";
+-    sha256 = "0badnkjsn3zps24r5iggj8k5v4f00npc77wqg92pcn1q5z8r677y";
++    sha256 = "qqE/y8FJ/g8/OR+TMnlYD3Spb9MS1u0GuP8DwtRmcug=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+     [ libX11 libXt libXft ncurses  # required to build the terminfo file
+       fontconfig freetype libXrender
+       libptytty
+-    ] ++ optional perlSupport perl
++    ] ++ optionals perlSupport [ perl libXext ]
+       ++ optional gdkPixbufSupport gdk-pixbuf;
+ 
+   outputs = [ "out" "terminfo" ];
