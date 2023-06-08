@@ -1,13 +1,13 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
-Date: Thu, 08 Jun 2023 16:29:00 +0000
-Message-ID: <236675.rc1223293572@nixpkgs.nixlore.dev>
-In-Reply-To: <236675.rc1223261646@nixpkgs.nixlore.dev>
-References: <236675@nixpkgs.nixlore.dev> <236675.rc1223261646@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 16:31:32 +0000
+Message-ID: <236675.rc1223296141@nixpkgs.nixlore.dev>
+In-Reply-To: <236675.rc1223259634@nixpkgs.nixlore.dev>
+References: <236675@nixpkgs.nixlore.dev> <236675.rc1223259634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1223293572
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1223296141
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
 > @@ -0,0 +1,66 @@
 > [...]
+> +
 > +    # Testing only
 > +    lit
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +    boost182.dev
 > +    gtest.dev
 > +    llvmPackages.llvm.dev
-> +    llvmPackages.clang
 
-nice catch x 2
+After changing `llvm.dev` to `llvm` it builds successfully. So maybe it is ok.
