@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.1 -> 1.85.2
-Date: Thu, 08 Jun 2023 17:42:28 +0000
-Message-ID: <236684.c1583081109@nixpkgs.nixlore.dev>
-In-Reply-To: <236684@nixpkgs.nixlore.dev>
-References: <236684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.waterfurnace: remove pytest-runner
+Date: Thu, 08 Jun 2023 17:43:22 +0000
+Message-ID: <236701.c1583082104@nixpkgs.nixlore.dev>
+In-Reply-To: <236701@nixpkgs.nixlore.dev>
+References: <236701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236684#issuecomment-1583081109
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236701#issuecomment-1583082104
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing on aarch64-linux.
+Result of `nixpkgs-review pr 236701` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> FAILED (skips=83, errors=120, successes=2558)
+  4 packages built:
+
+- python310Packages.waterfurnace
+- python310Packages.waterfurnace.dist
+- python311Packages.waterfurnace
+- python311Packages.waterfurnace.dist
