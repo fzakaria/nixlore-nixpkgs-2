@@ -1,40 +1,96 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.itauto: init at 8.17.0 for Coq 8.17
-Date: Thu, 08 Jun 2023 05:20:19 +0000
-Message-ID: <236579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.itauto: init at 8.17.0 for Coq 8.17
+Date: Thu, 08 Jun 2023 05:20:20 +0000
+Message-ID: <236579.patch.90fa8629df25@nixpkgs.nixlore.dev>
+In-Reply-To: <236579@nixpkgs.nixlore.dev>
+References: <236579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236579/commits/90fa8629df25336396531ceb1256b7604f2986c2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for latest version of Coq.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Propagate `findlib` when needed
+Add tests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236579
-base-commit: 327d7d8db6c24a3eaa4c7eee8efbee23590ba69b
+ .../coq-modules/itauto/default.nix            | 13 ++++++---
+ pkgs/development/coq-modules/itauto/test.nix  | 27 +++++++++++++++++++
+ 2 files changed, 37 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/coq-modules/itauto/test.nix
+
+diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
+index e2dfe98cf989..804fc8ee87e5 100644
+--- a/pkgs/development/coq-modules/itauto/default.nix
++++ b/pkgs/development/coq-modules/itauto/default.nix
+@@ -1,16 +1,18 @@
+-{ lib, mkCoqDerivation, coq, version ? null }:
++{ lib, callPackage, mkCoqDerivation, coq, version ? null }:
+ 
+-mkCoqDerivation rec {
++(mkCoqDerivation rec {
+   pname = "itauto";
+   owner = "fbesson";
+   domain = "gitlab.inria.fr";
+ 
++  release."8.17.0".sha256 = "sha256-fgdnKchNT1Hyrq14gU8KWYnlSfg3qlsSw5A4+RoA26w=";
+   release."8.16.0".sha256 = "sha256-4zAUYGlw/pBcLPv2GroIduIlvbfi1+Vy+TdY8KLCqO4=";
+   release."8.15.0".sha256 = "sha256:10qpv4nx1p0wm9sas47yzsg9z22dhvizszfa21yff08a8fr0igya";
+   release."8.14.0".sha256 = "sha256:1k6pqhv4dwpkwg81f2rlfg40wh070ks1gy9r0ravm2zhsbxqcfc9";
+   release."8.13+no".sha256 = "sha256-gXoxtLcHPoyjJkt7WqvzfCMCQlh6kL2KtCGe3N6RC/A=";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = isEq "8.17"; out = "8.17.0"; }
+     { case = isEq "8.16"; out = "8.16.0"; }
+     { case = isEq "8.15"; out = "8.15.0"; }
+     { case = isEq "8.14"; out = "8.14.0"; }
+@@ -21,9 +23,14 @@ mkCoqDerivation rec {
+   nativeBuildInputs = (with coq.ocamlPackages; [ ocamlbuild ]);
+   enableParallelBuilding = false;
+ 
++  passthru.tests.suite = callPackage ./test.nix {};
++
+   meta =  with lib; {
+     description = "A reflexive SAT solver parameterised by a leaf tactic and Nelson-Oppen support";
+     maintainers = with maintainers; [ siraben ];
+     license = licenses.gpl3Plus;
+   };
+-}
++}).overrideAttrs (o: lib.optionalAttrs
++  (o.version == "dev" || lib.versionAtLeast o.version "8.16") {
++    propagatedBuildInputs = [ coq.ocamlPackages.findlib ];
++})
+diff --git a/pkgs/development/coq-modules/itauto/test.nix b/pkgs/development/coq-modules/itauto/test.nix
+new file mode 100644
+index 000000000000..ef3a85954e61
+--- /dev/null
++++ b/pkgs/development/coq-modules/itauto/test.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, coq, itauto }:
++
++let excluded =
++  lib.optionals (lib.versions.isEq "8.16" itauto.version) [ "arith.v" "refl_bool.v" ]
++; in
++
++stdenv.mkDerivation {
++  pname = "coq${coq.coq-version}-itauto-test";
++  inherit (itauto) src version;
++
++  nativeCheckInputs = [ coq itauto ];
++
++  dontConfigure = true;
++  dontBuild = true;
++  doCheck = true;
++
++  checkPhase = ''
++    cd test-suite
++    for m in *.v
++    do
++      echo -n ${lib.concatStringsSep " " excluded} | grep --silent $m && continue
++      echo $m && coqc $m
++    done
++  '';
++
++  installPhase = "touch $out";
++}
