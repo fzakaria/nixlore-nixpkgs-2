@@ -1,55 +1,65 @@
-From: "Laurent CaniBot" <laurent@marigold.dev>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ligo: 0.66.0 -> 0.67.1
-Date: Thu, 08 Jun 2023 14:01:38 +0000
-Message-ID: <236659.patch.5ba6eab7c2e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ocamlPackages.bls12-381-hash: drop at 1.0.0
+Date: Thu, 08 Jun 2023 14:01:39 +0000
+Message-ID: <236659.patch.2278b4b61b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <236659@nixpkgs.nixlore.dev>
 References: <236659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236659/commits/5ba6eab7c2e153f2532e4211c0b362930bc8d2dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236659/commits/2278b4b61b2d5e986294d3bd370f0fc57a83d583
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ligo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../ocaml-modules/bls12-381-hash/default.nix  | 27 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  1 -
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/bls12-381-hash/default.nix
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index 3240dcb31980..cc41c50e586b 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/development/ocaml-modules/bls12-381-hash/default.nix b/pkgs/development/ocaml-modules/bls12-381-hash/default.nix
+deleted file mode 100644
+index 1b39439c747a..000000000000
+--- a/pkgs/development/ocaml-modules/bls12-381-hash/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib
+-, fetchFromGitLab
+-, buildDunePackage
+-, bls12-381
+-}:
+-
+-buildDunePackage rec {
+-  pname = "bls12-381-hash";
+-  version = "1.0.0";
+-  src = fetchFromGitLab {
+-    owner = "nomadic-labs";
+-    repo = "cryptography/ocaml-bls12-381-hash";
+-    rev = "${version}";
+-    sha256 = "sha256-cfsSVmN4rbKcLcPcy6NduZktJhPXiVdK75LypmaSe9I=";
+-  };
+-
+-  duneVersion = "3";
+-
+-  propagatedBuildInputs = [ bls12-381 ];
+-
+-  meta = {
+-    description = "Implementation of some cryptographic hash primitives using the scalar field of BLS12-381";
+-    license = lib.licenses.mit;
+-    homepage = "https://gitlab.com/nomadic-labs/privacy-team";
+-    maintainers = [ lib.maintainers.ulrikstrid ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 207e9240b131..7f65fed8fde5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -104,7 +104,6 @@ let
  
- ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.66.0";
-+  version = "0.67.1";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
-     rev = version;
--    sha256 = "sha256-BFeNnpMT+WKqTvjVg+H2qHl5EUMcbe7xmJohbpD99gY=";
-+    sha256 = "sha256-trLl4suIu2b+naw99Fwr+iEZrfYV3s4Sedg2lX3uUcA=";
-     fetchSubmodules = true;
-   };
+     bls12-381 = callPackage ../development/ocaml-modules/bls12-381 { };
+     bls12-381-gen = callPackage ../development/ocaml-modules/bls12-381/gen.nix { };
+-    bls12-381-hash = callPackage ../development/ocaml-modules/bls12-381-hash { };
  
-@@ -103,8 +103,6 @@ ocamlPackages.buildDunePackage rec {
-     # vendored tezos' deps
-     aches
-     aches-lwt
--    tezos-plonk
--    tezos-bls12-381-polynomial
-     ctypes
-     ctypes_stubs_js
-     class_group_vdf
-@@ -128,6 +126,8 @@ ocamlPackages.buildDunePackage rec {
-     pure-splitmix
-     zarith_stubs_js
-     simple-diff
-+    seqes
-+    stdint
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-   ];
+     bls12-381-signature = callPackage ../development/ocaml-modules/bls12-381-signature { };
+ 
