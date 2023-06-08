@@ -1,29 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hblock: set platforms
-Date: Thu, 08 Jun 2023 09:36:22 +0000
-Message-ID: <236619.patch.93ef3c8c1924@nixpkgs.nixlore.dev>
-In-Reply-To: <236619@nixpkgs.nixlore.dev>
-References: <236619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mediawiki: fix group used when apache2 is used
+Date: Thu, 08 Jun 2023 09:39:10 +0000
+Message-ID: <236556.merged.1686217150@nixpkgs.nixlore.dev>
+In-Reply-To: <236556@nixpkgs.nixlore.dev>
+References: <236556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236619/commits/93ef3c8c192411ad4c08d69fce29cf743675d8c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236556
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/hblock/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/networking/hblock/default.nix b/pkgs/tools/networking/hblock/default.nix
-index b3a2b9d68225..8d7f25678edf 100644
---- a/pkgs/tools/networking/hblock/default.nix
-+++ b/pkgs/tools/networking/hblock/default.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/hectorm/hblock";
-     license = licenses.mit;
-     maintainers = with maintainers; [ alanpearce ];
-+    platforms = platforms.unix;
-   };
- }
+Merged into release-23.05 as 248a0d15f15da0725d8346400796c3dc114ce201.
