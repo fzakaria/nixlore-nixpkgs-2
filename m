@@ -1,17 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: clean up usages of `cp -n`
-Date: Thu, 08 Jun 2023 05:35:37 +0000
-Message-ID: <236109.c1581919812@nixpkgs.nixlore.dev>
-In-Reply-To: <236109@nixpkgs.nixlore.dev>
-References: <236109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-bin: only include Linux-specific dependencies when building on Linux
+Date: Thu, 08 Jun 2023 06:05:59 +0000
+Message-ID: <236535.r1469065638@nixpkgs.nixlore.dev>
+In-Reply-To: <236535@nixpkgs.nixlore.dev>
+References: <236535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236109#issuecomment-1581919812
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236535#pullrequestreview-1469065638
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference, coreutils 9.3 introduced `--update=none`; from [release notes](https://github.com/coreutils/coreutils/blob/c2173c0a52925245d4fe27890f9ced1b5d860372/NEWS#L89-L91):
+Approved.
 
-> cp and mv now support --update=none to always skip existing files in the destination, while not affecting the exit status. This is equivalent to the --no-clobber behavior from before v9.2.
+Thanks @charles-dyfis-net @wegank!
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
