@@ -1,19 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] someblocks: init at 1.0.1
-Date: Wed, 07 Jun 2023 05:34:39 +0000
-Message-ID: <219543.r1466644596@nixpkgs.nixlore.dev>
-In-Reply-To: <219543@nixpkgs.nixlore.dev>
-References: <219543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcsx2: 1.7.3331 -> 1.7.4554
+Date: Thu, 08 Jun 2023 16:28:34 +0000
+Message-ID: <219156.merged.1686241714@nixpkgs.nixlore.dev>
+In-Reply-To: <219156@nixpkgs.nixlore.dev>
+References: <219156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219543#pullrequestreview-1466644596
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, works.
-
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+Merged into master as c4146925c7d2d6878905fc76920b8f905bc54c5a.
