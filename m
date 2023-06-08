@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: patch new glxtest/vaapitest binaries
-Date: Thu, 08 Jun 2023 11:29:58 +0000
-Message-ID: <236625.c1582414630@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 11:29:59 +0000
+Message-ID: <236625.c1582414645@nixpkgs.nixlore.dev>
 In-Reply-To: <236625@nixpkgs.nixlore.dev>
 References: <236625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236625#issuecomment-1582414630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236625#issuecomment-1582414645
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
