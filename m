@@ -1,27 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add NVIDIA DCGM and DCGM-exporter (prometheus)
-Date: Thu, 08 Jun 2023 08:16:35 +0000
-Message-ID: <235024.rc1222628730@nixpkgs.nixlore.dev>
-In-Reply-To: <235024.patch.1cdc3752a5f0@nixpkgs.nixlore.dev>
-References: <235024@nixpkgs.nixlore.dev> <235024.patch.1cdc3752a5f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nghttp2: 1.51.0 -> 1.54.0
+Date: Thu, 08 Jun 2023 08:17:05 +0000
+Message-ID: <234676.c1582115919@nixpkgs.nixlore.dev>
+In-Reply-To: <234676@nixpkgs.nixlore.dev>
+References: <234676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235024#discussion_r1222628730
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234676#issuecomment-1582115919
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dcgm/default.nix b/pkgs/os-specific/linux/dcgm/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +, cudaPackages_10_2
-> +, cudaPackages_11_8
-> +, cudaPackages_12
-> +, fmt
-> +, git
-> +, jsoncpp
-> +, libevent
-> +, libyamlcpp
-
-As reported by ofborg, it fails to evaluate because `libyamlcpp` isn't a known package.
+@SuperSandro2000 thaks, fixed PR.
