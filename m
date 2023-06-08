@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.favicon: remove pytest-runner
-Date: Thu, 08 Jun 2023 16:51:50 +0000
-Message-ID: <236547.merged.1686243110@nixpkgs.nixlore.dev>
-In-Reply-To: <236547@nixpkgs.nixlore.dev>
-References: <236547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox2netshot: init at 0.1.12
+Date: Thu, 08 Jun 2023 17:13:12 +0000
+Message-ID: <236116.rc1223336427@nixpkgs.nixlore.dev>
+In-Reply-To: <236116.rc1223312038@nixpkgs.nixlore.dev>
+References: <236116@nixpkgs.nixlore.dev> <236116.rc1223312038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#discussion_r1223336427
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8efae50f8b8e7389faf3301738ace7344a3de283.
+> diff --git a/pkgs/tools/admin/netbox2netshot/default.nix b/pkgs/tools/admin/netbox2netshot/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "netbox2netshot";
+> +  version = "0.1.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "scaleway";
+> +    repo = pname;
+
+what is the reason for changing this?
