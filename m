@@ -1,15 +1,19 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lieer: 1.3 -> 1.4
-Date: Thu, 08 Jun 2023 17:24:29 +0000
-Message-ID: <225725.c1583061308@nixpkgs.nixlore.dev>
-In-Reply-To: <225725@nixpkgs.nixlore.dev>
-References: <225725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
+Date: Thu, 08 Jun 2023 17:29:31 +0000
+Message-ID: <225877.rc1223352075@nixpkgs.nixlore.dev>
+In-Reply-To: <225877.rc1190482703@nixpkgs.nixlore.dev>
+References: <225877@nixpkgs.nixlore.dev> <225877.rc1190482703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225725#issuecomment-1583061308
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#discussion_r1223352075
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM!
+> diff --git a/nixos/modules/services/web-servers/keter/default.nix b/nixos/modules/services/web-servers/keter/default.nix
+> @@ -34,6 +34,9 @@ Keep an old app running and swap the ports when the new one is booted.
+>            host = "*4";
+
+got it, thanks!
