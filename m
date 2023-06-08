@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netbox2netshot: init at 0.1.12
-Date: Thu, 08 Jun 2023 17:13:12 +0000
-Message-ID: <236116.rc1223336427@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 17:23:51 +0000
+Message-ID: <236116.rc1223345944@nixpkgs.nixlore.dev>
 In-Reply-To: <236116.rc1223312038@nixpkgs.nixlore.dev>
 References: <236116@nixpkgs.nixlore.dev> <236116.rc1223312038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#discussion_r1223336427
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#discussion_r1223345944
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "scaleway";
 > +    repo = pname;
 
-what is the reason for changing this?
+see this thread: https://github.com/NixOS/nixpkgs/pull/236604#discussion_r1222739691
