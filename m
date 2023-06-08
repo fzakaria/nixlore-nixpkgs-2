@@ -1,27 +1,20 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
-Date: Thu, 08 Jun 2023 16:02:46 +0000
-Message-ID: <236675.rc1223261646@nixpkgs.nixlore.dev>
-In-Reply-To: <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
-References: <236675@nixpkgs.nixlore.dev> <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] unison: M4h -> M4i
+Date: Thu, 08 Jun 2023 16:02:56 +0000
+Message-ID: <236691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1223261646
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236691
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    # Testing only
-> +    lit
-> +
-> +    nixUnstable.dev
-> +    boost182.dev
-> +    gtest.dev
-> +    llvmPackages.llvm.dev
-> +    llvmPackages.clang
+Bot-based backport to `release-23.05`, triggered by a label in #235282.
 
-Also, is this necessary?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236691
+base-commit: 81ed90058a851eb73be835c770e062c6938c8a9e
