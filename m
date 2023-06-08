@@ -1,27 +1,15 @@
-From: "rogarb" <rogarb@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genesys: init at 1.0.7
-Date: Thu, 08 Jun 2023 21:08:10 +0000
-Message-ID: <236056.rc1223550817@nixpkgs.nixlore.dev>
-In-Reply-To: <236056.rc1221975663@nixpkgs.nixlore.dev>
-References: <236056@nixpkgs.nixlore.dev> <236056.rc1221975663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.0.0 -> 8.0.2
+Date: Thu, 08 Jun 2023 21:10:43 +0000
+Message-ID: <236261.merged.1686258643@nixpkgs.nixlore.dev>
+In-Reply-To: <236261@nixpkgs.nixlore.dev>
+References: <236261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236056#discussion_r1223550817
-X-GitHub-Login: rogarb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236261
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/genesys/default.nix b/pkgs/applications/misc/genesys/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # The package is distributed as a prebuilt JAVA binary
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-
-Solved in new version
+Merged into master as d723c91e1158572b138872d1352b1526e468a55c.
