@@ -1,65 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GBember01" <GBember01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mwparserfromhell: remove pytest-runner
-Date: Thu, 08 Jun 2023 20:38:38 +0000
-Message-ID: <236735.patch.0ccec0e6e7dd@nixpkgs.nixlore.dev>
-In-Reply-To: <236735@nixpkgs.nixlore.dev>
-References: <236735@nixpkgs.nixlore.dev>
+Subject: Can't enable the qbittorrent-nox@.service SystemD service unit
+Date: Thu, 08 Jun 2023 20:40:54 +0000
+Message-ID: <236736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236735/commits/0ccec0e6e7dd183a046810de6549ed6bd46b81d3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236736
+X-GitHub-Login: GBember01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add changelog to meta
----
- .../mwparserfromhell/default.nix               | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+### Describe the bug
+Can't start/enable the qbittorrent-nox@.service unit because it is not in the usual systemd directories, if  qbittorrent-nox is installed systemwide, the unit is in /run/booted-system/sw/lib/systemd/system/qbittorrent-nox@.service
+or if it is installed to a specific user it can be found in /etc/profiles/per-user/(username here)/lib/systemd/system/qbittorrent-nox@.service
+From what I understand, units should be placed either in /usr/lib/systemd/system/(not present on NixOS) or in /etc/systemd/system/
 
-diff --git a/pkgs/development/python-modules/mwparserfromhell/default.nix b/pkgs/development/python-modules/mwparserfromhell/default.nix
-index ea4019b2afeb..453ff24ef7bf 100644
---- a/pkgs/development/python-modules/mwparserfromhell/default.nix
-+++ b/pkgs/development/python-modules/mwparserfromhell/default.nix
-@@ -2,26 +2,38 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
--, pytest-runner
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "mwparserfromhell";
-   version = "0.6.4";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-kr7JUorjTScok8yvK1J9+FwxT/KM+7MFY0BGewldg0w=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+  '';
-+
-   nativeCheckInputs = [
-     pytestCheckHook
--    pytest-runner
-+  ];
-+
-+  pythonImportsCheck = [
-+    "mwparserfromhell"
-   ];
- 
-   meta = with lib; {
-     description = "MWParserFromHell is a parser for MediaWiki wikicode";
--    homepage = "https://mwparserfromhell.readthedocs.io/en/latest/";
-+    homepage = "https://mwparserfromhell.readthedocs.io/";
-+    changelog = "https://github.com/earwig/mwparserfromhell/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ melling ];
-   };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install qbittorrent-nox, systemwide or to a specific user
+2. Try to start or enable qbittorrent-nox@(your username).service
+3. See the unit can't be found
+
+### Expected behavior
+The unit would be in the correct place and could be enabled/started
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@5aaee9 (sorry if you're not the right person)
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.553.e7603eba51f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(my username): `""`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236736
