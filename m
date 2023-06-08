@@ -1,40 +1,39 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 2.1.11 -> 2.1.12
-Date: Thu, 08 Jun 2023 11:43:46 +0000
-Message-ID: <236637.patch.765f190c18ce@nixpkgs.nixlore.dev>
-In-Reply-To: <236637@nixpkgs.nixlore.dev>
-References: <236637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.8.0 -> 3.8.1
+Date: Thu, 08 Jun 2023 11:44:21 +0000
+Message-ID: <236638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236637/commits/765f190c18ce5fc962de967771fdc6408b7f3765
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236638
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 900c093e27418bc97b50e085154bc0100bcdff23)
----
- pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
+Release note: https://www.postfix.org/announcements/postfix-3.8.1.html
 
-diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-index 9a46e3d66b78..77ea4bb84b4b 100644
---- a/pkgs/os-specific/linux/zfs/stable.nix
-+++ b/pkgs/os-specific/linux/zfs/stable.nix
-@@ -12,12 +12,12 @@ callPackage ./generic.nix args {
-   # check the release notes for compatible kernels
-   kernelCompatible =
-     if stdenv'.isx86_64
--    then kernel.kernelOlder "6.3"
-+    then kernel.kernelOlder "6.4"
-     else kernel.kernelOlder "6.2";
--  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
-+  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_3;
- 
-   # this package should point to the latest release.
--  version = "2.1.11";
-+  version = "2.1.12";
- 
--  sha256 = "tJLwyqUj1l5F0WKZDeMGrEFa8fc/axKqm31xtN51a5M=";
-+  sha256 = "eYUR5d4gpTrlFu6j1uL83DWL9uPGgAUDRdSEb73V5i4=";
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236638
+base-commit: 62c789ff6f4d03e2f395042a1def8c1454734d9e
