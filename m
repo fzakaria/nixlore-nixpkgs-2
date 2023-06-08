@@ -1,51 +1,42 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 2.7.3 -> 2.7.4
-Date: Thu, 08 Jun 2023 07:56:00 +0000
-Message-ID: <236605.patch.ba1d14e0cd94@nixpkgs.nixlore.dev>
-In-Reply-To: <236605@nixpkgs.nixlore.dev>
-References: <236605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: add attr to fhsenv
+Date: Thu, 08 Jun 2023 07:59:14 +0000
+Message-ID: <236606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236605/commits/ba1d14e0cd945dfd2ee3586ee8aeb35823128c63
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236606
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 2cd4eb044dc6..39a8b1f7e294 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    sha256 = "sha256-vUidpBiCxHzCwveOrLfNpwVePQZMgX+K8qpVR0h58p0=";
-+    sha256 = "sha256-9S30m4iA5qrcXFWk3QiDSuhHebhWYOpVfKSE6mz0mig=";
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-+thdFvd4cxvWxi+j4awBqfQ6jq6puFYbwoWsIsbMIZI=";
-+  vendorHash = "sha256-Ec2v9BehSvbx3phA1JrZnsZ4BObFTTOs2Ee+5pKsAGs=";
- 
-   # Set target as ./cmd per cli-local
-   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227
-@@ -59,6 +59,6 @@ buildGoModule rec {
-     downloadPage = "https://github.com/argoproj/argo-cd";
-     homepage = "https://argo-cd.readthedocs.io/en/stable/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ shahrukh330 bryanasdev000 ];
-+    maintainers = with maintainers; [ shahrukh330 bryanasdev000 qjoly ];
-   };
- }
+Fixes(ish) https://github.com/NixOS/nixpkgs/issues/236561 https://github.com/Jovian-Experiments/Jovian-NixOS/issues/94
+
+But we need to fundamentally reconsider what we're doing here, somehow.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236606
+base-commit: d77f9d908eab8dfe8f7a2447384eb4752cf1e4e1
