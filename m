@@ -1,64 +1,47 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.85.1 -> 1.85.2
-Date: Thu, 08 Jun 2023 15:20:16 +0000
-Message-ID: <236684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.85.1 -> 1.85.2
+Date: Thu, 08 Jun 2023 15:20:17 +0000
+Message-ID: <236684.patch.35cc0f9e71d9@nixpkgs.nixlore.dev>
+In-Reply-To: <236684@nixpkgs.nixlore.dev>
+References: <236684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236684/commits/35cc0f9e71d92e7d2ecdff33da58f608f6da406d
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/matrix-org/synapse/releases/tag/v1.85.2
 Signed-off-by: Sumner Evans <me@sumnerevans.com>
-
-###### Things done
-
-Running on my server and it's working fine.
-
------
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  8 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-
------
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236684
-base-commit: 83e3797d0d7bf27780027b2af8344f71e96ba23c
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index d5c7acb39244..74d27cb29521 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,20 +12,20 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.85.1";
++  version = "1.85.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-I/InjuTJOwYXw98qW7zT+fTnyLUo96xsVkFGSL+x+5k=";
++    hash = "sha256-pFafBsisBPfpDnFYWcimUuBgfFVPZzLna3yHeqIBAAE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-KE56crjZDM1cJnVS7MvObIQ7NvH7+fUm1Mlb6HcT9+U=";
++    hash = "sha256-dnno+5Ma0YNYpmj3oZ5UG22uAanKwVT67BwQW+mHoFc=";
+   };
+ 
+   postPatch = ''
