@@ -1,53 +1,42 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installer: Split `mkdir` mode into `chmod` command for clarity
-Date: Thu, 08 Jun 2023 22:10:17 +0000
-Message-ID: <236745.patch.e602b5ad6d55@nixpkgs.nixlore.dev>
-In-Reply-To: <236745@nixpkgs.nixlore.dev>
-References: <236745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotestwaf: 0.4.0 -> 0.4.3
+Date: Thu, 08 Jun 2023 22:10:35 +0000
+Message-ID: <236746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236745/commits/e602b5ad6d5545b3693f7c897fb51763db95029a
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236746
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As recommended by ShellCheck
-<https://github.com/koalaman/shellcheck/wiki/SC2174>.
----
- nixos/modules/installer/cd-dvd/channel.nix     | 6 ++++--
- nixos/modules/installer/tools/nixos-install.sh | 3 ++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/wallarm/gotestwaf/compare/refs/tags/v0.4.0...v0.4.3
 
-diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
-index 8426ba8fac00..eec0f0e9ead0 100644
---- a/nixos/modules/installer/cd-dvd/channel.nix
-+++ b/nixos/modules/installer/cd-dvd/channel.nix
-@@ -55,9 +55,11 @@ in
-         ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/per-user/root/channels \
-           -i ${channelSources} --quiet --option build-use-substitutes false \
-           ${optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
--        mkdir -m 0700 -p /root/.nix-defexpr
-+        mkdir -p /root/.nix-defexpr
-+        chmod 0700 /root/.nix-defexpr
-         ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
--        mkdir -m 0755 -p /var/lib/nixos
-+        mkdir -p /var/lib/nixos
-+        chmod 0755 /var/lib/nixos
-         touch /var/lib/nixos/did-channel-init
-       fi
-     '';
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 20fec525e70b..1118cf2fdd4e 100755
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -185,7 +185,8 @@ nix-env --store "$mountPoint" "${extraBuildFlags[@]}" \
-         -p "$mountPoint"/nix/var/nix/profiles/system --set "$system" "${verbosity[@]}"
- 
- # Mark the target as a NixOS installation, otherwise switch-to-configuration will chicken out.
--mkdir -m 0755 -p "$mountPoint/etc"
-+mkdir -p "$mountPoint/etc"
-+chmod 0755 "$mountPoint/etc"
- touch "$mountPoint/etc/NIXOS"
- 
- # Switch to the new system configuration.  This will install Grub with
+Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.4.3
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236746
+base-commit: 8a7d5c039cacc83bd1926aaabc04d541e04a1460
