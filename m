@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] past-time: migrate to python3.pkgs.buildPythonApplication
-Date: Thu, 08 Jun 2023 16:47:30 +0000
-Message-ID: <236537.merged.1686242850@nixpkgs.nixlore.dev>
-In-Reply-To: <236537@nixpkgs.nixlore.dev>
-References: <236537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox2netshot: init at 0.1.12
+Date: Thu, 08 Jun 2023 16:47:48 +0000
+Message-ID: <236116.rc1223312038@nixpkgs.nixlore.dev>
+In-Reply-To: <236116.patch.9b9b6c291b44@nixpkgs.nixlore.dev>
+References: <236116@nixpkgs.nixlore.dev> <236116.patch.9b9b6c291b44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236537
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#discussion_r1223312038
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ae5941ed81b2f82f81a478e4f6b323e3b2fcbd7.
+> diff --git a/pkgs/tools/admin/netbox2netshot/default.nix b/pkgs/tools/admin/netbox2netshot/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "netbox2netshot";
+> +  version = "0.1.12";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "scaleway";
+> +    repo = pname;
+
+```suggestion
+    repo = "netbox2netshot";
+```
