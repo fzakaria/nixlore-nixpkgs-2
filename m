@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.django-leaflet: init at 0.29.0
-Date: Thu, 08 Jun 2023 06:39:17 +0000
-Message-ID: <236107.rc1222524217@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 06:39:40 +0000
+Message-ID: <236107.rc1222524502@nixpkgs.nixlore.dev>
 In-Reply-To: <236107.patch.7d5ddf8b1d12@nixpkgs.nixlore.dev>
 References: <236107@nixpkgs.nixlore.dev> <236107.patch.7d5ddf8b1d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236107#discussion_r1222524217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236107#discussion_r1222524502
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/django-leaflet/default.nix b/pkgs/development/python-modules/django-leaflet/default.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "django-leaflet";
 > +  version = "0.29.0";
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
 > +    sha256 = "sha256-L23Ixxh/0i5itvK3tC7thpIPgb7DEqplSYHr5byOCGY=";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [
 
 ```suggestion
-    hash = "sha256-L23Ixxh/0i5itvK3tC7thpIPgb7DEqplSYHr5byOCGY=";
+  propagatedBuildInputs = [
 ```
