@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages: fixes for OCaml 5.0
-Date: Thu, 08 Jun 2023 11:45:48 +0000
-Message-ID: <235547.c1582433663@nixpkgs.nixlore.dev>
-In-Reply-To: <235547@nixpkgs.nixlore.dev>
-References: <235547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitRepo: 2.32 -> 2.34.1
+Date: Thu, 08 Jun 2023 12:16:16 +0000
+Message-ID: <235289.merged.1686226576@nixpkgs.nixlore.dev>
+In-Reply-To: <235289@nixpkgs.nixlore.dev>
+References: <235289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235547#issuecomment-1582433663
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235289
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236639
+Merged into master as 6f3bf8725040062be344e0fd3363987d2000d66a.
