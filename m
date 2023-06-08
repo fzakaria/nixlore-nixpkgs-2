@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2023.03.24 -> 2023.05.30
-Date: Thu, 08 Jun 2023 09:15:03 +0000
-Message-ID: <236548.merged.1686215703@nixpkgs.nixlore.dev>
-In-Reply-To: <236548@nixpkgs.nixlore.dev>
-References: <236548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.31.1 -> 1.31.2
+Date: Thu, 08 Jun 2023 09:16:10 +0000
+Message-ID: <236554.r1469391195@nixpkgs.nixlore.dev>
+In-Reply-To: <236554@nixpkgs.nixlore.dev>
+References: <236554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236554#pullrequestreview-1469391195
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe54a993ca10e4132a4594285a5857ff1e0f7a28.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
