@@ -1,34 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.1 -> 1.85.2
-Date: Thu, 08 Jun 2023 18:14:52 +0000
-Message-ID: <236684.c1583122381@nixpkgs.nixlore.dev>
-In-Reply-To: <236684@nixpkgs.nixlore.dev>
-References: <236684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ndjson: adjust inputs
+Date: Thu, 08 Jun 2023 18:16:03 +0000
+Message-ID: <236710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236684#issuecomment-1583122381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to the following commit, which was introduced in 1.85.1. So already broken on master and all release branches. Seems to be racy. https://github.com/matrix-org/synapse/issues/15671
-```
-a701c089fa2a345243985a765506a52b50e50963 is the first bad commit
-commit a701c089fa2a345243985a765506a52b50e50963
-Author: Erik Johnston <erik@matrix.org>
-Date:   Wed Jun 7 10:50:32 2023 +0100
+###### Description of changes
 
-    Fix schema delta error in 1.85 (#15738)
-    
-    There appears to be a race where you can end up with entries in
-    `event_push_summary` with both a `NULL` and `main` thread ID.
-    
-    Fixes #15736
-    
-    Introduced in #15597
+###### Things done
 
- changelog.d/15738.bugfix                                          | 1 +
- .../schema/main/delta/77/05thread_notifications_backfill.sql      | 8 ++++++++
- 2 files changed, 9 insertions(+)
- create mode 100644 changelog.d/15738.bugfix
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236710
+base-commit: 17d63282b27555fada48909a471c8b000e1c8f01
