@@ -1,8 +1,8 @@
 From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rubyPackages: add standard
-Date: Thu, 08 Jun 2023 11:15:39 +0000
-Message-ID: <215167.closed.1686222939@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 11:16:46 +0000
+Message-ID: <215167.reopened.1686223006@nixpkgs.nixlore.dev>
 In-Reply-To: <215167@nixpkgs.nixlore.dev>
 References: <215167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
