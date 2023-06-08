@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nixosTests.systemd-initrd-luks-fido2: mount the host Nix store
-Date: Thu, 08 Jun 2023 16:21:05 +0000
-Message-ID: <236692.patch.0faee850d1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] nixosTests.systemd-initrd-swraid: mount the host Nix store
+Date: Thu, 08 Jun 2023 16:21:06 +0000
+Message-ID: <236692.patch.82eefc3478f3@nixpkgs.nixlore.dev>
 In-Reply-To: <236692@nixpkgs.nixlore.dev>
 References: <236692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236692/commits/0faee850d1eb0ecf927faf3953b10b7b88f5cb37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236692/commits/82eefc3478f3c39c79704b659f03ead6ea7fa521
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Same rationale as caf6f41e2e1.
 
-(cherry picked from commit de7f3cb2fa53380da6ef3da5c74e5b6a25e3e3c9)
+(cherry picked from commit db811f12eb5393c4a1113139713d4a4937209c22)
 ---
- nixos/tests/systemd-initrd-luks-fido2.nix | 2 ++
+ nixos/tests/systemd-initrd-swraid.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
-index e80d95f79c7e..32c79b731d80 100644
---- a/nixos/tests/systemd-initrd-luks-fido2.nix
-+++ b/nixos/tests/systemd-initrd-luks-fido2.nix
+diff --git a/nixos/tests/systemd-initrd-swraid.nix b/nixos/tests/systemd-initrd-swraid.nix
+index d201ba99a204..0d5a1c6354d0 100644
+--- a/nixos/tests/systemd-initrd-swraid.nix
++++ b/nixos/tests/systemd-initrd-swraid.nix
 @@ -6,6 +6,8 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
      virtualisation = {
-       emptyDiskImages = [ 512 ];
+       emptyDiskImages = [ 512 512 ];
        useBootLoader = true;
-+      # Booting off the encrypted disk requires having a Nix store available for the init script
++      # Booting off the RAID requires an available init script
 +      mountHostNixStore = true;
        useEFIBoot = true;
-       qemu.package = lib.mkForce (pkgs.qemu_test.override { canokeySupport = true; });
-       qemu.options = [ "-device canokey,file=/tmp/canokey-file" ];
+     };
+     boot.loader.systemd-boot.enable = true;
