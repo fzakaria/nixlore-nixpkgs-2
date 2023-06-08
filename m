@@ -1,138 +1,39 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/boot: Quote variable dereferences and template strings
-Date: Thu, 08 Jun 2023 23:09:39 +0000
-Message-ID: <236758.patch.c0ea8b635da7@nixpkgs.nixlore.dev>
-In-Reply-To: <236758@nixpkgs.nixlore.dev>
-References: <236758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aw-client: 0.5.11 -> 0.5.12, add gitUpdater
+Date: Thu, 08 Jun 2023 23:21:13 +0000
+Message-ID: <236759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236758/commits/c0ea8b635da78d193555c2ecd53caa9f4ad3075c
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236759
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except for those which are explicitly word split.
+###### Description of changes
+Simple version bump + add update script.
 
-As recommended by ShellCheck <https://www.shellcheck.net/wiki/SC2046>.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/stage-1-init.sh | 34 +++++++++++------------
- nixos/modules/system/boot/stage-2-init.sh |  2 +-
- 2 files changed, 18 insertions(+), 18 deletions(-)
-
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index cdebffc3beef..900d86d11c15 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -12,14 +12,14 @@ info() {
- 
- export LD_LIBRARY_PATH=@extraUtils@/lib
- export PATH=@extraUtils@/bin
--ln -s @extraUtils@/bin /bin
-+ln -s "@extraUtils@/bin" /bin
- # hardcoded in util-linux's mount helper search path `/run/wrappers/bin:/run/current-system/sw/bin:/sbin`
--ln -s @extraUtils@/bin /sbin
-+ln -s "@extraUtils@/bin" /sbin
- 
- # Copy the secrets to their needed location
- if [ -d "@extraUtils@/secrets" ]; then
-     for secret in $(cd "@extraUtils@/secrets"; find . -type f); do
--        mkdir -p $(dirname "/$secret")
-+        mkdir -p "$(dirname "/$secret")"
-         ln -s "@extraUtils@/secrets/$secret" "$secret"
-     done
- fi
-@@ -146,7 +146,7 @@ specialMount() {
-   chmod 0755 "$mountPoint"
-   mount -n -t "$fsType" -o "$options" "$device" "$mountPoint"
- }
--source @earlyMountScript@
-+source "@earlyMountScript@"
- 
- # Copy initrd secrets from /.initrd-secrets to their actual destinations
- if [ -d "/.initrd-secrets" ]; then
-@@ -155,7 +155,7 @@ if [ -d "/.initrd-secrets" ]; then
-     # under /.initrd-secrets/
-     #
-     for secret in $(cd "/.initrd-secrets"; find . -type f); do
--        mkdir -p $(dirname "/$secret")
-+        mkdir -p "$(dirname "/$secret")"
-         cp "/.initrd-secrets/$secret" "$secret"
-     done
- fi
-@@ -253,10 +253,10 @@ done
- @setHostId@
- 
- # Load the required kernel modules.
--echo @extraUtils@/bin/modprobe > /proc/sys/kernel/modprobe
-+echo "@extraUtils@/bin/modprobe" > /proc/sys/kernel/modprobe
- for i in @kernelModules@; do
-     info "loading module $(basename $i)..."
--    modprobe $i
-+    modprobe "$i"
- done
- 
- 
-@@ -268,9 +268,9 @@ ln -sfn /proc/self/fd/0 /dev/stdin
- ln -sfn /proc/self/fd/1 /dev/stdout
- ln -sfn /proc/self/fd/2 /dev/stderr
- mkdir -p /etc/systemd
--ln -sfn @linkUnits@ /etc/systemd/network
-+ln -sfn "@linkUnits@" /etc/systemd/network
- mkdir -p /etc/udev
--ln -sfn @udevRules@ /etc/udev/rules.d
-+ln -sfn "@udevRules@" /etc/udev/rules.d
- mkdir -p /dev/.mdadm
- systemd-udevd --daemon
- udevadm trigger --action=add
-@@ -526,7 +526,7 @@ fi
- # Try to find and mount the root device.
- mkdir -p $targetRoot
- 
--exec 3< @fsInfo@
-+exec 3< "@fsInfo@"
- 
- while read -u 3 mountPoint; do
-     read -u 3 device
-@@ -619,7 +619,7 @@ udevadm control --exit
- 
- # Reset the logging file descriptors.
- # Do this just before pkill, which will kill the tee process.
--exec 1>&$logOutFd 2>&$logErrFd
-+exec 1>&"$logOutFd" 2>&"$logErrFd"
- eval "exec $logOutFd>&- $logErrFd>&-"
- 
- # Kill any remaining processes, just to be sure we're not taking any
-@@ -656,13 +656,13 @@ if [ ! -e "$targetRoot/$stage2Init" ]; then
-     fi
- fi
- 
--mkdir -p $targetRoot/proc $targetRoot/sys $targetRoot/dev $targetRoot/run
--chmod 0755 $targetRoot/proc $targetRoot/sys $targetRoot/dev $targetRoot/run
-+mkdir -p "$targetRoot/proc" "$targetRoot/sys" "$targetRoot/dev" "$targetRoot/run"
-+chmod 0755 "$targetRoot/proc" "$targetRoot/sys" "$targetRoot/dev" "$targetRoot/run"
- 
--mount --move /proc $targetRoot/proc
--mount --move /sys $targetRoot/sys
--mount --move /dev $targetRoot/dev
--mount --move /run $targetRoot/run
-+mount --move /proc "$targetRoot/proc"
-+mount --move /sys "$targetRoot/sys"
-+mount --move /dev "$targetRoot/dev"
-+mount --move /run "$targetRoot/run"
- 
- exec env -i $(type -P switch_root) "$targetRoot" "$stage2Init"
- 
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index a89e3d817637..61770cc80bf0 100755
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -137,7 +137,7 @@ ln -sfn "$systemConfig" /run/booted-system
- # especially no need to start systemd
- if [ "${IN_NIXOS_SYSTEMD_STAGE1:-}" != true ]; then
-     # Reset the logging file descriptors.
--    exec 1>&$logOutFd 2>&$logErrFd
-+    exec 1>&"$logOutFd" 2>&"$logErrFd"
-     exec {logOutFd}>&- {logErrFd}>&-
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/236759
+base-commit: a164b42bb3ba65f43253a06193fc22d301c6d012
