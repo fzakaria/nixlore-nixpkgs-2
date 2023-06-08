@@ -1,40 +1,72 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Samuel Tam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minecraft-server: add cfg.serverIcon
-Date: Thu, 08 Jun 2023 16:25:43 +0000
-Message-ID: <236693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minecraft-server: add cfg.serverIcon
+Date: Thu, 08 Jun 2023 16:25:44 +0000
+Message-ID: <236693.patch.1ddfba97739e@nixpkgs.nixlore.dev>
+In-Reply-To: <236693@nixpkgs.nixlore.dev>
+References: <236693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236693/commits/1ddfba97739e81935cb61b9689c169a9a246fa1d
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add an option to specify `server-icon.png`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236693
-base-commit: c4146925c7d2d6878905fc76920b8f905bc54c5a
+ .../services/games/minecraft-server.nix       | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+index 77f92ab97db7..1bcd4adc3b2f 100644
+--- a/nixos/modules/services/games/minecraft-server.nix
++++ b/nixos/modules/services/games/minecraft-server.nix
+@@ -67,8 +67,9 @@ in {
+         description = lib.mdDoc ''
+           Whether to use a declarative Minecraft server configuration.
+           Only if set to `true`, the options
+-          {option}`services.minecraft-server.whitelist` and
+-          {option}`services.minecraft-server.serverProperties` will be
++          {option}`services.minecraft-server.whitelist`,
++          {option}`services.minecraft-server.serverProperties` and
++          {option}`services.minecraft-server.serverIcon` will be
+           applied.
+         '';
+       };
+@@ -150,6 +151,18 @@ in {
+         '';
+       };
+ 
++      serverIcon = mkOption {
++        type = with types; path // {
++          description = "path of a .png file";
++          check = x: path.check x && (strMatching ".*\\.png").check (toString x);
++        };
++        default = null;
++        description = lib.mdDoc ''
++          Server icon that shows up in the Multiplayer list. Must be a 64x64 PNG file.
++          Only has an effect when {option}`services.minecraft-server.declarative` is `true`.
++        '';
++      };
++
+       package = mkOption {
+         type = types.package;
+         default = pkgs.minecraft-server;
+@@ -242,12 +255,18 @@ in {
+           # Was declarative before, no need to back up anything
+           ln -sf ${whitelistFile} whitelist.json
+           cp -f ${serverPropertiesFile} server.properties
++      '' + lib.optionalString (cfg.serverIcon != null) ''
++          ln -sf ${cfg.serverIcon} server-icon.png
++      '' + ''
+ 
+         else
+ 
+           # Declarative for the first time, backup stateful files
+           ln -sb --suffix=.stateful ${whitelistFile} whitelist.json
+           cp -b --suffix=.stateful ${serverPropertiesFile} server.properties
++      '' + lib.optionalString (cfg.serverIcon != null) ''
++          ln -sb --suffix=.stateful ${cfg.serverIcon} server-icon.png
++      '' + ''
+ 
+           # server.properties must have write permissions, because every time
+           # the server starts it first parses the file and then regenerates it..
