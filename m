@@ -1,40 +1,105 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server: 1.19.4 -> 1.20
-Date: Thu, 08 Jun 2023 16:28:06 +0000
-Message-ID: <236694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server: 1.19.4 -> 1.20
+Date: Thu, 08 Jun 2023 16:28:07 +0000
+Message-ID: <236694.patch.c9e39860d8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <236694@nixpkgs.nixlore.dev>
+References: <236694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236694/commits/c9e39860d8c5a16a963d0343099e2b6d5ede81a1
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Ran `nix-shell maintainers/scripts/update.nix --argstr package minecraft-server`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236694
-base-commit: a384c9b01daffc4cab9ed1fce4f8c603739c77a6
+ pkgs/games/minecraft-servers/versions.json | 26 +++++++++++++---------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
+index 34f1ccbc4a50..8c751bf70074 100644
+--- a/pkgs/games/minecraft-servers/versions.json
++++ b/pkgs/games/minecraft-servers/versions.json
+@@ -1,4 +1,10 @@
+ {
++  "1.20": {
++    "url": "https://piston-data.mojang.com/v1/objects/15c777e2cfe0556eef19aab534b186c0c6f277e1/server.jar",
++    "sha1": "15c777e2cfe0556eef19aab534b186c0c6f277e1",
++    "version": "1.20",
++    "javaVersion": 17
++  },
+   "1.19": {
+     "url": "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar",
+     "sha1": "8f3112a1049751cc472ec13e397eade5336ca7ae",
+@@ -6,61 +12,61 @@
+     "javaVersion": 17
+   },
+   "1.18": {
+-    "url": "https://launcher.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
+     "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
+     "version": "1.18.2",
+     "javaVersion": 17
+   },
+   "1.17": {
+-    "url": "https://launcher.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
+     "sha1": "a16d67e5807f57fc4e550299cf20226194497dc2",
+     "version": "1.17.1",
+     "javaVersion": 16
+   },
+   "1.16": {
+-    "url": "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
+     "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
+     "version": "1.16.5",
+     "javaVersion": 8
+   },
+   "1.15": {
+-    "url": "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
+     "sha1": "bb2b6b1aefcd70dfd1892149ac3a215f6c636b07",
+     "version": "1.15.2",
+     "javaVersion": 8
+   },
+   "1.14": {
+-    "url": "https://launcher.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
+     "sha1": "3dc3d84a581f14691199cf6831b71ed1296a9fdf",
+     "version": "1.14.4",
+     "javaVersion": 8
+   },
+   "1.13": {
+-    "url": "https://launcher.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
+     "sha1": "3737db93722a9e39eeada7c27e7aca28b144ffa7",
+     "version": "1.13.2",
+     "javaVersion": 8
+   },
+   "1.12": {
+-    "url": "https://launcher.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
+     "sha1": "886945bfb2b978778c3a0288fd7fab09d315b25f",
+     "version": "1.12.2",
+     "javaVersion": 8
+   },
+   "1.11": {
+-    "url": "https://launcher.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
+     "sha1": "f00c294a1576e03fddcac777c3cf4c7d404c4ba4",
+     "version": "1.11.2",
+     "javaVersion": 8
+   },
+   "1.10": {
+-    "url": "https://launcher.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
+     "sha1": "3d501b23df53c548254f5e3f66492d178a48db63",
+     "version": "1.10.2",
+     "javaVersion": 8
+   },
+   "1.9": {
+-    "url": "https://launcher.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
++    "url": "https://piston-data.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
+     "sha1": "edbb7b1758af33d365bf835eb9d13de005b1e274",
+     "version": "1.9.4",
+     "javaVersion": 8
