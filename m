@@ -1,63 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xconq: add darwin support
-Date: Thu, 08 Jun 2023 14:58:04 +0000
-Message-ID: <236677.patch.97a5d1c93afc@nixpkgs.nixlore.dev>
-In-Reply-To: <236677@nixpkgs.nixlore.dev>
-References: <236677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
+Date: Thu, 08 Jun 2023 14:58:54 +0000
+Message-ID: <236675.rc1223172004@nixpkgs.nixlore.dev>
+In-Reply-To: <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
+References: <236675@nixpkgs.nixlore.dev> <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236677/commits/97a5d1c93afc02b2b29e13fd7449855576b5504e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1223172004
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/xconq/default.nix    | 10 ++++++++--
- pkgs/top-level/all-packages.nix |  5 +----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -0,0 +1,66 @@
+> +{ stdenv
+> +, meson
+> +, ninja
+> +, cmake
+> +, pkg-config
+> +, lit
+> +, nixUnstable
 
-diff --git a/pkgs/games/xconq/default.nix b/pkgs/games/xconq/default.nix
-index ee6748676bd3..78a7949d1a91 100644
---- a/pkgs/games/xconq/default.nix
-+++ b/pkgs/games/xconq/default.nix
-@@ -19,7 +19,13 @@ stdenv.mkDerivation rec {
-     "--with-tkconfig=${tk}/lib"
-   ];
- 
--  CXXFLAGS = " --std=c++11 ";
-+  env.CXXFLAGS = toString [
-+    "-std=c++11"
-+    "-DUSE_INTERP_RESULT"
-+    "-Wno-writable-strings"
-+  ];
-+
-+  enableParallelBuilding = true;
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -49,7 +55,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A programmable turn-based strategy game";
-     maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     license = licenses.gpl2;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68f9f4b56ff2..a2b243f3867b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37379,10 +37379,7 @@ with pkgs;
- 
-   xbomb = callPackage ../games/xbomb { };
- 
--  xconq = callPackage ../games/xconq {
--    tcl = tcl-8_5;
--    tk = tk-8_5;
--  };
-+  xconq = callPackage ../games/xconq { };
- 
-   xcowsay = callPackage ../games/xcowsay { };
- 
+I am actually very concerned that using `nixUnstable` will introduce some ABI incompatible updates from upstream. Maybe I should add a new nix package as the upstream of nixd?
