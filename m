@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rrdtool: unpin tcl-8_5
-Date: Thu, 08 Jun 2023 18:54:21 +0000
-Message-ID: <236681.merged.1686250461@nixpkgs.nixlore.dev>
-In-Reply-To: <236681@nixpkgs.nixlore.dev>
-References: <236681@nixpkgs.nixlore.dev>
+Subject: Re: Gnome extensions load error
+Date: Thu, 08 Jun 2023 18:57:26 +0000
+Message-ID: <236608.c1583171493@nixpkgs.nixlore.dev>
+In-Reply-To: <236608@nixpkgs.nixlore.dev>
+References: <236608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236681
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236608#issuecomment-1583171493
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a1e7765172c444c348dde552ab4fa549ef59b27.
+Did you install it with the Nix package or the extension website?
+
+Executing `nix-env -f . -iA gnomeExtensions.unite` and then restarting GNOME Shell worked flawlessly for me, while the website failed it to even get it installed:
+
+```
+Error while installing unite@hardpixel.eu: Failed to execute child process “glib-compile-schemas” (No such file or directory)
+```
+
+We probably need to patch GNOME Shell to be able to find glib-compile-schemas, for the reasons mentioned in #235948.
