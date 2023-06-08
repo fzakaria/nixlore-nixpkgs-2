@@ -1,40 +1,76 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "geri1701" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amdgpu_top: 0.1.8 -> 0.1.9
-Date: Thu, 08 Jun 2023 18:09:58 +0000
-Message-ID: <236707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amdgpu_top: 0.1.8 -> 0.1.9
+Date: Thu, 08 Jun 2023 18:09:59 +0000
+Message-ID: <236707.patch.a754690981b3@nixpkgs.nixlore.dev>
+In-Reply-To: <236707@nixpkgs.nixlore.dev>
+References: <236707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236707/commits/a754690981b3eb0c09460c2bcbf14331db18a352
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Umio-Yasuno/amdgpu_top/releases/tag/v0.1.9
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236707
-base-commit: b940b2455eadfde7b2f5e4ebbace18dda4e6f7ff
+ pkgs/tools/system/amdgpu_top/Cargo.lock  | 11 +++++++----
+ pkgs/tools/system/amdgpu_top/default.nix |  4 ++--
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/system/amdgpu_top/Cargo.lock b/pkgs/tools/system/amdgpu_top/Cargo.lock
+index 296f2e77cf63..3b0788defce7 100644
+--- a/pkgs/tools/system/amdgpu_top/Cargo.lock
++++ b/pkgs/tools/system/amdgpu_top/Cargo.lock
+@@ -38,7 +38,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "amdgpu_top"
+-version = "0.1.8"
++version = "0.1.9"
+ dependencies = [
+  "amdgpu_top_gui",
+  "amdgpu_top_json",
+@@ -896,7 +896,7 @@ checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+ 
+ [[package]]
+ name = "libamdgpu_top"
+-version = "0.1.7"
++version = "0.1.9"
+ dependencies = [
+  "anyhow",
+  "libdrm_amdgpu_sys",
+@@ -910,9 +910,12 @@ checksum = "3304a64d199bb964be99741b7a14d26972741915b3649639149b2479bb46f4b5"
+ 
+ [[package]]
+ name = "libdrm_amdgpu_sys"
+-version = "0.1.2"
++version = "0.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a57f94df94d4505d89064895cd70d0ac0adb70fd9cac7a14bf53f3ce78785c4a"
++checksum = "fbba2720dc87ad23aaa9bbfb7f8cc25a826edfbe0fcfbb99fec1774ad1fb81a0"
++dependencies = [
++ "libc",
++]
+ 
+ [[package]]
+ name = "libloading"
+diff --git a/pkgs/tools/system/amdgpu_top/default.nix b/pkgs/tools/system/amdgpu_top/default.nix
+index 25f2f8d9769c..f6397fa28ce1 100644
+--- a/pkgs/tools/system/amdgpu_top/default.nix
++++ b/pkgs/tools/system/amdgpu_top/default.nix
+@@ -14,13 +14,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "amdgpu_top";
+-  version = "0.1.8";
++  version = "0.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "Umio-Yasuno";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-QsoOqkRtIwkLn7zg4hggGLNzyjdneYYs0XfQMdIEcCM=";
++    hash = "sha256-RR+YK8LyrPz7Pfv8moSOPei+56088lhoz8HxoB6+0B8=";
+   };
+ 
+   cargoLock.lockFile = ./Cargo.lock;
