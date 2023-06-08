@@ -1,32 +1,42 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: fix group used when apache2 is used
-Date: Thu, 08 Jun 2023 01:14:16 +0000
-Message-ID: <236556.patch.bf416ccc0ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <236556@nixpkgs.nixlore.dev>
-References: <236556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-dart: init at 2.1.0
+Date: Thu, 08 Jun 2023 01:15:18 +0000
+Message-ID: <236557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236556/commits/bf416ccc0ee58b30c98d2ef36da5aaea91fbca2a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236557
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3036bb60826c7bc1ca51360a6535c077f95ac72)
----
- nixos/modules/services/web-apps/mediawiki.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-index b912d4e87f18..21c587694c6e 100644
---- a/nixos/modules/services/web-apps/mediawiki.nix
-+++ b/nixos/modules/services/web-apps/mediawiki.nix
-@@ -8,7 +8,7 @@ let
-   cfg = config.services.mediawiki;
-   fpm = config.services.phpfpm.pools.mediawiki;
-   user = "mediawiki";
--  group = if cfg.webserver == "apache" then "apache" else "mediawiki";
-+  group = if cfg.webserver == "apache" then config.services.httpd.group else "mediawiki";
- 
-   cacheDir = "/var/cache/mediawiki";
-   stateDir = "/var/lib/mediawiki";
+This package is for generating dart code from protobuf.
+
+This package is now required to build `dart-sass`: https://github.com/NixOS/nixpkgs/pull/236572
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236557
+base-commit: 5715d6b452b97d12c6f9077321d202a0cb50b8fc
