@@ -1,17 +1,15 @@
-From: "psentee" <psentee@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
-Date: Thu, 08 Jun 2023 11:48:25 +0000
-Message-ID: <236494.c1582437086@nixpkgs.nixlore.dev>
-In-Reply-To: <236494@nixpkgs.nixlore.dev>
-References: <236494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] nixos/smokeping: fix smokeping symbolic links
+Date: Thu, 08 Jun 2023 12:01:27 +0000
+Message-ID: <236287.merged.1686225687@nixpkgs.nixlore.dev>
+In-Reply-To: <236287@nixpkgs.nixlore.dev>
+References: <236287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#issuecomment-1582437086
-X-GitHub-Login: psentee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236287
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like `doCheck = !(stdenv.isDarwin && stdenv.isAarch64)` should suffice.
-
-Pushed that change, fingers crossed
+Merged into release-23.05 as a0ebfbdae04544b7353e69ea286b97733091331a.
