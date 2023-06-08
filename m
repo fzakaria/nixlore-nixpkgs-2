@@ -1,39 +1,36 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/syncoid: enable N:N dataset mappings
-Date: Thu, 08 Jun 2023 19:43:44 +0000
-Message-ID: <236729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/sanoid: add utilities useful to syncoid
+Date: Thu, 08 Jun 2023 19:43:45 +0000
+Message-ID: <236729.patch.920191e0f40b@nixpkgs.nixlore.dev>
+In-Reply-To: <236729@nixpkgs.nixlore.dev>
+References: <236729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729/commits/920191e0f40b562fe572f13cb30c3cef7f50477e
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Same as https://github.com/NixOS/nixpkgs/pull/147559 but rebased onto `master` instead of `release-23.05`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236729
-base-commit: 36573016ae64e674da62cef3911a537e761844d0
+ nixos/modules/services/backup/sanoid.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+index ff033e0e2a94..95c97b64f1cb 100644
+--- a/nixos/modules/services/backup/sanoid.nix
++++ b/nixos/modules/services/backup/sanoid.nix
+@@ -292,6 +292,13 @@ in
+     };
+ 
+     environment.etc."sanoid/sanoid.conf".text = configFile;
++
++    # Put those packages in the global environment
++    # so that syncoid can find them when targeting this host through ssh.
++    environment.systemPackages = with pkgs; [
++      lzop
++      mbuffer
++    ];
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ lopsided98 ];
