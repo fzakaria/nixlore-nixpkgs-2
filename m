@@ -1,17 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv provides no security boundary for bottles
-Date: Thu, 08 Jun 2023 11:12:09 +0000
-Message-ID: <236590.c1582389492@nixpkgs.nixlore.dev>
-In-Reply-To: <236590@nixpkgs.nixlore.dev>
-References: <236590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: patch new glxtest/vaapitest binaries
+Date: Thu, 08 Jun 2023 11:17:03 +0000
+Message-ID: <236625.merged.1686223023@nixpkgs.nixlore.dev>
+In-Reply-To: <236625@nixpkgs.nixlore.dev>
+References: <236625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236590#issuecomment-1582389492
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236625
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, so I thought a simple workaround is expose some interfaces so that the user can override the bwrap args. It's less convenient than the protal but at least works.
-
-A better approch may be implementing something similiar to https://github.com/nixpak/nixpak.
+Merged into master as b74a338b70c53011149d3c0e198b61fe43344d07.
