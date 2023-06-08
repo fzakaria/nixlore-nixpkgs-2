@@ -1,40 +1,37 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups: 2.4.3 -> 2.4.5
-Date: Thu, 08 Jun 2023 11:11:17 +0000
-Message-ID: <236626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: 2.4.3 -> 2.4.5
+Date: Thu, 08 Jun 2023 11:11:18 +0000
+Message-ID: <236626.patch.1ff6509383f4@nixpkgs.nixlore.dev>
+In-Reply-To: <236626@nixpkgs.nixlore.dev>
+References: <236626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236626/commits/1ff6509383f4c74976b1d78702a1c8190aa5669a
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/OpenPrinting/cups/compare/None...v2.4.4
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236626
-base-commit: 98ca6d6baf7e4796d76422a2b48cd543deb29bfd
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 44e46355d0bf..7c809f0c964c 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -23,11 +23,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cups";
+-  version = "2.4.3";
++  version = "2.4.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+-    sha256 = "sha256-nd65jyDpyfSvEhwrEFPnQgt5vWdw8a3tKGYwPSdSb28=";
++    sha256 = "sha256-mkBN5V90UlsKaFHfDP3r+hIVrsDnwve+a5sJtpFvsAA=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
