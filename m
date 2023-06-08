@@ -1,63 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.4.0 -> 2.5.0
-Date: Thu, 08 Jun 2023 20:37:11 +0000
-Message-ID: <236723.c1583302783@nixpkgs.nixlore.dev>
-In-Reply-To: <236723@nixpkgs.nixlore.dev>
-References: <236723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mwparserfromhell: remove pytest-runner
+Date: Thu, 08 Jun 2023 20:38:37 +0000
+Message-ID: <236735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236723#issuecomment-1583302783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236735
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- add changelog to meta
 
-  2 packages marked as broken and skipped:
+###### Description of changes
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
+###### Things done
 
-  40 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- deltachat-cursed
-- deltachat-cursed.dist
-- dinghy (python310Packages.dinghy)
-- dinghy.dist (python310Packages.dinghy.dist)
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.rainbird
-- komikku
-- ntfy
-- ntfy.dist
-- octoprint
-- octoprint.dist
-- opsdroid
-- opsdroid.dist
-- python310Packages.emoji
-- python310Packages.emoji.dist
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.locationsharinglib
-- python310Packages.locationsharinglib.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python311Packages.dinghy
-- python311Packages.dinghy.dist
-- python311Packages.emoji
-- python311Packages.emoji.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.locationsharinglib
-- python311Packages.locationsharinglib.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- terraform-compliance
-- terraform-compliance.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236735
+base-commit: cc4e1f69ed9c4cce1abc6a9ef0a91b71c4a52004
