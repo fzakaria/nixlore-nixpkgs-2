@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools-llvm: init at 11.1.0-973.0.1
-Date: Thu, 08 Jun 2023 17:23:57 +0000
-Message-ID: <234859.merged.1686245037@nixpkgs.nixlore.dev>
-In-Reply-To: <234859@nixpkgs.nixlore.dev>
-References: <234859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] .NET Global Tools
+Date: Thu, 08 Jun 2023 19:42:19 +0000
+Message-ID: <235041.c1583230234@nixpkgs.nixlore.dev>
+In-Reply-To: <235041@nixpkgs.nixlore.dev>
+References: <235041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234859
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235041#issuecomment-1583230234
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 782dbaf30ff7dd3cfdf703859f6382fc34f7c311.
+> To me, it looks kind of similar to pythonPackages.* or jetbrains.* . All this tools are dependent on a particular technology (dotnet-sdk), and can be distinguished by this property.
+
+Note that unlike the mentioned tech, you may need particular major .net sdk version (e. g. 7 or 8), or multiple together. I'm not entirely sure how it all should be wired up
