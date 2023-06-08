@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "twoolie" <twoolie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-maat: init at 1.0.3
-Date: Wed, 07 Jun 2023 14:15:19 +0000
-Message-ID: <208350.r1467795681@nixpkgs.nixlore.dev>
-In-Reply-To: <208350@nixpkgs.nixlore.dev>
-References: <208350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinfocenter requires aha to display firmware security info
+Date: Thu, 08 Jun 2023 01:17:27 +0000
+Message-ID: <208452.c1581745223@nixpkgs.nixlore.dev>
+In-Reply-To: <208452@nixpkgs.nixlore.dev>
+References: <208452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208350#pullrequestreview-1467795681
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208452#issuecomment-1581745223
+X-GitHub-Login: twoolie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Shawn8901 yep, #212921 carries the fix
