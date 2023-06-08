@@ -1,29 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netbox2netshot: init at 0.1.12
-Date: Thu, 08 Jun 2023 16:47:48 +0000
-Message-ID: <236116.rc1223312038@nixpkgs.nixlore.dev>
-In-Reply-To: <236116.patch.9b9b6c291b44@nixpkgs.nixlore.dev>
-References: <236116@nixpkgs.nixlore.dev> <236116.patch.9b9b6c291b44@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 16:47:59 +0000
+Message-ID: <236116.r1470394881@nixpkgs.nixlore.dev>
+In-Reply-To: <236116@nixpkgs.nixlore.dev>
+References: <236116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#discussion_r1223312038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236116#pullrequestreview-1470394881
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/netbox2netshot/default.nix b/pkgs/tools/admin/netbox2netshot/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "netbox2netshot";
-> +  version = "0.1.12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "scaleway";
-> +    repo = pname;
+Changes requested.
 
-```suggestion
-    repo = "netbox2netshot";
-```
+One small nit and it's good to go.
