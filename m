@@ -1,19 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskellPackages.hledger*: refactors
-Date: Thu, 08 Jun 2023 17:59:21 +0000
-Message-ID: <236682.r1470494897@nixpkgs.nixlore.dev>
-In-Reply-To: <236682@nixpkgs.nixlore.dev>
-References: <236682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.19.4 -> 1.20
+Date: Thu, 08 Jun 2023 18:01:34 +0000
+Message-ID: <236694.merged.1686247294@nixpkgs.nixlore.dev>
+In-Reply-To: <236694@nixpkgs.nixlore.dev>
+References: <236694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236682#pullrequestreview-1470494897
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236694
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Excellent work. I left 3 non-blocking comments. Feel free to ignore them.
-
-Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
+Merged into master as b940b2455eadfde7b2f5e4ebbace18dda4e6f7ff.
