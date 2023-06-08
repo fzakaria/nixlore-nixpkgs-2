@@ -1,25 +1,21 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Thu, 08 Jun 2023 02:20:04 +0000
-Message-ID: <236295.rc1222371531@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.rc1220789114@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.rc1220789114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 102.10.1 -> 102.11.2
+Date: Thu, 08 Jun 2023 02:27:59 +0000
+Message-ID: <236532.c1581795463@nixpkgs.nixlore.dev>
+In-Reply-To: <236532@nixpkgs.nixlore.dev>
+References: <236532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1222371531
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236532#issuecomment-1581795463
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -47,10 +69,6 @@ in
->            description = lib.mdDoc "Port where lemmy should listen for incoming requests.";
->          };
->  
-> -        options.federation = {
-> -          enabled = mkEnableOption (lib.mdDoc "activitypub federation");
-> -        };
-> -
+Result of `nixpkgs-review pr 236532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also maybe I should put the `remove option removed upstream` commit in a separate PR that won't get backported?
+  3 packages built:
+
+- thunderbird-unwrapped (thunderbirdPackages.thunderbird ,thunderbirdPackages.thunderbird-102)
+- thunderbird-unwrapped.debug (thunderbirdPackages.thunderbird-102.debug ,thunderbirdPackages.thunderbird.debug)
+- thunderbird-unwrapped.symbols (thunderbirdPackages.thunderbird-102.symbols ,thunderbirdPackages.thunderbird.symbols)
