@@ -1,47 +1,39 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unscii: 1.1 -> 2.1
-Date: Thu, 08 Jun 2023 19:43:12 +0000
-Message-ID: <236728.patch.6e1dfa189ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <236728@nixpkgs.nixlore.dev>
-References: <236728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/syncoid: enable N:N dataset mappings
+Date: Thu, 08 Jun 2023 19:43:44 +0000
+Message-ID: <236729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236728/commits/6e1dfa189ff72cd3f0b146eb25ccb2a0d8f4c809
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old domain appears to be parked, update URLs to new domain that is also
-linked from GitHub.
----
- pkgs/data/fonts/unscii/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
+Same as https://github.com/NixOS/nixpkgs/pull/147559 but rebased onto `master` instead of `release-23.05`.
 
-diff --git a/pkgs/data/fonts/unscii/default.nix b/pkgs/data/fonts/unscii/default.nix
-index 5b4d2cb740fa..1b723cd313da 100644
---- a/pkgs/data/fonts/unscii/default.nix
-+++ b/pkgs/data/fonts/unscii/default.nix
-@@ -9,11 +9,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unscii";
--  version = "1.1";
-+  version = "2.1";
- 
-   src = fetchurl {
--    url = "http://pelulamu.net/${pname}/${pname}-${version}-src.tar.gz";
--    sha256 = "0qcxcnqz2nlwfzlrn115kkp3n8dd7593h762vxs6vfqm13i39lq1";
-+    url = "http://viznut.fi/${pname}/${pname}-${version}-src.tar.gz";
-+    sha256 = "0msvqrq7x36p76a2n5bzkadh95z954ayqa08wxd017g4jpa1a4jd";
-   };
- 
-   nativeBuildInputs =
-@@ -66,6 +66,6 @@ stdenv.mkDerivation rec {
-     # version. The reduced version is public domain.
-     license = "http://unifoundry.com/LICENSE.txt";
-     maintainers = [ lib.maintainers.raskin ];
--    homepage = "http://pelulamu.net/unscii/";
-+    homepage = "http://viznut.fi/unscii/";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236729
+base-commit: 36573016ae64e674da62cef3911a537e761844d0
