@@ -1,41 +1,40 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskellPackages.hledger-web_1_30: use matching dependency versions
-Date: Thu, 08 Jun 2023 15:16:57 +0000
-Message-ID: <236682.patch.29407075d952@nixpkgs.nixlore.dev>
-In-Reply-To: <236682@nixpkgs.nixlore.dev>
-References: <236682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] semantic-release: init at 21.0.5
+Date: Thu, 08 Jun 2023 15:19:34 +0000
+Message-ID: <236683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236682/commits/29407075d95242045428bb1656212663075204f6
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hledger-ui is left out for the moment since it is trickier to get to work.
----
- pkgs/development/haskell-modules/configuration-nix.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 5c737a8d2711..9624b28e1159 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -250,11 +250,17 @@ self: super: builtins.intersectAttrs super {
-         (doDistribute (super.hledger_1_30_1.override {
-           hledger-lib = self.hledger-lib_1_30;
-         }));
-+      hledger-web_1_30 = installHledgerManPages (hledgerWebTestFix
-+        (doDistribute (super.hledger-web_1_30.override {
-+          hledger = self.hledger_1_30_1;
-+          hledger-lib = self.hledger-lib_1_30;
-+        })));
-     }
-   ) hledger
-     hledger-web
-     hledger-ui
-     hledger_1_30_1
-+    hledger-web_1_30
-     ;
- 
-   cufft = overrideCabal (drv: {
+Introduces a new package called [semantic-release](https://github.com/semantic-release/semantic-release).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236683
+base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
