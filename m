@@ -1,25 +1,19 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: aw-watcher-utilization
-Date: Thu, 08 Jun 2023 22:15:58 +0000
-Message-ID: <236750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotestwaf: 0.4.0 -> 0.4.3
+Date: Thu, 08 Jun 2023 22:19:10 +0000
+Message-ID: <236746.c1583462977@nixpkgs.nixlore.dev>
+In-Reply-To: <236746@nixpkgs.nixlore.dev>
+References: <236746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236750
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236746#issuecomment-1583462977
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 236746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-An [ActivityWatch](https://github.com/ActivityWatch/activitywatch) watcher that monitors CPU, RAM, disk, network, and sensor usage. It is basically a [psutil](https://github.com/giampaolo/psutil) wrapper for [ActivityWatch](https://github.com/ActivityWatch/activitywatch). I have only left out some information that was too detailed.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://github.com/Alwinator/aw-watcher-utilization
-* source URL: https://github.com/Alwinator/aw-watcher-utilization
-* license: mpl2
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/236750
+- gotestwaf
