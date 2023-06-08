@@ -1,21 +1,23 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Isomorph70" <Isomorph70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: foomatic-db-engine missing database
-Date: Thu, 08 Jun 2023 18:03:43 +0000
-Message-ID: <236450.c1583108426@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 18:55:20 +0000
+Message-ID: <236450.c1583169206@nixpkgs.nixlore.dev>
 In-Reply-To: <236450@nixpkgs.nixlore.dev>
 References: <236450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236450#issuecomment-1583108426
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236450#issuecomment-1583169206
+X-GitHub-Login: Isomorph70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the _Xerox Phaser 6125_ the printer that you need a ppd file for?
+Yes, I am aware this is a hard case. But I did use it under Linux some years ago. 
 
-The XML file you found is also present in the `foomatic-db` package, but sadly it does not yield any ppd files.
+Someone figured out that you could use the drivers from Fuji_Xerox-DocuPrint_C525_A_AP-1.0-1.i386.tar,
+but the filters in this file is 32bit, so they don't work on 64bit architecture. 
 
-Although I don't understand the syntax of these XML files, from reading https://openprinting.org/printer/Xerox/Xerox-Phaser_6125 it appears this printer cannot be used with Linux ("Paperweight").
+So I was wondering if I could use foomatic-ppd-to-xml on the ppd from this archive, and then use the xml to generate a new ppd file that hopefully use some modern filters. 
 
-Sometimes, you might have a chance by using a ppd file of a "nearby" printer, e.g. Phaser 6120 or 6130.  Those printer do have ppd files, contained in the `foomatic-db-ppds` package.
+I am also new to NixOs, and I have found that working on hard problems force you to dig deep, and then you usually end up
+leaning a lot.
