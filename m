@@ -1,36 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.220 -> 1.221
-Date: Thu, 08 Jun 2023 08:44:11 +0000
-Message-ID: <236614.patch.393f67fe88f5@nixpkgs.nixlore.dev>
-In-Reply-To: <236614@nixpkgs.nixlore.dev>
-References: <236614@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSEnv provides no security boundary for bottles
+Date: Thu, 08 Jun 2023 08:45:44 +0000
+Message-ID: <236590.c1582157336@nixpkgs.nixlore.dev>
+In-Reply-To: <236590@nixpkgs.nixlore.dev>
+References: <236590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236614/commits/393f67fe88f5e3f7765868b3ed7a5703d178207d
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236590#issuecomment-1582157336
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+buildFHSEnv provides absolutely no sandboxing guarantees. It's designed to be as transparent as possible; a compatibility layer.
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index 223fa567d1d0..1a75c2ff0af0 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.220";
-+  version = "1.221";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "sha256-cDpHYuWe3tAh7QSfeYEV4XsUBccdTs3b+0xYYrPKmR4=";
-+    sha256 = "XaNAF5+TM1F0qyX/PEwRoiEvO8qmPuMWs+mkWSaHNGg=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+Having sandboxing capabilities could be a nice extra but it's not the intended function of buildFHSEnv. In fact, NixOS itself provides very little (if any) real sandboxing capabilities to begin with.
+
+I don't know how firejail works but the FHSEnv script does not elevate any privileges; it can only access what's already there. If some sandboxing tool was to limit i.e. the filesystem view via a userns and runs the FHSEnv inside that, the FHSEnv should only be able to access that limited view of the filesystem too, not anything more.
+
+What happens when you try to run a FHSEnv in a firejail? Are you able to access paths you shouldn't be?
