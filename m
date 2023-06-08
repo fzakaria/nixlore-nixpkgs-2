@@ -1,46 +1,34 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixosTests.systemd-initrd-networkd-ssh: bootDevice -> rootDevice
-Date: Thu, 08 Jun 2023 16:21:11 +0000
-Message-ID: <236692.patch.1e56068711e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/tests/lvm2/systemd-stage-1: mount the host Nix store
+Date: Thu, 08 Jun 2023 16:21:12 +0000
+Message-ID: <236692.patch.e2526c8d7ada@nixpkgs.nixlore.dev>
 In-Reply-To: <236692@nixpkgs.nixlore.dev>
 References: <236692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236692/commits/1e56068711e406084c554716e4d38cd8999c363a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236692/commits/e2526c8d7ada10d64b63a1910e5fff1880dc68e9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed deprecation fixup during the bootDisk PR.
+Same rationale as in caf6f41e2e1.
 
-(cherry picked from commit 59891e405d1e6ac03d41d0ccc711fe6c0da7d192)
+(cherry picked from commit ff3936e14b727d3a29d1a3212d6919055ac61804)
 ---
- nixos/tests/systemd-initrd-networkd-ssh.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/lvm2/systemd-stage-1.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
-index 526aa16efdd7..46dbdf537393 100644
---- a/nixos/tests/systemd-initrd-networkd-ssh.nix
-+++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
-@@ -16,9 +16,9 @@ import ./make-test-python.nix ({ lib, ... }: {
-       };
- 
-       specialisation.encrypted-root.configuration = {
--        virtualisation.bootDevice = "/dev/mapper/root";
-+        virtualisation.rootDevice = "/dev/mapper/root";
-         boot.initrd.luks.devices = lib.mkVMOverride {
--          root.device = "/dev/vdc";
-+          root.device = "/dev/vdb";
-         };
-         boot.initrd.systemd.enable = true;
-         boot.initrd.network = {
-@@ -63,7 +63,7 @@ import ./make-test-python.nix ({ lib, ... }: {
- 
-     server.wait_for_unit("multi-user.target")
-     server.succeed(
--        "echo somepass | cryptsetup luksFormat --type=luks2 /dev/vdc",
-+        "echo somepass | cryptsetup luksFormat --type=luks2 /dev/vdb",
-         "bootctl set-default nixos-generation-1-specialisation-encrypted-root.conf",
-         "sync",
-     )
+diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
+index b711cd22d7f4..b581f2b23507 100644
+--- a/nixos/tests/lvm2/systemd-stage-1.nix
++++ b/nixos/tests/lvm2/systemd-stage-1.nix
+@@ -65,6 +65,8 @@ in import ../make-test-python.nix ({ pkgs, ... }: {
+       emptyDiskImages = [ 8192 8192 ];
+       useBootLoader = true;
+       useEFIBoot = true;
++      # To boot off the LVM disk, we need to have a init script which comes from the Nix store.
++      mountHostNixStore = true;
+     };
+     boot.loader.systemd-boot.enable = true;
+     boot.loader.efi.canTouchEfiVariables = true;
