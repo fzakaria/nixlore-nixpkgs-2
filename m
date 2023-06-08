@@ -1,46 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.py-multicodec: remove pytest-runner
-Date: Thu, 08 Jun 2023 18:09:23 +0000
-Message-ID: <236704.c1583115069@nixpkgs.nixlore.dev>
-In-Reply-To: <236704@nixpkgs.nixlore.dev>
-References: <236704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdgpu_top: 0.1.8 -> 0.1.9
+Date: Thu, 08 Jun 2023 18:09:58 +0000
+Message-ID: <236707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236704#issuecomment-1583115069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236707
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  28 packages built:
+https://github.com/Umio-Yasuno/amdgpu_top/releases/tag/v0.1.9
 
-- python310Packages.cairo-lang
-- python310Packages.cairo-lang.dist
-- python310Packages.ipfshttpclient
-- python310Packages.ipfshttpclient.dist
-- python310Packages.py-cid
-- python310Packages.py-cid.dist
-- python310Packages.py-multiaddr
-- python310Packages.py-multiaddr.dist
-- python310Packages.py-multicodec
-- python310Packages.py-multicodec.dist
-- python310Packages.pytest-cid
-- python310Packages.pytest-cid.dist
-- python310Packages.web3
-- python310Packages.web3.dist
-- python311Packages.cairo-lang
-- python311Packages.cairo-lang.dist
-- python311Packages.ipfshttpclient
-- python311Packages.ipfshttpclient.dist
-- python311Packages.py-cid
-- python311Packages.py-cid.dist
-- python311Packages.py-multiaddr
-- python311Packages.py-multiaddr.dist
-- python311Packages.py-multicodec
-- python311Packages.py-multicodec.dist
-- python311Packages.pytest-cid
-- python311Packages.pytest-cid.dist
-- python311Packages.web3
-- python311Packages.web3.dist
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236707
+base-commit: b940b2455eadfde7b2f5e4ebbace18dda4e6f7ff
