@@ -1,40 +1,58 @@
-From: "Marigold-infrabot" <Marigold-infrabot@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ligo: 0.66.0 -> 0.67.1
-Date: Thu, 08 Jun 2023 14:01:34 +0000
-Message-ID: <236659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.seqes: init at 0.2
+Date: Thu, 08 Jun 2023 14:01:35 +0000
+Message-ID: <236659.patch.f737b4d32c82@nixpkgs.nixlore.dev>
+In-Reply-To: <236659@nixpkgs.nixlore.dev>
+References: <236659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236659/commits/f737b4d32c82f13db2eac9093958cb4214660563
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes 
-
-Update ligo version to latest one 
-
-###### Things done 
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236659
-base-commit: 205ee073b053fc4d87d5adf2ebd44ebbef7bca4d
+ .../ocaml-modules/seqes/default.nix           | 19 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/seqes/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/seqes/default.nix b/pkgs/development/ocaml-modules/seqes/default.nix
+new file mode 100644
+index 000000000000..04bed64ac649
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/seqes/default.nix
+@@ -0,0 +1,19 @@
++{ lib, fetchurl, buildDunePackage, qcheck, qcheck-alcotest, alcotest }:
++
++buildDunePackage rec {
++  pname = "seqes";
++  version = "0.2";
++  src = fetchurl {
++    url = "https://gitlab.com/nomadic-labs/seqes/-/archive/${version}/seqes-${version}.tar.gz";
++    sha256 = "sha256-IxLA0jaIPdX9Zn/GL8UHDJYjA1UBW6leGbZmp64YMjI=";
++  };
++
++  checkInputs = [ qcheck qcheck-alcotest alcotest ];
++
++  meta = with lib; {
++    description = "Variations of the Seq module with monads folded into the type";
++    homepage = "https://gitlab.com/nomadic-labs/seqes";
++    license = licenses.lgpl2; # Same as OCaml
++    maintainers = [ maintainers.ulrikstrid ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d8c4a51505fc..e3ca1f79c57b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1513,6 +1513,8 @@ let
+ 
+     seq = callPackage ../development/ocaml-modules/seq { };
+ 
++    seqes = callPackage ../development/ocaml-modules/seqes { };
++
+     sha = callPackage ../development/ocaml-modules/sha { };
+ 
+     shared-memory-ring = callPackage ../development/ocaml-modules/shared-memory-ring { };
