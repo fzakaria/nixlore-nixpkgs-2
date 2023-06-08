@@ -1,26 +1,22 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: remove opencv to improve build time
-Date: Wed, 07 Jun 2023 22:13:53 +0000
-Message-ID: <235481.rc1222236743@nixpkgs.nixlore.dev>
-In-Reply-To: <235481.patch.42abe23c1354@nixpkgs.nixlore.dev>
-References: <235481@nixpkgs.nixlore.dev> <235481.patch.42abe23c1354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.6.1 -> 2.7.0; python3Packages.cacheyou: init at 23.3
+Date: Thu, 08 Jun 2023 00:41:01 +0000
+Message-ID: <235163.c1581706283@nixpkgs.nixlore.dev>
+In-Reply-To: <235163@nixpkgs.nixlore.dev>
+References: <235163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235481#discussion_r1222236743
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235163#issuecomment-1581706283
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-> @@ -11,6 +11,7 @@
->  , orc
->  , gstreamer
->  , gobject-introspection
-> +, enableOpencv ? false
+Result of `nixpkgs-review pr 235163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This might be a bit too nitpicky, but could you rename this to `opencvSupport` and move it down around where `microdnsSupport` is?
+  4 packages built:
 
-Most of the plugin-based switches use `<plugin>Support` rather than `enable<Plugin>`
-
-Otherwise this looks good for me, thank you!
+- pdm
+- pdm.dist
+- python310Packages.cacheyou
+- python310Packages.cacheyou.dist
