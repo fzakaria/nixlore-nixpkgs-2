@@ -1,40 +1,46 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcluster: 0.12.3 -> 0.15.1
-Date: Thu, 08 Jun 2023 14:08:37 +0000
-Message-ID: <236662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcluster: 0.12.3 -> 0.15.1
+Date: Thu, 08 Jun 2023 14:08:38 +0000
+Message-ID: <236662.patch.bdb76dc8c72f@nixpkgs.nixlore.dev>
+In-Reply-To: <236662@nixpkgs.nixlore.dev>
+References: <236662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236662/commits/bdb76dc8c72f13b50418933cc666e8d1d39476de
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Full changelog : https://github.com/loft-sh/vcluster/compare/v0.12.3...v0.15.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236662
-base-commit: 05fa952d15d816d16503ee27b2d9ef201c48b058
+ pkgs/applications/networking/cluster/vcluster/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/vcluster/default.nix b/pkgs/applications/networking/cluster/vcluster/default.nix
+index 84edb644afde..a53bf2cadc36 100644
+--- a/pkgs/applications/networking/cluster/vcluster/default.nix
++++ b/pkgs/applications/networking/cluster/vcluster/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "vcluster";
+-  version = "0.12.3";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7yyOpF/eIeJinTe0sHPWLLBUbKYDhphmW8qkOdYOdXM=";
++    sha256 = "sha256-RsaEeWK8jEDolHH0FNFKGrvRDPreAu2/rkXqqYIxH1s=";
+   };
+ 
+   vendorSha256 = null;
+@@ -40,6 +40,6 @@ buildGoModule rec {
+     downloadPage = "https://github.com/loft-sh/vcluster";
+     homepage = "https://www.vcluster.com/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ peterromfeldhk berryp ];
++    maintainers = with maintainers; [ peterromfeldhk berryp qjoly ];
+   };
+ }
