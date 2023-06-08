@@ -1,25 +1,42 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable/master. CA cert error
-Date: Thu, 08 Jun 2023 02:24:35 +0000
-Message-ID: <236561.c1581793486@nixpkgs.nixlore.dev>
-In-Reply-To: <236561@nixpkgs.nixlore.dev>
-References: <236561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erg: init at 0.6.13
+Date: Thu, 08 Jun 2023 03:03:49 +0000
+Message-ID: <236563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236561#issuecomment-1581793486
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236563
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same after `nix flake update` today -- my metadata:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.5, NixOS, 23.11 (Tapir), 23.11.20230606.4729ffa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.0`
- - nixpkgs: `/nix/store/ain1lgmwvhc90yhw1rki6c7xhb0jp2hj-source`
- ```
-Anecdotally I get `error: Peer certificate cannot be authenticated with given CA certificates` on my previous generation where Steam works and current where it doesn't work, but `dirname: /home/username/.local/share/Steam/ubuntu12_32/steam-runtime/lib/x86_64-linux-gnu/libattr.so.1: version 
-'ATTR_1.3' not found (required by dirname)` is only present on a generation where Steam does not work.
+https://github.com/erg-lang/erg
+
+the latest version is 0.6.14, but I'm packaging 0.6.13 since it requires rust 1.70
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236563
+base-commit: 2a77a04971e4d4427aa99041e31fc4b7d016b04b
