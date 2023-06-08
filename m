@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.6.1 -> 2.7.0; python3Packages.cacheyou: init at 23.3
-Date: Thu, 08 Jun 2023 12:23:02 +0000
-Message-ID: <235163.merged.1686226982@nixpkgs.nixlore.dev>
-In-Reply-To: <235163@nixpkgs.nixlore.dev>
-References: <235163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: M4h -> M4i
+Date: Thu, 08 Jun 2023 16:01:41 +0000
+Message-ID: <235282.rc1223259498@nixpkgs.nixlore.dev>
+In-Reply-To: <235282.patch.0fa17e3f9a1a@nixpkgs.nixlore.dev>
+References: <235282@nixpkgs.nixlore.dev> <235282.patch.0fa17e3f9a1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235163
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282#discussion_r1223259498
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a64b73e07d4aa65cfcbda29ecf78eaf9e72e44bd.
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -6,18 +6,18 @@
+>  
+>  stdenv.mkDerivation rec {
+
+I think we should use the `finalAttrs` pattern here.
+
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
