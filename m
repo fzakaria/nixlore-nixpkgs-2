@@ -1,62 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost1{68-74}: drop
-Date: Thu, 08 Jun 2023 13:21:14 +0000
-Message-ID: <236651.patch.648efce549ee@nixpkgs.nixlore.dev>
-In-Reply-To: <236651@nixpkgs.nixlore.dev>
-References: <236651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fclones: 0.31.0 -> 0.31.1
+Date: Thu, 08 Jun 2023 13:22:12 +0000
+Message-ID: <236652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236651/commits/648efce549ee3b00ba9ffcb2c44c3c7197ea46fe
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236652
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix      | 7 +++++++
- pkgs/top-level/all-packages.nix | 7 -------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/pkolaczk/fclones/compare/v0.31.0...v0.31.1
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8b60bff7fab6..f4b9a0acc667 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -155,6 +155,13 @@ mapAliases ({
-   boost159 = throw "boost159 has been deprecated in favor of the latest version"; # Added 2023-01-01
-   boost15x = throw "boost15x has been deprecated in favor of the latest version"; # Added 2023-01-01
-   boost160 = throw "boost160 has been deprecated in favor of the latest version"; # Added 2023-01-01
-+  boost168 = throw "boost168 has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost169 = throw "boost169 has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost16x = throw "boost16x has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost170 = throw "boost170 has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost172 = throw "boost172 has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost173 = throw "boost173 has been deprecated in favor of the latest version"; # Added 2023-06-08
-+  boost174 = throw "boost174 has been deprecated in favor of the latest version"; # Added 2023-06-08
-   botan = throw "botan has been removed because it did not support a supported openssl version"; # added 2021-12-15
-   bpftool = bpftools; # Added 2021-05-03
-   bpytop = throw "bpytop has been deprecated by btop"; # Added 2023-02-16
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 425d36fa3f55..68f9f4b56ff2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19893,12 +19893,6 @@ with pkgs;
-   boolstuff = callPackage ../development/libraries/boolstuff { };
- 
-   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
--    boost168
--    boost169
--    boost170
--    boost172
--    boost173
--    boost174
-     boost175
-     boost177
-     boost178
-@@ -19908,7 +19902,6 @@ with pkgs;
-     boost182
-   ;
- 
--  boost16x = boost169;
-   boost17x = boost179;
-   boost18x = boost182;
-   boost = boost17x;
+Changelog: https://github.com/pkolaczk/fclones/releases/tag/v0.31.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236652
+base-commit: 6701db6fc3a2fc014af5f77e789db74f86acd3bf
