@@ -1,36 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin-unwrapped: patch new glxtest/vaapitest binaries
-Date: Thu, 08 Jun 2023 11:17:45 +0000
-Message-ID: <236628.patch.dca7aab9d459@nixpkgs.nixlore.dev>
-In-Reply-To: <236628@nixpkgs.nixlore.dev>
-References: <236628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muzika: init at unstable-2023-06-07
+Date: Thu, 08 Jun 2023 11:17:47 +0000
+Message-ID: <236629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236628/commits/dca7aab9d4592b4a0d8b7ee6cd86a04b05037e96
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236629
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the probing of graphics hardware will fail and the user will
-be unable to create e.g. WebGL contexts.
+###### Description of changes
 
-(cherry picked from commit e0a901b1e02926788cc92931cc0aedea4036ecad)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 0ad125beb53e..4fdc32acaea0 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -167,7 +167,8 @@ stdenv.mkDerivation {
- 
-       for executable in \
-         firefox firefox-bin plugin-container \
--        updater crashreporter webapprt-stub
-+        updater crashreporter webapprt-stub \
-+        glxtest vaapitest
-       do
-         if [ -e "$out/usr/lib/firefox-bin-${version}/$executable" ]; then
-           patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+GitHub: https://github.com/NixOS/nixpkgs/pull/236629
+base-commit: 220b3a245c665ff65ac1c59483f821e63227916d
