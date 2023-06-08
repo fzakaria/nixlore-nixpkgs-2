@@ -1,47 +1,41 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
-Date: Thu, 08 Jun 2023 16:47:55 +0000
-Message-ID: <236675.c1583018195@nixpkgs.nixlore.dev>
-In-Reply-To: <236675@nixpkgs.nixlore.dev>
-References: <236675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x2x: 1.27 -> unstable-2023-04-30
+Date: Thu, 08 Jun 2023 16:48:34 +0000
+Message-ID: <236697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#issuecomment-1583018195
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236697
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nixd>  0# nixd::sigHandler(int) in nixd
-nixd>  1# 0x00007FFFEF005D30 in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd>  2# __pthread_kill_implementation in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd>  3# __GI_raise in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd>  4# abort in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd>  5# __gnu_cxx::__verbose_terminate_handler() [clone .cold] in /nix/store/n7pvb7gdf1g6dvj7sl92i882qjl4kyx9-gcc-12.3.0-lib/lib/libstdc++.so.6
-nixd>  6# __cxxabiv1::__terminate(void (*)()) in /nix/store/n7pvb7gdf1g6dvj7sl92i882qjl4kyx9-gcc-12.3.0-lib/lib/libstdc++.so.6
-nixd>  7# 0x00007FFFEF288FF5 in /nix/store/n7pvb7gdf1g6dvj7sl92i882qjl4kyx9-gcc-12.3.0-lib/lib/libstdc++.so.6
-nixd>  8# 0x00007FFFEF289247 in /nix/store/n7pvb7gdf1g6dvj7sl92i882qjl4kyx9-gcc-12.3.0-lib/lib/libstdc++.so.6
-nixd>  9# nix::createSymlink(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::optional<long>) [clone .cold] in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixutil.so
-nixd> 10# nix::LocalStore::LocalStore(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixstore.so
-nixd> 11# nix::openFromNonUri(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixstore.so
-nixd> 12# nix::openStore(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&) [clone .cold] in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixstore.so
-nixd> 13# nix::StoreCommand::createStore() in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixcmd.so
-nixd> 14# nix::StoreCommand::getStore() in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixcmd.so
-nixd> 15# nix::EvalCommand::getEvalState() in /nix/store/rbm1pzh07byv9s9fr99c2pqmw743jn9s-nix-2.16.1/lib/libnixcmd.so
-nixd> 16# nixd::Server::evalInstallable(llvm::StringRef, int) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 17# void llvm::detail::UniqueFunctionBase<void>::CallImpl<nixd::Server::updateWorkspaceVersion(llvm::StringRef)::{lambda()#1}>(void*) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 18# nixd::Server::forkWorker(llvm::unique_function<void ()>, std::deque<std::unique_ptr<nixd::Server::Proc, std::default_delete<nixd::Server::Proc> >, std::allocator<std::unique_ptr<nixd::Server::Proc, std::default_delete<nixd::Server::Proc> > > >&) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 19# nixd::Server::updateWorkspaceVersion(llvm::StringRef) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 20# nixd::Server::addDocument(llvm::StringRef, llvm::StringRef, llvm::StringRef) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 21# nixd::Server::onDocumentDidOpen(lspserver::DidOpenTextDocumentParams const&) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 22# void llvm::detail::UniqueFunctionBase<void, llvm::json::Value>::CallImpl<lspserver::HandlerRegistry::addNotification<lspserver::DidOpenTextDocumentParams, nixd::Server>(llvm::StringLiteral, nixd::Server*, void (nixd::Server::*)(lspserver::DidOpenTextDocumentParams const&))::{lambda(llvm::json::Value)#1}>(void*, llvm::json::Value&) in /build/source/build/lib/nixd/libnixd-lsp.so
-nixd> 23# lspserver::LSPServer::onNotify(llvm::StringRef, llvm::json::Value) in /build/source/build/lib/lspserver/libnixd-lspserver.so
-nixd> 24# lspserver::InboundPort::dispatch(llvm::json::Value, lspserver::MessageHandler&) in /build/source/build/lib/lspserver/libnixd-lspserver.so
-nixd> 25# lspserver::InboundPort::loop(lspserver::MessageHandler&) in /build/source/build/lib/lspserver/libnixd-lspserver.so
-nixd> 26# main in nixd
-nixd> 27# __libc_start_call_main in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd> 28# __libc_start_main_alias_2 in /nix/store/flf14c3ibr83jsa070j25hg5gjapydhl-glibc-2.37-8/lib/libc.so.6
-nixd> 29# _start in nixd
-```
-And looks like our regression tests will randomly fail inside nix sandbox, (filesystem access?). (See the stacktrace)
+###### Description of changes
+First nixpkgs bump since this was first packaged in 2010 (13 years ago!!)
+
+I am typing this with the newly built derivation. It includes a more detailed manpage and some other things I haven't looked into.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (**+qemu**)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236697
+base-commit: 6ae5941ed81b2f82f81a478e4f6b323e3b2fcbd7
