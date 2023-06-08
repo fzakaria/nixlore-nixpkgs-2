@@ -1,38 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird-bin-unwrapped: patch future glxtest/vaapitest binaries
-Date: Thu, 08 Jun 2023 11:29:52 +0000
-Message-ID: <236632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-bin-unwrapped: patch future glxtest/vaapitest binaries
+Date: Thu, 08 Jun 2023 11:29:53 +0000
+Message-ID: <236632.patch.125277ff4675@nixpkgs.nixlore.dev>
+In-Reply-To: <236632@nixpkgs.nixlore.dev>
+References: <236632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236632/commits/125277ff467578fe48918a4d0a24b9586693fdf7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as commit e0a901b1e029.  It seems very likely that thunderbird will also need this once it reaches version >= 114 (not for months).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Same as commit e0a901b1e029.  It seems very likely that thunderbird
+will also need this once it reaches version >= 114 (not for months).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236632
-base-commit: 3cf7afb5bc6e5690fdb7ca423ea4d72a8810019c
+ .../networking/mailreaders/thunderbird-bin/default.nix         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index 557f7168c591..6b71de09abee 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -173,7 +173,8 @@ stdenv.mkDerivation {
+ 
+       for executable in \
+         thunderbird thunderbird-bin plugin-container \
+-        updater crashreporter webapprt-stub
++        updater crashreporter webapprt-stub \
++        glxtest vaapitest
+       do
+         if [ -e "$out/usr/lib/thunderbird-bin-${version}/$executable" ]; then
+           patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
