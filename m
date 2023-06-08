@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.0.0 -> 8.0.2
-Date: Thu, 08 Jun 2023 21:11:31 +0000
-Message-ID: <236261.c1583348146@nixpkgs.nixlore.dev>
-In-Reply-To: <236261@nixpkgs.nixlore.dev>
-References: <236261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: fix dynamic loader
+Date: Thu, 08 Jun 2023 22:04:47 +0000
+Message-ID: <236258.c1583450593@nixpkgs.nixlore.dev>
+In-Reply-To: <236258@nixpkgs.nixlore.dev>
+References: <236258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236261#issuecomment-1583348146
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236258#issuecomment-1583450593
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236738
+[Broke eval on darwin](https://hydra.nixos.org/job/nixpkgs/trunk/browserpass.x86_64-darwin), where `autoPatchelfHook` isn't supported. Would be nice if ofborg could distinguish between "skipped because the package isn't available on that platform" and "skipped because the package failed to evaluate on that platform"...
