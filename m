@@ -1,17 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: 6.3 -> 7.0
-Date: Thu, 08 Jun 2023 19:25:49 +0000
-Message-ID: <236705.c1583209168@nixpkgs.nixlore.dev>
-In-Reply-To: <236705@nixpkgs.nixlore.dev>
-References: <236705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohomekit: 2.6.4 -> 2.6.5
+Date: Thu, 08 Jun 2023 19:27:33 +0000
+Message-ID: <236708.c1583210818@nixpkgs.nixlore.dev>
+In-Reply-To: <236708@nixpkgs.nixlore.dev>
+References: <236708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236705#issuecomment-1583209168
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236708#issuecomment-1583210818
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was about to say the same. i don't know of any changes the user would notice using the wrapped packages (as they're virtually the same as before in usage), and unwrapped packages are "new functionality."
+Result of `nixpkgs-review pr 236708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-though, if this isn't acceptable i could update the pr to only backport the other changes :)
+  5 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
