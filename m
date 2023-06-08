@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unxip: init at 2.1
-Date: Wed, 07 Jun 2023 19:51:25 +0000
-Message-ID: <230390.c1581416948@nixpkgs.nixlore.dev>
-In-Reply-To: <230390@nixpkgs.nixlore.dev>
-References: <230390@nixpkgs.nixlore.dev>
+Subject: Re: libadwaita: leaks build date into output
+Date: Thu, 08 Jun 2023 16:01:32 +0000
+Message-ID: <230285.c1582923673@nixpkgs.nixlore.dev>
+In-Reply-To: <230285@nixpkgs.nixlore.dev>
+References: <230285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230390#issuecomment-1581416948
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230285#issuecomment-1582923673
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the rebuild hack (which didn't work, I guess) and targeted `staging`.
+Upstream fix https://gitlab.gnome.org/GNOME/libadwaita/-/merge_requests/881
