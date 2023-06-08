@@ -1,46 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lutris package not updated to 0.5.13
-Date: Thu, 08 Jun 2023 15:01:00 +0000
-Message-ID: <236678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alpine: unpin tcl-8_5
+Date: Thu, 08 Jun 2023 15:05:11 +0000
+Message-ID: <236679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236678
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236679
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Lutris was updated to 0.5.13 here https://github.com/NixOS/nixpkgs/pull/216045. The problem is that Lutris version is still 0.5.12 and with that pr was not updated to version 0.5.13.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Lutris.
-2. Open Lutris and click on the hamburger button and click on About Lutris.
-3. The version that is shown is 0.5.12
+###### Things done
 
-### Expected behavior
-The version to be 0.5.13 and not 0.5.12.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/116447301/54f76410-7969-4915-b061-c6d26bf698b4)
-
-### Notify maintainers
-@Madouura
-@Kranzes
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.5, NixOS, 23.11 (Tapir), 23.11pre492103.4729ffac6fd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236678
+GitHub: https://github.com/NixOS/nixpkgs/pull/236679
+base-commit: c184a80efa7cd66bb98e207e25cc182771c71be6
