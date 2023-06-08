@@ -1,37 +1,33 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] cinnamon.cinnamon-common: unbreak cinnamon-spice-updater
-Date: Thu, 08 Jun 2023 11:50:57 +0000
-Message-ID: <236641.patch.f5a786a4bbb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] cinnamon.cinnamon-common: unbreak cinnamon-settings-users
+Date: Thu, 08 Jun 2023 11:50:58 +0000
+Message-ID: <236641.patch.1e8e84a59fdb@nixpkgs.nixlore.dev>
 In-Reply-To: <236641@nixpkgs.nixlore.dev>
 References: <236641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236641/commits/f5a786a4bbb5933b74013fc944a5e2feff77730a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236641/commits/1e8e84a59fdbdcb6a053066eb04d5596feb266ac
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cinnamon updates failed: No module named 'cinnamon'
+ValueError: Namespace Gtk not available
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 77828a6c105a..d7583606792a 100644
+index d7583606792a..0e33b9887ede 100644
 --- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
 +++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -179,8 +179,12 @@ stdenv.mkDerivation rec {
-       --prefix XDG_DATA_DIRS : "${gnome.caribou}/share"
-     )
+@@ -186,6 +186,9 @@ stdenv.mkDerivation rec {
  
-+    buildPythonPath "$out ${python3.pkgs.xapp}"
-+
-+    # https://github.com/NixOS/nixpkgs/issues/200397
-+    patchPythonScript $out/bin/cinnamon-spice-updater
-+
      # https://github.com/NixOS/nixpkgs/issues/129946
--    buildPythonPath "${python3.pkgs.xapp}"
      patchPythonScript $out/share/cinnamon/cinnamon-desktop-editor/cinnamon-desktop-editor.py
++
++    # Called as `pkexec cinnamon-settings-users.py`.
++    wrapGApp $out/share/cinnamon/cinnamon-settings-users/cinnamon-settings-users.py
    '';
  
+   passthru = {
