@@ -1,38 +1,44 @@
-From: "Marian Hammer" <marian.hammer@meetwise.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: fix build without valgrind
-Date: Thu, 08 Jun 2023 15:40:30 +0000
-Message-ID: <236688.patch.996cc009c64b@nixpkgs.nixlore.dev>
-In-Reply-To: <236688@nixpkgs.nixlore.dev>
-References: <236688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regreet: 0.1.0 -> 0.1.1
+Date: Thu, 08 Jun 2023 15:43:32 +0000
+Message-ID: <236689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236688/commits/996cc009c64bb5039308efc0656e55eb9bafa25b
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236689
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the update to mesa v23.1.1 the build without valgrind was broken.
-This is a result of a change in mesa meson_options.txt which made the
-valgrind support a feature in mesa:
+###### Description of changes
 
-https://gitlab.freedesktop.org/mesa/mesa/-/commit/3f10a89180b5638d2c1870e91e06aeae67925717#0cc1139e3347f573ae1feee5b73dbc8a8a21fcfa_1844_1829
+Update to 0.1.1.
 
-So it must be explicitly turned off as it is now on by default.
+Changelog:
+> - Fixed bug when entering the password by pressing the login button
+> - Show ReGreet on a single monitor when running a multi-monitor setup
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/mesa/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 38afcd174db3..d56b34432d70 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -210,6 +210,8 @@ self = stdenv.mkDerivation {
-     # Rusticl, new OpenCL frontend
-     "-Dgallium-rusticl=true" "-Drust_std=2021"
-     "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
-+  ]  ++ lib.optionals (!withValgrind) [
-+    "-Dvalgrind=disabled"
-   ] ++ lib.optional enablePatentEncumberedCodecs
-     "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
-   ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/236689
+base-commit: 83e3797d0d7bf27780027b2af8344f71e96ba23c
