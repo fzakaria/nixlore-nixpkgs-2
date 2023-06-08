@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-bin: only include Linux-specific dependencies when building on Linux
-Date: Thu, 08 Jun 2023 06:39:07 +0000
-Message-ID: <236535.merged.1686206347@nixpkgs.nixlore.dev>
-In-Reply-To: <236535@nixpkgs.nixlore.dev>
-References: <236535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-leaflet: init at 0.29.0
+Date: Thu, 08 Jun 2023 06:39:17 +0000
+Message-ID: <236107.rc1222524217@nixpkgs.nixlore.dev>
+In-Reply-To: <236107.patch.7d5ddf8b1d12@nixpkgs.nixlore.dev>
+References: <236107@nixpkgs.nixlore.dev> <236107.patch.7d5ddf8b1d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236535
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236107#discussion_r1222524217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 315e7a531352edbf1b17f56f8a021297e0060137.
+> diff --git a/pkgs/development/python-modules/django-leaflet/default.nix b/pkgs/development/python-modules/django-leaflet/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "django-leaflet";
+> +  version = "0.29.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-L23Ixxh/0i5itvK3tC7thpIPgb7DEqplSYHr5byOCGY=";
+
+```suggestion
+    hash = "sha256-L23Ixxh/0i5itvK3tC7thpIPgb7DEqplSYHr5byOCGY=";
+```
