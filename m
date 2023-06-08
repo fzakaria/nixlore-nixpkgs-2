@@ -1,24 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freshrss: Wait after network and database
-Date: Thu, 08 Jun 2023 11:03:16 +0000
-Message-ID: <231447.r1469350585@nixpkgs.nixlore.dev>
-In-Reply-To: <231447@nixpkgs.nixlore.dev>
-References: <231447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frida-tools: init at 12.1.2
+Date: Thu, 08 Jun 2023 11:53:30 +0000
+Message-ID: <231229.rc1222934367@nixpkgs.nixlore.dev>
+In-Reply-To: <231229.rc1220866927@nixpkgs.nixlore.dev>
+References: <231229@nixpkgs.nixlore.dev> <231229.rc1220866927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231447#pullrequestreview-1469350585
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231229#discussion_r1222934367
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers (Python bindings)";
+> +    homepage = "https://www.frida.re";
+> +    license = licenses.wxWindows;
+> +    maintainers = with maintainers; [ s1341 ];
+> +    platforms = [ "x86_64-linux" ];
+> +  };
+> +}
 
-According to [your][1] [replies][2], I have some suggestions to:
-1. put db and network dependencies only on `freshrss-config` and order `freshrss-updater` after `freshrss-config`
-2. fix dependencies of `freshrss-updater`
-
-Could you apply and test these suggestions?
-
-[1]: https://github.com/NixOS/nixpkgs/pull/231447/files#r1222506377
-[2]: https://github.com/NixOS/nixpkgs/pull/231447/files#r1222506619
+I fixed this.
