@@ -1,19 +1,63 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.78.2 -> 1.79.0
-Date: Thu, 08 Jun 2023 20:26:49 +0000
-Message-ID: <236711.r1470707662@nixpkgs.nixlore.dev>
-In-Reply-To: <236711@nixpkgs.nixlore.dev>
-References: <236711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.4.0 -> 2.5.0
+Date: Thu, 08 Jun 2023 20:37:11 +0000
+Message-ID: <236723.c1583302783@nixpkgs.nixlore.dev>
+In-Reply-To: <236723@nixpkgs.nixlore.dev>
+References: <236723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236711#pullrequestreview-1470707662
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236723#issuecomment-1583302783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 236723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM !
+  2 packages marked as broken and skipped:
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+
+  40 packages built:
+
+- deltachat-cursed
+- deltachat-cursed.dist
+- dinghy (python310Packages.dinghy)
+- dinghy.dist (python310Packages.dinghy.dist)
+- home-assistant-component-tests.google
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.rainbird
+- komikku
+- ntfy
+- ntfy.dist
+- octoprint
+- octoprint.dist
+- opsdroid
+- opsdroid.dist
+- python310Packages.emoji
+- python310Packages.emoji.dist
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python310Packages.ical
+- python310Packages.ical.dist
+- python310Packages.locationsharinglib
+- python310Packages.locationsharinglib.dist
+- python310Packages.pyrainbird
+- python310Packages.pyrainbird.dist
+- python310Packages.stanza
+- python310Packages.stanza.dist
+- python311Packages.dinghy
+- python311Packages.dinghy.dist
+- python311Packages.emoji
+- python311Packages.emoji.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+- python311Packages.ical
+- python311Packages.ical.dist
+- python311Packages.locationsharinglib
+- python311Packages.locationsharinglib.dist
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist
+- terraform-compliance
+- terraform-compliance.dist
