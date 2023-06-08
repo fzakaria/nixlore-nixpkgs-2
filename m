@@ -1,25 +1,17 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: aw-watcher-input
-Date: Thu, 08 Jun 2023 20:21:22 +0000
-Message-ID: <236733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: 6.3 -> 7.0
+Date: Thu, 08 Jun 2023 20:21:54 +0000
+Message-ID: <236705.r1470699542@nixpkgs.nixlore.dev>
+In-Reply-To: <236705@nixpkgs.nixlore.dev>
+References: <236705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236733
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236705#pullrequestreview-1470699542
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Track your keypresses and mouse movements with [ActivityWatch](https://activitywatch.net/).
-
-**Metadata**
-
-* homepage URL: https://github.com/ActivityWatch/aw-watcher-input
-* source URL: https://github.com/ActivityWatch/aw-watcher-input
-* license: 
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/236733
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
