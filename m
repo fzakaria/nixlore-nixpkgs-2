@@ -1,90 +1,35 @@
-From: "Max" <max@privatevoid.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/kanidm: test posix user creation and login
-Date: Thu, 08 Jun 2023 22:52:05 +0000
-Message-ID: <236757.patch.7575e488de0a@nixpkgs.nixlore.dev>
-In-Reply-To: <236757@nixpkgs.nixlore.dev>
-References: <236757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.7 -> 2.1.0
+Date: Thu, 08 Jun 2023 22:56:34 +0000
+Message-ID: <236756.c1583560862@nixpkgs.nixlore.dev>
+In-Reply-To: <236756@nixpkgs.nixlore.dev>
+References: <236756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236757/commits/7575e488de0a2610ee19dd0a0015e59224e2ae4c
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236756#issuecomment-1583560862
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kanidm.nix | 44 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 43 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 236756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
-index 7e174590cb5f..673a65174dfe 100644
---- a/nixos/tests/kanidm.nix
-+++ b/nixos/tests/kanidm.nix
-@@ -2,6 +2,10 @@ import ./make-test-python.nix ({ pkgs, ... }:
-   let
-     certs = import ./common/acme/server/snakeoil-certs.nix;
-     serverDomain = certs.domain;
-+
-+    testCredentials = {
-+      password = "Password1_cZPEwpCWvrReripJmAZdmVIZd8HHoHcl";
-+    };
-   in
-   {
-     name = "kanidm";
-@@ -73,17 +77,55 @@ import ./make-test-python.nix ({ pkgs, ... }:
-         with subtest("Test CLI login"):
-             client.succeed("kanidm login -D anonymous")
-             client.succeed("kanidm self whoami | grep anonymous@${serverDomain}")
-+            client.succeed("kanidm logout")
- 
-         with subtest("Recover idm_admin account"):
-             # Must stop the server for account recovery or else kanidmd fails with
-             # "unable to lock kanidm exclusive lock at /var/lib/kanidm/kanidm.db.klock".
-             server.succeed("systemctl stop kanidm")
--            server.succeed("su - kanidm -c 'kanidmd recover-account -c ${serverConfigFile} idm_admin 2>&1 | rg -o \'[A-Za-z0-9]{48}\' '")
-+            idm_admin_password = server.succeed("su - kanidm -c 'kanidmd recover-account -c ${serverConfigFile} idm_admin 2>&1 | rg -o \'[A-Za-z0-9]{48}\' '").strip().removeprefix("'").removesuffix("'")
-             server.succeed("systemctl start kanidm")
- 
-         with subtest("Test unixd connection"):
-             client.wait_for_unit("kanidm-unixd.service")
-             # TODO: client.wait_for_file("/run/kanidm-unixd/sock")
-             client.wait_until_succeeds("kanidm-unix status | grep working!")
-+
-+        with subtest("Test user creation"):
-+            client.wait_for_unit("getty@tty1.service")
-+            client.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
-+            client.wait_until_tty_matches("1", "login: ")
-+            client.send_chars("root\n")
-+            client.send_chars("kanidm login -D idm_admin\n")
-+            client.wait_until_tty_matches("1", "Enter password: ")
-+            client.send_chars(f"{idm_admin_password}\n")
-+            client.wait_until_tty_matches("1", "Login Success for idm_admin")
-+            client.succeed("kanidm person create testuser TestUser")
-+            client.succeed("kanidm person posix set --shell \"$SHELL\" testuser")
-+            client.send_chars("kanidm person posix set-password testuser\n")
-+            client.wait_until_tty_matches("1", "Enter new")
-+            client.send_chars("${testCredentials.password}\n")
-+            client.wait_until_tty_matches("1", "Retype")
-+            client.send_chars("${testCredentials.password}\n")
-+            output = client.succeed("getent passwd testuser")
-+            assert "TestUser" in output
-+            client.succeed("kanidm group create shell")
-+            client.succeed("kanidm group posix set shell")
-+            client.succeed("kanidm group add-members shell testuser")
-+
-+        with subtest("Test user login"):
-+            client.send_key("alt-f2")
-+            client.wait_until_succeeds("[ $(fgconsole) = 2 ]")
-+            client.wait_for_unit("getty@tty2.service")
-+            client.wait_until_succeeds("pgrep -f 'agetty.*tty2'")
-+            client.wait_until_tty_matches("2", "login: ")
-+            client.send_chars("testuser\n")
-+            client.wait_until_tty_matches("2", "login: testuser")
-+            client.wait_until_succeeds("pgrep login")
-+            client.wait_until_tty_matches("2", "Password: ")
-+            client.send_chars("${testCredentials.password}\n")
-+            client.wait_until_succeeds("systemctl is-active user@$(id -u testuser).service")
-+            client.send_chars("touch done\n")
-+            client.wait_for_file("/home/testuser@${serverDomain}/done")
-       '';
-   })
+  17 packages built:
+
+- griffe (python310Packages.griffe)
+- griffe.dist (python310Packages.griffe.dist)
+- netbox
+- pdm
+- pdm.dist
+- python310Packages.cacheyou
+- python310Packages.cacheyou.dist
+- python310Packages.mkdocstrings-python
+- python310Packages.mkdocstrings-python.dist
+- python310Packages.pdm-backend
+- python310Packages.pdm-backend.dist
+- python311Packages.griffe
+- python311Packages.griffe.dist
+- python311Packages.mkdocstrings-python
+- python311Packages.mkdocstrings-python.dist
+- python311Packages.pdm-backend
+- python311Packages.pdm-backend.dist
