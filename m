@@ -1,41 +1,65 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Calvin-L" <Calvin-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 1.2.2 -> 1.2.4
-Date: Thu, 08 Jun 2023 21:28:23 +0000
-Message-ID: <236741.patch.83cd2017b1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <236741@nixpkgs.nixlore.dev>
-References: <236741@nixpkgs.nixlore.dev>
+Subject: Build failure: cairo (dead link to CVE-2020-35492.patch)
+Date: Thu, 08 Jun 2023 21:32:38 +0000
+Message-ID: <236742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236741/commits/83cd2017b1d001bfef8a54ad8296f47bd90bb335
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236742
+X-GitHub-Login: Calvin-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stateful/runme/compare/v1.2.2...v1.2.4
+### Steps To Reproduce
 
-Changelog: https://github.com/stateful/runme/releases/tag/vv1.2.4
+Steps to reproduce the behavior:
+1. `nix-env -i cairo`
+
+(My `nix` is rooted at `/opt/nix` so it cannot use prebuilt binaries.)
+
+### Build log
+
+Relevant excerpt:
+
+```
+building '/opt/nix/store/gb8r2pfzzyczc9im4qaxv91lnfdahj9n-CVE-2020-35492.patch.drv'...
+
+trying https://github.com/freedesktop/cairo/commit/78266cc8c0f7a595cfe8f3b694bfb9bcc3700b38.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     9    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download CVE-2020-35492.patch from any mirror
+error: builder for '/opt/nix/store/gb8r2pfzzyczc9im4qaxv91lnfdahj9n-CVE-2020-35492.patch.drv' failed with exit code 1
+```
+
+### Additional context
+
+The URL of CVE-2020-35492.patch is now dead. See
+https://github.com/NixOS/nixpkgs/blob/8a7d5c039cacc83bd1926aaabc04d541e04a1460/pkgs/development/libraries/cairo/default.nix#L52
+
+```
+$ curl -Lf 'https://github.com/freedesktop/cairo/commit/78266cc8c0f7a595cfe8f3b694bfb9bcc3700b38.patch'
+curl: (22) The requested URL returned error: 404
+```
+
+### Notify maintainers
+
+Added by @EggBaconAndSpam in #131949
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.6.5`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+find: ‘/nix/var/nix/profiles/per-user’: No such file or directory
+```
+
 ---
- pkgs/development/tools/misc/runme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
-index 506648005bd8..5080e0832da4 100644
---- a/pkgs/development/tools/misc/runme/default.nix
-+++ b/pkgs/development/tools/misc/runme/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "1.2.2";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "stateful";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-SVYxFutmDDHEbYLExy0IxqZZZO13gUVPAA0X1ehVXME=";
-+    hash = "sha256-AhGApOUzmdf9TOF0cESrvg8CVT918nzolVHriVNxsaE=";
-   };
- 
-   vendorHash = "sha256-el+gM3GRN5KU4RlSAx02rn+22xj28IZq3erZUzPbUUw=";
+GitHub: https://github.com/NixOS/nixpkgs/issues/236742
