@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc{6..11}: import a patch into nixpkgs
-Date: Thu, 08 Jun 2023 14:54:35 +0000
-Message-ID: <234204.c1582740868@nixpkgs.nixlore.dev>
-In-Reply-To: <234204@nixpkgs.nixlore.dev>
-References: <234204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: rename "enableSystemd" to "withSystemd"
+Date: Thu, 08 Jun 2023 20:30:26 +0000
+Message-ID: <234463.c1583295938@nixpkgs.nixlore.dev>
+In-Reply-To: <234463@nixpkgs.nixlore.dev>
+References: <234463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234204#issuecomment-1582740868
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234463#issuecomment-1583295938
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #236676
+> What about other flags? Just make sure `enable*` arguments are not more common overall and moving in this direction does not cause more disunity.
+
+:+1:
+
+Frankly the situation is a bit of a mess though.  Someday somebody should write the world's shortest RFC, suffer through a ton of bikeshedding, and get people to pick one or the other.
