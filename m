@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixosTests: fix tests that relies on an empty rootfs using a bootloader
-Date: Thu, 08 Jun 2023 16:21:03 +0000
-Message-ID: <234030.c1582982058@nixpkgs.nixlore.dev>
-In-Reply-To: <234030@nixpkgs.nixlore.dev>
-References: <234030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slskd: init module
+Date: Thu, 08 Jun 2023 16:26:43 +0000
+Message-ID: <233648.rc1223291376@nixpkgs.nixlore.dev>
+In-Reply-To: <233648.patch.4240e77d5290@nixpkgs.nixlore.dev>
+References: <233648@nixpkgs.nixlore.dev> <233648.patch.4240e77d5290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234030#issuecomment-1582982058
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233648#discussion_r1223291376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236692
+> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +  settingsFormat = pkgs.formats.yaml {};
+> +in {
+> +  options.services.slskd = with lib; with types; {
+> +    enable = mkEnableOption "enable slskd";
+> +
+> +    rotateLogs = mkEnableOption "enable an unit and timer that will rotate logs in /var/slskd/logs";
+> +
+> +    package = mkPackageOptionMD pkgs slskd;
+
+```suggestion
+    package = mkPackageOptionMD pkgs "slskd";
+```
