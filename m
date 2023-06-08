@@ -1,43 +1,72 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aragorn: 1.2.38 -> 1.2.41
-Date: Thu, 08 Jun 2023 03:28:44 +0000
-Message-ID: <236565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aragorn: 1.2.38 -> 1.2.41
+Date: Thu, 08 Jun 2023 03:28:45 +0000
+Message-ID: <236565.patch.bb317093e867@nixpkgs.nixlore.dev>
+In-Reply-To: <236565@nixpkgs.nixlore.dev>
+References: <236565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236565/commits/bb317093e86714c78a21f57f2480da513544eb8f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://repology.org/project/aragorn
-
 - change the source and homepage
 - change the license
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236565
-base-commit: 58ca986543b591a8269cbce3328293ca8d64480f
+ .../science/biology/aragorn/default.nix       | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/aragorn/default.nix b/pkgs/applications/science/biology/aragorn/default.nix
+index fa0c10b00c20..4d5b3a4d017a 100644
+--- a/pkgs/applications/science/biology/aragorn/default.nix
++++ b/pkgs/applications/science/biology/aragorn/default.nix
+@@ -1,27 +1,39 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, installShellFiles }:
++let
++  man = fetchurl {
++    url = "https://web.archive.org/web/20230608093053if_/http://www.ansikte.se/ARAGORN/Downloads/aragorn.1";
++    hash = "sha256-bjD22dpkQZcGR0TwMxdpaed4VZZO2NUOoAw4o66iyS4=";
++  };
++in
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.38";
++  version = "1.2.41";
+   pname = "aragorn";
+ 
+   src = fetchurl {
+-    url = "http://mbio-serv2.mbioekol.lu.se/ARAGORN/Downloads/${pname}${version}.tgz";
+-    sha256 = "09i1rg716smlbnixfm7q1ml2mfpaa2fpn3hwjg625ysmfwwy712b";
++    url = "http://www.ansikte.se/ARAGORN/Downloads/aragorn${version}.c";
++    hash = "sha256-kqMcxcCwrRbU17AZkZibd18H0oFd8TX+bj6riPXpf0o=";
+   };
+ 
++  dontUnpack = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
+   buildPhase = ''
+-    $CC -O3 -ffast-math -finline-functions -o aragorn aragorn${version}.c
++    $CC -O3 -ffast-math -finline-functions -o aragorn $src
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin && cp aragorn $out/bin
+-    mkdir -p $out/man/1 && cp aragorn.1 $out/man/1
++    installManPage ${man}
+   '';
+ 
+   meta = with lib; {
+     description = "Detects tRNA, mtRNA, and tmRNA genes in nucleotide sequences";
+-    homepage = "http://mbio-serv2.mbioekol.lu.se/ARAGORN/";
+-    license = licenses.gpl2;
++    homepage = "http://www.ansikte.se/ARAGORN/";
++    license = licenses.gpl3Plus;
+     maintainers = [ maintainers.bzizou ];
+     platforms = platforms.unix;
+   };
