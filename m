@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: add attr to fhsenv
-Date: Thu, 08 Jun 2023 07:59:36 +0000
-Message-ID: <236606.merged.1686211176@nixpkgs.nixlore.dev>
-In-Reply-To: <236606@nixpkgs.nixlore.dev>
-References: <236606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] perlPackages.FinanceQuote: 1.55 -> 1.56
+Date: Thu, 08 Jun 2023 08:00:45 +0000
+Message-ID: <236607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236606
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236607
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3406522145584a30e254716da5deb25f7ae1b5a5.
+Bot-based backport to `release-23.05`, triggered by a label in #234913.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236607
+base-commit: 4be69548f0f9d1eab77465116499908caf535836
