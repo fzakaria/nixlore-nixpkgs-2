@@ -1,55 +1,41 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] haskellPackages.hledger_1_30_1: install man and info pages
-Date: Thu, 08 Jun 2023 15:16:56 +0000
-Message-ID: <236682.patch.0516ae1c43ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] haskellPackages.hledger-web_1_30: use matching dependency versions
+Date: Thu, 08 Jun 2023 15:16:57 +0000
+Message-ID: <236682.patch.29407075d952@nixpkgs.nixlore.dev>
 In-Reply-To: <236682@nixpkgs.nixlore.dev>
 References: <236682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236682/commits/0516ae1c43ffcf9a67c6b16dd703b60a1132d80f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236682/commits/29407075d95242045428bb1656212663075204f6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hledger-ui is left out for the moment since it is trickier to get to work.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- pkgs/development/haskell-modules/configuration-nix.nix    | 6 ++++++
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c16fba525c72..aa40f5e0f62e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1047,10 +1047,6 @@ self: super: {
-   # jailbreak tasty < 1.2 until servant-docs > 0.11.3 is on hackage.
-   snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
- 
--  hledger_1_30_1 = doDistribute (super.hledger_1_30_1.override {
--    hledger-lib = self.hledger-lib_1_30;
--  });
--
-   # https://github.com/haskell-hvr/resolv/pull/6
-   resolv_0_1_1_2 = dontCheck super.resolv_0_1_1_2;
- 
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index c42a470bb1ad..5c737a8d2711 100644
+index 5c737a8d2711..9624b28e1159 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -245,10 +245,16 @@ self: super: builtins.intersectAttrs super {
-       hledger = installHledgerManPages super.hledger;
-       hledger-web = installHledgerManPages (hledgerWebTestFix super.hledger-web);
-       hledger-ui = installHledgerManPages super.hledger-ui;
-+
-+      hledger_1_30_1 = installHledgerManPages
-+        (doDistribute (super.hledger_1_30_1.override {
+@@ -250,11 +250,17 @@ self: super: builtins.intersectAttrs super {
+         (doDistribute (super.hledger_1_30_1.override {
+           hledger-lib = self.hledger-lib_1_30;
+         }));
++      hledger-web_1_30 = installHledgerManPages (hledgerWebTestFix
++        (doDistribute (super.hledger-web_1_30.override {
++          hledger = self.hledger_1_30_1;
 +          hledger-lib = self.hledger-lib_1_30;
-+        }));
++        })));
      }
    ) hledger
      hledger-web
      hledger-ui
-+    hledger_1_30_1
+     hledger_1_30_1
++    hledger-web_1_30
      ;
  
    cufft = overrideCabal (drv: {
