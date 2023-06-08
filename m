@@ -1,29 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: change sha256 to hash and don't use pname
-Date: Thu, 08 Jun 2023 10:46:13 +0000
-Message-ID: <236215.rc1222859377@nixpkgs.nixlore.dev>
-In-Reply-To: <236215.rc1221973409@nixpkgs.nixlore.dev>
-References: <236215@nixpkgs.nixlore.dev> <236215.rc1221973409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vte:_0.72.1_=E2=86=92_0.72.2?=
+Date: Thu, 08 Jun 2023 10:50:23 +0000
+Message-ID: <236464.merged.1686221423@nixpkgs.nixlore.dev>
+In-Reply-To: <236464@nixpkgs.nixlore.dev>
+References: <236464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236215#discussion_r1222859377
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236464
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->  buildGoModule rec {
->    pname = "spicetify-cli";
-> -  version = "2.19.0";
-> +  version = "2.20.0";
->  
->    src = fetchFromGitHub {
->      owner = "spicetify";
->      repo = pname;
-
-From him on Matrix:
-
-> People should generally not use `pname` wherever possible especially with `finalAttrs` where `pname` could be different.
+Merged into master as 1a726416c72d4d069864636b229594097f28ec04.
