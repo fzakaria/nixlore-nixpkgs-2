@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/no-x-libs: fix gst_all_1.gst_plugins_good
-Date: Wed, 07 Jun 2023 19:37:43 +0000
-Message-ID: <231185.rc1222074780@nixpkgs.nixlore.dev>
-In-Reply-To: <231185.rc1203125926@nixpkgs.nixlore.dev>
-References: <231185@nixpkgs.nixlore.dev> <231185.rc1203125926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdb2pqr: init at 3.6.1
+Date: Thu, 08 Jun 2023 01:20:53 +0000
+Message-ID: <231095.c1581747591@nixpkgs.nixlore.dev>
+In-Reply-To: <231095@nixpkgs.nixlore.dev>
+References: <231095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231185#discussion_r1222074780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231095#issuecomment-1581747591
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-> @@ -158,14 +158,18 @@ stdenv.mkDerivation rec {
-> [...]
->      "-Drpicamsrc=disabled"
->    ];
->  
->    postPatch = ''
->      patchShebangs \
->        scripts/extract-release-date-from-doap-file.py
-> +  ''
-> +  # gstreamer-gl-* detection is broken due to an upstream meson issue
-
-Just tried again and it seems to work without this now, too.
+@SuperSandro2000 san, I forgot to push and the `pythonImportsCheck` was not added.
+Would you please check again?
