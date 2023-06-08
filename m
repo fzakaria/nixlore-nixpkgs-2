@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernel updates for 2023-06-06
-Date: Thu, 08 Jun 2023 11:13:07 +0000
-Message-ID: <236296.merged.1686222787@nixpkgs.nixlore.dev>
-In-Reply-To: <236296@nixpkgs.nixlore.dev>
-References: <236296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmic,gmic-qt: 3.2.4 -> 3.2.5
+Date: Thu, 08 Jun 2023 11:18:02 +0000
+Message-ID: <236538.c1582398576@nixpkgs.nixlore.dev>
+In-Reply-To: <236538@nixpkgs.nixlore.dev>
+References: <236538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236296
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236538#issuecomment-1582398576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 257f4e2ba00ef82cd33967b3518d2b4fe1294941.
+Result of `nixpkgs-review pr 236538` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gimp-with-plugins
+
+  7 packages built:
+
+- darktable
+- gimpPlugins.gmic
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
