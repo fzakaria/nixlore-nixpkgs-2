@@ -1,34 +1,25 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-bin-unwrapped: patch future glxtest/vaapitest binaries
-Date: Thu, 08 Jun 2023 11:29:53 +0000
-Message-ID: <236632.patch.125277ff4675@nixpkgs.nixlore.dev>
-In-Reply-To: <236632@nixpkgs.nixlore.dev>
-References: <236632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: patch new glxtest/vaapitest binaries
+Date: Thu, 08 Jun 2023 11:29:58 +0000
+Message-ID: <236625.c1582414630@nixpkgs.nixlore.dev>
+In-Reply-To: <236625@nixpkgs.nixlore.dev>
+References: <236625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236632/commits/125277ff467578fe48918a4d0a24b9586693fdf7
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236625#issuecomment-1582414630
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as commit e0a901b1e029.  It seems very likely that thunderbird
-will also need this once it reaches version >= 114 (not for months).
----
- .../networking/mailreaders/thunderbird-bin/default.nix         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-index 557f7168c591..6b71de09abee 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-@@ -173,7 +173,8 @@ stdenv.mkDerivation {
- 
-       for executable in \
-         thunderbird thunderbird-bin plugin-container \
--        updater crashreporter webapprt-stub
-+        updater crashreporter webapprt-stub \
-+        glxtest vaapitest
-       do
-         if [ -e "$out/usr/lib/thunderbird-bin-${version}/$executable" ]; then
-           patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-236625-to-release-22.11 origin/release-22.11
+cd .worktree/backport-236625-to-release-22.11
+git checkout -b backport-236625-to-release-22.11
+ancref=$(git merge-base 290addde28679fbc112e574a9352fe4a9ad5107b e0a901b1e02926788cc92931cc0aedea4036ecad)
+git cherry-pick -x $ancref..e0a901b1e02926788cc92931cc0aedea4036ecad
+```
