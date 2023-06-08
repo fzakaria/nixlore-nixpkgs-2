@@ -1,45 +1,44 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.0.17 -> 0.0.19
-Date: Thu, 08 Jun 2023 06:26:47 +0000
-Message-ID: <236586.patch.1b5b5e451edf@nixpkgs.nixlore.dev>
-In-Reply-To: <236586@nixpkgs.nixlore.dev>
-References: <236586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cli-visualizer: mainProgram added
+Date: Thu, 08 Jun 2023 06:27:37 +0000
+Message-ID: <236587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236586/commits/1b5b5e451edfe6ac1b851ac3f987311e418d2583
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236587
+X-GitHub-Login: WhiteBlackGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/uutils-coreutils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-index 1ac2e3124337..6dd38e6d87be 100644
---- a/pkgs/tools/misc/uutils-coreutils/default.nix
-+++ b/pkgs/tools/misc/uutils-coreutils/default.nix
-@@ -12,19 +12,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uutils-coreutils";
--  version = "0.0.17";
-+  version = "0.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     rev = version;
--    sha256 = "sha256-r4IpmwZaRKzesvq7jAjCvfvZVmfcvwj23zMH3VnlC4I=";
-+    sha256 = "sha256-ysMSO6VaiaL4Sh5F0VbeAQYOo78lhVQjewZ5lwaCLRM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-ZbGLBjjAsdEhWK3/RS+yRI70xqV+5fzg76Y2Lip1m9A=";
-+    hash = "sha256-cBocRWIpG2BQZDPJq4cNNYrFg/MBR3o58fXGHanTn30=";
-   };
- 
-   nativeBuildInputs = [ rustPlatform.cargoSetupHook sphinx ];
+Now
+```
+nix run nixpkgs#cli-visualizer
+```
+works
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236587
+base-commit: 2aef5cd131b49b9e39135a5734fd7e64ce8d8bec
