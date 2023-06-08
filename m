@@ -1,46 +1,52 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-c: 0.9.13 -> 0.9.20
-Date: Thu, 08 Jun 2023 08:08:59 +0000
-Message-ID: <236611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-c: 0.9.13 -> 0.9.20
+Date: Thu, 08 Jun 2023 08:09:00 +0000
+Message-ID: <236611.patch.4bc9b75df61c@nixpkgs.nixlore.dev>
+In-Reply-To: <236611@nixpkgs.nixlore.dev>
+References: <236611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236611/commits/4bc9b75df61c063587399b8c0f3d6bff2e61bec8
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.20
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.19
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.18
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.17
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.16
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.15
-https://github.com/lu-zero/cargo-c/releases/tag/v0.9.14
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236611
-base-commit: f8aa1a896eafead24b8c231184904fc303147a97
+ pkgs/development/tools/rust/cargo-c/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index e478f909a243..a3fb8ea57c67 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+-  version = "0.9.13";
++  version = "0.9.20";
+ 
+   src = fetchCrate {
+     inherit pname;
+     # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.65";
+-    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
++    version = "${version}+cargo-0.71";
++    hash = "sha256-T0/gqzeJxDSZDoi8tl4vgYEAFbJDlCoxuqoi6rnf5U4=";
+   };
+ 
+-  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
++  cargoHash = "sha256-tArfCEGFRgJPERZW1HzfdDedc+FD8bpc+LX4wNwdv6Q=";
+ 
+   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
+   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A cargo subcommand to build and install C-ABI compatibile dynamic and static libraries";
++    description = "A cargo subcommand to build and install C-ABI compatible dynamic and static libraries";
+     longDescription = ''
+       Cargo C-ABI helpers. A cargo applet that produces and installs a correct
+       pkg-config file, a static library and a dynamic library, and a C header
