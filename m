@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.uuagc-cabal: Mark as no longer broken
-Date: Thu, 08 Jun 2023 10:42:50 +0000
-Message-ID: <236591.merged.1686220970@nixpkgs.nixlore.dev>
-In-Reply-To: <236591@nixpkgs.nixlore.dev>
-References: <236591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: add thomasjm as maintainer
+Date: Thu, 08 Jun 2023 10:44:32 +0000
+Message-ID: <236610.r1469617781@nixpkgs.nixlore.dev>
+In-Reply-To: <236610@nixpkgs.nixlore.dev>
+References: <236610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236591
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236610#pullrequestreview-1469617781
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 101449eb19bbab3c7157d453cc753d0f77076f55.
+Approved.
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
