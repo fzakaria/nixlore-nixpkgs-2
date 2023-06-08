@@ -1,15 +1,22 @@
-From: "erikkrieg" <erikkrieg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras.batman: remove util-linux on Darwin
-Date: Thu, 08 Jun 2023 12:56:49 +0000
-Message-ID: <236573.c1582533017@nixpkgs.nixlore.dev>
-In-Reply-To: <236573@nixpkgs.nixlore.dev>
-References: <236573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.eccodes: 2.30.0 -> 2.30.2
+Date: Thu, 08 Jun 2023 12:59:15 +0000
+Message-ID: <236627.c1582536867@nixpkgs.nixlore.dev>
+In-Reply-To: <236627@nixpkgs.nixlore.dev>
+References: <236627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236573#issuecomment-1582533017
-X-GitHub-Login: erikkrieg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236627#issuecomment-1582536867
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick fix!
+Result of `nixpkgs-review pr 236627` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- cdo
+- eccodes
+- python310Packages.eccodes
+- python311Packages.eccodes
