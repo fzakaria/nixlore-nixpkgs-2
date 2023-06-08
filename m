@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] hdf5_1_10: mark vulnerable
-Date: Thu, 08 Jun 2023 14:26:35 +0000
-Message-ID: <236669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5_1_10: mark vulnerable
+Date: Thu, 08 Jun 2023 14:26:36 +0000
+Message-ID: <236669.patch.b97dfb5a606f@nixpkgs.nixlore.dev>
+In-Reply-To: <236669@nixpkgs.nixlore.dev>
+References: <236669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236669/commits/b97dfb5a606f02a5066b90a99125410d9ac9c4d8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #235895.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Closes: #128374
+(cherry picked from commit 04b8795d8ee09dbca2a1c7e9ec14911ddc23c35e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236669
-base-commit: 89622cee4c3028aaa83c3529ad29de2e409278ac
+ pkgs/tools/misc/hdf5/1.10.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/misc/hdf5/1.10.nix b/pkgs/tools/misc/hdf5/1.10.nix
+index fbfac18414c8..1ff4b392d769 100644
+--- a/pkgs/tools/misc/hdf5/1.10.nix
++++ b/pkgs/tools/misc/hdf5/1.10.nix
+@@ -51,5 +51,11 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.bsd3; # Lawrence Berkeley National Labs BSD 3-Clause variant
+     homepage = "https://www.hdfgroup.org/HDF5/";
+     platforms = lib.platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2020-10809"
++      "CVE-2020-10810"
++      "CVE-2020-10811"
++      "CVE-2020-10812"
++    ];
+   };
+ }
