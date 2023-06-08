@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.simple-io:_1.7.0_=E2=86=92_1.8.0;_c?= =?utf-8?q?oqPackages.QuickChick:_1.6.4_=E2=86=92_1.6.5?=
-Date: Thu, 08 Jun 2023 06:56:25 +0000
-Message-ID: <235353.c1581992093@nixpkgs.nixlore.dev>
-In-Reply-To: <235353@nixpkgs.nixlore.dev>
-References: <235353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nyxt: 2.2.4 -> 3.1.0
+Date: Thu, 08 Jun 2023 08:40:36 +0000
+Message-ID: <235095.c1582149568@nixpkgs.nixlore.dev>
+In-Reply-To: <235095@nixpkgs.nixlore.dev>
+References: <235095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235353#issuecomment-1581992093
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235095#issuecomment-1582149568
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236599
+I still think that if we have quicklisp mass-import, then version overrides are better with versions in the attribute names.
+
+(I am not 100% sure what is the proper way to handle Nyxt so that «you can't load Nyxt and magicl at once _at all_» goes away, but that question is out of scope…)
