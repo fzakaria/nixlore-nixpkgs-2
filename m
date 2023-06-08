@@ -1,38 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.waterfurnace: remove pytest-runner
-Date: Thu, 08 Jun 2023 17:28:31 +0000
-Message-ID: <236701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.waterfurnace: remove pytest-runner
+Date: Thu, 08 Jun 2023 17:28:32 +0000
+Message-ID: <236701.patch.c45c1940c043@nixpkgs.nixlore.dev>
+In-Reply-To: <236701@nixpkgs.nixlore.dev>
+References: <236701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236701/commits/c45c1940c043465d90e9a1278e7b08294f93b7b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236701
-base-commit: 782dbaf30ff7dd3cfdf703859f6382fc34f7c311
+ .../python-modules/waterfurnace/default.nix    | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/waterfurnace/default.nix b/pkgs/development/python-modules/waterfurnace/default.nix
+index 7c57fc4d0e9e..eabd7de20ad0 100644
+--- a/pkgs/development/python-modules/waterfurnace/default.nix
++++ b/pkgs/development/python-modules/waterfurnace/default.nix
+@@ -3,26 +3,33 @@
+ , click
+ , fetchFromGitHub
+ , mock
+-, pytest-runner
+ , pytestCheckHook
+ , requests
++, pythonOlder
+ , websocket-client
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "waterfurnace";
+   version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "sdague";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     sha256 = "1ba247fw1fvi7zy31zj2wbjq7fajrbxhp139cl9jj67rfvxfv8xf";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pytest-runner'," ""
++  '';
++
+   propagatedBuildInputs = [
+     click
+-    pytest-runner
+     requests
+     websocket-client
+   ];
+@@ -32,11 +39,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "waterfurnace" ];
++  pythonImportsCheck = [
++    "waterfurnace"
++  ];
+ 
+   meta = with lib; {
+     description = "Python interface to waterfurnace geothermal systems";
+     homepage = "https://github.com/sdague/waterfurnace";
++    changelog = "https://github.com/sdague/waterfurnace/blob/v${version}/HISTORY.rst";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };
