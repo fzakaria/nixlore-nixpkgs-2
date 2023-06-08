@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiki-js: 2.5.298 -> 2.5.299
-Date: Thu, 08 Jun 2023 12:42:35 +0000
-Message-ID: <236392.r1469828549@nixpkgs.nixlore.dev>
-In-Reply-To: <236392@nixpkgs.nixlore.dev>
-References: <236392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] home-assistant: 2023.5.4 -> 2023.6.0
+Date: Thu, 08 Jun 2023 12:47:11 +0000
+Message-ID: <236534.merged.1686228431@nixpkgs.nixlore.dev>
+In-Reply-To: <236534@nixpkgs.nixlore.dev>
+References: <236534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236392#pullrequestreview-1469828549
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236534
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 93d26ea5970c673f283e88d8ad1ea38fc27bcd08.
