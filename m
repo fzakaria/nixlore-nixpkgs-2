@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules: Fix ShellCheck lints
-Date: Thu, 08 Jun 2023 16:42:38 +0000
-Message-ID: <236567.merged.1686242558@nixpkgs.nixlore.dev>
-In-Reply-To: <236567@nixpkgs.nixlore.dev>
-References: <236567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
+Date: Thu, 08 Jun 2023 16:42:43 +0000
+Message-ID: <236675.c1583012411@nixpkgs.nixlore.dev>
+In-Reply-To: <236675@nixpkgs.nixlore.dev>
+References: <236675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236567
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#issuecomment-1583012411
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0fc9fe22deea71cb1c07ae7e42e8ef431cf9e91.
+> The tests are still failing in the sandbox when it tried to create a `nix::EvalState`, and I have no idea about this
+> 
+> ```
+> C++ exception with description "error: creating directory '/nix/var': Permission denied" thrown in the test body.
+> ```
+
+It is expected because in sandbox `/nix` is mounted read-only. No good idea on how to handle this in an elegant way. The vannila solution is to simply disable these tests.
