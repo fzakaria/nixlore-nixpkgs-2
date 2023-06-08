@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.prometheus-client: 0.16.0 -> 0.17.0
-Date: Wed, 07 Jun 2023 21:50:40 +0000
-Message-ID: <235848.c1581555644@nixpkgs.nixlore.dev>
-In-Reply-To: <235848@nixpkgs.nixlore.dev>
-References: <235848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 0.7.3 -> 0.8.0
+Date: Thu, 08 Jun 2023 01:10:05 +0000
+Message-ID: <235855.c1581739777@nixpkgs.nixlore.dev>
+In-Reply-To: <235855@nixpkgs.nixlore.dev>
+References: <235855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235848#issuecomment-1581555644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235855#issuecomment-1581739777
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on:
+> @soywod Some commits are mistaken into this PR
 
-- https://github.com/NixOS/nixpkgs/pull/236373
+It may not be a bug from github or not.  I saw a lot of changes on nixos modules and maintainers list at that time.
