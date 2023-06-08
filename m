@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperscan: 5.4.0 -> 5.4.2
-Date: Thu, 08 Jun 2023 10:44:54 +0000
-Message-ID: <236604.merged.1686221094@nixpkgs.nixlore.dev>
-In-Reply-To: <236604@nixpkgs.nixlore.dev>
-References: <236604@nixpkgs.nixlore.dev>
+Subject: Re: Keyd settings can't remap non alpha keys
+Date: Thu, 08 Jun 2023 10:45:46 +0000
+Message-ID: <236622.c1582355896@nixpkgs.nixlore.dev>
+In-Reply-To: <236622@nixpkgs.nixlore.dev>
+References: <236622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236604
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236622#issuecomment-1582355896
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d3e77294194a70b185d888e0abea154e79cc2e1.
+@leg7 you need to take non alpha keys in quotes. This is not related to keyd service but to nix language. So this works for me:
+```nix
+services.keyd = {
+    enable = true;
+    ids = [ "*" ];
+    settings = {
+      main = {
+        "`" = "$";
+};};};
+```
