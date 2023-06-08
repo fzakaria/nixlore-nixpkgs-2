@@ -1,26 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unison: M4h -> M4i
-Date: Thu, 08 Jun 2023 16:01:41 +0000
-Message-ID: <235282.rc1223259498@nixpkgs.nixlore.dev>
-In-Reply-To: <235282.patch.0fa17e3f9a1a@nixpkgs.nixlore.dev>
-References: <235282@nixpkgs.nixlore.dev> <235282.patch.0fa17e3f9a1a@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2023 16:02:07 +0000
+Message-ID: <235282.r1470298367@nixpkgs.nixlore.dev>
+In-Reply-To: <235282@nixpkgs.nixlore.dev>
+References: <235282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282#discussion_r1223259498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282#pullrequestreview-1470298367
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-> @@ -6,18 +6,18 @@
->  
->  stdenv.mkDerivation rec {
+Approved.
 
-I think we should use the `finalAttrs` pattern here.
+Hi !
 
-Let me share a couple of useful links regarding this:
+I added a remark, feel free to implement it next time or in a new PR.
 
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+Reviewed-by: drupol <drupol@users.noreply.github.com>
