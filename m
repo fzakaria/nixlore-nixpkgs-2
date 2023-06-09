@@ -1,17 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Janov911" <Janov911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: update patches
-Date: Fri, 09 Jun 2023 10:18:43 +0000
-Message-ID: <234600.c1584337783@nixpkgs.nixlore.dev>
-In-Reply-To: <234600@nixpkgs.nixlore.dev>
-References: <234600@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: error: value is null while a Boolean was expected
+Date: Fri, 09 Jun 2023 10:22:58 +0000
+Message-ID: <234948.c1584344297@nixpkgs.nixlore.dev>
+In-Reply-To: <234948@nixpkgs.nixlore.dev>
+References: <234948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234600#issuecomment-1584337783
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234948#issuecomment-1584344297
+X-GitHub-Login: Janov911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK.  The version numbers keep confusing me somehow, especially when I see "fixed in 5.15.NN", etc.
+not entirely: 
 
-I was mainly wondering now because I encountered a repeated crash in qtbase 15.
+uilding the system configuration...
+error:
+       … while calling the 'head' builtin
+
+         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/attrsets.nix:784:11:
+
+          783|         || pred here (elemAt values 1) (head values) then
+          784|           head values
+             |           ^
+          785|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:759:9:
+
+          758|     in warnDeprecation opt //
+          759|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          760|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: value is null while a Boolean was expected
