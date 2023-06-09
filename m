@@ -1,17 +1,23 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.monai: 1.1.0 -> 1.2.0
-Date: Fri, 09 Jun 2023 14:21:28 +0000
-Message-ID: <236725.c1584661668@nixpkgs.nixlore.dev>
-In-Reply-To: <236725@nixpkgs.nixlore.dev>
-References: <236725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pam: support Kanidm
+Date: Fri, 09 Jun 2023 14:22:28 +0000
+Message-ID: <236757.rc1224374074@nixpkgs.nixlore.dev>
+In-Reply-To: <236757@nixpkgs.nixlore.dev>
+References: <236757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236725#issuecomment-1584661668
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236757#discussion_r1224374074
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to be a hash mismatch. I got `sha256-nMxROOBkLPmw1GRKiZq6WGJq93LOpSg/7zIVOg+WzC8=` on `x86_64-linux`.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -43,3 +43,5 @@
+>  - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
+> 
+>  - `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
+> +
+> +- `services.kanidm.enablePam` will now also configure PAM services to use Kanidm's PAM module.
 
-@natsukium fixed -- this happened to me also while I was making the PR so it's possible they bumped the tag right after making the release.
+I think we can backport that as a bugfix, since we did in fact advertise PAM support as you stated.
