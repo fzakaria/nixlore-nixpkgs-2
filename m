@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scid-vs-pc: 4.22 -> 4.24
-Date: Fri, 09 Jun 2023 05:58:39 +0000
-Message-ID: <236734.c1584017187@nixpkgs.nixlore.dev>
-In-Reply-To: <236734@nixpkgs.nixlore.dev>
-References: <236734@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: po4a on Darwin
+Date: Fri, 09 Jun 2023 06:00:03 +0000
+Message-ID: <236560.c1584018231@nixpkgs.nixlore.dev>
+In-Reply-To: <236560@nixpkgs.nixlore.dev>
+References: <236560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236734#issuecomment-1584017187
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236560#issuecomment-1584018231
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build scid-vs-pc scid-vs-pc.passthru.tests
+I'm not sure if it helps, but the test failures were noted on this staging-next PR: https://github.com/NixOS/nixpkgs/pull/235556#issuecomment-1576211944 , and the build failure has been happening for me ever since that was merged.
