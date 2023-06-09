@@ -1,19 +1,22 @@
-From: "joelkoen" <joelkoen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.19.4 -> 1.20
-Date: Fri, 09 Jun 2023 06:27:34 +0000
-Message-ID: <236520.c1584043066@nixpkgs.nixlore.dev>
-In-Reply-To: <236520@nixpkgs.nixlore.dev>
-References: <236520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-bin: only include Linux-specific dependencies when building on Linux
+Date: Fri, 09 Jun 2023 06:33:28 +0000
+Message-ID: <236535.rc1223900780@nixpkgs.nixlore.dev>
+In-Reply-To: <236535.rc1223265161@nixpkgs.nixlore.dev>
+References: <236535@nixpkgs.nixlore.dev> <236535.rc1223265161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236520#issuecomment-1584043066
-X-GitHub-Login: joelkoen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236535#discussion_r1223900780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+> @@ -40,18 +40,19 @@ in buildPythonPackage {
+>  
+>    nativeBuildInputs = [
+>      addOpenGLRunpath
+> +    patchelf
 
-  1 package built:
-
-- minecraft-server (minecraftServers.vanilla ,minecraftServers.vanilla-1-20)
+https://github.com/NixOS/nixpkgs/pull/236793
