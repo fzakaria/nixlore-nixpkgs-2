@@ -1,33 +1,45 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php80: add EOL notice on 23.11
-Date: Fri, 09 Jun 2023 18:36:07 +0000
-Message-ID: <236904.patch.3057c6c6d32a@nixpkgs.nixlore.dev>
-In-Reply-To: <236904@nixpkgs.nixlore.dev>
-References: <236904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsidplayfp: 2.4.2 -> 2.5.0
+Date: Fri, 09 Jun 2023 18:39:03 +0000
+Message-ID: <236905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236904/commits/3057c6c6d32aff4e1d7306b23975b861b0b0d892
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236905
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 6351eacd658e..27ff007f51d4 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -337,6 +337,10 @@ let
-             maintainers = teams.php.members;
-             platforms = platforms.all;
-             outputsToInstall = [ "out" "dev" ];
-+            # Will automatically mark php < 8.1 vulnerable with 23.11
-+            knownVulnerabilities = optionals ((versionOlder version "8.1") && (isInOldestRelease 2305)) [
-+              "PHP 8.0 is reaching its end of life on 2023/11/26 and cannot be supported through the NixOS 23.11 release cycle. https://www.php.net/supported-versions.php"
-+            ];
-           };
-         };
-       in
+Closes #227249
+
+- 2.4.2 -> 2.5.0
+- reduce log noise during doc generation
+- make check inputs *more correct*
+  - I don't know if it actually works when `(stdenv.buildPlatform != stdenv.hostPlatform) && (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`, tried `gnu32` but `unittest-cpp` fails to cross-compile
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236905
+base-commit: ba0f52d80375147840b83f1511599fbe333be3ad
