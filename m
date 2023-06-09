@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hobbes: fix build
-Date: Fri, 09 Jun 2023 06:26:20 +0000
-Message-ID: <235801.c1584041975@nixpkgs.nixlore.dev>
-In-Reply-To: <235801@nixpkgs.nixlore.dev>
-References: <235801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: backport bcache checksum patches
+Date: Fri, 09 Jun 2023 08:21:08 +0000
+Message-ID: <235815.c1584170183@nixpkgs.nixlore.dev>
+In-Reply-To: <235815@nixpkgs.nixlore.dev>
+References: <235815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235801#issuecomment-1584041975
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235815#issuecomment-1584170183
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if we should backport this. I guess the package in the release is broken, so a version upgrade is probably the only way to unbreak it.
+I can confirm that these patches work. They allow one of my servers to boot again, after the recent util-linux upgrade broke it.
