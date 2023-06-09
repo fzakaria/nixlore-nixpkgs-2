@@ -1,40 +1,31 @@
-From: "M-arcus" <M-arcus@users.noreply.github.com>
+From: =?utf-8?q?Marcus_M=C3=BCller?= <25648755+M-arcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update aliases.nix with node 20 aliases
-Date: Fri, 09 Jun 2023 07:17:20 +0000
-Message-ID: <236796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update aliases.nix with node 20 aliases
+Date: Fri, 09 Jun 2023 07:17:21 +0000
+Message-ID: <236796.patch.4872ec1c4d79@nixpkgs.nixlore.dev>
+In-Reply-To: <236796@nixpkgs.nixlore.dev>
+References: <236796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236796/commits/4872ec1c4d7980d0d1eb39b76643734fa31f6e08
 X-GitHub-Login: M-arcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add aliases for node 20 and node 20 slim version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236796
-base-commit: 1760dc90c5df75d2ad9a96c2a27f883ed899ade6
+ pkgs/top-level/aliases.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f4b9a0acc667..f35121f1d95c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1162,6 +1162,8 @@ mapAliases ({
+   nodejs-slim-16_x = nodejs-slim_16; # Added 2022-11-06
+   nodejs-18_x = nodejs_18; # Added 2022-11-06
+   nodejs-slim-18_x = nodejs-slim_18; # Added 2022-11-06
++  nodejs-20_x = nodejs_20; # Added 2023-06-09
++  nodejs-slim-20_x = nodejs-slim_20; # Added 2023-06-09
+   nologin = throw "'nologin' has been renamed to/replaced by 'shadow'"; # Converted to throw 2022-02-22
+   nomad_1_1 = throw "nomad_1_1 has been removed because it's outdated. Use a a newer version instead"; # Added 2022-05-22
+   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # Added 2021-05-27
