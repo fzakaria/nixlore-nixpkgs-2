@@ -1,79 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] ctranslate2: init at 3.15.1
-Date: Fri, 09 Jun 2023 16:24:01 +0000
-Message-ID: <236875.patch.cf1c78a7d427@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.ctranslate2: init at 3.15.1
+Date: Fri, 09 Jun 2023 16:24:02 +0000
+Message-ID: <236875.patch.32f6c393a109@nixpkgs.nixlore.dev>
 In-Reply-To: <236875@nixpkgs.nixlore.dev>
 References: <236875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/cf1c78a7d4276e83038d30281d783920cd9f1808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/32f6c393a109457ca464754946b8128c2d71d7ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast inference engine for Transformer models.
+Python bindings for ctranslate2.
 ---
- .../libraries/ctranslate2/default.nix         | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/libraries/ctranslate2/default.nix
+ .../python-modules/ctranslate2/default.nix    | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ctranslate2/default.nix
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
+diff --git a/pkgs/development/python-modules/ctranslate2/default.nix b/pkgs/development/python-modules/ctranslate2/default.nix
 new file mode 100644
-index 000000000000..cdfbcc3ebcc7
+index 000000000000..4cbf0ecd7124
 --- /dev/null
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/ctranslate2/default.nix
+@@ -0,0 +1,84 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, darwin # Accelerate
-+, llvmPackages # openmp
-+, oneDNN
-+, openblas
-+, withMkl ? false, mkl
++, buildPythonPackage
++
++# build-system
++, pybind11
++, setuptools
++
++# dependencies
++, ctranslate2-cpp
++, numpy
++, pyyaml
++
++# tests
++, pytestCheckHook
++, tensorflow
++, torch
++, transformers
++, wurlitzer
 +}:
 +
-+let
-+  cmakeBool = b: if b then "ON" else "OFF";
-+in
-+stdenv.mkDerivation rec {
-+  pname = "ctranslate2";
-+  version = "3.15.1";
++buildPythonPackage rec {
++  inherit (ctranslate2-cpp) pname version src;
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "OpenNMT";
-+    repo = "CTranslate2";
-+    rev = "v${version}";
-+    hash = "sha256-lh4j53+LQj09tq3qiHrL2YrACzWY1V/HX8Ixnq0TTyY=";
-+    fetchSubmodules = true;
-+  };
++  # https://github.com/OpenNMT/CTranslate2/tree/master/python
++  sourceRoot = "source/python";
 +
 +  nativeBuildInputs = [
-+    cmake
++    pybind11
++    setuptools
 +  ];
 +
-+  cmakeFlags = [
-+    # https://opennmt.net/CTranslate2/installation.html#build-options
-+    "-DWITH_DNNL=OFF" # requires oneDNN>=3.0
-+    "-DWITH_OPENBLAS=ON"
-+    "-DWITH_MKL=${cmakeBool withMkl}"
-+  ]
-+  ++ lib.optional stdenv.isDarwin "-DWITH_ACCELERATE=ON";
-+
 +  buildInputs = [
-+    llvmPackages.openmp
-+    openblas
-+    oneDNN
-+  ] ++ lib.optional withMkl [
-+    mkl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Accelerate
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+    darwin.apple_sdk.frameworks.CoreGraphics
-+    darwin.apple_sdk.frameworks.CoreVideo
++    ctranslate2-cpp
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    pyyaml
++  ];
++
++  pythonImportsCheck = [
++    # https://opennmt.net/CTranslate2/python/overview.html
++    "ctranslate2"
++    "ctranslate2.converters"
++    "ctranslate2.models"
++    "ctranslate2.specs"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    tensorflow
++    torch
++    transformers
++    wurlitzer
++  ];
++
++  preCheck = ''
++    # run tests against build result, not sources
++    rm -rf ctranslate2
++
++    export HOME=$TMPDIR
++  '';
++
++  disabledTests = [
++    # AssertionError: assert 'int8' in {'float32'}
++    "test_get_supported_compute_types"
++  ];
++
++  disabledTestPaths = [
++    # TODO: ModuleNotFoundError: No module named 'opennmt'
++    "tests/test_opennmt_tf.py"
++    # OSError: We couldn't connect to 'https://huggingface.co' to load this file
++    "tests/test_transformers.py"
 +  ];
 +
 +  meta = with lib; {
@@ -84,16 +109,18 @@ index 000000000000..cdfbcc3ebcc7
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e78a7e4b30fc..adea606aa109 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20152,6 +20152,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9051f34031d..36a081dd6f0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2218,6 +2218,10 @@ self: super: with self; {
  
-   cpp-jwt = callPackage ../development/libraries/cpp-jwt { };
+   ctap-keyring-device = callPackage ../development/python-modules/ctap-keyring-device { };
  
-+  ctranslate2 = callPackage ../development/libraries/ctranslate2 { };
++  ctranslate2 = callPackage ../development/python-modules/ctranslate2 {
++    ctranslate2-cpp = pkgs.ctranslate2;
++  };
 +
-   ubus = callPackage ../development/libraries/ubus { };
+   cu2qu = callPackage ../development/python-modules/cu2qu { };
  
-   uci = callPackage ../development/libraries/uci { };
+   cucumber-tag-expressions = callPackage ../development/python-modules/cucumber-tag-expressions { };
