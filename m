@@ -1,15 +1,15 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: fix the launcher script to allow JDK 19
-Date: Fri, 09 Jun 2023 03:20:42 +0000
-Message-ID: <235096.closed.1686280842@nixpkgs.nixlore.dev>
-In-Reply-To: <235096@nixpkgs.nixlore.dev>
-References: <235096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebot: 5.0.2 -> 5.0.3
+Date: Fri, 09 Jun 2023 06:15:49 +0000
+Message-ID: <235198.merged.1686291349@nixpkgs.nixlore.dev>
+In-Reply-To: <235198@nixpkgs.nixlore.dev>
+References: <235198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235096
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235198
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0334d1c9353bb5a7061caaf35056128a88e9f822.
