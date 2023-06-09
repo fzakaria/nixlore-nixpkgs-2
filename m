@@ -1,31 +1,19 @@
-From: "rayanpiro" <46218596+rayanpiro@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] Update pkgs/development/python-modules/dagger-io/default.nix
-Date: Fri, 09 Jun 2023 20:12:53 +0000
-Message-ID: <236916.patch.6096314f9cab@nixpkgs.nixlore.dev>
-In-Reply-To: <236916@nixpkgs.nixlore.dev>
-References: <236916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: 1.9.1 -> 1.9.2
+Date: Fri, 09 Jun 2023 20:16:46 +0000
+Message-ID: <236915.c1585082463@nixpkgs.nixlore.dev>
+In-Reply-To: <236915@nixpkgs.nixlore.dev>
+References: <236915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916/commits/6096314f9cab301b1b58ae437d68383e8ca3bd82
-X-GitHub-Login: rayanpiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236915#issuecomment-1585082463
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- pkgs/development/python-modules/dagger-io/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 236915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dagger-io/default.nix b/pkgs/development/python-modules/dagger-io/default.nix
-index 8a9dc12272ed..c9f43bf3d8ce 100644
---- a/pkgs/development/python-modules/dagger-io/default.nix
-+++ b/pkgs/development/python-modules/dagger-io/default.nix
-@@ -38,7 +38,6 @@ buildPythonPackage rec {
-     attrs
-     beartype
-     cattrs
--    colorama
-     gql
-     graphql-core
-     httpx
+  1 package built:
+
+- vscode-extensions.vadimcn.vscode-lldb
