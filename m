@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iodine: unstable-2019-09-27 -> 0.8.0
-Date: Fri, 09 Jun 2023 19:35:14 +0000
-Message-ID: <227781.r1472960071@nixpkgs.nixlore.dev>
-In-Reply-To: <227781@nixpkgs.nixlore.dev>
-References: <227781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-iodine: 2019-11-05 -> 2022-07-28
+Date: Fri, 09 Jun 2023 19:50:50 +0000
+Message-ID: <227788.rc1224705525@nixpkgs.nixlore.dev>
+In-Reply-To: <227788.rc1224683328@nixpkgs.nixlore.dev>
+References: <227788@nixpkgs.nixlore.dev> <227788.rc1224683328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227781#pullrequestreview-1472960071
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227788#discussion_r1224705525
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/networkmanager/iodine/default.nix b/pkgs/tools/networking/networkmanager/iodine/default.nix
+> @@ -1,34 +1,33 @@
+> [...]
+> -      url = "https://gitlab.gnome.org/GNOME/network-manager-iodine/merge_requests/2.patch";
+> -      sha256 = "108pkf0mddj32s46k7jkmpwcaq2ylci4dqpp7wck3zm9q2jffff2";
+> -    })
+>    ];
+>  
+>    buildInputs = [ iodine networkmanager glib ]
+> -    ++ lib.optionals withGnome [ gtk3 libsecret libnma ];
+> +    ++ lib.optionals withGnome [ gtk3 gtk4 libsecret libnma-gtk4 ];
+
+No, that is needed for `libnma-gtk3` frontend – used e.g. by `network-manager-editor`.
