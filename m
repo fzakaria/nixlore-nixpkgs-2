@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.05] python312: 3.12.0b1 -> 3.12.0b2; python39: 3.9.16 -> 3.9.17; python38: 3.8.16 -> 3.8.17
-Date: Fri, 09 Jun 2023 16:55:07 +0000
-Message-ID: <236884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312: 3.12.0b1 -> 3.12.0b2
+Date: Fri, 09 Jun 2023 16:55:08 +0000
+Message-ID: <236884.patch.7afeb9c2d4cd@nixpkgs.nixlore.dev>
+In-Reply-To: <236884@nixpkgs.nixlore.dev>
+References: <236884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236884/commits/7afeb9c2d4cdbe503279a6745d7bf30475e15cdb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #236435.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://docs.python.org/3.12/whatsnew/changelog.html#python-3-12-0b2
+(cherry picked from commit 966069ed8100ae1f126df96e5cf1a3dbd134d60a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236884
-base-commit: 298b536687a3f7b9498aedfe2c4ebffdd7031705
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 510aacbdc33a..2062c40c85a6 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -197,9 +197,9 @@ in {
+       major = "3";
+       minor = "12";
+       patch = "0";
+-      suffix = "b1";
++      suffix = "b2";
+     };
+-    hash = "sha256-i6dspkrNdFur37hGeCCWTfmIWO5qlXe/HZNEcle+WB4=";
++    hash = "sha256-jfxC3abk0GR8+Kb3zZAHBN6p/YZkAqKCgpvS5uJxuBg=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };
