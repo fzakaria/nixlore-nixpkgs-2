@@ -1,38 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pysrim: remove pytest-runner
-Date: Fri, 09 Jun 2023 16:24:40 +0000
-Message-ID: <236876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pysrim: remove pytest-runner
+Date: Fri, 09 Jun 2023 16:24:41 +0000
+Message-ID: <236876.patch.1b8ab59fc062@nixpkgs.nixlore.dev>
+In-Reply-To: <236876@nixpkgs.nixlore.dev>
+References: <236876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236876/commits/1b8ab59fc0625c8bb6aeac0255925ccba15d51a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236876
-base-commit: a175ac6ba894f5775b4fd95eabaa2cfff5b4a419
+ .../python-modules/pysrim/default.nix         | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysrim/default.nix b/pkgs/development/python-modules/pysrim/default.nix
+index 4f295dfc7c27..4c3b66698adb 100644
+--- a/pkgs/development/python-modules/pysrim/default.nix
++++ b/pkgs/development/python-modules/pysrim/default.nix
+@@ -1,30 +1,43 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
+-, pytest-runner
++, fetchPypi
+ , numpy
++, pythonOlder
+ , pyyaml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysrim";
+   version = "0.5.10";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ada088f73f7e1a3bf085206e81e0f83ed89c1d0b23a789ecd0ba0a250724aee8";
++    hash = "sha256-raCI9z9+GjvwhSBugeD4PticHQsjp4ns0LoKJQckrug=";
+   };
+ 
+-  buildInputs = [ pytest-runner ];
+-  propagatedBuildInputs = [ numpy pyyaml ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pytest-runner', " ""
++  '';
++
++  propagatedBuildInputs = [
++    numpy
++    pyyaml
++  ];
+ 
+   # Tests require git lfs download of repository
+   doCheck = false;
+ 
+-  meta = {
++  # pythonImportsCheck does not work
++  # TypeError: load() missing 1 required positional argument: 'Loader'
++
++  meta = with lib; {
+     description = "Srim Automation of Tasks via Python";
+     homepage = "https://gitlab.com/costrouc/pysrim";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ costrouc ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
