@@ -1,23 +1,25 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
-Date: Thu, 08 Jun 2023 21:42:22 +0000
-Message-ID: <225877.rc1223576330@nixpkgs.nixlore.dev>
-In-Reply-To: <225877.rc1223537051@nixpkgs.nixlore.dev>
-References: <225877@nixpkgs.nixlore.dev> <225877.rc1223537051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: various fixes
+Date: Fri, 09 Jun 2023 06:23:54 +0000
+Message-ID: <225860.c1584040043@nixpkgs.nixlore.dev>
+In-Reply-To: <225860@nixpkgs.nixlore.dev>
+References: <225860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#discussion_r1223576330
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860#issuecomment-1584040043
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/keter/default.nix b/nixos/modules/services/web-servers/keter/default.nix
-> @@ -122,7 +146,7 @@ Keep an old app running and swap the ports when the new one is booted.
->          script = ''
->            set -xe
->            mkdir -p ${incoming}
-> -          { tail -F ${cfg.keterRoot}/log/keter/current.log -n 0 & ${cfg.keterPackage}/bin/keter ${globalKeterConfigFile}; }
-> +          ${cfg.package}/bin/keter ${globalKeterConfigFile};
+Result of `nixpkgs-review pr 225860` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-it's using getExe now
+  7 packages built:
+
+- chickenPackages_5.chickenEggs.git
+- chickenPackages_5.chickenEggs.inotify
+- chickenPackages_5.chickenEggs.lazy-ffi
+- chickenPackages_5.chickenEggs.opengl
+- chickenPackages_5.chickenEggs.posix-shm
+- chickenPackages_5.chickenEggs.stemmer
+- chickenPackages_5.chickenEggs.stfl
