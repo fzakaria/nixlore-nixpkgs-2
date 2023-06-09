@@ -1,8 +1,8 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Using nodejs-20_x as package name fails
-Date: Fri, 09 Jun 2023 11:20:01 +0000
-Message-ID: <236819.closed.1686309601@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 11:20:17 +0000
+Message-ID: <236819.closed.1686309617@nixpkgs.nixlore.dev>
 In-Reply-To: <236819@nixpkgs.nixlore.dev>
 References: <236819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
