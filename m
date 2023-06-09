@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] ldtk: 1.3.2 -> 1.3.3
-Date: Fri, 09 Jun 2023 08:50:12 +0000
-Message-ID: <236792.merged.1686300612@nixpkgs.nixlore.dev>
-In-Reply-To: <236792@nixpkgs.nixlore.dev>
-References: <236792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyschlage: 2023.5.0 -> 2023.6.0
+Date: Fri, 09 Jun 2023 08:51:42 +0000
+Message-ID: <236805.r1471527896@nixpkgs.nixlore.dev>
+In-Reply-To: <236805@nixpkgs.nixlore.dev>
+References: <236805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236805#pullrequestreview-1471527896
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 4641ad272c736db8d68053a7abccc2dbd571cf9e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
