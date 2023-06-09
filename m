@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-bigtable: 2.18.1 -> 2.19.0
-Date: Fri, 09 Jun 2023 21:22:54 +0000
-Message-ID: <236926.c1585142162@nixpkgs.nixlore.dev>
-In-Reply-To: <236926@nixpkgs.nixlore.dev>
-References: <236926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.10.12 -> 0.11.0
+Date: Fri, 09 Jun 2023 21:24:05 +0000
+Message-ID: <236782.r1473070762@nixpkgs.nixlore.dev>
+In-Reply-To: <236782@nixpkgs.nixlore.dev>
+References: <236782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236926#issuecomment-1585142162
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236782#pullrequestreview-1473070762
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Changes LGTM, built and ran
 
-- python310Packages.google-cloud-bigtable
-- python310Packages.google-cloud-bigtable.dist
-- python311Packages.google-cloud-bigtable
-- python311Packages.google-cloud-bigtable.dist
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
