@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 09 Jun 2023 20:56:17 +0000
-Message-ID: <236921.patch.3095e1533986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sensirion-ble: init at 0.1.0
+Date: Fri, 09 Jun 2023 21:01:26 +0000
+Message-ID: <236921.c1585124985@nixpkgs.nixlore.dev>
 In-Reply-To: <236921@nixpkgs.nixlore.dev>
 References: <236921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236921/commits/3095e1533986e570d79d0c7baba75ff5eb2ceca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236921#issuecomment-1585124985
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 236921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7bebac1b445a..029b770560bf 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3500,10 +3500,11 @@
-       psutil-home-assistant
-       pyserial
-       pyudev
-+      sensirion-ble
-       sqlalchemy
-       webrtcvad
-       zeroconf
--    ]; # missing inputs: sensirion-ble
-+    ];
-     "sensor" = ps: with ps; [
-       fnv-hash-fast
-       psutil-home-assistant
-@@ -5280,6 +5281,7 @@
-     "sense"
-     "senseme"
-     "sensibo"
-+    "sensirion_ble"
-     "sensor"
-     "sensorpro"
-     "sensorpush"
+  5 packages built:
+
+- home-assistant-component-tests.sensirion_ble
+- python310Packages.sensirion-ble
+- python310Packages.sensirion-ble.dist
+- python311Packages.sensirion-ble
+- python311Packages.sensirion-ble.dist
