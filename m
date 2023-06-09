@@ -1,41 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_jasmin-compiler:_2022.09.3_=E2=86=92_2023.06.0?=
-Date: Fri, 09 Jun 2023 11:19:45 +0000
-Message-ID: <236824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2022.09.3_=E2=86=92_2023.06.0?=
+Date: Fri, 09 Jun 2023 11:19:46 +0000
+Message-ID: <236824.patch.6e73bdfc129a@nixpkgs.nixlore.dev>
+In-Reply-To: <236824@nixpkgs.nixlore.dev>
+References: <236824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236824/commits/6e73bdfc129a0045709c12302485b327868e46e7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jasmin-lang/jasmin/releases/tag/v2023.06.0
-https://formosa-crypto.org/news/2023-06-09/jasmin-2023.06.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236824
-base-commit: e8cadb23943593eb1ed772b96181caf6572ba0dd
+ .../compilers/jasmin-compiler/default.nix           | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
+index 4ff706087cef..913b927834fa 100644
+--- a/pkgs/development/compilers/jasmin-compiler/default.nix
++++ b/pkgs/development/compilers/jasmin-compiler/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jasmin-compiler";
+-  version = "2022.09.3";
++  version = "2023.06.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
+-    hash = "sha256-CCLUF3GDeQrWIur1ve19WveNiOR/6kRVWuU7wvmXGGg=";
++    hash = "sha256-yQBQGDNZQhNATs62nqWsgl/HzQCH24EHPp87B3I0Dxo=";
+   };
+ 
+   sourceRoot = "jasmin-compiler-v${version}/compiler";
+ 
+-  nativeBuildInputs = with ocamlPackages; [ ocaml findlib ocamlbuild menhir camlidl ];
++  nativeBuildInputs = with ocamlPackages; [ ocaml findlib dune_3 menhir camlidl cmdliner ];
+ 
+   buildInputs = [
+     mpfr
+@@ -27,7 +27,12 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+-    cp jasminc.native $out/bin/jasminc
++    for p in jasminc jazz2tex
++    do
++      cp _build/default/entry/$p.exe $out/bin/$p
++    done
++    mkdir -p $out/lib/jasmin/easycrypt
++    cp ../eclib/*.ec $out/lib/jasmin/easycrypt
+     runHook postInstall
+   '';
+ 
