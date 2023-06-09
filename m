@@ -1,32 +1,38 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/raysession/default.nix
-Date: Fri, 09 Jun 2023 00:17:34 +0000
-Message-ID: <236762.patch.454f6385eeba@nixpkgs.nixlore.dev>
-In-Reply-To: <236762@nixpkgs.nixlore.dev>
-References: <236762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.git-conflict-nvim: init at 2023-05-23
+Date: Fri, 09 Jun 2023 00:18:09 +0000
+Message-ID: <236763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236762/commits/454f6385eebaa2c6b99d1c0d3ba049d7a086e401
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236763
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- pkgs/applications/audio/raysession/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
-index 579a7ce93af1..f12fd7a15c00 100644
---- a/pkgs/applications/audio/raysession/default.nix
-+++ b/pkgs/applications/audio/raysession/default.nix
-@@ -36,7 +36,7 @@ buildPythonApplication rec {
-   ];
- 
-   postFixup = ''
--    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath" "$out/bin"
-+    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
-     for file in $out/bin/*; do
-       wrapQtApp "$file"
-     done
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236763
+base-commit: 528c0188ede30e2e37b37a8c05c5ab8f2f93e9ea
