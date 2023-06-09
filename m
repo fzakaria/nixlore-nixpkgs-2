@@ -1,44 +1,78 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pdfstudio2023: init at 2023.0.3, pdfstudio2022: 2022.2.4 -> 2022.2.5, pdfstudio2021: 2021.2.1 -> 2022.2.2, pdfstudioviewer: 2022.2.4->2023.0.3
-Date: Fri, 09 Jun 2023 20:23:11 +0000
-Message-ID: <236917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pdfstudio2023: init at 2023.0.1, pdfstudioviewer: 2022.2.4->2023.0.1
+Date: Fri, 09 Jun 2023 20:23:12 +0000
+Message-ID: <236917.patch.010d12b5af6c@nixpkgs.nixlore.dev>
+In-Reply-To: <236917@nixpkgs.nixlore.dev>
+References: <236917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236917/commits/010d12b5af6c2fb81eb50bae447c1c9f3b8d8da9
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds package pdfstudio2023 at 2023.0.3 (latest commercial version), and updates the following:
-pdfstudio2022: 2022.2.4 -> 2022.2.5
-pdfstudio2021: 2021.2.1 -> 2022.2.2
-pdfstudioviewer: 2022.2.4 -> 2023.0.3
-
-Fixes https://github.com/NixOS/nixpkgs/pull/241972
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236917
-base-commit: b6088ea2f32335978f366708440b0f4ded5b7f9f
+ pkgs/applications/misc/pdfstudio/default.nix | 16 +++++++++++++---
+ pkgs/top-level/all-packages.nix              |  4 ++++
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
+index b6787ce0adf1..2caaa359be6a 100644
+--- a/pkgs/applications/misc/pdfstudio/default.nix
++++ b/pkgs/applications/misc/pdfstudio/default.nix
+@@ -11,7 +11,7 @@
+ { lib
+ , stdenv
+ , program ? "pdfstudio"
+-, year ? "2022"
++, year ? "2023"
+ , fetchurl
+ , callPackage
+ , jdk11
+@@ -31,13 +31,13 @@ in
+ {
+   pdfstudioviewer = callPackage ./common.nix rec {
+     inherit desktopName pname program year;
+-    version = "${year}.2.4";
++    version = "${year}.0.1";
+     longDescription = ''
+       PDF Studio Viewer is an easy to use, full-featured PDF editing software. This is the free edition. For the standard/pro edition, see the package pdfstudio.
+     '';
+     src = fetchurl {
+       url = "https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.deb";
+-      sha256 = "sha256-QXNsH1T+ItV3s9r8CnwgRUo1mhVbe8LkEun9gUmlVQg=";
++      sha256 = "sha256-afRhx9VCVRFUJoUnqs1bzF0yXpz3yEgLiFjMRB9xvsk=";
+     };
+     jdk = jdk17;
+   };
+@@ -67,4 +67,14 @@ in
+     ];
+     jdk = jdk17;
+   };
++
++  pdfstudio2023 = callPackage ./common.nix rec {
++    inherit desktopName longDescription pname program year;
++    version = "${year}.0.1";
++    src = fetchurl {
++      url = "https://download.qoppa.com/pdfstudio/v${year}/PDFStudio_v${dot2dash version}_linux64.deb";
++      sha256 = "sha256-WGl9D4JQNPs73jlpmITYFuupUFl0/4Po524M/8EaABk=";
++    };
++    jdk = jdk17;
++  };
+ }.${pname}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c67d4fb18d51..c5956c12bd33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29326,6 +29326,10 @@ with pkgs;
+     year = "2022";
+   };
+ 
++  pdfstudio2023 = callPackage ../applications/misc/pdfstudio {
++    year = "2023";
++  };
++
+   pdfstudioviewer = callPackage ../applications/misc/pdfstudio {
+     program = "pdfstudioviewer";
+   };
