@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: darwin fixes
-Date: Thu, 08 Jun 2023 22:04:35 +0000
-Message-ID: <225548.c1583450372@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 06:27:01 +0000
+Message-ID: <225548.c1584042626@nixpkgs.nixlore.dev>
 In-Reply-To: <225548@nixpkgs.nixlore.dev>
 References: <225548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225548#issuecomment-1583450372
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225548#issuecomment-1584042626
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused what you're trying to say. Could you reword that?
+https://hydra.nixos.org/build/223620190
 
-Does libssh2 get fixed by the PR making openssl a propagated dep of libssh2?
+I have looked at the code; as mlterm uses openssl directly, I think it is reasonable to list openssl as a dependency. (And mlterm is listed as still-failing in the libssh2 PR)
