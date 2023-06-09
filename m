@@ -1,15 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] rxvt-unicode: 9.30 -> 9.31
-Date: Fri, 09 Jun 2023 03:15:09 +0000
-Message-ID: <236754.merged.1686280509@nixpkgs.nixlore.dev>
-In-Reply-To: <236754@nixpkgs.nixlore.dev>
-References: <236754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.7 -> 2.1.0
+Date: Fri, 09 Jun 2023 03:16:53 +0000
+Message-ID: <236756.rc1223793279@nixpkgs.nixlore.dev>
+In-Reply-To: <236756.patch.4629209e3931@nixpkgs.nixlore.dev>
+References: <236756@nixpkgs.nixlore.dev> <236756.patch.4629209e3931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236756#discussion_r1223793279
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 8a8d98393d72d074f41ff0bb6e8c8e47907edfbd.
+> diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
+> @@ -40,6 +42,10 @@ buildPythonPackage rec {
+>      setuptools
+>    ];
+>  
+> +  preCheck = ''
+> +    unset PDM_BUILD_SCM_VERSION
+> +  '';
+
+What's the purpose of this?
