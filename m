@@ -1,15 +1,20 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailctl: init at 0.8.8
-Date: Fri, 09 Jun 2023 09:46:24 +0000
-Message-ID: <233295.c1584290383@nixpkgs.nixlore.dev>
-In-Reply-To: <233295@nixpkgs.nixlore.dev>
-References: <233295@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 09:47:33 +0000
+Message-ID: <233295.rc1224100417@nixpkgs.nixlore.dev>
+In-Reply-To: <233295.rc1222962343@nixpkgs.nixlore.dev>
+References: <233295@nixpkgs.nixlore.dev> <233295.rc1222962343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295#issuecomment-1584290383
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295#discussion_r1224100417
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured out what was wrong: I had initially built the package with the GitHub repository as the source, and later switched it to point to the sr.ht repo, but the hash is the same, and there was already something in my Nix store with that hash, so I never ran into the 404 error.  The reason for the 404 is that the username on the sr.ht repo is different.  I have fixed it and tested by setting the hash argument on the fetcher to the fake hash, to force a fetch.  Try now.
+> diff --git a/pkgs/tools/networking/mailctl/default.nix b/pkgs/tools/networking/mailctl/default.nix
+> @@ -0,0 +1,85 @@
+> +{ mkDerivation
+> +, fetchFromSourcehut
+
+Why not using `fetchFromGitHub` ?
