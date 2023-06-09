@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "m0rg-dev" <m0rg-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.13.2 -> 1.13.3
-Date: Fri, 09 Jun 2023 19:25:13 +0000
-Message-ID: <236911.patch.d34bb4ea41be@nixpkgs.nixlore.dev>
-In-Reply-To: <236911@nixpkgs.nixlore.dev>
-References: <236911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: po4a on Darwin
+Date: Fri, 09 Jun 2023 19:30:39 +0000
+Message-ID: <236560.c1585042088@nixpkgs.nixlore.dev>
+In-Reply-To: <236560@nixpkgs.nixlore.dev>
+References: <236560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236911/commits/d34bb4ea41bec3f93d42fcb2d262d985e90d7008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236560#issuecomment-1585042088
+X-GitHub-Login: m0rg-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 042d7fa44e50..8d50e8c029bc 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "vault";
--  version = "1.13.2";
-+  version = "1.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "sha256-U4V2+O8//6mkuznSHkPWeeJNK6NtUTEhFk7zz3FEe58=";
-+    sha256 = "sha256-/AqUsjZArL4KjAzSkb1sM/xhKCIlg+2uvkV0TVwI1Q4=";
-   };
- 
--  vendorHash = "sha256-eyXmmhMAbLJiLwQQAR4+baU53n2WY5laUKEGoPjpBg4=";
-+  vendorHash = "sha256-Wt5VahshNI/etzQQdcKgD/TBuD4NMi5eVPMHiJYfScY=";
- 
-   subPackages = [ "." ];
- 
+Though it doesn't appear to cause an issue on `x86_64-linux`. Unsure what that's about
