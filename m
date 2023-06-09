@@ -1,30 +1,32 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] baserow: propagate `baserow_premium` otherwise package cannot start
-Date: Fri, 09 Jun 2023 16:32:42 +0000
-Message-ID: <236877.patch.bf07b81df8c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] baserow: test the import of `baserow` module
+Date: Fri, 09 Jun 2023 16:32:43 +0000
+Message-ID: <236877.patch.d8127b7f395c@nixpkgs.nixlore.dev>
 In-Reply-To: <236877@nixpkgs.nixlore.dev>
 References: <236877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/bf07b81df8c20a3448eb520573c31d2d570f24fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/d8127b7f395c47bbdc891154e6e3ab350c6e51ca
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a WSGI application, thus, it is not stupid to try to import it.
 ---
- pkgs/servers/baserow/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/baserow/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
-index c9738a82b33e..3202da537244 100644
+index 3202da537244..feefa7e32e16 100644
 --- a/pkgs/servers/baserow/default.nix
 +++ b/pkgs/servers/baserow/default.nix
-@@ -63,6 +63,7 @@ with python.pkgs; buildPythonApplication rec {
+@@ -145,6 +145,8 @@ with python.pkgs; buildPythonApplication rec {
+     "tests/baserow/ws"
    ];
  
-   propagatedBuildInputs = [
-+    baserow_premium
-     autobahn
-     advocate
-     antlr4-python3-runtime
++  pythonImportsCheck = [ "baserow" ];
++
+   DJANGO_SETTINGS_MODULE = "baserow.config.settings.test";
+ 
+   meta = with lib; {
