@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-pyopenssl: 23.1.0.3 -> 23.2.0.0
-Date: Fri, 09 Jun 2023 22:49:14 +0000
-Message-ID: <236939.patch.ce6a4dad80ce@nixpkgs.nixlore.dev>
-In-Reply-To: <236939@nixpkgs.nixlore.dev>
-References: <236939@nixpkgs.nixlore.dev>
+Subject: home-manager stopped working after last upgrade (file 'home-manager/home-manager/home-manager.nix' was not found in the Nix search path)
+Date: Fri, 09 Jun 2023 22:54:40 +0000
+Message-ID: <236940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236939/commits/ce6a4dad80ceef98d7485df25b278ac2b541e089
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236940
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-pyopenssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+home-manager stopped working after last upgrade
 
-diff --git a/pkgs/development/python-modules/types-pyopenssl/default.nix b/pkgs/development/python-modules/types-pyopenssl/default.nix
-index 35530f37993f..0c846fcfb64a 100644
---- a/pkgs/development/python-modules/types-pyopenssl/default.nix
-+++ b/pkgs/development/python-modules/types-pyopenssl/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-pyopenssl";
--  version = "23.1.0.3";
-+  version = "23.2.0.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "types-pyOpenSSL";
-     inherit version;
--    hash = "sha256-5yEQiO/z4g01mIje3ssJlPcYHVzODyY1TdR8oEhNyKY=";
-+    hash = "sha256-Q+MH6N+zp6ggihmHTKBgMF9GDFKdTqyoomaeqJSZ8kQ=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+1. Have home-manager in environment.systemPackages
+2. Update
+
+### Expected behavior
+Home manager continues to work
+
+### Actual behavior
+```
+$ home-manager switch
+error: file 'home-manager/home-manager/home-manager.nix' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+
+```
+
+### Notify maintainers
+@AndersonTorres 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.11 (Tapir), 23.11pre492895.a64b73e07d4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236940
