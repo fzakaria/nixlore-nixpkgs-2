@@ -1,81 +1,55 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] nixos/tests/baserow: idk how to make this test pass srsly
-Date: Fri, 09 Jun 2023 16:32:54 +0000
-Message-ID: <236877.patch.0153e0cab2ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] those who package further
+Date: Fri, 09 Jun 2023 16:32:55 +0000
+Message-ID: <236877.patch.c8acd2f45e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <236877@nixpkgs.nixlore.dev>
 References: <236877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/0153e0cab2ace38547db557a6c2d84e9038c7761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/c8acd2f45e5ce20d4b62a85fae3017b0c95ede6a
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/web-apps/baserow.nix | 36 +++++++++++++++++++++++++++-----
- 1 file changed, 31 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/baserow.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/web-apps/baserow.nix b/nixos/tests/web-apps/baserow.nix
-index 43843135dbce..0a464352f565 100644
---- a/nixos/tests/web-apps/baserow.nix
-+++ b/nixos/tests/web-apps/baserow.nix
-@@ -9,27 +9,53 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
-     services.baserow = {
-       enable = true;
-       environment = {
-+        # Needed for the frontend.
-         BASEROW_PUBLIC_URL = "http://localhost";
-+        # Ensure we are allowed to do those requests.
-+        BASEROW_EXTRA_ALLOWED_HOSTS	= "localhost,[::1],127.0.0.1";
-       };
-       # Do not do this in production.
-       secretFile = pkgs.writeText "secret" ''
-       SECRET_KEY=aaaaaaaaaaaaaaaaaaaaaaaa
-       '';
-     };
-+
-+    services.nginx = {
-+      enable = true;
-+      recommendedProxySettings = true;
-+      virtualHosts."localhost" = {
-+        locations."~ ^/(api|ws)/" = {
-+          proxyPass = "http://[::1]:8000";
-+          proxyWebsockets = true;
-+        };
-+        locations."/media/" = {
-+          extraConfig = ''
-+            if ($arg_dl) {
-+              add_header Content-disposition "attachment; filename=$arg_dl";
-+            }
-+            alias /var/lib/baserow/media;
-+          '';
-+        };
-+        locations."/" = {
-+          proxyPass = "http://127.0.0.1:3000";
-+        };
-+      };
-+    };
+diff --git a/nixos/modules/services/web-apps/baserow.nix b/nixos/modules/services/web-apps/baserow.nix
+index 9fbb904f7223..9b4ea36c2a68 100644
+--- a/nixos/modules/services/web-apps/baserow.nix
++++ b/nixos/modules/services/web-apps/baserow.nix
+@@ -1,7 +1,7 @@
+ { lib, pkgs, config, ... }:
+ # TODO: OTEL stuff
+ let
+-  inherit (lib) mkIf mkOption mkEnableOption mkPackageOptionMD mkDefault mdDoc;
++  inherit (lib) mkIf mkOption mkEnableOption mkPackageOptionMD mkDefault mdDoc concatStringsSep mapAttrsToList;
+   cfg = config.services.baserow;
+   penv = cfg.package.python.buildEnv.override {
+     extraLibs = [
+@@ -13,10 +13,14 @@ let
+   defaultEnvironment = cfg.environment // {
+     PYTHONPATH = pythonPath;
    };
++  environmentAsFile = pkgs.writeText "baserow-environment" (concatStringsSep "\n"
++    (mapAttrsToList (key: value: "${key}=\"${toString value}\"")));
+   # TODO: handle env file and secrets.
+   baserowManageScript = pkgs.writeShellScriptBin "baserow-manage" ''
+     set -a
+     export PYTHONPATH=${cfg.package.pythonPath}
++    source ${cfg.secretFile}
++    source ${environmentAsFile}
+     sudo=exec
+     if [[ "$USER" != baserow ]]; then
+       sudo='exec /run/wrappers/bin/sudo -u baserow --preserve-env'
+@@ -132,7 +136,7 @@ in
+           };
  
-   testScript = { nodes }: ''
-     machine.start()
-     machine.wait_for_unit("baserow.target")
-     machine.wait_for_open_port(8000)
-+    machine.wait_for_unit("nginx.service")
-+    machine.wait_for_open_port(80)
+           preStart = ''
+-            ln -sf ${ui}/.nuxt /var/lib/baserow/.nuxt
++            ln -sf ${ui}/.nuxt /var/lib/baserow/
+           '';
  
-+    # Backend
-     print(machine.succeed(
--        "curl -H 'Host: localhost' -sSfL http://[::1]:8000/api/settings/"
-+        "curl -sSfL http://localhost/api/settings/"
-     ))
--    # [::1] is not an allowed host.
--    machine.fail(
--        "curl -sSfL http://[::1]:8000/api/settings/"
--    )
- 
-+    # Frontend
-+    machine.wait_for_open_port(3000)
-   '';
- })
+           serviceConfig = defaultServiceConfig // {
