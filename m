@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_raysession:_Fix_issues_with_qt_not_being_patche?= =?utf-8?q?d_(can=E2=80=99t_find_platform,_qt_version_mismatch_error_etc)?=
-Date: Fri, 09 Jun 2023 00:19:44 +0000
-Message-ID: <236762.c1583659265@nixpkgs.nixlore.dev>
-In-Reply-To: <236762@nixpkgs.nixlore.dev>
-References: <236762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tor-browser-bundle-bin: 12.0.6 -> 12.0.7, update maintainers
+Date: Fri, 09 Jun 2023 00:19:46 +0000
+Message-ID: <236709.merged.1686269986@nixpkgs.nixlore.dev>
+In-Reply-To: <236709@nixpkgs.nixlore.dev>
+References: <236709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236762#issuecomment-1583659265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236709
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-fixing-raysession-package/28606/6
+Merged into master as e6e3439417b486a6b100695431032759d3ce5118.
