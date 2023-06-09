@@ -1,48 +1,326 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "George Macon" <george.macon@gtri.gatech.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gudhi: 3.4.1 -> 3.8.0
-Date: Fri, 09 Jun 2023 15:26:15 +0000
-Message-ID: <236864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gudhi: 3.4.1 -> 3.8.0
+Date: Fri, 09 Jun 2023 15:26:16 +0000
+Message-ID: <236864.patch.33c54f6afb90@nixpkgs.nixlore.dev>
+In-Reply-To: <236864@nixpkgs.nixlore.dev>
+References: <236864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236864/commits/33c54f6afb9011aacfcb4bbbda633fb940e2fc17
 X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates GUDHI to the latest version. Changes since 3.4.1:
-
-- [3.5.0](https://github.com/GUDHI/gudhi-devel/releases/tag/tags%2Fgudhi-release-3.5.0)
-- [3.6.0](https://github.com/GUDHI/gudhi-devel/releases/tag/tags%2Fgudhi-release-3.6.0)
-- [3.7.0](https://github.com/GUDHI/gudhi-devel/releases/tag/tags%2Fgudhi-release-3.7.0)
-- [3.7.1](https://github.com/GUDHI/gudhi-devel/releases/tag/tags%2Fgudhi-release-3.7.1)
-- [3.8.0](https://github.com/GUDHI/gudhi-devel/releases/tag/tags%2Fgudhi-release-3.8.0)
-
-Notably for me, 3.4.1 doesn't build on macOS 12.6.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236864
-base-commit: 8bf9d7b02db6606910e96f1d7fb577a773c1d4e2
+ .../python-modules/gudhi/default.nix          |   4 +-
+ .../gudhi/remove_explicit_PYTHONPATH.patch    | 195 ++++++++++--------
+ 2 files changed, 110 insertions(+), 89 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gudhi/default.nix b/pkgs/development/python-modules/gudhi/default.nix
+index 392d6f9e8ceb..6fbba605da99 100644
+--- a/pkgs/development/python-modules/gudhi/default.nix
++++ b/pkgs/development/python-modules/gudhi/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "gudhi";
+-  version = "3.4.1";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GUDHI";
+     repo = "gudhi-devel";
+     rev = "tags/gudhi-release-${version}";
+     fetchSubmodules = true;
+-    sha256 = "1m03qazzfraxn62l1cb11icjz4x8q2sg9c2k3syw5v0yv9ndgx1v";
++    sha256 = "sha256-f2ajy4muG9vuf4JarGWZmdk/LF9OYd2KLSaGyY6BQrY=";
+   };
+ 
+   patches = [ ./remove_explicit_PYTHONPATH.patch ];
+diff --git a/pkgs/development/python-modules/gudhi/remove_explicit_PYTHONPATH.patch b/pkgs/development/python-modules/gudhi/remove_explicit_PYTHONPATH.patch
+index da1bffb283b8..2b8284ba216d 100644
+--- a/pkgs/development/python-modules/gudhi/remove_explicit_PYTHONPATH.patch
++++ b/pkgs/development/python-modules/gudhi/remove_explicit_PYTHONPATH.patch
+@@ -1,173 +1,194 @@
+ diff --git a/src/python/CMakeLists.txt b/src/python/CMakeLists.txt
+-index 5c1402a..48a1250 100644
++index 86a409b6..09544fb5 100644
+ --- a/src/python/CMakeLists.txt
+ +++ b/src/python/CMakeLists.txt
+-@@ -271,9 +271,6 @@ if(PYTHONINTERP_FOUND)
++@@ -329,15 +329,6 @@ if(PYTHONINTERP_FOUND)
+          WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+          COMMAND ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_BINARY_DIR}/setup.py" "build_ext" "--inplace")
+  
+ -    add_custom_target(python ALL DEPENDS gudhi.so
+ -                      COMMENT "Do not forget to add ${CMAKE_CURRENT_BINARY_DIR}/ to your PYTHONPATH before using examples or tests")
+ -
+-     install(CODE "execute_process(COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/setup.py install)")
+- 
+-   # Documentation generation is available through sphinx - requires all modules
+-@@ -295,14 +292,14 @@ if(PYTHONINTERP_FOUND)
+-                   # sphinx target requires gudhi.so, because conf.py reads gudhi version from it
+-                   add_custom_target(sphinx
+-                       WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/doc
+--                      COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+                      COMMAND ${CMAKE_COMMAND} -E env
+-                       ${SPHINX_PATH} -b html ${CMAKE_CURRENT_SOURCE_DIR}/doc ${CMAKE_CURRENT_BINARY_DIR}/sphinx
+-                       DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/gudhi.so"
+-                       COMMENT "${GUDHI_SPHINX_MESSAGE}" VERBATIM)
+- 
+-                   add_test(NAME sphinx_py_test
+-                            WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--                           COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+                           COMMAND ${CMAKE_COMMAND} -E env
+-                            ${SPHINX_PATH} -b doctest ${CMAKE_CURRENT_SOURCE_DIR}/doc ${CMAKE_CURRENT_BINARY_DIR}/doctest)
+- 
+-                   # Set missing or not modules
+-@@ -346,13 +343,13 @@ if(PYTHONINTERP_FOUND)
++-    # Path separator management for windows
++-    if (WIN32)
++-      set(GUDHI_PYTHON_PATH_ENV "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR};$ENV{PYTHONPATH}")
++-    else(WIN32)
++-      set(GUDHI_PYTHON_PATH_ENV "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}:$ENV{PYTHONPATH}")
++-    endif(WIN32)
++     # Documentation generation is available through sphinx - requires all modules
++     # Make it first as sphinx test is by far the longest test which is nice when testing in parallel
++     if(SPHINX_PATH)
++@@ -358,13 +349,13 @@ if(PYTHONINTERP_FOUND)
++                       # sphinx target requires gudhi.so, because conf.py reads gudhi version from it
++                       add_custom_target(sphinx
++                           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/doc
++-                          COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++                          COMMAND ${CMAKE_COMMAND} -E env
++                           ${SPHINX_PATH} -b html ${CMAKE_CURRENT_SOURCE_DIR}/doc ${CMAKE_CURRENT_BINARY_DIR}/sphinx
++                           DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/gudhi.so"
++                           COMMENT "${GUDHI_SPHINX_MESSAGE}" VERBATIM)
++                       add_test(NAME sphinx_py_test
++                                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-                               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++                               COMMAND ${CMAKE_COMMAND} -E env
++                                ${SPHINX_PATH} -b doctest ${CMAKE_CURRENT_SOURCE_DIR}/doc ${CMAKE_CURRENT_BINARY_DIR}/doctest)
++                       # Set missing or not modules
++                       set(GUDHI_MODULES ${GUDHI_MODULES} "python-documentation" CACHE INTERNAL "GUDHI_MODULES")
++@@ -408,13 +399,13 @@ if(PYTHONINTERP_FOUND)
++     # Cubical
++     add_test(NAME periodic_cubical_complex_barcode_persistence_from_perseus_file_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/periodic_cubical_complex_barcode_persistence_from_perseus_file_example.py"
++              --no-barcode -f ${CMAKE_SOURCE_DIR}/data/bitmap/CubicalTwoSphere.txt)
++ 
++     add_test(NAME random_cubical_complex_persistence_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/random_cubical_complex_persistence_example.py"
++              10 10 10)
++ 
++@@ -426,7 +417,7 @@ if(PYTHONINTERP_FOUND)
++ 
++       add_test(NAME cubical_complex_sklearn_itf_py_test
++                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++               COMMAND ${CMAKE_COMMAND} -E env
++                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/cubical_complex_sklearn_itf.py")
++     endif()
++ 
++@@ -435,7 +426,7 @@ if(PYTHONINTERP_FOUND)
+        # Bottleneck and Alpha
+        add_test(NAME alpha_rips_persistence_bottleneck_distance_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/alpha_rips_persistence_bottleneck_distance.py"
+                 -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off -t 0.15 -d 3)
++     endif (NOT CGAL_WITH_EIGEN3_VERSION VERSION_LESS 5.1.0)
++@@ -443,7 +434,7 @@ if(PYTHONINTERP_FOUND)
+        # Tangential
+        add_test(NAME tangential_complex_plain_homology_from_off_file_example_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/tangential_complex_plain_homology_from_off_file_example.py"
+                 --no-diagram -i 2 -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off)
+  
+-@@ -361,13 +358,13 @@ if(PYTHONINTERP_FOUND)
++@@ -452,13 +443,13 @@ if(PYTHONINTERP_FOUND)
+        # Witness complex
+        add_test(NAME euclidean_strong_witness_complex_diagram_persistence_from_off_file_example_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/euclidean_strong_witness_complex_diagram_persistence_from_off_file_example.py"
+                 --no-diagram -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off -a 1.0 -n 20 -d 2)
+  
+        add_test(NAME euclidean_witness_complex_diagram_persistence_from_off_file_example_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/euclidean_witness_complex_diagram_persistence_from_off_file_example.py"
+                 --no-diagram -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off -a 1.0 -n 20 -d 2)
+  
+-@@ -379,7 +376,7 @@ if(PYTHONINTERP_FOUND)
++@@ -467,7 +458,7 @@ if(PYTHONINTERP_FOUND)
+        # Bottleneck
+        add_test(NAME bottleneck_basic_example_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/bottleneck_basic_example.py")
+  
+-       if (PYBIND11_FOUND)
+-@@ -392,26 +389,26 @@ if(PYTHONINTERP_FOUND)
+-       file(COPY ${CMAKE_SOURCE_DIR}/data/points/COIL_database/lucky_cat_PCA1 DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/)
+-       add_test(NAME cover_complex_nerve_example_py_test
+-                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+               COMMAND ${CMAKE_COMMAND} -E env
+-                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/nerve_of_a_covering.py"
+-                -f human.off -c 2 -r 10 -g 0.3)
++       add_gudhi_py_test(test_bottleneck_distance)
++@@ -479,26 +470,26 @@ if(PYTHONINTERP_FOUND)
++     file(COPY ${CMAKE_SOURCE_DIR}/data/points/COIL_database/lucky_cat_PCA1 DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/)
++     add_test(NAME cover_complex_nerve_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/nerve_of_a_covering.py"
++              -f human.off -c 2 -r 10 -g 0.3)
+  
+-       add_test(NAME cover_complex_coordinate_gic_example_py_test
+-                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+               COMMAND ${CMAKE_COMMAND} -E env
+-                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/coordinate_graph_induced_complex.py"
+-                -f human.off -c 0 -v)
++     add_test(NAME cover_complex_coordinate_gic_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/coordinate_graph_induced_complex.py"
++              -f human.off -c 0 -v)
+  
+-       add_test(NAME cover_complex_functional_gic_example_py_test
+-                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+               COMMAND ${CMAKE_COMMAND} -E env
+-                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/functional_graph_induced_complex.py"
+-                -o lucky_cat.off
+-                -f lucky_cat_PCA1 -v)
++     add_test(NAME cover_complex_functional_gic_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/functional_graph_induced_complex.py"
++              -o lucky_cat.off
++              -f lucky_cat_PCA1 -v)
+  
+-       add_test(NAME cover_complex_voronoi_gic_example_py_test
+-                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+               COMMAND ${CMAKE_COMMAND} -E env
+-                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/voronoi_graph_induced_complex.py"
+-                -f human.off -n 700 -v)
++     add_test(NAME cover_complex_voronoi_gic_example_py_test
++              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++             COMMAND ${CMAKE_COMMAND} -E env
++              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/voronoi_graph_induced_complex.py"
++              -f human.off -n 700 -v)
+  
+-@@ -422,11 +419,11 @@ if(PYTHONINTERP_FOUND)
++@@ -506,15 +497,15 @@ if(PYTHONINTERP_FOUND)
+        # Alpha
+        add_test(NAME alpha_complex_from_points_example_py_test
+                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--               COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +               COMMAND ${CMAKE_COMMAND} -E env
+                 ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/alpha_complex_from_points_example.py")
++       add_test(NAME alpha_complex_from_generated_points_on_sphere_example_py_test
++                WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++-               COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+++               COMMAND ${CMAKE_COMMAND} -E env
++                ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/alpha_complex_from_generated_points_on_sphere_example.py")
+        add_test(NAME alpha_complex_diagram_persistence_from_off_file_example_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/alpha_complex_diagram_persistence_from_off_file_example.py"
+-              --no-diagram -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off -a 0.6)
++              --no-diagram -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off)
+        add_gudhi_py_test(test_alpha_complex)
+-@@ -441,13 +438,13 @@ if(PYTHONINTERP_FOUND)
+-     # Cubical
+-     add_test(NAME periodic_cubical_complex_barcode_persistence_from_perseus_file_example_py_test
+-              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+             COMMAND ${CMAKE_COMMAND} -E env
+-              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/periodic_cubical_complex_barcode_persistence_from_perseus_file_example.py"
+-              --no-barcode -f ${CMAKE_SOURCE_DIR}/data/bitmap/CubicalTwoSphere.txt)
+- 
+-     add_test(NAME random_cubical_complex_persistence_example_py_test
+-              WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
+-+             COMMAND ${CMAKE_COMMAND} -E env
+-              ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/random_cubical_complex_persistence_example.py"
+-              10 10 10)
+- 
+-@@ -456,19 +453,19 @@ if(PYTHONINTERP_FOUND)
++@@ -532,19 +523,19 @@ if(PYTHONINTERP_FOUND)
+      # Rips
+      add_test(NAME rips_complex_diagram_persistence_from_distance_matrix_file_example_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/example/rips_complex_diagram_persistence_from_distance_matrix_file_example.py"
+-              --no-diagram -f ${CMAKE_SOURCE_DIR}/data/distance_matrix/lower_triangular_distance_matrix.csv -e 12.0 -d 3)
++              --no-diagram -f ${CMAKE_SOURCE_DIR}/data/distance_matrix/lower_triangular_distance_matrix.csv -s , -e 12.0 -d 3)
+  
+      add_test(NAME rips_complex_diagram_persistence_from_off_file_example_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/example/rips_complex_diagram_persistence_from_off_file_example.py
+               --no-diagram -f ${CMAKE_SOURCE_DIR}/data/points/tore3D_300.off  -e 0.25 -d 3)
+  
+      add_test(NAME rips_complex_from_points_example_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/example/rips_complex_from_points_example.py)
+  
+      add_gudhi_py_test(test_rips_complex)
+-@@ -476,7 +473,7 @@ if(PYTHONINTERP_FOUND)
++@@ -552,7 +543,7 @@ if(PYTHONINTERP_FOUND)
+      # Simplex tree
+      add_test(NAME simplex_tree_example_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/example/simplex_tree_example.py)
+  
+      add_gudhi_py_test(test_simplex_tree)
+-@@ -485,7 +482,7 @@ if(PYTHONINTERP_FOUND)
++@@ -565,7 +556,7 @@ if(PYTHONINTERP_FOUND)
+      # Witness
+      add_test(NAME witness_complex_from_nearest_landmark_table_py_test
+               WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+--             COMMAND ${CMAKE_COMMAND} -E env "PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}"
++-             COMMAND ${CMAKE_COMMAND} -E env "${GUDHI_PYTHON_PATH_ENV}"
+ +             COMMAND ${CMAKE_COMMAND} -E env
+               ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/example/witness_complex_from_nearest_landmark_table.py)
+  
