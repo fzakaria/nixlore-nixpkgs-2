@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.policyuniverse: 1.5.1.20230526 -> 1.5.1.20230608
-Date: Fri, 09 Jun 2023 21:07:15 +0000
-Message-ID: <236806.merged.1686344835@nixpkgs.nixlore.dev>
-In-Reply-To: <236806@nixpkgs.nixlore.dev>
-References: <236806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] dataexplorer: 3.7.7 -> 3.7.8
+Date: Fri, 09 Jun 2023 21:09:28 +0000
+Message-ID: <236923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236806
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236923
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc27225e1712da8cf21f9123958a80d60ec842e.
+Bot-based backport to `release-23.05`, triggered by a label in #236209.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236923
+base-commit: 85bcb95aa83be667e562e781e9d186c57a07d757
