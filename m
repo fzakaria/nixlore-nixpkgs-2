@@ -1,41 +1,99 @@
-From: "rayanpiro" <rayanpiro@users.noreply.github.com>
+From: "rayanpiro" <rubensangria@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python3Packages.dagger-io: init at 0.6.1
-Date: Fri, 09 Jun 2023 20:12:44 +0000
-Message-ID: <236916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Adding dagger-io to python packages
+Date: Fri, 09 Jun 2023 20:12:45 +0000
+Message-ID: <236916.patch.e69e76da3a02@nixpkgs.nixlore.dev>
+In-Reply-To: <236916@nixpkgs.nixlore.dev>
+References: <236916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916/commits/e69e76da3a02ba630667f855e74f548eeed07d62
 X-GitHub-Login: rayanpiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New python module include.
-Name: [dagger-io](https://dagger.io/)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236916
-base-commit: 30a8e2f43bd834eaed9a4a32cbbbdd0436351681
+ .../python-modules/dagger-io/default.nix      | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dagger-io/default.nix
+
+diff --git a/pkgs/development/python-modules/dagger-io/default.nix b/pkgs/development/python-modules/dagger-io/default.nix
+new file mode 100644
+index 000000000000..38ac7c61fc12
+--- /dev/null
++++ b/pkgs/development/python-modules/dagger-io/default.nix
+@@ -0,0 +1,60 @@
++# pkgs = import (fetchTarball {
++# 	url = "https://github.com/NixOS/nixpkgs/archive/nixpkgs-unstable.tar.gz";
++# 	sha256 = "sha256:0s4hvb6zgbi3nqnh2r4q129q4672fv65cy02mxchddz7p5hg5sma";
++# }) {};
++
++{
++buildPythonPackage,
++fetchFromGitHub,
++pythonOlder,
++poetry-core,
++anyio,
++attrs,
++cattrs,
++graphql-core,
++gql,
++httpx,
++beartype,
++platformdirs,
++typing-extensions,
++rich,
++typer,
++strawberry-graphql,
++shellingham,
++colorama,
++} :
++
++buildPythonPackage rec {
++  pname = "dagger-io";
++  version = "v0.6.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.10";
++  
++  src = fetchFromGitHub
++    {
++      owner = "dagger";
++      repo = "dagger";
++      rev = version;
++      sha256 = "sha256-9QQ6aDCkTWNq5KOSGF6FH6UQrOYa51ctW3CMcGrCJAQ=";
++    } + "/sdk/python";
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    poetry-core
++    anyio
++    attrs
++    cattrs
++    graphql-core
++    gql
++    httpx
++    beartype
++    platformdirs
++    typing-extensions
++    rich
++    typer
++    strawberry-graphql
++    shellingham
++    colorama
++  ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c394e42aada2..a9955a8c3fdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2285,6 +2285,8 @@ self: super: with self; {
+ 
+   daemonocle = callPackage ../development/python-modules/daemonocle { };
+ 
++  dagger-io = callPackage ../development/python-modules/dagger-io { };
++
+   daiquiri = callPackage ../development/python-modules/daiquiri { };
+ 
+   dalle-mini = callPackage ../development/python-modules/dalle-mini { };
