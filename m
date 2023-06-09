@@ -1,30 +1,21 @@
-From: "m0rg-dev" <m0rg-dev@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: po4a on Darwin
-Date: Fri, 09 Jun 2023 19:12:08 +0000
-Message-ID: <236560.c1585024876@nixpkgs.nixlore.dev>
-In-Reply-To: <236560@nixpkgs.nixlore.dev>
-References: <236560@nixpkgs.nixlore.dev>
+Subject: Re: Lemmy 0.17.3 crashes with "Couldn't run DB Migrations"
+Date: Fri, 09 Jun 2023 19:18:45 +0000
+Message-ID: <236890.c1585030861@nixpkgs.nixlore.dev>
+In-Reply-To: <236890@nixpkgs.nixlore.dev>
+References: <236890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236560#issuecomment-1585024876
-X-GitHub-Login: m0rg-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236890#issuecomment-1585030861
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, `msginit` output changed again:
+it looks like the problem is coming from https://github.com/LemmyNet/lemmy/blob/main/crates/db_schema/src/utils.rs#L164
+reading the description of the function https://docs.rs/diesel_migrations/latest/diesel_migrations/macro.embed_migrations.html
+this looks like diesel can't find embedded migrations.
+I think the only way this can be fixed is to patch the code to get the path of the embedded migrations from the environment.
+@marcusramberg maybe you haven't run into this because you started running with the latest version ?
 
-```
-    #   --- cfg/multiple-nopotpo/_multiple.de.po        2023-01-01 00:30:43.000000000 +0000
-    #   +++ tmp/cfg/multiple-nopotpo-cur/multiple.de.po 2023-06-09 19:08:11.253778396 +0000
-    #   @@ -1,7 +1,8 @@
-    #    # German translations for po package
-    #   -# Copyright (C) 2020 Free Software Foundation, Inc.
-    #   +# German translation for po
-    #   +# Copyright (C) 2023 Free Software Foundation, Inc.
-    #    # This file is distributed under the same license as the po package.
-    #   -# Automatically generated, 2020.
-    #   +# Automatically generated, 2023.
-```
-
-The date is different (as in mquinson/po4a#338), but what I didn't notice at first glance is that `po package` has also changed to `po`. Presumably that's new in `gettext` 0.21.1. It'll need an upstream issue against po4a
+Is anyone interested in making the fix ? (there could be another way to fix this, I'm open to supporting whatever solution anyone finds).
