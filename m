@@ -1,224 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/wyoming/faster-whisper: init
-Date: Fri, 09 Jun 2023 16:24:08 +0000
-Message-ID: <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
-In-Reply-To: <236875@nixpkgs.nixlore.dev>
-References: <236875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pysrim: remove pytest-runner
+Date: Fri, 09 Jun 2023 16:24:40 +0000
+Message-ID: <236876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/f213f33f156575661264dee8dbf81ab7c419751d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../services/audio/wyoming/faster-whisper.nix | 186 ++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100644 nixos/modules/services/audio/wyoming/faster-whisper.nix
+###### Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 858252c4ba15..7377f2e937de 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -328,6 +328,7 @@
-   ./services/audio/spotifyd.nix
-   ./services/audio/squeezelite.nix
-   ./services/audio/tts.nix
-+  ./services/audio/wyoming/faster-whisper.nix
-   ./services/audio/wyoming/piper.nix
-   ./services/audio/ympd.nix
-   ./services/backup/automysqlbackup.nix
-diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-new file mode 100644
-index 000000000000..6317709b2475
---- /dev/null
-+++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-@@ -0,0 +1,186 @@
-+{ config
-+, lib
-+, pkgs
-+, ...
-+}:
-+
-+let
-+  cfg = config.services.wyoming.faster-whisper;
-+
-+  inherit (lib)
-+    escapeShellArgs
-+    mkOption
-+    mdDoc
-+    mkEnableOption
-+    mkPackageOptionMD
-+    types
-+    ;
-+
-+  inherit (builtins)
-+    toString
-+    ;
-+
-+in
-+
-+{
-+  options.services.wyoming.faster-whisper = with types; {
-+    package = mkPackageOptionMD pkgs "wyoming-faster-whisper" { };
-+
-+    servers = mkOption {
-+      default = {};
-+      description = mdDoc ''
-+        Attribute set of faster-whisper instances to spawn.
-+      '';
-+      type = types.attrsOf (types.submodule (
-+        { ... }: {
-+          options = {
-+            enable = mkEnableOption (mdDoc "Wyoming faster-whisper server");
-+
-+            model = mkOption {
-+              type = enum [
-+                "tiny"
-+                "tiny-int8"
-+                "base"
-+                "base-int8"
-+                "small"
-+                "small-int8"
-+                "medium"
-+                "medium-int8"
-+              ];
-+              default = "tiny-int8";
-+              example = "medium-int8";
-+              description = mdDoc ''
-+                Name of the voice model to use.
-+              '';
-+            };
-+
-+            uri = mkOption {
-+              type = strMatching "^(tcp|unix)://.*$";
-+              example = "tcp://0.0.0.0:10300";
-+              description = mdDoc ''
-+                URI to bind the wyoming server to.
-+              '';
-+            };
-+
-+            device = mkOption {
-+              # https://opennmt.net/CTranslate2/python/ctranslate2.models.Whisper.html#
-+              type = types.enum [
-+                "cpu"
-+                "cuda"
-+                "auto"
-+              ];
-+              default = "cpu";
-+              description = mdDoc ''
-+                Id of a speaker in a multi-speaker model.
-+              '';
-+            };
-+
-+            language = mkOption {
-+              type = enum [
-+                # https://github.com/home-assistant/addons/blob/master/whisper/config.yaml#L20
-+                "auto" "af" "am" "ar" "as" "az" "ba" "be" "bg" "bn" "bo" "br" "bs" "ca" "cs" "cy" "da" "de" "el" "en" "es" "et" "eu" "fa" "fi" "fo" "fr" "gl" "gu" "ha" "haw" "he" "hi" "hr" "ht" "hu" "hy" "id" "is" "it" "ja" "jw" "ka" "kk" "km" "kn" "ko" "la" "lb" "ln" "lo" "lt" "lv" "mg" "mi" "mk" "ml" "mn" "mr" "ms" "mt" "my" "ne" "nl" "nn" "no" "oc" "pa" "pl" "ps" "pt" "ro" "ru" "sa" "sd" "si" "sk" "sl" "sn" "so" "sq" "sr" "su" "sv" "sw" "ta" "te" "tg" "th" "tk" "tl" "tr" "tt" "uk" "ur" "uz" "vi" "yi" "yo" "zh"
-+              ];
-+              example = "en";
-+              description = mdDoc ''
-+                The language used to to parse words and sentences.
-+              '';
-+            };
-+
-+            beamSize = mkOption {
-+              type = ints.unsigned;
-+              default = 1;
-+              example = 5;
-+              description = mdDoc ''
-+                The number of beams to use in beam search.
-+              '';
-+              apply = toString;
-+            };
-+
-+            extraArgs = mkOption {
-+              type = listOf str;
-+              default = [ ];
-+              description = mdDoc ''
-+                Extra arguments to pass to the server commandline.
-+              '';
-+              apply = escapeShellArgs;
-+            };
-+          };
-+        }
-+      ));
-+    };
-+  };
-+
-+  config = let
-+    inherit (lib)
-+      mapAttrs'
-+      mkIf
-+      nameValuePair
-+    ;
-+  in mkIf (cfg.servers != {}) {
-+    systemd.services = mapAttrs' (server: options:
-+      nameValuePair "wyoming-faster-whisper-${server}" {
-+        description = "Wyoming faster-whisper server instance ${server}";
-+        after = [
-+          "network-online.target"
-+        ];
-+        wantedBy = [
-+          "multi-user.target"
-+        ];
-+        serviceConfig = {
-+          DynamicUser = true;
-+          User = "wyoming-faster-whisper";
-+          StateDirectory = "wyoming/faster-whisper";
-+          # https://github.com/home-assistant/addons/blob/master/whisper/rootfs/etc/s6-overlay/s6-rc.d/whisper/run
-+          ExecStart = ''
-+            ${cfg.package}/bin/wyoming-faster-whisper \
-+              --data-dir $STATE_DIRECTORY \
-+              --download-dir $STATE_DIRECTORY \
-+              --uri ${options.uri} \
-+              --model ${options.model} \
-+              --language ${options.language} \
-+              --beam-size ${options.beamSize} ${options.extraArgs}
-+          '';
-+          CapabilityBoundingSet = "";
-+          DeviceAllow = if builtins.elem options.device [ "cuda" "auto" ] then [
-+            # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
-+            "/dev/nvidia1"
-+            "/dev/nvidia2"
-+            "/dev/nvidia3"
-+            "/dev/nvidia4"
-+            "/dev/nvidia-caps/nvidia-cap1"
-+            "/dev/nvidia-caps/nvidia-cap2"
-+            "/dev/nvidiactl"
-+            "/dev/nvidia-modeset"
-+            "/dev/nvidia-uvm"
-+            "/dev/nvidia-uvm-tools"
-+          ] else "";
-+          DevicePolicy = "closed";
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          PrivateDevices = true;
-+          PrivateUsers = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectControlGroups = true;
-+          ProtectProc = "invisible";
-+          ProcSubset = "pid";
-+          RestrictAddressFamilies = [
-+            "AF_INET"
-+            "AF_INET6"
-+            "AF_UNIX"
-+          ];
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+          ];
-+          UMask = "0077";
-+        };
-+      }) cfg.servers;
-+  };
-+}
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236876
+base-commit: a175ac6ba894f5775b4fd95eabaa2cfff5b4a419
