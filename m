@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] browserpass: autopatchelf only on linux + testVersion
-Date: Fri, 09 Jun 2023 12:40:26 +0000
-Message-ID: <236831.merged.1686314426@nixpkgs.nixlore.dev>
-In-Reply-To: <236831@nixpkgs.nixlore.dev>
-References: <236831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lerpn: init at unstable-2023-06-08
+Date: Fri, 09 Jun 2023 12:41:17 +0000
+Message-ID: <236761.rc1224249500@nixpkgs.nixlore.dev>
+In-Reply-To: <236761.rc1223853444@nixpkgs.nixlore.dev>
+References: <236761@nixpkgs.nixlore.dev> <236761.rc1223853444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236831
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236761#discussion_r1224249500
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c9c2ae18ead70f33201e4f7c218f6444c1615c74.
+> diff --git a/pkgs/tools/misc/lerpn/default.nix b/pkgs/tools/misc/lerpn/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  dontUseSetuptoolsCheck = true; # doesn't halt
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitea.alexisvl.rocks/alexisvl/lerpn";
+> +    description = "Curses RPN calculator written in straight Python";
+> +    maintainers = with maintainers; [ ckie ];
+> +    license = licenses.gpl3;
+
+ah, missed that.
