@@ -1,37 +1,24 @@
-From: "kilianar" <mail@kilianar.de>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 6.19.1 -> 6.20.0
-Date: Fri, 09 Jun 2023 07:58:11 +0000
-Message-ID: <236801.patch.28ce877977fd@nixpkgs.nixlore.dev>
-In-Reply-To: <236801@nixpkgs.nixlore.dev>
-References: <236801@nixpkgs.nixlore.dev>
+Subject: Re: Keyd settings can't remap non alpha keys
+Date: Fri, 09 Jun 2023 07:59:40 +0000
+Message-ID: <236622.c1584142297@nixpkgs.nixlore.dev>
+In-Reply-To: <236622@nixpkgs.nixlore.dev>
+References: <236622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236801/commits/28ce877977fd93a67e2525f89a52829ddf59e956
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236622#issuecomment-1584142297
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v6.20.0
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I found a solution where you enter the name of the key instead of the symbol. E.g `equal = "1"`, `minus = "2"`, 
+```nix
+# remap "+"
+shift = {
+equal = "1";
+};
+```
+I found names here https://github.com/rvaiya/keyd/blob/2338f11b1ddd81eaddd957de720a3b4279222da0/t/keys.py#L31
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 4d9253087e67..39f5ac401c6d 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "6.19.1";
-+  version = "6.20.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Fm2484ztsSc80waJBvy7rHGnNBFxCvbbrsHDBCZ2kxA=";
-+    hash = "sha256-1X7folCrXzNwSCWnepD9MFW9Ujx+PwoK0ih+zgEtA7o=";
-   };
- 
-   # https://sources.debian.org/patches/calibre/${finalAttrs.version}+dfsg-1
+Will this be satisfactory for your purposes?
