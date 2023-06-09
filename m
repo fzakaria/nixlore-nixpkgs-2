@@ -1,15 +1,27 @@
-From: "dweipert-3138720606" <dweipert-3138720606@users.noreply.github.com>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpDocumentor: init at 3.3.1
-Date: Wed, 07 Jun 2023 18:58:57 +0000
-Message-ID: <221985.closed.1686164337@nixpkgs.nixlore.dev>
-In-Reply-To: <221985@nixpkgs.nixlore.dev>
-References: <221985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pandoc: init at 2.4
+Date: Fri, 09 Jun 2023 12:43:35 +0000
+Message-ID: <222053.rc1224253865@nixpkgs.nixlore.dev>
+In-Reply-To: <222053.rc1141460146@nixpkgs.nixlore.dev>
+References: <222053@nixpkgs.nixlore.dev> <222053.rc1141460146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221985
-X-GitHub-Login: dweipert-3138720606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222053#discussion_r1224253865
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pandoc/default.nix b/pkgs/development/python-modules/pandoc/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, lib
+> +, plumbum
+> +, ply
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pandoc";
+> +  version = "2.3";
+
+It seems python 3.7 is no longer maintained in nixpkgs. I'll drop the `disabled` attribute.
