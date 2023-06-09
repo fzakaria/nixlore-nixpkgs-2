@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: 20221102.1 -> 20230529.0
-Date: Thu, 08 Jun 2023 22:14:42 +0000
-Message-ID: <235852.c1583459648@nixpkgs.nixlore.dev>
-In-Reply-To: <235852@nixpkgs.nixlore.dev>
-References: <235852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
+Date: Fri, 09 Jun 2023 00:57:17 +0000
+Message-ID: <235802.rc1223704628@nixpkgs.nixlore.dev>
+In-Reply-To: <235802.rc1216028714@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev> <235802.rc1216028714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235852#issuecomment-1583459648
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#discussion_r1223704628
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR wasn't read yet, but I didn't mark it as a draft. I've filed #236748 for reversal.
+> diff --git a/pkgs/development/python-modules/async-tkinker-loop/default.nix b/pkgs/development/python-modules/async-tkinker-loop/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "async_tkinter_loop";
+> +    hash = "sha256-+9AvnYIZMWCbpCEKdbIadyU8zgyUlW/fRYYyDOxAzeg=";
+> +  };
+> +
+> +  buildInputs = with python3.pkgs; [
+
+Please add `poetry-core` to the above parameters.
