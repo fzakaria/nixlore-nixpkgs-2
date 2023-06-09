@@ -1,42 +1,72 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-lint: remove top-level attribute
-Date: Fri, 09 Jun 2023 02:08:33 +0000
-Message-ID: <236766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-lint: remove top-level attribute, rename nixpkgs-lint-community to it
+Date: Fri, 09 Jun 2023 02:08:34 +0000
+Message-ID: <236766.patch.000009758387@nixpkgs.nixlore.dev>
+In-Reply-To: <236766@nixpkgs.nixlore.dev>
+References: <236766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766/commits/00000975838747215016dfbd62fe99ea1386f23c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-see discussions in #234895
-
-didn't add an alias since the purpose is to add [nix-community/nixpkgs-lint](https://github.com/nix-community/nixpkgs-lint) under the same name, not sure if this is the right thing to do here
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236766
-base-commit: c44a3b00dd5a19651665ed166cca9c24e7c87b40
+ maintainers/scripts/nixpkgs-lint.nix | 24 ------------------------
+ pkgs/top-level/all-packages.nix      |  4 +---
+ 2 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 maintainers/scripts/nixpkgs-lint.nix
+
+diff --git a/maintainers/scripts/nixpkgs-lint.nix b/maintainers/scripts/nixpkgs-lint.nix
+deleted file mode 100644
+index 873905373af0..000000000000
+--- a/maintainers/scripts/nixpkgs-lint.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, lib, makeWrapper, perl, perlPackages }:
+-
+-stdenv.mkDerivation {
+-  name = "nixpkgs-lint-1";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ perl perlPackages.XMLSimple ];
+-
+-  dontUnpack = true;
+-  buildPhase = "true";
+-
+-  installPhase =
+-    ''
+-      mkdir -p $out/bin
+-      cp ${./nixpkgs-lint.pl} $out/bin/nixpkgs-lint
+-      wrapProgram $out/bin/nixpkgs-lint --set PERL5LIB $PERL5LIB
+-    '';
+-
+-  meta = with lib; {
+-    maintainers = [ maintainers.eelco ];
+-    description = "A utility for Nixpkgs contributors to check Nixpkgs for common errors";
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e3a43c73b41..d9ec8106343c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -122,8 +122,6 @@ with pkgs;
+ 
+   nix-generate-from-cpan = callPackage ../../maintainers/scripts/nix-generate-from-cpan.nix { };
+ 
+-  nixpkgs-lint = callPackage ../../maintainers/scripts/nixpkgs-lint.nix { };
+-
+   common-updater-scripts = callPackage ../common-updater/scripts.nix { };
+ 
+   genericUpdater = callPackage ../common-updater/generic-updater.nix { };
+@@ -39726,7 +39724,7 @@ with pkgs;
+ 
+   nixpkgs-hammering = callPackage ../tools/nix/nixpkgs-hammering { };
+ 
+-  nixpkgs-lint-community = callPackage ../tools/nix/nixpkgs-lint { };
++  nixpkgs-lint = callPackage ../tools/nix/nixpkgs-lint { };
+ 
+   rnix-hashes = callPackage ../tools/nix/rnix-hashes { };
+ 
