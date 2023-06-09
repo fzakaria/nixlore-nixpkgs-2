@@ -1,81 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.libais: remove pytest-runner
-Date: Fri, 09 Jun 2023 17:08:16 +0000
-Message-ID: <236888.patch.a6ce8b92fc73@nixpkgs.nixlore.dev>
-In-Reply-To: <236888@nixpkgs.nixlore.dev>
-References: <236888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] kdiff3: 1.10.1 -> 1.10.4
+Date: Fri, 09 Jun 2023 17:08:19 +0000
+Message-ID: <236878.c1584899536@nixpkgs.nixlore.dev>
+In-Reply-To: <236878@nixpkgs.nixlore.dev>
+References: <236878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236888/commits/a6ce8b92fc736c165870a5aa8143841e28b315f2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236878#issuecomment-1584899536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- adjust inputs
-- disable on unsupported Python releases
-- add pythonImportsCheck
----
- .../python-modules/libais/default.nix         | 36 +++++++++++++++----
- 1 file changed, 30 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libais/default.nix b/pkgs/development/python-modules/libais/default.nix
-index fbf0224204e8..ba42d47d346d 100644
---- a/pkgs/development/python-modules/libais/default.nix
-+++ b/pkgs/development/python-modules/libais/default.nix
-@@ -1,25 +1,49 @@
--{ lib, buildPythonPackage, fetchPypi,
--  six, pytest, pytest-runner, pytest-cov, coverage
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, six
- }:
-+
- buildPythonPackage rec {
-   pname = "libais";
-   version = "0.17";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0pyka09h8nb0vlzh14npq4nxmzg1046lr3klgn97dsf5k0iflapb";
-+    hash = "sha256-6yrqIpjF6XaSfXSOTA0B4f3aLcHXkgA/3WBZBBNQ018=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'," ""
-+  '';
-+
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-   # data files missing
-   doCheck = false;
- 
--  nativeCheckInputs = [ pytest pytest-runner pytest-cov coverage ];
--  propagatedBuildInputs = [ six ];
-+  pythonImportsCheck = [
-+    "ais"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/schwehr/libais";
-     description = "Library for decoding maritime Automatic Identification System messages";
-+    homepage = "https://github.com/schwehr/libais";
-+    changelog = "https://github.com/schwehr/libais/blob/master/Changelog.md";
-     license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-   };
- }
+Either way, 1.10.1 with the always-crashing behavior is a bad case, so I expect we should merge this.
