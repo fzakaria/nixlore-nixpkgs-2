@@ -1,12 +1,12 @@
 From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pdfstudio2023: init at 2023.0.1, pdfstudioviewer: 2022.2.4->2023.0.1
-Date: Fri, 09 Jun 2023 20:23:12 +0000
-Message-ID: <236917.patch.010d12b5af6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pdfstudio2023: init at 2023.0.3 pdfstudio2022: 2022.2.4 -> 2022.2.5 pdfstudio2021: 2021.2.1 -> 2022.2.2 pdfstudioviewer: 2022.2.4 -> 2023.0.3
+Date: Fri, 09 Jun 2023 20:23:13 +0000
+Message-ID: <236917.patch.3055084aaf59@nixpkgs.nixlore.dev>
 In-Reply-To: <236917@nixpkgs.nixlore.dev>
 References: <236917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236917/commits/010d12b5af6c2fb81eb50bae447c1c9f3b8d8da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236917/commits/3055084aaf59bbb2f7cda45c4b274754e9d6b207
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
