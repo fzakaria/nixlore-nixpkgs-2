@@ -1,40 +1,92 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] baserow: 1.14.0 -> 1.17.2, baserow-front: init at 1.17.2, nixos/baserow: init, nixos/tests/baserow: init
-Date: Fri, 09 Jun 2023 16:32:39 +0000
-Message-ID: <236877@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] baserow: added front
+Date: Fri, 09 Jun 2023 16:32:40 +0000
+Message-ID: <236877.patch.df3fbeae4280@nixpkgs.nixlore.dev>
+In-Reply-To: <236877@nixpkgs.nixlore.dev>
+References: <236877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/df3fbeae4280161fdf2efbbe4a200268efed1753
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This brings Baserow to nixpkgs properly.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236877
-base-commit: 904f7ef24d0632ab686e01dba2153b0b7e91f1b7
+ pkgs/servers/baserow/frontend.nix | 67 +++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/servers/baserow/frontend.nix
+
+diff --git a/pkgs/servers/baserow/frontend.nix b/pkgs/servers/baserow/frontend.nix
+new file mode 100644
+index 000000000000..14426fd15f19
+--- /dev/null
++++ b/pkgs/servers/baserow/frontend.nix
+@@ -0,0 +1,67 @@
++{ pkgs
++, lib
++, stdenv
++, fetchFromGitLab
++, makeWrapper
++, python3
++, fetchYarnDeps
++, fixup_yarn_lock
++, pkg-config
++, libsass
++, nodejs-16_x
++}:
++
++let
++  yarn_env = (pkgs.yarn.override { nodejs = nodejs-16_x; });
++  node = nodejs-16_x;
++in
++stdenv.mkDerivation rec {
++  pname = "baserow-front";
++  version = "1.14.0";
++  src = fetchFromGitLab {
++    owner = "bramw";
++    repo = "baserow";
++    rev = "refs/tags/${version}";
++    hash = "sha256-zT2afl3QNE2dO3JXjsZXqSmm1lv3EorG3mYZLQQMQ2Q=";
++  };
++
++  nativeBuildInputs = [ python3 yarn_env fixup_yarn_lock nodejs-16_x pkg-config libsass ];
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = src + "/web-frontend/yarn.lock";
++    sha256 = "sha256-4WGU9GxBL82XmfaeRZtzwrRcTvL7yFfgpQ+enwq3xm8=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    export HOME=$PWD
++    export NODE_OPTIONS=--openssl-legacy-provider
++    cd web-frontend
++    fixup_yarn_lock yarn.lock
++    yarn config --offline set yarn-offline-mirror $offlineCache
++    yarn install --offline --frozen-lockfile --ignore-scripts
++    patchShebangs node_modules
++
++    mkdir -p $HOME/.node-gyp/${node.version}
++    echo 9 > $HOME/.node-gyp/${node.version}/installVersion
++
++    ln -sfv ${node}/include $HOME/.node-gyp/${node.version}
++    export npm_config_nodedir=${node}
++
++    pushd node_modules/node-sass
++    LIBSASS_EXT=auto yarn run build --offline
++    popd
++
++    NUXT_TELEMETRY_DISABLED=1 yarn build-local
++    cd ../
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r . $out
++  '';
++
++  distPhase = "true";
++
++}
