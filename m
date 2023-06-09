@@ -1,42 +1,91 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.sensirion-ble: init at 0.1.0
-Date: Fri, 09 Jun 2023 20:56:15 +0000
-Message-ID: <236921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.sensirion-ble: init at 0.1.0
+Date: Fri, 09 Jun 2023 20:56:16 +0000
+Message-ID: <236921.patch.f2a6152b154d@nixpkgs.nixlore.dev>
+In-Reply-To: <236921@nixpkgs.nixlore.dev>
+References: <236921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236921/commits/f2a6152b154d35a3ec294a7a591744bf74f0eb08
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Parser for Sensirion BLE devices
-
-https://github.com/akx/sensirion-ble
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236921
-base-commit: b6088ea2f32335978f366708440b0f4ded5b7f9f
+ .../python-modules/sensirion-ble/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sensirion-ble/default.nix
+
+diff --git a/pkgs/development/python-modules/sensirion-ble/default.nix b/pkgs/development/python-modules/sensirion-ble/default.nix
+new file mode 100644
+index 000000000000..68e9f2302b60
+--- /dev/null
++++ b/pkgs/development/python-modules/sensirion-ble/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, hatchling
++, bluetooth-data-tools
++, bluetooth-sensor-state-data
++, home-assistant-bluetooth
++, sensor-state-data
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "sensirion-ble";
++  version = "0.1.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "akx";
++    repo = "sensirion-ble";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-7l76/Bci1ztt2CfwytLOySK6IL8IDijpB0AYhksRP7o=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=sensirion_ble --cov-report=term-missing:skip-covered" ""
++  '';
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    bluetooth-data-tools
++    bluetooth-sensor-state-data
++    home-assistant-bluetooth
++    sensor-state-data
++  ];
++
++  pythonImportsCheck = [
++    "sensirion_ble"
++  ];
++
++  meta = with lib; {
++    description = "Parser for Sensirion BLE devices";
++    homepage = "https://github.com/akx/sensirion-ble";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c394e42aada2..e44b27d24d48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11040,6 +11040,8 @@ self: super: with self; {
+ 
+   sense-energy = callPackage ../development/python-modules/sense-energy { };
+ 
++  sensirion-ble = callPackage ../development/python-modules/sensirion-ble { };
++
+   sensor-state-data = callPackage ../development/python-modules/sensor-state-data { };
+ 
+   sensorpro-ble = callPackage ../development/python-modules/sensorpro-ble { };
