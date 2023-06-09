@@ -1,82 +1,41 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gephi: 0.9.6 -> 0.10.1
-Date: Fri, 09 Jun 2023 05:40:09 +0000
-Message-ID: <236787.patch.716179c54e70@nixpkgs.nixlore.dev>
-In-Reply-To: <236787@nixpkgs.nixlore.dev>
-References: <236787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-callvis: init at 0.7.0
+Date: Fri, 09 Jun 2023 05:54:39 +0000
+Message-ID: <236788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236787/commits/716179c54e7007b67d0d244ba6ca965ee68a80a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236788
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* gephi requires Java 11 to run according to https://gephi.org/users/requirements/
+###### Description of changes
 
-(cherry picked from commit 2c9092a37779b1350f8f3b06afff2788dac78ec2)
+Visualize call graph of a Go program using Graphviz
+https://github.com/ofabry/go-callvis
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../science/misc/gephi/default.nix             | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
-index bb17fcc9c283..a5bf1a2da2b6 100644
---- a/pkgs/applications/science/misc/gephi/default.nix
-+++ b/pkgs/applications/science/misc/gephi/default.nix
-@@ -1,20 +1,20 @@
--{ lib, stdenv, fetchFromGitHub, jdk, maven, javaPackages }:
-+{ lib, stdenv, fetchFromGitHub, jdk11, maven, javaPackages }:
- 
- let
--  version = "0.9.6";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "gephi";
-     repo = "gephi";
-     rev = "v${version}";
--    sha256 = "sha256-3+tOwcE7TUeexJCugFsx9SgsKeb7ApNqbMEIi9QaKPE=";
-+    hash = "sha256-ZNSEaiD32zFfF2ISKa1CmcT9Nq6r5i2rNHooQAcVbn4=";
-   };
- 
-   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
-   deps = stdenv.mkDerivation {
-     name = "gephi-${version}-deps";
-     inherit src;
--    buildInputs = [ jdk maven ];
-+    buildInputs = [ jdk11 maven ];
-     buildPhase = ''
-       while mvn package -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
-         echo "timeout, restart maven to continue downloading"
-@@ -24,7 +24,7 @@ let
-     installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "sha256-kIPsZN0alRAgiMbckQnMWKOKtCZ37D/6MgT17VYcr+s=";
-+    outputHash = "sha256-OdW4M5nGEkYkmHpRLM4cBQtk4SJII2uqM8TXb6y4eXk=";
-   };
- in
- stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
- 
-   inherit src;
- 
--  buildInputs = [ jdk maven ];
-+  buildInputs = [ jdk11 maven ];
- 
-   buildPhase = ''
-     # 'maven.repo.local' must be writable so copy it out of nix store
-@@ -49,10 +49,10 @@ stdenv.mkDerivation {
- 
-     # use self-compiled JOGL to avoid patchelf'ing .so inside jars
-     rm $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-{jogl,gluegen}/*.jar
--    cp ${javaPackages.jogl_2_3_2}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
--    cp ${javaPackages.jogl_2_3_2}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
-+    cp ${javaPackages.jogl_2_4_0}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
-+    cp ${javaPackages.jogl_2_4_0}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
- 
--    echo "jdkhome=${jdk}" >> $out/etc/gephi.conf
-+    printf "\n\njdkhome=${jdk11}\n" >> $out/etc/gephi.conf
-   '';
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/236788
+base-commit: e1353e780ef081d623f140e00c498a23f56a6784
