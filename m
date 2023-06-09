@@ -1,24 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.7 -> 2.1.0
-Date: Fri, 09 Jun 2023 03:16:53 +0000
-Message-ID: <236756.rc1223793279@nixpkgs.nixlore.dev>
-In-Reply-To: <236756.patch.4629209e3931@nixpkgs.nixlore.dev>
-References: <236756@nixpkgs.nixlore.dev> <236756.patch.4629209e3931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyunifiprotect: 4.10.1 -> 4.10.2
+Date: Fri, 09 Jun 2023 03:17:33 +0000
+Message-ID: <236719.r1471144221@nixpkgs.nixlore.dev>
+In-Reply-To: <236719@nixpkgs.nixlore.dev>
+References: <236719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236756#discussion_r1223793279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236719#pullrequestreview-1471144221
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-> @@ -40,6 +42,10 @@ buildPythonPackage rec {
->      setuptools
->    ];
->  
-> +  preCheck = ''
-> +    unset PDM_BUILD_SCM_VERSION
-> +  '';
+Approved.
 
-What's the purpose of this?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
