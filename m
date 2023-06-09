@@ -1,32 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 09 Jun 2023 20:34:07 +0000
-Message-ID: <236919.patch.7099d6b8fbef@nixpkgs.nixlore.dev>
-In-Reply-To: <236919@nixpkgs.nixlore.dev>
-References: <236919@nixpkgs.nixlore.dev>
+Subject: Re: Lemmy 0.17.3 crashes with "Couldn't run DB Migrations"
+Date: Fri, 09 Jun 2023 20:34:24 +0000
+Message-ID: <236890.c1585097045@nixpkgs.nixlore.dev>
+In-Reply-To: <236890@nixpkgs.nixlore.dev>
+References: <236890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236919/commits/7099d6b8fbefddc146684f6c637b9d33f16f39ef
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236890#issuecomment-1585097045
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7bebac1b445a..2969b0acff22 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3645,7 +3645,8 @@
-     "siren" = ps: with ps; [
-     ];
-     "sisyphus" = ps: with ps; [
--    ]; # missing inputs: sisyphus-control
-+      sisyphus-control
-+    ];
-     "sky_hub" = ps: with ps; [
-       pyskyqhub
-     ];
+(I was seeing the same error with 0.17.2 as well until I gave the lemmy database user pg superuser)
