@@ -1,103 +1,115 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python310Packages.faster-whisper: init at 0.6.0
-Date: Fri, 09 Jun 2023 16:24:03 +0000
-Message-ID: <236875.patch.9d1d140acfad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] wyoming-piper: init at 0.0.3
+Date: Fri, 09 Jun 2023 16:24:04 +0000
+Message-ID: <236875.patch.3e235f99b9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <236875@nixpkgs.nixlore.dev>
 References: <236875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/9d1d140acfad806f5768d4e5d276b55a3a4c50b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/3e235f99b9ce612aae9abb89cdd2920d6d56f021
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Faster Whisper transcription with CTranslate2
+Wyoming Server for Piper, a fast local neural TTS system.
 ---
- .../python-modules/faster-whisper/default.nix | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/faster-whisper/default.nix
+ .../audio/wyoming/piper-entrypoint.patch      | 30 +++++++++++++++
+ pkgs/tools/audio/wyoming/piper.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 69 insertions(+)
+ create mode 100644 pkgs/tools/audio/wyoming/piper-entrypoint.patch
+ create mode 100644 pkgs/tools/audio/wyoming/piper.nix
 
-diff --git a/pkgs/development/python-modules/faster-whisper/default.nix b/pkgs/development/python-modules/faster-whisper/default.nix
+diff --git a/pkgs/tools/audio/wyoming/piper-entrypoint.patch b/pkgs/tools/audio/wyoming/piper-entrypoint.patch
 new file mode 100644
-index 000000000000..86529151e91c
+index 000000000000..c2e4245e5b25
 --- /dev/null
-+++ b/pkgs/development/python-modules/faster-whisper/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/tools/audio/wyoming/piper-entrypoint.patch
+@@ -0,0 +1,30 @@
++diff --git a/setup.py b/setup.py
++index 1355313..3b144c1 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -35,4 +35,9 @@ setup(
++         "Programming Language :: Python :: 3.10",
++     ],
++     keywords="rhasspy wyoming piper",
+++    entry_points={
+++        'console_scripts': [
+++            'wyoming-piper = wyoming_piper:__main__.run'
+++        ]
+++    }
++ )
++diff --git a/wyoming_piper/__main__.py b/wyoming_piper/__main__.py
++index f60cf13..a0a15f7 100755
++--- a/wyoming_piper/__main__.py
+++++ b/wyoming_piper/__main__.py
++@@ -143,5 +143,9 @@ async def main() -> None:
++ 
++ # -----------------------------------------------------------------------------
++ 
++-if __name__ == "__main__":
+++def run():
++     asyncio.run(main())
+++
+++
+++if __name__ == "__main__":
+++    run()
++\ No newline at end of file
+diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
+new file mode 100644
+index 000000000000..830f72059653
+--- /dev/null
++++ b/pkgs/tools/audio/wyoming/piper.nix
+@@ -0,0 +1,37 @@
 +{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# dependencies
-+, av
-+, ctranslate2
-+, huggingface-hub
-+, onnxruntime
-+, tokenizers
-+
-+# tests
-+, pytestCheckHook
++, python3
++, fetchPypi
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "faster-whisper";
-+  version = "0.6.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "wyoming-piper";
++  version = "0.0.3";
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "guillaumekln";
-+    repo = "faster-whisper";
-+    rev = "v${version}";
-+    hash = "sha256-tBajxrAhV7R9VnAzUr7ONAYH9h8Uh/UUeu2YZAAotBo=";
++  src = fetchPypi {
++    pname = "wyoming_piper";
++    inherit version;
++    hash = "sha256-vl7LjW/2HBx6o/+vpap+wSG3XXzDwFacNmcbeU/8bOs=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "onnxruntime>=1.14,<2" "onnxruntime"
-+  '';
++  patches = [
++    ./piper-entrypoint.patch
++  ];
 +
-+  propagatedBuildInputs = [
-+    av
-+    ctranslate2
-+    huggingface-hub
-+    onnxruntime
-+    tokenizers
++  propagatedBuildInputs = with python3.pkgs; [
++    wyoming
 +  ];
 +
 +  pythonImportsCheck = [
-+    "faster_whisper"
++    "wyoming_piper"
 +  ];
 +
-+  # all tests require downloads
 +  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
 +  meta = with lib; {
-+    changelog = "https://github.com/guillaumekln/faster-whisper/releases/tag/v${version}";
-+    description = "Faster Whisper transcription with CTranslate2";
-+    homepage = "https://github.com/guillaumekln/faster-whisper";
++    description = "Wyoming Server for Piper";
++    homepage = "https://pypi.org/project/wyoming-piper/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36a081dd6f0a..278b47fdcd8d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3490,6 +3490,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index adea606aa109..befc154ae6e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36199,6 +36199,8 @@ with pkgs;
  
-   fastentrypoints = callPackage ../development/python-modules/fastentrypoints { };
+   tts = callPackage ../tools/audio/tts { };
  
-+  faster-whisper = callPackage ../development/python-modules/faster-whisper { };
++  wyoming-piper = callPackage ../tools/audio/wyoming/piper.nix { };
 +
-   fastimport = callPackage ../development/python-modules/fastimport { };
+   ### GAMES
  
-   fastjet = toPythonModule (pkgs.fastjet.override {
+   _1oom = callPackage ../games/1oom { };
