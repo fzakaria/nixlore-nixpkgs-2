@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataexplorer: 3.7.7 -> 3.7.8
-Date: Fri, 09 Jun 2023 21:09:29 +0000
-Message-ID: <236923.patch.375d8d705ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <236923@nixpkgs.nixlore.dev>
-References: <236923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.1 -> 1.85.2
+Date: Fri, 09 Jun 2023 21:10:05 +0000
+Message-ID: <236684.r1473059930@nixpkgs.nixlore.dev>
+In-Reply-To: <236684@nixpkgs.nixlore.dev>
+References: <236684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236923/commits/375d8d705ed90f90d5620d6e704bb8109a3bb8a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236684#pullrequestreview-1473059930
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca10cb55d9dbdc7b14add23558536040a1bc7c1d)
----
- .../applications/science/electronics/dataexplorer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-index 33930ff08d72..76f3ee826986 100644
---- a/pkgs/applications/science/electronics/dataexplorer/default.nix
-+++ b/pkgs/applications/science/electronics/dataexplorer/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dataexplorer";
--  version = "3.7.7";
-+  version = "3.7.8";
- 
-   src = fetchurl {
-     url = "mirror://savannah/dataexplorer/dataexplorer-${version}-src.tar.gz";
--    sha256 = "sha256-tZ/+m+CeOE+84LbqXYPBGSMRkRU2oGnJpAP5OQkYmfY=";
-+    sha256 = "sha256-NiCtUqavYNUXsTkgi2V9u2qn8dBTLTEm52ju450d5Lw=";
-   };
- 
-   nativeBuildInputs = [ ant makeWrapper ];
+This contains a bugfix for certain worker configurations, so I'd merge this now. Hydra seems to have built this fine and I can as well, so this is definitely a racy test. Perhaps they manage to fix the offending tests in the upcoming release, otherwise we should probably skip these as a workaround.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
