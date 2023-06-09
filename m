@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zprint: 1.2.6 -> 1.2.7
-Date: Fri, 09 Jun 2023 05:12:14 +0000
-Message-ID: <236784.patch.476d6ecaf7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <236784@nixpkgs.nixlore.dev>
-References: <236784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lerpn: init at unstable-2023-06-08
+Date: Fri, 09 Jun 2023 05:16:41 +0000
+Message-ID: <236761.rc1223852820@nixpkgs.nixlore.dev>
+In-Reply-To: <236761.patch.fc4f4ab96721@nixpkgs.nixlore.dev>
+References: <236761@nixpkgs.nixlore.dev> <236761.patch.fc4f4ab96721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236784/commits/476d6ecaf7d466b0bc7f09ace45eaa2b7ce10f55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236761#discussion_r1223852820
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/zprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/lerpn/default.nix b/pkgs/tools/misc/lerpn/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "alexisvl";
+> +    repo = pname;
+> +    rev = "df792ae930005415afd4e56950de671cdd23fb26";
+> +    sha256 = "sha256-XfQssik8POBgfCbmP3tjUGomE769yrujqJhImd6vxTQ=";
+> +  };
+> +
+> +  dontUseSetuptoolsCheck = true; # doesn't halt
+> +
 
-diff --git a/pkgs/development/tools/zprint/default.nix b/pkgs/development/tools/zprint/default.nix
-index 74b0db2bb9d7..4cceda481a3b 100644
---- a/pkgs/development/tools/zprint/default.nix
-+++ b/pkgs/development/tools/zprint/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "zprint";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   src = fetchurl {
-     url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
--    sha256 = "sha256-mzhl7boAMKZ5bj184LLCWR/faDjJI+crX4Vzbh7eosY=";
-+    sha256 = "sha256-C2WEzF7Xl37/LDlk6f77/WcWNadE0zAfzxEw+RTRGto=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Would you please add `checkPhase`?
+The upstream has a test script.
+
+and it is preferable to add `pythonImportsCheck` for a quick check.
