@@ -1,31 +1,54 @@
-From: "Potato Hatsue" <1793913507@qq.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvfetcher: update runtime dependency
-Date: Fri, 09 Jun 2023 15:31:49 +0000
-Message-ID: <236866.patch.7373c0a38bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <236866@nixpkgs.nixlore.dev>
-References: <236866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muzika: init at unstable-2023-06-07
+Date: Fri, 09 Jun 2023 15:34:14 +0000
+Message-ID: <236629.c1584778591@nixpkgs.nixlore.dev>
+In-Reply-To: <236629@nixpkgs.nixlore.dev>
+References: <236629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236866/commits/7373c0a38bc287393562596e546a7773a3cfd8c4
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236629#issuecomment-1584778591
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Just build this locally and music playback is not working. Clicking on any song on the startpage produces
+> 
+> ```
+> Gjs-Console-Message: 15:49:40.576: Error:  {} ../gst/playback/gsturidecodebin.c(1487): gen_source_element (): /GstPlayBin:player/GstURIDecodeBin:uridecodebin1
+> Gjs-Console-Message: 15:49:40.596: Error:  {} ../gst/playback/gsturidecodebin.c(1487): gen_source_element (): /GstPlayBin:player/GstURIDecodeBin:uridecodebin2
+> ```
+> 
+> and then clicking the play button again results in
+> 
+> ```
+> (com.vixalien.muzika:466746): Gjs-CRITICAL **: 15:49:48.575: JS ERROR: Error: Failed to play
+> play@resource:///com/vixalien/muzika/js/main.js:18828:13
+> play_pause@resource:///com/vixalien/muzika/js/main.js:18853:12
+> activate@resource:///com/vixalien/muzika/js/main.js:18775:16
+> main@resource:///com/vixalien/muzika/js/main.js:19264:14
+> run@resource:///org/gnome/gjs/modules/script/package.js:206:19
+> @file:///nix/store/qrmvzpaklrnilnx1x6mc4cjyy6h6mc3j-muzika-unstable-2023-06-07/bin/.com.vixalien.muzika-wrapped:23:40
+> @file:///nix/store/qrmvzpaklrnilnx1x6mc4cjyy6h6mc3j-muzika-unstable-2023-06-07/bin/.com.vixalien.muzika-wrapped:29:6
+> ```
+> 
+> Also `Preferences` in the burger menu is grayed out for me.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9624b28e1159..eff7e8f95956 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1016,7 +1016,7 @@ self: super: builtins.intersectAttrs super {
-         wrapProgram "$out/bin/nvfetcher" --prefix 'PATH' ':' "${
-           pkgs.lib.makeBinPath [
-             pkgs.nvchecker
--            pkgs.nix-prefetch
-+            pkgs.nix-prefetch-git
-             pkgs.nix-prefetch-docker
-           ]
-         }"
+also had issues with playback and changed buildInputs to
+
+```
+  buildInputs = [
+    gjs
+    glib-networking
+    gst_all_1.gst-plugins-base
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gtk4
+    libadwaita
+    libsoup_3
+  ];
+```
+
+Not sure which codecs are required but with this it is working for me. This app is in early development so I guess it is fine that some things are not implemented yet.
