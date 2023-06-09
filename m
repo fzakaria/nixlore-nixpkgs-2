@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.7 -> 2.1.0
-Date: Fri, 09 Jun 2023 14:07:39 +0000
-Message-ID: <236756.merged.1686319659@nixpkgs.nixlore.dev>
-In-Reply-To: <236756@nixpkgs.nixlore.dev>
-References: <236756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semantic-release: init at 21.0.5
+Date: Fri, 09 Jun 2023 14:08:02 +0000
+Message-ID: <236683.rc1224357663@nixpkgs.nixlore.dev>
+In-Reply-To: <236683.rc1224038285@nixpkgs.nixlore.dev>
+References: <236683@nixpkgs.nixlore.dev> <236683.rc1224038285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236756
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683#discussion_r1224357663
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae766d59b07c450e0f1de8a1bfd6529089f40849.
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -44,6 +44,7 @@ mapAliases {
+>    "@nestjs/cli" = pkgs.nest-cli; # Added 2023-05-06
+>    eslint_d = pkgs.eslint_d; # Added 2023-05-26
+>    manta = pkgs.node-manta; # Added 2023-05-06
+> +  semantic-release = pkgs.semantic-release; # Added 2022-06-09
+
+@ehllie thank you for the explanation. I removed the package from `aliases.nix`
