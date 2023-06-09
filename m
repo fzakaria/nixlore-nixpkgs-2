@@ -1,18 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-filter: init at 1.4.6
-Date: Fri, 09 Jun 2023 04:46:30 +0000
-Message-ID: <236667.c1583969183@nixpkgs.nixlore.dev>
-In-Reply-To: <236667@nixpkgs.nixlore.dev>
-References: <236667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_typer_0.7.0_=E2=86=92_0.9.0?=
+Date: Fri, 09 Jun 2023 04:48:55 +0000
+Message-ID: <236781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236667#issuecomment-1583969183
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236781
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please add it using `buildNpmPackage`?
-We don't want to add new packages to `node-packages` as much as possible.
+- Package name: typer
+- Latest released version: 0.7.0
 
-see, #229475
+- Current version on the unstable channel:
+- Current version on the stable/release channel:
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@winpat
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236781
