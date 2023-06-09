@@ -1,62 +1,73 @@
 From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/sane: use dedicated dynamic user for `saned`
-Date: Fri, 09 Jun 2023 15:56:51 +0000
-Message-ID: <236869.patch.4d8b134d33d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/sane: make listen addresses of `saned` configurable
+Date: Fri, 09 Jun 2023 15:56:52 +0000
+Message-ID: <236869.patch.2f7a970c1281@nixpkgs.nixlore.dev>
 In-Reply-To: <236869@nixpkgs.nixlore.dev>
 References: <236869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236869/commits/4d8b134d33d2be71ae2e25d91dbb73ef08baad3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236869/commits/2f7a970c128177959892b556bc3b7718a46102ed
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also allow to add supplemental groups, to which `saned` will get
-access to, which might be needed by the service to get access
-to certain hardware device nodes.
 ---
- nixos/modules/services/hardware/sane.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ nixos/modules/services/hardware/sane.nix | 30 +++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index 10801ea771e2..324200e365cb 100644
+index 324200e365cb..4c2a6d6a22bd 100644
 --- a/nixos/modules/services/hardware/sane.nix
 +++ b/nixos/modules/services/hardware/sane.nix
-@@ -149,11 +149,19 @@ in
-       type = types.bool;
-       default = false;
-       description = lib.mdDoc ''
--        Enable saned network daemon for remote connection to scanners.
-+        Enable `saned` network daemon to share local scanners with other remote SANE
-+        instances which utilize the `net` backend to connect to remote `saned` instances.
-+      '';
-+    };
+@@ -37,6 +37,8 @@ let
  
--        saned would be run from `scanner` user; to allow
--        access to hardware that doesn't have `scanner` group
--        you should add needed groups to this user.
-+    services.saned.extraGroups = mkOption {
-+      type = types.listOf types.string;
-+      default = [];
-+      example = literalExpression "[ \"video\" \"usb\" ]";
-+      description = lib.mdDoc ''
-+        Additional groups to which the `saned` service will get access to.
-+        This might be required, when `saned` needs to access device nodes of scanners
-+        protected by a group membership.
+   enabled = config.hardware.sane.enable || config.services.saned.enable;
+ 
++  listenStreams = map (address: "${address}:${toString config.services.saned.listenPort}") config.services.saned.listenAddresses;
++
+ in
+ 
+ {
+@@ -165,6 +167,32 @@ in
        '';
      };
  
-@@ -192,8 +200,10 @@ in
-         description = "Scanner Service";
-         environment = mapAttrs (name: val: toString val) env;
-         serviceConfig = {
--          User = "scanner";
--          Group = "scanner";
-+          User = "saned";
-+          Group = "saned";
-+          DynamicUser = true;
-+          SupplementaryGroups = [ "lp" "scanner" ] ++ config.services.saned.extraGroups;
-           ExecStart = "${pkg}/bin/saned";
-         };
-       };
++    services.saned.listenAddresses = mkOption {
++      type = types.listOf types.string;
++      default = [ "0.0.0.0" "[::]" ];
++      example = [ "192.168.25.3" "[2041:0000:140f::875b:131b]" ];
++      description = lib.mdDoc ''
++        The IPv4/IPv6 address(es) on which `saned` binds to and listens for incoming requests.
++      '';
++    };
++
++    # it's a deliberate decision to make `listenPort` read-only,
++    # since the `sane-net` backend doesn't allow to define a custom port per remote scanner,
++    # but instead relies on `sane-port` from `/etc/services`, which would then have to be the
++    # same port for all remote devices.
++    # Besides that, `/etc/services` isn't easily customizable on NixOS, but is instead taken
++    # as-is from pkgs.iana-etc
++    services.saned.listenPort = mkOption {
++      type = types.port;
++      default = 6566;
++      example = literalExpression "7654";
++      description = lib.mdDoc ''
++        Port on which `saned` listens for incoming requests.
++      '';
++      readOnly = true;
++      visible = false;
++    };
++
+     services.saned.extraConfig = mkOption {
+       type = types.lines;
+       default = "";
+@@ -211,7 +239,7 @@ in
+       systemd.sockets.saned = {
+         description = "saned incoming socket";
+         wantedBy = [ "sockets.target" ];
+-        listenStreams = [ "0.0.0.0:6566" "[::]:6566" ];
++        listenStreams = listenStreams;
+         socketConfig = {
+           # saned needs to distinguish between IPv4 and IPv6 to open matching data sockets.
+           BindIPv6Only = "ipv6-only";
