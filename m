@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/wyoming/piper: init
-Date: Fri, 09 Jun 2023 16:24:07 +0000
-Message-ID: <236875.patch.7f17f8da9fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/wyoming/faster-whisper: init
+Date: Fri, 09 Jun 2023 16:24:08 +0000
+Message-ID: <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
 In-Reply-To: <236875@nixpkgs.nixlore.dev>
 References: <236875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/7f17f8da9fc7ee2aeccf0b535b4d492b58219752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/f213f33f156575661264dee8dbf81ab7c419751d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/modules/module-list.nix                 |   1 +
- .../modules/services/audio/wyoming/piper.nix  | 174 ++++++++++++++++++
- 2 files changed, 175 insertions(+)
- create mode 100644 nixos/modules/services/audio/wyoming/piper.nix
+ .../services/audio/wyoming/faster-whisper.nix | 186 ++++++++++++++++++
+ 2 files changed, 187 insertions(+)
+ create mode 100644 nixos/modules/services/audio/wyoming/faster-whisper.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 83b2a45dbd3b..858252c4ba15 100644
+index 858252c4ba15..7377f2e937de 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
 @@ -328,6 +328,7 @@
    ./services/audio/spotifyd.nix
    ./services/audio/squeezelite.nix
    ./services/audio/tts.nix
-+  ./services/audio/wyoming/piper.nix
++  ./services/audio/wyoming/faster-whisper.nix
+   ./services/audio/wyoming/piper.nix
    ./services/audio/ympd.nix
    ./services/backup/automysqlbackup.nix
-   ./services/backup/bacula.nix
-diff --git a/nixos/modules/services/audio/wyoming/piper.nix b/nixos/modules/services/audio/wyoming/piper.nix
+diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
 new file mode 100644
-index 000000000000..ed50bd9f48e9
+index 000000000000..6317709b2475
 --- /dev/null
-+++ b/nixos/modules/services/audio/wyoming/piper.nix
-@@ -0,0 +1,174 @@
++++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+@@ -0,0 +1,186 @@
 +{ config
 +, lib
 +, pkgs
@@ -43,7 +43,7 @@ index 000000000000..ed50bd9f48e9
 +}:
 +
 +let
-+  cfg = config.services.wyoming.piper;
++  cfg = config.services.wyoming.faster-whisper;
 +
 +  inherit (lib)
 +    escapeShellArgs
@@ -61,72 +61,75 @@ index 000000000000..ed50bd9f48e9
 +in
 +
 +{
-+  meta.buildDocsInSandbox = false;
-+
-+  options.services.wyoming.piper = with types; {
-+    package = mkPackageOptionMD pkgs "wyoming-piper" { };
++  options.services.wyoming.faster-whisper = with types; {
++    package = mkPackageOptionMD pkgs "wyoming-faster-whisper" { };
 +
 +    servers = mkOption {
 +      default = {};
 +      description = mdDoc ''
-+        Attribute set of piper instances to spawn.
++        Attribute set of faster-whisper instances to spawn.
 +      '';
 +      type = types.attrsOf (types.submodule (
 +        { ... }: {
 +          options = {
-+            enable = mkEnableOption (mdDoc "Wyoming Piper server");
++            enable = mkEnableOption (mdDoc "Wyoming faster-whisper server");
 +
-+            piper = mkPackageOptionMD pkgs "piper-tts" { };
-+
-+            voice = mkOption {
-+              type = str;
-+              example = "en-us-ryan-medium";
++            model = mkOption {
++              type = enum [
++                "tiny"
++                "tiny-int8"
++                "base"
++                "base-int8"
++                "small"
++                "small-int8"
++                "medium"
++                "medium-int8"
++              ];
++              default = "tiny-int8";
++              example = "medium-int8";
 +              description = mdDoc ''
-+                Name of the voice model to use. See the following website for samples:
-+                https://rhasspy.github.io/piper-samples/
++                Name of the voice model to use.
 +              '';
 +            };
 +
 +            uri = mkOption {
 +              type = strMatching "^(tcp|unix)://.*$";
-+              example = "tcp://0.0.0.0:10200";
++              example = "tcp://0.0.0.0:10300";
 +              description = mdDoc ''
 +                URI to bind the wyoming server to.
 +              '';
 +            };
 +
-+            speaker = mkOption {
++            device = mkOption {
++              # https://opennmt.net/CTranslate2/python/ctranslate2.models.Whisper.html#
++              type = types.enum [
++                "cpu"
++                "cuda"
++                "auto"
++              ];
++              default = "cpu";
++              description = mdDoc ''
++                Id of a speaker in a multi-speaker model.
++              '';
++            };
++
++            language = mkOption {
++              type = enum [
++                # https://github.com/home-assistant/addons/blob/master/whisper/config.yaml#L20
++                "auto" "af" "am" "ar" "as" "az" "ba" "be" "bg" "bn" "bo" "br" "bs" "ca" "cs" "cy" "da" "de" "el" "en" "es" "et" "eu" "fa" "fi" "fo" "fr" "gl" "gu" "ha" "haw" "he" "hi" "hr" "ht" "hu" "hy" "id" "is" "it" "ja" "jw" "ka" "kk" "km" "kn" "ko" "la" "lb" "ln" "lo" "lt" "lv" "mg" "mi" "mk" "ml" "mn" "mr" "ms" "mt" "my" "ne" "nl" "nn" "no" "oc" "pa" "pl" "ps" "pt" "ro" "ru" "sa" "sd" "si" "sk" "sl" "sn" "so" "sq" "sr" "su" "sv" "sw" "ta" "te" "tg" "th" "tk" "tl" "tr" "tt" "uk" "ur" "uz" "vi" "yi" "yo" "zh"
++              ];
++              example = "en";
++              description = mdDoc ''
++                The language used to to parse words and sentences.
++              '';
++            };
++
++            beamSize = mkOption {
 +              type = ints.unsigned;
-+              default = 0;
++              default = 1;
++              example = 5;
 +              description = mdDoc ''
-+                ID of a specific speaker in a multi-speaker model.
-+              '';
-+              apply = toString;
-+            };
-+
-+            noiseScale = mkOption {
-+              type = float;
-+              default = 0.667;
-+              description = mdDoc ''
-+                Generator noise value.
-+              '';
-+              apply = toString;
-+            };
-+
-+            noiseWidth = mkOption {
-+              type = float;
-+              default = 0.333;
-+              description = mdDoc ''
-+                Phoneme width noise value.
-+              '';
-+              apply = toString;
-+            };
-+
-+            lengthScale = mkOption {
-+              type = float;
-+              default = 1.0;
-+              description = mdDoc ''
-+                Phoneme length value.
++                The number of beams to use in beam search.
 +              '';
 +              apply = toString;
 +            };
@@ -153,8 +156,8 @@ index 000000000000..ed50bd9f48e9
 +    ;
 +  in mkIf (cfg.servers != {}) {
 +    systemd.services = mapAttrs' (server: options:
-+      nameValuePair "wyoming-piper-${server}" {
-+        description = "Wyoming Piper server instance ${server}";
++      nameValuePair "wyoming-faster-whisper-${server}" {
++        description = "Wyoming faster-whisper server instance ${server}";
 +        after = [
 +          "network-online.target"
 +        ];
@@ -163,23 +166,32 @@ index 000000000000..ed50bd9f48e9
 +        ];
 +        serviceConfig = {
 +          DynamicUser = true;
-+          User = "wyoming-piper";
-+          StateDirectory = "wyoming/piper";
-+          # https://github.com/home-assistant/addons/blob/master/piper/rootfs/etc/s6-overlay/s6-rc.d/piper/run
++          User = "wyoming-faster-whisper";
++          StateDirectory = "wyoming/faster-whisper";
++          # https://github.com/home-assistant/addons/blob/master/whisper/rootfs/etc/s6-overlay/s6-rc.d/whisper/run
 +          ExecStart = ''
-+            ${cfg.package}/bin/wyoming-piper \
++            ${cfg.package}/bin/wyoming-faster-whisper \
 +              --data-dir $STATE_DIRECTORY \
 +              --download-dir $STATE_DIRECTORY \
 +              --uri ${options.uri} \
-+              --piper ${options.piper}/bin/piper \
-+              --voice ${options.voice} \
-+              --speaker ${options.speaker} \
-+              --length-scale ${options.lengthScale} \
-+              --noise-scale ${options.noiseScale} \
-+              --noise-w ${options.noiseWidth} ${options.extraArgs}
++              --model ${options.model} \
++              --language ${options.language} \
++              --beam-size ${options.beamSize} ${options.extraArgs}
 +          '';
 +          CapabilityBoundingSet = "";
-+          DeviceAllow = "";
++          DeviceAllow = if builtins.elem options.device [ "cuda" "auto" ] then [
++            # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
++            "/dev/nvidia1"
++            "/dev/nvidia2"
++            "/dev/nvidia3"
++            "/dev/nvidia4"
++            "/dev/nvidia-caps/nvidia-cap1"
++            "/dev/nvidia-caps/nvidia-cap2"
++            "/dev/nvidiactl"
++            "/dev/nvidia-modeset"
++            "/dev/nvidia-uvm"
++            "/dev/nvidia-uvm-tools"
++          ] else "";
 +          DevicePolicy = "closed";
 +          LockPersonality = true;
 +          MemoryDenyWriteExecute = true;
