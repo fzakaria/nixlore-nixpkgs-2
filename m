@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.homeassistant-stubs: 2023.6.0 -> 2023.6.1
-Date: Fri, 09 Jun 2023 10:44:06 +0000
-Message-ID: <236822.patch.3e721bebb1e4@nixpkgs.nixlore.dev>
-In-Reply-To: <236822@nixpkgs.nixlore.dev>
-References: <236822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
+Date: Fri, 09 Jun 2023 10:44:08 +0000
+Message-ID: <236656.c1584372461@nixpkgs.nixlore.dev>
+In-Reply-To: <236656@nixpkgs.nixlore.dev>
+References: <236656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236822/commits/3e721bebb1e472133ee1edc9873a91d9b8823822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1584372461
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.6.1
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 90168a5a8698..f3831c89fbd8 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.6.0";
-+  version = "2023.6.1";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-efwrTHWc4m4biP7b39OU1GRifoKm49hEUTtIfrNGUeA=";
-+    hash = "sha256-LiBn9NpR7sAAZX1yPT0V5LhQeALPvGVRzDam7cCBoi8=";
-   };
- 
-   nativeBuildInputs = [
+I'm not familiar with this part and I can't do a deep dive now, but the idea seems good and I don't see any problems besides breaking tests that depend on these details, which you've already identified and I think is worth breaking.
