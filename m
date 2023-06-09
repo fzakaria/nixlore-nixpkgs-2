@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.diceware: remove pytest-runner
-Date: Fri, 09 Jun 2023 17:45:30 +0000
-Message-ID: <236892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.diceware: remove pytest-runner
+Date: Fri, 09 Jun 2023 17:45:31 +0000
+Message-ID: <236892.patch.5e3827d5bd33@nixpkgs.nixlore.dev>
+In-Reply-To: <236892@nixpkgs.nixlore.dev>
+References: <236892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236892/commits/5e3827d5bd33ab17fe04823e7150ea977bccf538
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,71 @@ Content-Transfer-Encoding: 8bit
 - switch to pytestCheckHook
 - disable on unsupported Python releases
 - add changelog to meta
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236892
-base-commit: ba0f52d80375147840b83f1511599fbe333be3ad
+ .../python-modules/diceware/default.nix       | 37 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diceware/default.nix b/pkgs/development/python-modules/diceware/default.nix
+index d719dd738ca2..ed6c77c6abc6 100644
+--- a/pkgs/development/python-modules/diceware/default.nix
++++ b/pkgs/development/python-modules/diceware/default.nix
+@@ -1,32 +1,49 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytest-runner
++{ lib
++, buildPythonPackage
++, fetchPypi
+ , setuptools
+-, coverage, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "diceware";
+   version = "0.10";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-srTMm1n1aNLvUb/fn34a+UHSX7j1wl8XAZHburzpZWk=";
+   };
+ 
+-  nativeBuildInputs = [ pytest-runner ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'pytest_runner'," ""
++  '';
++
++  propagatedBuildInputs = [
++    setuptools
++  ];
+ 
+-  propagatedBuildInputs = [ setuptools ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+-  nativeCheckInputs = [ coverage pytest ];
++  pytestFlagsArray = [
++    # see https://github.com/ulif/diceware/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733
++    "-m 'not packaging'"
++  ];
+ 
+-  # see https://github.com/ulif/diceware/commit/a7d844df76cd4b95a717f21ef5aa6167477b6733
+-  checkPhase = ''
+-    py.test -m 'not packaging'
+-  '';
++  pythonImportsCheck = [
++    "diceware"
++  ];
+ 
+   meta = with lib; {
+     description = "Generates passphrases by concatenating words randomly picked from wordlists";
+     homepage = "https://github.com/ulif/diceware";
++    changelog = "https://github.com/ulif/diceware/blob/v${version}/CHANGES.rst";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ asymmetric ];
+   };
