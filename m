@@ -1,106 +1,62 @@
 From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/sane: allow to enable backends, which are disabled by default
-Date: Fri, 09 Jun 2023 15:56:50 +0000
-Message-ID: <236869.patch.7972d8fdc67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/sane: use dedicated dynamic user for `saned`
+Date: Fri, 09 Jun 2023 15:56:51 +0000
+Message-ID: <236869.patch.4d8b134d33d2@nixpkgs.nixlore.dev>
 In-Reply-To: <236869@nixpkgs.nixlore.dev>
 References: <236869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236869/commits/7972d8fdc67a019d16a317598e3b261a0285f332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236869/commits/4d8b134d33d2be71ae2e25d91dbb73ef08baad3a
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the same approach as the existing one for disabling backends and add
-an assertion, which ensures the configuration doesn't attempt to disable
-and enable a backend at the same time.
+Also allow to add supplemental groups, to which `saned` will get
+access to, which might be needed by the service to get access
+to certain hardware device nodes.
 ---
- nixos/modules/services/hardware/sane.nix   | 12 +++++++++++-
- pkgs/applications/graphics/sane/config.nix | 22 ++++++++++++++++++----
- 2 files changed, 29 insertions(+), 5 deletions(-)
+ nixos/modules/services/hardware/sane.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index 2cac2e8e8bb4..10801ea771e2 100644
+index 10801ea771e2..324200e365cb 100644
 --- a/nixos/modules/services/hardware/sane.nix
 +++ b/nixos/modules/services/hardware/sane.nix
-@@ -33,7 +33,7 @@ let
-   };
+@@ -149,11 +149,19 @@ in
+       type = types.bool;
+       default = false;
+       description = lib.mdDoc ''
+-        Enable saned network daemon for remote connection to scanners.
++        Enable `saned` network daemon to share local scanners with other remote SANE
++        instances which utilize the `net` backend to connect to remote `saned` instances.
++      '';
++    };
  
-   backends = [ pkg netConf ] ++ optional config.services.saned.enable sanedConf ++ config.hardware.sane.extraBackends;
--  saneConfig = pkgs.mkSaneConfig { paths = backends; inherit (config.hardware.sane) disabledDefaultBackends; };
-+  saneConfig = pkgs.mkSaneConfig { paths = backends; inherit (config.hardware.sane) disabledDefaultBackends enabledDefaultBackends; };
- 
-   enabled = config.hardware.sane.enable || config.services.saned.enable;
- 
-@@ -88,6 +88,16 @@ in
+-        saned would be run from `scanner` user; to allow
+-        access to hardware that doesn't have `scanner` group
+-        you should add needed groups to this user.
++    services.saned.extraGroups = mkOption {
++      type = types.listOf types.string;
++      default = [];
++      example = literalExpression "[ \"video\" \"usb\" ]";
++      description = lib.mdDoc ''
++        Additional groups to which the `saned` service will get access to.
++        This might be required, when `saned` needs to access device nodes of scanners
++        protected by a group membership.
        '';
      };
  
-+    hardware.sane.enabledDefaultBackends = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      example = [ "plustek_pp" ];
-+      description = lib.mdDoc ''
-+        Names of backends which are disabled by default but should be enabled.
-+        See `$SANE_CONFIG_DIR/dll.conf` for the list of possible names.
-+      '';
-+    };
-+
-     hardware.sane.configDir = mkOption {
-       type = types.str;
-       internal = true;
-diff --git a/pkgs/applications/graphics/sane/config.nix b/pkgs/applications/graphics/sane/config.nix
-index a27a40226644..0d268b4d426b 100644
---- a/pkgs/applications/graphics/sane/config.nix
-+++ b/pkgs/applications/graphics/sane/config.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv }:
- 
--{ paths, disabledDefaultBackends ? [] }:
-+{ paths, disabledDefaultBackends ? [], enabledDefaultBackends ? [] }:
- 
- with lib;
- let
-@@ -29,18 +29,31 @@ installSanePath = path: ''
-       fi
-     '';
-     # don't use `substituteInPlace`, since it struggles to escape patterns like '${backend}[[:cntrl:]]'
--    # or '${backend}[$"\n"]' which is required here, since otherwise partial matches might disable
-+    # or '${backend}[$"\n"]' which is required here, since otherwise partial matches might disable/enable
-     # other backends as well (e.g. `ricoh` vs `ricoh2`)
-     disableBackend = backend: ''
-       grep -q -E '^#?${backend}$' $out/etc/sane.d/dll.conf || { echo '"${backend}" is not a default plugin in $SANE_CONFIG_DIR/dll.conf that could be disabled'; exit 1; }
-       sed -i 's/^${backend}$/#${backend} # disabled by NixOS config/g' $out/etc/sane.d/dll.conf
-     '';
-+    enableBackend = backend: ''
-+      grep -q -E '^#?${backend}$' $out/etc/sane.d/dll.conf || { echo '"${backend}" is not a plugin in $SANE_CONFIG_DIR/dll.conf that could be enabled'; exit 1; }
-+      sed -i 's/^#${backend}$/${backend} # enabled by NixOS config/g' $out/etc/sane.d/dll.conf
-+    '';
- in
- stdenv.mkDerivation {
-   name = "sane-config";
-   dontUnpack = true;
- 
--  installPhase = ''
-+  installPhase =
-+    assert lib.assertMsg (
-+      lib.lists.mutuallyExclusive disabledDefaultBackends enabledDefaultBackends
-+    ) ( ''
-+      A backend can't be enabled and disabled at the same time: ${
-+      lib.strings.concatStringsSep ", " (lib.lists.intersectLists disabledDefaultBackends enabledDefaultBackends)}.
-+      See: `enabledDefaultBackends`/`disabledDefaultBackends in `hardware.sane`.
-+      ''
-+    );
-+  ''
-     function symlink () {
-       local target=$1 linkname=$2
-       if [ -e "$linkname" ]; then
-@@ -52,5 +65,6 @@ stdenv.mkDerivation {
-     mkdir -p $out/etc/sane.d $out/etc/sane.d/dll.d $out/lib/sane
-   ''
-   + (concatMapStrings installSanePath paths)
--  + (concatMapStrings disableBackend disabledDefaultBackends);
-+  + (concatMapStrings disableBackend disabledDefaultBackends)
-+  + (concatMapStrings enableBackend enabledDefaultBackends);
- }
+@@ -192,8 +200,10 @@ in
+         description = "Scanner Service";
+         environment = mapAttrs (name: val: toString val) env;
+         serviceConfig = {
+-          User = "scanner";
+-          Group = "scanner";
++          User = "saned";
++          Group = "saned";
++          DynamicUser = true;
++          SupplementaryGroups = [ "lp" "scanner" ] ++ config.services.saned.extraGroups;
+           ExecStart = "${pkg}/bin/saned";
+         };
+       };
