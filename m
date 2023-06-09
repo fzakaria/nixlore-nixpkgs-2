@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pathspec: add key reverse dependencies to `passthru.tests`
-Date: Thu, 08 Jun 2023 01:07:05 +0000
-Message-ID: <191558.c1581737609@nixpkgs.nixlore.dev>
-In-Reply-To: <191558@nixpkgs.nixlore.dev>
-References: <191558@nixpkgs.nixlore.dev>
+Subject: Re: package request: gnome-mobile / gnome-shell-mobile / "GNOME Shell Mobile"
+Date: Fri, 09 Jun 2023 08:51:33 +0000
+Message-ID: <191711.c1584212259@nixpkgs.nixlore.dev>
+In-Reply-To: <191711@nixpkgs.nixlore.dev>
+References: <191711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191558#issuecomment-1581737609
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191711#issuecomment-1584212259
+X-GitHub-Login: sanderhollaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236555
+> I made an overlay for gnome-mobile: https://github.com/chuangzhu/nixpkgs-gnome-mobile. It worked really well in the past week on my oneplus-enchilada. I'm supposed to maintain this overlay until these patches got upstreamed to mainline gnome-shell.
+
+Running your overlay on my Librem 5. Looks nice!
+
+I do not have sound in (phone)calls, but that is the same with vanilla Gnome, and with Phosh. Something Pipewire I think.
