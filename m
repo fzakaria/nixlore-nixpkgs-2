@@ -1,61 +1,58 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cmtk: enable some compile options
-Date: Fri, 09 Jun 2023 08:36:46 +0000
-Message-ID: <236810.patch.7014b723d94b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cmtk: fix format
+Date: Fri, 09 Jun 2023 08:36:47 +0000
+Message-ID: <236810.patch.e7c8cbc2b17e@nixpkgs.nixlore.dev>
 In-Reply-To: <236810@nixpkgs.nixlore.dev>
 References: <236810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810/commits/7014b723d94b1814ccbd49c84e8bd6898acf5610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810/commits/e7c8cbc2b17e21e451d9afdc468601d448d764f5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use system zlib
-- enabled bzip2
-- enabled fftw
-- enabled openmp for clang
-
-- still disabled Grand Central Dispatch for linux because of build failure
-- still disabled CUDA because of build failure
-- still disabled mxml because of build failure
-- still disabled lzma because of lack of lzmadec.h
-- still disabled dcmtk because of build failure
+- use finalAttrs instead of rec
+- fix license
+- remove trailing space from description
 ---
- .../science/biology/cmtk/default.nix           | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/applications/science/biology/cmtk/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/science/biology/cmtk/default.nix b/pkgs/applications/science/biology/cmtk/default.nix
-index 7271d7389e04..b479d65b788d 100644
+index b479d65b788d..a131c6645499 100644
 --- a/pkgs/applications/science/biology/cmtk/default.nix
 +++ b/pkgs/applications/science/biology/cmtk/default.nix
-@@ -1,4 +1,12 @@
--{ lib, stdenv, fetchurl, cmake }:
-+{ lib
-+, stdenv
-+, bzip2
-+, cmake
-+, fetchurl
-+, fftw
-+, llvmPackages
-+, zlib
-+}:
+@@ -8,13 +8,13 @@
+ , zlib
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "cmtk";
-@@ -12,6 +20,14 @@ stdenv.mkDerivation rec {
+   version = "3.3.2";
  
-   nativeBuildInputs = [ cmake ];
+   src = fetchurl {
+     name = "cmtk-source.tar.gz";
+-    url = "https://www.nitrc.org/frs/download.php/13188/CMTK-${version}-Source.tar.gz//?i_agree=1&download_now=1";
++    url = "https://www.nitrc.org/frs/download.php/13188/CMTK-${finalAttrs.version}-Source.tar.gz//?i_agree=1&download_now=1";
+     hash = "sha256-iE164NCOSOypZLLZfZy9RTyrS+YnY9ECqfb4QhlsMS4=";
+   };
  
-+  buildInputs = [
-+    bzip2
-+    fftw
-+    zlib
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    llvmPackages.openmp
-+  ];
-+
-   env.NIX_CFLAGS_COMPILE = toString [
-     (lib.optionalString stdenv.cc.isGNU "-std=c++11")
-     (lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing")
+@@ -35,13 +35,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "Computational Morphometry Toolkit ";
++    description = "Computational Morphometry Toolkit";
+     longDescription = ''A software toolkit for computational morphometry of
+       biomedical images, CMTK comprises a set of command line tools and a
+       back-end general-purpose library for processing and I/O'';
+     maintainers = with maintainers; [ tbenst ];
+     platforms = platforms.all;
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     homepage = "https://www.nitrc.org/projects/cmtk/";
+   };
+-}
++})
