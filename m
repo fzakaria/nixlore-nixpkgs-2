@@ -1,41 +1,70 @@
-From: "meain" <meain@users.noreply.github.com>
+From: "Abin Simon" <mail@meain.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-callvis: init at 0.7.0
-Date: Fri, 09 Jun 2023 05:54:39 +0000
-Message-ID: <236788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-callvis: init at 0.7.0
+Date: Fri, 09 Jun 2023 05:54:40 +0000
+Message-ID: <236788.patch.d121669fd659@nixpkgs.nixlore.dev>
+In-Reply-To: <236788@nixpkgs.nixlore.dev>
+References: <236788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236788/commits/d121669fd6592c4eccd379e9249ff666b7651e76
 X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Visualize call graph of a Go program using Graphviz
-https://github.com/ofabry/go-callvis
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236788
-base-commit: e1353e780ef081d623f140e00c498a23f56a6784
+ pkgs/development/tools/go-callvis/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/go-callvis/default.nix
+
+diff --git a/pkgs/development/tools/go-callvis/default.nix b/pkgs/development/tools/go-callvis/default.nix
+new file mode 100644
+index 000000000000..d45ebc4ab60b
+--- /dev/null
++++ b/pkgs/development/tools/go-callvis/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "go-callvis";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "ofabry";
++    repo = "go-callvis";
++    rev = "v${version}";
++    hash = "sha256-PIzmnqlK+uFtzZW4H0xpP5c+X30hFvOjQydvreJn4xM=";
++  };
++
++  vendorHash = "sha256-AfbUxA5C5dH70+vqC+1RGaTt7S0FL9CBcxel0ifmHKs=";
++
++  ldflags = [ "-s" "-w" ];
++
++  # Build errors in github.com/goccy/go-graphviz/internal/ccall when format hardening is enabled:
++  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
++  hardeningDisable = [ "format" ];
++
++  meta = with lib; {
++    description = "Visualize call graph of a Go program using Graphviz";
++    homepage = "https://github.com/ofabry/go-callvis";
++    license = licenses.mit;
++    maintainers = with maintainers; [ meain ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 420550e60c8b..79b6f35bef8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27435,6 +27435,8 @@ with pkgs;
+ 
+   goconvey = callPackage ../development/tools/goconvey { };
+ 
++  go-callvis = callPackage ../development/tools/go-callvis { };
++
+   gofumpt = callPackage ../development/tools/gofumpt { };
+ 
+   gotags = callPackage ../development/tools/gotags { };
