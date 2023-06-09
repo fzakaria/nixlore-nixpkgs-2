@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "joelkoen" <joelkoen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genesys: init at 1.0.7
-Date: Fri, 09 Jun 2023 06:27:25 +0000
-Message-ID: <236056.merged.1686292045@nixpkgs.nixlore.dev>
-In-Reply-To: <236056@nixpkgs.nixlore.dev>
-References: <236056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.19.4 -> 1.20
+Date: Fri, 09 Jun 2023 06:27:34 +0000
+Message-ID: <236520.c1584043066@nixpkgs.nixlore.dev>
+In-Reply-To: <236520@nixpkgs.nixlore.dev>
+References: <236520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236056
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236520#issuecomment-1584043066
+X-GitHub-Login: joelkoen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69d0d8a592087272be20ab47ecf3a567e8a47ad3.
+Result of `nixpkgs-review pr 236520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- minecraft-server (minecraftServers.vanilla ,minecraftServers.vanilla-1-20)
