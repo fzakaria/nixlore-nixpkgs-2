@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.etuples: 0.3.8 -> 0.3.9
-Date: Fri, 09 Jun 2023 20:29:48 +0000
-Message-ID: <236918.patch.63ea80b6da70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.etuples: add format
+Date: Fri, 09 Jun 2023 20:29:49 +0000
+Message-ID: <236918.patch.b3f05ffdc1e6@nixpkgs.nixlore.dev>
 In-Reply-To: <236918@nixpkgs.nixlore.dev>
 References: <236918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236918/commits/63ea80b6da70c6da2ca2c0747d638fd0e85e926f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236918/commits/b3f05ffdc1e6ef8107fc2abf5115b3f88ff48060
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/etuples/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/etuples/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/etuples/default.nix b/pkgs/development/python-modules/etuples/default.nix
-index 2ad6c2a4ae6d..a7ff47f5755a 100644
+index a7ff47f5755a..a78cb3dc9897 100644
 --- a/pkgs/development/python-modules/etuples/default.nix
 +++ b/pkgs/development/python-modules/etuples/default.nix
-@@ -10,13 +10,13 @@
+@@ -6,11 +6,15 @@
+ , py
+ , pytestCheckHook
+ , pytest-html
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "etuples";
--  version = "0.3.8";
-+  version = "0.3.9";
+   version = "0.3.9";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "pythological";
-     repo = "etuples";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wEgam2IoI3z75bN45/R9o+0JmL3g0YmtsuJ4TnZjhi8=";
-+    hash = "sha256-dl+exar98PnqEiCNX+Ydllp7aohsAYrFtxb2Q1Lxx6Y=";
-   };
+@@ -35,12 +39,14 @@ buildPythonPackage rec {
+     "--self-contained-html"
+   ];
  
-   propagatedBuildInputs = [
+-  pythonImportsCheck = [ "etuples" ];
++  pythonImportsCheck = [
++    "etuples"
++  ];
+ 
+   meta = with lib; {
+     description = "Python S-expression emulation using tuple-like objects";
+     homepage = "https://github.com/pythological/etuples";
+-    changelog = "https://github.com/pythological/etuples/releases";
++    changelog = "https://github.com/pythological/etuples/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ Etjean ];
+   };
