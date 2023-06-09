@@ -1,37 +1,20 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfstests: 2022.09.04 -> 2023.05.14
-Date: Fri, 09 Jun 2023 16:50:46 +0000
-Message-ID: <236883.patch.5c16796c696c@nixpkgs.nixlore.dev>
-In-Reply-To: <236883@nixpkgs.nixlore.dev>
-References: <236883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] python312: 3.12.0b1 -> 3.12.0b2; python39: 3.9.16 -> 3.9.17; python38: 3.8.16 -> 3.8.17
+Date: Fri, 09 Jun 2023 16:55:07 +0000
+Message-ID: <236884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236883/commits/5c16796c696cce4daf20bd9797fc12174c82841b
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236884
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xfstests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #236435.
 
-diff --git a/pkgs/tools/misc/xfstests/default.nix b/pkgs/tools/misc/xfstests/default.nix
-index 11fb3f5b7045..e06aa0cc5725 100644
---- a/pkgs/tools/misc/xfstests/default.nix
-+++ b/pkgs/tools/misc/xfstests/default.nix
-@@ -5,12 +5,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xfstests";
--  version = "2022.09.04";
-+  version = "2023.05.14";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git";
-     rev = "v${version}";
--    sha256 = "sha256-hPFoqNmB8pewvBN1nzVMkTrMHCo0xc8tmmIODaiDeRw=";
-+    sha256 = "sha256-yyjY9Q3eUH+q+o15zFUjOcNz1HpXPCwdcxWXoycOx98=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236884
+base-commit: 298b536687a3f7b9498aedfe2c4ebffdd7031705
