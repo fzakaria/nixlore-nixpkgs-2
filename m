@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.7 -> 5.0.18
-Date: Fri, 09 Jun 2023 19:31:31 +0000
-Message-ID: <232301.rc1224687692@nixpkgs.nixlore.dev>
-In-Reply-To: <232301.rc1222614866@nixpkgs.nixlore.dev>
-References: <232301@nixpkgs.nixlore.dev> <232301.rc1222614866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylogPlugins.smseagle: init at 1.0.1
+Date: Fri, 09 Jun 2023 19:36:09 +0000
+Message-ID: <232273.rc1224692046@nixpkgs.nixlore.dev>
+In-Reply-To: <232273.patch.7b4c00c8a72e@nixpkgs.nixlore.dev>
+References: <232273@nixpkgs.nixlore.dev> <232273.patch.7b4c00c8a72e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232301#discussion_r1224687692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232273#discussion_r1224692046
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/5.0.nix b/pkgs/servers/nosql/mongodb/5.0.nix
-> @@ -6,22 +6,24 @@ let
+> diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+> @@ -216,6 +216,19 @@ in {
 > [...]
->  in
->  buildMongoDB {
->    version = variants.version;
->    sha256 = variants.sha256;
->    patches = [
->      ./forget-build-dependencies-4-4.patch
->      ./asio-no-experimental-string-view-4-4.patch
-> -    ./fix-build-with-boost-1.79-5_0.patch
+>      };
+>    };
+> +  smseagle = glPlugin rec {
+> +    name = "graylog-smseagle-${version}";
+> +    pluginName = "graylog-plugin-smseagle";
+> +    version = "1.0.1";
+> +    src = fetchurl {
+> +      url = "https://bitbucket.org/proximus/smseagle-graylog/raw/b99cfc349aafc7c94d4c2503f7c3c0bde67684d1/jar/graylog-plugin-smseagle-1.0.1.jar";
 
-I think it is better if we keep the linux/darwin differences in one place and not behind multiple conditions.
+sadly there are no tags...
