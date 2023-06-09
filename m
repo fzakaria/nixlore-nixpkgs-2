@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang won't build for bpf target
-Date: Wed, 03 May 2023 06:34:15 +0000
-Message-ID: <176128.c1532508888@nixpkgs.nixlore.dev>
-In-Reply-To: <176128@nixpkgs.nixlore.dev>
-References: <176128@nixpkgs.nixlore.dev>
+Subject: Re: How to deal with ATK & AT-SPI merger?
+Date: Fri, 09 Jun 2023 11:10:11 +0000
+Message-ID: <176156.c1584403635@nixpkgs.nixlore.dev>
+In-Reply-To: <176156@nixpkgs.nixlore.dev>
+References: <176156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176128#issuecomment-1532508888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176156#issuecomment-1584403635
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, such approach makes sense to me.
+Apparently, ATK can now be built separately so we might want to split it out again: https://github.com/NixOS/nixpkgs/pull/236817
