@@ -1,40 +1,67 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "Tobias Bora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_raysession:_Fix_issues_with_qt_not_being_patched_(c?= =?utf-8?q?an=E2=80=99t_find_platform,_qt_version_mismatch_error_etc)?=
-Date: Fri, 09 Jun 2023 00:17:32 +0000
-Message-ID: <236762@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_raysession:_Fix_issues_with_qt_not_being_patched_(c?= =?utf-8?q?an=E2=80=99t_find_platform,_qt_version_mismatch_error_etc)?=
+Date: Fri, 09 Jun 2023 00:17:33 +0000
+Message-ID: <236762.patch.0fefd293c6e7@nixpkgs.nixlore.dev>
+In-Reply-To: <236762@nixpkgs.nixlore.dev>
+References: <236762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236762/commits/0fefd293c6e756db7126b718c539b6204c3eb0de
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix https://github.com/NixOS/nixpkgs/issues/228223
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236762
-base-commit: 528c0188ede30e2e37b37a8c05c5ab8f2f93e9ea
+ pkgs/applications/audio/raysession/default.nix | 10 +++++++---
+ pkgs/top-level/all-packages.nix                |  4 +---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
+index 279d0f85b218..579a7ce93af1 100644
+--- a/pkgs/applications/audio/raysession/default.nix
++++ b/pkgs/applications/audio/raysession/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, buildPythonApplication, libjack2, pydbus, pyliblo, pyqt5, qttools, which, bash }:
++{ lib, fetchurl, buildPythonApplication, libjack2, pydbus, pyliblo, pyqt5, which, bash, qt5 }:
+ 
+ buildPythonApplication rec {
+   pname = "raysession";
+@@ -20,8 +20,9 @@ buildPythonApplication rec {
+ 
+   nativeBuildInputs = [
+     pyqt5   # pyuic5 and pyrcc5 to build resources.
+-    qttools # lrelease to build translations.
++    qt5.qttools # lrelease to build translations.
+     which   # which to find lrelease.
++    qt5.wrapQtAppsHook
+   ];
+   buildInputs = [ libjack2 bash ];
+   propagatedBuildInputs = [ pydbus pyliblo pyqt5 ];
+@@ -35,7 +36,10 @@ buildPythonApplication rec {
+   ];
+ 
+   postFixup = ''
+-    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
++    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath" "$out/bin"
++    for file in $out/bin/*; do
++      wrapQtApp "$file"
++    done
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e42356636c4..986fe9738c71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11652,9 +11652,7 @@ with pkgs;
+ 
+   pystring = callPackage ../development/libraries/pystring { };
+ 
+-  raysession = python3Packages.callPackage ../applications/audio/raysession {
+-    inherit (qt5) qttools;
+-  };
++  raysession = python3Packages.callPackage ../applications/audio/raysession {};
+ 
+   revolt-desktop = callPackage ../applications/networking/instant-messengers/revolt-desktop { };
+ 
