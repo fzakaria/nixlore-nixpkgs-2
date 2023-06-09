@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Propagate DPDK build inputs
-Date: Fri, 09 Jun 2023 16:11:02 +0000
-Message-ID: <161053.rc1224499634@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 16:17:15 +0000
+Message-ID: <161053.rc1224504771@nixpkgs.nixlore.dev>
 In-Reply-To: <161053.patch.ef89fad07f96@nixpkgs.nixlore.dev>
 References: <161053@nixpkgs.nixlore.dev> <161053.patch.ef89fad07f96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161053#discussion_r1224499634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161053#discussion_r1224504771
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    nativeBuildInputs = [ pkg-config ];
 > -  buildInputs = [ libelf zlib ];
 > +  # Requested by pkg-config.
+> +  propagatedBuildInputs = [ libelf zlib ];
 
-Same here.
+Also, I'm pretty sure this adds too much closure to all dependents of `libbpf`, like systemd for instance.
