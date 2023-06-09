@@ -1,29 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lerpn: init at unstable-2023-06-08
+Subject: [PATCH 0/1] [Backport release-23.05] arx-libertatis: 2020-10-20 -> 1.2.1
 Date: Fri, 09 Jun 2023 05:18:30 +0000
-Message-ID: <236761.rc1223853669@nixpkgs.nixlore.dev>
-In-Reply-To: <236761.patch.fc4f4ab96721@nixpkgs.nixlore.dev>
-References: <236761@nixpkgs.nixlore.dev> <236761.patch.fc4f4ab96721@nixpkgs.nixlore.dev>
+Message-ID: <236785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236761#discussion_r1223853669
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236785
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lerpn/default.nix b/pkgs/tools/misc/lerpn/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "unstable-2023-06-08";
-> +
-> +  src = fetchFromGitea {
-> +    domain = "gitea.alexisvl.rocks";
-> +    owner = "alexisvl";
-> +    repo = pname;
-> +    rev = "df792ae930005415afd4e56950de671cdd23fb26";
-> +    sha256 = "sha256-XfQssik8POBgfCbmP3tjUGomE769yrujqJhImd6vxTQ=";
+Bot-based backport to `release-23.05`, triggered by a label in #236755.
 
-```suggestion
-    hash = "sha256-XfQssik8POBgfCbmP3tjUGomE769yrujqJhImd6vxTQ=";
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236785
+base-commit: 7c3d7cfc047105c13b6f2355df3a344cbabd4e9e
