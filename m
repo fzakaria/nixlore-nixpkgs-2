@@ -1,24 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "M-arcus" <M-arcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.7 -> 2.1.0
-Date: Fri, 09 Jun 2023 09:55:13 +0000
-Message-ID: <236756.rc1224107452@nixpkgs.nixlore.dev>
-In-Reply-To: <236756.rc1223793279@nixpkgs.nixlore.dev>
-References: <236756@nixpkgs.nixlore.dev> <236756.rc1223793279@nixpkgs.nixlore.dev>
+Subject: Using nodejs-20_x as package name fails
+Date: Fri, 09 Jun 2023 10:08:17 +0000
+Message-ID: <236819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236756#discussion_r1224107452
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236819
+X-GitHub-Login: M-arcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-> @@ -40,6 +42,10 @@ buildPythonPackage rec {
->      setuptools
->    ];
->  
-> +  preCheck = ''
-> +    unset PDM_BUILD_SCM_VERSION
-> +  '';
+### Describe the bug
 
-If setting it during build is supported by upstream, they should also sanitize it when running tests?
+Using nodejs-20_x as package name fails
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Use nodejs-20_x as package name 
+
+### Expected behavior
+nodejs_20 gets used.
+
+PR https://github.com/NixOS/nixpkgs/pull/236796
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/236819
