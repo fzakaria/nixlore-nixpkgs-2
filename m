@@ -1,28 +1,28 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] opentelemetry-instrumentation-botocore: init at 0.39b0
-Date: Fri, 09 Jun 2023 16:32:48 +0000
-Message-ID: <236877.patch.eef62be7c8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] opentelemetry-instrumentation-celery: init at 0.39b0
+Date: Fri, 09 Jun 2023 16:32:49 +0000
+Message-ID: <236877.patch.45adf893dce9@nixpkgs.nixlore.dev>
 In-Reply-To: <236877@nixpkgs.nixlore.dev>
 References: <236877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/eef62be7c8ca6737cf2ea155e2a515123b02cd7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/45adf893dce9dbfbd4e531ff3d8a8beeef4e1b78
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
+ .../default.nix                               | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
 new file mode 100644
-index 000000000000..668d9bfea8a4
+index 000000000000..9c90fea2e8c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-botocore/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-celery/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
@@ -30,15 +30,14 @@ index 000000000000..668d9bfea8a4
 +, opentelemetry-api
 +, opentelemetry-instrumentation
 +, opentelemetry-semantic-conventions
-+, botocore
-+, markupsafe
-+, moto
-+, opentelemetry-instrumentation-botocore
++, celery
++, opentelemetry-instrumentation-celery
 +, opentelemetry-test-utils
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "instrumentation/opentelemetry-instrumentation-botocore";
++  pname = "instrumentation/opentelemetry-instrumentation-celery";
 +  version = "0.39b0";
 +  format = "pyproject";
 +
@@ -48,14 +47,14 @@ index 000000000000..668d9bfea8a4
 +    rev = "v${version}";
 +    hash = "sha256-MPBOdurEQhA9BPRgVftejjtkvN/zRQEJDjQcS2QW3xc=";
 +  };
-+  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-botocore";
++  sourceRoot = "source/instrumentation/opentelemetry-instrumentation-celery";
 +
 +  nativeBuildInputs = [
 +    hatchling
 +  ];
 +
 +  nativeCheckInputs = [
-+    botocore
++    celery
 +  ];
 +
 +  propagatedBuildInputs = [
@@ -66,17 +65,16 @@ index 000000000000..668d9bfea8a4
 +
 +  passthru.optional-dependencies = {
 +    instruments = [
-+      botocore
++      celery
 +    ];
 +    test = [
-+      markupsafe
-+      moto
-+      opentelemetry-instrumentation-botocore
++      opentelemetry-instrumentation-celery
 +      opentelemetry-test-utils
++      pytest
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.botocore" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.celery" ];
 +
 +  meta = with lib; {
 +    description = "";
