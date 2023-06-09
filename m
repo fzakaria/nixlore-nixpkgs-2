@@ -1,34 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.2.0 -> 20.3.0
-Date: Fri, 09 Jun 2023 08:49:55 +0000
-Message-ID: <236813.patch.42754a724d48@nixpkgs.nixlore.dev>
-In-Reply-To: <236813@nixpkgs.nixlore.dev>
-References: <236813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] pdftoipe: fix build
+Date: Fri, 09 Jun 2023 08:50:00 +0000
+Message-ID: <236791.merged.1686300600@nixpkgs.nixlore.dev>
+In-Reply-To: <236791@nixpkgs.nixlore.dev>
+References: <236791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236813/commits/42754a724d486c2bb4888c7602fb4f7d90772931
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236791
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v20.3.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index eca03e5d66e9..2f44c3e26a60 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -9,8 +9,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.2.0";
--  sha256 = "sha256-IlI98jFsNVaXFP8fabBTwuKGztRgiYQX3uRpRe/N+Yk=";
-+  version = "20.3.0";
-+  sha256 = "sha256-G6jUlCPtOnVykGa7PqJkk+6ct9ZWjvlIWX/J70VPdDU=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+Merged into release-23.05 as 5445e733748304c9325b063a24d4125b40b846b1.
