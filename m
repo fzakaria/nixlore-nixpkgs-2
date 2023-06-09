@@ -1,44 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cmtk: 3.3.1 -> 3.3.2; fix darwin build
-Date: Fri, 09 Jun 2023 08:36:43 +0000
-Message-ID: <236810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmtk: 3.3.1 -> 3.3.2
+Date: Fri, 09 Jun 2023 08:36:44 +0000
+Message-ID: <236810.patch.f2d7b3381bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <236810@nixpkgs.nixlore.dev>
+References: <236810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810/commits/f2d7b3381bdfb39de7c07044ff47ee561feec8df
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changelog: https://www.nitrc.org/frs/shownotes.php?release_id=4738
-
-- update to 3.3.2
-- fix darwin build
-- add some buildInputs
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236810
-base-commit: 8f7eabf5564b06eafc39d4a5c9fa442c06b3bd55
+ pkgs/applications/science/biology/cmtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/cmtk/default.nix b/pkgs/applications/science/biology/cmtk/default.nix
+index 3eef64837255..44f413621d61 100644
+--- a/pkgs/applications/science/biology/cmtk/default.nix
++++ b/pkgs/applications/science/biology/cmtk/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cmtk";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   src = fetchurl {
+     name = "cmtk-source.tar.gz";
+-    url = "https://www.nitrc.org/frs/download.php/8198/CMTK-${version}-Source.tar.gz//?i_agree=1&download_now=1";
+-    sha256 = "1nmsga9m7vcc4y4a6zl53ra3mwlgjwdgsq1j291awkn7zr1az6qs";
++    url = "https://www.nitrc.org/frs/download.php/13188/CMTK-${version}-Source.tar.gz//?i_agree=1&download_now=1";
++    hash = "sha256-iE164NCOSOypZLLZfZy9RTyrS+YnY9ECqfb4QhlsMS4=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
