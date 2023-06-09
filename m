@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.postgresql: fix build
-Date: Wed, 07 Jun 2023 16:30:16 +0000
-Message-ID: <228349.merged.1686155416@nixpkgs.nixlore.dev>
-In-Reply-To: <228349@nixpkgs.nixlore.dev>
-References: <228349@nixpkgs.nixlore.dev>
+Subject: Re: Bug - RaySession fails to start
+Date: Fri, 09 Jun 2023 00:18:48 +0000
+Message-ID: <228223.c1583658436@nixpkgs.nixlore.dev>
+In-Reply-To: <228223@nixpkgs.nixlore.dev>
+References: <228223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228349
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228223#issuecomment-1583658436
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c92f3af69d81f2ed8682cb06a9d64ccf6fd687b6.
+@PowerUser64 I made a PR here, you might want to try it a bit more extensively than I did, and also submit a similar fix for the second package mentioned in https://discourse.nixos.org/t/help-fixing-raysession-package/28606
