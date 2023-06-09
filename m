@@ -1,42 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acme-sh: mark vulnerable due to RCE
-Date: Fri, 09 Jun 2023 10:13:55 +0000
-Message-ID: <236820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acme-sh: mark vulnerable due to RCE
+Date: Fri, 09 Jun 2023 10:13:56 +0000
+Message-ID: <236820.patch.4603299d0dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <236820@nixpkgs.nixlore.dev>
+References: <236820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236820/commits/4603299d0dc2f79534f01434eb7f84c62294bd19
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be made to execute arbitrary remote code, through challenge token abuse.
-
-https://github.com/acmesh-official/acme.sh/issues/4659
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Can be made to execute arbitrary remote code, through challenge token
+abuse.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236820
-base-commit: 3c8dd9ff4815d1f7df6e4c8913d6d747df3e7500
+ pkgs/tools/admin/acme-sh/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/admin/acme-sh/default.nix b/pkgs/tools/admin/acme-sh/default.nix
+index d6c661583e6e..29f2075ee1ff 100644
+--- a/pkgs/tools/admin/acme-sh/default.nix
++++ b/pkgs/tools/admin/acme-sh/default.nix
+@@ -74,5 +74,8 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ mkaito ] ++ teams.serokell.members;
+     inherit (coreutils.meta) platforms;
++    knownVulnerabilities = [
++      "Arbitrary remote code execution; https://github.com/acmesh-official/acme.sh/issues/4659"
++    ];
+   };
+ }
