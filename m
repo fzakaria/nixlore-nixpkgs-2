@@ -1,20 +1,20 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome extensions load error
-Date: Fri, 09 Jun 2023 06:24:55 +0000
-Message-ID: <236608.c1584040813@nixpkgs.nixlore.dev>
-In-Reply-To: <236608@nixpkgs.nixlore.dev>
-References: <236608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] ldtk: 1.3.2 -> 1.3.3
+Date: Fri, 09 Jun 2023 06:27:41 +0000
+Message-ID: <236792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236608#issuecomment-1584040813
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236792
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you install it with the Nix package or the extension website?
+Bot-based backport to `release-23.05`, triggered by a label in #231644.
 
-Tried both variants. Now I have
->  environment.systemPackages = with pkgs; [
-    gnomeExtensions.dash-to-dock gnomeExtensions.openweather gnomeExtensions.unite
-];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236792
+base-commit: 7c3d7cfc047105c13b6f2355df3a344cbabd4e9e
