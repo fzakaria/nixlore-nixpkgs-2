@@ -1,47 +1,38 @@
-From: "scottdotau" <scottdotau@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: Search results
-Date: Fri, 09 Jun 2023 11:37:33 +0000
-Message-ID: <236827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frida-tools: fix eval
+Date: Fri, 09 Jun 2023 11:43:19 +0000
+Message-ID: <236828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236827
-X-GitHub-Login: scottdotau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236828
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+###### Description of changes
 
-Apologies if this has been brought up, couldn't find anything (lazily).
+###### Things done
 
-Searching for nix documentation is confusing. Google will provide links for *most* common searches to completely different, maybe affiliated, links.
-
-For example, I understand nixos.org is official, but get linked to different branches.
-
-Is nix.dev official? It seems that way but I can't tell, and the documentation (at least, what I click... Is old)
-
-## Proposal
-
-If you'd like to keep SEO/Google results, I like what 'Traefik' do. They have a similar issue, however display a js injected banner letting you know if you're looking at docs for an outdated release (you could add unstable, too). They also have slight layout changes that you become accustomed to.
-
-I am a nix newcomer, and this has probably been one of my biggest pain points: accidentally reading documentation for the wrong version.
-
-Much love though, new nixpkgs fan boy right here ☺ will prob give the OS a run soon too.
-
-If you like me to help provide a solution to the above, please link to relevant web repos ☺
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/236827
+GitHub: https://github.com/NixOS/nixpkgs/pull/236828
+base-commit: e8cadb23943593eb1ed772b96181caf6572ba0dd
