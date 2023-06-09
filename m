@@ -1,24 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME updates 2023-06-09 (staging)
-Date: Fri, 09 Jun 2023 11:48:52 +0000
-Message-ID: <236817.c1584449779@nixpkgs.nixlore.dev>
-In-Reply-To: <236817@nixpkgs.nixlore.dev>
-References: <236817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pycategories: remove pytest-runner
+Date: Fri, 09 Jun 2023 11:49:49 +0000
+Message-ID: <236829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236817#issuecomment-1584449779
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236829
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:man_shrugging: 2.48.2 actually does not build because we are [under the case of](https://gitlab.gnome.org/GNOME/at-spi2-core/-/blob/AT_SPI2_CORE_2_48_2/bus/meson.build#L69) `get_option('dbus_broker') != 'default'` and `get_option('default_bus') == 'dbus-daemon'`, so `dependency('libsystemd')` is not decalared
+- remove pytest-cov
+- add changelog to meta
 
-```
-[129/292] Linking target bus/at-spi-bus-launcher
-FAILED: bus/at-spi-bus-launcher 
-gcc  -o bus/at-spi-bus-launcher bus/at-spi-bus-launcher.p/at-spi-bus-launcher.c.o -Wl,--as-needed -Wl,--no-undefined -Wl,--start-group /nix/store/wdqklc0xcyjz1v77fvnzydn6dphyaf20-glib-2.76.2/lib/libgio-2.0.so /nix/store/wdqklc0xcyjz1v77fvnzydn6dphyaf20-glib-2.76.2/lib/libgobject-2.0.so /nix/store/wdqklc0xcyjz1v77fvnzydn6dphyaf20-glib-2.76.2/lib/libglib-2.0.so /nix/store/5kkhv0vh2daa9fqrv2s9i3zmwhg7g1h7-libX11-1.8.4/lib/libX11.so /nix/store/ks4dlb95gmlziv3jgn8hfq7ay0gazprw-libXtst-1.2.3/lib/libXtst.so /nix/store/5hdjhhhpnzsvhincscy7j35r5gscsfpl-libXi-1.8/lib/libXi.so -Wl,--end-group
-/nix/store/shw0b6wv2xdvyj71b1fj147i83awrqfz-binutils-2.40/bin/ld: bus/at-spi-bus-launcher.p/at-spi-bus-launcher.c.o: in function `ensure_a11y_bus.isra.0':
-at-spi-bus-launcher.c:(.text+0xf43): undefined reference to `sd_pid_get_user_unit'
-collect2: error: ld returned 1 exit status
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236829
+base-commit: f0cbc8c45a16e26d5f944f0c46fa9829736f4bb2
