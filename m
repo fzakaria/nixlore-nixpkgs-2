@@ -1,15 +1,16 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbd: split vlock into its own output
-Date: Fri, 09 Jun 2023 16:03:12 +0000
-Message-ID: <235568.merged.1686326592@nixpkgs.nixlore.dev>
-In-Reply-To: <235568@nixpkgs.nixlore.dev>
-References: <235568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: 1.10.1 -> 1.10.4
+Date: Fri, 09 Jun 2023 16:37:13 +0000
+Message-ID: <235716.c1584855999@nixpkgs.nixlore.dev>
+In-Reply-To: <235716@nixpkgs.nixlore.dev>
+References: <235716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235568
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235716#issuecomment-1584855999
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6be63ce59010be21642db26b11c28a903ea1bc29.
+Successfully created backport PR for `release-23.05`:
+- #236878
