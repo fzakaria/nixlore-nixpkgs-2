@@ -1,17 +1,20 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: QtGreet
-Date: Fri, 09 Jun 2023 20:04:00 +0000
-Message-ID: <235232.c1585071009@nixpkgs.nixlore.dev>
-In-Reply-To: <235232@nixpkgs.nixlore.dev>
-References: <235232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: M4h -> M4i
+Date: Fri, 09 Jun 2023 23:13:18 +0000
+Message-ID: <235282.rc1224878372@nixpkgs.nixlore.dev>
+In-Reply-To: <235282.rc1223259498@nixpkgs.nixlore.dev>
+References: <235282@nixpkgs.nixlore.dev> <235282.rc1223259498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235232#issuecomment-1585071009
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235282#discussion_r1224878372
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added (temporarily) qtgreet to my flake. https://github.com/Shawn8901/nix-configuration/commit/978fe0f9cdf5f441bcfe379c1f2662a76feaaca9 feel free to use/copy it if it helps you. I am kind of planning to migrate from sddm to some greetd (as i can not make sddm use Wayland only, sadly the greeter crashes, but that's not a topic for here). Currently it seems to work fine, except that kwallet unlocking does not work.
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -6,18 +6,18 @@
+>  
+>  stdenv.mkDerivation rec {
 
-ps: parts (esp the module) is copied from NUR
+I submitted https://github.com/NixOS/nixpkgs/pull/236943, and also updated a couple of derivations I maintain: https://github.com/NixOS/nixpkgs/pull/236944 and https://github.com/NixOS/nixpkgs/pull/236945
