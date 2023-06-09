@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tshark: 4.0.5 -> 4.0.6
-Date: Fri, 09 Jun 2023 02:41:50 +0000
-Message-ID: <236769.patch.bd4871d9d17d@nixpkgs.nixlore.dev>
-In-Reply-To: <236769@nixpkgs.nixlore.dev>
-References: <236769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cairo: update outdated patch link
+Date: Fri, 09 Jun 2023 02:44:37 +0000
+Message-ID: <236764.merged.1686278677@nixpkgs.nixlore.dev>
+In-Reply-To: <236764@nixpkgs.nixlore.dev>
+References: <236764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236769/commits/bd4871d9d17d79b15d4823c03951a32434d7dd3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236764
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 347e2dac66ad..092c3d88950c 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -49,7 +49,7 @@
- assert withQt -> qt6 != null;
- 
- let
--  version = "4.0.5";
-+  version = "4.0.6";
-   variant = if withQt then "qt" else "cli";
- in
- stdenv.mkDerivation {
-@@ -61,7 +61,7 @@ stdenv.mkDerivation {
-     repo = "wireshark";
-     owner = "wireshark";
-     rev = "v${version}";
--    hash = "sha256-9U0V2oLVyzq+3HxvOuD8Uzj1tjoMtYBws43fn5RfGhQ=";
-+    hash = "sha256-hQpnD1BWOdb1YuG2BaQI+q1EkkTF1Du/HezrYr/Fl7w=";
-   };
- 
-   cmakeFlags = [
+Merged into master as c55fda0540197120423899ed44394ed4c277b317.
