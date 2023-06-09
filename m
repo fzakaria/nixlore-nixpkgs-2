@@ -1,69 +1,41 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldtk: use finalAttrs pattern with mkDerivation instead of rec
-Date: Fri, 09 Jun 2023 06:27:43 +0000
-Message-ID: <236792.patch.82fcb009daaa@nixpkgs.nixlore.dev>
-In-Reply-To: <236792@nixpkgs.nixlore.dev>
-References: <236792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch-bin: remove useless patchelf
+Date: Fri, 09 Jun 2023 06:32:57 +0000
+Message-ID: <236793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236792/commits/82fcb009daaacb6e0cd1aedaf44df7277055bf52
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236793
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24114b5f834cfa732781e1cf901ab07ef995caab)
----
- pkgs/applications/editors/ldtk/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
+Remove `patchelf` from `buildInputs` (as it is already present in `stdenv`).
 
-diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index 2777c260a664..48d635138326 100644
---- a/pkgs/applications/editors/ldtk/default.nix
-+++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, copyDesktopItems, unzip
- , appimage-run }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ldtk";
-   version = "1.3.3";
- 
-   src = fetchurl {
--    url = "https://github.com/deepnight/ldtk/releases/download/v${version}/ubuntu-distribution.zip";
-+    url = "https://github.com/deepnight/ldtk/releases/download/v${finalAttrs.version}/ubuntu-distribution.zip";
-     hash = "sha256-egvAe4nAzPDBeTaAzrqhlDsG60bGNnKXB5Vt16vIZrQ";
-   };
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     runHook preUnpack
- 
-     unzip $src
--    appimage-run -x src 'LDtk ${version} installer.AppImage'
-+    appimage-run -x src 'LDtk ${finalAttrs.version} installer.AppImage'
- 
-     runHook postUnpack
-   '';
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 'LDtk ${version} installer.AppImage' $out/share/ldtk.AppImage
-+    install -Dm644 'LDtk ${finalAttrs.version} installer.AppImage' $out/share/ldtk.AppImage
-     makeWrapper ${appimage-run}/bin/appimage-run $out/bin/ldtk \
-       --add-flags $out/share/ldtk.AppImage
-     install -Dm644 src/ldtk.png $out/share/icons/hicolor/1024x1024/apps/ldtk.png
-@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Modern, lightweight and efficient 2D level editor";
-     homepage = "https://ldtk.io/";
--    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${version}";
-+    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ felschr ];
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-   };
--}
-+})
+@SuperSandro2000
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236793
+base-commit: 1760dc90c5df75d2ad9a96c2a27f883ed899ade6
