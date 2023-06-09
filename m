@@ -1,23 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applyPatches: skip creating additional drv when no patches
-Date: Fri, 09 Jun 2023 19:24:49 +0000
-Message-ID: <236370.rc1224680194@nixpkgs.nixlore.dev>
-In-Reply-To: <236370.patch.52c27352ce96@nixpkgs.nixlore.dev>
-References: <236370@nixpkgs.nixlore.dev> <236370.patch.52c27352ce96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 113.0.5672.126 -> 114.0.5735.90
+Date: Fri, 09 Jun 2023 19:31:47 +0000
+Message-ID: <236338.rc1224687948@nixpkgs.nixlore.dev>
+In-Reply-To: <236338.rc1220369204@nixpkgs.nixlore.dev>
+References: <236338@nixpkgs.nixlore.dev> <236338.rc1220369204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236370#discussion_r1224680194
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236338#discussion_r1224687948
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -878,7 +878,7 @@ rec {
->               ) + "-patched"
->      , patches   ? []
->      , postPatch ? ""
-> -    }: stdenvNoCC.mkDerivation {
-> +    }: if patches == [ ] && postPatch == "" then src else stdenvNoCC.mkDerivation {
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -154,7 +154,6 @@ let
+>        curl
+>        libepoxy
+>        libffi
+> -    ] ++ lib.optionals (chromiumVersionAtLeast "114") [
 
-This should probably receive a comment otherwise we might forget what the purpose of the condition was.
+Thanks, it should be fine though. Users shouldn't use the beta dev versions on stable NixOS releases anyway since we don't regularly backport those updates. And the newer chromiumBeta version (M115) is currently broken anyway. Let's merge this then as the security fixes for ungoogled-chromium are way more important than the optional chrome{Beta,Dev} builds. Good catch though - thanks for paying attention :)
