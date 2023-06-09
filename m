@@ -1,41 +1,50 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] organicmaps: 2023.05.08-7 -> 2023.06.04-13
-Date: Fri, 09 Jun 2023 07:19:33 +0000
-Message-ID: <236797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] organicmaps: 2023.05.08-7 -> 2023.06.04-13
+Date: Fri, 09 Jun 2023 07:19:34 +0000
+Message-ID: <236797.patch.1c04bc64347f@nixpkgs.nixlore.dev>
+In-Reply-To: <236797@nixpkgs.nixlore.dev>
+References: <236797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236797/commits/1c04bc64347f1445eb40853a1eb3ea4aa7af716c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/organicmaps/organicmaps/releases/tag/2023.06.04-13-android
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/organicmaps/organicmaps/compare/2023.05.08-7-android...2023.06.04-13-android
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236797
-base-commit: 1272a034f0cacb376108488e46d1bf87288d9617
+ pkgs/applications/misc/organicmaps/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+index 4395cf7721de..60956621c432 100644
+--- a/pkgs/applications/misc/organicmaps/default.nix
++++ b/pkgs/applications/misc/organicmaps/default.nix
+@@ -21,13 +21,13 @@
+ 
+ mkDerivation rec {
+   pname = "organicmaps";
+-  version = "2023.05.08-7";
++  version = "2023.06.04-13";
+ 
+   src = fetchFromGitHub {
+     owner = "organicmaps";
+     repo = "organicmaps";
+     rev = "${version}-android";
+-    sha256 = "sha256-V7qTi5NiZf+1voZSHfuAyfMeTeiYfs/CoOQ2zweKmaU=";
++    hash = "sha256-HoEOKN99ClR1sa8YFZcS9XomtXnTRdAXS0iQEdDrhvc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -37,6 +37,9 @@ mkDerivation rec {
+ 
+     # crude fix for https://github.com/organicmaps/organicmaps/issues/1862
+     echo "echo ${lib.replaceStrings ["." "-"] ["" ""] version}" > tools/unix/version.sh
++
++    # TODO use system boost instead, see https://github.com/organicmaps/organicmaps/issues/5345
++    patchShebangs 3party/boost/tools/build/src/engine/build.sh
+   '';
+ 
+   nativeBuildInputs = [
