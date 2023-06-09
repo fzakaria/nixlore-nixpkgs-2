@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.4.9 -> 1.4.12
-Date: Fri, 09 Jun 2023 15:38:16 +0000
-Message-ID: <235656.c1584785307@nixpkgs.nixlore.dev>
-In-Reply-To: <235656@nixpkgs.nixlore.dev>
-References: <235656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: split vlock into its own output
+Date: Fri, 09 Jun 2023 16:03:12 +0000
+Message-ID: <235568.merged.1686326592@nixpkgs.nixlore.dev>
+In-Reply-To: <235568@nixpkgs.nixlore.dev>
+References: <235568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235656#issuecomment-1584785307
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235568
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tandoor-recipes
+Merged into staging as 6be63ce59010be21642db26b11c28a903ea1bc29.
