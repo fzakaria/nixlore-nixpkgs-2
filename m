@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.9.18 -> 0.9.19
-Date: Fri, 09 Jun 2023 23:30:52 +0000
-Message-ID: <236947.patch.8b18b83ea38a@nixpkgs.nixlore.dev>
-In-Reply-To: <236947@nixpkgs.nixlore.dev>
-References: <236947@nixpkgs.nixlore.dev>
+Subject: Re: home-manager stopped working after last upgrade (file 'home-manager/home-manager/home-manager.nix' was not found in the Nix search path)
+Date: Fri, 09 Jun 2023 23:33:13 +0000
+Message-ID: <236940.c1585268579@nixpkgs.nixlore.dev>
+In-Reply-To: <236940@nixpkgs.nixlore.dev>
+References: <236940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236947/commits/8b18b83ea38a11a7cb7a74d16c55720641a7d887
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236940#issuecomment-1585268579
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index 63828aa0d607..75ed7dde5260 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.9.18";
-+  version = "0.9.19";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    sha256 = "sha256-Pu5kWvIbIYKnjv9p6atsrmjUnnaeX6E0Wkk/HSIfW8g=";
-+    sha256 = "sha256-JJFfUndoyFn2J0ktT/JJLi4tDjEkv+DX8vAZ5Jdn99Q=";
-   };
- 
-   CGO_ENABLED = 0;
+consider opening this issue in [home-manager](https://github.com/nix-community/home-manager) instead unless you find a nixpkgs-specific issue that may cause this
