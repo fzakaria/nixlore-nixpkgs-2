@@ -1,28 +1,23 @@
-From: "mbledkowski" <mbledkowski@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: BlueBubbles
-Date: Fri, 09 Jun 2023 17:35:50 +0000
-Message-ID: <236891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvfetcher: fix dependencies
+Date: Fri, 09 Jun 2023 17:37:04 +0000
+Message-ID: <236668.rc1224581015@nixpkgs.nixlore.dev>
+In-Reply-To: <236668.rc1224480652@nixpkgs.nixlore.dev>
+References: <236668@nixpkgs.nixlore.dev> <236668.rc1224480652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236891
-X-GitHub-Login: mbledkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236668#discussion_r1224581015
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -967,8 +967,8 @@ self: super: builtins.intersectAttrs super {
+>          wrapProgram "$out/bin/nvfetcher" --prefix 'PATH' ':' "${
+>            pkgs.lib.makeBinPath [
+>              pkgs.nvchecker
+> -            pkgs.nix-prefetch
+> -            pkgs.nix-prefetch-docker
 
-Bringing iMessage
-to Windows, Linux,
-and Android.
-Plus, it's open source!
-
-**Metadata**
-
-* homepage URL: https://bluebubbles.app/
-* source URL: https://github.com/BlueBubblesApp/bluebubbles-app
-* license: Apache-2.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/236891
+Fixed
