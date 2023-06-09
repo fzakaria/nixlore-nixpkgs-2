@@ -1,92 +1,77 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] python3Packages.celery-singleton: init at 0.3.1
-Date: Fri, 09 Jun 2023 16:33:01 +0000
-Message-ID: <236877.patch.8640b572b3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] python3Packages.django-cachalot: init at 2.5.3
+Date: Fri, 09 Jun 2023 16:33:02 +0000
+Message-ID: <236877.patch.74bf97cc09c7@nixpkgs.nixlore.dev>
 In-Reply-To: <236877@nixpkgs.nixlore.dev>
 References: <236877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/8640b572b3b08b7392ab8a057518dbf1c25edf75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236877/commits/74bf97cc09c77a8343392110510bd52c4d624276
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../celery-singleton/default.nix              | 48 +++++++++++++++++++
- pkgs/django-cachalot/default.nix              |  0
+ .../django-cachalot/default.nix               | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/celery-singleton/default.nix
- create mode 100644 pkgs/django-cachalot/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-cachalot/default.nix
 
-diff --git a/pkgs/development/python-modules/celery-singleton/default.nix b/pkgs/development/python-modules/celery-singleton/default.nix
+diff --git a/pkgs/development/python-modules/django-cachalot/default.nix b/pkgs/development/python-modules/django-cachalot/default.nix
 new file mode 100644
-index 000000000000..e3a49fe30659
+index 000000000000..f5fa7bd78c7d
 --- /dev/null
-+++ b/pkgs/development/python-modules/celery-singleton/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/django-cachalot/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
-+, fetchpatch
 +, fetchFromGitHub
-+, poetry-core
-+, celery
-+, redis
++, django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "celery-singleton";
-+  version = "0.3.1";
-+  format = "pyproject";
++  pname = "django-cachalot";
++  version = "2.5.3";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "steinitzu";
-+    repo = "celery-singleton";
-+    rev = version;
-+    hash = "sha256-fHlakxxjYIADELZdxIj6rvsZ/+1QfnKvAg3w5cdzvDc=";
++    owner = "noripyt";
++    repo = "django-cachalot";
++    rev = "v${version}";
++    hash = "sha256-ayAN+PgK3aIpt4R8aeC6c6mRGTnfObycmkoXPTjx4WI=";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "use-poetry-core.patch";
-+      url = "https://github.com/steinitzu/celery-singleton/pull/54/commits/634a001c92a1dff1fae513fc95d733ea9b87e4cf.patch";
-+      hash = "sha256-lXN4khwyL96pWyBS+iuSkGEkegv4HxYtym+6JUcPa94=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  propagatedBuildInputs = [
-+    celery
-+    redis
++    django
 +  ];
 +
-+  pythonImportsCheck = [ "celery_singleton" ];
++  pythonImportsCheck = [ "cachalot" ];
++
++  DJANGO_SETTINGS_MODULE = "settings";
++
++  # Fails with
++  # django.core.exceptions.AppRegistryNotReady: Apps aren't loaded yet.
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Seamlessly prevent duplicate executions of celery tasks";
-+    homepage = "https://github.com/steinitzu/celery-singleton";
-+    changelog = "https://github.com/steinitzu/celery-singleton/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "No effort, no worry, maximum performance";
++    homepage = "https://github.com/noripyt/django-cachalot";
++    changelog = "https://github.com/noripyt/django-cachalot/blob/${src.rev}/CHANGELOG.rst";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
-diff --git a/pkgs/django-cachalot/default.nix b/pkgs/django-cachalot/default.nix
-new file mode 100644
-index 000000000000..e69de29bb2d1
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5cbeb2667681..600cf29d59e6 100644
+index 600cf29d59e6..a7a9fa77114e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1681,6 +1681,8 @@ self: super: with self; {
+@@ -2655,6 +2655,8 @@ self: super: with self; {
  
-   celery-redbeat = callPackage ../development/python-modules/celery-redbeat { };
+   django-bootstrap4 = callPackage ../development/python-modules/django-bootstrap4 { };
  
-+  celery-singleton = callPackage ../development/python-modules/celery-singleton { };
++  django-cachalot = callPackage ../development/python-modules/django-cachalot { };
 +
-   cement = callPackage ../development/python-modules/cement { };
+   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
  
-   cemm = callPackage ../development/python-modules/cemm { };
+   django-cacheops = callPackage ../development/python-modules/django-cacheops { };
