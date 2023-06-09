@@ -1,36 +1,36 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php81: 8.1.19 -> 8.1.20
-Date: Fri, 09 Jun 2023 06:48:43 +0000
-Message-ID: <236794.patch.6a428210baea@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php82: 8.2.6 -> 8.2.7
+Date: Fri, 09 Jun 2023 06:48:44 +0000
+Message-ID: <236794.patch.312b168525d0@nixpkgs.nixlore.dev>
 In-Reply-To: <236794@nixpkgs.nixlore.dev>
 References: <236794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236794/commits/6a428210baea96ed0c828baf85f4032941b281e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236794/commits/312b168525d0921d79a0e2e5b32a1814f65ead1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 678084e0faeb9ccbd84e18afa45269780948fc72)
+(cherry picked from commit b422ca288c3e6a21e4c82c52936cbdde6fdaae0f)
 ---
- pkgs/development/interpreters/php/8.1.nix | 6 +++---
+ pkgs/development/interpreters/php/8.2.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 945717e38e5d..86d76fcbd76b 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 56d7d28911ae..02adffa6f355 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
 @@ -1,9 +1,9 @@
--{ callPackage, lib, stdenv, ... }@_args:
+-{ callPackage, lib, stdenv, fetchurl, ... }@_args:
 +{ callPackage, ... }@_args:
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.1.19";
--    hash = "sha256-ZCByB/2jC+kmou8fZv8ma/H9x+AzObyZ+7oKEkXkJ5s=";
-+    version = "8.1.20";
-+    hash = "sha256-VVeFh1FKJwdQD4UxnlfA1N+biAPNsmVmWVrEv0WdxN0=";
+-    version = "8.2.6";
+-    hash = "sha256-RKcMUvU3ZiwQ2R7tv1H9dlyZYb5rolCO1jv3omzdMQA=";
++    version = "8.2.7";
++    hash = "sha256-W/sqNcZ5Ib3K3VyQyykK11N9JNoROl6LwtZGsC3nSI8=";
    });
  
  in
