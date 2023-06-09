@@ -1,17 +1,27 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "michaelCTS" <michaelCTS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7kaa: 2.15.4p1 -> 2.15.5
-Date: Fri, 09 Jun 2023 14:21:44 +0000
-Message-ID: <236544.r1472235396@nixpkgs.nixlore.dev>
-In-Reply-To: <236544@nixpkgs.nixlore.dev>
-References: <236544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ondir: init at 0.2.3
+Date: Fri, 09 Jun 2023 14:56:23 +0000
+Message-ID: <236218.rc1224419468@nixpkgs.nixlore.dev>
+In-Reply-To: <236218.rc1221974480@nixpkgs.nixlore.dev>
+References: <236218@nixpkgs.nixlore.dev> <236218.rc1221974480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236544#pullrequestreview-1472235396
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236218#discussion_r1224419468
+X-GitHub-Login: michaelCTS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/ondir/default.nix b/pkgs/tools/misc/ondir/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "alecthomas";
+> +    repo = "ondir";
+> +    rev = "55279f0366c32e4295c9f114cbee5ac7776e4d53";
+> +    hash = "sha256-Ds2raQv8txc1+unjJsdmEgoqno3sCTFZt3Cw4eQ8Nwo=";
+> +  };
+> +
+> +  installPhase = ''
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+What does this mean?
