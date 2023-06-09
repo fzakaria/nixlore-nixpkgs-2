@@ -1,19 +1,15 @@
-From: "leg7" <leg7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyd settings can't remap non alpha keys
-Date: Fri, 09 Jun 2023 10:18:09 +0000
-Message-ID: <236622.c1584337047@nixpkgs.nixlore.dev>
-In-Reply-To: <236622@nixpkgs.nixlore.dev>
-References: <236622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] knot-dns: 3.2.6 -> 3.2.7
+Date: Fri, 09 Jun 2023 10:20:56 +0000
+Message-ID: <236812.merged.1686306056@nixpkgs.nixlore.dev>
+In-Reply-To: <236812@nixpkgs.nixlore.dev>
+References: <236812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236622#issuecomment-1584337047
-X-GitHub-Login: leg7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236812
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep this works great thanks a lot!
-
-If you get the chance to update the service I think it would be very helpful to mention these pitfalls.
-
-o/
+Merged into release-22.11 as 124e028a0c59db58bc60e855a92eeb9299fd0be3.
