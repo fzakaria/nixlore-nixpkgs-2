@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] MACS2: 2.2.7.1 -> 2.2.8
-Date: Fri, 09 Jun 2023 14:58:16 +0000
-Message-ID: <236858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] MACS2: 2.2.7.1 -> 2.2.8
+Date: Fri, 09 Jun 2023 14:58:17 +0000
+Message-ID: <236858.patch.1f1dfffc80fa@nixpkgs.nixlore.dev>
+In-Reply-To: <236858@nixpkgs.nixlore.dev>
+References: <236858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236858/commits/1f1dfffc80fab7e4146fa7a8559c1a14c6848cd5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/macs3-project/MACS/compare/v2.2.7.1...v2.2.8
 changelog: https://github.com/macs3-project/MACS/releases/tag/v2.2.8
-
-###### Description of changes
-
-- update to 2.2.8
-- fix broken
-- support darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236858
-base-commit: 8bf9d7b02db6606910e96f1d7fb577a773c1d4e2
+ .../science/biology/MACS2/default.nix         | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/MACS2/default.nix b/pkgs/applications/science/biology/MACS2/default.nix
+index 5663ffaf4486..45de439c9737 100644
+--- a/pkgs/applications/science/biology/MACS2/default.nix
++++ b/pkgs/applications/science/biology/MACS2/default.nix
+@@ -2,32 +2,43 @@
+ 
+ python3.pkgs.buildPythonPackage rec {
+   pname = "MACS2";
+-  version = "2.2.7.1";
++  version = "2.2.8";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1rcxj943kgzs746f5jrb72x1cp4v50rk3qmad0m99a02vndscb5d";
++    hash = "sha256-KgpDasidj4yUoeQQaQA3dg5eN5Ka1xnFRpbnTvhKmOA=";
+   };
+ 
+   postPatch = ''
+-    # remove version check which breaks on 3.10
++    # prevent setup.py from installing numpy
+     substituteInPlace setup.py \
+-      --replace 'if float(sys.version[:3])<3.6:' 'if False:'
++      --replace "subprocess.call([sys.executable, \"-m\", 'pip', 'install', f'numpy{numpy_requires}'],cwd=cwd)" "0"
+   '';
+ 
++  nativeBuildInputs = with python3.pkgs; [
++    cython
++    setuptools
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [ numpy ];
+ 
+-  # To prevent ERROR: diffpeak_cmd (unittest.loader._FailedTest) for obsolete
+-  # function (ImportError: Failed to import test module: diffpeak_cmd)
+-  doCheck = false;
++  nativeCheckInputs = [
++    python3.pkgs.unittestCheckHook
++  ];
++
++  unittestFlagsArray = [
++    "-s"
++    "test"
++  ];
++
+   pythonImportsCheck = [ "MACS2" ];
+ 
+   meta = with lib; {
+     description = "Model-based Analysis for ChIP-Seq";
++    homepage = "https://github.com/macs3-project/MACS/";
++    changelog = "https://github.com/macs3-project/MACS/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ gschwartz ];
+-    platforms = platforms.linux;
+-    # error: ‘PyThreadState’ {aka ‘struct _ts’} has no member named ‘use_tracing’; did you mean ‘tracing’?
+-    broken = true;
+   };
+ }
