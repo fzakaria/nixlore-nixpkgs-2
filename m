@@ -1,74 +1,20 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-solanum: 3.0.1 -> 4.0.0
-Date: Fri, 09 Jun 2023 06:05:36 +0000
-Message-ID: <236789.patch.789cd5ec5e60@nixpkgs.nixlore.dev>
-In-Reply-To: <236789@nixpkgs.nixlore.dev>
-References: <236789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] filebot: 5.0.2 -> 5.0.3
+Date: Fri, 09 Jun 2023 06:16:49 +0000
+Message-ID: <236790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236789/commits/789cd5ec5e60dc08e21a2ec6672115bf0d00e1e3
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236790
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/gnome-solanum/default.nix            | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #235198.
 
-diff --git a/pkgs/applications/misc/gnome-solanum/default.nix b/pkgs/applications/misc/gnome-solanum/default.nix
-index 7e1c5b1eba12..a93f55683b6f 100644
---- a/pkgs/applications/misc/gnome-solanum/default.nix
-+++ b/pkgs/applications/misc/gnome-solanum/default.nix
-@@ -5,6 +5,8 @@
- , rustPlatform
- , cargo
- , desktop-file-utils
-+, appstream-glib
-+, blueprint-compiler
- , meson
- , ninja
- , pkg-config
-@@ -20,29 +22,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solanum";
--  version = "3.0.1";
-+  version = "4.0.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Solanum";
--    rev = "v${version}";
--    sha256 = "0cga6cz6jfbipzp008rjznkz7844licdc34lk133fcyqil0cg0ap";
-+    rev = version;
-+    hash = "sha256-ohUwxwhPxZlKoP5Nq/daD9z5Nj37C7MnFzyvQKp7R8E=";
-   };
- 
--  patches = [
--    # Fix build with meson 0.61, can be removed on next update
--    # https://gitlab.gnome.org/World/Solanum/-/merge_requests/49
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/World/Solanum/-/commit/e5c5d88f95b0fe4145c9ed346b8ca98a613d7cfe.patch";
--      sha256 = "j84P9KzMr0o38u4OD4ZPst+yqw1LCRoa1awT3nelFDI=";
--    })
--  ];
--
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "10kzv98b2fiql9f6n2fv6lrgq4fdzxq0h4nzcq9jrw3fsggzl0wb";
-+    hash = "sha256-eDwMBxMmj246tplZfREJkViCDbKmuWSUZyM+tChNQDA=";
-   };
- 
-   postPatch = ''
-@@ -57,6 +50,8 @@ stdenv.mkDerivation rec {
-     python3
-     git
-     desktop-file-utils
-+    appstream-glib
-+    blueprint-compiler
-     rustPlatform.cargoSetupHook
-     cargo
-     rustc
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236790
+base-commit: 7c3d7cfc047105c13b6f2355df3a344cbabd4e9e
