@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
-Date: Fri, 09 Jun 2023 02:28:07 +0000
-Message-ID: <235454.rc1223767504@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 02:28:37 +0000
+Message-ID: <235454.rc1223767731@nixpkgs.nixlore.dev>
 In-Reply-To: <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
 References: <235454@nixpkgs.nixlore.dev> <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1223767504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1223767731
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/analysis/banana-vera/default.nix b/pkgs/development/tools/analysis/banana-vera/default.nix
 > @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [
-> +    python310
-> +    (boost.override {
-> +      enablePython = true;
-> +      python = python310;
-> +    })
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, python310
+> +, boost
 
 ```suggestion
-    python310.pkgs.boost
 ```
-`boost` on python-packages already has python-enabled `include/`.
