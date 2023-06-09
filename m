@@ -1,78 +1,22 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedifetcher: init at 5.0.1
-Date: Fri, 09 Jun 2023 08:55:37 +0000
-Message-ID: <236814.patch.42259c873939@nixpkgs.nixlore.dev>
-In-Reply-To: <236814@nixpkgs.nixlore.dev>
-References: <236814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semantic-release: init at 21.0.5
+Date: Fri, 09 Jun 2023 08:57:47 +0000
+Message-ID: <236683.rc1224038285@nixpkgs.nixlore.dev>
+In-Reply-To: <236683.r1471537745@nixpkgs.nixlore.dev>
+References: <236683@nixpkgs.nixlore.dev> <236683.r1471537745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236814/commits/42259c8739391eaebd7f45969f61169cd2f8b9cc
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683#discussion_r1224038285
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fedifetcher/default.nix | 39 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/misc/fedifetcher/default.nix
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -44,6 +44,7 @@ mapAliases {
+>    "@nestjs/cli" = pkgs.nest-cli; # Added 2023-05-06
+>    eslint_d = pkgs.eslint_d; # Added 2023-05-26
+>    manta = pkgs.node-manta; # Added 2023-05-06
+> +  semantic-release = pkgs.semantic-release; # Added 2022-06-09
 
-diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
-new file mode 100644
-index 000000000000..368157e9641c
---- /dev/null
-+++ b/pkgs/tools/misc/fedifetcher/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, fetchFromGitHub, python3 }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "fedifetcher";
-+  version = "5.0.1";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "nanos";
-+    repo = "FediFetcher";
-+    rev = "v${version}";
-+    hash = "sha256-O7YDxNQel1XFSjGrzdBI4PsejmzPVLvYLNF/vZgdh4w=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    python-dateutil
-+    requests
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -vD find_posts.py $out/bin/fedifetcher
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tool for Mastodon that automatically fetches missing replies and posts from other fediverse instances";
-+    longDescription = ''
-+      FediFetcher is a tool for Mastodon that automatically fetches missing
-+      replies and posts from other fediverse instances, and adds them to your
-+      own Mastodon instance.
-+    '';
-+    homepage = "https://blog.thms.uk/fedifetcher";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ delroth ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1475bea3971e..5d19dbb6e053 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3470,6 +3470,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  fedifetcher = callPackage ../tools/misc/fedifetcher { };
-+
-   fitnesstrax = callPackage ../applications/misc/fitnesstrax { };
- 
-   flavours = callPackage ../applications/misc/flavours { };
+I don't think it's necessary to include the package in the `aliases.nix` file, if it was never in the `nodePackages` attribute set in the first place. It should be there just for backwards compatibility and possibly deprecation at some point in the future.
