@@ -1,43 +1,99 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] wyoming-piper: init at 0.0.3, wyoming-faster-whisper: init at 0.0.3
-Date: Fri, 09 Jun 2023 16:24:00 +0000
-Message-ID: <236875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ctranslate2: init at 3.15.1
+Date: Fri, 09 Jun 2023 16:24:01 +0000
+Message-ID: <236875.patch.cf1c78a7d427@nixpkgs.nixlore.dev>
+In-Reply-To: <236875@nixpkgs.nixlore.dev>
+References: <236875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875/commits/cf1c78a7d4276e83038d30281d783920cd9f1808
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Wyoming Server for Piper, a fast local neural TTS system.
-- Wyoming Server for faster-whisper, a reimplementation of OpenAI's Whisper model using CTranslate2.
-- ctranslate2
-- faster-whisper
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fast inference engine for Transformer models.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236875
-base-commit: 8104c039558168c22dbeb2be32dd64536e0a3254
+ .../libraries/ctranslate2/default.nix         | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/libraries/ctranslate2/default.nix
+
+diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
+new file mode 100644
+index 000000000000..cdfbcc3ebcc7
+--- /dev/null
++++ b/pkgs/development/libraries/ctranslate2/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, darwin # Accelerate
++, llvmPackages # openmp
++, oneDNN
++, openblas
++, withMkl ? false, mkl
++}:
++
++let
++  cmakeBool = b: if b then "ON" else "OFF";
++in
++stdenv.mkDerivation rec {
++  pname = "ctranslate2";
++  version = "3.15.1";
++
++  src = fetchFromGitHub {
++    owner = "OpenNMT";
++    repo = "CTranslate2";
++    rev = "v${version}";
++    hash = "sha256-lh4j53+LQj09tq3qiHrL2YrACzWY1V/HX8Ixnq0TTyY=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    # https://opennmt.net/CTranslate2/installation.html#build-options
++    "-DWITH_DNNL=OFF" # requires oneDNN>=3.0
++    "-DWITH_OPENBLAS=ON"
++    "-DWITH_MKL=${cmakeBool withMkl}"
++  ]
++  ++ lib.optional stdenv.isDarwin "-DWITH_ACCELERATE=ON";
++
++  buildInputs = [
++    llvmPackages.openmp
++    openblas
++    oneDNN
++  ] ++ lib.optional withMkl [
++    mkl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Accelerate
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    darwin.apple_sdk.frameworks.CoreGraphics
++    darwin.apple_sdk.frameworks.CoreVideo
++  ];
++
++  meta = with lib; {
++    description = "Fast inference engine for Transformer models";
++    homepage = "https://github.com/OpenNMT/CTranslate2";
++    changelog = "https://github.com/OpenNMT/CTranslate2/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e78a7e4b30fc..adea606aa109 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20152,6 +20152,8 @@ with pkgs;
+ 
+   cpp-jwt = callPackage ../development/libraries/cpp-jwt { };
+ 
++  ctranslate2 = callPackage ../development/libraries/ctranslate2 { };
++
+   ubus = callPackage ../development/libraries/ubus { };
+ 
+   uci = callPackage ../development/libraries/uci { };
