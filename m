@@ -1,40 +1,73 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lerpn: init at unstable-2023-06-08
-Date: Fri, 09 Jun 2023 00:10:38 +0000
-Message-ID: <236761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lerpn: init at unstable-2023-06-08
+Date: Fri, 09 Jun 2023 00:10:39 +0000
+Message-ID: <236761.patch.fc4f4ab96721@nixpkgs.nixlore.dev>
+In-Reply-To: <236761@nixpkgs.nixlore.dev>
+References: <236761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236761/commits/fc4f4ab96721c8da9d13216925e8f35d4f506745
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitea.alexisvl.rocks/alexisvl/lerpn
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`, tested {aarch64,x86_64}-linux)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+version "unstable-" date is UTC.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236761
-base-commit: f5c28a079c597bf8e35cdbe579ad22819067e897
+ pkgs/tools/misc/lerpn/default.nix | 33 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/lerpn/default.nix
+
+diff --git a/pkgs/tools/misc/lerpn/default.nix b/pkgs/tools/misc/lerpn/default.nix
+new file mode 100644
+index 000000000000..24ada72baa55
+--- /dev/null
++++ b/pkgs/tools/misc/lerpn/default.nix
+@@ -0,0 +1,33 @@
++{ python3
++, lib
++, fetchFromGitea
++}:
++
++python3.pkgs.buildPythonApplication {
++  pname = "lerpn";
++  version = "unstable-2023-06-09";
++
++  src = fetchFromGitea {
++    domain = "gitea.alexisvl.rocks";
++    owner = "alexisvl";
++    repo = "lerpn";
++    rev = "b65e56cfbbb38f8200e7b0c18b3a585ae768c6e2";
++    hash = "sha256-4xqBHcOWHAvQtXS9CJWTGTdE4SGHxjghZY+/KPUgX70=";
++  };
++
++  checkPhase = ''
++    runHook preCheck
++    patchShebangs test
++
++    substituteInPlace test --replace "#raise TestFailedException()" "sys.exit(1)"
++    ./test
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://gitea.alexisvl.rocks/alexisvl/lerpn";
++    description = "Curses RPN calculator written in straight Python";
++    maintainers = with maintainers; [ ckie ];
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20ff64f9b3b5..ba6ef525eb49 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9623,6 +9623,8 @@ with pkgs;
+ 
+   lemmy-help = callPackage ../tools/misc/lemmy-help { };
+ 
++  lerpn = callPackage ../tools/misc/lerpn { };
++
+   lethe = callPackage ../tools/security/lethe {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
