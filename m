@@ -1,39 +1,16 @@
-From: "K900" <me@0upti.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] linux/hardened/patches/6.1: 6.1.31-hardened1 -> 6.1.32-hardened1
-Date: Fri, 09 Jun 2023 13:51:29 +0000
-Message-ID: <236849.patch.f98467021814@nixpkgs.nixlore.dev>
-In-Reply-To: <236849@nixpkgs.nixlore.dev>
-References: <236849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: 0.9.2 -> 0.9.5
+Date: Fri, 09 Jun 2023 13:52:21 +0000
+Message-ID: <236732.c1584612953@nixpkgs.nixlore.dev>
+In-Reply-To: <236732@nixpkgs.nixlore.dev>
+References: <236732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236849/commits/f98467021814f4e67732bcb1803a0d5962e2535b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236732#issuecomment-1584612953
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index d0b3af73777f..ceec23139f94 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.1": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.1.31-hardened1.patch",
--            "sha256": "04baw5z9nk4fjinnj1plg47b8wi8fqwj0v8si91zz19mzgpkfkkz",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.31-hardened1/linux-hardened-6.1.31-hardened1.patch"
-+            "name": "linux-hardened-6.1.32-hardened1.patch",
-+            "sha256": "00sg3zmvvnyvc4j82lcj4r7yw5hwvc253w0g2fr1hqqvh4fhinhw",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.32-hardened1/linux-hardened-6.1.32-hardened1.patch"
-         },
--        "sha256": "1hbkw290kmf1dj8a255ik1gk5fk458c88m348dwrc3lrl6xifsg8",
--        "version": "6.1.31"
-+        "sha256": "0v0saai735jzaj3dbpgp6sbdi95n3lmv78pbg1xy9fd2kfhbg23w",
-+        "version": "6.1.32"
-     }
- }
+I think we should avoid having multiple variants of the _same_ package. 
+Can use just rename `cargo-pgx` to `cargo-pgrx`?
