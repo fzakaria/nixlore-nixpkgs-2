@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zprint: 1.2.6 -> 1.2.7
-Date: Fri, 09 Jun 2023 14:17:16 +0000
-Message-ID: <236784.merged.1686320236@nixpkgs.nixlore.dev>
-In-Reply-To: <236784@nixpkgs.nixlore.dev>
-References: <236784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Kernel updates for 2023-06-09
+Date: Fri, 09 Jun 2023 14:19:58 +0000
+Message-ID: <236849.c1584659667@nixpkgs.nixlore.dev>
+In-Reply-To: <236849@nixpkgs.nixlore.dev>
+References: <236849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236784
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236849#issuecomment-1584659667
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cc0c7230ba4ea500978be23d6c530a615253b0a.
+6.3.7 runs fine here.
