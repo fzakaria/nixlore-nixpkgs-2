@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] telegram-desktop: patch for failing to open links on wayland
-Date: Fri, 09 Jun 2023 03:07:00 +0000
-Message-ID: <236615.c1583891319@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2023 03:07:05 +0000
+Message-ID: <236615.merged.1686280025@nixpkgs.nixlore.dev>
 In-Reply-To: <236615@nixpkgs.nixlore.dev>
 References: <236615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236615#issuecomment-1583891319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236615
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this for a day, seem to fix the issue.
+Merged into master as bf2a51fe237825435ed14742af77c9a03738d7c4.
