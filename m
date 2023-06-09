@@ -1,97 +1,42 @@
-From: "ylbeethoven" <ylbeethoven@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: init at 1.22.0
-Date: Fri, 09 Jun 2023 13:08:15 +0000
-Message-ID: <236839.patch.81b627fc5b71@nixpkgs.nixlore.dev>
-In-Reply-To: <236839@nixpkgs.nixlore.dev>
-References: <236839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] funzzy: 0.6.1 -> 1.0.0
+Date: Fri, 09 Jun 2023 13:16:53 +0000
+Message-ID: <236840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236839/commits/81b627fc5b71e6638227f10fd5995a9039542aff
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236840
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-decK is a package to manage Kong API gateway configurations declaratively.
----
- maintainers/maintainer-list.nix               |  6 +++
- pkgs/applications/networking/deck/default.nix | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/networking/deck/default.nix
+Diff: https://github.com/cristianoliveira/funzzy/compare/v0.6.1...v1.0.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b0395c42dcd9..c4ee97c61bd2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9202,6 +9202,12 @@
-       fingerprint = "74F5 E5CC 19D3 B5CB 608F  6124 68FF 81E6 A785 0F49";
-     }];
-   };
-+  liyangau = {
-+    email = "d@aufomm.com";
-+    github = "liyangau";
-+    githubId = 71299093;
-+    name = "Li Yang";
-+  };
-   lizelive = {
-     email = "nixpkgs@lize.live";
-     github = "lizelive";
-diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-new file mode 100644
-index 000000000000..f9c66d633864
---- /dev/null
-+++ b/pkgs/applications/networking/deck/default.nix
-@@ -0,0 +1,39 @@
-+{ buildGoModule, lib, installShellFiles, fetchFromGitHub }:
-+let
-+  short_hash = "7447a09";
-+in buildGoModule rec {
-+  pname = "deck";
-+  version = "1.22.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Kong";
-+    repo = "deck";
-+    rev = "v${version}";
-+    hash = "sha256-BCx4bw+FrnH291sp52Dz+dc6cYtoLAt8fmdF6YbmgOE=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s -w -X github.com/kong/deck/cmd.VERSION=${version}"
-+    "-X github.com/kong/deck/cmd.COMMIT=${short_hash}"
-+  ];
-+
-+  vendorSha256 = "sha256-rir8z1IwQenTvihHWaA7dx6Nn45M82ulCNRJuQlUhEM=";
-+
-+  postInstall = ''
-+    installShellCompletion --cmd deck \
-+      --bash <($out/bin/deck completion bash) \
-+      --fish <($out/bin/deck completion fish) \
-+      --zsh <($out/bin/deck completion zsh)
-+  '';
-+
-+  meta = with lib; {
-+    description = "A configuration management and drift detection tool for Kong";
-+    homepage = "https://github.com/Kong/deck";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ liyangau ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a3866691b37..df4d8513bd15 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4600,6 +4600,8 @@ with pkgs;
- 
-   dduper = callPackage ../tools/filesystems/dduper { };
- 
-+  deck = callPackage ../applications/networking/deck { };
-+
-   dedup = callPackage ../tools/backup/dedup { };
- 
-   deheader = callPackage ../development/tools/misc/deheader { };
+Changelog: https://github.com/cristianoliveira/funzzy/releases/tag/v1.0.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236840
+base-commit: ccde02dcbc29eab5fe745c5f4c08c905584627bc
