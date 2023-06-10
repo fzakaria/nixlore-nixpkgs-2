@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mympd: 10.3.2 -> 10.3.3
-Date: Sat, 10 Jun 2023 16:09:21 +0000
-Message-ID: <237047.merged.1686413361@nixpkgs.nixlore.dev>
-In-Reply-To: <237047@nixpkgs.nixlore.dev>
-References: <237047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] nixos/tests/lvm2/thinpool: fix xfs creation on older kernels
+Date: Sat, 10 Jun 2023 16:20:44 +0000
+Message-ID: <236855.merged.1686414044@nixpkgs.nixlore.dev>
+In-Reply-To: <236855@nixpkgs.nixlore.dev>
+References: <236855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237047
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236855
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee8b38eaefc86c7c296e282b73cf71c35e804ac0.
+Merged into release-23.05 as 9b0feb8e43dbb50a2e3fb6eae0e8d44af288de07.
