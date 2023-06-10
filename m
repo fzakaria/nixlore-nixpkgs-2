@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.siobrultech-protocols: 0.9.0 -> 0.12.0
-Date: Sat, 10 Jun 2023 20:37:27 +0000
-Message-ID: <237109.c1585811439@nixpkgs.nixlore.dev>
-In-Reply-To: <237109@nixpkgs.nixlore.dev>
-References: <237109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wolfram-engine: add 13.2.0
+Date: Sat, 10 Jun 2023 20:38:52 +0000
+Message-ID: <237112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237109#issuecomment-1585811439
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237112
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237109` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #231661.
 
-  9 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.greeneye_monitor
-- python310Packages.greeneye-monitor
-- python310Packages.greeneye-monitor.dist
-- python310Packages.siobrultech-protocols
-- python310Packages.siobrultech-protocols.dist
-- python311Packages.greeneye-monitor
-- python311Packages.greeneye-monitor.dist
-- python311Packages.siobrultech-protocols
-- python311Packages.siobrultech-protocols.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237112
+base-commit: 9b0feb8e43dbb50a2e3fb6eae0e8d44af288de07
