@@ -1,42 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opensearch-cli cannot find java "in bundled sdk"
-Date: Sat, 10 Jun 2023 15:31:21 +0000
-Message-ID: <237057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctx: 0.pre+date=2021-10-09 -> unstable-2023-06-05
+Date: Sat, 10 Jun 2023 15:33:35 +0000
+Message-ID: <237058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237057
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237058
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```console
-# opensearch-cli  --help
-could not find java in bundled jdk at /nix/store/149bqp23jjml2mngdvw9alamf0znsg1r-opensearch-2.7.0/jdk/bin/java
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up opensearch
-2. Try to run `opensearch-cli`
+###### Description of changes
 
-### Expected behavior
-The CLI should be working.
+Update to latest `dev` commit and fix configure flags for #87909.
 
-### Additional information
+###### Things done
 
-After symlinking `jre_headless` into `$out/jdk` I get
-```
-# opensearch-cli  --help
-Error: Could not find or load main class 
-Caused by: java.lang.ClassNotFoundException: 
-```
-### Notify maintainers
-
-@shyim
-
-### Metadata
-nixos-23.05/nixos-unstable
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/237057
+GitHub: https://github.com/NixOS/nixpkgs/pull/237058
+base-commit: 493b08c4108750685fd95b928745d0e583636788
