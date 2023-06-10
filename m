@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dupd: 1.7.2 -> 1.7.3
-Date: Sat, 10 Jun 2023 10:26:16 +0000
-Message-ID: <237016.patch.4b06b747f266@nixpkgs.nixlore.dev>
-In-Reply-To: <237016@nixpkgs.nixlore.dev>
-References: <237016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyatv: 0.12.0 -> 0.12.1
+Date: Sat, 10 Jun 2023 10:31:14 +0000
+Message-ID: <237009.c1585600503@nixpkgs.nixlore.dev>
+In-Reply-To: <237009@nixpkgs.nixlore.dev>
+References: <237009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237016/commits/4b06b747f266e66ac0697ea8fa59504fc7990f10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237009#issuecomment-1585600503
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dupd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 237009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/dupd/default.nix b/pkgs/tools/misc/dupd/default.nix
-index d717cb6a58cd..903a9f9e5fd4 100644
---- a/pkgs/tools/misc/dupd/default.nix
-+++ b/pkgs/tools/misc/dupd/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dupd";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "jvirkki";
-     repo  = "dupd";
-     rev   = version;
--    sha256 = "sha256-Jl95Ke1AntYeTKARQTXm5qMhwISEw4Pvnr6I2WEFlP4=";
-+    sha256 = "sha256-ZiQroJ5fjBCIjU+M8KRA0N3Mrg9h0NVtfYUIS4cYyhw=";
-   };
- 
-   postPatch = ''
+  5 packages built:
+
+- home-assistant-component-tests.apple_tv
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
