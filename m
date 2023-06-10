@@ -1,65 +1,109 @@
 From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyheif: init at 0.7.1
-Date: Sat, 10 Jun 2023 11:55:26 +0000
-Message-ID: <237026.patch.269851504a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rapid-photo-downloader: 0.9.18 -> 0.9.34
+Date: Sat, 10 Jun 2023 11:55:27 +0000
+Message-ID: <237026.patch.43c9136d198d@nixpkgs.nixlore.dev>
 In-Reply-To: <237026@nixpkgs.nixlore.dev>
 References: <237026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237026/commits/269851504a71495dd27f117108cb24031396dcc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237026/commits/43c9136d198d6087510e53018ccb121bf1762332
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f01831ad50beeeac8f8c0c814139da2ebce435bd)
+(cherry picked from commit 684b3ea2478f71ee40b23c4be0be35af10f07aa5)
 ---
- .../python-modules/pyheif/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyheif/default.nix
+ .../rapid-photo-downloader/default.nix        | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyheif/default.nix b/pkgs/development/python-modules/pyheif/default.nix
-new file mode 100644
-index 000000000000..828847cf82fb
---- /dev/null
-+++ b/pkgs/development/python-modules/pyheif/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, cffi
-+, libheif
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyheif";
-+  version = "0.7.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-hqXFF0N51xRrXtGmiJL69yaKE1+39QOaARv7em6QMgA=";
-+  };
-+
-+  propagatedBuildInputs = [ cffi libheif ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/carsales/pyheif";
-+    description = "Python interface to libheif library";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f191e20b16ee..8d22d8e7d9cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7958,6 +7958,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+index f9120ca0ee48..706992e2961d 100644
+--- a/pkgs/applications/graphics/rapid-photo-downloader/default.nix
++++ b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+@@ -1,24 +1,24 @@
+-{ lib, mkDerivationWith, fetchurl, python3Packages
++{ lib, mkDerivationWith, fetchFromGitHub, python3Packages
+ , file, intltool, gobject-introspection, libgudev
+-, udisks, gexiv2, gst_all_1, libnotify
++, udisks, gexiv2, gst_all_1, libnotify, ifuse, libimobiledevice
+ , exiftool, gdk-pixbuf, libmediainfo, vmtouch
+ }:
  
-   pyhs100 = callPackage ../development/python-modules/pyhs100 { };
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "rapid-photo-downloader";
+-  version = "0.9.18";
++  version = "0.9.34";
  
-+  pyheif = callPackage ../development/python-modules/pyheif { };
+-  src = fetchurl {
+-    url = "https://launchpad.net/rapid/pyqt/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "15p7sssg6vmqbm5xnc4j5dr89d7gl7y5qyq44a240yl5aqkjnybw";
++  src = fetchFromGitHub {
++    owner = "damonlynch";
++    repo = "rapid-photo-downloader";
++    rev = "v${version}";
++    hash = "sha256-4VC1fwQh9L3c5tgLUaC36p9QHL4dR2vkWc2XlNl0Xzw=";
+   };
+ 
+-  # Disable version check and fix install tests
++  # Disable version check
+   postPatch = ''
+     substituteInPlace raphodo/constants.py \
+       --replace "disable_version_check = False" "disable_version_check = True"
+-    substituteInPlace raphodo/rescan.py \
+-      --replace "from preferences" "from raphodo.preferences"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -28,9 +28,15 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+ 
+   # Package has no generally usable unit tests.
+   # The included doctests expect specific, hardcoded hardware to be present.
+-  doCheck = false;
++  # Instead, we just make sure the program runs enough to report its version.
++  checkPhase = ''
++    export XDG_DATA_HOME=$(mktemp -d)
++    export QT_QPA_PLATFORM=offscreen
++    $out/bin/rapid-photo-downloader --detailed-version
++  '';
+ 
+-  # NOTE: Without gobject-introspection in buildInputs, launching fails with
++  # NOTE: Without gobject-introspection in buildInputs and strictDeps = false,
++  #       launching fails with:
+   #       "Namespace [Notify / GExiv2 / GUdev] not available"
+   buildInputs = [
+     gdk-pixbuf
+@@ -46,7 +52,11 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     udisks
+   ];
+ 
++  strictDeps = false;
 +
-   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };
+   propagatedBuildInputs = with python3Packages; [
++    ifuse
++    libimobiledevice
+     pyqt5
+     pygobject3
+     gphoto2
+@@ -57,15 +67,19 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     arrow
+     python-dateutil
+     easygui
++    babel
+     colour
++    pillow
++    pyheif
+     pymediainfo
+     sortedcontainers
+-    rawkit
+     requests
+     colorlog
+     pyprind
++    setuptools
++    show-in-file-manager
+     tenacity
+-  ];
++  ] ++ lib.optional (pythonOlder "3.8") importlib-metadata;
  
-   pyialarm = callPackage ../development/python-modules/pyialarm { };
+   preFixup = ''
+     makeWrapperArgs+=(
