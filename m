@@ -1,21 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Fix systemd-boot test
-Date: Sat, 10 Jun 2023 15:57:18 +0000
-Message-ID: <237063.c1585713811@nixpkgs.nixlore.dev>
-In-Reply-To: <237063@nixpkgs.nixlore.dev>
-References: <237063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx: 0.pre+date=2021-10-09 -> unstable-2023-06-05
+Date: Sat, 10 Jun 2023 15:58:39 +0000
+Message-ID: <237058.rc1225438802@nixpkgs.nixlore.dev>
+In-Reply-To: <237058.patch.cea366eb02ce@nixpkgs.nixlore.dev>
+References: <237058@nixpkgs.nixlore.dev> <237058.patch.cea366eb02ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237063#issuecomment-1585713811
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237058#discussion_r1225438802
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @RaitoBezarius is this necessary or is it a bug in the test framework? I don't see where the test disables forwarding of the host store.
+> diff --git a/pkgs/applications/terminal-emulators/ctx/default.nix b/pkgs/applications/terminal-emulators/ctx/default.nix
+> @@ -1,42 +1,60 @@
+> [...]
+>  
+>    configureScript = "./configure.sh";
+>    configureFlags = lib.optional enableFb "--enable-fb";
+> +  configurePlatforms = [];
+>    dontAddPrefix = true;
+> +  dontDisableStatic = true;
+>  
+>    hardeningDisable = [ "format" ];
 
-With bootloaders (i.e. "full system images"), you get your own /nix/store, I was exploring getting "noNixStore" in those situations for tests that does not require it: https://github.com/NixOS/nixpkgs/pull/227883
-
-It is a fallout of `mountHostNixStore = !useBootLoader;` default.
-
-It's more like a target for further refactor/fixes.
+Is this still needed?
