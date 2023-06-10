@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: update 2023-06-10
-Date: Sat, 10 Jun 2023 04:34:39 +0000
-Message-ID: <236969.merged.1686371679@nixpkgs.nixlore.dev>
-In-Reply-To: <236969@nixpkgs.nixlore.dev>
-References: <236969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.easyocr: 1.6.2 -> 1.7.0
+Date: Sat, 10 Jun 2023 04:40:47 +0000
+Message-ID: <236928.r1473308512@nixpkgs.nixlore.dev>
+In-Reply-To: <236928@nixpkgs.nixlore.dev>
+References: <236928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236969
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236928#pullrequestreview-1473308512
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65ad3488ad66f75684d2fd421c7accff9f945886.
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
