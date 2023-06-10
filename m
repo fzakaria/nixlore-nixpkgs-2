@@ -1,36 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxptp: 3.1.1 -> 4.0
-Date: Sat, 10 Jun 2023 10:22:44 +0000
-Message-ID: <237015.patch.1bf6d6ac3ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <237015@nixpkgs.nixlore.dev>
-References: <237015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kfilt: init at 0.0.8
+Date: Sat, 10 Jun 2023 10:23:52 +0000
+Message-ID: <236962.rc1225264806@nixpkgs.nixlore.dev>
+In-Reply-To: <236962.patch.acd7f373d537@nixpkgs.nixlore.dev>
+References: <236962@nixpkgs.nixlore.dev> <236962.patch.acd7f373d537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237015/commits/1bf6d6ac3ae00e31fb707e61f2bb6cc3b87a0648
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962#discussion_r1225264806
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/linuxptp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/kfilt/default.nix b/pkgs/applications/networking/cluster/kfilt/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  subPackages = [ "." ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/ryane/kfilt/cmd.Version=${version}"
+> +    "-X github.com/ryane/kfilt/cmd.GitCommit=${version}"
 
-diff --git a/pkgs/os-specific/linux/linuxptp/default.nix b/pkgs/os-specific/linux/linuxptp/default.nix
-index 8901f6bcca1d..fb7f410db8dc 100644
---- a/pkgs/os-specific/linux/linuxptp/default.nix
-+++ b/pkgs/os-specific/linux/linuxptp/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "linuxptp";
--  version = "3.1.1";
-+  version = "4.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/linuxptp/${pname}-${version}.tgz";
--    sha256 = "1nf0w4xyzg884v8blb81zkk6q8p6zbiq9lx61jdqwbbzkdgqbmll";
-+    hash = "sha256-0n1e8pa7PSheIuafda4CO0tCovRlUTDW05DYr8vD2TM=";
-   };
- 
-   postPatch = ''
+```suggestion
+    "-X github.com/ryane/kfilt/cmd.GitCommit=${src.rev}"
+```
+
+Nit
