@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.elkm1-lib: 2.2.3 -> 2.2.4
-Date: Sat, 10 Jun 2023 19:44:34 +0000
-Message-ID: <237097.patch.62136facbee2@nixpkgs.nixlore.dev>
-In-Reply-To: <237097@nixpkgs.nixlore.dev>
-References: <237097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: minor spelling corrections
+Date: Sat, 10 Jun 2023 19:47:04 +0000
+Message-ID: <237098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237097/commits/62136facbee2dc09edc7c88ecaafdda3339a57b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237098
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gwww/elkm1/compare/refs/tags/2.2.3...2.2.4
+###### Description of changes
 
-Changelog: https://github.com/gwww/elkm1/blob/2.2.4/CHANGELOG.md
+When reading the documentation I noticed a spelling mistake. I corrected it and then skimmed the rest of the documentation for more.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`?
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/elkm1-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index 83a7ddc2392c..b899c5417a0b 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "elkm1-lib";
--  version = "2.2.3";
-+  version = "2.2.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "gwww";
-     repo = "elkm1";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d676gLABChQn67E4q4koxwBRmurBWuFxSo/u+W5F8CI=";
-+    hash = "sha256-qqkKsVSspVBVxX96vlM8+6SqfdIBTcVyODJzQ4Ga+6g=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/237098
+base-commit: a12a82e90bcbff3f6fa72fc4e708d850da7e5e8b
