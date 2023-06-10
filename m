@@ -1,44 +1,38 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] fetchfirefoxaddon: make reproducible
-Date: Sat, 10 Jun 2023 05:29:43 +0000
-Message-ID: <236976.patch.2e02abd798f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] bisq-desktop: formatting
+Date: Sat, 10 Jun 2023 05:29:44 +0000
+Message-ID: <236976.patch.54d8532f40d7@nixpkgs.nixlore.dev>
 In-Reply-To: <236976@nixpkgs.nixlore.dev>
 References: <236976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/2e02abd798f741887ab4e5983c29e1c22f754c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/54d8532f40d7ccd47c3ace56ba0fda4276778fc1
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchfirefoxaddon/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/blockchains/bisq-desktop/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchfirefoxaddon/default.nix b/pkgs/build-support/fetchfirefoxaddon/default.nix
-index 3ef344a209a4..41eaa550ea27 100644
---- a/pkgs/build-support/fetchfirefoxaddon/default.nix
-+++ b/pkgs/build-support/fetchfirefoxaddon/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , fetchurl
- , jq
-+, strip-nondeterminism
- , unzip
- , writeScript
- , zip
-@@ -44,11 +45,13 @@ stdenv.mkDerivation {
-     echo "$NEW_MANIFEST" > "$out/$UUID/manifest.json"
-     cd "$out/$UUID"
-     zip -r -q -FS "$out/$UUID.xpi" *
-+    strip-nondeterminism "$out/$UUID.xpi"
-     rm -r "$out/$UUID"
-   '';
+diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
+index 36bc0ebfb883..1151b06792c5 100644
+--- a/pkgs/applications/blockchains/bisq-desktop/default.nix
++++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
+@@ -41,7 +41,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0jisxzajsc4wfvxabvfzd0x9y1fxzg39fkhap1781q7wyi4ry9kd";
+   };
  
-   nativeBuildInputs = [
-     jq
-+    strip-nondeterminism
-     unzip
-     zip
-   ];
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick dpkg zip xz ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    dpkg
++    imagemagick
++    makeWrapper
++    xz
++    zip
++  ];
+ 
+   desktopItems = [
+     (makeDesktopItem {
