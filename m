@@ -1,15 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nixos-rebuild-specialisations: Fix
-Date: Sat, 10 Jun 2023 16:54:54 +0000
-Message-ID: <237069.merged.1686416094@nixpkgs.nixlore.dev>
-In-Reply-To: <237069@nixpkgs.nixlore.dev>
-References: <237069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.packet-python: remove pytest-runner
+Date: Sat, 10 Jun 2023 16:58:37 +0000
+Message-ID: <237076.c1585734761@nixpkgs.nixlore.dev>
+In-Reply-To: <237076@nixpkgs.nixlore.dev>
+References: <237076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237069
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237076#issuecomment-1585734761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eb2425c0e7fe9d38a1838c60e65d813e9603b0a.
+Result of `nixpkgs-review pr 237076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.packet-python
+- python310Packages.packet-python.dist
+- python311Packages.packet-python
+- python311Packages.packet-python.dist
