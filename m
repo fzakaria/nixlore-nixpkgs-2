@@ -1,52 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixosTests.systemd-boot.update` fails
-Date: Sat, 10 Jun 2023 16:35:34 +0000
-Message-ID: <237073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.bacpypes: remove pytest-runner
+Date: Sat, 10 Jun 2023 16:36:19 +0000
+Message-ID: <237074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237073
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+- patch supported Python releases
+- add format
+- add changelog
+- add pythonImportsCheck
 
-Steps to reproduce the behavior:
-```
-[nixpkgs]$ nix-build -A nixosTests.systemd-boot.update
-```
-### Build log
-```
-[...]
-machine # Traceback (most recent call last):
-machine #   File "/nix/store/8c27ljrks2590wmdr1pcg3a7l3j4nhxm-systemd-boot", line 341, in <module>
-machine #     main()
-machine #   File "/nix/store/8c27ljrks2590wmdr1pcg3a7l3j4nhxm-systemd-boot", line 276, in main
-machine #     installed_version = version.parse(installed_match.group(1))
-machine #   File "/nix/store/29hqagzwk37gc430pdrf21fpzwsld08l-python3-3.10.11-env/lib/python3.10/site-packages/packaging/version.py", line 52, in parse
-machine #     return Version(version)
-machine #   File "/nix/store/29hqagzwk37gc430pdrf21fpzwsld08l-python3-3.10.11-env/lib/python3.10/site-packages/packaging/version.py", line 197, in __init__
-machine #     raise InvalidVersion(f"Invalid version: '{version}'")
-machine # packaging.version.InvalidVersion: Invalid version: '000.0-1-notnixos'
-[...]
-Exception: command `/run/current-system/bin/switch-to-configuration boot` failed (exit code 1)
-```
-### Additional context
+###### Description of changes
 
-### Notify maintainers
+###### Things done
 
-@danielfullmer
-
-### Metadata
-
-Nixpkgs commit: a30520bf8eabf8a5c37889d661e67a2dbcaa59e6
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/237073
+GitHub: https://github.com/NixOS/nixpkgs/pull/237074
+base-commit: 5ef9ea6b85c7c299e9a647407cd1172a835a9d37
