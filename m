@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pytest-xvfb: 2.0.0 -> 3.0.0
-Date: Sat, 10 Jun 2023 13:41:42 +0000
-Message-ID: <236935.r1473416896@nixpkgs.nixlore.dev>
-In-Reply-To: <236935@nixpkgs.nixlore.dev>
-References: <236935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: disable -Werror
+Date: Sat, 10 Jun 2023 13:42:02 +0000
+Message-ID: <237033.r1473416948@nixpkgs.nixlore.dev>
+In-Reply-To: <237033@nixpkgs.nixlore.dev>
+References: <237033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236935#pullrequestreview-1473416896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237033#pullrequestreview-1473416948
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
