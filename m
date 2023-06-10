@@ -1,52 +1,46 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] orthorobot: formatting
-Date: Sat, 10 Jun 2023 05:29:52 +0000
-Message-ID: <236976.patch.c0a48fcaf5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] orthorobot: make reproducible
+Date: Sat, 10 Jun 2023 05:29:53 +0000
+Message-ID: <236976.patch.a7b2dbf48d53@nixpkgs.nixlore.dev>
 In-Reply-To: <236976@nixpkgs.nixlore.dev>
 References: <236976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/c0a48fcaf5f2fee3ecc1d4512210c868543c6de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/a7b2dbf48d537997ccfe64fe5786c5c4338a4b29
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/orthorobot/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/games/orthorobot/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/games/orthorobot/default.nix b/pkgs/games/orthorobot/default.nix
-index 5fc11d212514..e6ee3bcb4e08 100644
+index e6ee3bcb4e08..6ca70596458d 100644
 --- a/pkgs/games/orthorobot/default.nix
 +++ b/pkgs/games/orthorobot/default.nix
-@@ -1,5 +1,14 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, love, zip, fetchpatch, makeWrapper
--, makeDesktopItem, copyDesktopItems }:
-+{ lib
-+, copyDesktopItems
-+, fetchFromGitHub
-+, fetchpatch
-+, fetchurl
-+, love
-+, makeDesktopItem
-+, makeWrapper
-+, stdenv
-+, zip
-+}:
+@@ -7,6 +7,7 @@
+ , makeDesktopItem
+ , makeWrapper
+ , stdenv
++, strip-nondeterminism
+ , zip
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "orthorobot";
-@@ -29,7 +38,11 @@ stdenv.mkDerivation rec {
-     })
+@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     copyDesktopItems
+     makeWrapper
++    strip-nondeterminism
+     zip
    ];
  
--  nativeBuildInputs = [ makeWrapper zip copyDesktopItems ];
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    makeWrapper
-+    zip
-+  ];
- 
-   patches = [
-     # support for love11
+@@ -55,6 +57,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     zip -9 -r orthorobot.love ./*
++    strip-nondeterminism --type zip orthorobot.love
+     install -Dm444 -t $out/share/games/lovegames/ orthorobot.love
+     makeWrapper ${love}/bin/love $out/bin/orthorobot \
+                 --add-flags $out/share/games/lovegames/orthorobot.love
