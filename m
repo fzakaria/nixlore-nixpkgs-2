@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: ignore redundant fallbackToPassword (systemd-initrd)
-Date: Sat, 06 May 2023 19:47:03 +0000
-Message-ID: <195758.c1537210979@nixpkgs.nixlore.dev>
-In-Reply-To: <195758@nixpkgs.nixlore.dev>
-References: <195758@nixpkgs.nixlore.dev>
+Subject: Re: networkd just stops managing my wlan0 after some generation changes
+Date: Sat, 10 Jun 2023 00:14:10 +0000
+Message-ID: <195777.c1585299615@nixpkgs.nixlore.dev>
+In-Reply-To: <195777@nixpkgs.nixlore.dev>
+References: <195777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195758#issuecomment-1537210979
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195777#issuecomment-1585299615
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens What we should probably *actually* do is properly implement `fallbackToPassword` using the `headless` option for `crypttab`. We can change the default to inverted when systemd initrd is enabled if we want, though I don't have a strong opinion on that.
+> this is the "fix": `sudo systemctl restart systemd-udev-trigger.service`
+
+@colemickens That works well for me. Is there a way of doing this permanently in `configuration.nix`?
