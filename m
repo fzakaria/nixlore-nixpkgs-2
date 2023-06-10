@@ -1,481 +1,291 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] melpa-packages: updated 2023-06-11 (from overlay)
-Date: Sat, 10 Jun 2023 22:52:34 +0000
-Message-ID: <237125.patch.132b896b7df3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nongnu-packages: updated 2023-06-10 (from overlay)
+Date: Sat, 10 Jun 2023 22:52:35 +0000
+Message-ID: <237125.patch.d21d3cfa5b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <237125@nixpkgs.nixlore.dev>
 References: <237125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237125/commits/132b896b7df38382f480ad2a72618599621ba5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237125/commits/d21d3cfa5b6c26cad9252ca1d0b6d1fa339de436
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/recipes-archive-melpa.json | 198 +++++++++---------
- 1 file changed, 99 insertions(+), 99 deletions(-)
+ .../emacs/elisp-packages/nongnu-generated.nix | 130 ++++++++++--------
+ 1 file changed, 73 insertions(+), 57 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-index 4c72811bf06b..bb15e56ed942 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-+++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-@@ -7111,11 +7111,11 @@
-   "repo": "technomancy/better-defaults",
-   "unstable": {
-    "version": [
--    20230512,
--    1614
-+    20230611,
-+    432
-    ],
--   "commit": "99e96ba100ab8d5424f36f9087ca26c2e8a981bd",
--   "sha256": "058rg6znpw3nqirpnmlcdmrjz903ni84hj19mknrqs21szg1hlr7"
-+   "commit": "7d0e56b3a7f84bea6ee2dd9fda09da9df335f89e",
-+   "sha256": "17gbbf6m548wiw6ra40vf2q0nl7sxrfia29ssx3ikn7j59q6cc7g"
-   }
-  },
-  {
-@@ -13797,11 +13797,11 @@
-   "url": "https://gitlab.kitware.com/cmake/cmake.git",
-   "unstable": {
-    "version": [
--    20230608,
--    1510
-+    20230422,
-+    828
-    ],
--   "commit": "5b39465ff1eaf8fa5be072cb6a52f53aa1e599a8",
--   "sha256": "011dnd6cjjccqgszbx989fk23zklm5da95402xgbl6rvi0y7ivxy"
-+   "commit": "a2fc16510ce3f89e34bd802c808d10951cfc94f5",
-+   "sha256": "0z3vlr56jmiwzlr5qjxmvcn8090jsj6x31xnv11fk6w7dqc4lrby"
-   },
-   "stable": {
-    "version": [
-@@ -17069,14 +17069,14 @@
-   "repo": "minad/consult",
-   "unstable": {
-    "version": [
--    20230606,
--    1010
-+    20230609,
-+    1654
-    ],
-    "deps": [
-     "compat"
-    ],
--   "commit": "c0f792740a0aca38c64eea711ab395a11f38f0d1",
--   "sha256": "0j9nhas861vhyyw5mbmslb1qxc6f19adn519ab3kmky30w268cmw"
-+   "commit": "4e7f8c6e1840dbacdaa25c67d23a6bbd451ba2c5",
-+   "sha256": "0ssjdi8axz27zznc40b1y13w6zbmhp5yiz9bqrw84fg4gidkfxv9"
-   },
-   "stable": {
-    "version": [
-@@ -27862,11 +27862,11 @@
-   "repo": "casouri/eldoc-box",
-   "unstable": {
-    "version": [
--    20230526,
--    2100
-+    20230610,
-+    700
-    ],
--   "commit": "e58ecc46996a9c0271e2c3e68c921b6c7cb10026",
--   "sha256": "03jlri805qnmsns04hbdwn431dn98jb5nld3kbagfbdk1c2pigib"
-+   "commit": "049eacfd9808c446d93891b4d3332f5d62c0c053",
-+   "sha256": "0phyg0b18cxhjq8wh1xkm1c59vfv9rps8r1maalsvjr2v83n6pcv"
-   },
-   "stable": {
-    "version": [
-@@ -33565,14 +33565,14 @@
-   "repo": "linktohack/evil-commentary",
-   "unstable": {
-    "version": [
--    20210210,
--    1702
-+    20230610,
-+    1006
-    ],
-    "deps": [
-     "evil"
-    ],
--   "commit": "ca182e27156198db533bf6d48b7e5f6f54081397",
--   "sha256": "1l8zi9wlg1f7ffm8gh92qwk3q7h6cdl8b8zkd9hcda53mq6klpjr"
-+   "commit": "c5945f28ce47644c828aac1f5f6ec335478d17fb",
-+   "sha256": "11bj70kixsar41mw4as14wadhbg8q09dxi37n39cnw0xdli0fj9c"
-   },
-   "stable": {
-    "version": [
-@@ -50803,15 +50803,15 @@
-   "repo": "emacs-helm/helm",
-   "unstable": {
-    "version": [
--    20230606,
--    1113
-+    20230610,
-+    741
-    ],
-    "deps": [
-     "helm-core",
-     "popup"
-    ],
--   "commit": "eeab712b274362924520b110d46c826f22300947",
--   "sha256": "1zbhm60qgh9lzw81q13szzc0d6h4844y1lc7xljbjb35428mj7p6"
-+   "commit": "c04b867ab5d0bb6d0ad52e52c7a5319e25da6358",
-+   "sha256": "0v6paisxmw9312jkq5nj4brc4snfynwvhdgj453n1y0pmccnvrmv"
-   },
-   "stable": {
-    "version": [
-@@ -59506,11 +59506,11 @@
-   "repo": "J3RN/inf-elixir",
-   "unstable": {
-    "version": [
--    20221120,
--    2028
-+    20230611,
-+    324
-    ],
--   "commit": "6fbb0867b586ad1bf8adc09cc55f33dfa72db833",
--   "sha256": "0gwg2hjz0s6gkyifvni3mghrp7174prwrl46sbxx5pi9s435djpm"
-+   "commit": "d4ace5ac49c2bb07818fd2f40bae1f1a25e95481",
-+   "sha256": "1y0g0zqyccd7w2289m67g8icgy5n9gh2n0rmdhc0z85w4ybr9748"
-   },
-   "stable": {
-    "version": [
-@@ -59951,11 +59951,11 @@
-   "repo": "ideasman42/emacs-theme-inkpot",
-   "unstable": {
-    "version": [
--    20230511,
--    116
-+    20230611,
-+    243
-    ],
--   "commit": "43c008f05b982fa41fc477b2f487ce04023dd073",
--   "sha256": "12si69yrp0r34i1fswcfv94y3i2qykcxwpw086lcsylfrx88ydf2"
-+   "commit": "7eb83235047b3b126e07023b0a897be62f362c74",
-+   "sha256": "051spjm3hpl97ba5xpmdwz9kpqw2747w79mk5bwi2wjfy7p2skc4"
-   }
-  },
-  {
-@@ -63948,16 +63948,16 @@
-   "repo": "psibi/justl.el",
-   "unstable": {
-    "version": [
--    20221222,
--    1650
-+    20230611,
-+    659
-    ],
-    "deps": [
-     "f",
-     "s",
-     "transient"
-    ],
--   "commit": "141daaa4b0dc07fe25423609dcd14441a9f2613e",
--   "sha256": "01z86a5bfpgsczy4xbzl6wwg5wwcjnjb7za7xsdv8lvam1s4868n"
-+   "commit": "30ab3e8833a2723e0331bcebdbc79a4a4369be11",
-+   "sha256": "1sbrhr7z4cb7lka15i0qw0c4x786xjzjgix9dzghvi4q16kmkhjp"
-   },
-   "stable": {
-    "version": [
-@@ -67077,11 +67077,11 @@
-   "repo": "drghirlanda/lesim-mode",
-   "unstable": {
-    "version": [
--    20230608,
--    1344
-+    20230609,
-+    2202
-    ],
--   "commit": "9fd94af69ee08b4969d721f9aa227e7d85153ee1",
--   "sha256": "14ggdnd1dsd87y021y2hnfbcfg617m423x0n89j9igkrwnc31pw6"
-+   "commit": "2e3be0e7b00996ac52e9f3b4b5b08f319b3ef6dd",
-+   "sha256": "1i2bssqmjbk0m1wlgpzws0rmdaygxayhx8fcbndkys7m0qfzhykn"
-   }
-  },
-  {
-@@ -70615,11 +70615,11 @@
-   "repo": "roadrunner1776/magik",
-   "unstable": {
-    "version": [
--    20230507,
--    1716
-+    20230610,
-+    808
-    ],
--   "commit": "214c335aeac7e6f424b6c12fa1372b185f113d2e",
--   "sha256": "11szi9ljgkigbzp1c4wbbwx66nbnsjv6kvcxhhiq7rziv3vvbnk0"
-+   "commit": "d1a117bef989e039fbb72ac542133c73cdc70758",
-+   "sha256": "1w4qm1pf9wcbsikjgwvc074d1yil55vhr65n38rqf0v1hdknj00g"
-   },
-   "stable": {
-    "version": [
-@@ -74855,11 +74855,11 @@
-   "repo": "protesilaos/modus-themes",
-   "unstable": {
-    "version": [
--    20230602,
--    418
-+    20230610,
-+    243
-    ],
--   "commit": "0f3e96982cb2b9e78df0ee8c96f7a0de211e37e9",
--   "sha256": "1apg4pb2jp8whr8gp4190n08ny36vyxmhp3h3d5s37kdygpq5k7h"
-+   "commit": "4ef638c53b1eb35e8861da6bae47dca4584d2941",
-+   "sha256": "1y71fxyg3lb19csigw0l0yyfliyciwvk2pjbs2bh74sbh112wwxd"
-   },
-   "stable": {
-    "version": [
-@@ -82724,8 +82724,8 @@
-   "repo": "tyler-dodge/org-assistant",
-   "unstable": {
-    "version": [
--    20230525,
--    456
-+    20230611,
-+    544
-    ],
-    "deps": [
-     "dash",
-@@ -82734,8 +82734,8 @@
-     "s",
-     "uuidgen"
-    ],
--   "commit": "c572c1a2f63fc8e05b8ff8ef4bc8956ff89edff9",
--   "sha256": "0c4357a6q81z5qnmvxwsrs9hmk36ikkg4h2izchw3a17ck5wmab4"
-+   "commit": "85977c9894437d0a3e6ed4afb2baa1534e1ddc22",
-+   "sha256": "14yi94x4zdgk5g69m6czpagkh8j2dff21vxgirxknr297rncypjz"
-   },
-   "stable": {
-    "version": [
-@@ -86553,15 +86553,15 @@
-   "url": "https://repo.or.cz/org-tag-beautify.git",
-   "unstable": {
-    "version": [
--    20230602,
--    856
-+    20230610,
-+    1559
-    ],
-    "deps": [
-     "nerd-icons",
-     "org-pretty-tags"
-    ],
--   "commit": "972c1efa7eb3c7421b4feb63a3dffa7d3a6d6b3b",
--   "sha256": "0qiw3zh9pyvzkv6c15wynljlm975dxwhp2zys361r7nlg9fzsg52"
-+   "commit": "569d2fe6548bebd4171c8410cdb104c0321918be",
-+   "sha256": "0j3ypzqyxma0yl1w9y1qsx7pl2yzgvv4xsrj6bpdz76k85f5ixg7"
-   }
-  },
-  {
-@@ -89610,11 +89610,11 @@
-   "repo": "melpa/package-build",
-   "unstable": {
-    "version": [
--    20230609,
--    1611
-+    20230610,
-+    2138
-    ],
--   "commit": "1f396752ca35c4970318305b8bfeba2dc873edd3",
--   "sha256": "0hgwg59lrja403q9jz82w7s6jy9rb44p4sirn5d2knns0ipymjgl"
-+   "commit": "a14752cb5993e4931996a14f94179364645fc500",
-+   "sha256": "1hyhmvjwpy28mh499kbc1sbqkvc59a7qqyzmlnrc9mdwy9ji2wac"
-   },
-   "stable": {
-    "version": [
-@@ -91257,15 +91257,15 @@
-   "repo": "vedang/pdf-tools",
-   "unstable": {
-    "version": [
--    20230404,
--    327
-+    20230611,
-+    239
-    ],
-    "deps": [
-     "let-alist",
-     "tablist"
-    ],
--   "commit": "7ff6293a25baaae65651b3e1c54b61208279a7ef",
--   "sha256": "0cc80k7xfy4j636afzfl8bljqzdwspy328q6ds2qvsfz82paca2p"
-+   "commit": "c69e7656a4678fe25afbd29f3503dd19ee7f9896",
-+   "sha256": "02l1mwil0r8zgg3377i6zy8cz6kl48hncgyl8x6aigxrrqzsxvza"
-   },
-   "stable": {
-    "version": [
-@@ -102814,16 +102814,16 @@
-   "repo": "sagemath/sage-shell-mode",
-   "unstable": {
-    "version": [
--    20221020,
--    1012
-+    20230609,
-+    1725
-    ],
-    "deps": [
-     "cl-lib",
-     "deferred",
-     "let-alist"
-    ],
--   "commit": "80fbb4ee9ed8507d22214ed7a4ffd135c9e8c7c8",
--   "sha256": "02wzr52bw63av2pjc2bb2szznjw4073d2ysh63074llvz2g3jvcz"
-+   "commit": "c3ea00d8ba8e4dac326066793b4ee4f97a7cdcb9",
-+   "sha256": "1hjpdfh60vi521llhd43pgq1c2k17xnfn2907k338d9sh8pk9gjj"
-   },
-   "stable": {
-    "version": [
-@@ -106530,15 +106530,15 @@
-   "repo": "slime/slime",
-   "unstable": {
-    "version": [
--    20230605,
--    1004
-+    20230610,
-+    829
-    ],
-    "deps": [
-     "cl-lib",
-     "macrostep"
-    ],
--   "commit": "96de8b0baae985ff7589dd11c83db066d50bc566",
--   "sha256": "0nrpy6c2kys3b7f7cd7v9s7asjlhyh035my4yjl90ky9fzsmircx"
-+   "commit": "50d4a7b16893612b61715c3818717c4d1afd67db",
-+   "sha256": "1qn7shpklb6pyfgfqwwdas7gmbdz5v4mbhcn4yaq5g1ljvyp8g7x"
-   },
-   "stable": {
-    "version": [
-@@ -108792,11 +108792,11 @@
-   "repo": "condy0919/spdx.el",
-   "unstable": {
-    "version": [
--    20230609,
--    123
-+    20230610,
-+    116
-    ],
--   "commit": "225fbe14e21fecc231723006b6a6f44ddcbada3d",
--   "sha256": "171n353ksih8i7xxflmzlr0l7dqbzp0zjjwq1j00lc6p5p080l25"
-+   "commit": "12ddafcb939594fb3c6542fc62c2a7da15071055",
-+   "sha256": "098xsfyp4mgmf6ng8cwwp4gmbl4glg171b7k73dpf2ixvkrxccxj"
-   }
-  },
-  {
-@@ -110680,16 +110680,16 @@
-   "repo": "kiyoka/Sumibi",
-   "unstable": {
-    "version": [
--    20230531,
--    1247
-+    20230610,
-+    739
-    ],
-    "deps": [
-     "deferred",
-     "popup",
-     "unicode-escape"
-    ],
--   "commit": "e23cef243d4b635a5e24e0b8684c256edf3d73c9",
--   "sha256": "0ar88ylhvx0j6h5q8r2clk5r9vm9w4va8nnz33xsrmqrlgwssjvi"
-+   "commit": "2705b96eec49e742f661651cebfc7b4c3e6c5416",
-+   "sha256": "1ix1i5qwbqv3cazljyyrm2pmi113z0njzxyj8s4vqqbif5l0m6x8"
-   },
-   "stable": {
-    "version": [
-@@ -113779,11 +113779,11 @@
-   "repo": "facebook/fbthrift",
-   "unstable": {
-    "version": [
--    20230520,
--    1703
-+    20230608,
-+    616
-    ],
--   "commit": "5f8415018bf7f1a5396b8492c5dd11a447aac303",
--   "sha256": "0wnbliir1487mf0pq6m98170gws695miw087xq2d0xavfkdyb84l"
-+   "commit": "9adf90f43fba510bf6a40f3fac24904202305020",
-+   "sha256": "1xmck4c2aiygnm1v4snb21nlv7d0419zmnjiaaimk3c25xwcbgvj"
-   },
-   "stable": {
-    "version": [
-@@ -116707,14 +116707,14 @@
-   "repo": "Ziqi-Yang/typst-mode.el",
-   "unstable": {
-    "version": [
--    20230425,
--    337
-+    20230610,
-+    1237
-    ],
-    "deps": [
-     "polymode"
-    ],
--   "commit": "5ce6669a28e57ea6f1009c85543d28686212cf32",
--   "sha256": "0v8a6hj5psg87j90lskz1z8k6yqip7pn893673q475a2lga008yd"
-+   "commit": "846317529628ef5881e39a47080cb91e971b43b8",
-+   "sha256": "0izh7h3fgaiq9ff7g3rylhhaq3wzqzsfb1srq1m6yhqcnm31ksbb"
-   }
-  },
-  {
-@@ -118858,8 +118858,8 @@
-   "repo": "gmlarumbe/verilog-ext",
-   "unstable": {
-    "version": [
--    20230608,
--    1827
-+    20230609,
-+    1745
-    ],
-    "deps": [
-     "ag",
-@@ -118875,8 +118875,8 @@
-     "verilog-mode",
-     "yasnippet"
-    ],
--   "commit": "a2b24b7c949f792e9d418a94ee0936117dd2788b",
--   "sha256": "15m0q172imhh0kkjaas3sy5mpf7iqpx4l4la2ni88jqf9v955r6n"
-+   "commit": "bc04321c22d95c76132f758f12b6fbec9c376189",
-+   "sha256": "1xc1wff3wamh3pa18zybd0szfaaj6hvs0l00xl7jn4r46d6yhikh"
-   },
-   "stable": {
-    "version": [
-@@ -119064,7 +119064,7 @@
-   "unstable": {
-    "version": [
-     20230609,
--    1245
-+    2131
-    ],
-    "deps": [
-     "ag",
-@@ -119075,8 +119075,8 @@
-     "lsp-mode",
-     "ripgrep"
-    ],
--   "commit": "a9174cac40c0843259231ea0022f4e579f9f08a6",
--   "sha256": "0za03cnwi2lwlm4bwhi187k2d416fb6szbcalhhg9drdywvz2ggl"
-+   "commit": "231cb1a7dd582625035b8768e37f5bb9d25ff1b0",
-+   "sha256": "1idf6cq42zf9slkhha1218hrz93jddp4f325lq76z283af34fpwl"
-   },
-   "stable": {
-    "version": [
-@@ -119753,14 +119753,14 @@
-   "repo": "jixiuf/vterm-toggle",
-   "unstable": {
-    "version": [
--    20220820,
--    1608
-+    20230610,
-+    139
-    ],
-    "deps": [
-     "vterm"
-    ],
--   "commit": "b94522e3a4ddaae098f4711aadce675e891cdec8",
--   "sha256": "1glzc23mvfn84h3v8pqpncm67xljxvpn04qkjrzpw982lwgi6bjz"
-+   "commit": "b189a2bb068123c962ed0d917409e5afa68715f5",
-+   "sha256": "0jj8lms9alyi6w302kd7lb94p10sip4h9dvpfm72wmj5mn6yvrx7"
-   }
-  },
-  {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+index 366e38f14dd1..b9ef7847c093 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+@@ -526,6 +526,21 @@
+           license = lib.licenses.free;
+         };
+       }) {};
++    devil = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
++      elpaBuild {
++        pname = "devil";
++        ename = "devil";
++        version = "0.4.0";
++        src = fetchurl {
++          url = "https://elpa.nongnu.org/nongnu/devil-0.4.0.tar";
++          sha256 = "1j6qmp1dh3f2g3nxmr5lwbabrfid5kwnbcx5ddsynqkpiq5c866x";
++        };
++        packageRequires = [ emacs ];
++        meta = {
++          homepage = "https://elpa.gnu.org/packages/devil.html";
++          license = lib.licenses.free;
++        };
++      }) {};
+     diff-ansi = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
+       elpaBuild {
+         pname = "diff-ansi";
+@@ -631,21 +646,16 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    editorconfig = callPackage ({ cl-lib ? null
+-                                , elpaBuild
+-                                , emacs
+-                                , fetchurl
+-                                , lib
+-                                , nadvice }:
++    editorconfig = callPackage ({ elpaBuild, emacs, fetchurl, lib, nadvice }:
+       elpaBuild {
+         pname = "editorconfig";
+         ename = "editorconfig";
+-        version = "0.9.1";
++        version = "0.10.1";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/editorconfig-0.9.1.tar";
+-          sha256 = "0i271313bsk3hlkc3bzjv79i20y6ffk7gwn26rnhljwpi828wfsw";
++          url = "https://elpa.nongnu.org/nongnu/editorconfig-0.10.1.tar";
++          sha256 = "0x6qij98rwq2yra7c0qa01rjb10pg23nwnnsb2fb76d5yhk1dcqw";
+         };
+-        packageRequires = [ cl-lib emacs nadvice ];
++        packageRequires = [ emacs nadvice ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/editorconfig.html";
+           license = lib.licenses.free;
+@@ -670,10 +680,10 @@
+       elpaBuild {
+         pname = "elpher";
+         ename = "elpher";
+-        version = "3.4.3";
++        version = "3.5.0";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/elpher-3.4.3.tar";
+-          sha256 = "0v785g0k3ik28k3iq9hf6h4d1avj50rzvqf9mbil4vcl1gb6jksm";
++          url = "https://elpa.nongnu.org/nongnu/elpher-3.5.0.tar";
++          sha256 = "10b4s3anbm4afs5i7rkv9qm5f5y9lzyj9dzajb1x654df4l0m4w4";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -685,10 +695,10 @@
+       elpaBuild {
+         pname = "engine-mode";
+         ename = "engine-mode";
+-        version = "2.2.1";
++        version = "2.2.3";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/engine-mode-2.2.1.tar";
+-          sha256 = "1m5i3pyi4y90jvwgypxzl3qwhq5j6gazwijalhjcgb6gnpsm81kv";
++          url = "https://elpa.nongnu.org/nongnu/engine-mode-2.2.3.tar";
++          sha256 = "07r5g2xrss175m622npna7c51ra4im7l69mkqp6689m2954g23wk";
+         };
+         packageRequires = [ cl-lib ];
+         meta = {
+@@ -1206,16 +1216,16 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    git-modes = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
++    git-modes = callPackage ({ compat, elpaBuild, emacs, fetchurl, lib }:
+       elpaBuild {
+         pname = "git-modes";
+         ename = "git-modes";
+-        version = "1.4.0";
++        version = "1.4.1";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/git-modes-1.4.0.tar";
+-          sha256 = "1pag50l0rl361p1617rdvhhdajsmq9b1lyi94g16hibygdn7vaff";
++          url = "https://elpa.nongnu.org/nongnu/git-modes-1.4.1.tar";
++          sha256 = "0zxab7rjy5rh8y0ln9h04pvcim8a4qdpj1zs0c0dwbxcsa7v7hz1";
+         };
+-        packageRequires = [ emacs ];
++        packageRequires = [ compat emacs ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/git-modes.html";
+           license = lib.licenses.free;
+@@ -1683,16 +1693,16 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    keycast = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
++    keycast = callPackage ({ compat, elpaBuild, emacs, fetchurl, lib }:
+       elpaBuild {
+         pname = "keycast";
+         ename = "keycast";
+-        version = "1.2.0";
++        version = "1.3.0";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/keycast-1.2.0.tar";
+-          sha256 = "0iiksz8lcz9y5yplw455v2zgvq2jz6jc2ic3ybax10v3wgxnhiad";
++          url = "https://elpa.nongnu.org/nongnu/keycast-1.3.0.tar";
++          sha256 = "0yv9rcpfwjms8p7wmk2lhgbn8b44nyz6g81czcr5z39w5914rh4x";
+         };
+-        packageRequires = [ emacs ];
++        packageRequires = [ compat emacs ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/keycast.html";
+           license = lib.licenses.free;
+@@ -1747,10 +1757,10 @@
+       elpaBuild {
+         pname = "macrostep";
+         ename = "macrostep";
+-        version = "0.9.1";
++        version = "0.9.2";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/macrostep-0.9.1.tar";
+-          sha256 = "1n7x19748nv02zrxwy8b46jg9k4fzvqmwgvswq8x9ksghzsn7xyh";
++          url = "https://elpa.nongnu.org/nongnu/macrostep-0.9.2.tar";
++          sha256 = "1257vz50k69wka756c9sjq86apvw876myl3wml55x5m8q328wbcf";
+         };
+         packageRequires = [ cl-lib ];
+         meta = {
+@@ -2142,16 +2152,22 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    orgit = callPackage ({ elpaBuild, emacs, fetchurl, lib, magit, org }:
++    orgit = callPackage ({ compat
++                         , elpaBuild
++                         , emacs
++                         , fetchurl
++                         , lib
++                         , magit
++                         , org }:
+       elpaBuild {
+         pname = "orgit";
+         ename = "orgit";
+-        version = "1.8.0";
++        version = "1.9.0";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/orgit-1.8.0.tar";
+-          sha256 = "03qjhiv3smnpjciz5sfri7v5gzgcnk5g0lhgm06flqnarfrrkn1h";
++          url = "https://elpa.nongnu.org/nongnu/orgit-1.9.0.tar";
++          sha256 = "1lwvmd0mri1vxqp5d8fqam1qhznfjq0bn5i5jjv15nqzcklsw7bm";
+         };
+-        packageRequires = [ emacs magit org ];
++        packageRequires = [ compat emacs magit org ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/orgit.html";
+           license = lib.licenses.free;
+@@ -2364,10 +2380,10 @@
+       elpaBuild {
+         pname = "racket-mode";
+         ename = "racket-mode";
+-        version = "1.0.20230321.113335";
++        version = "1.0.20230508.134227";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/racket-mode-1.0.20230321.113335.tar";
+-          sha256 = "0vr030zkgdjwn6kcrdiwsdwbk1x3sk60w60cfs60y7jmwaggqr65";
++          url = "https://elpa.nongnu.org/nongnu/racket-mode-1.0.20230508.134227.tar";
++          sha256 = "15h9idjiggl6v1jrmkyg7p80mgpq3mwlj0x0mz3zch6xnx30d73h";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -2638,10 +2654,10 @@
+       elpaBuild {
+         pname = "solarized-theme";
+         ename = "solarized-theme";
+-        version = "1.3.0";
++        version = "2.0.1";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/solarized-theme-1.3.0.tar";
+-          sha256 = "0wa3wp9r0h4y3kkiw8s4pi1zvg22yhnpsp8ckv1hp4y6js5jbg65";
++          url = "https://elpa.nongnu.org/nongnu/solarized-theme-2.0.1.tar";
++          sha256 = "1kz34a7133l2dl09mvb8v79k693ypxk01bmqwm8cfa7icqq2ka98";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -2743,10 +2759,10 @@
+       elpaBuild {
+         pname = "sweeprolog";
+         ename = "sweeprolog";
+-        version = "0.17.0";
++        version = "0.19.0";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.17.0.tar";
+-          sha256 = "0k51k77g1mivs3ijnkl0i51v9bfjmivwnbkqwza9kclxd4dwlvyy";
++          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.19.0.tar";
++          sha256 = "13jq4kprxnv2wiz1hzzjcfg418d0gj2z0bm27y1myh4ak5x1jbvj";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -2989,10 +3005,10 @@
+       elpaBuild {
+         pname = "undo-fu-session";
+         ename = "undo-fu-session";
+-        version = "0.5";
++        version = "0.6";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/undo-fu-session-0.5.tar";
+-          sha256 = "002srqa08kpgzsp171n88k1bz7qin16lpr7yafg13i29x37v6yzq";
++          url = "https://elpa.nongnu.org/nongnu/undo-fu-session-0.6.tar";
++          sha256 = "0l54zqr481xlldfjllhsq4z6ccyzx0k3h7gm59pz32m7bd7zxggl";
+         };
+         packageRequires = [ emacs ];
+         meta = {
+@@ -3004,10 +3020,10 @@
+       elpaBuild {
+         pname = "vc-fossil";
+         ename = "vc-fossil";
+-        version = "20221120";
++        version = "20230504";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/vc-fossil-20221120.tar";
+-          sha256 = "0ygacnq1w64iw8al2gcyjjwgvbnm2l97sw4lf5a2x6ms0fgnbdgk";
++          url = "https://elpa.nongnu.org/nongnu/vc-fossil-20230504.tar";
++          sha256 = "0s7mxi9qq5axv1prqgfi1d7yyrn0abal8y25d4l7n38qszixjlcd";
+         };
+         packageRequires = [];
+         meta = {
+@@ -3110,16 +3126,16 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    with-editor = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
++    with-editor = callPackage ({ compat, elpaBuild, emacs, fetchurl, lib }:
+       elpaBuild {
+         pname = "with-editor";
+         ename = "with-editor";
+-        version = "3.2.0";
++        version = "3.3.0";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/with-editor-3.2.0.tar";
+-          sha256 = "1rsggbhkngzbcmg3076jbi1sfkzz8p4s5i00sk0ywc6vkmsp6s1k";
++          url = "https://elpa.nongnu.org/nongnu/with-editor-3.3.0.tar";
++          sha256 = "1kawmx6wkkbkl87lkvjp1z88ynycql5i62rrzvrqjyscps82914j";
+         };
+-        packageRequires = [ emacs ];
++        packageRequires = [ compat emacs ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/with-editor.html";
+           license = lib.licenses.free;
+@@ -3197,10 +3213,10 @@
+       elpaBuild {
+         pname = "xah-fly-keys";
+         ename = "xah-fly-keys";
+-        version = "23.10.20230407101020";
++        version = "23.11.20230609124049";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-23.10.20230407101020.tar";
+-          sha256 = "1gdzl5s80hhfnskngjsw1wy18rs6k5hr5cvnj7pdli9ai10alx9y";
++          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-23.11.20230609124049.tar";
++          sha256 = "0vp457cvwvwbdzglm7s3dbghhc4p3lpr7rxni75fiyqrv8smjrwa";
+         };
+         packageRequires = [ emacs ];
+         meta = {
