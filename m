@@ -1,15 +1,15 @@
-From: "timlinux" <timlinux@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME 44 problems with Qt-applications
-Date: Fri, 09 Jun 2023 14:07:55 +0000
-Message-ID: <230097.c1584637482@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 14:09:24 +0000
+Message-ID: <230097.c1585680659@nixpkgs.nixlore.dev>
 In-Reply-To: <230097@nixpkgs.nixlore.dev>
 References: <230097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230097#issuecomment-1584637482
-X-GitHub-Login: timlinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230097#issuecomment-1585680659
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also experiencing this issue  with QGIS.
+#237042 has possible fix for https://gitlab.gnome.org/GNOME/mutter/-/issues/2715
