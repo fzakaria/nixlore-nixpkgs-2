@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fail2ban: RFC42-ize
-Date: Sat, 10 Jun 2023 16:59:32 +0000
-Message-ID: <201907.rc1225466934@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 17:03:28 +0000
+Message-ID: <201907.rc1225468367@nixpkgs.nixlore.dev>
 In-Reply-To: <201907.rc1225452831@nixpkgs.nixlore.dev>
 References: <201907@nixpkgs.nixlore.dev> <201907.rc1225452831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#discussion_r1225466934
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#discussion_r1225468367
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # Let fail2ban start and read its config
 > +    time.sleep(5)
 
-The only way to check if the config is working is to start the server...
+ffs, now I really want this to be patched but let's put it aside
+The problem is that your test is going to be flakey with probability 1 on Hydra :(
