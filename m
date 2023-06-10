@@ -1,41 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.siobrultech-protocols: 0.9.0 -> 0.12.0
-Date: Sat, 10 Jun 2023 20:18:00 +0000
-Message-ID: <237109.patch.ec5f7bcc4f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.siobrultech-protocols: add changelog to meta
+Date: Sat, 10 Jun 2023 20:18:01 +0000
+Message-ID: <237109.patch.e103448ce7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <237109@nixpkgs.nixlore.dev>
 References: <237109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237109/commits/ec5f7bcc4f4c3057d0cbf6ce1ca1ae746ebddd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237109/commits/e103448ce7a541fa141088816b9470b217f55b14
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sdwilsh/siobrultech-protocols/compare/refs/tags/v0.9.0...v0.12.0
 ---
- .../python-modules/siobrultech-protocols/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/siobrultech-protocols/default.nix       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/siobrultech-protocols/default.nix b/pkgs/development/python-modules/siobrultech-protocols/default.nix
-index 5a4d6e0cafd0..bae9a31c4305 100644
+index bae9a31c4305..c0439dcec706 100644
 --- a/pkgs/development/python-modules/siobrultech-protocols/default.nix
 +++ b/pkgs/development/python-modules/siobrultech-protocols/default.nix
-@@ -9,7 +9,7 @@
+@@ -33,10 +33,11 @@ buildPythonPackage rec {
+     "siobrultech_protocols.gem.protocol"
+   ];
  
- buildPythonPackage rec {
-   pname = "siobrultech-protocols";
--  version = "0.9.0";
-+  version = "0.12.0";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sdwilsh";
-     repo = "siobrultech-protocols";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8qhg7PX4u4vN2+hWXzFjC1ZzgCEhkSr9Fn58Lc4E76c=";
-+    hash = "sha256-71iFZS5CLYXNw57psLXswNJKfvbeKOqSncLoSsNXqjc=";
+-  meta = {
++  meta = with lib; {
+     description = "A Sans-I/O Python client library for Brultech Devices";
+     homepage = "https://github.com/sdwilsh/siobrultech-protocols";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    changelog = "https://github.com/sdwilsh/siobrultech-protocols/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
    };
- 
-   nativeCheckInputs = [
+ }
