@@ -1,22 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bacpypes: remove pytest-runner
-Date: Sat, 10 Jun 2023 16:44:39 +0000
-Message-ID: <237074.c1585731625@nixpkgs.nixlore.dev>
-In-Reply-To: <237074@nixpkgs.nixlore.dev>
-References: <237074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nixos-rebuild-specialisations: Fix
+Date: Sat, 10 Jun 2023 16:45:28 +0000
+Message-ID: <237069.c1585731762@nixpkgs.nixlore.dev>
+In-Reply-To: <237069@nixpkgs.nixlore.dev>
+References: <237069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237074#issuecomment-1585731625
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237069#issuecomment-1585731762
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixed for linux, but why does it fail on arm? @RaitoBezarius is this also due to disk handling changes?
 
-  4 packages built:
+```
+machine # Installing for arm64-efi platform.
+machine # /nix/store/v25ypi8bj8ahg1l9vsba6mcyl12wp406-grub-2.06/sbin/grub-install: error: cannot find EFI directory.
+machine # /nix/store/18w2h1dx2ljd324kzddwr49v5s09aiay-install-grub.pl: installation of GRUB on /dev/vda failed: No such file or directory
+machine # warning: error(s) occurred while switching to the new configuration
+machine: output: 
+Test "Switch to the base system" failed with error: "command `nixos-rebuild switch` failed (exit code 1)"
+```
 
-- python310Packages.bacpypes
-- python310Packages.bacpypes.dist
-- python311Packages.bacpypes
-- python311Packages.bacpypes.dist
+(see ofborg, https://github.com/NixOS/nixpkgs/pull/237069/checks?check_run_id=14158223935)
