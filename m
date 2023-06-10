@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
-Date: Sat, 10 Jun 2023 16:22:36 +0000
-Message-ID: <236656.c1585726012@nixpkgs.nixlore.dev>
-In-Reply-To: <236656@nixpkgs.nixlore.dev>
-References: <236656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/system: Support pre-activated images
+Date: Sat, 10 Jun 2023 16:28:02 +0000
+Message-ID: <237040.rc1225453371@nixpkgs.nixlore.dev>
+In-Reply-To: <237040.rc1225384166@nixpkgs.nixlore.dev>
+References: <237040@nixpkgs.nixlore.dev> <237040.rc1225384166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1585726012
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237040#discussion_r1225453371
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushing 532ea30c52b9562bf3aab2d04b9ccbbcc9ccb1b9 as a baseline evaluation.
+> diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      substituteInPlace $out/dry-activate --subst-var out
+> +      chmod u+x $out/activate $out/dry-activate
+> +      unset activationScript dryActivationScript
+> +
+> +      mkdir $out/bin
+> +      substituteAll ${./switch-to-configuration.pl} $out/bin/switch-to-configuration
+> +      chmod +x $out/bin/switch-to-configuration
+> +      ${optionalString (pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) ''
+
+I suppose you could bring a separate perl for that purpose, but I doubt that it'd be worth the effort.
