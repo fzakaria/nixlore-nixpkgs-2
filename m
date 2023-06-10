@@ -1,15 +1,21 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: po4a on Darwin
-Date: Sat, 10 Jun 2023 20:44:10 +0000
-Message-ID: <236560.c1585812608@nixpkgs.nixlore.dev>
-In-Reply-To: <236560@nixpkgs.nixlore.dev>
-References: <236560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pam: support Kanidm
+Date: Sat, 10 Jun 2023 21:10:13 +0000
+Message-ID: <236757.r1473500138@nixpkgs.nixlore.dev>
+In-Reply-To: <236757@nixpkgs.nixlore.dev>
+References: <236757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236560#issuecomment-1585812608
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236757#pullrequestreview-1473500138
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're completely right, it looks like `msginit` changed behavior on OSX somehow. I'm going to pursue bisecting `gettext`, and I've asked on its mailing list for some pointers on how to build from its source in git instead of from released tarballs.
+Approved.
+
+Thank you!
+Builds and the test runs through.
+I also tested this locally and it works well.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
