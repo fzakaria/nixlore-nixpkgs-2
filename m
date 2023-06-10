@@ -1,17 +1,24 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.markdownsuperscript: remove
-Date: Sat, 10 Jun 2023 16:00:14 +0000
-Message-ID: <237041.r1473446142@nixpkgs.nixlore.dev>
-In-Reply-To: <237041@nixpkgs.nixlore.dev>
-References: <237041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-privatedns: 1.0.0 -> 1.1.0
+Date: Sat, 10 Jun 2023 16:01:38 +0000
+Message-ID: <236954.c1585714938@nixpkgs.nixlore.dev>
+In-Reply-To: <236954@nixpkgs.nixlore.dev>
+References: <236954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237041#pullrequestreview-1473446142
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236954#issuecomment-1585714938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 236954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-privatedns
+- python310Packages.azure-mgmt-privatedns.dist
+- python311Packages.azure-mgmt-privatedns
+- python311Packages.azure-mgmt-privatedns.dist
