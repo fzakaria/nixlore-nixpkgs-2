@@ -1,31 +1,40 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wyoming-piper: init at 0.0.3, wyoming-faster-whisper: init at 0.0.3
-Date: Sat, 10 Jun 2023 04:42:18 +0000
-Message-ID: <236875.rc1225091077@nixpkgs.nixlore.dev>
-In-Reply-To: <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
-References: <236875@nixpkgs.nixlore.dev> <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diff-so-fancy: 1.4.3 -> 1.4.4
+Date: Sat, 10 Jun 2023 04:52:28 +0000
+Message-ID: <236973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875#discussion_r1225091077
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236973
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +          # https://github.com/home-assistant/addons/blob/master/whisper/rootfs/etc/s6-overlay/s6-rc.d/whisper/run
-> +          ExecStart = ''
-> +            ${cfg.package}/bin/wyoming-faster-whisper \
-> +              --data-dir $STATE_DIRECTORY \
-> +              --download-dir $STATE_DIRECTORY \
-> +              --model ${options.model} \
-> +              --language ${options.language} \
-> +              --beam-size ${options.beamSize} ${options.extraArgs}
+###### Description of changes
 
-The `options.beamSize` is not defined either.
-Also:
-```suggestion
-              --beam-size ${builtins.toString options.beamSize} ${options.extraArgs}
-```
+https://github.com/so-fancy/diff-so-fancy/releases/tag/v1.4.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236973
+base-commit: 90d69b1634d6941300d790ec84d91a4dd40b3902
