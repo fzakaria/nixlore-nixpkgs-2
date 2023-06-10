@@ -1,17 +1,23 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yarl: 1.8.2 -> 1.9.2
-Date: Sat, 10 Jun 2023 12:17:11 +0000
-Message-ID: <234880.c1585644447@nixpkgs.nixlore.dev>
-In-Reply-To: <234880@nixpkgs.nixlore.dev>
-References: <234880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk_11_0.stdenv: replace extraBuildInputs with CF from 11.0 SDK
+Date: Sat, 10 Jun 2023 15:19:04 +0000
+Message-ID: <234863.rc1225420362@nixpkgs.nixlore.dev>
+In-Reply-To: <234863.patch.28fe4eec0fc3@nixpkgs.nixlore.dev>
+References: <234863@nixpkgs.nixlore.dev> <234863.patch.28fe4eec0fc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234880#issuecomment-1585644447
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234863#discussion_r1225420362
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can confirm that this fixes a segmentation fault when starting Home Assistant on my Raspberry Pi 3 B+.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+> @@ -61,7 +61,9 @@ let
+>    mkStdenv = stdenv:
+>      if stdenv.isAarch64 then stdenv
+>      else
+> +
 
-I can confirm too! Here are the changes applied to Home Assistant: https://github.com/gaelreyrol/nixos-config/commit/90d44c0dffab34edbf5fa45f6371749476a7cb9d
+```suggestion
+```
