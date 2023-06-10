@@ -1,46 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bcompare: 4.4.4.27058 -> 4.4.6.27483
-Date: Sat, 10 Jun 2023 08:51:43 +0000
-Message-ID: <236997.patch.227188b7b304@nixpkgs.nixlore.dev>
-In-Reply-To: <236997@nixpkgs.nixlore.dev>
-References: <236997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.4.0 -> 0.5.0
+Date: Sat, 10 Jun 2023 09:02:38 +0000
+Message-ID: <236995.c1585575948@nixpkgs.nixlore.dev>
+In-Reply-To: <236995@nixpkgs.nixlore.dev>
+References: <236995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236997/commits/227188b7b304648a30faff33db57d2896703fc50
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236995#issuecomment-1585575948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream source for older versions disappeared again.
----
- pkgs/applications/version-management/bcompare/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 236995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-index 015fca96182b..9b7a4df091de 100644
---- a/pkgs/applications/version-management/bcompare/default.nix
-+++ b/pkgs/applications/version-management/bcompare/default.nix
-@@ -4,19 +4,19 @@
- 
- let
-   pname = "bcompare";
--  version = "4.4.4.27058";
-+  version = "4.4.6.27483";
- 
-   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://www.scootersoftware.com/${pname}-${version}_amd64.deb";
--      sha256 = "sha256-8wJzCCfekr/mrDJCDgoIqMRz21wWjfp5c5sPavZma3g=";
-+      sha256 = "sha256-1+f/AfyJ8Z80WR4cs1JDjTquTR1mGAUOd27vniSeA0k=";
-     };
- 
-     x86_64-darwin = fetchurl {
-       url = "https://www.scootersoftware.com/BCompareOSX-${version}.zip";
--      sha256 = "sha256-UopkyKHvbIZb9rNAJ+l3dEmOX33lQwakNypWCgYDT04=";
-+      sha256 = "sha256-hUzJfUgfCuvB6ADHbsgmEXXgntm01hPnfSjwl7jI70c=";
-     };
- 
-     aarch64-darwin = srcs.x86_64-darwin;
+  2 packages failed to build:
+
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+
+  14 packages built:
+
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.sqltrie
+- python310Packages.sqltrie.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.sqltrie
+- python311Packages.sqltrie.dist
