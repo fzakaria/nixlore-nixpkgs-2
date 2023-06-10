@@ -1,45 +1,40 @@
-From: "Rahul Butani" <rrbutani@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulu: set `meta.sourceProvenance`
-Date: Sat, 10 Jun 2023 01:09:23 +0000
-Message-ID: <236956.patch.4232f8fdf851@nixpkgs.nixlore.dev>
-In-Reply-To: <236956@nixpkgs.nixlore.dev>
-References: <236956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ezno: init at 0.0.8
+Date: Sat, 10 Jun 2023 01:11:23 +0000
+Message-ID: <236957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236956/commits/4232f8fdf851d31586a85f1b7a434eee17669eae
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236957
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the Azul Zulu tarballs/zips contain JVM bytecode (class files) and
-native code (shared objects)
----
- pkgs/development/compilers/zulu/8.nix       | 1 +
- pkgs/development/compilers/zulu/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+https://github.com/kaleidawave/ezno
 
-diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
-index 9780dac344b1..ed4d529ebd51 100644
---- a/pkgs/development/compilers/zulu/8.nix
-+++ b/pkgs/development/compilers/zulu/8.nix
-@@ -106,6 +106,7 @@ in stdenv.mkDerivation {
- 
-   meta = with lib; {
-     homepage = "https://www.azul.com/products/zulu/";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode binaryNativeCode ];
-     license = licenses.gpl2;
-     description = "Certified builds of OpenJDK";
-     longDescription = ''
-diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
-index b4338738f892..045aa4e5abae 100644
---- a/pkgs/development/compilers/zulu/default.nix
-+++ b/pkgs/development/compilers/zulu/default.nix
-@@ -111,6 +111,7 @@ in stdenv.mkDerivation {
- 
-   meta = with lib; {
-     homepage = "https://www.azul.com/products/zulu/";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode binaryNativeCode ];
-     license = licenses.gpl2;
-     description = "Certified builds of OpenJDK";
-     longDescription = ''
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236957
+base-commit: 40acefa26256bbbf1a3e6bd2355006d7dbe33150
