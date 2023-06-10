@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yfinance: 0.2.19b1 -> 0.2.20
-Date: Sat, 10 Jun 2023 04:10:50 +0000
-Message-ID: <236972.patch.f45f57c4b039@nixpkgs.nixlore.dev>
-In-Reply-To: <236972@nixpkgs.nixlore.dev>
-References: <236972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wyoming-piper: init at 0.0.3, wyoming-faster-whisper: init at 0.0.3
+Date: Sat, 10 Jun 2023 04:15:44 +0000
+Message-ID: <236875.rc1225075654@nixpkgs.nixlore.dev>
+In-Reply-To: <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
+References: <236875@nixpkgs.nixlore.dev> <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236972/commits/f45f57c4b039844a9f6fc40af88b98dd08e3c152
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875#discussion_r1225075654
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +    mkPackageOptionMD
+> +    types
+> +  ;
+> +
+> +in
+> +
+> +{
+> +  options.services.wymonig.faster-whisper = with types; {
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 957620bfc288..935a82415293 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.19b1";
-+  version = "0.2.20";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-kqNit24Fdi6rk0WIJnTIata3o+pkGOGAVWZkzTlZdsQ=";
-+    hash = "sha256-uFIfhu7Sq4yQAzEfegIo0xyok1Bo8M/esg6bZCIWO18=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  options.services.wyoming.faster-whisper = with types; {
+```
