@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.11.22 -> 2.11.27
-Date: Sat, 10 Jun 2023 02:56:24 +0000
-Message-ID: <236965.patch.f28e1546cb67@nixpkgs.nixlore.dev>
-In-Reply-To: <236965@nixpkgs.nixlore.dev>
-References: <236965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdiplus: 6.0.5 -> 6.1
+Date: Sat, 10 Jun 2023 02:57:21 +0000
+Message-ID: <236930.c1585438825@nixpkgs.nixlore.dev>
+In-Reply-To: <236930@nixpkgs.nixlore.dev>
+References: <236930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236965/commits/f28e1546cb67dae44f26f3059c9a99bbc3455ac7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236930#issuecomment-1585438825
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`openra_2019.mods.*` is failing for me on nixos-unstable too (seems to be introduced in #220888, cc @mdarocha).
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index ad38baf5b094..0c0632462ad5 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -18,14 +18,14 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.11.22"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.11.27"; # N.B: if you change this, check if overrides are still up-to-date
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    hash = "sha256-NIoH7vKsAj3Ia2yD7UDTdN6kXdDlHhmU66Uxjqr2deE=";
-+    hash = "sha256-GjnNW5VaWLz8QXIdYZJC0oho3K2Cu//cAgnwQ6lBbTQ=";
-   };
- 
-   postPatch = ''
+nix build nixpkgs/nixos-unstable#openraPackages_2019.mods.ca
+```
+error: builder for '/nix/store/2np4cz76za9pp84ad7dfgvd8yjxr7caf-openra_2019-ca-96.git.fc3cf0b.drv' failed with exit code 1;
+last 10 log lines:
+> make: Leaving directory '/build/source/engine'
+>
+> Builder called die: Cannot wrap '/nix/store/frw38yvw80xhhdsrapwvk7n1yai6r8cw-openra_2019-ca-96.git.fc3cf0b/lib/openra-ca/launch-game.sh' because it is not an executable file
+> Backtrace:
+> 7 assertExecutable /nix/store/zdnrid1nlxqg78g6yy7n90l34rlqmlna-make-shell-wrapper-hook/nix-support/setup-hook
+> 213 wrapProgramShell /nix/store/zdnrid1nlxqg78g6yy7n90l34rlqmlna-make-shell-wrapper-hook/nix-support/setup-hook
+> 208 wrapProgram /nix/store/zdnrid1nlxqg78g6yy7n90l34rlqmlna-make-shell-wrapper-hook/nix-support/setup-hook
+> 1612 genericBuild /nix/store/74l4x6m97bvry7ccxv51h952ayvg2j46-stdenv-linux/setup
+> 6 main /nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh
+```
+`python*Packages.pythonnet` currently fails even on 23.05 release branch.
+
+`snapdragon-profiler` requires a manual prefetch for store path, see [pkgs/tools/graphics/snapdragon-profiler/default.nix](https://github.com/NixOS/nixpkgs/blob/81ed90058a851eb73be835c770e062c6938c8a9e/pkgs/tools/graphics/snapdragon-profiler/default.nix#L19-L22).
