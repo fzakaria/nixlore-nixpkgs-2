@@ -1,15 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 1.8.21 -> 1.8.22
-Date: Sat, 10 Jun 2023 19:55:56 +0000
-Message-ID: <236985.closed.1686426956@nixpkgs.nixlore.dev>
-In-Reply-To: <236985@nixpkgs.nixlore.dev>
-References: <236985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.keyutils: remove
+Date: Sat, 10 Jun 2023 20:03:57 +0000
+Message-ID: <237054.c1585794273@nixpkgs.nixlore.dev>
+In-Reply-To: <237054@nixpkgs.nixlore.dev>
+References: <237054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236985
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237054#issuecomment-1585794273
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh, how did it break?
