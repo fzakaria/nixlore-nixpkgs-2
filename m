@@ -1,13 +1,13 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cannelloni: init at 1.1.0
-Date: Sat, 10 Jun 2023 13:10:01 +0000
-Message-ID: <222367.rc1225352354@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 13:14:27 +0000
+Message-ID: <222367.rc1225356522@nixpkgs.nixlore.dev>
 In-Reply-To: <222367.rc1225349795@nixpkgs.nixlore.dev>
 References: <222367@nixpkgs.nixlore.dev> <222367.rc1225349795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222367#discussion_r1225352354
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222367#discussion_r1225356522
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "mguentner";
 > +    repo = pname;
 
-Oh wait, this is to avoid using `rec` right? Ok, I'm with you
+To avoid rec, we use the finalAttrs pattern, see my feedback further down.
