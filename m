@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tml: 0.6.0 -> 0.6.1
-Date: Sat, 10 Jun 2023 03:10:07 +0000
-Message-ID: <236853.merged.1686366607@nixpkgs.nixlore.dev>
-In-Reply-To: <236853@nixpkgs.nixlore.dev>
-References: <236853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [backport release-23.05] tor-browser-bundle-bin: 12.0.6 -> 12.0.7, update maintainers
+Date: Sat, 10 Jun 2023 03:10:20 +0000
+Message-ID: <236851.merged.1686366620@nixpkgs.nixlore.dev>
+In-Reply-To: <236851@nixpkgs.nixlore.dev>
+References: <236851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236851
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bc7ba51bc959579e2543d375b1d0a28955f7553.
+Merged into release-23.05 as a06ee916e1988438958b4f2337a34790a0319845.
