@@ -1,38 +1,78 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Sawfish refactor
-Date: Sat, 10 Jun 2023 00:51:32 +0000
-Message-ID: <236955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] librep: refactor
+Date: Sat, 10 Jun 2023 00:51:33 +0000
+Message-ID: <236955.patch.4566343689b0@nixpkgs.nixlore.dev>
+In-Reply-To: <236955@nixpkgs.nixlore.dev>
+References: <236955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236955/commits/4566343689b08811632e7d6d9dc50f551270779a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now with strictDeps!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236955
-base-commit: 40acefa26256bbbf1a3e6bd2355006d7dbe33150
+ pkgs/development/libraries/librep/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/librep/default.nix b/pkgs/development/libraries/librep/default.nix
+index e67d47d45026..84f610ce2474 100644
+--- a/pkgs/development/libraries/librep/default.nix
++++ b/pkgs/development/libraries/librep/default.nix
+@@ -10,13 +10,13 @@
+ , texinfo
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "librep";
+   version = "0.92.7";
+ 
+   src = fetchurl {
+-    url = "https://download.tuxfamily.org/${pname}/${pname}_${version}.tar.xz";
+-    sha256 = "1bmcjl1x1rdh514q9z3hzyjmjmwwwkziipjpjsl301bwmiwrd8a8";
++    url = "https://download.tuxfamily.org/librep/librep_${finalAttrs.version}.tar.xz";
++    hash = "sha256-SKGWeax8BTCollfeGP/knFdZpf9w/IRJKLDl0AOVrK4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     texinfo
+   ];
++
+   buildInputs = [
+     gdbm
+     gmp
+@@ -31,12 +32,14 @@ stdenv.mkDerivation rec {
+     readline
+   ];
+ 
++  strictDeps = true;
++
+   # ensure libsystem/ctype functions don't get duplicated when using clang
+   configureFlags = lib.optionals stdenv.isDarwin [ "CFLAGS=-std=gnu89" ];
+ 
+   setupHook = ./setup-hook.sh;
+ 
+-  meta = with lib;{
++  meta = {
+     homepage = "http://sawfish.tuxfamily.org/";
+     description = "Fast, lightweight, and versatile Lisp environment";
+     longDescription = ''
+@@ -44,9 +47,9 @@ stdenv.mkDerivation rec {
+       compiler, and a virtual machine. It can serve as an application extension
+       language but is also suitable for standalone scripts.
+     '';
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.AndersonTorres ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})
+ # TODO: investigate fetchFromGithub
