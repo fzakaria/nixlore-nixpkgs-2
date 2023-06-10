@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxisf: 0.2.3 -> 0.2.8
-Date: Sat, 10 Jun 2023 08:52:52 +0000
-Message-ID: <233376.c1585569282@nixpkgs.nixlore.dev>
-In-Reply-To: <233376@nixpkgs.nixlore.dev>
-References: <233376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.7.9 -> 1.7.14
+Date: Sat, 10 Jun 2023 10:06:19 +0000
+Message-ID: <233469.r1473375511@nixpkgs.nixlore.dev>
+In-Reply-To: <233469@nixpkgs.nixlore.dev>
+References: <233469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233376#issuecomment-1585569282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233469#pullrequestreview-1473375511
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2320
+tested and LGTM
+
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
