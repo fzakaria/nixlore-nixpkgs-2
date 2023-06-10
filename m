@@ -1,15 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opensearch-cli cannot find java "in bundled sdk"
-Date: Sat, 10 Jun 2023 18:42:09 +0000
-Message-ID: <237057.c1585766855@nixpkgs.nixlore.dev>
-In-Reply-To: <237057@nixpkgs.nixlore.dev>
-References: <237057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] sysdig: fix build
+Date: Sat, 10 Jun 2023 18:56:11 +0000
+Message-ID: <237086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237057#issuecomment-1585766855
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237086
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce that also outside of Nix. I asked in Opensearch Slack if someone has an idea 😅
+Bot-based backport to `release-23.05`, triggered by a label in #237045.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237086
+base-commit: 9b0feb8e43dbb50a2e3fb6eae0e8d44af288de07
