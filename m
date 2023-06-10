@@ -1,46 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.shellingham: add changelog to meta
-Date: Sat, 10 Jun 2023 20:21:02 +0000
-Message-ID: <237110.patch.1bd3414907e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.typer: tests are failing on Linux as well
+Date: Sat, 10 Jun 2023 20:21:03 +0000
+Message-ID: <237110.patch.e53128d1a7db@nixpkgs.nixlore.dev>
 In-Reply-To: <237110@nixpkgs.nixlore.dev>
 References: <237110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237110/commits/1bd3414907e57cf434f6d36d40b82a775f469342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237110/commits/e53128d1a7dba4548d5711b66e0e9ac1850c1494
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shellingham/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/typer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shellingham/default.nix b/pkgs/development/python-modules/shellingham/default.nix
-index 7f433142478d..ee368852422a 100644
---- a/pkgs/development/python-modules/shellingham/default.nix
-+++ b/pkgs/development/python-modules/shellingham/default.nix
-@@ -11,6 +11,7 @@ buildPythonPackage rec {
-   pname = "shellingham";
-   version = "1.5.1";
-   format = "pyproject";
-+
-   disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index eaec338f44b7..e5676eba4679 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -58,8 +58,8 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-@@ -29,11 +30,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "shellingham" ];
-+  pythonImportsCheck = [
-+    "shellingham"
-+  ];
- 
-   meta = with lib; {
-     description = "Tool to detect the surrounding shell";
-     homepage = "https://github.com/sarugaku/shellingham";
-+    changelog = "https://github.com/sarugaku/shellingham/blob/${version}/CHANGELOG.rst";
-     license = licenses.isc;
-     maintainers = with maintainers; [ mbode ];
-   };
+   disabledTests = [
+     "test_scripts"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # likely related to https://github.com/sarugaku/shellingham/issues/35
++    # Likely related to https://github.com/sarugaku/shellingham/issues/35
++    # fails also on Linux
+     "test_show_completion"
+     "test_install_completion"
+   ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
