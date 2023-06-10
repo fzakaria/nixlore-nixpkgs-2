@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.gpustat: remove pytest-runner
-Date: Sat, 10 Jun 2023 14:57:01 +0000
-Message-ID: <237049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gpustat: remove pytest-runner
+Date: Sat, 10 Jun 2023 14:57:02 +0000
+Message-ID: <237049.patch.acf08ea113b7@nixpkgs.nixlore.dev>
+In-Reply-To: <237049@nixpkgs.nixlore.dev>
+References: <237049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237049/commits/acf08ea113b7fbd9a6f4895223cfe19c6a6025be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,68 @@ Content-Transfer-Encoding: 8bit
 - add changelog to meta
 - add format
 - disable on unsupported Python releases
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237049
-base-commit: 7a6f8bd99d624ff1932a44a391cfa76c90bdcd84
+ .../python-modules/gpustat/default.nix        | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gpustat/default.nix b/pkgs/development/python-modules/gpustat/default.nix
+index 1acb6cf0061a..919f07a6805d 100644
+--- a/pkgs/development/python-modules/gpustat/default.nix
++++ b/pkgs/development/python-modules/gpustat/default.nix
+@@ -1,26 +1,34 @@
+-{ buildPythonPackage
++{ lib
+ , blessed
++, buildPythonPackage
+ , fetchPypi
+-, lib
+ , mockito
+ , nvidia-ml-py
+ , psutil
+-, pytest-runner
+-, pythonRelaxDepsHook
+ , pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gpustat";
+   version = "1.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-WB6P+FjDLJWjIruPA/HZ3D0Xe07LM93L7Sw3PGf04/E=";
+   };
+ 
+-  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-  pythonRelaxDeps = [ "nvidia-ml-py" ];
++  pythonRelaxDeps = [
++    "nvidia-ml-py"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
+ 
+   propagatedBuildInputs = [
+     blessed
+@@ -33,11 +41,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "gpustat" ];
++  pythonImportsCheck = [
++    "gpustat"
++  ];
+ 
+   meta = with lib; {
+     description = "A simple command-line utility for querying and monitoring GPU status";
+     homepage = "https://github.com/wookayin/gpustat";
++    changelog = "https://github.com/wookayin/gpustat/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ billhuang ];
+   };
