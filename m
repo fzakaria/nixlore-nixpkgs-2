@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.4.0 -> 0.5.0
-Date: Sat, 10 Jun 2023 09:55:53 +0000
-Message-ID: <236995.merged.1686390953@nixpkgs.nixlore.dev>
-In-Reply-To: <236995@nixpkgs.nixlore.dev>
-References: <236995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.14.7 -> 0.14.8
+Date: Sat, 10 Jun 2023 09:56:34 +0000
+Message-ID: <236992.r1473373718@nixpkgs.nixlore.dev>
+In-Reply-To: <236992@nixpkgs.nixlore.dev>
+References: <236992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236992#pullrequestreview-1473373718
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deacad7975f111b9a63a76bbf64eb923d424886c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
