@@ -1,40 +1,38 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "undefined" <i@undefined.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] esbuild: update to 0.18.0
-Date: Sat, 10 Jun 2023 14:57:27 +0000
-Message-ID: <237050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add undefined-moe
+Date: Sat, 10 Jun 2023 14:57:28 +0000
+Message-ID: <237050.patch.0441d7950b34@nixpkgs.nixlore.dev>
+In-Reply-To: <237050@nixpkgs.nixlore.dev>
+References: <237050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237050/commits/0441d7950b3472d3d3354ed5b177afd05c19b462
 X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changelog: https://github.com/evanw/esbuild/blob/main/CHANGELOG.md#0180
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237050
-base-commit: 7a6f8bd99d624ff1932a44a391cfa76c90bdcd84
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b0395c42dcd9..127765180928 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16519,6 +16519,15 @@
+       fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
+     }];
+   };
++  undefined-moe = {
++    name = "undefined";
++    email = "i@undefined.moe";
++    github = "undefined-moe";
++    githubId = 29992205;
++    keys = [{
++      fingerprint = "6684 4E7D D213 C75D 8828  6215 C714 A58B 6C1E 0F52";
++    }];
++  };
+   unhammer = {
+     email = "unhammer@fsfe.org";
+     github = "unhammer";
