@@ -1,15 +1,15 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update LocalSend and compile from source
-Date: Sat, 10 Jun 2023 17:11:07 +0000
-Message-ID: <236920.closed.1686417067@nixpkgs.nixlore.dev>
-In-Reply-To: <236920@nixpkgs.nixlore.dev>
-References: <236920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: fix path to sendmail
+Date: Sat, 10 Jun 2023 17:21:07 +0000
+Message-ID: <237025.c1585743942@nixpkgs.nixlore.dev>
+In-Reply-To: <237025@nixpkgs.nixlore.dev>
+References: <237025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236920
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237025#issuecomment-1585743942
+X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Change is tested and works. This fixes the issue that the application is unable to send mail via local MTA due to it depending on the hardcoded path /usr/sbin/sendmail.
