@@ -1,106 +1,148 @@
-From: "cadkin" <cva@siliconslumber.net>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipper2: init at 1.2.2
-Date: Sat, 10 Jun 2023 02:44:17 +0000
-Message-ID: <236964.patch.4e676ca6e1cb@nixpkgs.nixlore.dev>
-In-Reply-To: <236964@nixpkgs.nixlore.dev>
-References: <236964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdiplus: 6.0.5 -> 6.1
+Date: Sat, 10 Jun 2023 02:55:00 +0000
+Message-ID: <236930.c1585438421@nixpkgs.nixlore.dev>
+In-Reply-To: <236930@nixpkgs.nixlore.dev>
+References: <236930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236964/commits/4e676ca6e1cb30f5b1e11de93de731d1e724aa95
-X-GitHub-Login: cadkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236930#issuecomment-1585438421
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../clipper2/0001-fix-pc-paths.patch          | 14 ++++++
- .../libraries/clipper2/default.nix            | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/libraries/clipper2/0001-fix-pc-paths.patch
- create mode 100644 pkgs/development/libraries/clipper2/default.nix
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/clipper2/0001-fix-pc-paths.patch b/pkgs/development/libraries/clipper2/0001-fix-pc-paths.patch
-new file mode 100644
-index 000000000000..93407d5f9ff6
---- /dev/null
-+++ b/pkgs/development/libraries/clipper2/0001-fix-pc-paths.patch
-@@ -0,0 +1,14 @@
-+diff --git a/Clipper2.pc.cmakein b/Clipper2.pc.cmakein
-+index 5632c93..0a5d6ba 100644
-+--- a/Clipper2.pc.cmakein
-++++ b/Clipper2.pc.cmakein
-+@@ -1,7 +1,7 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=${prefix}
-+-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
-+-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
-+
-+ Name: Clipper2@PCFILE_LIB_SUFFIX@
-+ Description: A Polygon Clipping and Offsetting library in C++
-diff --git a/pkgs/development/libraries/clipper2/default.nix b/pkgs/development/libraries/clipper2/default.nix
-new file mode 100644
-index 000000000000..7d9437da7a53
---- /dev/null
-+++ b/pkgs/development/libraries/clipper2/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "clipper2";
-+  version = "1.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "AngusJohnson";
-+    repo = "Clipper2";
-+    rev = "Clipper2_${version}";
-+    sha256 = "sha256-u/4GG1A2PAlk8VEWgJX8+EnZ5hpGhu1QbvHwct58sF4=";
-+  };
-+
-+  sourceRoot = "source/CPP";
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCLIPPER2_EXAMPLES=OFF"
-+    "-DCLIPPER2_TESTS=OFF"
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ];
-+
-+  patches = [
-+    ./0001-fix-pc-paths.patch
-+  ];
-+
-+  meta = {
-+    description = "Polygon Clipping and Offsetting - C++ Only";
-+    longDescription = ''
-+      The Clipper2 library performs intersection, union, difference and XOR boolean operations on both simple and
-+      complex polygons. It also performs polygon offsetting.
-+    '';
-+    homepage = "https://github.com/AngusJohnson/Clipper2";
-+    license = lib.licenses.boost;
-+    maintainers = [ lib.maintainers.cadkin ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3464400f0eae..22e41d66e95c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20057,6 +20057,8 @@ with pkgs;
- 
-   clipper = callPackage ../development/libraries/clipper { };
- 
-+  clipper2 = callPackage ../development/libraries/clipper2 { };
-+
-   cln = callPackage ../development/libraries/cln { };
- 
-   clucene_core_2 = callPackage ../development/libraries/clucene-core/2.x.nix {
+  2 packages marked as broken and skipped:
+
+- supertux-editor
+- ue4
+
+  18 packages failed to build:
+
+- openraPackages_2019.mods.ca
+- openraPackages_2019.mods.d2
+- openraPackages_2019.mods.dr
+- openraPackages_2019.mods.gen
+- openraPackages_2019.mods.kknd
+- openraPackages_2019.mods.mw
+- openraPackages_2019.mods.ra2
+- openraPackages_2019.mods.raclassic
+- openraPackages_2019.mods.rv
+- openraPackages_2019.mods.sp
+- openraPackages_2019.mods.ss
+- openraPackages_2019.mods.ura
+- openraPackages_2019.mods.yr
+- python310Packages.pythonnet
+- python310Packages.pythonnet.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- snapdragon-profiler
+
+  104 packages built:
+
+- appindicator-sharp
+- avrdudess
+- azure-functions-core-tools
+- bless
+- ckan
+- convchain
+- dbus-sharp-1_0
+- dbus-sharp-2_0
+- dbus-sharp-glib-1_0
+- dbus-sharp-glib-2_0
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoAddins
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- dotnetPackages.Nuget
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
+- duplicati
+- eventstore
+- famistudio
+- foundationdb
+- foundationdb.debug
+- foundationdb.dev
+- foundationdb.lib
+- foundationdb.pythonsrc
+- fsharp
+- gio-sharp
+- gtk-sharp-2_0
+- gtk-sharp-3_0
+- gtk-sharp-beans
+- haxePackages.hxcs
+- hyena
+- jackett
+- juniper
+- keepass
+- keepass-charactercopy
+- keepass-keeagent
+- keepass-keepasshttp
+- keepass-keepassrpc
+- keepass-keetraytotp
+- keepass-otpkeyprov
+- keepass-qrcodeview
+- kodiPackages.steam-launcher
+- libgdiplus
+- libgdiplus.dev
+- lutris
+- midisheetmusic
+- minigalaxy
+- minigalaxy.dist
+- mission-planner
+- mono
+- mono-addins
+- mono4
+- mono5
+- msbuild
+- natural-docs
+- notify-sharp
+- openraPackages_2019.engines.bleed
+- openraPackages_2019.engines.playtest
+- openraPackages_2019.engines.release
+- pash
+- picoscope
+- playonlinux
+- protontricks
+- protontricks.dist
+- prowlarr
+- python310Packages.foundationdb71
+- python310Packages.foundationdb71.dist
+- python311Packages.foundationdb71
+- python311Packages.foundationdb71.dist
+- radarr
+- roslyn
+- ryujinx
+- slskd
+- sonarr
+- sparkleshare
+- steam
+- steam-run
+- steam-tui
+- steamPackages.steam-fhsenv-without-steam
+- steamPackages.steamcmd
+- subtitleedit
+- syntex
+- taglib-sharp
+- vintagestory
+- wavefunctioncollapse
+- webkit2-sharp
+- xivlauncher
