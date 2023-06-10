@@ -1,55 +1,39 @@
-From: "Weathercold" <Weathercold@users.noreply.github.com>
+From: "Weathercold" <weathercold.scr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whalebird: 4.7.4 -> 5.0.7
-Date: Sat, 10 Jun 2023 22:35:25 +0000
-Message-ID: <237122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add weathercold
+Date: Sat, 10 Jun 2023 22:35:26 +0000
+Message-ID: <237122.patch.9c8632460d46@nixpkgs.nixlore.dev>
+In-Reply-To: <237122@nixpkgs.nixlore.dev>
+References: <237122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237122/commits/9c8632460d46dc293fcaad58b84b2af0d5d25ca9
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changelog: <https://github.com/h3poteto/whalebird-desktop/releases>
-
-notable changes:
-- Add hide-to-tray on start option (3942)
-- Re-implement layout and sidebar (4037)
-- Show reply target message on compose (4098)
-- Show character limit in compose (4099)
-- Show quote target message on compose (4100)
-- Add validation for compose (4121)
-- Auto-complete in compose (4139)
-- Add shortcut key for post (4269)
-- **Update electron version to 21.4.4** (4304)
-- **Change license to GPL** (4363)
-- Add scroll bar if there are many hashtags or lists (4421)
-- Add shortuct for reloading with CMD+R (4422)
-- Tons of dependency bumps and fixes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237122
-base-commit: f84036f2b1d4dc61f57c3644e522d9610ee60e86
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c29fd2375125..19bd954d22f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17054,6 +17054,16 @@
+     github = "wdavidw";
+     githubId = 46896;
+   };
++  weathercold = {
++    name = "Weathercold";
++    email = "weathercold.scr@gmail.com";
++    matrix = "@weathercold:matrix.org";
++    github = "Weathercold";
++    githubId = 49368953;
++    keys = [{
++      fingerprint = "D20F C904 A145 8B28 53D8  FBA0 0422 0096 01E4 87FC";
++    }];
++  };
+   wegank = {
+     name = "Weijia Wang";
+     email = "contact@weijia.wang";
