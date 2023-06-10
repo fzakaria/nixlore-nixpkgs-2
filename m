@@ -1,96 +1,42 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime-music: 0.11.16 -> 0.12.0
-Date: Sat, 10 Jun 2023 19:22:11 +0000
-Message-ID: <237090.patch.c83276f1e62e@nixpkgs.nixlore.dev>
-In-Reply-To: <237090@nixpkgs.nixlore.dev>
-References: <237090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-opensky: 0.0.9 -> 0.0.10
+Date: Sat, 10 Jun 2023 19:22:31 +0000
+Message-ID: <237091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237090/commits/c83276f1e62ed919cbd01def21fa36eb05163bdb
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- .../audio/sublime-music/default.nix           | 30 +++++--------------
- 1 file changed, 8 insertions(+), 22 deletions(-)
+Diff: https://github.com/joostlek/python-opensky/compare/refs/tags/v0.0.9...v0.0.10
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index e6dcb86eb948..7004842f5dff 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, fetchFromGitLab
- , fetchFromGitHub
- , python3
- , gobject-introspection
-@@ -33,37 +32,24 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "sublime-music";
--  version = "0.11.16";
--  format = "pyproject";
-+  version = "0.12.0";
-+  format = "flit";
- 
--  src = fetchFromGitLab {
-+  src = fetchFromGitHub {
-     owner = "sublime-music";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-n77mTgElwwFaX3WQL8tZzbkPwnsyQ08OW9imSOjpBlg=";
-+    hash = "sha256-FPzeFqDOcaiariz7qJwz6P3Wd+ZDxNP57uj+ptMtEyM=";
-   };
- 
-   nativeBuildInputs = [
-     gobject-introspection
-     wrapGAppsHook
--  ] ++ (with python.pkgs; [
--    poetry-core
--    pythonRelaxDepsHook
--  ]);
--
--  # Can be removed in later versions (probably > 0.11.16)
--  pythonRelaxDeps = [
--    "deepdiff"
--    "python-mpv"
-   ];
- 
-   postPatch = ''
-     sed -i "/--cov/d" setup.cfg
-     sed -i "/--no-cov-on-fail/d" setup.cfg
--    # https://github.com/sublime-music/sublime-music/pull/370
--    # Can be removed in later versions (probably > 0.11.16)
--    substituteInPlace pyproject.toml \
--      --replace 'python-Levenshtein = "^0.12.0"' 'Levenshtein = ">0.12.0"'
-   '';
- 
-   buildInputs = [
-@@ -76,20 +62,20 @@ python.pkgs.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python.pkgs; [
-     bleach
-+    bottle
-     dataclasses-json
-     deepdiff
--    fuzzywuzzy
-+    levenshtein
-     mpv
-     peewee
-+    pychromecast
-     pygobject3
--    levenshtein
-     python-dateutil
-     requests
-     semver
-+    thefuzz
-   ]
--  ++ lib.optional chromecastSupport pychromecast
-   ++ lib.optional keyringSupport keyring
--  ++ lib.optional serverSupport bottle
-   ;
- 
-   nativeCheckInputs = with python.pkgs; [
+Changelog: https://github.com/joostlek/python-opensky/releases/tag/v0.0.10
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237091
+base-commit: 083b4e95270ca2532aa93f00a3aeaec6a4ba66b7
