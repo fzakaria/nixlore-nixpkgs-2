@@ -1,38 +1,32 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mullvad-browser: 12.0.6 -> 12.0.7
-Date: Sat, 10 Jun 2023 09:24:17 +0000
-Message-ID: <237002.patch.5e9d93348055@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mullvad-browser: add panicgh as maintainer
+Date: Sat, 10 Jun 2023 09:24:18 +0000
+Message-ID: <237002.patch.4e025d27db9b@nixpkgs.nixlore.dev>
 In-Reply-To: <237002@nixpkgs.nixlore.dev>
 References: <237002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237002/commits/5e9d93348055d1cedc80dca96c700a3103441b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237002/commits/4e025d27db9b8f3321fa4723d8eec969fa689d5c
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64b66bd77f691a61004d6fdb12e79edcef4a9883)
+(cherry picked from commit e04c13a720d1d57d7031b0faeb71bd76912faaa7)
 ---
- .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/mullvad-browser/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index 5a076c0bffdf..9d153d5b3ea7 100644
+index 9d153d5b3ea7..753005a118f9 100644
 --- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
 +++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -78,12 +78,12 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "12.0.6";
-+  version = "12.0.7";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-       url = "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz";
--      hash = "sha256-XE6HFU38FhnikxGHRHxIGS3Z3Y2JNWH0yq2NejqbROI=";
-+      hash = "sha256-8TcC39A9VFyhFb+pfefzvwJqXq1yF7C2YDcbCyEa0yo=";
-     };
-   };
- 
+@@ -233,7 +233,7 @@ stdenv.mkDerivation rec {
+     description = "Privacy-focused browser made in a collaboration between The Tor Project and Mullvad";
+     homepage = "https://mullvad.net/en/browser";
+     platforms = attrNames sources;
+-    maintainers = with maintainers; [ felschr ];
++    maintainers = with maintainers; [ felschr panicgh ];
+     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
+     # the compound is "libre" in a strict sense (some components place certain
+     # restrictions on redistribution), it's free enough for our purposes.
