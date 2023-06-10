@@ -1,15 +1,15 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monetdb: 11.45.13 -> 11.45.17
-Date: Sat, 10 Jun 2023 16:30:50 +0000
-Message-ID: <236960.c1585728486@nixpkgs.nixlore.dev>
-In-Reply-To: <236960@nixpkgs.nixlore.dev>
-References: <236960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: 1.11.1 -> 1.12.0
+Date: Sat, 10 Jun 2023 16:31:53 +0000
+Message-ID: <236702.merged.1686414713@nixpkgs.nixlore.dev>
+In-Reply-To: <236702@nixpkgs.nixlore.dev>
+References: <236702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236960#issuecomment-1585728486
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236702
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to delete an non working test binary from `/bin`. See https://github.com/NixOS/nixpkgs/pull/237071
+Merged into master as 5ef9ea6b85c7c299e9a647407cd1172a835a9d37.
