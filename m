@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.17 -> 0.0.19
-Date: Sat, 10 Jun 2023 13:40:16 +0000
-Message-ID: <236586.c1585669181@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 13:40:40 +0000
+Message-ID: <236586.merged.1686404440@nixpkgs.nixlore.dev>
 In-Reply-To: <236586@nixpkgs.nixlore.dev>
 References: <236586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236586#issuecomment-1585669181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236586
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 236586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- uutils-coreutils
+Merged into master as f5516fdbe3a4cab208384cf99aa5f6c6a2006ab1.
