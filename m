@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Typora
-Date: Thu, 25 May 2023 05:17:57 +0000
-Message-ID: <138329.closed.1684991877@nixpkgs.nixlore.dev>
-In-Reply-To: <138329@nixpkgs.nixlore.dev>
-References: <138329@nixpkgs.nixlore.dev>
+Subject: Re: podman rootless startup: missing dependency in systemd PATH
+Date: Sat, 10 Jun 2023 18:38:01 +0000
+Message-ID: <138423.c1585765918@nixpkgs.nixlore.dev>
+In-Reply-To: <138423@nixpkgs.nixlore.dev>
+References: <138423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138329
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138423#issuecomment-1585765918
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue seems to have been resolved in the latest release (23.05), probably by #215588
