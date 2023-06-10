@@ -1,40 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.16.0 -> 10.17.0
-Date: Sat, 12 Dec 2026 23:47:50 +0000
-Message-ID: <601594.c7662263614@nixpkgs.nixlore.dev>
-In-Reply-To: <601594@nixpkgs.nixlore.dev>
-References: <601594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 5.8.6 -> 5.8.8
+Date: Sat, 10 Jun 2023 15:24:15 +0000
+Message-ID: <237056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601594#issuecomment-7662263614
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237056
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · b2b65c6b96acb5588fabbad157ba2b89c0bf2135 → 831e863d8230c63382de85a06f7b3faefbf9d62d
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base b2b65c6b96acb5588fabbad157ba2b89c0bf2135 --head e49ccdfbe1c63fab15f068519b8f04d3c81abe1d --patch e49ccdfbe1c63fab15f068519b8f04d3c81abe1d...831e863d8230c63382de85a06f7b3faefbf9d62d
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+###### Description of changes
 
-### `x86_64-linux`
+###### Things done
 
-✅ → ✅ · 1 package
-- `eslint`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `eslint`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `eslint`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237056
+base-commit: fa21b0c01c42b817f455f84c8c3eafc0e9398482
