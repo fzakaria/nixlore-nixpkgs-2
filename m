@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinphone: disable -Werror
-Date: Sat, 10 Jun 2023 13:42:02 +0000
-Message-ID: <237033.r1473416948@nixpkgs.nixlore.dev>
-In-Reply-To: <237033@nixpkgs.nixlore.dev>
-References: <237033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/system: Support pre-activated images
+Date: Sat, 10 Jun 2023 13:42:11 +0000
+Message-ID: <237040.c1585669811@nixpkgs.nixlore.dev>
+In-Reply-To: <237040@nixpkgs.nixlore.dev>
+References: <237040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237033#pullrequestreview-1473416948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237040#issuecomment-1585669811
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The test that tests the feature:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@ofborg test switchTest
+
+... and some other tests
+
+@ofborg test simple
+@ofborg test nixos-rebuild-specialisations
