@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.17 -> 0.0.19
-Date: Sat, 10 Jun 2023 13:40:40 +0000
-Message-ID: <236586.merged.1686404440@nixpkgs.nixlore.dev>
-In-Reply-To: <236586@nixpkgs.nixlore.dev>
-References: <236586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 4.10.1 -> 4.14.2
+Date: Sat, 10 Jun 2023 13:40:54 +0000
+Message-ID: <237039.r1473416831@nixpkgs.nixlore.dev>
+In-Reply-To: <237039@nixpkgs.nixlore.dev>
+References: <237039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237039#pullrequestreview-1473416831
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5516fdbe3a4cab208384cf99aa5f6c6a2006ab1.
+Approved.
+
+`nix build github:boozedog/nixpkgs/matomo-4.14.2#nixosTests.matomo -L` seems to pass
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
