@@ -1,41 +1,72 @@
-From: "ryane" <ryane@users.noreply.github.com>
+From: "ryane" <ryanesc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kfilt: init at 0.0.8
-Date: Sat, 10 Jun 2023 02:14:38 +0000
-Message-ID: <236962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kfilt: init at 0.0.8
+Date: Sat, 10 Jun 2023 02:14:39 +0000
+Message-ID: <236962.patch.acd7f373d537@nixpkgs.nixlore.dev>
+In-Reply-To: <236962@nixpkgs.nixlore.dev>
+References: <236962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962/commits/acd7f373d537e17788e2f2c2b7d057c5cdc40230
 X-GitHub-Login: ryane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 kfilt can filter Kubernetes resources:
 https://github.com/ryane/kfilt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236962
-base-commit: 6a34219fcf2e19eab31afbe578f6bc121211cad5
+ .../networking/cluster/kfilt/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kfilt/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kfilt/default.nix b/pkgs/applications/networking/cluster/kfilt/default.nix
+new file mode 100644
+index 000000000000..dd85bd8bbddc
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kfilt/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kfilt";
++  version = "0.0.8";
++
++  src = fetchFromGitHub {
++    owner = "ryane";
++    repo = "kfilt";
++    rev = "v${version}";
++    hash = "sha256-TUhZKf4fJyJF/qDmvs4jqAMVTXN4MXE+YLc4FcOVlwo=";
++  };
++
++  vendorHash = "sha256-c77CzpE9cPyobt87uO0QlkKD+xC/tM7wOy4orM62tnI=";
++
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/ryane/kfilt/cmd.Version=${version}"
++    "-X github.com/ryane/kfilt/cmd.GitCommit=${src.rev}"
++  ];
++
++  meta = {
++    description = "Command-line tool that filters Kubernetes resources";
++    homepage = "https://github.com/ryane/kfilt";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.ryane ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3464400f0eae..df0e8843bb62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31969,6 +31969,8 @@ with pkgs;
+ 
+   keyfinder-cli = callPackage ../applications/audio/keyfinder-cli { };
+ 
++  kfilt = callPackage ../applications/networking/cluster/kfilt { };
++
+   kgraphviewer = libsForQt5.callPackage ../applications/graphics/kgraphviewer { };
+ 
+   khal = callPackage ../applications/misc/khal { };
