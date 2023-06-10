@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.19.1 -> 3.19.2
-Date: Sat, 10 Jun 2023 03:58:45 +0000
-Message-ID: <236971.patch.32a6ff3ed141@nixpkgs.nixlore.dev>
-In-Reply-To: <236971@nixpkgs.nixlore.dev>
-References: <236971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wyoming-piper: init at 0.0.3, wyoming-faster-whisper: init at 0.0.3
+Date: Sat, 10 Jun 2023 04:05:27 +0000
+Message-ID: <236875.rc1225070571@nixpkgs.nixlore.dev>
+In-Reply-To: <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
+References: <236875@nixpkgs.nixlore.dev> <236875.patch.f213f33f1565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236971/commits/32a6ff3ed141ccd896ef215b5b099e29171d3b59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236875#discussion_r1225070571
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +                "medium"
+> +                "medium-int8"
+> +              ];
+> +              default = "tiny-int8";
+> +              example = "medium-int8";
+> +              description = mdDoc ''
+> +                Name of the voice model to use. See the following website for samples:
+> +                https://rhasspy.github.io/faster-whisper-samples/
 
-diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-index 06494a1dddcb..6589fc0b9b64 100644
---- a/pkgs/development/libraries/science/math/petsc/default.nix
-+++ b/pkgs/development/libraries/science/math/petsc/default.nix
-@@ -18,11 +18,11 @@ assert petsc-withp4est -> p4est.mpiSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "petsc";
--  version = "3.19.1";
-+  version = "3.19.2";
- 
-   src = fetchurl {
-     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
--    sha256 = "sha256-dNtgxTyAtI1cOeB7w5qIPsztiLnySl3hfPb0hakD4SA=";
-+    sha256 = "sha256-EU82P3ebsWg5slwOcPiwrg2UfVDnL3xs3csRsAEHmxY=";
-   };
- 
-   mpiSupport = !withp4est || p4est.mpiSupport;
+This URL returns a 404 for me. Is this correct?
