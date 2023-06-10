@@ -1,106 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.phonenumbers: 8.13.11 -> 8.13.13
-Date: Sat, 10 Jun 2023 20:38:57 +0000
-Message-ID: <237106.c1585811654@nixpkgs.nixlore.dev>
-In-Reply-To: <237106@nixpkgs.nixlore.dev>
-References: <237106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagref: 1.8.2 -> 1.8.3
+Date: Sat, 10 Jun 2023 20:41:38 +0000
+Message-ID: <237082.r1473498206@nixpkgs.nixlore.dev>
+In-Reply-To: <237082@nixpkgs.nixlore.dev>
+References: <237082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237106#issuecomment-1585811654
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237082#pullrequestreview-1473498206
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages marked as broken and skipped:
-
-- python310Packages.flask-appbuilder
-- python310Packages.flask-appbuilder.dist
-- python310Packages.sqlalchemy-continuum
-- python310Packages.sqlalchemy-continuum.dist
-- python311Packages.flask-appbuilder
-- python311Packages.flask-appbuilder.dist
-- python311Packages.sqlalchemy-continuum
-- python311Packages.sqlalchemy-continuum.dist
-
-  4 packages failed to build:
-
-- python310Packages.python-benedict
-- python310Packages.python-benedict.dist
-- python311Packages.python-benedict
-- python311Packages.python-benedict.dist
-
-  70 packages built:
-
-- apache-airflow
-- apache-airflow.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-- mautrix-signal
-- mautrix-signal.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.django-payments
-- python310Packages.django-payments.dist
-- python310Packages.django-phonenumber-field
-- python310Packages.django-phonenumber-field.dist
-- python310Packages.django-two-factor-auth
-- python310Packages.django-two-factor-auth.dist
-- python310Packages.flask-admin
-- python310Packages.flask-admin.dist
-- python310Packages.flask-security-too
-- python310Packages.flask-security-too.dist
-- python310Packages.phonenumbers
-- python310Packages.phonenumbers.dist
-- python310Packages.sqlalchemy-i18n
-- python310Packages.sqlalchemy-i18n.dist
-- python310Packages.sqlalchemy-utils
-- python310Packages.sqlalchemy-utils.dist
-- python311Packages.django-payments
-- python311Packages.django-payments.dist
-- python311Packages.django-phonenumber-field
-- python311Packages.django-phonenumber-field.dist
-- python311Packages.django-two-factor-auth
-- python311Packages.django-two-factor-auth.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
-- python311Packages.phonenumbers
-- python311Packages.phonenumbers.dist
-- python311Packages.sqlalchemy-i18n
-- python311Packages.sqlalchemy-i18n.dist
-- python311Packages.sqlalchemy-utils
-- python311Packages.sqlalchemy-utils.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- sqlite3-to-mysql
-- sqlite3-to-mysql.dist
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
