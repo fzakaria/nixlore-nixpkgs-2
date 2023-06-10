@@ -1,40 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyinstrument: 4.4.0 -> 4.5.0
-Date: Sat, 10 Jun 2023 20:10:43 +0000
-Message-ID: <237108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.strawberry-graphql: 0.176.3 -> 0.185.1
+Date: Sat, 10 Jun 2023 20:10:44 +0000
+Message-ID: <237108.patch.b621cd74fe24@nixpkgs.nixlore.dev>
+In-Reply-To: <237108@nixpkgs.nixlore.dev>
+References: <237108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237108/commits/b621cd74fe24ce362193d4e802749f6e55f72bc8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joerick/pyinstrument/compare/v4.4.0...v4.5.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.185.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237108
-base-commit: 979b4232b33873e4e52692e7d1d0ebadc87d0633
+ .../python-modules/strawberry-graphql/default.nix  | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index cb21c2993107..6e493e4d516b 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -17,6 +17,8 @@
+ , graphql-core
+ , libcst
+ , mypy
++, opentelemetry-api
++, opentelemetry-sdk
+ , poetry-core
+ , pydantic
+ , pygments
+@@ -42,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.176.3";
++  version = "0.185.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -51,7 +53,7 @@ buildPythonPackage rec {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-O57gCJiLlR3k45V6cRNd9AHo9EGoWd7WRMmnV/8xFyQ=";
++    hash = "sha256-PwhTD1k2GOVf6ACNDY1atLLP1jjAF6eTDCE3eLUIpJA=";
+   };
+ 
+   patches = [
+@@ -112,10 +114,10 @@ buildPythonPackage rec {
+       flask
+       pytest-flask
+     ];
+-    # opentelemetry = [
+-    #   opentelemetry-api
+-    #   opentelemetry-sdk
+-    # ];
++    opentelemetry = [
++      opentelemetry-api
++      opentelemetry-sdk
++    ];
+     pydantic = [
+       pydantic
+     ];
