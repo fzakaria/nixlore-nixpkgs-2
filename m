@@ -1,27 +1,16 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 07 Jun 2023 14:32:28 +0000
-Message-ID: <222536.rc1221709685@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1221534253@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1221534253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cannelloni: init at 1.1.0
+Date: Sat, 10 Jun 2023 12:54:36 +0000
+Message-ID: <222367.c1585653370@nixpkgs.nixlore.dev>
+In-Reply-To: <222367@nixpkgs.nixlore.dev>
+References: <222367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1221709685
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222367#issuecomment-1585653370
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1228 @@
-> [...]
-> +      ++ optional (bssCfg.authentication.mode != "none") ''
-> +        wpa_pairwise=${pairwiseCiphers}
-> +        rsn_pairwise=${pairwiseCiphers}''
-> +      ++ optional (bssCfg.authentication.wpaPassword != null)
-> +        "wpa_passphrase=${bssCfg.authentication.wpaPassword}"
-> +      ++ optional (bssCfg.authentication.wpaPskFile != null)
-> +        "wpa_passphrase=${bssCfg.authentication.wpaPskFile}"
-> +      ++ (map genSaePasswordEntry bssCfg.authentication.saePasswords)
-
-Good catch, thanks. Updated and rebased.
+Addressed comments and updated to 1.1.0.
+@ocfox @drupol should now be ready to merge.
