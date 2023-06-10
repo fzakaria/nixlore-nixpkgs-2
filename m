@@ -1,17 +1,27 @@
-From: "cbourjau" <cbourjau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
-Date: Sat, 10 Jun 2023 12:28:41 +0000
-Message-ID: <226734.c1585646880@nixpkgs.nixlore.dev>
-In-Reply-To: <226734@nixpkgs.nixlore.dev>
-References: <226734@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 13:23:56 +0000
+Message-ID: <226734.rc1225360647@nixpkgs.nixlore.dev>
+In-Reply-To: <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
+References: <226734@nixpkgs.nixlore.dev> <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1585646880
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1225360647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated this PR to the latest version 1.15.0. It appears that the very new minimal `cmake` version required by upstream is in fact not required for the basic build targets.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -1,59 +1,107 @@
+> [...]
+> +    rev = "v2.4.1";
+> +    sha256 = "sha256-BYL7wxsYRI45l8C3VwxYIIocn5TzJnBtU0UZ9pHwwZw=";
+> +  };
+> +
+> +  eigen = fetchFromGitLab {
+> +    owner = "libeigen";
+> +    repo = "eigen";
+> +    # This commit is not part of master or any release!
 
-I also removed the usage of `oneDNN` by default on Linux. This is a breaking change, but I think it is more correct. It should also help with the CI failures on Linux.
+thats not true anymore https://gitlab.com/libeigen/eigen/-/commit/d10b27fe37736d2944630ecd7557cefa95cf87c9
