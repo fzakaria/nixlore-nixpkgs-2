@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksnip: 1.10.0 -> 1.10.1
-Date: Sat, 10 Jun 2023 09:53:28 +0000
-Message-ID: <236994.merged.1686390808@nixpkgs.nixlore.dev>
-In-Reply-To: <236994@nixpkgs.nixlore.dev>
-References: <236994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport release-22.11] mullvad-browser 12.0.6 -> 12.0.7
+Date: Sat, 10 Jun 2023 09:53:31 +0000
+Message-ID: <237002.merged.1686390811@nixpkgs.nixlore.dev>
+In-Reply-To: <237002@nixpkgs.nixlore.dev>
+References: <237002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236994
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237002
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f652a92b9385946578c196ca8ebb8db17e7a3992.
+Merged into release-22.11 as 3c6530d886b77580a987a4a49063fbda58faa514.
