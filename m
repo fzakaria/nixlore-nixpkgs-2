@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailctl: init at 0.8.8
-Date: Fri, 09 Jun 2023 13:49:21 +0000
-Message-ID: <233295.merged.1686318561@nixpkgs.nixlore.dev>
-In-Reply-To: <233295@nixpkgs.nixlore.dev>
-References: <233295@nixpkgs.nixlore.dev>
+Subject: Re: rapid-photo-downloader: ValueError: Namespace Notify not available
+Date: Sat, 10 Jun 2023 11:49:59 +0000
+Message-ID: <233215.c1585631864@nixpkgs.nixlore.dev>
+In-Reply-To: <233215@nixpkgs.nixlore.dev>
+References: <233215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233295
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233215#issuecomment-1585631864
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1924dea2a64dcb1f7ccbb16e9099f98efe3c8f18.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/208249.
