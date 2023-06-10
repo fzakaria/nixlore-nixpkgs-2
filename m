@@ -1,27 +1,20 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx: 0.pre+date=2021-10-09 -> unstable-2023-06-05
-Date: Sat, 10 Jun 2023 17:21:09 +0000
-Message-ID: <237058.rc1225477631@nixpkgs.nixlore.dev>
-In-Reply-To: <237058.rc1225438802@nixpkgs.nixlore.dev>
-References: <237058@nixpkgs.nixlore.dev> <237058.rc1225438802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mpich: 4.1.1 -> 4.1.2
+Date: Sat, 10 Jun 2023 17:34:42 +0000
+Message-ID: <237079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237058#discussion_r1225477631
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237079
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/ctx/default.nix b/pkgs/applications/terminal-emulators/ctx/default.nix
-> @@ -1,42 +1,60 @@
-> [...]
->  
->    configureScript = "./configure.sh";
->    configureFlags = lib.optional enableFb "--enable-fb";
-> +  configurePlatforms = [];
->    dontAddPrefix = true;
-> +  dontDisableStatic = true;
->  
->    hardeningDisable = [ "format" ];
+Bot-based backport to `release-23.05`, triggered by a label in #237021.
 
-Looks like it isn't. Removed.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237079
+base-commit: 9b0feb8e43dbb50a2e3fb6eae0e8d44af288de07
