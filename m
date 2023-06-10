@@ -1,54 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zammad: fix path to sendmail
-Date: Sat, 10 Jun 2023 11:43:17 +0000
-Message-ID: <237025.patch.00000548be47@nixpkgs.nixlore.dev>
-In-Reply-To: <237025@nixpkgs.nixlore.dev>
-References: <237025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] rapid-photo-downloader: 0.9.18 -> 0.9.34
+Date: Sat, 10 Jun 2023 11:55:24 +0000
+Message-ID: <237026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237025/commits/00000548be47185b89d697bb8b0d09484e54a879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237026
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/misc/zammad/default.nix |  5 ++++-
- .../misc/zammad/fix-sendmail-location.diff           | 12 ++++++++++++
- 2 files changed, 16 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/misc/zammad/fix-sendmail-location.diff
+Bot-based backport to `release-22.11`, triggered by a label in #207166.
 
-diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index cec2d92df2b3..98d56284683f 100644
---- a/pkgs/applications/networking/misc/zammad/default.nix
-+++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -28,7 +28,10 @@ let
- 
-     src = fetchFromGitHub (lib.importJSON ./source.json);
- 
--    patches = [ ./0001-nulldb.patch ];
-+    patches = [
-+      ./0001-nulldb.patch
-+      ./fix-sendmail-location.diff
-+    ];
- 
-     postPatch = ''
-       sed -i -e "s|ruby '3.1.[0-9]\+'|ruby '${ruby.version}'|" Gemfile
-diff --git a/pkgs/applications/networking/misc/zammad/fix-sendmail-location.diff b/pkgs/applications/networking/misc/zammad/fix-sendmail-location.diff
-new file mode 100644
-index 000000000000..c8f948284e73
---- /dev/null
-+++ b/pkgs/applications/networking/misc/zammad/fix-sendmail-location.diff
-@@ -0,0 +1,12 @@
-+diff --git a/app/models/channel/driver/sendmail.rb b/app/models/channel/driver/sendmail.rb
-+index b15ef48a6..64c120a87 100644
-+--- a/app/models/channel/driver/sendmail.rb
-++++ b/app/models/channel/driver/sendmail.rb
-+@@ -32,6 +32,6 @@ def delivery_method(mail)
-+ 
-+     return mail.delivery_method :test if Rails.env.test?
-+ 
-+-    mail.delivery_method :sendmail
-++    mail.delivery_method :sendmail, :location => '/run/wrappers/bin/sendmail'
-+   end
-+ end
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/208249
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237026
+base-commit: ef24b2fa0c5f290a35064b847bc211f25cb85c88
