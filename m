@@ -1,79 +1,185 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc: normalize markdown for nixos-render-docs
-Date: Sat, 10 Jun 2023 16:25:10 +0000
-Message-ID: <237068.patch.2ecc93d6fe1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc: don't use docbook program listings/callouts
+Date: Sat, 10 Jun 2023 16:25:11 +0000
+Message-ID: <237068.patch.2f76a3df6405@nixpkgs.nixlore.dev>
 In-Reply-To: <237068@nixpkgs.nixlore.dev>
 References: <237068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237068/commits/2ecc93d6fe1be154da6ef9e268b46ec242998511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237068/commits/2f76a3df6405df203b7392edca0e5000d4787057
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pandoc recognizes `::: note` admonitions, nixos-render-docs only
-recognizes `::: {.note}`. surprisingly pandoc also emits the correct
-docbook tags for `[](#xref)`s, so we can use that too.
+nixos-render-docs does not support this, and since the examples are
+small there isn't that much value in callouts here. change them to
+simple MD code blocks and lists instead.
 ---
- doc/builders/testers.chapter.md | 2 +-
- doc/stdenv/meta.chapter.md      | 2 +-
- doc/stdenv/stdenv.chapter.md    | 7 ++++---
- 3 files changed, 6 insertions(+), 5 deletions(-)
+ doc/languages-frameworks/bower.section.md | 67 ++++++-----------------
+ doc/languages-frameworks/qt.section.md    | 29 +++-------
+ 2 files changed, 23 insertions(+), 73 deletions(-)
 
-diff --git a/doc/builders/testers.chapter.md b/doc/builders/testers.chapter.md
-index 928a57673e77..fb6a28b7ee4b 100644
---- a/doc/builders/testers.chapter.md
-+++ b/doc/builders/testers.chapter.md
-@@ -1,5 +1,5 @@
- # Testers {#chap-testers}
--This chapter describes several testing builders which are available in the <literal>testers</literal> namespace.
-+This chapter describes several testing builders which are available in the `testers` namespace.
+diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
+index 6226dc0702d7..c1e5ca4deb7d 100644
+--- a/doc/languages-frameworks/bower.section.md
++++ b/doc/languages-frameworks/bower.section.md
+@@ -41,32 +41,18 @@ The function is implemented in [pkgs/development/bower-modules/generic/default.n
  
- ## `hasPkgConfigModule` {#tester-hasPkgConfigModule}
+ ### Example buildBowerComponents {#ex-buildBowerComponents}
  
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index a21dfd0821af..1c34fc76d035 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -128,7 +128,7 @@ Prefer `passthru.tests` for tests that are introduced in nixpkgs because:
- * we can run `passthru.tests` independently
- * `installCheckPhase` adds overhead to each build
+-```{=docbook}
+-<programlisting language="nix">
++```nix
+ bowerComponents = buildBowerComponents {
+   name = "my-web-app";
+-  generated = ./bower-packages.nix; <co xml:id="ex-buildBowerComponents-1" />
+-  src = myWebApp; <co xml:id="ex-buildBowerComponents-2" />
++  generated = ./bower-packages.nix; # note 1
++  src = myWebApp; # note 2
+ };
+-</programlisting>
+ ```
  
--For more on how to write and run package tests, see <xref linkend="sec-package-tests"/>.
-+For more on how to write and run package tests, see [](#sec-package-tests).
+ In ["buildBowerComponents" example](#ex-buildBowerComponents) the following arguments are of special significance to the function:
  
- #### NixOS tests {#var-meta-tests-nixos}
+-```{=docbook}
+-<calloutlist>
+-  <callout arearefs="ex-buildBowerComponents-1">
+-    <para>
+-      <varname>generated</varname> specifies the file which was created by <command>bower2nix</command>.
+-    </para>
+-    </callout>
+-      <callout arearefs="ex-buildBowerComponents-2">
+-    <para>
+-      <varname>src</varname> is your project's sources. It needs to contain a <filename>bower.json</filename> file.
+-    </para>
+-  </callout>
+-</calloutlist>
+-```
++1. `generated` specifies the file which was created by {command}`bower2nix`.
++2. `src` is your project's sources. It needs to contain a {file}`bower.json` file.
  
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index a923da935ced..bb98d9ad7bb2 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -971,7 +971,8 @@ to `~/.gdbinit`. GDB will then be able to find debug information installed via `
+ `buildBowerComponents` will run Bower to link together the output of `bower2nix`, resulting in a `bower_components` directory which can be used.
  
- The installCheck phase checks whether the package was installed correctly by running its test suite against the installed directories. The default `installCheck` calls `make installcheck`.
+@@ -91,10 +77,9 @@ gulp.task('build', [], function () {
  
--It is often better to add tests that are not part of the source distribution to `passthru.tests` (see <xref linkend="var-meta-tests"/>). This avoids adding overhead to every build and enables us to run them independently.
-+It is often better to add tests that are not part of the source distribution to `passthru.tests` (see
-+[](#var-meta-tests)). This avoids adding overhead to every build and enables us to run them independently.
+ ### Example Full example — default.nix {#ex-buildBowerComponentsDefaultNix}
  
- #### Variables controlling the installCheck phase {#variables-controlling-the-installcheck-phase}
+-```{=docbook}
+-<programlisting language="nix">
++```nix
+ { myWebApp ? { outPath = ./.; name = "myWebApp"; }
+-, pkgs ? import &lt;nixpkgs&gt; {}
++, pkgs ? import <nixpkgs> {}
+ }:
  
-@@ -1234,7 +1235,7 @@ This runs the strip command on installed binaries and libraries. This removes un
+ pkgs.stdenv.mkDerivation {
+@@ -103,49 +88,29 @@ pkgs.stdenv.mkDerivation {
  
- This setup hook patches installed scripts to add Nix store paths to their shebang interpreter as found in the build environment. The [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)) line tells a Unix-like operating system which interpreter to use to execute the script's contents.
+   buildInputs = [ pkgs.nodePackages.gulp ];
  
--::: note
-+::: {.note}
- The [generic builder][generic-builder] populates `PATH` from inputs of the derivation.
- :::
+-  bowerComponents = pkgs.buildBowerComponents { <co xml:id="ex-buildBowerComponentsDefault-1" />
++  bowerComponents = pkgs.buildBowerComponents { # note 1
+     name = "my-web-app";
+     generated = ./bower-packages.nix;
+     src = myWebApp;
+   };
  
-@@ -1272,7 +1273,7 @@ patchShebangs --build configure
+   buildPhase = ''
+-    cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . <co xml:id="ex-buildBowerComponentsDefault-2" />
+-    export HOME=$PWD <co xml:id="ex-buildBowerComponentsDefault-3" />
+-    ${pkgs.nodePackages.gulp}/bin/gulp build <co xml:id="ex-buildBowerComponentsDefault-4" />
++    cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . # note 2
++    export HOME=$PWD # note 3
++    ${pkgs.nodePackages.gulp}/bin/gulp build # note 4
+   '';
  
- Interpreter paths that point to a valid Nix store location are not changed.
+   installPhase = "mv gulpdist $out";
+ }
+-</programlisting>
+ ```
  
--::: note
-+::: {.note}
- A script file must be marked as executable, otherwise it will not be
- considered.
- :::
+ A few notes about [Full example — `default.nix`](#ex-buildBowerComponentsDefaultNix):
+ 
+-```{=docbook}
+-<calloutlist>
+-  <callout arearefs="ex-buildBowerComponentsDefault-1">
+-    <para>
+-      The result of <varname>buildBowerComponents</varname> is an input to the frontend build.
+-    </para>
+-  </callout>
+-  <callout arearefs="ex-buildBowerComponentsDefault-2">
+-    <para>
+-      Whether to symlink or copy the <filename>bower_components</filename> directory depends on the build tool in use. In this case a copy is used to avoid <command>gulp</command> silliness with permissions.
+-    </para>
+-  </callout>
+-  <callout arearefs="ex-buildBowerComponentsDefault-3">
+-    <para>
+-      <command>gulp</command> requires <varname>HOME</varname> to refer to a writeable directory.
+-    </para>
+-  </callout>
+-  <callout arearefs="ex-buildBowerComponentsDefault-4">
+-    <para>
+-      The actual build command. Other tools could be used.
+-    </para>
+-  </callout>
+-</calloutlist>
+-```
++1. The result of `buildBowerComponents` is an input to the frontend build.
++2. Whether to symlink or copy the {file}`bower_components` directory depends on the build tool in use.
++   In this case a copy is used to avoid {command}`gulp` silliness with permissions.
++3. {command}`gulp` requires `HOME` to refer to a writeable directory.
++4. The actual build command in this example is {command}`gulp`. Other tools could be used instead.
+ 
+ ## Troubleshooting {#ssec-bower2nix-troubleshooting}
+ 
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+index e09194e391e1..2300c5f60ede 100644
+--- a/doc/languages-frameworks/qt.section.md
++++ b/doc/languages-frameworks/qt.section.md
+@@ -10,37 +10,22 @@ pure and explicit at build-time, at the cost of introducing an extra indirection
+ 
+ ## Nix expression for a Qt package (default.nix) {#qt-default-nix}
+ 
+-```{=docbook}
+-<programlisting>
+-{ stdenv, lib, qtbase, wrapQtAppsHook }: <co xml:id='qt-default-nix-co-1' />
++```nix
++{ stdenv, lib, qtbase, wrapQtAppsHook }:
+ 
+ stdenv.mkDerivation {
+   pname = "myapp";
+   version = "1.0";
+ 
+   buildInputs = [ qtbase ];
+-  nativeBuildInputs = [ wrapQtAppsHook ]; <co xml:id='qt-default-nix-co-2' />
++  nativeBuildInputs = [ wrapQtAppsHook ];
+ }
+-</programlisting>
+-
+- <calloutlist>
+-  <callout arearefs='qt-default-nix-co-1'>
+-   <para>
+-    Import Qt modules directly, that is: <literal>qtbase</literal>, <literal>qtdeclarative</literal>, etc.
+-    <emphasis>Do not</emphasis> import Qt package sets such as <literal>qt5</literal>
+-    because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
+-   </para>
+-  </callout>
+-  <callout arearefs='qt-default-nix-co-2'>
+-    <para>
+-      All Qt packages must include <literal>wrapQtAppsHook</literal> in
+-      <literal>nativeBuildInputs</literal>, or you must explicitly set
+-      <literal>dontWrapQtApps</literal>.
+-    </para>
+-  </callout>
+- </calloutlist>
+ ```
+ 
++It is important to import Qt modules directly, that is: `qtbase`, `qtdeclarative`, etc. *Do not* import Qt package sets such as `qt5` because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
++
++Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
++
+ ## Locating runtime dependencies {#qt-runtime-dependencies}
+ 
+ Qt applications must be wrapped to find runtime dependencies.
