@@ -1,40 +1,23 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: minor spelling corrections
-Date: Sat, 10 Jun 2023 19:47:04 +0000
-Message-ID: <237098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioslimproto: 2.2.2 -> 2.3.2
+Date: Sat, 10 Jun 2023 19:47:05 +0000
+Message-ID: <237094.c1585790391@nixpkgs.nixlore.dev>
+In-Reply-To: <237094@nixpkgs.nixlore.dev>
+References: <237094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237098
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237094#issuecomment-1585790391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Result of `nixpkgs-review pr 237094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-When reading the documentation I noticed a spelling mistake. I corrected it and then skimmed the rest of the documentation for more.
+  5 packages built:
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`?
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/237098
-base-commit: a12a82e90bcbff3f6fa72fc4e708d850da7e5e8b
+- home-assistant-component-tests.slimproto
+- python310Packages.aioslimproto
+- python310Packages.aioslimproto.dist
+- python311Packages.aioslimproto
+- python311Packages.aioslimproto.dist
