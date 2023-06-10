@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.system_cmds: fix build with clang 16
-Date: Sat, 10 Jun 2023 21:03:49 +0000
-Message-ID: <235487.rc1225584364@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 21:09:42 +0000
+Message-ID: <235487.rc1225586647@nixpkgs.nixlore.dev>
 In-Reply-To: <235487.rc1225528841@nixpkgs.nixlore.dev>
 References: <235487@nixpkgs.nixlore.dev> <235487.rc1225528841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235487#discussion_r1225584364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235487#discussion_r1225586647
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-static char	*getline(int);
 > ++static char	*get_line(int);
 
-`<util.h>` includes `<stdio.h>`, which defines `getline`.
+I updated the commit message to explain the renaming.
