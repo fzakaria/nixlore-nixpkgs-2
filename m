@@ -1,42 +1,60 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages.threadscope: fix, bin output, maintain
-Date: Sat, 10 Jun 2023 08:04:37 +0000
-Message-ID: <236991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.threadscope: Fix build
+Date: Sat, 10 Jun 2023 08:04:38 +0000
+Message-ID: <236991.patch.8766168f3613@nixpkgs.nixlore.dev>
+In-Reply-To: <236991@nixpkgs.nixlore.dev>
+References: <236991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236991/commits/8766168f361300aa48ae7468293b111806feb2cb
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- haskellPackages.threadscope: Fix build
-- haskellPackages.threadscope: enable separate bin output
-- haskellPackages.threadscope: add maintainer
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/236991
-base-commit: 35885ddb2374c090aa6d98ea97e469e269e27d60
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 44c301ea360f..74db7abe620e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -245,6 +245,9 @@ self: super: {
+   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
+   ghc-vis = disableLibraryProfiling super.ghc-vis;
+ 
++  # 2023-06-10: Too strict version bound on https://github.com/haskell/ThreadScope/issues/118
++  threadscope = doJailbreak super.threadscope;
++
+   # patat main branch has an unreleased commit that fixes the build by
+   # relaxing restrictive upper boundaries. This can be removed once there's a
+   # new release following version 0.8.8.0.
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e6f98ce6f576..1ab65af75ec9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5364,7 +5364,6 @@ broken-packages:
+   - thorn
+   - th-pprint
+   - threadmanager
+-  - threadscope
+   - thread-supervisor # test failure in job https://hydra.nixos.org/build/214156434 at 2023-03-29
+   - threepenny-editors
+   - threepenny-gui-contextmenu
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 991c1a5c1e45..4ddc9a67d8b6 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -293601,9 +293601,7 @@ self: {
+        ];
+        description = "A graphical tool for profiling parallel Haskell programs";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "threadscope";
+-       broken = true;
+      }) {};
+ 
+   "threefish" = callPackage
