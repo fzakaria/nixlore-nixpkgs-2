@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.nunavut: 2.0.9 -> 2.1.0
-Date: Sat, 10 Jun 2023 15:19:50 +0000
-Message-ID: <236952.merged.1686410390@nixpkgs.nixlore.dev>
-In-Reply-To: <236952@nixpkgs.nixlore.dev>
-References: <236952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/system: Support pre-activated images
+Date: Sat, 10 Jun 2023 15:22:14 +0000
+Message-ID: <237040.rc1225421803@nixpkgs.nixlore.dev>
+In-Reply-To: <237040.rc1225384166@nixpkgs.nixlore.dev>
+References: <237040@nixpkgs.nixlore.dev> <237040.rc1225384166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236952
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237040#discussion_r1225421803
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa21b0c01c42b817f455f84c8c3eafc0e9398482.
+> diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      substituteInPlace $out/dry-activate --subst-var out
+> +      chmod u+x $out/activate $out/dry-activate
+> +      unset activationScript dryActivationScript
+> +
+> +      mkdir $out/bin
+> +      substituteAll ${./switch-to-configuration.pl} $out/bin/switch-to-configuration
+> +      chmod +x $out/bin/switch-to-configuration
+> +      ${optionalString (pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) ''
+
+Apologies, my comment was about whether you needed to guard on same host platform and build platform to run the Perl check and I was wondering as Perl is like just checking a script if it could run beyond that condition.
