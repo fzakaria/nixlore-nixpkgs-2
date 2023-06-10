@@ -1,40 +1,35 @@
-From: "khaser" <khaser@users.noreply.github.com>
+From: "khaser" <a-horohorin@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polygon-cli: init at 1.1.11
-Date: Sat, 10 Jun 2023 19:56:24 +0000
-Message-ID: <237103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add khaser
+Date: Sat, 10 Jun 2023 19:56:25 +0000
+Message-ID: <237103.patch.6fae12ae8eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <237103@nixpkgs.nixlore.dev>
+References: <237103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237103/commits/6fae12ae8eaf7b7e0dd2b2014c9dc6702f215e03
 X-GitHub-Login: khaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Polygon-cli](https://github.com/kunyavskiy/polygon-cli.git) is useful tool for preparing competitive programming tasks.
-Init version: 1.1.11
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237103
-base-commit: f5c28a079c597bf8e35cdbe579ad22819067e897
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a62699bad040..61eae2210f40 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8350,6 +8350,12 @@
+     githubId = 546087;
+     name = "Kristoffer K. Føllesdal";
+   };
++  khaser = {
++    email = "a-horohorin@mail.ru";
++    github = "khaser";
++    githubId = 59027018;
++    name = "Andrey Khorokhorin";
++  };
+   kho-dialga = {
+     email = "ivandashenyou@gmail.com";
+     github = "Kho-Dialga";
