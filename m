@@ -1,26 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fail2ban: RFC42-ize
-Date: Sat, 10 Jun 2023 16:27:06 +0000
-Message-ID: <201907.rc1225452968@nixpkgs.nixlore.dev>
-In-Reply-To: <201907.patch.208ee8b2e23d@nixpkgs.nixlore.dev>
-References: <201907@nixpkgs.nixlore.dev> <201907.patch.208ee8b2e23d@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2023 16:27:50 +0000
+Message-ID: <201907.r1473452934@nixpkgs.nixlore.dev>
+In-Reply-To: <201907@nixpkgs.nixlore.dev>
+References: <201907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#discussion_r1225452968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#pullrequestreview-1473452934
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
-> @@ -0,0 +1,24 @@
-> +import ./make-test-python.nix ({ pkgs, ... }: {
-> +  name = "fail2ban";
-> +
-> +  nodes.machine = _: {
-> +    services.fail2ban = {
-> +      enable = true;
-> +
+Approved.
 
-```suggestion
-```
+LGTM except the test is strange. :P
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
