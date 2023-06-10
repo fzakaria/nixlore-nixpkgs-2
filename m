@@ -1,47 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtc: fix cross
-Date: Sat, 10 Jun 2023 19:49:47 +0000
-Message-ID: <237100.patch.4cccbcd7688f@nixpkgs.nixlore.dev>
-In-Reply-To: <237100@nixpkgs.nixlore.dev>
-References: <237100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.peaqevcore: 18.1.5 -> 18.1.7
+Date: Sat, 10 Jun 2023 19:51:52 +0000
+Message-ID: <237101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237100/commits/4cccbcd7688f0d002a344739a257cef0ec6b3bc6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross compilation of dtc was broken by the build system change in
-280160bd1d911ff4ccc7acfa493aff0362544700.
+Changelog: https://github.com/elden1337/peaqev-core/releases/tag/18.1.7
 
-Currently dtc's configury fails for cross builds unless you disable
-the tests at configurePhase-time.  Simply not running the test
-target is insufficient.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/dtc/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-index 44d98d8e36bd..66186d79b018 100644
---- a/pkgs/development/compilers/dtc/default.nix
-+++ b/pkgs/development/compilers/dtc/default.nix
-@@ -86,9 +86,15 @@ stdenv.mkDerivation rec {
-     (lib.mesonBool "tests" doCheck)
-   ];
- 
--  # Checks are broken on aarch64 darwin
--  # https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
--  doCheck = !stdenv.isDarwin;
-+  doCheck =
-+    # Checks are broken on aarch64 darwin
-+    # https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
-+    !stdenv.isDarwin &&
-+
-+    # we must explicitly disable this here so that mesonFlags receives
-+    # `-Dtests=disabled`; without it meson will attempt to run
-+    # hostPlatform binaries during the configurePhase.
-+    (with stdenv; buildPlatform.canExecute hostPlatform);
- 
-   meta = with lib; {
-     description = "Device Tree Compiler";
+GitHub: https://github.com/NixOS/nixpkgs/pull/237101
+base-commit: a12a82e90bcbff3f6fa72fc4e708d850da7e5e8b
