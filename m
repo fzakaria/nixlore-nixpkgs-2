@@ -1,35 +1,72 @@
 From: "khaser" <a-horohorin@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add khaser
-Date: Sat, 10 Jun 2023 19:56:25 +0000
-Message-ID: <237103.patch.6fae12ae8eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] polygon-cli: init at 1.1.11
+Date: Sat, 10 Jun 2023 19:56:26 +0000
+Message-ID: <237103.patch.e514352ee58f@nixpkgs.nixlore.dev>
 In-Reply-To: <237103@nixpkgs.nixlore.dev>
 References: <237103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237103/commits/6fae12ae8eaf7b7e0dd2b2014c9dc6702f215e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237103/commits/e514352ee58fb1984054587e46a856abdd329d30
 X-GitHub-Login: khaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/networking/polygon-cli/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/networking/polygon-cli/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a62699bad040..61eae2210f40 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8350,6 +8350,12 @@
-     githubId = 546087;
-     name = "Kristoffer K. Føllesdal";
-   };
-+  khaser = {
-+    email = "a-horohorin@mail.ru";
-+    github = "khaser";
-+    githubId = 59027018;
-+    name = "Andrey Khorokhorin";
+diff --git a/pkgs/tools/networking/polygon-cli/default.nix b/pkgs/tools/networking/polygon-cli/default.nix
+new file mode 100644
+index 000000000000..75c80bd12b7d
+--- /dev/null
++++ b/pkgs/tools/networking/polygon-cli/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, python3
++, fetchPypi
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "polygon-cli";
++  version = "1.1.11";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-gEz3kcXbXj9dXnMCx0Q8TjCQemXvJne9EwFsPt14xV4=";
 +  };
-   kho-dialga = {
-     email = "ivandashenyou@gmail.com";
-     github = "Kho-Dialga";
++
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    requests
++    prettytable
++    colorama
++    pyyaml
++  ];
++
++  doCheck = false;
++
++  meta = {
++    description = "Command-line tool for polygon.codeforces.com";
++    homepage = "https://github.com/kunyavskiy/polygon-cli";
++    changelog = "https://github.com/kunyavskiy/polygon-cli/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ khaser ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac889474701d..7cfffa45662c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1699,6 +1699,8 @@ with pkgs;
+ 
+   pferd = callPackage ../tools/misc/pferd { };
+ 
++  polygon-cli = callPackage ../tools/networking/polygon-cli { };
++
+   proycon-wayout = callPackage ../tools/wayland/proycon-wayout { };
+ 
+   q = callPackage ../tools/networking/q { };
