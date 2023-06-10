@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump swagger-codegen version to 3.0.20
-Date: Mon, 07 Nov 2022 23:51:13 +0000
-Message-ID: <94068.closed.1667865073@nixpkgs.nixlore.dev>
-In-Reply-To: <94068@nixpkgs.nixlore.dev>
-References: <94068@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.pl fails when / is tmpfs
+Date: Sat, 10 Jun 2023 02:24:15 +0000
+Message-ID: <94210.c1585428666@nixpkgs.nixlore.dev>
+In-Reply-To: <94210@nixpkgs.nixlore.dev>
+References: <94210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210#issuecomment-1585428666
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Related solution:  https://github.com/NixOS/nixpkgs/issues/130125
