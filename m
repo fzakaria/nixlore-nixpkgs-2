@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.jsbeautifier: add changelog to meta
-Date: Sat, 10 Jun 2023 06:16:07 +0000
-Message-ID: <236980.patch.d9e5d586be6f@nixpkgs.nixlore.dev>
-In-Reply-To: <236980@nixpkgs.nixlore.dev>
-References: <236980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] firefox-{,bin-}unwrapped: 114.0 -> 114.0.1
+Date: Sat, 10 Jun 2023 06:25:03 +0000
+Message-ID: <236874.merged.1686378303@nixpkgs.nixlore.dev>
+In-Reply-To: <236874@nixpkgs.nixlore.dev>
+References: <236874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236980/commits/d9e5d586be6f38adcfebead4f1fd9d8ee1403d51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236874
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsbeautifier/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index 46b180c361f7..94d67e131c04 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "JavaScript unobfuscator and beautifier";
-     homepage = "http://jsbeautifier.org";
-+    changelog = "https://github.com/beautify-web/js-beautify/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ apeyroux ];
-   };
+Merged into release-23.05 as 13532d86195eb0c973ec328fb90f60d263eb2eb4.
