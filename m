@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-network not active in stage2 when `boot.initrd.network.flushBeforeStage2 = false`
-Date: Sat, 10 Jun 2023 04:35:58 +0000
-Message-ID: <236146.closed.1686371758@nixpkgs.nixlore.dev>
-In-Reply-To: <236146@nixpkgs.nixlore.dev>
-References: <236146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.9.1 -> 1.10.0
+Date: Sat, 10 Jun 2023 07:02:42 +0000
+Message-ID: <236345.merged.1686380562@nixpkgs.nixlore.dev>
+In-Reply-To: <236345@nixpkgs.nixlore.dev>
+References: <236345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236146
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236345
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 27d63d563f7915f7568a2fa84af009e1ecad12dd.
