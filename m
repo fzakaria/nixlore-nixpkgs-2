@@ -1,22 +1,26 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] groestlcoin: 24.0.1 -> 25.0
-Date: Sat, 10 Jun 2023 13:10:16 +0000
-Message-ID: <236499.rc1225352465@nixpkgs.nixlore.dev>
-In-Reply-To: <236499.rc1225324425@nixpkgs.nixlore.dev>
-References: <236499@nixpkgs.nixlore.dev> <236499.rc1225324425@nixpkgs.nixlore.dev>
+Subject: Re: Lutris: Fails to start since 23.05
+Date: Sat, 10 Jun 2023 15:09:20 +0000
+Message-ID: <236231.c1585699700@nixpkgs.nixlore.dev>
+In-Reply-To: <236231@nixpkgs.nixlore.dev>
+References: <236231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236499#discussion_r1225352465
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236231#issuecomment-1585699700
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -35971,6 +35971,7 @@ with pkgs;
->    go-exploitdb = callPackage ../tools/security/go-exploitdb { };
->  
->    groestlcoin  = libsForQt5.callPackage ../applications/blockchains/groestlcoin {
-> +    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+I am running 23.05 (installed from scratch). `lutris`works on my machine. 0.5.13.
+```
 
-Done
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.533.c37ca420157`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05"`
+ - channels(bert): `"home-manager-23.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
