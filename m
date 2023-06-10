@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipa: 4.10.1 -> 4.10.2
-Date: Sat, 10 Jun 2023 06:25:51 +0000
-Message-ID: <236982.patch.03cc90567fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <236982@nixpkgs.nixlore.dev>
-References: <236982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin{-native}: 1.8.21 -> 1.8.22
+Date: Sat, 10 Jun 2023 06:31:01 +0000
+Message-ID: <236983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236982/commits/03cc90567fa502f23b9d71e85cdcb877e2ee3593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236983
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/freeipa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index 63e11c2950d3..c7d7d5af09b8 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -64,11 +64,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "freeipa";
--  version = "4.10.1";
-+  version = "4.10.2";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
--    sha256 = "sha256-q2rQzcBl1tI4/7+hxEwOY9ND86hObe7O7Y9EEH7cUoA=";
-+    sha256 = "sha256-9DbfxJeEUGnBE7pULTPrVgqRePILUFk4Kn0WFNmcFVg=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/JetBrains/kotlin/releases/tag/v1.8.22
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/236983
+base-commit: 47c9ecbac352ce4a90f0ceca2c0f801500febfd7
