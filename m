@@ -1,15 +1,27 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: genymotion failed to start
-Date: Tue, 06 Jun 2023 13:59:19 +0000
-Message-ID: <226867.c1578823063@nixpkgs.nixlore.dev>
-In-Reply-To: <226867@nixpkgs.nixlore.dev>
-References: <226867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
+Date: Sat, 10 Jun 2023 11:23:11 +0000
+Message-ID: <226734.rc1225298785@nixpkgs.nixlore.dev>
+In-Reply-To: <226734.rc1186545547@nixpkgs.nixlore.dev>
+References: <226734@nixpkgs.nixlore.dev> <226734.rc1186545547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226867#issuecomment-1578823063
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1225298785
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yswtrue See this commit too https://github.com/NixOS/nixpkgs/commit/28d80ffa92ee507da27de4798fa35c9c04831e55 this maybe a fix, that you don't have yet, maybe you have it already because it's been backported.
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -49,11 +45,76 @@ stdenv.mkDerivation rec {
+> [...]
+> +    owner = "libeigen";
+> +    repo = "eigen";
+> +    # This commit is not part of master or any release!
+> +    rev = "d10b27fe37736d2944630ecd7557cefa95cf87c9";
+> +    sha256 = "sha256-Lmco0s9gIm9sIw7lCr5Iewye3RmrHEE4HLfyzRkQCm0=";
+> +  };
+> +
+> +  gtest = fetchFromGitHub {
+
+FYI: The PR got reverted due to problems with a version bump of the lowest supported C++ standard in `gtest`.
