@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.setuptoolsTrial: remove pytest-runner
-Date: Sat, 10 Jun 2023 21:43:42 +0000
-Message-ID: <237067.merged.1686433422@nixpkgs.nixlore.dev>
-In-Reply-To: <237067@nixpkgs.nixlore.dev>
-References: <237067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.johnnycanencrypt: 0.13.1 -> 0.14.1
+Date: Sat, 10 Jun 2023 21:44:37 +0000
+Message-ID: <237107.merged.1686433477@nixpkgs.nixlore.dev>
+In-Reply-To: <237107@nixpkgs.nixlore.dev>
+References: <237107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237107
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f0594b33844359d6f7066de6d55afafb59107a.
+Merged into master as 5dc309354d0657799c04629e8e3959e75a3e053b.
