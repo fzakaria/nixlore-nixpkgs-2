@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytest-pylint: remove pytest-runner
-Date: Sat, 10 Jun 2023 17:19:03 +0000
-Message-ID: <237078.c1585743264@nixpkgs.nixlore.dev>
-In-Reply-To: <237078@nixpkgs.nixlore.dev>
-References: <237078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx: 0.pre+date=2021-10-09 -> unstable-2023-06-05
+Date: Sat, 10 Jun 2023 17:21:09 +0000
+Message-ID: <237058.rc1225477631@nixpkgs.nixlore.dev>
+In-Reply-To: <237058.rc1225438802@nixpkgs.nixlore.dev>
+References: <237058@nixpkgs.nixlore.dev> <237058.rc1225438802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237078#issuecomment-1585743264
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237058#discussion_r1225477631
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/terminal-emulators/ctx/default.nix b/pkgs/applications/terminal-emulators/ctx/default.nix
+> @@ -1,42 +1,60 @@
+> [...]
+>  
+>    configureScript = "./configure.sh";
+>    configureFlags = lib.optional enableFb "--enable-fb";
+> +  configurePlatforms = [];
+>    dontAddPrefix = true;
+> +  dontDisableStatic = true;
+>  
+>    hardeningDisable = [ "format" ];
 
-  4 packages built:
-
-- python310Packages.pytest-pylint
-- python310Packages.pytest-pylint.dist
-- python311Packages.pytest-pylint
-- python311Packages.pytest-pylint.dist
+Looks like it isn't. Removed.
