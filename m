@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.nessclient: 0.10.0 -> 1.0.0
-Date: Sat, 10 Jun 2023 10:01:49 +0000
-Message-ID: <237011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.nessclient: 0.10.0 -> 1.0.0
+Date: Sat, 10 Jun 2023 10:01:50 +0000
+Message-ID: <237011.patch.652e1b5019e1@nixpkgs.nixlore.dev>
+In-Reply-To: <237011@nixpkgs.nixlore.dev>
+References: <237011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237011/commits/652e1b5019e119b20253ed85351372b05f97d99e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nickw444/nessclient/compare/refs/tags/0.10.0...1.0.0
 
 Changelog: https://github.com/nickw444/nessclient/releases/tag/1.0.0
-
-###### Description of changes
-Related to https://github.com/NixOS/nixpkgs/pull/216168
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237011
-base-commit: 8a7a5eeece5574d5202712621797a70025153645
+ pkgs/development/python-modules/nessclient/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nessclient/default.nix b/pkgs/development/python-modules/nessclient/default.nix
+index 6eb3d2598e2e..542ed4f94b64 100644
+--- a/pkgs/development/python-modules/nessclient/default.nix
++++ b/pkgs/development/python-modules/nessclient/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, asynctest
+ , buildPythonPackage
+ , click
+ , fetchFromGitHub
+@@ -11,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "nessclient";
+-  version = "0.10.0";
++  version = "1.0.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +19,7 @@ buildPythonPackage rec {
+     owner = "nickw444";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zjUYdSHIMCB4cCAsOOQZ9YgmFTskzlTUs5z/xPFt01Q=";
++    hash = "sha256-UqHXKfS4zF1YhFbNKSVESmsxD0CYJKOmjMOE3blGdI8=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -29,7 +28,6 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    asynctest
+     pytest-asyncio
+     pytestCheckHook
+   ];
+@@ -41,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python implementation/abstraction of the Ness D8x/D16x Serial Interface ASCII protocol";
+     homepage = "https://github.com/nickw444/nessclient";
++    changelog = "https://github.com/nickw444/nessclient/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
