@@ -1,55 +1,106 @@
-From: "Federico Beffa" <beffa@fbengineering.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfram-engine: add 13.2.0
-Date: Sat, 10 Jun 2023 20:38:53 +0000
-Message-ID: <237112.patch.60a3c5003bb8@nixpkgs.nixlore.dev>
-In-Reply-To: <237112@nixpkgs.nixlore.dev>
-References: <237112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.phonenumbers: 8.13.11 -> 8.13.13
+Date: Sat, 10 Jun 2023 20:38:57 +0000
+Message-ID: <237106.c1585811654@nixpkgs.nixlore.dev>
+In-Reply-To: <237106@nixpkgs.nixlore.dev>
+References: <237106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237112/commits/60a3c5003bb86b5a3899948ad8f9de954436c895
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237106#issuecomment-1585811654
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9dd76ff79cf5d6d8939a170787b0dfdec42a129b)
----
- pkgs/applications/science/math/wolfram-engine/default.nix | 6 ++++--
- pkgs/applications/science/math/wolfram-engine/l10ns.nix   | 7 +++++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 237106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/math/wolfram-engine/default.nix b/pkgs/applications/science/math/wolfram-engine/default.nix
-index 8a5ea341e588..685bc1bff3b1 100644
---- a/pkgs/applications/science/math/wolfram-engine/default.nix
-+++ b/pkgs/applications/science/math/wolfram-engine/default.nix
-@@ -125,8 +125,10 @@ stdenv.mkDerivation rec {
-     wrapQtApp "$out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer" \
-       --set LD_LIBRARY_PATH "${zlib}/lib:${stdenv.cc.cc.lib}/lib:${libssh2}/lib:\''${LD_LIBRARY_PATH}" \
-       --set QT_XKB_CONFIG_ROOT "${xkeyboard_config}/share/X11/xkb"
--    substituteInPlace $out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer \
--      --replace "TopDirectory=" "TopDirectory=$out/libexec/${dirName} #"
-+    if ! isELF "$out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer"; then
-+      substituteInPlace $out/libexec/${dirName}/SystemFiles/FrontEnd/Binaries/Linux-x86-64/WolframPlayer \
-+        --replace "TopDirectory=" "TopDirectory=$out/libexec/${dirName} #";
-+    fi
- 
-     for path in WolframPlayer wolframplayer; do
-       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path
-diff --git a/pkgs/applications/science/math/wolfram-engine/l10ns.nix b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-index 8fb4b0d7e0fe..5a2963301603 100644
---- a/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-+++ b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-@@ -7,6 +7,13 @@
- let allVersions = with lib; flip map
-   # N.B. Versions in this list should be ordered from newest to oldest.
-   [
-+    {
-+      version = "13.2.0";
-+      lang = "en";
-+      language = "English";
-+      sha256 = "1xvg1n64iq52jxnk9y551m5iwkkz6cxzwyw28h8d0kq36aaiky24";
-+      installer = "WolframEngine_13.2.0_LINUX.sh";
-+    }
-     {
-       version = "13.1.0";
-       lang = "en";
+  8 packages marked as broken and skipped:
+
+- python310Packages.flask-appbuilder
+- python310Packages.flask-appbuilder.dist
+- python310Packages.sqlalchemy-continuum
+- python310Packages.sqlalchemy-continuum.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.sqlalchemy-continuum
+- python311Packages.sqlalchemy-continuum.dist
+
+  4 packages failed to build:
+
+- python310Packages.python-benedict
+- python310Packages.python-benedict.dist
+- python311Packages.python-benedict
+- python311Packages.python-benedict.dist
+
+  70 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse.dist
+- mautrix-signal
+- mautrix-signal.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.django-payments
+- python310Packages.django-payments.dist
+- python310Packages.django-phonenumber-field
+- python310Packages.django-phonenumber-field.dist
+- python310Packages.django-two-factor-auth
+- python310Packages.django-two-factor-auth.dist
+- python310Packages.flask-admin
+- python310Packages.flask-admin.dist
+- python310Packages.flask-security-too
+- python310Packages.flask-security-too.dist
+- python310Packages.phonenumbers
+- python310Packages.phonenumbers.dist
+- python310Packages.sqlalchemy-i18n
+- python310Packages.sqlalchemy-i18n.dist
+- python310Packages.sqlalchemy-utils
+- python310Packages.sqlalchemy-utils.dist
+- python311Packages.django-payments
+- python311Packages.django-payments.dist
+- python311Packages.django-phonenumber-field
+- python311Packages.django-phonenumber-field.dist
+- python311Packages.django-two-factor-auth
+- python311Packages.django-two-factor-auth.dist
+- python311Packages.flask-admin
+- python311Packages.flask-admin.dist
+- python311Packages.phonenumbers
+- python311Packages.phonenumbers.dist
+- python311Packages.sqlalchemy-i18n
+- python311Packages.sqlalchemy-i18n.dist
+- python311Packages.sqlalchemy-utils
+- python311Packages.sqlalchemy-utils.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
