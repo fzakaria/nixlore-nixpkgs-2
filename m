@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.jsbeautifier: 1.14.7 -> 1.14.8
-Date: Sat, 10 Jun 2023 06:16:06 +0000
-Message-ID: <236980.patch.9830f1e05541@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.jsbeautifier: add changelog to meta
+Date: Sat, 10 Jun 2023 06:16:07 +0000
+Message-ID: <236980.patch.d9e5d586be6f@nixpkgs.nixlore.dev>
 In-Reply-To: <236980@nixpkgs.nixlore.dev>
 References: <236980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236980/commits/9830f1e055413e3922040fbe06914e1219fb6359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236980/commits/d9e5d586be6f38adcfebead4f1fd9d8ee1403d51
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jsbeautifier/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index 76ea0fe9a5a9..46b180c361f7 100644
+index 46b180c361f7..94d67e131c04 100644
 --- a/pkgs/development/python-modules/jsbeautifier/default.nix
 +++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsbeautifier";
--  version = "1.14.7";
-+  version = "1.14.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-d5kyVNsf9vhOtuHXXjtrcsui7yCBOlhbLYHo5ePHE8Y=";
-+    hash = "sha256-1MTiY6Qt1hlK+52+VHEL48VgRJLL7D6JyS3ZhRP5i58=";
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "JavaScript unobfuscator and beautifier";
+     homepage = "http://jsbeautifier.org";
++    changelog = "https://github.com/beautify-web/js-beautify/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ apeyroux ];
    };
- 
-   propagatedBuildInputs = [
