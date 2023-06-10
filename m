@@ -1,31 +1,43 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.threadscope: enable separate bin output
-Date: Sat, 10 Jun 2023 08:04:39 +0000
-Message-ID: <236991.patch.21674281ace7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.threadscope: add maintainer
+Date: Sat, 10 Jun 2023 08:04:40 +0000
+Message-ID: <236991.patch.054ef603cc67@nixpkgs.nixlore.dev>
 In-Reply-To: <236991@nixpkgs.nixlore.dev>
 References: <236991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236991/commits/21674281ace70505b82812c1d0f15c79ef9d928e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236991/commits/054ef603cc67c82b2586b14dbf1504fa683a5387
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9624b28e1159..505c75f0a04f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -192,6 +192,8 @@ self: super: builtins.intersectAttrs super {
-   # Link the proper version.
-   zeromq4-haskell = super.zeromq4-haskell.override { zeromq = pkgs.zeromq4; };
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index e3a00fc09b12..b6049884138c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -310,6 +310,7 @@ package-maintainers:
+     - streamly
+     - streamly-bytestring
+     - taskwarrior
++    - threadscope
+     - tz
+     - weeder
+     - witch
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 4ddc9a67d8b6..19ff3c2e236a 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -293602,6 +293602,7 @@ self: {
+        description = "A graphical tool for profiling parallel Haskell programs";
+        license = lib.licenses.bsd3;
+        mainProgram = "threadscope";
++       maintainers = [ lib.maintainers.maralorn ];
+      }) {};
  
-+  threadscope = enableSeparateBinOutput super.threadscope;
-+
-   # Use the default version of mysql to build this package (which is actually mariadb).
-   # test phase requires networking
-   mysql = dontCheck super.mysql;
+   "threefish" = callPackage
