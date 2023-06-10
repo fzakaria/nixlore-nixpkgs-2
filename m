@@ -1,74 +1,66 @@
-From: "figsoda" <figsoda@pm.me>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ezno: init at 0.0.8
-Date: Sat, 10 Jun 2023 01:11:24 +0000
-Message-ID: <236957.patch.d2965a2cd49f@nixpkgs.nixlore.dev>
-In-Reply-To: <236957@nixpkgs.nixlore.dev>
-References: <236957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdiplus: 6.0.5 -> 6.1
+Date: Sat, 10 Jun 2023 01:11:30 +0000
+Message-ID: <236930.c1585339718@nixpkgs.nixlore.dev>
+In-Reply-To: <236930@nixpkgs.nixlore.dev>
+References: <236930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236957/commits/d2965a2cd49f4cd0ab937083b704fecb5c03cdec
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236930#issuecomment-1585339718
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kaleidawave/ezno
----
- pkgs/development/tools/misc/ezno/default.nix | 34 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/tools/misc/ezno/default.nix
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/ezno/default.nix b/pkgs/development/tools/misc/ezno/default.nix
-new file mode 100644
-index 000000000000..a31ab1560746
---- /dev/null
-+++ b/pkgs/development/tools/misc/ezno/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, stdenv
-+, darwin
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "ezno";
-+  version = "0.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "kaleidawave";
-+    repo = "ezno";
-+    rev = "release/ezno-${version}";
-+    hash = "sha256-0yLEpNkl7KjBEGxNONtfMjVlWMSKGZ6TbYJMsCeQ3ms=";
-+  };
-+
-+  cargoHash = "sha256-noMfKx6BsmWhAVI4r8LlC961Uwogv1JGMYSrNGlLGPQ=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
-+
-+  cargoBuildFlags = [ "--bin" "ezno" ];
-+
-+  meta = with lib; {
-+    description = "A JavaScript compiler and TypeScript checker with a focus on static analysis and runtime performance";
-+    homepage = "https://github.com/kaleidawave/ezno";
-+    changelog = "https://github.com/kaleidawave/ezno/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a3866691b37..9bc56cebe94e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18457,6 +18457,8 @@ with pkgs;
- 
-   explain = callPackage ../development/tools/explain { };
- 
-+  ezno = callPackage ../development/tools/misc/ezno { };
-+
-   func = callPackage ../applications/networking/cluster/func { };
- 
-   funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
+  10 packages marked as broken and skipped:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- mono4
+- mono5
+- python310Packages.pythonnet
+- python310Packages.pythonnet.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- vintagestory
+
+  35 packages built:
+
+- azure-functions-core-tools
+- ckan
+- dotnetPackages.FuzzyLogicLibrary
+- dotnetPackages.MaxMindDb
+- dotnetPackages.MaxMindGeoIP2
+- dotnetPackages.MonoNat
+- dotnetPackages.NUnit
+- dotnetPackages.NUnit3
+- dotnetPackages.NUnitConsole
+- dotnetPackages.NUnitRunners
+- dotnetPackages.NewtonsoftJson
+- dotnetPackages.Nuget
+- dotnetPackages.OpenNAT
+- dotnetPackages.Paket
+- dotnetPackages.RestSharp
+- dotnetPackages.SharpFont
+- dotnetPackages.SharpZipLib
+- dotnetPackages.SmartIrc4net
+- dotnetPackages.StyleCopMSBuild
+- dotnetPackages.StyleCopPlusMSBuild
+- dotnetbuildhelpers
+- duplicati
+- fsharp
+- haxePackages.hxcs
+- libgdiplus
+- libgdiplus.dev
+- mission-planner
+- mono
+- msbuild
+- natural-docs
+- pash
+- prowlarr
+- roslyn
+- sonarr
+- subtitleedit
