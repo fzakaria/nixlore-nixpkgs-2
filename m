@@ -1,23 +1,16 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages:update to latest
-Date: Sat, 10 Jun 2023 12:56:13 +0000
-Message-ID: <237035.patch.b8679a3bfc68@nixpkgs.nixlore.dev>
-In-Reply-To: <237035@nixpkgs.nixlore.dev>
-References: <237035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: 0.9.2 -> 0.9.5
+Date: Sat, 10 Jun 2023 12:58:30 +0000
+Message-ID: <236732.c1585654206@nixpkgs.nixlore.dev>
+In-Reply-To: <236732@nixpkgs.nixlore.dev>
+References: <236732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237035/commits/b8679a3bfc6833aaa24a6bf48115ab398dbd1b72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236732#issuecomment-1585654206
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.nix           | 7762 ++++++++---------
- 1 file changed, 3812 insertions(+), 3950 deletions(-)
-
-[nixlore: this patch is 661863 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b8679a3bfc6833aaa24a6bf48115ab398dbd1b72.patch
+For the record, I just checked and timescalledb-toolkit is still on cargo pgx 0.7.1
+It doesn't look like they are going to on pgrx for a while.
