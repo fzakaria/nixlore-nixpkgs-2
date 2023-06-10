@@ -1,17 +1,17 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_neovimUtils.grammarToPlugin:_install_tree-sitte?= =?utf-8?q?r_grammars_for_neovim_=E2=80=A6?=
-Date: Sat, 10 Jun 2023 06:47:36 +0000
-Message-ID: <234993.c1585523022@nixpkgs.nixlore.dev>
-In-Reply-To: <234993@nixpkgs.nixlore.dev>
-References: <234993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Sat, 10 Jun 2023 08:20:37 +0000
+Message-ID: <234615.c1585559095@nixpkgs.nixlore.dev>
+In-Reply-To: <234615@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234993#issuecomment-1585523022
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#issuecomment-1585559095
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because IIRC putting parsers under the `parser` directory is a `nvim-treesitter` convention, but not a neovim one
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is it? `:h treesitter-parsers` states that it's a default search path. Otherwise you need to use an absolute path.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2319
