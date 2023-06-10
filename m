@@ -1,74 +1,46 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] pridefetch: formatting
-Date: Sat, 10 Jun 2023 05:29:56 +0000
-Message-ID: <236976.patch.24eb37f2a8d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] pridefetch: make reproducible
+Date: Sat, 10 Jun 2023 05:29:57 +0000
+Message-ID: <236976.patch.b06a89a01ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <236976@nixpkgs.nixlore.dev>
 References: <236976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/24eb37f2a8d3514ad840eaff99e4dc4ca5baf876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976/commits/b06a89a01ccf2ef8175e24b1ea58f33d7d594176
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pridefetch/default.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/pridefetch/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/tools/misc/pridefetch/default.nix b/pkgs/tools/misc/pridefetch/default.nix
-index 80fd1b0e9bc2..24169b413437 100644
+index 24169b413437..22e5c7a0afb2 100644
 --- a/pkgs/tools/misc/pridefetch/default.nix
 +++ b/pkgs/tools/misc/pridefetch/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, python3, zip }: let
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, stdenv
-+, zip
-+}:
-+
-+let
-   version = "1.1.0";
-   sha256 = "sha256-563xOz63vto19yuaHtReV1dSw6BgNf+CLtS3lrPnaoc=";
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , python3
+ , stdenv
++, strip-nondeterminism
+ , zip
+ }:
  
-@@ -9,16 +16,21 @@
-     rev = "v" + version;
-     inherit sha256;
-   };
--in stdenv.mkDerivation {
-+in
-+
-+stdenv.mkDerivation {
+@@ -22,6 +23,7 @@ stdenv.mkDerivation {
    inherit pname version src;
-+
+ 
    nativeBuildInputs = [
++    strip-nondeterminism
      zip
    ];
-+
-   buildInputs = [
-     (python3.withPackages (pythonPackages: with pythonPackages; [
-       distro
-     ]))
-   ];
-+
-   buildPhase = ''
+ 
+@@ -35,6 +37,7 @@ stdenv.mkDerivation {
      runHook preBuild
      pushd src
-@@ -28,6 +40,7 @@ in stdenv.mkDerivation {
+     zip -r ../pridefetch.zip ./*
++    strip-nondeterminism ../pridefetch.zip
+     popd
+     echo '#!/usr/bin/env python' | cat - pridefetch.zip > pridefetch
      rm pridefetch.zip
-     runHook postBuild
-   '';
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
-@@ -35,6 +48,7 @@ in stdenv.mkDerivation {
-     chmod +x $out/bin/pridefetch
-     runHook postInstall
-   '';
-+
-   meta = with lib; {
-     description = "Print out system statistics with pride flags";
-     longDescription = ''
