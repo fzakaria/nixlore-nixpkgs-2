@@ -1,13 +1,13 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive: generate "fixed-hashes.nix" from Nixpkgs attribute
-Date: Sun, 11 Jun 2023 19:27:14 +0000
-Message-ID: <223104.rc1225904507@nixpkgs.nixlore.dev>
-In-Reply-To: <223104.patch.5ef2470f1523@nixpkgs.nixlore.dev>
-References: <223104@nixpkgs.nixlore.dev> <223104.patch.5ef2470f1523@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 20:10:15 +0000
+Message-ID: <223104.rc1225916138@nixpkgs.nixlore.dev>
+In-Reply-To: <223104.rc1225904507@nixpkgs.nixlore.dev>
+References: <223104@nixpkgs.nixlore.dev> <223104.rc1225904507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223104#discussion_r1225904507
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223104#discussion_r1225916138
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # name + revision for the fixed output hashes
 > +  mkFixedName = { revision, extraRevision ? "", ... }@attrs: mkURLName attrs + ".r${toString revision}${extraRevision}";
 
-this picks the same name for "run" and for "tlpkg" packages, which ultimately results in the tlpkg packages being replaced by dupicates of the run packages.
+Oh my, I forgot the `tlpkg` in all the *other* relevant places. Fixed now, I hope (the tlpkg hashes popped up in the new `fixed-hashes.nix` and I get exceptions if I omit one, so it should be good).
