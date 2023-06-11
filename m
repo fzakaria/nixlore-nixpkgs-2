@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: 7.4.0 -> 7.5.0
-Date: Sun, 11 Jun 2023 19:39:38 +0000
-Message-ID: <237005.merged.1686512378@nixpkgs.nixlore.dev>
-In-Reply-To: <237005@nixpkgs.nixlore.dev>
-References: <237005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2023.6.0 -> 2023.6.1
+Date: Sun, 11 Jun 2023 19:42:37 +0000
+Message-ID: <236822.merged.1686512557@nixpkgs.nixlore.dev>
+In-Reply-To: <236822@nixpkgs.nixlore.dev>
+References: <236822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237005
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb7994468593d1115a2f6e9750c01ce26ebd1e63.
+Merged into master as 0936470c2de7cd8925e369b6e9cc196ad23edb97.
