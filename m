@@ -1,38 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libopus: fix pkg-config path
-Date: Sun, 11 Jun 2023 19:43:24 +0000
-Message-ID: <237243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libopus: fix pkg-config path
+Date: Sun, 11 Jun 2023 19:43:25 +0000
+Message-ID: <237243.patch.56f1e61a9a8f@nixpkgs.nixlore.dev>
+In-Reply-To: <237243@nixpkgs.nixlore.dev>
+References: <237243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237243/commits/56f1e61a9a8f0fe880f5ca8854cef833959b3b58
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237243
-base-commit: 6b1746258c516dc7db946cf6514a397048f8b4a5
+ pkgs/development/libraries/libopus/default.nix      |  1 +
+ .../libraries/libopus/fix-pkg-config-paths.patch    | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/libraries/libopus/fix-pkg-config-paths.patch
+
+diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
+index 75d8cdc6ff25..b5e5c9e3bd2c 100644
+--- a/pkgs/development/libraries/libopus/default.nix
++++ b/pkgs/development/libraries/libopus/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    ./fix-pkg-config-paths.patch
+     # Fix meson build for arm64. Remove with next release
+     # https://gitlab.xiph.org/xiph/opus/-/merge_requests/59
+     (fetchpatch {
+diff --git a/pkgs/development/libraries/libopus/fix-pkg-config-paths.patch b/pkgs/development/libraries/libopus/fix-pkg-config-paths.patch
+new file mode 100644
+index 000000000000..d54b7f5558c9
+--- /dev/null
++++ b/pkgs/development/libraries/libopus/fix-pkg-config-paths.patch
+@@ -0,0 +1,13 @@
++--- i/meson.build
+++++ w/meson.build
++@@ -591,8 +591,8 @@ pkgconf = configuration_data()
++ 
++ pkgconf.set('prefix', join_paths(get_option('prefix')))
++ pkgconf.set('exec_prefix', '${prefix}')
++-pkgconf.set('libdir', '${prefix}/@0@'.format(get_option('libdir')))
++-pkgconf.set('includedir', '${prefix}/@0@'.format(get_option('includedir')))
+++pkgconf.set('libdir', '${prefix}' / get_option('libdir'))
+++pkgconf.set('includedir', '${prefix}' / get_option('includedir'))
++ pkgconf.set('VERSION', opus_version)
++ pkgconf.set('PC_BUILD', pc_build)
++ pkgconf.set('LIBM', libm.found() ? '-lm' : '')
