@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composable_kernel: revert split output workaround
-Date: Sun, 11 Jun 2023 13:51:39 +0000
-Message-ID: <236183.c1586174834@nixpkgs.nixlore.dev>
-In-Reply-To: <236183@nixpkgs.nixlore.dev>
-References: <236183@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.aiohttp` build failure on x86_64-linux as of `b9e05544`
+Date: Sun, 11 Jun 2023 15:32:16 +0000
+Message-ID: <236552.c1586215827@nixpkgs.nixlore.dev>
+In-Reply-To: <236552@nixpkgs.nixlore.dev>
+References: <236552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236183#issuecomment-1586174834
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236552#issuecomment-1586215827
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Madouura! Before merging this, just wanted to make sure that you were also ok with the changes, because it sounded like you were reluctant about reverting the workaround in #236109.
+aiohttp has flaky tests ([python3.11-aiohttp-3.8.4 on armv7l-linux](https://hydra.armv7l.xyz/build/10685/nixlog/401)). Restarting the build usually fixes the issue.
