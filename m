@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.15.0 -> 0.16.0
-Date: Sun, 11 Jun 2023 17:41:03 +0000
-Message-ID: <237221.patch.302759c2082d@nixpkgs.nixlore.dev>
-In-Reply-To: <237221@nixpkgs.nixlore.dev>
-References: <237221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgvector: 0.4.2 -> 0.4.3
+Date: Sun, 11 Jun 2023 17:43:22 +0000
+Message-ID: <237222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237221/commits/302759c2082d4cecc3823b5a9ea0eb10b547bc94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237222
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/pgvector/pgvector/compare/v0.4.2...v0.4.3
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index 57b3dd3735db..4131ac424d79 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -7,11 +7,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    hash = "sha256-1oYP/sRhYG2oJYY80WOxqSXwqyUMbjIZdznBHcnGMxg=";
-+    hash = "sha256-cRHIqFcdGm0dYgExvGfzd92P5iJO2+/ySeHV1o8d1WY=";
-   };
- 
-   postPatch = ''
+Changelog: https://github.com/pgvector/pgvector/raw/v0.4.3/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237222
+base-commit: 9eadd9e64449a54a6230d2259dd0ff4b44543031
