@@ -1,43 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtc: fix cross
-Date: Sun, 11 Jun 2023 19:37:14 +0000
-Message-ID: <237241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtc: fix cross
+Date: Sun, 11 Jun 2023 19:37:15 +0000
+Message-ID: <237241.patch.b949778bed83@nixpkgs.nixlore.dev>
+In-Reply-To: <237241@nixpkgs.nixlore.dev>
+References: <237241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237241/commits/b949778bed83f359787cc9af76579b8155bf49b5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Building the tests when cross compiling requires an exe_wrapper, which would be a large, pointless build dependency, since we wouldn't run the built tests anyway.
+Now takes into account that stdenv always disables tests when cross
+compiling.
 
 Link: https://github.com/dgibson/dtc/pull/103#pullrequestreview-1473442177
 Fixes: 219b39707161 ("dtc: avoid building tests in case doCheck is disabled")
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237241
-base-commit: 940fcf2e5b12afb874cec5b454dac4fb5dc6af6b
+ pkgs/development/compilers/dtc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index 5ec3d6ec36cc..7e3829f82d29 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonAutoFeatures = "auto";
+   mesonFlags = [
+     (lib.mesonBool "static-build" stdenv.hostPlatform.isStatic)
+-    (lib.mesonBool "tests" finalAttrs.doCheck)
++    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+   # Checks are broken on aarch64 darwin
