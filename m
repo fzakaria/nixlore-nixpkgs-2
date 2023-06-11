@@ -1,15 +1,27 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Sun, 11 Jun 2023 18:36:22 +0000
-Message-ID: <222536.c1586276710@nixpkgs.nixlore.dev>
-In-Reply-To: <222536@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 18:36:36 +0000
+Message-ID: <222536.rc1225888384@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1225859518@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1225859518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#issuecomment-1586276710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1225888384
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased the hostapd package configuration on the current defconfig.
+> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+> @@ -38,28 +56,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +    CONFIG_OWE=y
+> +    CONFIG_OCV=y
+> +
+> +    # TKIP is considered insecure and upstream support will be removed in the future
+> +    CONFIG_NO_TKIP=y
+> +
+> +    # Misc
+> +    CONFIG_PKCS12=y
+
+Done.
