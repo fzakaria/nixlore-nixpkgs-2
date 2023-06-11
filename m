@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system76-keyboard-configurator: 1.3.4 -> 1.3.6
-Date: Sun, 11 Jun 2023 06:05:15 +0000
-Message-ID: <237153.patch.9c17d3c50419@nixpkgs.nixlore.dev>
-In-Reply-To: <237153@nixpkgs.nixlore.dev>
-References: <237153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: disable failing test `test.fileclone` on aarch64-darwin
+Date: Sun, 11 Jun 2023 06:09:06 +0000
+Message-ID: <237145.c1586032942@nixpkgs.nixlore.dev>
+In-Reply-To: <237145@nixpkgs.nixlore.dev>
+References: <237145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237153/commits/9c17d3c5041948a3863317f8fd0b7f397e86e334
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237145#issuecomment-1586032942
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/system76-keyboard-configurator/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/system76-keyboard-configurator/default.nix b/pkgs/applications/misc/system76-keyboard-configurator/default.nix
-index 16f719da957a..89074db7e059 100644
---- a/pkgs/applications/misc/system76-keyboard-configurator/default.nix
-+++ b/pkgs/applications/misc/system76-keyboard-configurator/default.nix
-@@ -6,13 +6,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "system76-keyboard-configurator";
--  version = "1.3.4";
-+  version = "1.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "keyboard-configurator";
-     rev = "v${version}";
--    sha256 = "sha256-RaJOtlnjxYiA6WrKRmIG3McAzc35zR3uMScLy2kLx98=";
-+    sha256 = "sha256-xM1A9hREy/l3KPZAKt/UDCGTXquLG0imAs9/BwO0YeA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-     udev
-   ];
- 
--  cargoHash = "sha256-qoOaLDzJ9WqCnI/kBSiu6DZx1HWU8Cd8ch6VVcgIfB4=";
-+  cargoHash = "sha256-Bf2hf1l5KNdSlOZn6++sgmdGrH356BHP77k0bNhjFDg=";
- 
-   meta = with lib; {
-     description = "Keyboard configuration application for System76 keyboards and laptops";
+@r-burns I wasn't able to pull `ccache` from cache so maybe it failed in hydra at some point? The test also seems to only fail on aarch64-darwin and is skipped on ofborg and x86_64-darwin. It might be filesystem dependent? https://github.com/ccache/ccache/blob/46a00eaef1861184f52b63835a167d9768c43873/test/suites/fileclone.bash#L4
