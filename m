@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix build without valgrind
-Date: Sun, 11 Jun 2023 18:54:00 +0000
-Message-ID: <236688.r1473795968@nixpkgs.nixlore.dev>
-In-Reply-To: <236688@nixpkgs.nixlore.dev>
-References: <236688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.45.13 -> 11.45.17
+Date: Sun, 11 Jun 2023 19:07:00 +0000
+Message-ID: <236960.closed.1686510420@nixpkgs.nixlore.dev>
+In-Reply-To: <236960@nixpkgs.nixlore.dev>
+References: <236960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236688#pullrequestreview-1473795968
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236960
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, though I'm not sure about use cases where this will matter.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Closed without merging.
