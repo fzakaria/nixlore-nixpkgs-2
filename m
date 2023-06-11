@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monetdb: 11.45.13 -> 11.45.17
-Date: Sun, 11 Jun 2023 19:06:53 +0000
-Message-ID: <237071.merged.1686510413@nixpkgs.nixlore.dev>
-In-Reply-To: <237071@nixpkgs.nixlore.dev>
-References: <237071@nixpkgs.nixlore.dev>
+Subject: Documentation: epub export for nixos-render-docs
+Date: Sun, 11 Jun 2023 19:06:54 +0000
+Message-ID: <237234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237071
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237234
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ed025d614384eeb50b99fca99731f10b6d1d559.
+`nixos-render-docs`, the tool to produce the NixOS and Nixpkgs manuals, cannot currently render directly to EPUB.
+
+We can't keep the DocBook toolchain, that currently allows this, around forever. So far we don't know whether the EPUB manuals are very useful to a sufficient number of people, and whether it's worth maintaining them until `nixos-render-docs` can generate them directly, thereby blocking the move away from DocBook.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237234
