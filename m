@@ -1,38 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gosh: use release
-Date: Sun, 11 Jun 2023 11:56:24 +0000
-Message-ID: <237185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gosh: use release
+Date: Sun, 11 Jun 2023 11:56:25 +0000
+Message-ID: <237185.patch.4e652ceabaa4@nixpkgs.nixlore.dev>
+In-Reply-To: <237185@nixpkgs.nixlore.dev>
+References: <237185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237185/commits/4e652ceabaa4ec2d1ff6068ba175137305fd889d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237185
-base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
+ pkgs/tools/security/gosh/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/gosh/default.nix b/pkgs/tools/security/gosh/default.nix
+index a4c74f1a5636..41ef9fa1f540 100644
+--- a/pkgs/tools/security/gosh/default.nix
++++ b/pkgs/tools/security/gosh/default.nix
+@@ -5,18 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "gosh";
+-  # https://github.com/redcode-labs/GoSH/issues/4
+-  version = "2020523-${lib.strings.substring 0 7 rev}";
+-  rev = "7ccb068279cded1121eacc5a962c14b2064a1859";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "redcode-labs";
+     repo = "GoSH";
+-    inherit rev;
+-    sha256 = "143ig0lqnkpnydhl8gnfzhg613x4wc38ibdbikkqwfyijlr6sgzd";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-h4WqaN2okAeaU/+0fs8zLYDtyQLuLkCDdGrkGz8rdhg=";
+   };
+ 
+-  vendorSha256 = "sha256-ITz6nkhttG6bsIZLsp03rcbEBHUQ7pFl4H6FOHTXIU4=";
++  vendorHash = "sha256-ITz6nkhttG6bsIZLsp03rcbEBHUQ7pFl4H6FOHTXIU4=";
+ 
+   subPackages = [ "." ];
+ 
