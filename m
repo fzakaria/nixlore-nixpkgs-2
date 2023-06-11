@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smbmap: unstable-2023-03-29 -> 1.9.1
-Date: Sun, 11 Jun 2023 11:51:04 +0000
-Message-ID: <237184.patch.5f4fe47957a6@nixpkgs.nixlore.dev>
-In-Reply-To: <237184@nixpkgs.nixlore.dev>
-References: <237184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlauncher: init at 3.4.28.1
+Date: Sun, 11 Jun 2023 11:51:44 +0000
+Message-ID: <237183.c1586133905@nixpkgs.nixlore.dev>
+In-Reply-To: <237183@nixpkgs.nixlore.dev>
+References: <237183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237184/commits/5f4fe47957a680fb0c170a76eb5e64cb8a264ddd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#issuecomment-1586133905
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ShawnDEvans/smbmap/releases/tag/v1.9.1
----
- pkgs/tools/security/smbmap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/smbmap/default.nix b/pkgs/tools/security/smbmap/default.nix
-index a32503083638..7da066712ba5 100644
---- a/pkgs/tools/security/smbmap/default.nix
-+++ b/pkgs/tools/security/smbmap/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "smbmap";
--  version = "unstable-2023-03-29";
-+  version = "1.9.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "ShawnDEvans";
-     repo = "smbmap";
--    rev = "ce60773320e11b2ecd1ce1b5ab2a62d43d4a4423";
--    hash = "sha256-4DdiICH3B7x8Wr5CcqiuhCHPv6W/5bT5MGdXkyE0OKA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-NsxmH1W5VUckGvqqTIrxhaVz0l7gsHmc8KJuvC/iVbA=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I am unsure how do I add a desktop icon for this package. I'm using KDE Plasma and do not see this package on my app menu. I have referred to [this thread](https://discourse.nixos.org/t/create-a-desktop-file-from-script/5126) to no avail.
