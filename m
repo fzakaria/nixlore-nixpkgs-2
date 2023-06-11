@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notepad-next: 0.6.1 -> 0.6.3
-Date: Sun, 11 Jun 2023 19:42:43 +0000
-Message-ID: <237018.merged.1686512563@nixpkgs.nixlore.dev>
-In-Reply-To: <237018@nixpkgs.nixlore.dev>
-References: <237018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergo: 5.0.10 -> 5.0.11
+Date: Sun, 11 Jun 2023 19:48:09 +0000
+Message-ID: <237022.merged.1686512889@nixpkgs.nixlore.dev>
+In-Reply-To: <237022@nixpkgs.nixlore.dev>
+References: <237022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237018
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237022
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff938b2101bcdc70c893ccdc2ffb30282ddace4.
+Merged into master as 2cb0fdc969b1556003905dae4b26156ed198285a.
