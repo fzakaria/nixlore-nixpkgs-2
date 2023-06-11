@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-otbr-api: 2.1.0 -> 2.2.0
-Date: Sun, 11 Jun 2023 09:44:08 +0000
-Message-ID: <237163.merged.1686476648@nixpkgs.nixlore.dev>
-In-Reply-To: <237163@nixpkgs.nixlore.dev>
-References: <237163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.64 -> 1.65
+Date: Sun, 11 Jun 2023 09:45:17 +0000
+Message-ID: <237142.r1473649003@nixpkgs.nixlore.dev>
+In-Reply-To: <237142@nixpkgs.nixlore.dev>
+References: <237142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237142#pullrequestreview-1473649003
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f7f3aecdd204c3446dce24df77ce382f9c76bc9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
