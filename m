@@ -1,23 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Elisp updates
-Date: Sun, 11 Jun 2023 19:55:29 +0000
-Message-ID: <237125.rc1225913152@nixpkgs.nixlore.dev>
-In-Reply-To: <237125.rc1225856372@nixpkgs.nixlore.dev>
-References: <237125@nixpkgs.nixlore.dev> <237125.rc1225856372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libremines: 1.9.1 -> 1.10.0
+Date: Sun, 11 Jun 2023 19:56:37 +0000
+Message-ID: <237159.merged.1686513397@nixpkgs.nixlore.dev>
+In-Reply-To: <237159@nixpkgs.nixlore.dev>
+References: <237159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237125#discussion_r1225913152
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237159
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-> @@ -4,13 +4,13 @@
->  , emacs
->  }:
->  
-> -trivialBuild rec {
-> +trivialBuild {
-
-I will do this modification later
+Merged into master as ab34cfd384052d080155397c200ad4599171b264.
