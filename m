@@ -1,43 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.7.4 -> 3.7.5
-Date: Sun, 11 Jun 2023 17:47:45 +0000
-Message-ID: <237225.patch.cd265d7ad0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <237225@nixpkgs.nixlore.dev>
-References: <237225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-23.05]_mutter,_gnome-shell:_44.1_?= =?utf-8?q?=E2=86=92_44.2?=
+Date: Sun, 11 Jun 2023 17:58:28 +0000
+Message-ID: <237226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237225/commits/cd265d7ad0e1ed00becf543576f25261b592dd36
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.7.4...v3.7.5
+Bot-based backport to `release-23.05`, triggered by a label in #237042.
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.7.5
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index e88ff00ba943..f82d16ae9533 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.7.4";
-+  version = "3.7.5";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x5hwuc2yXDw8qWGLRJDH4V4rmvxjBKZaogmv4SxXoz4=";
-+    hash = "sha256-abnCXRlpGp3+6zjKVOtlxjcC5VdaHjMyPC9PRlABJIA=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/237226
+base-commit: d38f3d32f98e217eed3e603683b18cc4ac4f454a
