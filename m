@@ -1,40 +1,82 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.10
-Date: Sun, 11 Jun 2023 15:29:45 +0000
-Message-ID: <237206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wine: tweak update script to allow gecko versions to diverge
+Date: Sun, 11 Jun 2023 15:29:46 +0000
+Message-ID: <237206.patch.206d984884d2@nixpkgs.nixlore.dev>
+In-Reply-To: <237206@nixpkgs.nixlore.dev>
+References: <237206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237206/commits/206d984884d21ae2d15ea23ab7ff499c68ed5521
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Continuation of #227785.
-Closes #231785.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The versions for gecko should be updated to a new version for unstable/staging
+only
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237206
-base-commit: 3d318cb303f285d2964d4137619cb21ddd56cfd5
+ pkgs/applications/emulators/wine/sources.nix | 22 +++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index fcaa29360124..3b959dc73f47 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -56,7 +56,6 @@ in rec {
+       ${updateScriptPreamble}
+       major=''${UPDATE_NIX_OLD_VERSION%%.*}
+       latest_stable=$(get_latest_wine_version "$major.0")
+-      latest_gecko=$(get_latest_lib_version wine-gecko)
+ 
+       # Can't use autobump on stable because we don't want the path
+       # <source/7.0/wine-7.0.tar.xz> to become <source/7.0.1/wine-7.0.1.tar.xz>.
+@@ -64,9 +63,6 @@ in rec {
+           set_version_and_hash stable "$latest_stable" "$(nix-prefetch-url "$wine_url_base/source/$major.0/wine-$latest_stable.tar.xz")"
+       fi
+ 
+-      autobump stable.gecko32 "$latest_gecko"
+-      autobump stable.gecko64 "$latest_gecko"
+-
+       do_update
+     '');
+   };
+@@ -76,8 +72,21 @@ in rec {
+     version = "8.5";
+     url = "https://dl.winehq.org/wine/source/8.x/wine-${version}.tar.xz";
+     hash = "sha256-wJdmQBswu0JeEy4RSyba+kJ2SX5AzL4V+3fnUfsJvhc=";
+-    inherit (stable) gecko32 gecko64 patches;
++    inherit (stable) patches;
++
++    ## see http://wiki.winehq.org/Gecko
++    gecko32 = fetchurl rec {
++      version = "2.47.3";
++      url = "https://dl.winehq.org/wine/wine-gecko/${version}/wine-gecko-${version}-x86.msi";
++      hash = "sha256-5bmwbTzjVWRqjS5y4ETjfh4MjRhGTrGYWtzRh6f0jgE=";
++    };
++    gecko64 = fetchurl rec {
++      version = "2.47.3";
++      url = "https://dl.winehq.org/wine/wine-gecko/${version}/wine-gecko-${version}-x86_64.msi";
++      hash = "sha256-pT7pVDkrbR/j1oVF9uTiqXr7yNyLA6i0QzSVRc4TlnU=";
++    };
+ 
++    ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+       version = "7.4.0";
+       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
+@@ -88,6 +97,7 @@ in rec {
+       ${updateScriptPreamble}
+       major=''${UPDATE_NIX_OLD_VERSION%%.*}
+       latest_unstable=$(get_latest_wine_version "$major.x")
++      latest_gecko=$(get_latest_lib_version wine-gecko)
+       latest_mono=$(get_latest_lib_version wine-mono)
+ 
+       update_staging() {
+@@ -96,6 +106,8 @@ in rec {
+       }
+ 
+       autobump unstable "$latest_unstable" "" update_staging
++      autobump unstable.gecko32 "$latest_gecko"
++      autobump unstable.gecko64 "$latest_gecko"
+       autobump unstable.mono "$latest_mono"
+ 
+       do_update
