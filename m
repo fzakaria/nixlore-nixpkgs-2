@@ -1,32 +1,32 @@
-From: "Cheng Shao" <terrorjack@type.dance>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] nodejs: add -licuuc to libv8 pkg-config file
-Date: Sun, 11 Jun 2023 18:59:07 +0000
-Message-ID: <237233.patch.204136bd950e@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] darwin.stdenv: drop NIX_COREFOUNDATION_RPATH from preHook
+Date: Sun, 11 Jun 2023 18:59:08 +0000
+Message-ID: <237233.patch.7c043234ecd0@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/204136bd950e0bbab16041d2e71b71b0fad0f90c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/7c043234ecd084e90947aaf63cea5be96beee015
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--licuuc is required when linking against libv8 output of nodejs.
+Rely on swift-corefoundation to set this in its hook. That way, it will
+be dropped from the `extraBuildInputs` during a cross build.
 ---
- pkgs/development/web/nodejs/nodejs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/darwin/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index d824d576a471..75690367ec93 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -178,7 +178,7 @@ let
-       Name: v8
-       Description: V8 JavaScript Engine
-       Version: $major.$minor.$patch
--      Libs: -L$libv8/lib -lv8 -pthread -licui18n
-+      Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
-       Cflags: -I$libv8/include
-       EOF
-     '';
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 780717db56b8..64e33aa772e0 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -683,7 +683,6 @@ rec {
+       targetPlatform = localSystem;
+ 
+       preHook = commonPreHook + ''
+-        export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
+         export PATH_LOCALE=${pkgs.darwin.locale}/share/locale
+       '';
+ 
