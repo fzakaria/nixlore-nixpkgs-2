@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ezno: init at 0.0.8
-Date: Sun, 11 Jun 2023 17:16:38 +0000
-Message-ID: <236957.merged.1686503798@nixpkgs.nixlore.dev>
-In-Reply-To: <236957@nixpkgs.nixlore.dev>
-References: <236957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php80: mark as broken on 23.11
+Date: Sun, 11 Jun 2023 17:18:12 +0000
+Message-ID: <236904.rc1225870365@nixpkgs.nixlore.dev>
+In-Reply-To: <236904.rc1225868468@nixpkgs.nixlore.dev>
+References: <236904@nixpkgs.nixlore.dev> <236904.rc1225868468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236957
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236904#discussion_r1225870365
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae2e6b3958682513d28f7d633734571fb18285dd.
+> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+> @@ -337,6 +337,7 @@ let
+>              maintainers = teams.php.members;
+>              platforms = platforms.all;
+>              outputsToInstall = [ "out" "dev" ];
+> +            broken = (versionOlder version "8.1") && (isInOldestRelease 2305); # Will automatically break php < 8.0 with 23.11
+
+Why not? I thought PHP 8.0 is going EOL and therefore no longer supported by us come November?
