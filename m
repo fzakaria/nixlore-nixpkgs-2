@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.aiohttp` build failure on x86_64-linux as of `b9e05544`
-Date: Sun, 11 Jun 2023 22:25:45 +0000
-Message-ID: <236552.c1586360237@nixpkgs.nixlore.dev>
-In-Reply-To: <236552@nixpkgs.nixlore.dev>
-References: <236552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.4.1.3258 -> 1.5.2.3484
+Date: Sun, 11 Jun 2023 22:44:24 +0000
+Message-ID: <236205.r1473847665@nixpkgs.nixlore.dev>
+In-Reply-To: <236205@nixpkgs.nixlore.dev>
+References: <236205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236552#issuecomment-1586360237
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236205#pullrequestreview-1473847665
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah well that makes sense... We should skip the flaky tests or fix them somehow
+Approved.
+
+Tested on `x86_64-linux`
+
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
