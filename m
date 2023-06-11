@@ -1,23 +1,40 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: actually build and install the shared libraries version
-Date: Sun, 11 Jun 2023 14:18:15 +0000
-Message-ID: <237199.c1586182194@nixpkgs.nixlore.dev>
-In-Reply-To: <237199@nixpkgs.nixlore.dev>
-References: <237199@nixpkgs.nixlore.dev>
+Subject: Package request: Clipboard
+Date: Sun, 11 Jun 2023 14:20:25 +0000
+Message-ID: <237200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237199#issuecomment-1586182194
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237200
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidental closure size savings:
+**Project description**
 
-```
-$ du -sh /nix/store/81gp3akl0h55r9fs62jvnnbaim1rz8r7-mupdf-1.22.1-bin
-175M    /nix/store/81gp3akl0h55r9fs62jvnnbaim1rz8r7-mupdf-1.22.1-bin
+Clipboard is a tool to manage your os clipboard. You can save filles as well as text.
 
-$ du -sh /nix/store/r45wsh1i07cwqha28nhd70vdd1m1bind-mupdf-1.22.1-bin
-848K    /nix/store/r45wsh1i07cwqha28nhd70vdd1m1bind-mupdf-1.22.1-bin
+**Metadata**
+
+* homepage URL: https://github.com/Slackadays/Clipboard
+* source URL: https://github.com/Slackadays/Clipboard
+* license: agpl3Only
+* platforms: unix
+
+I'm happy to help maintain it.
+I tried building it but I'm getting some weird cmake errors that I understand nothing about.
 ```
+ CMake Error at /nix/store/ysiy2fyxlj0q9cm73946zj0dghp72jxp-cmake-3.25.3/share/cmake-3.25/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile):
+       >   Failed to configure test project build system.
+       > Call Stack (most recent call first):
+       >   /nix/store/ysiy2fyxlj0q9cm73946zj0dghp72jxp-cmake-3.25.3/share/cmake-3.25/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)
+       >   CMakeLists.txt:6 (project)
+       >
+       >
+       > -- Configuring incomplete, errors occurred!
+```
+
+I anyone has more knownledge on CMakeList.txt, I'd be happy to help maintain the package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237200
