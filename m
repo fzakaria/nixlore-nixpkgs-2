@@ -1,17 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Add SerenityOS as target
-Date: Sat, 03 Jun 2023 18:09:16 +0000
-Message-ID: <186484.c1575104678@nixpkgs.nixlore.dev>
-In-Reply-To: <186484@nixpkgs.nixlore.dev>
-References: <186484@nixpkgs.nixlore.dev>
+Subject: Re: Gitkraken no shared packages
+Date: Sun, 11 Jun 2023 23:33:32 +0000
+Message-ID: <186250.c1586378496@nixpkgs.nixlore.dev>
+In-Reply-To: <186250@nixpkgs.nixlore.dev>
+References: <186250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186484#issuecomment-1575104678
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186250#issuecomment-1586378496
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais sorry i brainfarted somehow and forgot we could also fetch the gcc and openssl patches :sweat_smile: 
-
-also i was THRILLED to find out that `aarch64-serenity` just!works! after adding the double! :DD
+Taking this as a "no" but happy to reopen if anyone objects.
