@@ -1,40 +1,86 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtree: init at 1.7.45
-Date: Sun, 11 Jun 2023 19:34:41 +0000
-Message-ID: <237239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtree: init at 1.7.45
+Date: Sun, 11 Jun 2023 19:34:42 +0000
+Message-ID: <237239.patch.7050ecf7c00a@nixpkgs.nixlore.dev>
+In-Reply-To: <237239@nixpkgs.nixlore.dev>
+References: <237239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237239/commits/7050ecf7c00a1d5b4df2a5ee9ed720ec93639136
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ddddddO/gtree
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237239
-base-commit: 790bf9a2fef3b9029b15507537eb0144e76c8b26
+ pkgs/tools/text/gtree/default.nix | 46 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/text/gtree/default.nix
+
+diff --git a/pkgs/tools/text/gtree/default.nix b/pkgs/tools/text/gtree/default.nix
+new file mode 100644
+index 000000000000..efe337c3d462
+--- /dev/null
++++ b/pkgs/tools/text/gtree/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, gtree
++}:
++
++buildGoModule rec {
++  pname = "gtree";
++  version = "1.7.45";
++
++  src = fetchFromGitHub {
++    owner = "ddddddO";
++    repo = "gtree";
++    rev = "v${version}";
++    hash = "sha256-XQJSc2BrWDXuG5I9cMUDY2Y2sTsolNBZ1zu8ci9To7k=";
++  };
++
++  vendorHash = "sha256-WI6li9q3AuWm6MP7Y1TL9TjcZozX6czgdXNRbLlu590=";
++
++  subPackages = [
++    "cmd/gtree"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.Version=${version}"
++    "-X=main.Revision=${src.rev}"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = gtree;
++      command = "gtree version";
++    };
++  };
++
++  meta = with lib; {
++    description = "Generate directory trees and directories using Markdown or programmatically";
++    homepage = "https://github.com/ddddddO/gtree";
++    changelog = "https://github.com/ddddddO/gtree/releases/tag/${src.rev}";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f67cc44b5eb..74cdb94e0e58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18675,6 +18675,8 @@ with pkgs;
+ 
+   gtranslator = callPackage ../tools/text/gtranslator { };
+ 
++  gtree = callPackage ../tools/text/gtree { };
++
+   guff = callPackage ../tools/graphics/guff { };
+ 
+   guile-hall = callPackage ../development/tools/guile/guile-hall { };
