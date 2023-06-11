@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: 1.14.6 -> 1.14.8
-Date: Sun, 11 Jun 2023 08:23:20 +0000
-Message-ID: <236937.c1586072544@nixpkgs.nixlore.dev>
-In-Reply-To: <236937@nixpkgs.nixlore.dev>
-References: <236937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] rapid-photo-downloader: 0.9.18 -> 0.9.34
+Date: Sun, 11 Jun 2023 09:41:16 +0000
+Message-ID: <237026.merged.1686476476@nixpkgs.nixlore.dev>
+In-Reply-To: <237026@nixpkgs.nixlore.dev>
+References: <237026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236937#issuecomment-1586072544
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237026
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.14.8/NEWS
+Merged into release-22.11 as eef86b8a942913a828b9ef13722835f359deef29.
