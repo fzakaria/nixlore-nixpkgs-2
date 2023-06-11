@@ -1,15 +1,20 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: init at 3.4.28.1
-Date: Sun, 11 Jun 2023 15:41:27 +0000
-Message-ID: <237183.c1586218182@nixpkgs.nixlore.dev>
-In-Reply-To: <237183@nixpkgs.nixlore.dev>
-References: <237183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] dtc: fix overrides: use finalAttrs, not rec
+Date: Sun, 11 Jun 2023 15:41:56 +0000
+Message-ID: <237207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#issuecomment-1586218182
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237207
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noted for the future. For now, I'm using `fetchurl`.
+Bot-based backport to `release-23.05`, triggered by a label in #237102.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237207
+base-commit: d38f3d32f98e217eed3e603683b18cc4ac4f454a
