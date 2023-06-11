@@ -1,22 +1,29 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Sun, 11 Jun 2023 16:24:11 +0000
-Message-ID: <222536.rc1225859566@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1225858832@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1225858832@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 16:31:58 +0000
+Message-ID: <222536.rc1225862058@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1225859518@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1225859518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1225859566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1225862058
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-> @@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
->      CONFIG_HS20=y
->      CONFIG_HT_OVERRIDES=y
->      CONFIG_IEEE80211AC=y
-> +    CONFIG_IEEE80211AX=y
+> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+> @@ -38,28 +56,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +    CONFIG_OWE=y
+> +    CONFIG_OCV=y
+> +
+> +    # TKIP is considered insecure and upstream support will be removed in the future
+> +    CONFIG_NO_TKIP=y
+> +
+> +    # Misc
+> +    CONFIG_PKCS12=y
 
-You are right, but there's a lot more unnecessary assignments already in there (e.g. CONFIG_IEEE80211AC=y is also default), mostly because the upstream `defconfig` changes from time to time. I don't see an issue with explicitly including stuff like this if just to document that it was being thought of.
+There seems to be a more fundamental question on how we want to handle this. Do we only want to track differences from upstream defconfig, or do we want to explicitly list all options that were considered?
+
+CONFIG_OWE is necessary for WPA3 compatibility, so we shouldn't disable that. Disabling CONFIG_WNM by default seems like a good idea since its implementation is incomplete.
