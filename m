@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polypane: 13.1.2 -> 14.0.1
-Date: Sun, 11 Jun 2023 02:31:55 +0000
-Message-ID: <237031.merged.1686450715@nixpkgs.nixlore.dev>
-In-Reply-To: <237031@nixpkgs.nixlore.dev>
-References: <237031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.14.0 -> 2.16.0
+Date: Sun, 11 Jun 2023 03:53:51 +0000
+Message-ID: <237027.merged.1686455631@nixpkgs.nixlore.dev>
+In-Reply-To: <237027@nixpkgs.nixlore.dev>
+References: <237027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237031
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237027
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f151fe92481c81c0a1b2ac6e4a049007e7de0814.
+Merged into master as 3682aff2ae1efca20eca014558a6168ca4e957fd.
