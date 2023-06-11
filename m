@@ -1,28 +1,34 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kfilt: init at 0.0.8
-Date: Sun, 11 Jun 2023 23:33:24 +0000
-Message-ID: <236962.rc1225957731@nixpkgs.nixlore.dev>
-In-Reply-To: <236962.patch.985558701d98@nixpkgs.nixlore.dev>
-References: <236962@nixpkgs.nixlore.dev> <236962.patch.985558701d98@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 23:34:00 +0000
+Message-ID: <236962.rc1225957815@nixpkgs.nixlore.dev>
+In-Reply-To: <236962.patch.acd7f373d537@nixpkgs.nixlore.dev>
+References: <236962@nixpkgs.nixlore.dev> <236962.patch.acd7f373d537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962#discussion_r1225957731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962#discussion_r1225957815
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13982,6 +13982,15 @@
->      githubId = 889991;
->      name = "Ryan Artecona";
->    };
-> +  ryane = {
+> diff --git a/pkgs/applications/networking/cluster/kfilt/default.nix b/pkgs/applications/networking/cluster/kfilt/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Command-line tool that filters Kubernetes resources";
+> +    homepage = "https://github.com/ryane/kfilt";
+> +    license = licenses.asl20;
+> +    maintainers = [ maintainers.ryane ];
+> +  };
 
-Split this in a separate commit.
-
-There is no need to do a new pull request.
-
-Repeating: 
-
-**There is no need to do a new pull request.**
+```suggestion
+  meta = {
+    description = "Command-line tool that filters Kubernetes resources";
+    homepage = "https://github.com/ryane/kfilt";
+    license = lib.licenses.asl20;
+    maintainers = [ lib.maintainers.ryane ];
+  };
+```
