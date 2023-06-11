@@ -1,33 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] libwacom-surface: 2.6.0 -> 2.7.0
-Date: Sun, 11 Jun 2023 18:58:51 +0000
-Message-ID: <237233.patch.45ad7c046e3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python310Packages.platformdirs: 3.0.0 -> 3.5.1
+Date: Sun, 11 Jun 2023 18:58:52 +0000
+Message-ID: <237233.patch.507bde9c5d95@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/45ad7c046e3f91e1b758ef12d78112fb521d07d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/507bde9c5d95556ed6861fe97b65d6b39fdb89e4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/platformdirs/platformdirs/compare/refs/tags/3.0.0...3.5.1
+
+Changelog: https://github.com/platformdirs/platformdirs/releases/tag/3.5.1
 ---
- pkgs/development/libraries/libwacom/surface.nix | 4 ++--
+ pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwacom/surface.nix b/pkgs/development/libraries/libwacom/surface.nix
-index 6168686cf50b..22707a375954 100644
---- a/pkgs/development/libraries/libwacom/surface.nix
-+++ b/pkgs/development/libraries/libwacom/surface.nix
-@@ -7,8 +7,8 @@ let
-   libwacom-surface = fetchFromGitHub {
-     owner = "linux-surface";
-     repo = "libwacom-surface";
--    rev = "v2.6.0-1";
--    hash = "sha256-4UOO9LMyCJd4LkqU0uva/0Xc44fIVdIQi27tJOtNEFk=";
-+    rev = "v2.7.0-1";
-+    hash = "sha256-LgJ8YFQQN05kyd6kxBakIIiGgZ9icW27xKK3Dz6TwLs=";
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index c807faff9d0b..9d2deb68d442 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "platformdirs";
+-  version = "3.0.0";
++  version = "3.5.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RiZ26BGqS8nN5qHpUt7LIXSck/cGM8qlet3uL81TyPo=";
++    hash = "sha256-/qi22jiF+P7XcG/D+dxoOrHk89amdBoGewrTqZZOsoM=";
    };
- in libwacom.overrideAttrs (old: {
-   pname = "libwacom-surface";
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
