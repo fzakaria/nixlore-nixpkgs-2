@@ -1,70 +1,42 @@
-From: "MidAutumnMoon" <me@418.im>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-broker: v32 -> v33
-Date: Sun, 11 Jun 2023 12:30:41 +0000
-Message-ID: <237189.patch.abc07527e04a@nixpkgs.nixlore.dev>
-In-Reply-To: <237189@nixpkgs.nixlore.dev>
-References: <237189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hostapd, wpa_supplicant: Enable 802.11ax (Wi-Fi 6) support
+Date: Sun, 11 Jun 2023 12:44:36 +0000
+Message-ID: <237190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237189/commits/abc07527e04ad8f7f80f22180f07825173d5ba98
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237190
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/bus1/dbus-broker/releases/tag/v33
-Diff: https://github.com/bus1/dbus-broker/compare/v32...v33
+###### Description of changes
 
-dbus-broker: adopt finalAttrs pattern
+Compile in IEEE 802.11ax (Wi-Fi 6) support. I use this to host an access point on my router.
+
+The functionality is disabled by default, and needs `ieee80211ax=1` set in the hostapd configuration to enable.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/dbus-broker/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
-index c8c437a968a4..847f76a528ce 100644
---- a/pkgs/os-specific/linux/dbus-broker/default.nix
-+++ b/pkgs/os-specific/linux/dbus-broker/default.nix
-@@ -11,6 +11,7 @@
- }:
- 
- let
-+
-   dep = { pname, version, hash, rev ? "v${version}", buildInputs ? [ ] }:
-     stdenv.mkDerivation {
-       inherit pname version;
-@@ -30,22 +31,22 @@ let
-   c-dvar = dep { pname = "c-dvar"; version = "1.0.0"; hash = "sha256-P7y7gUHXQn2eyS6IcV7m7yGy4VGtQ2orgBkS7Y729ZY="; buildInputs = [ c-stdaux c-utf8 ]; };
-   c-ini = dep { pname = "c-ini"; version = "1.0.0"; hash = "sha256-VKxoGexMcquakMmiH5IJt0382TjkV1FLncTSyEqf4X0="; buildInputs = [ c-list c-rbtree c-stdaux c-utf8 ]; };
-   c-list = dep { pname = "c-list"; version = "3.1.0"; hash = "sha256-fp3EAqcbFCLaT2EstLSzwP2X13pi2EFpFAullhoCtpw="; };
--  # TODO: Fetch c-rbtree from a tag after its next release
--  c-rbtree = dep { pname = "c-rbtree"; version = "unstable-2022-07-07"; rev = "431a4746705223673e43940ca1ad9b5f52473a4b"; hash = "sha256-ExSPgNqhTjSwRgYfZOAyoaehOpFNHKFqPYkcCfptkrs="; buildInputs = [ c-stdaux ]; };
-+  c-rbtree = dep { pname = "c-rbtree"; version = "3.1.0"; hash = "sha256-ozVzL6FllAn8eHbso0RZc/+PGWwEp6r/R1MR+r4Bi/4="; buildInputs = [ c-stdaux ]; };
-   c-shquote = dep { pname = "c-shquote"; version = "1.0.0"; hash = "sha256-Ze1enX0VJ6Xi5e4EhWzaiHc7PnuaifrUP+JuJnauv5c="; buildInputs = [ c-stdaux ]; };
--  c-stdaux = dep { pname = "c-stdaux"; version = "1.2.0"; hash = "sha256-/D+IFdqn1XHDfdOsDnLMO5IHQ5B4P4ELyMpRcPBg/4s="; };
-+  c-stdaux = dep { pname = "c-stdaux"; version = "1.4.0"; hash = "sha256-gEqXVBAUE0dHD03ina9QbEP26NU12cHKRpuD7GoPmDs="; };
-   c-utf8 = dep { pname = "c-utf8"; version = "1.0.0"; hash = "sha256-QEnjmfQ6kxJdsHfyRgXAlP+oGrKLYQ0m9r+D2L+pizI="; buildInputs = [ c-stdaux ]; };
- 
- in
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation ( finalAttrs: {
-   pname = "dbus-broker";
--  version = "32";
-+  version = "33";
- 
-   src = fetchFromGitHub {
-     owner = "bus1";
-     repo = "dbus-broker";
--    rev = "v${version}";
--    hash = "sha256-PVdRyg/t6D3HjSHeap5L8AiEm39iSO5qXohLw2UAUYY=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-c5kEUB2k9CCuno9d4QOUUp1wbQfsvraGDLN6Yaa7T2w=";
-   };
- 
-   patches = [ ./paths.patch ];
-@@ -92,4 +93,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ peterhoeg ];
-     platforms = platforms.linux;
-   };
--}
-+} )
+GitHub: https://github.com/NixOS/nixpkgs/pull/237190
+base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
