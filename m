@@ -1,29 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guayadeque: init at 0.4.7
-Date: Sun, 11 Jun 2023 23:28:26 +0000
-Message-ID: <237007.rc1225956403@nixpkgs.nixlore.dev>
-In-Reply-To: <237007.r1473859840@nixpkgs.nixlore.dev>
-References: <237007@nixpkgs.nixlore.dev> <237007.r1473859840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubyPackages.erb-formatter: init at 0.4.3
+Date: Sun, 11 Jun 2023 23:28:29 +0000
+Message-ID: <236631.merged.1686526109@nixpkgs.nixlore.dev>
+In-Reply-To: <236631@nixpkgs.nixlore.dev>
+References: <236631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237007#discussion_r1225956403
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236631
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/guayadeque/default.nix b/pkgs/applications/audio/guayadeque/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "guayadeque";
-> +  version = "0.4.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "anonbeat";
-> +    repo = pname;
-
-```suggestion
-    repo = "guayadeque";
-```
+Merged into master as 4f596bbeed10dc45cbdfd1d2318892c94d39612e.
