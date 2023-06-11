@@ -1,36 +1,77 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] cmocka: 1.1.6 -> 1.1.7
-Date: Sun, 11 Jun 2023 18:59:09 +0000
-Message-ID: <237233.patch.8e25b8e8c9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] unzip: fix configure script when using clang 16
+Date: Sun, 11 Jun 2023 18:59:10 +0000
+Message-ID: <237233.patch.1364837d91fd@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/8e25b8e8c9c83d77fb6ff4a0a23d255573ef43a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/1364837d91fdf2647a7141f60ee8a78b1e1f16ff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cmocka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Clang 16 makes implicit int and function declarations an error by
+default in any mode except for C89. The configure script has two of
+these that cause it to misdetect features when using Clang 16.
 
-diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
-index 5eefba8eb478..62ae1062bc54 100644
---- a/pkgs/development/libraries/cmocka/default.nix
-+++ b/pkgs/development/libraries/cmocka/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   pname = "cmocka";
-   majorVersion = "1.1";
--  version = "${majorVersion}.6";
-+  version = "${majorVersion}.7";
+* Implicit `int main` in the errno check. This is fixed by adding the
+  missing `int`.
+* Implicit definitions of `opendir` and `closedir`. These are fixed by
+  including the required headers.
+---
+ pkgs/tools/archivers/unzip/default.nix        |  4 ++++
+ .../unzip/implicit-declarations-fix.patch     | 21 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+
+diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+index f61bc9df66d5..b0a4484e87f3 100644
+--- a/pkgs/tools/archivers/unzip/default.nix
++++ b/pkgs/tools/archivers/unzip/default.nix
+@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
+       ];
+       sha256 = "sha256-on79jElQ+z2ULWAq14RpluAqr9d6itHiZwDkKubBzTc=";
+     })
++    # Clang 16 makes implicit declarations an error by default for C99 and newer, causing the
++    # configure script to fail to detect errno and the directory libraries on Darwin.
++    ./implicit-declarations-fix.patch
+   ] ++ lib.optional enableNLS
+     (fetchurl {
+       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
+@@ -67,6 +70,7 @@ stdenv.mkDerivation rec {
+       sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
+     });
  
-   src = fetchurl {
-     url = "https://cmocka.org/files/${majorVersion}/cmocka-${version}.tar.xz";
--    sha256 = "0xksffx1w3pzm18ynf28cx8scrhylcbz43s1rgkkdqnyil1q6cjv";
-+    sha256 = "sha256-gQVw6wuNZIBDMfgrKf9Hx5DOnNaxY+mNR6SAcEfsrYI=";
-   };
++
+   nativeBuildInputs = [ bzip2 ];
+   buildInputs = [ bzip2 ] ++ lib.optional enableNLS libnatspec;
  
-   patches = [
+diff --git a/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch b/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+new file mode 100644
+index 000000000000..df19bf1722f9
+--- /dev/null
++++ b/pkgs/tools/archivers/unzip/implicit-declarations-fix.patch
+@@ -0,0 +1,21 @@
++--- a/unix/configure	2009-04-16 15:25:12.000000000 -0400
+++++ b/unix/configure	2023-05-30 15:18:33.670321348 -0400
++@@ -408,7 +408,7 @@
++ echo Check for errno declaration
++ cat > conftest.c << _EOF_
++ #include <errno.h>
++-main()
+++int main()
++ {
++   errno = 0;
++   return 0;
++@@ -419,6 +419,8 @@
++ 
++ echo Check for directory libraries
++ cat > conftest.c << _EOF_
+++#include <sys/types.h>
+++#include <dirent.h>
++ int main() { return closedir(opendir(".")); }
++ _EOF_
++ 
++
