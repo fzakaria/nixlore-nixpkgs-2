@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 106: wasm3-0.5.0: 1 advisory [7.5]
-Date: Sun, 04 Jun 2023 08:03:43 +0000
-Message-ID: <138701.closed.1685865823@nixpkgs.nixlore.dev>
-In-Reply-To: <138701@nixpkgs.nixlore.dev>
-References: <138701@nixpkgs.nixlore.dev>
+Subject: Re: Flatpaks with `DBusActivatable=true` fail to start through menu
+Date: Sun, 11 Jun 2023 17:13:35 +0000
+Message-ID: <138956.c1586251303@nixpkgs.nixlore.dev>
+In-Reply-To: <138956@nixpkgs.nixlore.dev>
+References: <138956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138701
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956#issuecomment-1586251303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Having the same issue on nixos unstable channel
