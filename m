@@ -1,37 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] go_1_20: 1.20.4 -> 1.20.5
-Date: Sun, 11 Jun 2023 19:00:24 +0000
-Message-ID: <237233.patch.deb3d80ae0cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge master into staging-next
+Date: Sun, 11 Jun 2023 19:00:25 +0000
+Message-ID: <237233.patch.298343e8e251@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/deb3d80ae0ccafe4f19d3edf32e2eb7fda283978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/298343e8e25114582b748bc32f19c7e187fb72af
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.20
----
- pkgs/development/compilers/go/1.20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index ad5a5e5944a9..7eb40c23691e 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.20.4";
-+  version = "1.20.5";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    hash = "sha256-nzSs4Sh2S3o6SyOLgFhWzBshhDBN+eVpCCWwcQ9CAtY=";
-+    hash = "sha256-mhXBM7os+v55ZS9IFbYufPwmf2jfG5RUxqsqPKi5aog=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 298343e8e25114582b748bc32f19c7e187fb72af is a merge and has no patch of its own.]
