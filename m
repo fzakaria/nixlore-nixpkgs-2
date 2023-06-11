@@ -1,43 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libopus: add ffmpeg as reverse dependencies to passthru.tests
-Date: Sun, 11 Jun 2023 19:43:26 +0000
-Message-ID: <237243.patch.46c81a5e6b42@nixpkgs.nixlore.dev>
-In-Reply-To: <237243@nixpkgs.nixlore.dev>
-References: <237243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovimUtils.buildNeovimPluginFrom2Nix: rename to buildNeovimPlugin
+Date: Sun, 11 Jun 2023 19:45:14 +0000
+Message-ID: <237244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237243/commits/46c81a5e6b42f3c217eda8f17b460ffbb99ff83a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237244
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libopus/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+buildNeovimPluginFrom2Nix was cargo-culted from buildVimPluginFrom2Nix but this doesn't make sense.
+From2Nix referred to a way of building plugins that is not used anymore so buildVimPluginFrom2Nix could be renamed too.
 
-diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-index b5e5c9e3bd2c..6c6e55a528e4 100644
---- a/pkgs/development/libraries/libopus/default.nix
-+++ b/pkgs/development/libraries/libopus/default.nix
-@@ -7,6 +7,9 @@
- , ninja
- , fixedPoint ? false
- , withCustomModes ? true
-+
-+# tests
-+, ffmpeg-headless
- }:
- 
- stdenv.mkDerivation rec {
-@@ -49,6 +52,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = !stdenv.isi686 && !stdenv.isAarch32; # test_unit_LPC_inv_pred_gain fails
- 
-+  passthru.tests = {
-+    inherit ffmpeg-headless;
-+  };
-+
-   meta = with lib; {
-     description = "Open, royalty-free, highly versatile audio codec";
-     homepage = "https://opus-codec.org/";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237244
+base-commit: 30620750e8915bc6ebebfa1da65a746d3b03717b
