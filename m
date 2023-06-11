@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticmq-server-bin: 1.3.14 -> 1.4.1
-Date: Sun, 11 Jun 2023 19:50:39 +0000
-Message-ID: <237051.merged.1686513039@nixpkgs.nixlore.dev>
-In-Reply-To: <237051@nixpkgs.nixlore.dev>
-References: <237051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: 6.3 -> 7.0
+Date: Sun, 11 Jun 2023 20:00:21 +0000
+Message-ID: <236705.merged.1686513621@nixpkgs.nixlore.dev>
+In-Reply-To: <236705@nixpkgs.nixlore.dev>
+References: <236705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236705
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 324ff351dfcd0b6b035762d8387bcf275a71a648.
+Merged into master as e7eeb9528993d1324341d5f683740b76a3c9b5e5.
