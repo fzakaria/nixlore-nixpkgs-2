@@ -1,22 +1,27 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd, wpa_supplicant: Enable 802.11ax (Wi-Fi 6) support
-Date: Sun, 11 Jun 2023 16:15:59 +0000
-Message-ID: <237190.rc1225858516@nixpkgs.nixlore.dev>
-In-Reply-To: <237190.patch.166b95a53617@nixpkgs.nixlore.dev>
-References: <237190@nixpkgs.nixlore.dev> <237190.patch.166b95a53617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: actually build and install the shared libraries version
+Date: Sun, 11 Jun 2023 16:16:45 +0000
+Message-ID: <237199.c1586235377@nixpkgs.nixlore.dev>
+In-Reply-To: <237199@nixpkgs.nixlore.dev>
+References: <237199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237190#discussion_r1225858516
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237199#issuecomment-1586235377
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-> @@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
->      CONFIG_HS20=y
->      CONFIG_HT_OVERRIDES=y
->      CONFIG_IEEE80211AC=y
-> +    CONFIG_IEEE80211AX=y
+And for completion's sake, I built the commit from Oct 2020 which removed the previously used custom patch for shared libraries building (e13120bb098f25ac552570c2f9ea5908ef102a50):
 
-This is unneeded, it is already enabled by default [wpa_supplicant](https://w1.fi/cgit/hostap/tree/wpa_supplicant/defconfig#n487)
+```
+$ nix build 'github:nixos/nixpkgs?rev=e13120bb098f25ac552570c2f9ea5908ef102a50#mupdf'
+$ ls result-bin/bin -lah
+-r-xr-xr-x 2 root root  35M Jan  1  1970 mupdf-gl
+-r-xr-xr-x 2 root root  34M Jan  1  1970 mupdf-x11
+-r-xr-xr-x 2 root root  34M Jan  1  1970 mupdf-x11-curl
+-r-xr-xr-x 2 root root  34M Jan  1  1970 muraster
+-r-xr-xr-x 2 root root  35M Jan  1  1970 mutool
+```
+
+So when dropping the custom patch and trying to use upstream's mechanism to use shared libraries, a regression was introduced and never noticed until now... :(
