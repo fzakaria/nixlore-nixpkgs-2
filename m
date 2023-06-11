@@ -1,45 +1,49 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-generate-config: Fix generated hostPlatform.system
-Date: Sun, 11 Jun 2023 17:31:27 +0000
-Message-ID: <237218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-generate-config: Fix generated hostPlatform.system
+Date: Sun, 11 Jun 2023 17:31:28 +0000
+Message-ID: <237218.patch.1350e522fa2e@nixpkgs.nixlore.dev>
+In-Reply-To: <237218@nixpkgs.nixlore.dev>
+References: <237218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218/commits/1350e522fa2e6fcc57874a6060f92617fb3a086f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While the intent of the code was correct, the system string can not be used
+in the substituteAll function.
 
-###### Description of changes
-
-While the intent of the code was correct, the system string can not be used in the substituteAll function.
-
-Should fix the issue raised in https://github.com/NixOS/nixpkgs/pull/228133#issuecomment-1586193645
-
- - Root cause https://github.com/NixOS/nixpkgs/issues/237216
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/issues/237216
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237218
-base-commit: 9eadd9e64449a54a6230d2259dd0ff4b44543031
+ nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
+ nixos/modules/installer/tools/tools.nix                | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index c2a5ecbe9e2e..2e572ef02473 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -85,7 +85,7 @@ sub debug {
+ 
+ 
+ # nixpkgs.system
+-push @attrs, "nixpkgs.hostPlatform = lib.mkDefault \"@system@\";";
++push @attrs, "nixpkgs.hostPlatform = lib.mkDefault \"@hostPlatformSystem@\";";
+ 
+ 
+ my $cpuinfo = read_file "/proc/cpuinfo";
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 5133ad18f4bb..1e36d10b391f 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -35,7 +35,7 @@ let
+     name = "nixos-generate-config";
+     src = ./nixos-generate-config.pl;
+     perl = "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl";
+-    system = pkgs.stdenv.hostPlatform.system;
++    hostPlatformSystem = pkgs.stdenv.hostPlatform.system;
+     detectvirt = "${config.systemd.package}/bin/systemd-detect-virt";
+     btrfs = "${pkgs.btrfs-progs}/bin/btrfs";
+     inherit (config.system.nixos-generate-config) configuration desktopConfiguration;
