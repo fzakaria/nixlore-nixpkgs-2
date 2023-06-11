@@ -1,78 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.celery-redbeat: 2.0.0 -> 2.1.0
-Date: Sun, 11 Jun 2023 20:50:44 +0000
-Message-ID: <237253.patch.46e6fd028e95@nixpkgs.nixlore.dev>
-In-Reply-To: <237253@nixpkgs.nixlore.dev>
-References: <237253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whalebird: 4.7.4 -> 5.0.7
+Date: Sun, 11 Jun 2023 20:53:49 +0000
+Message-ID: <237122.rc1225922837@nixpkgs.nixlore.dev>
+In-Reply-To: <237122.patch.d2c4d21c2f66@nixpkgs.nixlore.dev>
+References: <237122@nixpkgs.nixlore.dev> <237122.patch.d2c4d21c2f66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237253/commits/46e6fd028e955e4c4bd8871efdfc91fbb836a601
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237122#discussion_r1225922837
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fix compatibility with celery 5.3.0, which is still unreleased.
----
- .../python-modules/celery-redbeat/default.nix | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+> @@ -3,20 +3,20 @@
+> [...]
+> -    downloads = "https://github.com/h3poteto/whalebird-desktop/releases/download/${version}";
+> +    downloads = "https://github.com/h3poteto/whalebird-desktop/releases/download/v${version}";
+>    in
+>      if stdenv.system == "x86_64-linux" then
+>        fetchurl {
+>          url = downloads + "/Whalebird-${version}-linux-x64.tar.bz2";
+> -        sha256 = "sha256-jRtlnKlrh6If9wy3FqVBtctQO3rZJRwceUWAPmieT4A=";
+> +        sha256 = "sha256-cE8INLRwUoYTRuWu6lQNSB3DEq23Zo9zAa3eOkh2LJM=";
 
-diff --git a/pkgs/development/python-modules/celery-redbeat/default.nix b/pkgs/development/python-modules/celery-redbeat/default.nix
-index c3c4aa69dfd9..a61eacfcb86c 100644
---- a/pkgs/development/python-modules/celery-redbeat/default.nix
-+++ b/pkgs/development/python-modules/celery-redbeat/default.nix
-@@ -1,38 +1,48 @@
--{ stdenv
--, lib
-+{ lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , python-dateutil
- , celery
- , redis
- , tenacity
- , pytestCheckHook
-+, pytz
- , fakeredis
- , mock
- }:
- 
- buildPythonPackage rec {
-   pname = "celery-redbeat";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "sibson";
-     repo = "redbeat";
-     rev = "v${version}";
--    hash = "sha256-pu4umhfNFZ30bQu5PcT2LYN4WGzFj4p4/qHm3pVIV+c=";
-+    hash = "sha256-WW/OYa7TWEKkata1eULir29wHaCnavBJebn4GrBzmWY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # celery 5.3.0 support
-+      url = "https://github.com/sibson/redbeat/commit/4240e17172a4d9d2744d5c4da3cfca0e0a024e2e.patch";
-+      hash = "sha256-quEfSFhv0sIpsKHX1CpFhbMC8LYXA8NASWYU8MMYPSk=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
--    python-dateutil
-     celery
-+    python-dateutil
-     redis
-     tenacity
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     fakeredis
-     mock
-+    pytestCheckHook
-+    pytz
-   ];
- 
-   pythonImportsCheck = [ "redbeat" ];
+```suggestion
+        hash = "sha256-cE8INLRwUoYTRuWu6lQNSB3DEq23Zo9zAa3eOkh2LJM=";
+```
