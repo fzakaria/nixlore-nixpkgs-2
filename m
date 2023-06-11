@@ -1,40 +1,76 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docs: stub out epub manuals
-Date: Sun, 11 Jun 2023 19:23:06 +0000
-Message-ID: <237237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc: stub out epub manual
+Date: Sun, 11 Jun 2023 19:23:07 +0000
+Message-ID: <237237.patch.3edc20aa55f7@nixpkgs.nixlore.dev>
+In-Reply-To: <237237@nixpkgs.nixlore.dev>
+References: <237237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237237/commits/3edc20aa55f722a76e8002b627c9edf05aba4a5f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+epub manuals are holding back the transition away from docbook, and
+cursory research does not suggest that they are used very much. it's
+still very early in the 23.11 release cycle, so if we're going to find
+out just how many people do use the epub manuals it should be now.
 
-these are holding up the transition to docbook, and so far we don't know that many people actually use them. the stub epubs links to a github issue (#237234) if someone finds the lack of epub disturbing. maybe we should drop epub as a first-class format altogether if we don't get any responses.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this need not be the end of epub manuals. nixos-render-docs could be
+extended to also export epubs, but that has not been done yet since it's
+going to be some effort with unknown real-world usefulness.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237237
-base-commit: 143d234583aa22d5e28bf07f93623d1af498f4a8
+ nixos/doc/manual/default.nix | 30 ++++++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 68132f302e42..3052b353ee77 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -267,19 +267,41 @@ in rec {
+ 
+   manualEpub = runCommand "nixos-manual-epub"
+     { nativeBuildInputs = [ buildPackages.libxml2.bin buildPackages.libxslt.bin buildPackages.zip ];
++      doc = ''
++        <book xmlns="http://docbook.org/ns/docbook"
++              xmlns:xlink="http://www.w3.org/1999/xlink"
++              version="5.0"
++              xml:id="book-nixos-manual">
++          <info>
++            <title>NixOS Manual</title>
++            <subtitle>Version ${lib.version}</subtitle>
++          </info>
++          <chapter>
++            <title>Temporarily unavailable</title>
++            <para>
++              The NixOS manual is currently not available in EPUB format,
++              please use the <link xlink:href="https://nixos.org/nixos/manual">HTML manual</link>
++              instead.
++            </para>
++            <para>
++              If you've used the EPUB manual in the past and it has been useful to you, please
++              <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
++            </para>
++          </chapter>
++        </book>
++      '';
++      passAsFile = [ "doc" ];
+     }
+     ''
+       # Generate the epub manual.
+       dst=$out/share/doc/nixos
+ 
+       xsltproc \
+-        ${manualXsltprocOptions} \
++        --param chapter.autolabel 0 \
+         --nonet --xinclude --output $dst/epub/ \
+         ${docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
+-        ${manual-combined}/manual-combined.xml
++        $docPath
+ 
+-      mkdir -p $dst/epub/OEBPS/images/callouts
+-      cp -r ${docbook_xsl_ns}/xml/xsl/docbook/images/callouts/*.svg $dst/epub/OEBPS/images/callouts # */
+       echo "application/epub+zip" > mimetype
+       manual="$dst/nixos-manual.epub"
+       zip -0Xq "$manual" mimetype
