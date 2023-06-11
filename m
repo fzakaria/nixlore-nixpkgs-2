@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.6.5 -> 0.6.6
-Date: Sun, 11 Jun 2023 18:10:24 +0000
-Message-ID: <229304.c1586270307@nixpkgs.nixlore.dev>
-In-Reply-To: <229304@nixpkgs.nixlore.dev>
-References: <229304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gut: 0.2.7 -> 0.2.8
+Date: Sun, 11 Jun 2023 18:10:25 +0000
+Message-ID: <229303.c1586270313@nixpkgs.nixlore.dev>
+In-Reply-To: <229303@nixpkgs.nixlore.dev>
+References: <229303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229304#issuecomment-1586270307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229303#issuecomment-1586270313
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
