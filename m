@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap: point bootstrap sources to tarballs.nixos.org
-Date: Sat, 10 Jun 2023 15:53:20 +0000
-Message-ID: <232576.c1585712889@nixpkgs.nixlore.dev>
-In-Reply-To: <232576@nixpkgs.nixlore.dev>
-References: <232576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.21.1 -> 1.22.1
+Date: Sun, 11 Jun 2023 18:10:21 +0000
+Message-ID: <232581.c1586270292@nixpkgs.nixlore.dev>
+In-Reply-To: <232581@nixpkgs.nixlore.dev>
+References: <232581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232576#issuecomment-1585712889
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232581#issuecomment-1586270292
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this undrafted because the tarballs are uploaded now?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2322
