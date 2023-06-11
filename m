@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "FractalGeodes" <FractalGeodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 8.12.1 -> 8.13.0
-Date: Sun, 11 Jun 2023 02:33:46 +0000
-Message-ID: <237138.merged.1686450826@nixpkgs.nixlore.dev>
-In-Reply-To: <237138@nixpkgs.nixlore.dev>
-References: <237138@nixpkgs.nixlore.dev>
+Subject: Re: discord: Discord with OpenASAR fails to show title bar
+Date: Sun, 11 Jun 2023 02:42:29 +0000
+Message-ID: <237129.c1585980346@nixpkgs.nixlore.dev>
+In-Reply-To: <237129@nixpkgs.nixlore.dev>
+References: <237129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237138
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237129#issuecomment-1585980346
+X-GitHub-Login: FractalGeodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d8d623b4dbebed56da1a0ae5e94da2c67a4627.
+Yep, we've tried just discord, discord w/ vencord, discord w/ OA, and discord w/ both.
+The issue only occurs when OA is enabled
