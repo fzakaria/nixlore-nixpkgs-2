@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cohere: 4.5.1 -> 4.9.0
-Date: Sun, 11 Jun 2023 20:05:37 +0000
-Message-ID: <237212.merged.1686513937@nixpkgs.nixlore.dev>
-In-Reply-To: <237212@nixpkgs.nixlore.dev>
-References: <237212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.os-prober: fix
+Date: Sun, 11 Jun 2023 20:05:42 +0000
+Message-ID: <237235.r1473813443@nixpkgs.nixlore.dev>
+In-Reply-To: <237235@nixpkgs.nixlore.dev>
+References: <237235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237212
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237235#pullrequestreview-1473813443
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d91c13e13acfaaf8c7e519794fd7151f0d37fe3.
+Changes requested.
+
+I needed 
+```diff
+diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
+index 0f7b723d5b3..f473905cdf3 100644
+--- a/nixos/tests/os-prober.nix
++++ b/nixos/tests/os-prober.nix
+@@ -84,6 +84,8 @@ in {
+           docbook_xsl_ns
+           grub2
+           kmod.dev
++          kbd.dev
++          kbd.out
+           libarchive
+           libarchive.dev
+           libxml2.bin
+```
+for the test to pass
