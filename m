@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerd-font-patcher: 3.0.1 -> 3.0.2
-Date: Sun, 11 Jun 2023 09:21:49 +0000
-Message-ID: <237147.merged.1686475309@nixpkgs.nixlore.dev>
-In-Reply-To: <237147@nixpkgs.nixlore.dev>
-References: <237147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] wolfram-engine: add 13.2.0
+Date: Sun, 11 Jun 2023 09:26:32 +0000
+Message-ID: <237112.r1473645530@nixpkgs.nixlore.dev>
+In-Reply-To: <237112@nixpkgs.nixlore.dev>
+References: <237112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237147
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237112#pullrequestreview-1473645530
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c03751c301f19cf8f2f4ffab6bd5753f86e699b.
+Approved.
+
+Reviewed-by: fedeinthemix <fedeinthemix@users.noreply.github.com>
