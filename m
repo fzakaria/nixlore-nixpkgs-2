@@ -1,32 +1,42 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/contributing/review-contributions: fix small typo
-Date: Sun, 11 Jun 2023 11:57:51 +0000
-Message-ID: <237186.patch.8870daca3564@nixpkgs.nixlore.dev>
-In-Reply-To: <237186@nixpkgs.nixlore.dev>
-References: <237186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jruby: 9.3.9.0 -> 9.4.3.0
+Date: Sun, 11 Jun 2023 12:07:25 +0000
+Message-ID: <237187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237186/commits/8870daca35641f4b3bc3ba271a320f907b1ccb51
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237187
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- doc/contributing/reviewing-contributions.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
-index ecc166eab6aa..b4caf11f6d4b 100644
---- a/doc/contributing/reviewing-contributions.chapter.md
-+++ b/doc/contributing/reviewing-contributions.chapter.md
-@@ -12,7 +12,7 @@ When reviewing a pull request, please always be nice and polite. Controversial c
- 
- GitHub provides reactions as a simple and quick way to provide feedback to pull requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanation so the submitter has directions to improve their contribution.
- 
--pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
-+Pull request reviews should include a list of what has been reviewed in a comment, so other reviewers and mergers can know the state of the review.
- 
- All the review template samples provided in this section are generic and meant as examples. Their usage is optional and the reviewer is free to adapt them to their liking.
- 
+###### Description of changes
+
+>JRuby 9.4.x targets Ruby 3.1 compatibility.
+
+https://github.com/jruby/jruby/releases/tag/9.4.3.0
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237187
+base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
