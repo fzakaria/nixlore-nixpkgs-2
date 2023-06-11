@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: fix overrides: use finalAttrs, not rec
-Date: Sun, 11 Jun 2023 15:41:20 +0000
-Message-ID: <237102.merged.1686498080@nixpkgs.nixlore.dev>
-In-Reply-To: <237102@nixpkgs.nixlore.dev>
-References: <237102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlauncher: init at 3.4.28.1
+Date: Sun, 11 Jun 2023 15:41:27 +0000
+Message-ID: <237183.c1586218182@nixpkgs.nixlore.dev>
+In-Reply-To: <237183@nixpkgs.nixlore.dev>
+References: <237183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237102
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#issuecomment-1586218182
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aceeceaf5bc9877547f0f7d718100ca674a2a84b.
+Noted for the future. For now, I'm using `fetchurl`.
