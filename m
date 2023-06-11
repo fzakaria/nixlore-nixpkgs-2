@@ -1,17 +1,28 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prismlauncher: bubblewrap and disable gamemodeSupport by default
-Date: Sun, 11 Jun 2023 20:28:40 +0000
-Message-ID: <236655.c1586327705@nixpkgs.nixlore.dev>
-In-Reply-To: <236655@nixpkgs.nixlore.dev>
-References: <236655@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 20:36:05 +0000
+Message-ID: <236655.rc1225920238@nixpkgs.nixlore.dev>
+In-Reply-To: <236655.patch.656d6da1ac73@nixpkgs.nixlore.dev>
+References: <236655@nixpkgs.nixlore.dev> <236655.patch.656d6da1ac73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236655#issuecomment-1586327705
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236655#discussion_r1225920238
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i haven't had the time to test this out myself yet, but i will either today or tomorrow and get a review in :)
+> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+> @@ -40,10 +46,66 @@ symlinkJoin {
+> [...]
+> +    ''--ro-bind-try "$XDG_RUNTIME_DIR/pulse" /tmp/pulse''
+> +    ''--ro-bind-try "$XDG_RUNTIME_DIR/pipewire-0" /tmp/pipewire-0''
+> +
+> +    # Runtime args from `wrapperPreExec`.
+> +    ''"''${args[@]}"''
+> +
+> +    # Data storage.
+> +    ''--bind "''${XDG_DATA_HOME:+$HOME/.local/share}/PrismLauncher" $HOME/.local/share/PrismLauncher''
 
-you also might be interested in some work being done upstream in https://github.com/PrismLauncher/PrismLauncher/issues/1146 and https://github.com/PrismLauncher/PrismLauncher/pull/1160
+This should be a `-$HOME/…`, not a `+`.
+Otherwise it expands to `--bind /PrismLauncher /home/…/.local/share/PrismLauncher` if `XDG_DATA_HOME` is not set.
