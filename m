@@ -1,49 +1,36 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jonnyniv" <jonnyniv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-generate-config: Fix generated hostPlatform.system
-Date: Sun, 11 Jun 2023 17:31:28 +0000
-Message-ID: <237218.patch.1350e522fa2e@nixpkgs.nixlore.dev>
-In-Reply-To: <237218@nixpkgs.nixlore.dev>
-References: <237218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_electrum_4.4.0_=E2=86=92_4.4.4?=
+Date: Sun, 11 Jun 2023 17:32:43 +0000
+Message-ID: <237219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218/commits/1350e522fa2e6fcc57874a6060f92617fb3a086f
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237219
+X-GitHub-Login: jonnyniv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the intent of the code was correct, the system string can not be used
-in the substituteAll function.
+- Package name: electrum
+- Latest released version: 4.4.4
 
-See https://github.com/NixOS/nixpkgs/issues/237216
+- Current version on the unstable channel: 4.4.0
+- Current version on the stable/release channel: 4.4.0
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@prusnak
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+Reporters Note:
+Tried the update locally and got the error
+```substituteStream(): WARNING: pattern 'libsecp256k1.so.0' doesn't match anything in file './electrum/ecc_fast.py'```
+Looking at the diff on the electrum github I see the substituteInPlace pattern will no longer match:
+ https://github.com/spesmilo/electrum/compare/4.4.0...4.4.4#diff-7c7d9d552278eadc4c993a183c23fd0b983f5b0dbc4e6320c04f54ac41c572bc
+In: `electrum/ecc_fast.py`
+
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
- nixos/modules/installer/tools/tools.nix                | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index c2a5ecbe9e2e..2e572ef02473 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -85,7 +85,7 @@ sub debug {
- 
- 
- # nixpkgs.system
--push @attrs, "nixpkgs.hostPlatform = lib.mkDefault \"@system@\";";
-+push @attrs, "nixpkgs.hostPlatform = lib.mkDefault \"@hostPlatformSystem@\";";
- 
- 
- my $cpuinfo = read_file "/proc/cpuinfo";
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 5133ad18f4bb..1e36d10b391f 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -35,7 +35,7 @@ let
-     name = "nixos-generate-config";
-     src = ./nixos-generate-config.pl;
-     perl = "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl";
--    system = pkgs.stdenv.hostPlatform.system;
-+    hostPlatformSystem = pkgs.stdenv.hostPlatform.system;
-     detectvirt = "${config.systemd.package}/bin/systemd-detect-virt";
-     btrfs = "${pkgs.btrfs-progs}/bin/btrfs";
-     inherit (config.system.nixos-generate-config) configuration desktopConfiguration;
+GitHub: https://github.com/NixOS/nixpkgs/issues/237219
