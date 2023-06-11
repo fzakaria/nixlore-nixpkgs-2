@@ -1,35 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] gnugrep: disable gnulib tests on x86_64-darwin as well
-Date: Sun, 11 Jun 2023 19:00:23 +0000
-Message-ID: <237233.patch.fd76e6c2ab5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] go_1_20: 1.20.4 -> 1.20.5
+Date: Sun, 11 Jun 2023 19:00:24 +0000
+Message-ID: <237233.patch.deb3d80ae0cc@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/fd76e6c2ab5f9b0d2468215fe16187247b092bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/deb3d80ae0ccafe4f19d3edf32e2eb7fda283978
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://go.dev/doc/devel/release#go1.20
 ---
- pkgs/tools/text/gnugrep/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/1.20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index e0f4e5f8d4aa..0b8e5f803b35 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -16,8 +16,10 @@ stdenv.mkDerivation {
-     hash = "sha256-HbKu3eidDepCsW2VKPiUyNFdrk4ZC1muzHj1qVEnbqs=";
+diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
+index ad5a5e5944a9..7eb40c23691e 100644
+--- a/pkgs/development/compilers/go/1.20.nix
++++ b/pkgs/development/compilers/go/1.20.nix
+@@ -46,11 +46,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.20.4";
++  version = "1.20.5";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${version}.src.tar.gz";
+-    hash = "sha256-nzSs4Sh2S3o6SyOLgFhWzBshhDBN+eVpCCWwcQ9CAtY=";
++    hash = "sha256-mhXBM7os+v55ZS9IFbYufPwmf2jfG5RUxqsqPKi5aog=";
    };
  
--  # Some gnulib tests fail on Musl: https://github.com/NixOS/nixpkgs/pull/228714
--  postPatch = if stdenv.hostPlatform.isMusl then ''
-+  # Some gnulib tests fail
-+  # - on Musl: https://github.com/NixOS/nixpkgs/pull/228714
-+  # - on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1576826330
-+  postPatch = if stdenv.hostPlatform.isMusl || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) then ''
-     sed -i 's:gnulib-tests::g' Makefile.in
-   '' else null;
- 
+   strictDeps = true;
