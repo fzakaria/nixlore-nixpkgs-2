@@ -1,41 +1,186 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovimUtils.buildNeovimPluginFrom2Nix: rename to buildNeovimPlugin
-Date: Sun, 11 Jun 2023 19:45:14 +0000
-Message-ID: <237244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovimUtils.buildNeovimPluginFrom2Nix: rename to buildNeovimPlugin
+Date: Sun, 11 Jun 2023 19:45:15 +0000
+Message-ID: <237244.patch.9fa105c8064c@nixpkgs.nixlore.dev>
+In-Reply-To: <237244@nixpkgs.nixlore.dev>
+References: <237244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237244/commits/9fa105c8064cb1656f4831c3ce692d76894134d9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildNeovimPluginFrom2Nix was cargo-culted from buildVimPluginFrom2Nix but this doesn't make sense.
-From2Nix referred to a way of building plugins that is not used anymore so buildVimPluginFrom2Nix could be renamed too.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+buildNeovimPluginFrom2Nix was cargo-culted from buildVimPluginFrom2Nix
+but this doesn't make sense.
+From2Nix referred to a way of building plugins that is not used anymore
+so buildVimPluginFrom2Nix could be renamed too.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237244
-base-commit: 30620750e8915bc6ebebfa1da65a746d3b03717b
+ pkgs/applications/editors/neovim/utils.nix     | 10 ++++++----
+ .../editors/vim/plugins/default.nix            |  2 +-
+ .../editors/vim/plugins/generated.nix          | 18 +++++++++---------
+ .../editors/vim/plugins/get-plugins.nix        |  4 ++--
+ .../applications/editors/vim/plugins/update.py |  4 ++--
+ 5 files changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 5eea1528d659..3911026c7725 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -193,14 +193,16 @@ let
+     in
+         lib.concatStringsSep ";" hostProviderLua;
+ 
++  buildNeovimPlugin = callPackage ./build-neovim-plugin.nix {
++    inherit (vimUtils) toVimPlugin;
++    inherit lua;
++  };
+ in
+ {
+   inherit makeNeovimConfig;
+   inherit generateProviderRc;
+   inherit legacyWrapper;
+ 
+-  buildNeovimPluginFrom2Nix = callPackage ./build-neovim-plugin.nix {
+-    inherit (vimUtils) toVimPlugin;
+-    inherit lua;
+-  };
++  inherit buildNeovimPlugin;
++  buildNeovimPluginFrom2Nix = lib.warn "buildNeovimPluginFrom2Nix was renamed to buildNeovimPlugin" buildNeovimPlugin;
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index ab31ac6539b9..cf35e31736ee 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -15,7 +15,7 @@ let
+ 
+   plugins = callPackage ./generated.nix {
+     inherit buildVimPluginFrom2Nix;
+-    inherit (neovimUtils) buildNeovimPluginFrom2Nix;
++    inherit (neovimUtils) buildNeovimPlugin;
+   };
+ 
+   # TL;DR
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 01b77db4ab8f..8d787cb8f60f 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1,5 +1,5 @@
+ # GENERATED by ./pkgs/applications/editors/vim/plugins/update.py. Do not edit!
+-{ lib, buildVimPluginFrom2Nix, buildNeovimPluginFrom2Nix, fetchFromGitHub, fetchgit }:
++{ lib, buildVimPluginFrom2Nix, buildNeovimPlugin, fetchFromGitHub, fetchgit }:
+ 
+ final: prev:
+ {
+@@ -3598,7 +3598,7 @@ final: prev:
+     meta.homepage = "https://github.com/ruifm/gitlinker.nvim/";
+   };
+ 
+-  gitsigns-nvim = buildNeovimPluginFrom2Nix {
++  gitsigns-nvim = buildNeovimPlugin {
+     pname = "gitsigns.nvim";
+     version = "2023-06-07";
+     src = fetchFromGitHub {
+@@ -3861,7 +3861,7 @@ final: prev:
+     meta.homepage = "https://github.com/ThePrimeagen/harpoon/";
+   };
+ 
+-  haskell-tools-nvim = buildNeovimPluginFrom2Nix {
++  haskell-tools-nvim = buildNeovimPlugin {
+     pname = "haskell-tools.nvim";
+     version = "2023-06-05";
+     src = fetchFromGitHub {
+@@ -5013,7 +5013,7 @@ final: prev:
+     meta.homepage = "https://github.com/alvarosevilla95/luatab.nvim/";
+   };
+ 
+-  lush-nvim = buildNeovimPluginFrom2Nix {
++  lush-nvim = buildNeovimPlugin {
+     pname = "lush.nvim";
+     version = "2023-06-08";
+     src = fetchFromGitHub {
+@@ -6357,7 +6357,7 @@ final: prev:
+     meta.homepage = "https://github.com/roxma/nvim-cm-racer/";
+   };
+ 
+-  nvim-cmp = buildNeovimPluginFrom2Nix {
++  nvim-cmp = buildNeovimPlugin {
+     pname = "nvim-cmp";
+     version = "2023-06-08";
+     src = fetchFromGitHub {
+@@ -7593,7 +7593,7 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-treesitter/playground/";
+   };
+ 
+-  plenary-nvim = buildNeovimPluginFrom2Nix {
++  plenary-nvim = buildNeovimPlugin {
+     pname = "plenary.nvim";
+     version = "2023-05-31";
+     src = fetchFromGitHub {
+@@ -7931,7 +7931,7 @@ final: prev:
+     meta.homepage = "https://github.com/filipdutescu/renamer.nvim/";
+   };
+ 
+-  rest-nvim = buildNeovimPluginFrom2Nix {
++  rest-nvim = buildNeovimPlugin {
+     pname = "rest.nvim";
+     version = "2023-06-07";
+     src = fetchFromGitHub {
+@@ -9004,7 +9004,7 @@ final: prev:
+     meta.homepage = "https://github.com/gbrlsnchs/telescope-lsp-handlers.nvim/";
+   };
+ 
+-  telescope-manix = buildNeovimPluginFrom2Nix {
++  telescope-manix = buildNeovimPlugin {
+     pname = "telescope-manix";
+     version = "2023-06-05";
+     src = fetchFromGitHub {
+@@ -9137,7 +9137,7 @@ final: prev:
+     meta.homepage = "https://github.com/jvgrootveld/telescope-zoxide/";
+   };
+ 
+-  telescope-nvim = buildNeovimPluginFrom2Nix {
++  telescope-nvim = buildNeovimPlugin {
+     pname = "telescope.nvim";
+     version = "2023-06-08";
+     src = fetchFromGitHub {
+diff --git a/pkgs/applications/editors/vim/plugins/get-plugins.nix b/pkgs/applications/editors/vim/plugins/get-plugins.nix
+index 0aaec333c2d7..f81b9fc3464e 100644
+--- a/pkgs/applications/editors/vim/plugins/get-plugins.nix
++++ b/pkgs/applications/editors/vim/plugins/get-plugins.nix
+@@ -1,10 +1,10 @@
+ with import <localpkgs> {};
+ let
+   inherit (vimUtils.override {inherit vim;}) buildVimPluginFrom2Nix;
+-  inherit (neovimUtils) buildNeovimPluginFrom2Nix;
++  inherit (neovimUtils) buildNeovimPlugin;
+ 
+   generated = callPackage <localpkgs/pkgs/applications/editors/vim/plugins/generated.nix> {
+-    inherit buildNeovimPluginFrom2Nix buildVimPluginFrom2Nix;
++    inherit buildNeovimPlugin buildVimPluginFrom2Nix;
+   } {} {};
+   hasChecksum = value:
+     lib.isAttrs value && lib.hasAttrByPath ["src" "outputHash"] value;
+diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+index 09606634f9e5..b77032849b39 100755
+--- a/pkgs/applications/editors/vim/plugins/update.py
++++ b/pkgs/applications/editors/vim/plugins/update.py
+@@ -74,7 +74,7 @@ class VimEditor(pluginupdate.Editor):
+         with open(outfile, "w+") as f:
+             f.write(HEADER)
+             f.write(textwrap.dedent("""
+-                { lib, buildVimPluginFrom2Nix, buildNeovimPluginFrom2Nix, fetchFromGitHub, fetchgit }:
++                { lib, buildVimPluginFrom2Nix, buildNeovimPlugin, fetchFromGitHub, fetchgit }:
+ 
+                 final: prev:
+                 {
+@@ -103,7 +103,7 @@ class VimEditor(pluginupdate.Editor):
+   }};
+ 
+ """.format(
+-        buildFn="buildNeovimPluginFrom2Nix" if isNeovim else "buildVimPluginFrom2Nix", plugin=plugin, src_nix=src_nix, repo=repo)
++        buildFn="buildNeovimPlugin" if isNeovim else "buildVimPluginFrom2Nix", plugin=plugin, src_nix=src_nix, repo=repo)
+         log.debug(content)
+         return content
+ 
