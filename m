@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] donkey: init at 1.2.0
-Date: Fri, 02 Jun 2023 17:42:15 +0000
-Message-ID: <210036.merged.1685727735@nixpkgs.nixlore.dev>
-In-Reply-To: <210036@nixpkgs.nixlore.dev>
-References: <210036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_rssh: init at unstable-2023-01-09
+Date: Sun, 11 Jun 2023 00:28:23 +0000
+Message-ID: <209962.c1585872959@nixpkgs.nixlore.dev>
+In-Reply-To: <209962@nixpkgs.nixlore.dev>
+References: <209962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210036
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209962#issuecomment-1585872959
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf3b1183bf97952303b60862ec5a1a34ccd9a72e.
+@SuperSandro2000 I think this is ready for re-review, minus the tests.
