@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rep-gtk: refactor
-Date: Sun, 11 Jun 2023 00:23:21 +0000
-Message-ID: <237132.patch.aa9b62582841@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sawfish: refactor
+Date: Sun, 11 Jun 2023 00:23:22 +0000
+Message-ID: <237132.patch.631b75f0ba66@nixpkgs.nixlore.dev>
 In-Reply-To: <237132@nixpkgs.nixlore.dev>
 References: <237132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237132/commits/aa9b625828416bb4e285556fe1b6e79b27d4941a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237132/commits/631b75f0ba66076532666518727f82b5ef4ec68d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,85 @@ Content-Transfer-Encoding: 8bit
 
 Now with strictDeps and gtk-x11!
 
-(cherry picked from commit 6d9b33cd89cdbcd15c8fb3a93d4539a6135ba041)
+(cherry picked from commit ccbbcb98a12eeca5d9d2ff6057400b811ea5e5b8)
 ---
- .../development/libraries/rep-gtk/default.nix | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ .../window-managers/sawfish/default.nix       | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/rep-gtk/default.nix b/pkgs/development/libraries/rep-gtk/default.nix
-index 433da05d088f..4d8cfc0a7699 100644
---- a/pkgs/development/libraries/rep-gtk/default.nix
-+++ b/pkgs/development/libraries/rep-gtk/default.nix
-@@ -2,39 +2,43 @@
- , stdenv
- , fetchurl
+diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
+index 51f3b0012a40..fc518fa81f28 100644
+--- a/pkgs/applications/window-managers/sawfish/default.nix
++++ b/pkgs/applications/window-managers/sawfish/default.nix
+@@ -4,7 +4,7 @@
  , autoreconfHook
+ , gdk-pixbuf-xlib
+ , gettext
 -, gtk2
 +, gtk2-x11
- , librep
- , pkg-config
+ , libICE
+ , libSM
+ , libxcrypt
+@@ -20,13 +20,13 @@
+ , which
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "rep-gtk";
-   version = "0.90.8.3";
+   pname = "sawfish";
+   version = "1.13.0";
  
    src = fetchurl {
--    url = "https://download.tuxfamily.org/librep/${pname}/${pname}_${version}.tar.xz";
--    sha256 = "0hgkkywm8zczir3lqr727bn7ybgg71x9cwj1av8fykkr8pdpard9";
-+    url = "https://download.tuxfamily.org/librep/rep-gtk/rep-gtk_${finalAttrs.version}.tar.xz";
-+    hash = "sha256-qWV120V5Tu/QVkFylno47y1/7DriZExHjp99VLmf80E=";
+-    url = "https://download.tuxfamily.org/sawfish/${pname}_${version}.tar.xz";
+-    sha256 = "sha256-gWs8W/pMtQjbH8FEifzNAj3siZzxPd6xm8PmXXhyr10=";
++    url = "https://download.tuxfamily.org/sawfish/sawfish_${finalAttrs.version}.tar.xz";
++    hash = "sha256-gWs8W/pMtQjbH8FEifzNAj3siZzxPd6xm8PmXXhyr10=";
    };
  
    nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-+    librep
+@@ -38,9 +38,10 @@ stdenv.mkDerivation rec {
+     texinfo
+     which
    ];
 +
    buildInputs = [
+     gdk-pixbuf-xlib
 -    gtk2
 +    gtk2-x11
-     librep
-   ];
+     libICE
+     libSM
+     libxcrypt
+@@ -60,18 +61,18 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
  
-+  strictDeps = true;
-+
-   patchPhase = ''
-     sed -e 's|installdir=$(repexecdir)|installdir=$(libdir)/rep|g' -i Makefile.in
+   postInstall = ''
+-    for i in $out/lib/sawfish/sawfish-menu \
++    for file in $out/lib/sawfish/sawfish-menu \
+              $out/bin/sawfish-about \
+              $out/bin/sawfish-client \
+              $out/bin/sawfish-config \
+              $out/bin/sawfish; do
+-      wrapProgram $i \
++      wrapProgram $file \
+         --prefix REP_DL_LOAD_PATH : "$out/lib/rep" \
+         --set REP_LOAD_PATH "$out/share/sawfish/lisp"
+     done
    '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "http://sawfish.tuxfamily.org";
-     description = "GTK bindings for librep";
+     homepage = "http://sawfish.tuxfamily.org/";
+     description = "An extensible, Lisp-based window manager";
+     longDescription = ''
+@@ -81,8 +82,8 @@ stdenv.mkDerivation rec {
+       possible. All high-level WM functions are implemented in Lisp for future
+       extensibility or redefinition.
+     '';
 -    license = licenses.gpl2Plus;
--    maintainers = [ maintainers.AndersonTorres ];
+-    maintainers = with maintainers; [ AndersonTorres ];
 -    platforms = platforms.unix;
 +    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.AndersonTorres ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    platforms = lib.platforms.unix;
    };
 -}
 +})
- # TODO: investigate fetchFromGithub
