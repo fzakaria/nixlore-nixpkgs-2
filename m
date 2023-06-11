@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.10.1 -> 1.10.2
-Date: Sun, 11 Jun 2023 02:24:55 +0000
-Message-ID: <237135.merged.1686450295@nixpkgs.nixlore.dev>
-In-Reply-To: <237135@nixpkgs.nixlore.dev>
-References: <237135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weaviate-client: 3.18.0 -> 3.19.2
+Date: Sun, 11 Jun 2023 02:25:43 +0000
+Message-ID: <237084.merged.1686450343@nixpkgs.nixlore.dev>
+In-Reply-To: <237084@nixpkgs.nixlore.dev>
+References: <237084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237135
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237084
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a025b4346f5a3d3702dc3a8e59c0e7bc20c4874c.
+Merged into master as 22800c2c65da399e9ffa41a0a0954f7b54b47feb.
