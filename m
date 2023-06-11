@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] master_me: init at 1.2.0
-Date: Sun, 11 Jun 2023 09:46:35 +0000
-Message-ID: <226373.r1473649208@nixpkgs.nixlore.dev>
-In-Reply-To: <226373@nixpkgs.nixlore.dev>
-References: <226373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codon: 0.15.5 -> 0.16.1
+Date: Sun, 11 Jun 2023 18:10:22 +0000
+Message-ID: <226125.c1586270296@nixpkgs.nixlore.dev>
+In-Reply-To: <226125@nixpkgs.nixlore.dev>
+References: <226125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373#pullrequestreview-1473649208
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226125#issuecomment-1586270296
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2322
