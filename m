@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell crashes on login
-Date: Sat, 10 Jun 2023 19:03:54 +0000
-Message-ID: <234265.c1585774056@nixpkgs.nixlore.dev>
-In-Reply-To: <234265@nixpkgs.nixlore.dev>
-References: <234265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 11.3.0 -> 11.4.0
+Date: Sun, 11 Jun 2023 07:16:01 +0000
+Message-ID: <234477.merged.1686467761@nixpkgs.nixlore.dev>
+In-Reply-To: <234477@nixpkgs.nixlore.dev>
+References: <234477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234265#issuecomment-1585774056
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234477
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->So waiting at the login prompt for a while also seems to workaround the problem.
-
-I have the same issue, for over a year. I think I can make Gnome crash indefinitely by typing my password quickly all the time -- it seems to require a few seconds between showing the password input field and me pressing enter.
-
-I wonder if this is related to https://github.com/NixOS/nixpkgs/issues/103746. That issue can also be worked around with a [5s sleep](https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-868771490).
+Merged into staging as 2ec150fcb0478fd9f3b7106c283828edc016e1fe.
