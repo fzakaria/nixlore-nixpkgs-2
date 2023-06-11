@@ -1,36 +1,73 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/top-level: change extraDependencies from package to pathInStore
-Date: Sun, 11 Jun 2023 22:53:16 +0000
-Message-ID: <237259.patch.0179d9f7e608@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib/tests/modules.sh: Test types.pathInStore
+Date: Sun, 11 Jun 2023 22:53:17 +0000
+Message-ID: <237259.patch.18111335ed4e@nixpkgs.nixlore.dev>
 In-Reply-To: <237259@nixpkgs.nixlore.dev>
 References: <237259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259/commits/0179d9f7e608b6e54fd1399689b335db360fc9e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259/commits/18111335ed4e9bd80243987b30d8c7705a95c8e1
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows adding subdirectory flake inputs that aren't top-level store paths.
+Add missing test cases. I think the .links case should be rejected
+even though it's technically a path in the store.
 ---
- nixos/modules/system/activation/top-level.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/tests/modules.sh        | 10 ++++++++++
+ lib/tests/modules/types.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 lib/tests/modules/types.nix
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index c4427149d9c9..68eb0469d8ea 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -260,10 +260,10 @@ in
-     };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index a60228198fd7..c81febb4156f 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -63,6 +63,16 @@ checkConfigOutput '^"one two"$' config.result ./shorthand-meta.nix
  
-     system.extraDependencies = mkOption {
--      type = types.listOf types.package;
-+      type = types.listOf types.pathInStore;
-       default = [];
-       description = lib.mdDoc ''
--        A list of packages that should be included in the system
-+        A list of paths that should be included in the system
-         closure but generally not visible to users.
+ checkConfigOutput '^true$' config.result ./test-mergeAttrDefinitionsWithPrio.nix
  
-         This option has also been used for build-time checks, but the
++# types.pathInStore
++checkConfigOutput '".*/store/5lz9p8xhf89kb1c1kk6jxrzskaiygnlh-bash-5.2-p15.drv"' config.pathInStore.ok1 ./types.nix
++checkConfigOutput '".*/store/xfb3ykw9r5hpayd05sr0cizwadzq1d8q-bash-5.2-p15"' config.pathInStore.ok2 ./types.nix
++checkConfigOutput '".*/store/xfb3ykw9r5hpayd05sr0cizwadzq1d8q-bash-5.2-p15/bin/bash"' config.pathInStore.ok3 ./types.nix
++checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ""' config.pathInStore.bad1 ./types.nix
++checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ".*/store"' config.pathInStore.bad2 ./types.nix
++checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ".*/store/"' config.pathInStore.bad3 ./types.nix
++checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: ".*/store/.links"' config.pathInStore.bad4 ./types.nix
++checkConfigError 'A definition for option .* is not of type .path in the Nix store.. Definition values:\n\s*- In .*: "/foo/bar"' config.pathInStore.bad5 ./types.nix
++
+ # Check boolean option.
+ checkConfigOutput '^false$' config.enable ./declare-enable.nix
+ checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
+diff --git a/lib/tests/modules/types.nix b/lib/tests/modules/types.nix
+new file mode 100644
+index 000000000000..576db6b5b9ef
+--- /dev/null
++++ b/lib/tests/modules/types.nix
+@@ -0,0 +1,24 @@
++{ lib, ... }:
++let
++  inherit (builtins)
++    storeDir;
++  inherit (lib)
++    types
++    mkOption
++    ;
++in
++{
++  options = {
++    pathInStore = mkOption { type = types.lazyAttrsOf types.pathInStore; };
++  };
++  config = {
++    pathInStore.ok1 = "${storeDir}/5lz9p8xhf89kb1c1kk6jxrzskaiygnlh-bash-5.2-p15.drv";
++    pathInStore.ok2 = "${storeDir}/xfb3ykw9r5hpayd05sr0cizwadzq1d8q-bash-5.2-p15";
++    pathInStore.ok3 = "${storeDir}/xfb3ykw9r5hpayd05sr0cizwadzq1d8q-bash-5.2-p15/bin/bash";
++    pathInStore.bad1 = "";
++    pathInStore.bad2 = "${storeDir}";
++    pathInStore.bad3 = "${storeDir}/";
++    pathInStore.bad4 = "${storeDir}/.links"; # technically true, but not reasonable
++    pathInStore.bad5 = "/foo/bar";
++  };
++}
