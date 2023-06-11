@@ -1,39 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libopus: fix build on aarch64-linux
-Date: Sun, 11 Jun 2023 15:42:56 +0000
-Message-ID: <237208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopus: fix build on aarch64-linux
+Date: Sun, 11 Jun 2023 15:42:57 +0000
+Message-ID: <237208.patch.2da8e0eafce6@nixpkgs.nixlore.dev>
+In-Reply-To: <237208@nixpkgs.nixlore.dev>
+References: <237208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237208/commits/2da8e0eafce6a41f46bc9e1dcfb8dd27ba8e2438
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Followup of https://github.com/NixOS/nixpkgs/pull/237177
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237208
-base-commit: b7d4899ad57e3cb0426796d49169e0437ea009d6
+ pkgs/development/libraries/libopus/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
+index 098b0b6ea848..75d8cdc6ff25 100644
+--- a/pkgs/development/libraries/libopus/default.nix
++++ b/pkgs/development/libraries/libopus/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchpatch
+ , fetchurl
+ , meson
+ , python3
+@@ -17,6 +18,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ybMrQlO+WuY9H/Fu6ga5S18PKVG3oCrO71jjo85JxR8=";
+   };
+ 
++  patches = [
++    # Fix meson build for arm64. Remove with next release
++    # https://gitlab.xiph.org/xiph/opus/-/merge_requests/59
++    (fetchpatch {
++      url = "https://gitlab.xiph.org/xiph/opus/-/commit/20c032d27c59d65b19b8ffbb2608e5282fe817eb.patch";
++      hash = "sha256-2pX+0ay5PTyHL2plameBX2L1Q4aTx7V7RGiTdhNIuE4=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs meson/
+   '';
