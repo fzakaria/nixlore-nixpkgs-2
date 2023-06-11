@@ -1,23 +1,31 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 4.10.1 -> 4.14.2
-Date: Sun, 11 Jun 2023 20:59:31 +0000
-Message-ID: <237039.rc1225924302@nixpkgs.nixlore.dev>
-In-Reply-To: <237039.rc1225923344@nixpkgs.nixlore.dev>
-References: <237039@nixpkgs.nixlore.dev> <237039.rc1225923344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: init at 1.22.0
+Date: Sun, 11 Jun 2023 21:01:01 +0000
+Message-ID: <236839.rc1225924512@nixpkgs.nixlore.dev>
+In-Reply-To: <236839.patch.81b627fc5b71@nixpkgs.nixlore.dev>
+References: <236839@nixpkgs.nixlore.dev> <236839.patch.81b627fc5b71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237039#discussion_r1225924302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236839#discussion_r1225924512
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2222,6 +2222,13 @@
->      githubId = 68566724;
->      name = "bootstrap-prime";
->    };
-> +  boozedog = {
-> +    name = "David A. Buser (boozedog)";
+> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "deck";
+> +  version = "1.22.0";
+> +  sha = "7447a09";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Kong";
+> +    repo = pname;
 
-Could you also please sort the attributes alphabetically?
+Overriding `pname` will break `src`.
+
+```suggestion
+    repo = "deck";
+```
