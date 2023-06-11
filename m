@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ain: init at 1.3.0
-Date: Sun, 11 Jun 2023 13:39:03 +0000
-Message-ID: <237139.c1586169952@nixpkgs.nixlore.dev>
-In-Reply-To: <237139@nixpkgs.nixlore.dev>
-References: <237139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 7.6.4 -> 7.6.5
+Date: Sun, 11 Jun 2023 13:40:10 +0000
+Message-ID: <237196.c1586170527@nixpkgs.nixlore.dev>
+In-Reply-To: <237196@nixpkgs.nixlore.dev>
+References: <237196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237139#issuecomment-1586169952
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237196#issuecomment-1586170527
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would leave this choice to the users, since there is no good way to represent this dependency
+Might as well pull in #227728 while at it.
