@@ -1,41 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_056/100]_gtk3:_3.24.37_=E2=86=92_3.24.38?=
-Date: Sun, 11 Jun 2023 18:59:41 +0000
-Message-ID: <237233.patch.eb9d4dbe5c35@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] maturin: 1.0.0 -> 1.0.1
+Date: Sun, 11 Jun 2023 18:59:42 +0000
+Message-ID: <237233.patch.eacc4e2d2433@nixpkgs.nixlore.dev>
 In-Reply-To: <237233@nixpkgs.nixlore.dev>
 References: <237233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/eb9d4dbe5c35febbe1e2c1118acfb7c279d58900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237233/commits/eacc4e2d243385517aca8fe8924a913c0ebf94c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.37...3.24.38
 ---
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/maturin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 33e4c4464102..a527faf5a8be 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -63,7 +63,7 @@ in
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index ea639874edd2..27691c748a9a 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -11,16 +11,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
--  version = "3.24.37";
-+  version = "3.24.38";
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
-@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version;
-   in fetchurl {
-     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "sha256-Z0XwtMBTeUFR/Q8OJHSwd8zP9fg+ndG/PTn+n+X7f1c=";
-+    sha256 = "sha256-zhHezwGLJb3YUFVEpPhyQoVOyIvgVNmt5fOiBETdjuc=";
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-Y/eqkA23gzoCmsFeYqZsK52e6s8ElIdKavL4ay9Q0Zs=";
++    hash = "sha256-iVN6LpikU+TP4P9ZJUVQR/ZNkRHjYLgdDA0aQeWMZfA=";
    };
  
-   patches = [
+-  cargoHash = "sha256-fr7HuMfuErYyPhAdwvj+HluW/K4mSHW/kKcdnWOW1i4=";
++  cargoHash = "sha256-iX4cbZ0PV0/o42f1QKNlAkwHEif2fu+RvhdzH7tWOZE=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
+ 
