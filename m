@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] funzzy: 0.6.1 -> 1.0.0
-Date: Sun, 11 Jun 2023 14:12:47 +0000
-Message-ID: <236840.merged.1686492767@nixpkgs.nixlore.dev>
-In-Reply-To: <236840@nixpkgs.nixlore.dev>
-References: <236840@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mutter,_gnome-shell:_44.1_=E2=86=92_44.2?=
+Date: Sun, 11 Jun 2023 14:50:50 +0000
+Message-ID: <237042.r1473726393@nixpkgs.nixlore.dev>
+In-Reply-To: <237042@nixpkgs.nixlore.dev>
+References: <237042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236840
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237042#pullrequestreview-1473726393
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df1ce976ca79936482f2fa64ffc6e9984f195398.
+Approved.
+
+Changes look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
