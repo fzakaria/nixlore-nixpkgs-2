@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codon: 0.15.5 -> 0.16.1
-Date: Sun, 11 Jun 2023 18:10:22 +0000
-Message-ID: <226125.c1586270296@nixpkgs.nixlore.dev>
-In-Reply-To: <226125@nixpkgs.nixlore.dev>
-References: <226125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs-appliance: 1.40.1 -> 1.46.0
+Date: Sun, 11 Jun 2023 19:54:25 +0000
+Message-ID: <226509.c1586318348@nixpkgs.nixlore.dev>
+In-Reply-To: <226509@nixpkgs.nixlore.dev>
+References: <226509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226125#issuecomment-1586270296
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226509#issuecomment-1586318348
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2322
+OK that's a good reason it shouldn't be useable on `aarch64-linux`. I think the system I upgraded has it installed, but not used, so not installing it seems like the better option. Thanks!
