@@ -1,15 +1,30 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MACS2: 2.2.7.1 -> 2.2.8
-Date: Sun, 11 Jun 2023 23:36:53 +0000
-Message-ID: <236858.r1473861572@nixpkgs.nixlore.dev>
-In-Reply-To: <236858@nixpkgs.nixlore.dev>
-References: <236858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-credential-manager: init at 2.1.2
+Date: Sun, 11 Jun 2023 23:37:29 +0000
+Message-ID: <236850.rc1225958197@nixpkgs.nixlore.dev>
+In-Reply-To: <236850.patch.fe8e9b8926f1@nixpkgs.nixlore.dev>
+References: <236850@nixpkgs.nixlore.dev> <236850.patch.fe8e9b8926f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236858#pullrequestreview-1473861572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236850#discussion_r1225958197
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  version = "2.1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "git-ecosystem";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-PeQ9atSCgSvduAcqY2CnNJH3ucvoInduA5i8dPUJiHo=";
+> +  };
+
+```suggestion
+  };
+
+```
