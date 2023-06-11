@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcc: 0.117.4 -> 0.118.0
-Date: Sun, 11 Jun 2023 10:26:59 +0000
-Message-ID: <237169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcc: 0.117.4 -> 0.118.0
+Date: Sun, 11 Jun 2023 10:27:00 +0000
+Message-ID: <237169.patch.9c1e60ba7d45@nixpkgs.nixlore.dev>
+In-Reply-To: <237169@nixpkgs.nixlore.dev>
+References: <237169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237169/commits/9c1e60ba7d4596f5716c6731d801a3c5d16a58ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/evcc-io/evcc/releases/tag/0.118.0
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use a more approriate charger state.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237169
-base-commit: f34631c8ce07a4d0619d31b7c219d2d2432527fe
+ nixos/tests/evcc.nix                          |  2 +-
+ pkgs/servers/home-automation/evcc/default.nix | 17 +++++++++++++----
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
+index b445735ede98..7ebdc6a6f5ab 100644
+--- a/nixos/tests/evcc.nix
++++ b/nixos/tests/evcc.nix
+@@ -46,7 +46,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+             type = "custom";
+             status = {
+               source = "script";
+-              cmd = "/bin/sh -c 'echo charger status F'";
++              cmd = "/bin/sh -c 'echo charger status A'";
+             };
+             enabled = {
+               source = "script";
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+index 7a8e9dd6a621..9b94f895d8e7 100644
+--- a/pkgs/servers/home-automation/evcc/default.nix
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -2,6 +2,7 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , fetchNpmDeps
++, fetchpatch
+ , cacert
+ , go
+ , git
+@@ -16,20 +17,28 @@
+ 
+ buildGoModule rec {
+   pname = "evcc";
+-  version = "0.117.4";
++  version = "0.118.0";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Qy2+E1//J6YKr/GAF0DItiyby78vCkfqg1pnvgBGSIQ=";
++    hash = "sha256-LQtFmN4IyDj/SRTik+ML3h1/tMwnTQ13dQHnghcDuUo=";
+   };
+ 
+-  vendorHash = "sha256-3EHdjRCzrty7BnaSG4TAf52jRl0AVS6baSl2XhYUH0A=";
++  patches = [
++    (fetchpatch {
++      # fix ISO15118 vehicle setup
++      url = "https://github.com/evcc-io/evcc/commit/cc22337b422e4ee541a2c75740c039f2d029bd9b.patch";
++      hash = "sha256-Q+5Klpdv1cWVg716lbKl1JLwkr4LiLPRUoZHemFUQZc=";
++    })
++  ];
++
++  vendorHash = "sha256-1YTVFn/DngzSQwYxGHCAaJl4ZnVj4au32YcpNo1m4w8=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-GmNyjXt5eskf59e9dt1OLB4gayBFbk/pG+7dJ5qoO+Q=";
++    hash = "sha256-QRjOmanO+phyqgZb/cAyU0dFKI6T6o84MuObANZoYNE=";
+   };
+ 
+   nativeBuildInputs = [
