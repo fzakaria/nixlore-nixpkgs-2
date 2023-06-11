@@ -1,15 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 4.10.1 -> 4.14.2
-Date: Sun, 11 Jun 2023 20:56:15 +0000
-Message-ID: <237039.r1473820752@nixpkgs.nixlore.dev>
-In-Reply-To: <237039@nixpkgs.nixlore.dev>
-References: <237039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: remove obsolete ipv6 option
+Date: Sun, 11 Jun 2023 20:57:51 +0000
+Message-ID: <237003.r1473821415@nixpkgs.nixlore.dev>
+In-Reply-To: <237003@nixpkgs.nixlore.dev>
+References: <237003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237039#pullrequestreview-1473820752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237003#pullrequestreview-1473821415
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+:100:
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
