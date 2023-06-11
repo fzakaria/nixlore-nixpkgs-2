@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk: bootstrap headless variant with headless openjdk
-Date: Tue, 16 May 2023 16:12:58 +0000
-Message-ID: <213812.c1549971546@nixpkgs.nixlore.dev>
-In-Reply-To: <213812@nixpkgs.nixlore.dev>
-References: <213812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frescobaldi: 3.1.3 -> 3.2
+Date: Sun, 11 Jun 2023 15:07:28 +0000
+Message-ID: <214013.c1586199634@nixpkgs.nixlore.dev>
+In-Reply-To: <214013@nixpkgs.nixlore.dev>
+References: <214013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213812#issuecomment-1549971546
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214013#issuecomment-1586199634
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/232259
+@SuperSandro2000 could we try automatically backporting to 22.11 via issue label? 22.11 is deprecated by now but Frescobaldi 3.1.3 is just broken there, might be worth an easy try.
