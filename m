@@ -1,42 +1,75 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jruby: 9.3.9.0 -> 9.4.3.0
-Date: Sun, 11 Jun 2023 12:07:25 +0000
-Message-ID: <237187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jruby: 9.3.9.0 -> 9.4.3.0
+Date: Sun, 11 Jun 2023 12:07:26 +0000
+Message-ID: <237187.patch.06611403c5aa@nixpkgs.nixlore.dev>
+In-Reply-To: <237187@nixpkgs.nixlore.dev>
+References: <237187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237187/commits/06611403c5aad7424ebe161bd9a6661020c9468d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
->JRuby 9.4.x targets Ruby 3.1 compatibility.
+JRuby 9.4.x targets Ruby 3.1 compatibility.
 
 https://github.com/jruby/jruby/releases/tag/9.4.3.0
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237187
-base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
+ .../interpreters/jruby/default.nix            | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+index e421f40824c0..a36b474e9f0d 100644
+--- a/pkgs/development/interpreters/jruby/default.nix
++++ b/pkgs/development/interpreters/jruby/default.nix
+@@ -1,27 +1,28 @@
+-{ lib, stdenv, callPackage, fetchurl, makeWrapper, jre }:
++{ lib, stdenv, callPackage, fetchurl, makeBinaryWrapper, jre }:
+ 
+ let
+ # The version number here is whatever is reported by the RUBY_VERSION string
+-rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "5" "7" "";
++rubyVersion = callPackage ../ruby/ruby-version.nix {} "3" "1" "4" "";
+ jruby = stdenv.mkDerivation rec {
+   pname = "jruby";
+ 
+-  version = "9.3.9.0";
++  version = "9.4.3.0";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
+-    sha256 = "sha256-JR5t2NHS+CkiyMd414V+G++C/lyiz3e8CTVkIdCwWrg=";
++    hash = "sha256-sJfgjFZp6KGIKI4RORHRK0rSvWeiwgnW36hEXWOk2Mk=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+   installPhase = ''
+-     mkdir -pv $out/docs
++     mkdir -pv $out/share/jruby/docs
+      mv * $out
+      rm $out/bin/*.{bat,dll,exe,sh}
+-     mv $out/COPYING $out/LICENSE* $out/docs
++     mv $out/samples $out/share/jruby/
++     mv $out/BSDL $out/COPYING $out/LEGAL $out/LICENSE* $out/share/jruby/docs/
+ 
+-     for i in $out/bin/jruby{,.bash}; do
++     for i in $out/bin/jruby; do
+        wrapProgram $i \
+          --set JAVA_HOME ${jre.home}
+      done
+@@ -52,9 +53,10 @@ jruby = stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Ruby interpreter written in Java";
+-    homepage = "http://jruby.org/";
++    homepage = "https://www.jruby.org/";
++    changelog = "https://github.com/jruby/jruby/releases/tag/${version}";
+     license = with licenses; [ cpl10 gpl2 lgpl21 ];
+-    platforms = platforms.unix;
++    platforms = jre.meta.platforms;
+     maintainers = [ maintainers.fzakaria ];
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+   };
