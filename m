@@ -1,40 +1,57 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipboard-jh: 0.7.1 -> 0.8.0
-Date: Sun, 11 Jun 2023 23:22:09 +0000
-Message-ID: <237264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipboard-jh: 0.7.1 -> 0.8.0
+Date: Sun, 11 Jun 2023 23:22:10 +0000
+Message-ID: <237264.patch.81c64e5ab813@nixpkgs.nixlore.dev>
+In-Reply-To: <237264@nixpkgs.nixlore.dev>
+References: <237264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237264/commits/81c64e5ab81343b0d704ba8e371681bfd31105df
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-just a simple update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237264
-base-commit: b6dbd73a77ba76f2d14ac3b7e319c3dae1132a7b
+ pkgs/tools/misc/clipboard-jh/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/clipboard-jh/default.nix b/pkgs/tools/misc/clipboard-jh/default.nix
+index c8cc8036e49a..e95535056b81 100644
+--- a/pkgs/tools/misc/clipboard-jh/default.nix
++++ b/pkgs/tools/misc/clipboard-jh/default.nix
+@@ -4,22 +4,22 @@
+ , cmake
+ , libffi
+ , pkg-config
+-, patchelf
+ , wayland-protocols
+ , wayland
+ , xorg
+ , darwin
++, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clipboard-jh";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Slackadays";
+     repo = "clipboard";
+     rev = version;
+-    hash = "sha256-RLb7R4BXnP7J5gX8hsE9yi6N3kezsutP1HqkmjR3yRs=";
++    hash = "sha256-1HWWrBI96znHctoMhQyO46Jmbg1jXPcvkDdwiWwp4KE=";
+   };
+ 
+   postPatch = ''
+@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
+     patchelf $out/bin/cb --add-rpath $out/lib
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Cut, copy, and paste anything, anywhere, all from the terminal";
+     homepage = "https://github.com/Slackadays/clipboard";
