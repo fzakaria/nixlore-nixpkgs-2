@@ -1,34 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.os-prober: fix filesystem for Debian
-Date: Sun, 11 Jun 2023 19:18:34 +0000
-Message-ID: <237235.patch.ee0c8cd15cd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.os-prober: add missing kbd extra dep
+Date: Sun, 11 Jun 2023 19:18:35 +0000
+Message-ID: <237235.patch.d48e365ff604@nixpkgs.nixlore.dev>
 In-Reply-To: <237235@nixpkgs.nixlore.dev>
 References: <237235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237235/commits/ee0c8cd15cd4ef5c3cf2292dc7c760de5e709eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237235/commits/d48e365ff604796ecfd970bc6bc3a7546d8b0a12
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian's e2fsprogs does not understand the metadata_csum_seed ext4
-feature, which our e2fsprogs enables by default, so we have to disable
-it.
 ---
- nixos/tests/os-prober.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/os-prober.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
-index 8f3e2494047c..0f7b723d5b3b 100644
+index 0f7b723d5b3b..22e720824c80 100644
 --- a/nixos/tests/os-prober.nix
 +++ b/nixos/tests/os-prober.nix
-@@ -8,7 +8,7 @@ let
-       ${parted}/bin/parted --script /dev/vda mklabel msdos
-       ${parted}/sbin/parted --script /dev/vda -- mkpart primary ext2 1M -1s
-       mkdir /mnt
--      ${e2fsprogs}/bin/mkfs.ext4 /dev/vda1
-+      ${e2fsprogs}/bin/mkfs.ext4 -O '^metadata_csum_seed' /dev/vda1
-       ${util-linux}/bin/mount -t ext4 /dev/vda1 /mnt
- 
-       if test -e /mnt/.debug; then
+@@ -83,6 +83,8 @@ in {
+           docbook5
+           docbook_xsl_ns
+           grub2
++          kbd
++          kbd.dev
+           kmod.dev
+           libarchive
+           libarchive.dev
