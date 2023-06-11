@@ -1,22 +1,15 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: add alderlake support
-Date: Sun, 11 Jun 2023 12:26:54 +0000
-Message-ID: <237167.rc1225799419@nixpkgs.nixlore.dev>
-In-Reply-To: <237167.patch.a41e973062dd@nixpkgs.nixlore.dev>
-References: <237167@nixpkgs.nixlore.dev> <237167.patch.a41e973062dd@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 12:27:07 +0000
+Message-ID: <237167.r1473689335@nixpkgs.nixlore.dev>
+In-Reply-To: <237167@nixpkgs.nixlore.dev>
+References: <237167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237167#discussion_r1225799419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237167#pullrequestreview-1473689335
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-> @@ -55,6 +56,7 @@ rec {
->      cascadelake    = [ "skylake-avx512" ] ++ inferiors.cannonlake;
->      cooperlake     = [ "cascadelake"    ] ++ inferiors.cascadelake;
->      tigerlake      = [ "icelake-server" ] ++ inferiors.icelake-server;
-> +    alderlake      = [ "syklake"        ] ++ inferiors.tigerlake;
-
-skylake?
+Changes requested.
