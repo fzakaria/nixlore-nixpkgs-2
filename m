@@ -1,68 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] winePackages.{unstable,staging}: 8.5 -> 8.10
-Date: Sun, 11 Jun 2023 15:29:48 +0000
-Message-ID: <237206.patch.7c37217a76ff@nixpkgs.nixlore.dev>
-In-Reply-To: <237206@nixpkgs.nixlore.dev>
-References: <237206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: actually build and install the shared libraries version
+Date: Sun, 11 Jun 2023 15:30:11 +0000
+Message-ID: <237199.rc1225846367@nixpkgs.nixlore.dev>
+In-Reply-To: <237199.rc1225841545@nixpkgs.nixlore.dev>
+References: <237199@nixpkgs.nixlore.dev> <237199.rc1225841545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237206/commits/7c37217a76ffc97c7dc5535d919f22dcc71f0d9b
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237199#discussion_r1225846367
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -64,11 +64,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  # Use shared libraries to decrease size
+> -  buildFlags = [ "shared" ];
+> -
+>    makeFlags = [
+>      "prefix=$(out)"
+> +    "shared=yes"
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 78bc98cb20f5..e35428a5a0d8 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -69,28 +69,28 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "8.5";
-+    version = "8.10";
-     url = "https://dl.winehq.org/wine/source/8.x/wine-${version}.tar.xz";
--    hash = "sha256-wJdmQBswu0JeEy4RSyba+kJ2SX5AzL4V+3fnUfsJvhc=";
-+    hash = "sha256-xPNt1zwXbO+OcBbKQTnudvW0mKSv1+21F+FMDVOUc28=";
-     inherit (stable) patches;
- 
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
--      version = "2.47.3";
-+      version = "2.47.4";
-       url = "https://dl.winehq.org/wine/wine-gecko/${version}/wine-gecko-${version}-x86.msi";
--      hash = "sha256-5bmwbTzjVWRqjS5y4ETjfh4MjRhGTrGYWtzRh6f0jgE=";
-+      hash = "sha256-Js7MR3BrCRkI9/gUvdsHTGG+uAYzGOnvxaf3iYV3k9Y=";
-     };
-     gecko64 = fetchurl rec {
--      version = "2.47.3";
-+      version = "2.47.4";
-       url = "https://dl.winehq.org/wine/wine-gecko/${version}/wine-gecko-${version}-x86_64.msi";
--      hash = "sha256-pT7pVDkrbR/j1oVF9uTiqXr7yNyLA6i0QzSVRc4TlnU=";
-+      hash = "sha256-5ZC32YijLWqkzx2Ko6o9M3Zv3Uz0yJwtzCCV7LKNBm8=";
-     };
- 
-     ## see http://wiki.winehq.org/Mono
-     mono = fetchurl rec {
--      version = "7.4.0";
-+      version = "8.0.0";
-       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
--      hash = "sha256-ZBP/Mo679+x2icZI/rNUbYEC3thlB50fvwMxsUs6sOw=";
-+      hash = "sha256-dbP0XcodyJhX/p6TLaeHEPZMxtSe8asMcjoXcIW0cRs=";
-     };
- 
-     updateScript = writeShellScript "update-wine-unstable" ''
-@@ -117,7 +117,7 @@ in rec {
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    hash = "sha256-vHV7x2U9B4P0E4tcQuMXHSS4NqN7rlnhC6v/t+0Qlh0=";
-+    hash = "sha256-4EHzverfPu4PoRvbeH/iaGqNoXk6XgneDpKOuMf9P1g=";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+I also can't test such a change because some of the dependencies for mupdf don't build with isStatic:
+
+```
+error: builder for '/nix/store/rb33rri1q5wchsm883n60hzdi8qcpf7l-libglvnd-static-x86_64-unknown-linux-musl-1.6.0.drv' failed with exit code 2;
+       last 10 log lines:
+       > libtool:   error: cannot build a shared library See the libtool documentation for more information. Fatal configuration error.
+       > make[4]: *** [Makefile:524: libGLdispatch.la] Error 1
+       > make[4]: Leaving directory '/build/source/src/GLdispatch'
+       > make[3]: *** [Makefile:581: all-recursive] Error 1
+       > make[3]: Leaving directory '/build/source/src/GLdispatch'
+       > make[2]: *** [Makefile:404: all-recursive] Error 1
+       > make[2]: Leaving directory '/build/source/src'
+       > make[1]: *** [Makefile:498: all-recursive] Error 1
+       > make[1]: Leaving directory '/build/source'
+       > make: *** [Makefile:407: all] Error 2
+       For full logs, run 'nix log /nix/store/rb33rri1q5wchsm883n60hzdi8qcpf7l-libglvnd-static-x86_64-unknown-linux-musl-1.6.0.drv'.
+error: 1 dependencies of derivation '/nix/store/0yzphraa96lh01987bhhjmckfk5vmfzq-libGL-static-x86_64-unknown-linux-musl-1.6.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fbwvwpbd6r68hwm2njfjy11z3a5znskj-cairo-static-x86_64-unknown-linux-musl-1.16.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/nvjl1nm9h3lp5a8vijkc191xbiry2q1a-freeglut-mupdf-static-x86_64-unknown-linux-musl-3.0.0-r13ae6aa2c2f9a7b4266fc2e6116c876237f40477.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/z01x171kzrfcg330djz8ch33m307bf7n-mupdf-static-x86_64-unknown-linux-musl-1.22.1.drv' failed to build
+```
