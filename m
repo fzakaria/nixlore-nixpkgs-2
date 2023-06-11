@@ -1,17 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: Fix generated hostPlatform.system
-Date: Sun, 11 Jun 2023 18:14:58 +0000
-Message-ID: <237218.r1473780909@nixpkgs.nixlore.dev>
-In-Reply-To: <237218@nixpkgs.nixlore.dev>
-References: <237218@nixpkgs.nixlore.dev>
+Subject: Re: gpt2tc wrong cpu flags
+Date: Sun, 11 Jun 2023 18:17:27 +0000
+Message-ID: <237166.c1586272997@nixpkgs.nixlore.dev>
+In-Reply-To: <237166@nixpkgs.nixlore.dev>
+References: <237166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218#pullrequestreview-1473780909
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237166#issuecomment-1586272997
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+gpt2tc package currently uses compiled binaries from Fabrice Bellard; I could rewrite the package to compile from the open-source release of its code, but it still relies on a closed-source library called libnc that uses vector CPU extensions for tensor operations, so I don't know how much that would help.
 
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+I'm pretty sure you'd still need a compatible CPU.
