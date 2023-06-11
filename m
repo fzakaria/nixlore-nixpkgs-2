@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pam: support Kanidm
-Date: Sun, 11 Jun 2023 00:08:59 +0000
-Message-ID: <236757.rc1225651730@nixpkgs.nixlore.dev>
-In-Reply-To: <236757.rc1224374074@nixpkgs.nixlore.dev>
-References: <236757@nixpkgs.nixlore.dev> <236757.rc1224374074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Sawfish refactor
+Date: Sun, 11 Jun 2023 00:22:30 +0000
+Message-ID: <236955.merged.1686442950@nixpkgs.nixlore.dev>
+In-Reply-To: <236955@nixpkgs.nixlore.dev>
+References: <236955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236757#discussion_r1225651730
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236955
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -43,3 +43,5 @@
->  - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
-> 
->  - `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
-> +
-> +- `services.kanidm.enablePam` will now also configure PAM services to use Kanidm's PAM module.
-
-Means the release notes update makes no sense.
+Merged into master as 462bd73023981b7223d9770b3df2f4ac9dd5ab2a.
