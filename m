@@ -1,15 +1,17 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos/flakeAutoUpgrade: init
-Date: Sun, 11 Jun 2023 09:26:35 +0000
-Message-ID: <229085.c1586089179@nixpkgs.nixlore.dev>
-In-Reply-To: <229085@nixpkgs.nixlore.dev>
-References: <229085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.6.5 -> 0.6.6
+Date: Sun, 11 Jun 2023 18:10:24 +0000
+Message-ID: <229304.c1586270307@nixpkgs.nixlore.dev>
+In-Reply-To: <229304@nixpkgs.nixlore.dev>
+References: <229304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229085#issuecomment-1586089179
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229304#issuecomment-1586270307
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will squash the commits to one after I get an review
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2322
