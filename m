@@ -1,73 +1,72 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] librep: refactor
-Date: Sun, 11 Jun 2023 00:23:20 +0000
-Message-ID: <237132.patch.85037e3b75f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rep-gtk: refactor
+Date: Sun, 11 Jun 2023 00:23:21 +0000
+Message-ID: <237132.patch.aa9b62582841@nixpkgs.nixlore.dev>
 In-Reply-To: <237132@nixpkgs.nixlore.dev>
 References: <237132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237132/commits/85037e3b75f981f7125b89668913f64b8b91f729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237132/commits/aa9b625828416bb4e285556fe1b6e79b27d4941a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with strictDeps!
+Now with strictDeps and gtk-x11!
 
-(cherry picked from commit 4566343689b08811632e7d6d9dc50f551270779a)
+(cherry picked from commit 6d9b33cd89cdbcd15c8fb3a93d4539a6135ba041)
 ---
- pkgs/development/libraries/librep/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ .../development/libraries/rep-gtk/default.nix | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/librep/default.nix b/pkgs/development/libraries/librep/default.nix
-index e67d47d45026..84f610ce2474 100644
---- a/pkgs/development/libraries/librep/default.nix
-+++ b/pkgs/development/libraries/librep/default.nix
-@@ -10,13 +10,13 @@
- , texinfo
+diff --git a/pkgs/development/libraries/rep-gtk/default.nix b/pkgs/development/libraries/rep-gtk/default.nix
+index 433da05d088f..4d8cfc0a7699 100644
+--- a/pkgs/development/libraries/rep-gtk/default.nix
++++ b/pkgs/development/libraries/rep-gtk/default.nix
+@@ -2,39 +2,43 @@
+ , stdenv
+ , fetchurl
+ , autoreconfHook
+-, gtk2
++, gtk2-x11
+ , librep
+ , pkg-config
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "librep";
-   version = "0.92.7";
+   pname = "rep-gtk";
+   version = "0.90.8.3";
  
    src = fetchurl {
--    url = "https://download.tuxfamily.org/${pname}/${pname}_${version}.tar.xz";
--    sha256 = "1bmcjl1x1rdh514q9z3hzyjmjmwwwkziipjpjsl301bwmiwrd8a8";
-+    url = "https://download.tuxfamily.org/librep/librep_${finalAttrs.version}.tar.xz";
-+    hash = "sha256-SKGWeax8BTCollfeGP/knFdZpf9w/IRJKLDl0AOVrK4=";
+-    url = "https://download.tuxfamily.org/librep/${pname}/${pname}_${version}.tar.xz";
+-    sha256 = "0hgkkywm8zczir3lqr727bn7ybgg71x9cwj1av8fykkr8pdpard9";
++    url = "https://download.tuxfamily.org/librep/rep-gtk/rep-gtk_${finalAttrs.version}.tar.xz";
++    hash = "sha256-qWV120V5Tu/QVkFylno47y1/7DriZExHjp99VLmf80E=";
    };
  
    nativeBuildInputs = [
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+     autoreconfHook
      pkg-config
-     texinfo
++    librep
    ];
 +
    buildInputs = [
-     gdbm
-     gmp
-@@ -31,12 +32,14 @@ stdenv.mkDerivation rec {
-     readline
+-    gtk2
++    gtk2-x11
+     librep
    ];
  
 +  strictDeps = true;
 +
-   # ensure libsystem/ctype functions don't get duplicated when using clang
-   configureFlags = lib.optionals stdenv.isDarwin [ "CFLAGS=-std=gnu89" ];
+   patchPhase = ''
+     sed -e 's|installdir=$(repexecdir)|installdir=$(libdir)/rep|g' -i Makefile.in
+   '';
  
-   setupHook = ./setup-hook.sh;
- 
--  meta = with lib;{
+-  meta = with lib; {
 +  meta = {
-     homepage = "http://sawfish.tuxfamily.org/";
-     description = "Fast, lightweight, and versatile Lisp environment";
-     longDescription = ''
-@@ -44,9 +47,9 @@ stdenv.mkDerivation rec {
-       compiler, and a virtual machine. It can serve as an application extension
-       language but is also suitable for standalone scripts.
-     '';
+     homepage = "http://sawfish.tuxfamily.org";
+     description = "GTK bindings for librep";
 -    license = licenses.gpl2Plus;
 -    maintainers = [ maintainers.AndersonTorres ];
 -    platforms = platforms.unix;
