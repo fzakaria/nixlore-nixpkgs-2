@@ -1,38 +1,61 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.dask-awkward: 2023.4.2 -> 2023.6.1
-Date: Sun, 11 Jun 2023 23:20:55 +0000
-Message-ID: <237262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.awkward: 2.2.1 -> 2.2.2 python3Packages.awkward-cpp: 15 -> 16
+Date: Sun, 11 Jun 2023 23:20:56 +0000
+Message-ID: <237262.patch.c9c1132a5443@nixpkgs.nixlore.dev>
+In-Reply-To: <237262@nixpkgs.nixlore.dev>
+References: <237262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237262/commits/c9c1132a5443c173e3724eb90220275c6ff15b97
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237262
-base-commit: 28ae1b44d7bfdd96e65bb79ffa684c6478d398b6
+ pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
+ pkgs/development/python-modules/awkward/default.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
+index 0a034282eba1..95386c30c8fb 100644
+--- a/pkgs/development/python-modules/awkward-cpp/default.nix
++++ b/pkgs/development/python-modules/awkward-cpp/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "awkward-cpp";
+-  version = "15";
++  version = "16";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f6c825db2db981f852903d9574a07015c5d53ef8e4630772f18c7f167045aa0d";
++    hash = "sha256-yE1dWFaw4kL6g38NtggIfZWJVheb1VN36jk/E5wbm4Y=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 0279327da208..76ffbc3d91a5 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "awkward";
+-  version = "2.2.1";
++  version = "2.2.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "653e5b69f1c8e32d1d59445a8414d03f850d327eb933f45aad163f0778861dc2";
++    hash = "sha256-Lui3ZJrEkPEGc5yz1M9R8wPDedNw6Iyf4sIZCoWR11M=";
+   };
+ 
+   nativeBuildInputs = [
