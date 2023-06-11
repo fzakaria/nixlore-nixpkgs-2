@@ -1,96 +1,40 @@
-From: "GetPsyched" <priyanshutr@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atlauncher: init at 3.4.28.1
-Date: Sun, 11 Jun 2023 11:50:06 +0000
-Message-ID: <237183.patch.4908631f89d2@nixpkgs.nixlore.dev>
-In-Reply-To: <237183@nixpkgs.nixlore.dev>
-References: <237183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smbmap: unstable-2023-03-29 -> 1.9.1
+Date: Sun, 11 Jun 2023 11:51:03 +0000
+Message-ID: <237184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183/commits/4908631f89d29ba0d741d4d119f6a76a46c0adb3
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/atlauncher/default.nix | 57 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/games/atlauncher/default.nix
+Changelog: https://github.com/ShawnDEvans/smbmap/releases/tag/v1.9.1
 
-diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
-new file mode 100644
-index 000000000000..913b4faffb8f
---- /dev/null
-+++ b/pkgs/games/atlauncher/default.nix
-@@ -0,0 +1,57 @@
-+{ copyDesktopItems, fetchurl, jre, lib, makeDesktopItem, makeWrapper, stdenv, steam-run, withSteamRun ? true, writeShellScript }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "atlauncher";
-+  version = "3.4.28.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ATLauncher/ATLauncher/releases/download/v${finalAttrs.version}/ATLauncher-${finalAttrs.version}.jar";
-+    hash = "sha256-IIwDMazxUMQ7nGQk/4VEZicgCmCR4oR8UYtO36pCEq4=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  buildInputs = [ ];
-+  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-+
-+  installPhase =
-+    let
-+      # hack to use steam-run along with the exec
-+      steamrun = writeShellScript "steamrun" ''
-+        shift
-+        exec ${steam-run}/bin/steam-run "''$@"
-+      '';
-+    in
-+    ''
-+      runHook preInstall
-+      mkdir -p $out/bin
-+      makeWrapper ${jre}/bin/java $out/bin/atlauncher \
-+        --add-flags "-jar $src --working-dir=\$HOME/.atlauncher" \
-+        --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" ${
-+            lib.strings.optionalString withSteamRun ''--run "${steamrun} \\"''
-+          }
-+      runHook postInstall
-+    '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      exec = finalAttrs.pname;
-+      icon = fetchurl {
-+        url = "https://avatars.githubusercontent.com/u/7068667";
-+        hash = "sha256-YmEkxf4rZxN3jhiib0UtdUDDcn9lw7IMbiEucBL7b9o=";
-+      };
-+      desktopName = "ATLauncher";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "A simple and easy to use Minecraft launcher which contains many different modpacks for you to choose from and play";
-+    downloadPage = "https://atlauncher.com/downloads";
-+    homepage = "https://atlauncher.com/";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.getpsyched ];
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ae20d02648a..098e93f8510f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36213,6 +36213,8 @@ with pkgs;
- 
-   antsimulator = callPackage ../games/antsimulator { };
- 
-+  atlauncher = callPackage ../games/atlauncher { };
-+
-   augustus = callPackage ../games/augustus { };
- 
-   ballerburg = callPackage ../games/ballerburg { } ;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237184
+base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
