@@ -1,114 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jruby: Use finalAttrs pattern
-Date: Sun, 11 Jun 2023 12:07:28 +0000
-Message-ID: <237187.patch.671243193cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <237187@nixpkgs.nixlore.dev>
-References: <237187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.minisat: 0.4 -> 0.5
+Date: Sun, 11 Jun 2023 12:14:06 +0000
+Message-ID: <237188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237187/commits/671243193cf629a2472f881776db3429d16c536f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237188
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/jruby/default.nix            | 60 +++++++++----------
- 1 file changed, 28 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index a36b474e9f0d..7c329f56fedc 100644
---- a/pkgs/development/interpreters/jruby/default.nix
-+++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -1,44 +1,44 @@
--{ lib, stdenv, callPackage, fetchurl, makeBinaryWrapper, jre }:
-+{ lib, stdenv, callPackage, fetchurl, mkRubyVersion, makeBinaryWrapper, jre }:
- 
- let
--# The version number here is whatever is reported by the RUBY_VERSION string
--rubyVersion = callPackage ../ruby/ruby-version.nix {} "3" "1" "4" "";
--jruby = stdenv.mkDerivation rec {
-+  # The version number here is whatever is reported by the RUBY_VERSION string
-+  rubyVersion = mkRubyVersion "3" "1" "4" "";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "jruby";
--
-   version = "9.4.3.0";
- 
-   src = fetchurl {
--    url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
-+    url = "https://s3.amazonaws.com/jruby.org/downloads/${finalAttrs.version}/jruby-bin-${finalAttrs.version}.tar.gz";
-     hash = "sha256-sJfgjFZp6KGIKI4RORHRK0rSvWeiwgnW36hEXWOk2Mk=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   installPhase = ''
--     mkdir -pv $out/share/jruby/docs
--     mv * $out
--     rm $out/bin/*.{bat,dll,exe,sh}
--     mv $out/samples $out/share/jruby/
--     mv $out/BSDL $out/COPYING $out/LEGAL $out/LICENSE* $out/share/jruby/docs/
-+    mkdir -pv $out/share/jruby/docs
-+    mv * $out
-+    rm $out/bin/*.{bat,dll,exe,sh}
-+    mv $out/samples $out/share/jruby/
-+    mv $out/BSDL $out/COPYING $out/LEGAL $out/LICENSE* $out/share/jruby/docs/
- 
--     for i in $out/bin/jruby; do
--       wrapProgram $i \
--         --set JAVA_HOME ${jre.home}
--     done
-+    for i in $out/bin/jruby; do
-+      wrapProgram $i \
-+        --set JAVA_HOME ${jre.home}
-+    done
- 
--     ln -s $out/bin/jruby $out/bin/ruby
-+    ln -s $out/bin/jruby $out/bin/ruby
- 
--     # Bundler tries to create this directory
--     mkdir -pv $out/${passthru.gemPath}
--     mkdir -p $out/nix-support
--     cat > $out/nix-support/setup-hook <<EOF
--       addGemPath() {
--         addToSearchPath GEM_PATH \$1/${passthru.gemPath}
--       }
-+    # Bundler tries to create this directory
-+    mkdir -pv $out/${finalAttrs.passthru.gemPath}
-+    mkdir -p $out/nix-support
-+    cat > $out/nix-support/setup-hook <<EOF
-+      addGemPath() {
-+        addToSearchPath GEM_PATH \$1/${finalAttrs.passthru.gemPath}
-+      }
- 
--       addEnvHooks "$hostOffset" addGemPath
--     EOF
-+      addEnvHooks "$hostOffset" addGemPath
-+    EOF
-   '';
- 
-   postFixup = ''
-@@ -49,6 +49,9 @@ jruby = stdenv.mkDerivation rec {
-     rubyEngine = "jruby";
-     gemPath = "lib/${rubyEngine}/gems/${rubyVersion.libDir}";
-     libPath = "lib/${rubyEngine}/${rubyVersion.libDir}";
-+    devEnv = callPackage ../ruby/dev.nix {
-+      ruby = finalAttrs.finalPackage;
-+    };
-   };
- 
-   meta = with lib; {
-@@ -60,11 +63,4 @@ jruby = stdenv.mkDerivation rec {
-     maintainers = [ maintainers.fzakaria ];
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-   };
--};
--in jruby.overrideAttrs (oldAttrs: {
--  passthru = oldAttrs.passthru // {
--    devEnv = callPackage ../ruby/dev.nix {
--      ruby = jruby;
--    };
--  };
- })
+###### Description of changes
+
+Diff: https://github.com/c-cube/ocaml-minisat/compare/v0.4...v0.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237188
+base-commit: e4082eecc23d13651b37f8b01bd83ae2216d3149
