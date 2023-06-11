@@ -1,47 +1,23 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: actually build and install the shared libraries version
-Date: Sun, 11 Jun 2023 14:15:45 +0000
-Message-ID: <237199.patch.3d4769a9e86a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: actually build and install the shared libraries version
+Date: Sun, 11 Jun 2023 14:18:15 +0000
+Message-ID: <237199.c1586182194@nixpkgs.nixlore.dev>
 In-Reply-To: <237199@nixpkgs.nixlore.dev>
 References: <237199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237199/commits/3d4769a9e86a51117973281d8ab4328713c4c180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237199#issuecomment-1586182194
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version of the derivation builds in shared libraries mode,
-but then the "shared" flag is not passed to the "make install"
-invocation. This causes "make install" to perform a whole second build
-from scratch, in static mode, and install this to $out instead.
+Incidental closure size savings:
 
-Instead pass shared=yes as part of the makeFlags -- this is basically
-the only thing that the "shared" build target does anyway, and I don't
-think there is a similar target for "make install".
+```
+$ du -sh /nix/store/81gp3akl0h55r9fs62jvnnbaim1rz8r7-mupdf-1.22.1-bin
+175M    /nix/store/81gp3akl0h55r9fs62jvnnbaim1rz8r7-mupdf-1.22.1-bin
 
-This issue was detected because the .pc shipped with mupdf doesn't work
-with the static libraries currently shipped (it doesn't include
-recursive dependencies like zlib).
----
- pkgs/applications/misc/mupdf/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index c9523581b0a9..99ca27514345 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -64,11 +64,9 @@ stdenv.mkDerivation rec {
-     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"
-   '';
- 
--  # Use shared libraries to decrease size
--  buildFlags = [ "shared" ];
--
-   makeFlags = [
-     "prefix=$(out)"
-+    "shared=yes"
-     "USE_SYSTEM_LIBS=yes"
-     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
-   ] ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
+$ du -sh /nix/store/r45wsh1i07cwqha28nhd70vdd1m1bind-mupdf-1.22.1-bin
+848K    /nix/store/r45wsh1i07cwqha28nhd70vdd1m1bind-mupdf-1.22.1-bin
+```
