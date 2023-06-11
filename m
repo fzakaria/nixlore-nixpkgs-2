@@ -1,16 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libopus: fix pkg-config path
-Date: Sun, 11 Jun 2023 19:50:41 +0000
-Message-ID: <237243.c1586317618@nixpkgs.nixlore.dev>
-In-Reply-To: <237243@nixpkgs.nixlore.dev>
-References: <237243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.os-prober: fix
+Date: Sun, 11 Jun 2023 19:50:44 +0000
+Message-ID: <237235.rc1225912576@nixpkgs.nixlore.dev>
+In-Reply-To: <237235.patch.d48e365ff604@nixpkgs.nixlore.dev>
+References: <237235@nixpkgs.nixlore.dev> <237235.patch.d48e365ff604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237243#issuecomment-1586317618
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237235#discussion_r1225912576
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libopus.tests
-@GrahamcOfBorg build python3Packages.pyogg pipewire
+> diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
+> @@ -8,7 +8,7 @@ let
+>        ${parted}/bin/parted --script /dev/vda mklabel msdos
+>        ${parted}/sbin/parted --script /dev/vda -- mkpart primary ext2 1M -1s
+>        mkdir /mnt
+> -      ${e2fsprogs}/bin/mkfs.ext4 /dev/vda1
+
+what does that do? (Out of curiosity)
