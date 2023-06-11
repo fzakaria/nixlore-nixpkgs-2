@@ -1,22 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Sun, 11 Jun 2023 22:50:45 +0000
-Message-ID: <234651.c1586365112@nixpkgs.nixlore.dev>
-In-Reply-To: <234651@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-chat-downloader: switch to maintained fork
+Date: Sun, 11 Jun 2023 23:06:13 +0000
+Message-ID: <234711.merged.1686524773@nixpkgs.nixlore.dev>
+In-Reply-To: <234711@nixpkgs.nixlore.dev>
+References: <234711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#issuecomment-1586365112
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234711
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packages doesn't evaluate after rebasing onto recent revision of the master branch, complaining that `passthru.pythonDisabled` is missing.
-
-I suspect that someone uses overrideAttrs against python packages but accidentally discard passthru attributes from `previousAttrs`.
-
-Update:
-
-1.  Tolerate the attribute `pythonDisabled` being missing with a `lib.warn` warning.
-2.  Find the package that causes the attribute missing (`apache-airflow`) and fix the overriding.
+Merged into master as e4aef90d7b9151fb0dddf423b35ebbdd054f35d5.
