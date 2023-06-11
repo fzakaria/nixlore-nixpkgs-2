@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rare-regex: init at 0.3.1
-Date: Sun, 11 Jun 2023 00:56:35 +0000
-Message-ID: <237137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rare-regex: init at 0.3.1
+Date: Sun, 11 Jun 2023 00:56:36 +0000
+Message-ID: <237137.patch.053edc080b59@nixpkgs.nixlore.dev>
+In-Reply-To: <237137@nixpkgs.nixlore.dev>
+References: <237137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237137/commits/053edc080b59be24341535b86a9a314bcf40c844
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/zix99/rare
 https://rare.zdyn.net
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237137
-base-commit: 462bd73023981b7223d9770b3df2f4ac9dd5ab2a
+ pkgs/tools/text/rare-regex/default.nix | 52 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/text/rare-regex/default.nix
+
+diff --git a/pkgs/tools/text/rare-regex/default.nix b/pkgs/tools/text/rare-regex/default.nix
+new file mode 100644
+index 000000000000..64cd27ce782e
+--- /dev/null
++++ b/pkgs/tools/text/rare-regex/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, withPcre2 ? stdenv.isLinux
++, pcre2
++, testers
++, rare-regex
++}:
++
++buildGoModule rec {
++  pname = "rare";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "zix99";
++    repo = "rare";
++    rev = version;
++    hash = "sha256-p/L9OL5Eo98PcT5vvODy2xdSH7fuIZJQIAfqhdO490Q=";
++  };
++
++  vendorHash = "sha256-wUOtxNjL/4MosACCzPTWKWrnMZhxINfN1ppkRsqDh9M=";
++
++  buildInputs = lib.optionals withPcre2 [
++    pcre2
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++    "-X=main.buildSha=${src.rev}"
++  ];
++
++  tags = lib.optionals withPcre2 [
++    "pcre2"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = rare-regex;
++    };
++  };
++
++  meta = with lib; {
++    description = "A fast text scanner/regex extractor and realtime summarizer";
++    homepage = "https://rare.zdyn.net";
++    changelog = "https://github.com/zix99/rare/releases/tag/${src.rev}";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac889474701d..e0b80c9d1332 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11838,6 +11838,8 @@ with pkgs;
+ 
+   rarcrack = callPackage ../tools/security/rarcrack { };
+ 
++  rare-regex = callPackage ../tools/text/rare-regex { };
++
+   rarian = callPackage ../development/libraries/rarian { };
+ 
+   ratman = callPackage ../tools/networking/ratman { };
