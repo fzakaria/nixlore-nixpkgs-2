@@ -1,38 +1,39 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipu6-drivers: unstable-2023-05-19 -> unstable-2023-06-02
-Date: Sun, 11 Jun 2023 13:04:20 +0000
-Message-ID: <237193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipu6-drivers: unstable-2023-05-19 -> unstable-2023-06-02
+Date: Sun, 11 Jun 2023 13:04:21 +0000
+Message-ID: <237193.patch.d7a93b645a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <237193@nixpkgs.nixlore.dev>
+References: <237193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237193/commits/d7a93b645a7aaff23a85edec830d25c5b1da407b
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237193
-base-commit: 9401a0c780b49faf6c28adf55764f230301d0dce
+ pkgs/os-specific/linux/ipu6-drivers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+index 04ddb0749279..2c3215271606 100644
+--- a/pkgs/os-specific/linux/ipu6-drivers/default.nix
++++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "ipu6-drivers";
+-  version = "unstable-2023-05-19";
++  version = "unstable-2023-06-02";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "ipu6-drivers";
+-    rev = "8c02a846d1afe0e108964a2d3db4acb175712da9";
+-    hash = "sha256-f2EuxVkCvEPyH0XbLCv5t/Mi0jdk7BOh1QluG/TxZr0=";
++    rev = "8e410803b5d31c2c5bf32961f786d205ba6acc5d";
++    hash = "sha256-6GiDSGqVBTQrVMd+Rz/Lckvec+mtbuQ1w/ymC4Cie4I=";
+   };
+ 
+   postPatch = ''
