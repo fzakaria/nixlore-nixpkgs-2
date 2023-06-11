@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 5.8.6 -> 5.8.8
-Date: Sun, 11 Jun 2023 09:00:46 +0000
-Message-ID: <237056.r1473640866@nixpkgs.nixlore.dev>
-In-Reply-To: <237056@nixpkgs.nixlore.dev>
-References: <237056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.siobrultech-protocols: 0.9.0 -> 0.12.0
+Date: Sun, 11 Jun 2023 09:03:27 +0000
+Message-ID: <237109.merged.1686474207@nixpkgs.nixlore.dev>
+In-Reply-To: <237109@nixpkgs.nixlore.dev>
+References: <237109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237056#pullrequestreview-1473640866
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Merged into master as f4613d355785c64943b01f3fb89c5bc9e8857ebe.
