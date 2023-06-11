@@ -1,40 +1,41 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] goawk: 1.23.2 -> 1.23.3
-Date: Sun, 11 Jun 2023 17:40:54 +0000
-Message-ID: <237220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] goawk: 1.23.2 -> 1.23.3
+Date: Sun, 11 Jun 2023 17:40:55 +0000
+Message-ID: <237220.patch.e27487df8cba@nixpkgs.nixlore.dev>
+In-Reply-To: <237220@nixpkgs.nixlore.dev>
+References: <237220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237220/commits/e27487df8cba59e98247adb828b7bad8cd9adf7b
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/benhoyt/goawk/releases/tag/v1.23.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237220
-base-commit: 9eadd9e64449a54a6230d2259dd0ff4b44543031
+ pkgs/tools/text/goawk/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/goawk/default.nix b/pkgs/tools/text/goawk/default.nix
+index acbc2eb44dbd..f3da5980c2ae 100644
+--- a/pkgs/tools/text/goawk/default.nix
++++ b/pkgs/tools/text/goawk/default.nix
+@@ -1,14 +1,15 @@
+ { buildGoModule, fetchFromGitHub, lib, stdenv, gawk }:
+ 
+-buildGoModule rec {
++let version = "1.23.3";
++in buildGoModule {
+   pname = "goawk";
+-  version = "1.23.2";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "benhoyt";
+     repo = "goawk";
+     rev = "v${version}";
+-    sha256 = "sha256-mrByeZt/EkTbcqcp3eUquKkrz4tReEms1VEla511uQc=";
++    hash = "sha256-E7oxi0rwVCzA/pBJ9SS6t+zR+J+dF7SW+oP+vXXN2FQ=";
+   };
+ 
+   vendorHash = null;
