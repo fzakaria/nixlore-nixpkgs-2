@@ -1,31 +1,40 @@
-From: "themukeshmahiya" <themukeshmahiya@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Night-Light Feature: Cursor Does Not Follow Night-Light Setting in KDE on NixOS 23.05
-Date: Sun, 11 Jun 2023 11:20:21 +0000
-Message-ID: <237172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.trainer: 0.0.25 -> 0.0.26
+Date: Sun, 11 Jun 2023 11:23:58 +0000
+Message-ID: <237173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237172
-X-GitHub-Login: themukeshmahiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237173
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use the night-light feature every day in KDE. In NixOS 22.11, with KDE version 5.26.5, the night-light feature worked well in the X11 option. However, after performing a clean install of NixOS 23.05 and learning a little bit about NixOS on the same machine, everything seems to be working fine except for the fact that the cursor in KDE does not follow the night-light setting. It's worth noting that I have Debian 12 installed on another machine with the same KDE version, and there are no issues of this kind. My NixOS installation is on an old machine, and all open-source drivers are supported.
+https://github.com/coqui-ai/Trainer/releases/tag/v0.0.26
 
+###### Description of changes
 
+###### Things done
 
-
-
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.730.85bcb95aa83`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05"`
- - channels(tmm): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/237172
+GitHub: https://github.com/NixOS/nixpkgs/pull/237173
+base-commit: f34631c8ce07a4d0619d31b7c219d2d2432527fe
