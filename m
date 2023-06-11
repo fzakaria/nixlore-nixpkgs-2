@@ -1,22 +1,15 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] atlauncher: init at 3.4.28.1
-Date: Sun, 11 Jun 2023 12:19:24 +0000
-Message-ID: <237183.rc1225797014@nixpkgs.nixlore.dev>
-In-Reply-To: <237183.patch.4908631f89d2@nixpkgs.nixlore.dev>
-References: <237183@nixpkgs.nixlore.dev> <237183.patch.4908631f89d2@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 12:19:58 +0000
+Message-ID: <237183.r1473686684@nixpkgs.nixlore.dev>
+In-Reply-To: <237183@nixpkgs.nixlore.dev>
+References: <237183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#discussion_r1225797014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#pullrequestreview-1473686684
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
-> @@ -0,0 +1,33 @@
-> +{ fetchurl, jre, lib, makeWrapper, stdenv }:
-> +
-> +let
-> +  version = "3.4.28.1";
-
-As you are using a recursive attrset (that rec thing) you dont need to put version in a let expression before.
+Changes requested.
