@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 44 problems with Qt-applications
-Date: Sun, 11 Jun 2023 15:06:30 +0000
-Message-ID: <230097.closed.1686495990@nixpkgs.nixlore.dev>
-In-Reply-To: <230097@nixpkgs.nixlore.dev>
-References: <230097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Sun, 11 Jun 2023 18:16:04 +0000
+Message-ID: <230270.c1586272719@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230097
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1586272719
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ulrikstrid `domain-local-await` released 0.2.0 in the last day or so. Updated.
