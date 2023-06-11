@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 1.1.1 -> 1.1.2
-Date: Sun, 11 Jun 2023 05:31:56 +0000
-Message-ID: <237019.merged.1686461516@nixpkgs.nixlore.dev>
-In-Reply-To: <237019@nixpkgs.nixlore.dev>
-References: <237019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/frameworks: 5.106 -> 5.107
+Date: Sun, 11 Jun 2023 06:04:05 +0000
+Message-ID: <236997.merged.1686463445@nixpkgs.nixlore.dev>
+In-Reply-To: <236997@nixpkgs.nixlore.dev>
+References: <236997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237019
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236997
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 907f5f46fad98375306ffd85808a22a8aaf6ba47.
+Merged into master as 2496de6c0a56eb8ae93bad5821ca09bbab38efe5.
