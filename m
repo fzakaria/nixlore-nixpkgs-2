@@ -1,34 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use `hostPlatform.system` in `nixos-generate-config`
-Date: Sun, 11 Jun 2023 15:36:25 +0000
-Message-ID: <228133.c1586216864@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2023 16:00:35 +0000
+Message-ID: <228133.c1586226551@nixpkgs.nixlore.dev>
 In-Reply-To: <228133@nixpkgs.nixlore.dev>
 References: <228133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228133#issuecomment-1586216864
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228133#issuecomment-1586226551
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tpwrules The file containing the `nixpkgs.hostPlatform` definition is documented as follows
+I publish my own cross-compiled installer images [here](https://github.com/tpwrules/nixos-apple-silicon/tree/6b08b1821c45601c6833c9e5e391c0ab777631a5). They are designed to be cross-compiled from `x86_64-linux` to `aarch64-linux` (or built natively on `aarch64-linux`). When the cross-compiled image is booted on the `aarch64-linux` device and `nixos-generate-config` is run from that image on that device, it puts `nixpkgs.hostPlatform = "x86_64-linux";` into `hardware-configuration.nix` and the system does not build. It is absolutely not the case that `hardware-configuration.nix` is being moved between systems.
 
-> /etc/nixos/hardware-configuration.nix
->           This module sets NixOS configuration options based on your current hardware configuration.
+Using the linked commit on an `x86_64-linux` system:
+```
+$ nix eval .#installer-bootstrap.config.system.build.nixos-generate-config.stdenv.hostPlatform.system
+"aarch64-linux"
 
-My reasoning for using `hostPlatform` directly, is that `nixos-generate-config` is meant to run on the host* hardware.
-So far so good, but how does `nixos-generate-config` even run on the final hardware? I've assumed that you would cross compile `nixos-generate-config`, because otherwise it can't run on the final hardware.
+$ nix eval .#installer-bootstrap.config.system.build.nixos-generate-config.system
+"x86_64-linux"
 
-The previous behavior was to pull from `builtins.currentSystem` aka the `system` option in `nix.conf` or whatever Nix itself was built with. I would expect that value to coincide with `hostPlatform` as well. So I'm skeptical that reverting this PR would fix your problem.
+$ nix build .#installer-bootstrap.config.system.build.nixos-generate-config
 
-> if there's a better source to fill in this field in a hard-coded manner.
+$ cat result/bin/nixos-generate-config | grep hostPlatform
+push @attrs, "nixpkgs.hostPlatform = lib.mkDefault \"x86_64-linux\";";
+```
 
-I'm not aware of a better source than eval-time `hostPlatform` which is generally equal to the runtime nix `system` on the host, including on a cross compiled installer image (I would surely expect).
-
-You mention an installer image. Where did that image come from? Maybe something is wrong about the image?
-
-Or maybe it should be made a bit more clear that you're not supposed to use a `hardware-configuration.nix` generated on one machine for the configuration of a different machine. It kind of seems like that's what you're doing, and it wouldn't work well for other reasons, like wrong file system labels and driver modules.
-
-
-\* (perhaps superfluously) _host_ from the GNU terminology: _build_ is where the build is performed, _host_ is where the output of the build runs, _target_ is irrelevant because a NixOS configuration is not a compiler we're compiling.
+You are right that `hostPlatform` is the right attribute and I did have a misconception about the terminology. But there is something wrong and the wrong `hostPlatform` is clearly being substituted even though the cross-compiled image builds and boots successfully and has for many months, including before this commit. It's not immediately clear to me what the issue is and if it's the fault of my configuration. Do you have any ideas?
