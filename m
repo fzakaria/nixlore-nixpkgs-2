@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd-nspawn: fix spelling of MachineID option and add module test
-Date: Mon, 12 Jun 2023 14:39:50 +0000
-Message-ID: <237336.r1475107671@nixpkgs.nixlore.dev>
-In-Reply-To: <237336@nixpkgs.nixlore.dev>
-References: <237336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.31.1 -> 0.32.1
+Date: Mon, 12 Jun 2023 14:42:39 +0000
+Message-ID: <237351.c1587489478@nixpkgs.nixlore.dev>
+In-Reply-To: <237351@nixpkgs.nixlore.dev>
+References: <237351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237336#pullrequestreview-1475107671
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237351#issuecomment-1587489478
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 237351` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+  1 package built:
+
+- fclones
