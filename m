@@ -1,38 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_coqPackages.Verdi:_20211026_=E2=86=92_20230503?=
-Date: Mon, 12 Jun 2023 07:00:32 +0000
-Message-ID: <237301.patch.ecaa73e25925@nixpkgs.nixlore.dev>
-In-Reply-To: <237301@nixpkgs.nixlore.dev>
-References: <237301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ueberzugpp: 2.8.6 -> 2.8.7
+Date: Mon, 12 Jun 2023 07:15:08 +0000
+Message-ID: <237302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237301/commits/ecaa73e259254d86a5f6ba1680124ff7893f3d07
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237302
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5d34f2447b82ae9be5f1c6afc3898fe376e0c10)
----
- pkgs/development/coq-modules/Verdi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/coq-modules/Verdi/default.nix b/pkgs/development/coq-modules/Verdi/default.nix
-index 6dec34a095d7..dd6baea5dc17 100644
---- a/pkgs/development/coq-modules/Verdi/default.nix
-+++ b/pkgs/development/coq-modules/Verdi/default.nix
-@@ -6,11 +6,14 @@ mkCoqDerivation {
-   owner = "uwplse";
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-+    { case = range "8.9" "8.17"; out = "20230503"; }
-     { case = range "8.7" "8.16"; out = "20211026"; }
-     { case = range "8.7" "8.14"; out = "20210524"; }
-     { case = range "8.7" "8.13"; out = "20200131"; }
-     { case = "8.6"; out = "20181102"; }
-   ] null;
-+  release."20230503".rev    = "76833a7b2188e99e358b8439ea6b4f38401c962a";
-+  release."20230503".sha256 = "sha256-g59adl/FLMlk9vZciz2I1ZX4PDCElNOgVPCwML8E4DU=";
-   release."20211026".rev    = "064cc4fb2347453bf695776ed820ffb5fbc1d804";
-   release."20211026".sha256 = "sha256:13xrcyzay5sjszf5lg4s44wl9nrcz22n6gi4h95pkpj0ni5clinx";
-   release."20210524".rev    = "54597d8ac7ab7dd4dae683f651237644bf77701e";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237302
+base-commit: 30620750e8915bc6ebebfa1da65a746d3b03717b
