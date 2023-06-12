@@ -1,46 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tools: remove nixos-option condition
-Date: Mon, 12 Jun 2023 22:39:54 +0000
-Message-ID: <237442.patch.49d0af0f1eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <237442@nixpkgs.nixlore.dev>
-References: <237442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Mon, 12 Jun 2023 22:43:13 +0000
+Message-ID: <237439.rc1227313024@nixpkgs.nixlore.dev>
+In-Reply-To: <237439@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237442/commits/49d0af0f1eb2c239ce98cb4495b2492c08d3f586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1227313024
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/tools.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -230,185 +230,43 @@ There are a few naming guidelines:
+> [...]
+> -### Hierarchy {#sec-hierarchy}
+> +### New top-level package hierarchy {#sec-named-hierarchy}
+>  
+> -Each package should be stored in its own directory somewhere in the `pkgs/` tree, i.e. in `pkgs/category/subcategory/.../pkgname`. Below are some rules for picking the right category for a package. Many packages fall under several categories; what matters is the _primary_ purpose of a package. For example, the `libxml2` package builds both a library and some tools; but it’s a library foremost, so it goes under `pkgs/development/libraries`.
+> +New top-level packages may be declared in a `package.nix` file in a corresponding `pkgs/unit/$prefix/$name` directory, where `$name` is the attribute name the package should be exposed as, and `$prefix` is the lowercased two-letter prefix of the package name.
+> +The `package.nix` file must be a function taking other top-level attributes or configuration flags as arguments, and returning a derivation.
+> +Arbitrary other files may be created in the directory if desired.
+> +Package files declared in this way are automatically called with `callPackage` and added to the top-level package set at `pkgs.$name`.
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 5133ad18f4bb..dd4709fb96f6 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -42,10 +42,7 @@ let
-     xserverEnabled = config.services.xserver.enable;
-   };
- 
--  nixos-option =
--    if lib.versionAtLeast (lib.getVersion config.nix.package) "2.4pre"
--    then null
--    else pkgs.nixos-option;
-+  inherit (pkgs) nixos-option;
- 
-   nixos-version = makeProg {
-     name = "nixos-version";
-@@ -232,9 +229,10 @@ in
-         nixos-install
-         nixos-rebuild
-         nixos-generate-config
-+        nixos-option
-         nixos-version
-         nixos-enter
--      ] ++ lib.optional (nixos-option != null) nixos-option;
-+      ];
- 
-     documentation.man.man-db.skipPackages = [ nixos-version ];
- 
+Maybe move the libfoo example up here, to interleave examples and description.
