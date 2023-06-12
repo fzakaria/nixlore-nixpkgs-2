@@ -1,90 +1,40 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
-Date: Mon, 12 Jun 2023 03:54:14 +0000
-Message-ID: <237151.rc1226057000@nixpkgs.nixlore.dev>
-In-Reply-To: <237151.rc1225949739@nixpkgs.nixlore.dev>
-References: <237151@nixpkgs.nixlore.dev> <237151.rc1225949739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.53.0 -> 1.53.2
+Date: Mon, 12 Jun 2023 03:56:01 +0000
+Message-ID: <237284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#discussion_r1226057000
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237284
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +      ln -s "${mpc}"        "${baseNameOf mpc.url}"
-> +      ln -s "${mpfr}"       "${baseNameOf mpfr.url}"
-> +    )
-> +    DJGPP_PREFIX=$out ./build-djgpp.sh ${buildVersion}
-> +  '';
-> +
-> +  postInstall = ''
-> +    cd $out/*-pc-msdosdjgpp/bin
+###### Description of changes
 
-The script generates some additional tools beyond the usual gcc ones, (ld, strip, etc.) and they end up in a secondary directory. The 'dxe*' ones are important so I lift them out here.
+raycast: 1.53.0 -> 1.53.2
 
-```
-❯ find /nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0 | grep bin/ | sort
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/dxe3gen
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/.dxe3gen-wrapped
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/dxe3res
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/dxegen
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/.dxegen-wrapped
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/exe2coff
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-addr2line
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-ar
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-as
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-c++
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-c++filt
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-cpp
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-elfedit
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-g++
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcc
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcc-12.1.0
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcc-ar
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcc-nm
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcc-ranlib
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcov
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcov-dump
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gcov-tool
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-gprof
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-ld
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-ld.bfd
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-lto-dump
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-nm
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-objcopy
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-objdump
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-ranlib
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-readelf
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-size
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-strings
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/i686-pc-msdosdjgpp-strip
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/bin/stubify
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/addr2line
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/ar
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/as
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/c++
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/c++filt
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/cpp
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/dxe3gen
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/dxe3res
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/dxegen
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/exe2coff
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/g++
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/gcc
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/ld
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/ld.bfd
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/nm
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/objcopy
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/objdump
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/ranlib
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/readelf
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/size
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/strings
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/strip
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/stubedit
-/nix/store/sj11mv7k3yyjgvvcd8959zl07n6c5jvw-djgpp-12.1.0/i686-pc-msdosdjgpp/bin/stubify
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237284
+base-commit: 95a1354eb3438e64ded4c5b2e6aa41301f293020
