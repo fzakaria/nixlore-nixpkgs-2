@@ -1,17 +1,17 @@
-From: "john-rodewald" <john-rodewald@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Mon, 12 Jun 2023 14:21:21 +0000
-Message-ID: <149692.c1587445923@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 14:32:02 +0000
+Message-ID: <149692.c1587470688@nixpkgs.nixlore.dev>
 In-Reply-To: <149692@nixpkgs.nixlore.dev>
 References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-1587445923
-X-GitHub-Login: john-rodewald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-1587470688
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> -fwhole-archive-libs
+Interesting, we could consider enabling this by default via `haskellPackages.mkDerivation` on `aarch64-darwin`.
 
-I ran into this segfault trying to compile Hasura on aarch64 and this flag was the final missing puzzle piece. Thank you very much!
+Can you compare output size of built libraries with and without this flag? Stripping efficiency would be interesting to know for making this decision.
