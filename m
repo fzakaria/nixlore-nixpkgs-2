@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20230422 -> 20230522
-Date: Mon, 12 Jun 2023 08:30:50 +0000
-Message-ID: <237314.patch.ea6957a7eef6@nixpkgs.nixlore.dev>
-In-Reply-To: <237314@nixpkgs.nixlore.dev>
-References: <237314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bitarray: 2.7.4 -> 2.7.5
+Date: Mon, 12 Jun 2023 08:32:42 +0000
+Message-ID: <237310.c1586844842@nixpkgs.nixlore.dev>
+In-Reply-To: <237310@nixpkgs.nixlore.dev>
+References: <237310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237314/commits/ea6957a7eef612323c1803b654b4a28f80b7b56d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237310#issuecomment-1586844842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 237310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index e2da0ba1fd52..23c414145fb1 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parallel";
--  version = "20230422";
-+  version = "20230522";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-kQZZPQncTeDglLexQ5CjCdj8sdJxBKU4FNFpN9y648I=";
-+    sha256 = "sha256-GvRrdgUCOxQ2C7lohF3mQT2yS/D5UfXgII0jgDy2QgI=";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+  29 packages built:
+
+- glasgow
+- glasgow.dist
+- home-assistant-component-tests.apple_tv
+- python310Packages.bitarray
+- python310Packages.bitarray.dist
+- python310Packages.cairo-lang
+- python310Packages.cairo-lang.dist
+- python310Packages.eth-account
+- python310Packages.eth-account.dist
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python310Packages.web3
+- python310Packages.web3.dist
+- python311Packages.bitarray
+- python311Packages.bitarray.dist
+- python311Packages.cairo-lang
+- python311Packages.cairo-lang.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+- python311Packages.web3
+- python311Packages.web3.dist
+- sacad
+- sacad.dist
