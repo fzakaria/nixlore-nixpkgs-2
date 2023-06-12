@@ -1,37 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: fix build when there are no `$out/lib/libVkLayer*` files
-Date: Mon, 12 Jun 2023 10:37:53 +0000
-Message-ID: <237333.patch.98c9ae0a5330@nixpkgs.nixlore.dev>
-In-Reply-To: <237333@nixpkgs.nixlore.dev>
-References: <237333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matplotlib: add numpy to nativeBuildInputs to fix cross compilation
+Date: Mon, 12 Jun 2023 10:42:38 +0000
+Message-ID: <237334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237333/commits/98c9ae0a5330682620f8413550697755f7de06d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237334
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the `nullglob` workaround to yet another `mv -t`
-line in mesa's `installPhase` in order to fix the build on platforms
-(like powerpc64le) where no `$out/lib/libVkLayer*` files are
-produced.
----
- pkgs/development/libraries/mesa/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 38afcd174db3..d64b7ecd678a 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -288,7 +288,9 @@ self = stdenv.mkDerivation {
-     mkdir -p $osmesa/lib
-     mv -t $osmesa/lib/ $out/lib/libOSMesa*
-   '' + lib.optionalString (vulkanLayers != []) ''
--    mv -t $drivers/lib $out/lib/libVkLayer*
-+    if [ -n "$(shopt -s nullglob; echo "$out/lib/libVkLayer"*)" ]; then
-+      mv -t $drivers/lib $out/lib/libVkLayer*
-+    fi
-     for js in $drivers/share/vulkan/{im,ex}plicit_layer.d/*.json; do
-       substituteInPlace "$js" --replace '"libVkLayer_' '"'"$drivers/lib/libVkLayer_"
-     done
+This commit fixes cross compilation of matplotlib by adding numpy to nativeBuildInputs.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237334
+base-commit: ed551f4ecf4cb0989c1249619ffc5a6e59608152
