@@ -1,25 +1,15 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kbin
-Date: Mon, 12 Jun 2023 08:06:47 +0000
-Message-ID: <237307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oven-media-engine: 0.15.11 -> 0.15.12
+Date: Mon, 12 Jun 2023 08:06:59 +0000
+Message-ID: <237263.merged.1686557219@nixpkgs.nixlore.dev>
+In-Reply-To: <237263@nixpkgs.nixlore.dev>
+References: <237263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237307
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237263
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-kbin is an open source reddit-like content aggregator and microblogging platform for the [fediverse](https://en.wikipedia.org/wiki/Fediverse) it is an alternative to software like lemmy, but does interoperate with it and other ActivityPub software.
-
-**Metadata**
-
-* homepage URL: https://kbin.pub/en
-* source URL: https://git.kbin.pub/
-* license: agpl v3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/237307
+Merged into master as f5306d813d959c120e2b4c3c45979a42c4165f60.
