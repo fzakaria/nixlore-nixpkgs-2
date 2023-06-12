@@ -1,17 +1,23 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semantic-release: init at 21.0.5
-Date: Mon, 12 Jun 2023 01:36:58 +0000
-Message-ID: <236683.r1473910920@nixpkgs.nixlore.dev>
-In-Reply-To: <236683@nixpkgs.nixlore.dev>
-References: <236683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: init at 1.0.0
+Date: Mon, 12 Jun 2023 01:38:35 +0000
+Message-ID: <236675.rc1225995719@nixpkgs.nixlore.dev>
+In-Reply-To: <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
+References: <236675@nixpkgs.nixlore.dev> <236675.patch.51bf16b643df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683#pullrequestreview-1473910920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236675#discussion_r1225995719
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -0,0 +1,84 @@
+> +{ stdenv
 
-Reorder the commits, _as explained in the_ [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) _you marked as fitting_.
+The usual ordering is 
+1. lib
+2. stdenv
+3. fetchers
+4. all the rest in ASCIIbetical order
