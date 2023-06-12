@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] wamr: use finalAttrs pattern
-Date: Mon, 12 Jun 2023 17:34:07 +0000
-Message-ID: <237399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wamr: use finalAttrs pattern
+Date: Mon, 12 Jun 2023 17:34:08 +0000
+Message-ID: <237399.patch.ce9a1b6ed587@nixpkgs.nixlore.dev>
+In-Reply-To: <237399@nixpkgs.nixlore.dev>
+References: <237399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237399/commits/ce9a1b6ed587a74bbb70f01bb299593881dcfbc3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #236944.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 69d335cd7fedf6434d51a2d96a6eb7abe8af78ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237399
-base-commit: eb58316ab552fee6d2dae5af04c6d1daff6c99a5
+ pkgs/development/interpreters/wamr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
+index da7f89ff1234..8506871e6e2c 100644
+--- a/pkgs/development/interpreters/wamr/default.nix
++++ b/pkgs/development/interpreters/wamr/default.nix
+@@ -4,14 +4,14 @@
+ , cmake
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "wamr";
+   version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasm-micro-runtime";
+-    rev = "WAMR-${version}";
++    rev = "WAMR-${finalAttrs.version}";
+     hash = "sha256-jpT42up9HAVJpo03cFrffQQk2JiHEAEepBGlU4RUfNU=";
+   };
+ 
+@@ -28,4 +28,4 @@ stdenv.mkDerivation rec {
+     # more platforms.
+     broken = !stdenv.isLinux;
+   };
+-}
++})
