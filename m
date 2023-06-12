@@ -1,52 +1,17 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pynitrokey: 0.4.37 -> 0.4.38
-Date: Mon, 12 Jun 2023 10:46:23 +0000
-Message-ID: <237335.patch.269c517fe89b@nixpkgs.nixlore.dev>
-In-Reply-To: <237335@nixpkgs.nixlore.dev>
-References: <237335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: fix URL for nix.conf
+Date: Mon, 12 Jun 2023 10:47:35 +0000
+Message-ID: <237282.r1474619989@nixpkgs.nixlore.dev>
+In-Reply-To: <237282@nixpkgs.nixlore.dev>
+References: <237282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237335/commits/269c517fe89b42c97de1bf86ae5a441ed7136b9e
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237282#pullrequestreview-1474619989
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pynitrokey/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
-index fe51760f5629..ccf30f000ed5 100644
---- a/pkgs/tools/security/pynitrokey/default.nix
-+++ b/pkgs/tools/security/pynitrokey/default.nix
-@@ -10,18 +10,19 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "pynitrokey";
--  version = "0.4.37";
-+  version = "0.4.38";
-   format = "flit";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KoZym1b+E0P3kRt0PTm9wCX4nO31isDIwEq38xMgDDU=";
-+    hash = "sha256-8TMDbkRyTkzULrBeO0SL/WXB240LD/iZLigE/zPum2A=";
-   };
- 
-   propagatedBuildInputs = [
-     certifi
-     cffi
-     click
-+    click-aliases
-     cryptography
-     ecdsa
-     frozendict
-@@ -32,6 +33,7 @@ buildPythonApplication rec {
-     python-dateutil
-     pyusb
-     requests
-+    semver
-     spsdk
-     tqdm
-     urllib3
+Reviewed-by: roberth <roberth@users.noreply.github.com>
