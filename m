@@ -1,57 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.granite7: 7.2.0 -> 7.3.0
-Date: Mon, 12 Jun 2023 15:49:38 +0000
-Message-ID: <237378.patch.6f747a9f14c3@nixpkgs.nixlore.dev>
-In-Reply-To: <237378@nixpkgs.nixlore.dev>
-References: <237378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: disable test parallelism on aarch64-linux
+Date: Mon, 12 Jun 2023 15:52:38 +0000
+Message-ID: <237379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237378/commits/6f747a9f14c300b2c381afce86b8e4104826c662
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237379
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/granite/releases/tag/7.3.0
----
- pkgs/desktops/pantheon/granite/7/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/granite/7/default.nix b/pkgs/desktops/pantheon/granite/7/default.nix
-index 0903dc697096..0904fbe2579f 100644
---- a/pkgs/desktops/pantheon/granite/7/default.nix
-+++ b/pkgs/desktops/pantheon/granite/7/default.nix
-@@ -5,6 +5,7 @@
- , python3
- , meson
- , ninja
-+, sassc
- , vala
- , pkg-config
- , libgee
-@@ -18,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "granite";
--  version = "7.2.0";
-+  version = "7.3.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-LU2eIeaNqO4/6dPUuzOQ/w4tx0dEm26JwZ87yQ16c4o=";
-+    sha256 = "sha256-siFS8BiHVlDtM5odL0Lf1aRMoG6qqQOnbsXGKVyc218=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     python3
-+    sassc
-     vala
-     wrapGAppsHook4
-   ];
+###### Description of changes
+No idea why, but the tests - a random amount of tests to be precise - fail on aarch64 on each attempt I made. Not reproducible on x86_64-linux. Disabling parallelism appears to solve the issue.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237379
+base-commit: 143d234583aa22d5e28bf07f93623d1af498f4a8
