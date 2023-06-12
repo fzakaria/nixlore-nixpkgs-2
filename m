@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subtitleedit: 3.6.12 -> 3.6.13
-Date: Mon, 12 Jun 2023 11:03:19 +0000
-Message-ID: <231791.merged.1686567799@nixpkgs.nixlore.dev>
-In-Reply-To: <231791@nixpkgs.nixlore.dev>
-References: <231791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelfed: 0.11.5 -> 0.11.6
+Date: Mon, 12 Jun 2023 19:52:11 +0000
+Message-ID: <231911.c1587984022@nixpkgs.nixlore.dev>
+In-Reply-To: <231911@nixpkgs.nixlore.dev>
+References: <231911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231911#issuecomment-1587984022
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 500c93fbfc067739ac6784d19997f8076983f3eb.
+Do you know if there is any good reason why composer2nix could not be pulled into nixpkgs? It seems like a strange omission for such a large language as PHP.
+
+I see that https://github.com/NixOS/nixpkgs/pull/198032 is one attempt.
