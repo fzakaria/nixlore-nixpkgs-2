@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] funzzy: 1.0.0 -> 1.0.1
-Date: Mon, 12 Jun 2023 21:12:35 +0000
-Message-ID: <237417.c1588111514@nixpkgs.nixlore.dev>
-In-Reply-To: <237417@nixpkgs.nixlore.dev>
-References: <237417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.Libsystem: fix existing file error during build
+Date: Mon, 12 Jun 2023 21:13:00 +0000
+Message-ID: <237348.rc1227247825@nixpkgs.nixlore.dev>
+In-Reply-To: <237348.rc1226656861@nixpkgs.nixlore.dev>
+References: <237348@nixpkgs.nixlore.dev> <237348.rc1226656861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237417#issuecomment-1588111514
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348#discussion_r1227247825
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237417` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libc/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libc/default.nix
+> @@ -1,4 +1,4 @@
+> -{ appleDerivation', stdenvNoCC, ed, unifdef, Libc_old, Libc_10-9 }:
+> +{ appleDerivation', fetchFromGitHub, stdenvNoCC, ed, unifdef, Libc_10-9, xnu }:
 
-  1 package built:
-
-- funzzy
+I’ve updated the PR with the requested changes.
