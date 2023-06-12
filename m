@@ -1,39 +1,39 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qv2ray: unstable-2022-09-25 -> unstable-2023-06-09
-Date: Mon, 12 Jun 2023 08:22:45 +0000
-Message-ID: <237312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qv2ray: unstable-2022-09-25 -> unstable-2023-06-09
+Date: Mon, 12 Jun 2023 08:22:46 +0000
+Message-ID: <237312.patch.07abb71b8389@nixpkgs.nixlore.dev>
+In-Reply-To: <237312@nixpkgs.nixlore.dev>
+References: <237312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237312/commits/07abb71b8389d6a79f9e117fcd1e3bd53888cd00
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/Qv2ray/Qv2ray/compare/fb44fb1421941ab192229ff133bc28feeb4a8ce5...dev
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237312
-base-commit: 328bcf4d57f14f35f2e55d6ec3283c0bc8fd6892
+ pkgs/applications/networking/qv2ray/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/qv2ray/default.nix b/pkgs/applications/networking/qv2ray/default.nix
+index af55fef18c73..bb9bb957f3d3 100644
+--- a/pkgs/applications/networking/qv2ray/default.nix
++++ b/pkgs/applications/networking/qv2ray/default.nix
+@@ -21,13 +21,13 @@
+ 
+ mkDerivation rec {
+   pname = "qv2ray";
+-  version = "unstable-2022-09-25";
++  version = "unstable-2023-06-09";
+ 
+   src = fetchFromGitHub {
+     owner = "Qv2ray";
+     repo = "Qv2ray";
+-    rev = "fb44fb1421941ab192229ff133bc28feeb4a8ce5";
+-    sha256 = "sha256-TngDgLXKyAoQFnXpBNaz4QjfkVwfZyuQwatdhEiI57U=";
++    rev = "aea9981cc28fe25de55207b93d86036b30d467d2";
++    hash = "sha256-ySXAF6fkkKsafuSa3DxkOuRjSyiCDUZRevcfJRp7LPM=";
+     fetchSubmodules = true;
+   };
+ 
