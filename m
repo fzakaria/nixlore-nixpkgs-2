@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] nextcloud25: 25.0.6 -> 25.0.7
-Date: Mon, 12 Jun 2023 15:53:59 +0000
-Message-ID: <237381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud25: 25.0.6 -> 25.0.7
+Date: Mon, 12 Jun 2023 15:54:00 +0000
+Message-ID: <237381.patch.6010d00b5388@nixpkgs.nixlore.dev>
+In-Reply-To: <237381@nixpkgs.nixlore.dev>
+References: <237381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237381/commits/6010d00b5388c6c36362f524c87d4341c4ac07d5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #236821.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+ChangeLog: https://nextcloud.com/changelog/#25-0-7
+(cherry picked from commit d78f88200558d61625abfc08541a765443d4ccf2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237381
-base-commit: eef86b8a942913a828b9ef13722835f359deef29
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index ccc5e35886fe..4f1dc186e99c 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -57,8 +57,8 @@ in {
+   };
+ 
+   nextcloud25 = generic {
+-    version = "25.0.6";
+-    sha256 = "sha256-fYtO3CZ5oNpaIs+S+emMrxqYNlck0AC43fxdiomsjDg=";
++    version = "25.0.7";
++    sha256 = "sha256-LpAUcSXW1riFpW3PnAC774tKE1PNE6ypVRXZlnZvNF8=";
+   };
+ 
+   nextcloud26 = generic {
