@@ -1,15 +1,23 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] groestlcoin: 24.0.1 -> 25.0
-Date: Mon, 12 Jun 2023 09:42:44 +0000
-Message-ID: <236499.c1586973693@nixpkgs.nixlore.dev>
-In-Reply-To: <236499@nixpkgs.nixlore.dev>
-References: <236499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pixelfed: Fix missing permissions for nginx serving files
+Date: Mon, 12 Jun 2023 09:59:12 +0000
+Message-ID: <236134.rc1226403006@nixpkgs.nixlore.dev>
+In-Reply-To: <236134.rc1219707570@nixpkgs.nixlore.dev>
+References: <236134@nixpkgs.nixlore.dev> <236134.rc1219707570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236499#issuecomment-1586973693
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134#discussion_r1226403006
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Do you want me to force push or is it ok like this?
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -391,6 +392,9 @@ in {
+>          rsync -av --no-perms ${pixelfed}/storage-static/ ${cfg.dataDir}/storage
+>          chmod -R +w ${cfg.dataDir}/storage
+>  
+> +        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
+> +        chmod -R g+rX ${cfg.dataDir}/storage/app/public
+
+You convinced me ;)
