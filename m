@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Mon, 12 Jun 2023 23:37:46 +0000
-Message-ID: <234615.rc1227342176@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift-corelibs: set NIX_COREFOUNDATION_RPATH in a hook
+Date: Mon, 12 Jun 2023 23:39:48 +0000
+Message-ID: <234861.c1588252159@nixpkgs.nixlore.dev>
+In-Reply-To: <234861@nixpkgs.nixlore.dev>
+References: <234861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227342176
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234861#issuecomment-1588252159
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -175,6 +175,41 @@ rec {
-> [...]
-> +
-> +     Example:
-> +       flattenAttrsCond
-> +         # never stop recursing
-> +         (as: true)
-> +         (path: value: [ {name = lib.concatStringsSep "." (lib.reverseList path) } ] )
-> +         { a.b = 1; c.d = 2; }
-> +         => { "a.b" = 1; "c.d" = 2; }
-
-It actually returns `{ name = "c"; }`, so the function does not return list of name value pairs.
+Thank you! I can confirm that this was the final piece of the puzzle in my quest towards bit-for-bit reproducibility: my project now builds the exact same bits across all 4 combinations of Linux/macOS and x86_64/M1.
