@@ -1,16 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] limesurvey: 5.6.9+230306 -> 5.6.25+230605
-Date: Mon, 12 Jun 2023 17:19:24 +0000
-Message-ID: <237395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesurvey: 5.6.9+230306 -> 5.6.25+230605
+Date: Mon, 12 Jun 2023 17:19:25 +0000
+Message-ID: <237395.patch.f400bfd23a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <237395@nixpkgs.nixlore.dev>
+References: <237395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237395/commits/f400bfd23a9ff21837763d300f9ab289507ae44e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Changelog: https://github.com/LimeSurvey/LimeSurvey/blob/5.6.25%2B230605/docs/release_notes.txt
 
@@ -20,34 +20,27 @@ This upgrade contains security fixes:
 * Removed vulnerable example files
 * Administrator can change his own password without entering the existing one
 * Unsafe way to detect IP address against brute-force attacks
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 237395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- limesurvey
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237395
-base-commit: eb58316ab552fee6d2dae5af04c6d1daff6c99a5
+ pkgs/servers/limesurvey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
+index ce75e8de8b5a..502a7f52969f 100644
+--- a/pkgs/servers/limesurvey/default.nix
++++ b/pkgs/servers/limesurvey/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "limesurvey";
+-  version = "5.6.9+230306";
++  version = "5.6.25+230605";
+ 
+   src = fetchFromGitHub {
+     owner = "LimeSurvey";
+     repo = "LimeSurvey";
+     rev = version;
+-    hash = "sha256-FBcpP9Zb4flr1AZlocRW8xx9UCXJAU9aaGXcWQE6iWc=";
++    hash = "sha256-xJG734R4vMwF6jz6sERpbyoEvYtoir56EM0MrtMK+uI=";
+   };
+ 
+   phpConfig = writeText "config.php" ''
