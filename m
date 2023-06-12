@@ -1,30 +1,23 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1e: fix build with updated Darwin stdenv
-Date: Mon, 12 Jun 2023 22:01:12 +0000
-Message-ID: <234868.c1588164492@nixpkgs.nixlore.dev>
-In-Reply-To: <234868@nixpkgs.nixlore.dev>
-References: <234868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Mon, 12 Jun 2023 23:27:34 +0000
+Message-ID: <234615.rc1227337238@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234868#issuecomment-1588164492
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227337238
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rav1e was updated recently, so I’m going to test to see whether this fix is still necessary. I’m not able to reproduce using the following. The build succeeds.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -175,6 +175,41 @@ rec {
+>             + "\n")
+>      + (toINI { inherit mkSectionName mkKeyValue listsAsDuplicateKeys; } sections);
+>  
+> +  /* Apply a function to a recursive attrset to flatten it and take a additional
+> +     function that tells it whether to stop recursing. The function takes a reversed
 
-Note: Using a newer LLVM is required because the older one uses the `strip` from cctools. #237429 must be applied to fix the build with cctools-llvm and a newer LLVM.
-
-```
-$ nix repl . --system x86_64-darwin
-nix-repl> stdenvCctoolsLlvm = overrideCC stdenv (stdenv.cc.override {
-  bintools = stdenv.cc.bintools.override {
-    bintools = stdenv.cc.bintools.bintools.override {
-      cctools = darwin.cctools-llvm.override { llvmPackages = llvmPackages_15; };
-    };
-  };
-  libc = pkgs.darwin.Libsystem;
-})
-nix-repl> :b rav1e.override { stdenv = stdenvCctoolsLlvm; }
-```
+It is bit confusing that it talks about the second function argument before mentioning the first one.
