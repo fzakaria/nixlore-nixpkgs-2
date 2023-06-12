@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eikooc" <eikooc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PANGO - Some fonts don't work on nixos 22.11
-Date: Sat, 10 Jun 2023 16:59:25 +0000
-Message-ID: <229585.c1585735089@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 06:47:49 +0000
+Message-ID: <229585.c1586687337@nixpkgs.nixlore.dev>
 In-Reply-To: <229585@nixpkgs.nixlore.dev>
 References: <229585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1585735089
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1586687337
+X-GitHub-Login: eikooc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not saying it's needed.  I don't know; it was just an idea trying to narrow down where the issue might be.  EDIT: I had thought that perhaps some of our changes don't have an effect for the key by which caching happens and that might matter.
+I tried running the above command and it fixed the issue for me. I am just uncertain why it would work at all. I thought a `rebuild` would do the same for me on NixOS
