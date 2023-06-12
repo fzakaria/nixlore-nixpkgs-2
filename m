@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.21.1 -> 1.22.1
-Date: Mon, 12 Jun 2023 11:02:02 +0000
-Message-ID: <232581.merged.1686567722@nixpkgs.nixlore.dev>
-In-Reply-To: <232581@nixpkgs.nixlore.dev>
-References: <232581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: init 1.27.1+k3s1; add 'builder' abstraction to allow 1.26 + 1.27 to share code
+Date: Mon, 12 Jun 2023 19:39:35 +0000
+Message-ID: <232963.r1475681073@nixpkgs.nixlore.dev>
+In-Reply-To: <232963@nixpkgs.nixlore.dev>
+References: <232963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232581
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232963#pullrequestreview-1475681073
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0b4bee501b043f9528881c84e3b53a40ecf7389.
+Approved.
+
+Reviewed-by: farcaller <farcaller@users.noreply.github.com>
