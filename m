@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: discard string context for X-Restart-Triggers
-Date: Mon, 12 Jun 2023 19:13:32 +0000
-Message-ID: <236367.c1587930239@nixpkgs.nixlore.dev>
-In-Reply-To: <236367@nixpkgs.nixlore.dev>
-References: <236367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
+Date: Mon, 12 Jun 2023 21:20:53 +0000
+Message-ID: <236295.rc1227255837@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.rc1220789114@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.rc1220789114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236367#issuecomment-1587930239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227255837
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know but that sounds reasonable but it also shows that oversights can happen which could be easily avoided.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -47,10 +69,6 @@ in
+>            description = lib.mdDoc "Port where lemmy should listen for incoming requests.";
+>          };
+>  
+> -        options.federation = {
+> -          enabled = mkEnableOption (lib.mdDoc "activitypub federation");
+> -        };
+> -
+
+Marking this as resolved since it was changed to issue a warning.
