@@ -1,32 +1,22 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matplotlib: add numpy to nativeBuildInputs to fix cross compilation
-Date: Mon, 12 Jun 2023 10:42:39 +0000
-Message-ID: <237334.patch.bae7e4510ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <237334@nixpkgs.nixlore.dev>
-References: <237334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/top-level: change extraDependencies from packages to paths
+Date: Mon, 12 Jun 2023 10:44:43 +0000
+Message-ID: <237259.c1587071930@nixpkgs.nixlore.dev>
+In-Reply-To: <237259@nixpkgs.nixlore.dev>
+References: <237259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237334/commits/bae7e4510ceb199ede4c8a3f05acf127507f8f16
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259#issuecomment-1587071930
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes cross compilation of matplotlib by adding numpy to
-nativeBuildInputs.
----
- pkgs/development/python-modules/matplotlib/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> because there's no "store path or descendant" type.
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index d71b9cce7af9..b35d6ec4a0a2 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -116,6 +116,7 @@ buildPythonPackage rec {
-     pkg-config
-     pybind11
-     setuptools-scm
-+    numpy
-   ];
- 
-   buildInputs = [
+We could call that `types.pathInStore` perhaps.
+
+
+> Honestly I'm not sure why anyone would ever use `types.package` at this point.
+
+Packages and paths *should* be treated differently, because packages can have multiple outputs. I'm pretty sure `extraDependencies` doesn't treat packages like packages. What even is the implied usage for those packages? Should it keep `.doc`? Does that even make sense? We should probably rename it to `extraPaths`, so that you can guess the behavior correctly, as it effectively just takes the `outPath`.
