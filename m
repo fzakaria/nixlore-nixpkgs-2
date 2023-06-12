@@ -1,22 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.polars: Fix build on darwin
-Date: Mon, 12 Jun 2023 23:57:26 +0000
-Message-ID: <237418.c1588262364@nixpkgs.nixlore.dev>
-In-Reply-To: <237418@nixpkgs.nixlore.dev>
-References: <237418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] mupdf: actually build and install the shared libraries version
+Date: Mon, 12 Jun 2023 23:58:24 +0000
+Message-ID: <237337.merged.1686614304@nixpkgs.nixlore.dev>
+In-Reply-To: <237337@nixpkgs.nixlore.dev>
+References: <237337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237418#issuecomment-1588262364
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237337
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237418` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.polars
-- python310Packages.polars.dist
-- python311Packages.polars
-- python311Packages.polars.dist
+Merged into staging-23.05 as ee87f6dab81d1fba5f652121c1cc074b8c840287.
