@@ -1,22 +1,26 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "liyangau" <liyangau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: bubblewrap and disable gamemodeSupport by default
-Date: Mon, 12 Jun 2023 08:37:42 +0000
-Message-ID: <236655.r1474360738@nixpkgs.nixlore.dev>
-In-Reply-To: <236655@nixpkgs.nixlore.dev>
-References: <236655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: init at 1.22.0
+Date: Mon, 12 Jun 2023 08:38:15 +0000
+Message-ID: <236839.rc1226295539@nixpkgs.nixlore.dev>
+In-Reply-To: <236839.rc1226071466@nixpkgs.nixlore.dev>
+References: <236839@nixpkgs.nixlore.dev> <236839.rc1226071466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236655#pullrequestreview-1474360738
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236839#discussion_r1226295539
+X-GitHub-Login: liyangau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
+> @@ -0,0 +1,40 @@
+> +{ buildGoModule, lib, installShellFiles, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "deck";
+> +  version = "1.22.0";
+> +  sha = "7447a09";
 
-> I don't want to pass the whole ~/.config since some apps store credentials here. Requiring /run/current-system is strange. Maybe there are some impure parts?
+Is it standard to have a `pname`, `version` in `buildGoModule`?
 
-Yes, completely agree with that.
-Yeah, I have qt plugins installed as global packages, they are picked up from `/run/current-system`.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+The `sha` variable will be pass to `ldflags`, it is the short hash of the commit.
