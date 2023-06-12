@@ -1,15 +1,23 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Mon, 12 Jun 2023 09:03:34 +0000
-Message-ID: <236514.merged.1686560614@nixpkgs.nixlore.dev>
-In-Reply-To: <236514@nixpkgs.nixlore.dev>
-References: <236514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pixelfed: Fix missing permissions for nginx serving files
+Date: Mon, 12 Jun 2023 09:13:41 +0000
+Message-ID: <236134.rc1226344808@nixpkgs.nixlore.dev>
+In-Reply-To: <236134.rc1219707570@nixpkgs.nixlore.dev>
+References: <236134@nixpkgs.nixlore.dev> <236134.rc1219707570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236514
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134#discussion_r1226344808
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c22490009755bf71edf904bd4562b05e5e0d3d5a.
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -391,6 +392,9 @@ in {
+>          rsync -av --no-perms ${pixelfed}/storage-static/ ${cfg.dataDir}/storage
+>          chmod -R +w ${cfg.dataDir}/storage
+>  
+> +        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
+> +        chmod -R g+rX ${cfg.dataDir}/storage/app/public
+
+Regarding using systemd.tmpfiles for file permissions, I thing that it is run before starting the different services, in that case the files won't be present yet to have their permissions changed
