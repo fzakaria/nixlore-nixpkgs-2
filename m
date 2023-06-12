@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fclones: 0.31.1 -> 0.32.1
-Date: Mon, 12 Jun 2023 17:30:23 +0000
-Message-ID: <237351.merged.1686591023@nixpkgs.nixlore.dev>
-In-Reply-To: <237351@nixpkgs.nixlore.dev>
-References: <237351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wamr: use finalAttrs pattern
+Date: Mon, 12 Jun 2023 17:34:07 +0000
+Message-ID: <237399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237351
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237399
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2827e4727dcab4115ac233ec2596d067190c6ec1.
+Bot-based backport to `release-23.05`, triggered by a label in #236944.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237399
+base-commit: eb58316ab552fee6d2dae5af04c6d1daff6c99a5
