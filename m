@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensearch: 2.7.0 -> 2.8.0
-Date: Mon, 12 Jun 2023 23:20:50 +0000
-Message-ID: <237445.patch.b932bddfc707@nixpkgs.nixlore.dev>
-In-Reply-To: <237445@nixpkgs.nixlore.dev>
-References: <237445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Mon, 12 Jun 2023 23:22:17 +0000
+Message-ID: <237439.rc1227334770@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1227320249@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1227320249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237445/commits/b932bddfc707646a9801e1a0884decb2da89cd15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1227334770
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/opensearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/unit-files.nix b/pkgs/top-level/unit-files.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  baseDirectory = ../unit;
+> +
+> +  entries = readDir baseDirectory;
+> +  shards = attrNames entries;
+> +
+> +  # Return the name mappings in a single shard
+> +  # Type: String -> AttrsOf Path
+> +  namesForShard = shard:
 
-diff --git a/pkgs/servers/search/opensearch/default.nix b/pkgs/servers/search/opensearch/default.nix
-index 609b71cffdf3..95bb7e92e820 100644
---- a/pkgs/servers/search/opensearch/default.nix
-+++ b/pkgs/servers/search/opensearch/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "opensearch";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchurl {
-     url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${version}/opensearch-${version}-linux-x64.tar.gz";
--    hash = "sha256-qghqFcwfGDtKVyJW3Hb9Ad8UPh2dfhzxwyCZOp7mGmM=";
-+    hash = "sha256-64vWis+YQfjOw8eaYi1nggq/Q2ErqqcEuISXPGROypc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Oh right, that might work! I'll give it a go when I work on this the next time!
