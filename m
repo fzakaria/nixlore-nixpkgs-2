@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple_sdk_11_0.stdenv: replace extraBuildInputs with CF from 11.0 SDK
-Date: Mon, 12 Jun 2023 09:55:22 +0000
-Message-ID: <234863.merged.1686563722@nixpkgs.nixlore.dev>
-In-Reply-To: <234863@nixpkgs.nixlore.dev>
-References: <234863@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_neovimUtils.grammarToPlugin:_install_tree-sitte?= =?utf-8?q?r_grammars_for_neovim_=E2=80=A6?=
+Date: Mon, 12 Jun 2023 13:35:29 +0000
+Message-ID: <234993.r1474945307@nixpkgs.nixlore.dev>
+In-Reply-To: <234993@nixpkgs.nixlore.dev>
+References: <234993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234863
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234993#pullrequestreview-1474945307
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e23fe5c0b68090f4a5522d03c80bf8176d1aff5a.
+Approved.
+
+@ofborg build vimPlugins.nvim-treesitter.tests
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
