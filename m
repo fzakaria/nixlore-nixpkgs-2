@@ -1,12 +1,12 @@
 From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pixelfed: Fix missing permissions for nginx serving files
-Date: Mon, 12 Jun 2023 09:13:41 +0000
-Message-ID: <236134.rc1226344808@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 09:21:03 +0000
+Message-ID: <236134.rc1226353723@nixpkgs.nixlore.dev>
 In-Reply-To: <236134.rc1219707570@nixpkgs.nixlore.dev>
 References: <236134@nixpkgs.nixlore.dev> <236134.rc1219707570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134#discussion_r1226344808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236134#discussion_r1226353723
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
 > +        chmod -R g+rX ${cfg.dataDir}/storage/app/public
 
-Regarding using systemd.tmpfiles for file permissions, I thing that it is run before starting the different services, in that case the files won't be present yet to have their permissions changed
+Furthermore, when using `Z` to apply permissions recursively there is no difference between files and directories, in contrast to `chmod +X`, which would be a problem
