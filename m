@@ -1,10 +1,12 @@
-From: "kamalmarhubi" <kamalmarhubi@users.noreply.github.com>
+From: "Kamal Al Marhubi" <kamal@wave.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.polars: Fix build on darwin
-Date: Mon, 12 Jun 2023 19:45:45 +0000
-Message-ID: <237418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.polars: Fix build on darwin
+Date: Mon, 12 Jun 2023 19:45:46 +0000
+Message-ID: <237418.patch.f5ff9a0409d8@nixpkgs.nixlore.dev>
+In-Reply-To: <237418@nixpkgs.nixlore.dev>
+References: <237418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237418/commits/f5ff9a0409d8e457327b4c6720ab8f6644e1b3fe
 X-GitHub-Login: kamalmarhubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +21,8 @@ The build had been failing with an error like
       = note: ld: framework not found Security
               clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
 
-Adding the Security framework to buildInputs appears to have solved that.
+Adding the Security framework to buildInputs appears to have solved
+that.
 
 Demonstration:
 
@@ -45,7 +48,40 @@ Demonstration:
             4
             5
     ]
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237418
-base-commit: f51499490bd8edb94b8cd31b5500b9b0a23807b2
+ pkgs/development/python-modules/polars/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
+index 2a1a9d85ff08..264b7a28b4da 100644
+--- a/pkgs/development/python-modules/polars/default.nix
++++ b/pkgs/development/python-modules/polars/default.nix
+@@ -6,6 +6,7 @@
+ , libiconv
+ , fetchFromGitHub
+ , typing-extensions
++, darwin
+ }:
+ let
+   pname = "polars";
+@@ -48,7 +49,10 @@ buildPythonPackage {
+ 
+   nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++    darwin.apple_sdk.frameworks.Security
++  ];
+ 
+   pythonImportsCheck = [ "polars" ];
+   # nativeCheckInputs = [
+@@ -62,7 +66,7 @@ buildPythonPackage {
+   # ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
++    broken = (stdenv.isLinux && stdenv.isAarch64);
+     description = "Fast multi-threaded DataFrame library in Rust | Python | Node.js ";
+     homepage = "https://github.com/pola-rs/polars";
+     license = licenses.asl20;
