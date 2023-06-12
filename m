@@ -1,23 +1,18 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sway-unwrapped: rename wlroots_0_16 argument to wlroots
-Date: Mon, 12 Jun 2023 22:54:11 +0000
-Message-ID: <237044.rc1227319801@nixpkgs.nixlore.dev>
-In-Reply-To: <237044.patch.898559e730be@nixpkgs.nixlore.dev>
-References: <237044@nixpkgs.nixlore.dev> <237044.patch.898559e730be@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 22:56:19 +0000
+Message-ID: <237044.r1475928032@nixpkgs.nixlore.dev>
+In-Reply-To: <237044@nixpkgs.nixlore.dev>
+References: <237044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237044#discussion_r1227319801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237044#pullrequestreview-1475928032
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
-> @@ -16,7 +16,7 @@ assert extraSessionCommands != "" -> withBaseWrapper;
->  with lib;
->  
->  let
-> -  sway = sway-unwrapped.override { inherit isNixOS enableXWayland; };
-> +  sway = sway-unwrapped.overrideAttrs (oa: { inherit isNixOS enableXWayland; });
+Hm, I'm not entirely convinced on inheriting the "config/override flags" (would be better if we already had a proper mechanism for package configuration flags in Nixpkgs) but I don't really mind so feel free to merge if it helps for your / the home-manager use-case ;)
+(But those arguments aren't guaranteed to remain stable so relying on them is a bit dangerous - we try to avoid even such (internal) "breaking" changes to the Sway package though.)
 
-Hm, I would've kept the old code here. IMO `override` is preferable but I've never looked into the technical details and the documentation doesn't make any such statement either so `overrideAttrs` is also fine with me. Enabling both `override` and `overrideAttrs` makes things a bit "confusing" though (but dropping the package arguments probably causes unnecessary trouble for users who `override` Sway.
+It's a bit unfortunate that we loose the `assert` but it should be fine.
