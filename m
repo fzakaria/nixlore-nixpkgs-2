@@ -1,40 +1,50 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages:_fixes_for_OCaml_=E2=89=A5_5.0?=
-Date: Mon, 12 Jun 2023 07:24:41 +0000
-Message-ID: <237304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.mariadb: fix for OCaml 5.0
+Date: Mon, 12 Jun 2023 07:24:42 +0000
+Message-ID: <237304.patch.75b5f4b106e0@nixpkgs.nixlore.dev>
+In-Reply-To: <237304@nixpkgs.nixlore.dev>
+References: <237304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237304/commits/75b5f4b106e04e47611d7309d0e7531d5c07840a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Small patches, waiting for upstream releases.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237304
-base-commit: 30620750e8915bc6ebebfa1da65a746d3b03717b
+ .../development/ocaml-modules/mariadb/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mariadb/default.nix b/pkgs/development/ocaml-modules/mariadb/default.nix
+index 4aaaf11450bb..397402481839 100644
+--- a/pkgs/development/ocaml-modules/mariadb/default.nix
++++ b/pkgs/development/ocaml-modules/mariadb/default.nix
+@@ -1,5 +1,6 @@
+ { lib, fetchurl, stdenv
+-, ocaml, findlib, ocamlbuild
++, fetchpatch
++, ocaml, findlib, ocamlbuild, camlp-streams
+ , ctypes, mariadb, libmysqlclient }:
+ 
+ lib.throwIfNot (lib.versionAtLeast ocaml.version "4.07")
+@@ -14,8 +15,18 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-3/C1Gz6luUzS7oaudLlDHMT6JB2v5OdbLVzJhtayHGM=";
+   };
+ 
++  patches = fetchpatch {
++    url = "https://github.com/andrenth/ocaml-mariadb/commit/9db2e4d8dec7c584213d0e0f03d079a36a35d9d5.patch";
++    hash = "sha256-heROtU02cYBJ5edIHMdYP1xNXcLv8h79GYGBuudJhgE=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.ml --replace '#use "topfind"' \
++      '#directory "${findlib}/lib/ocaml/${ocaml.version}/site-lib/";; #use "topfind"'
++  '';
++
+   nativeBuildInputs = [ ocaml findlib ocamlbuild ];
+-  buildInputs = [ mariadb libmysqlclient ];
++  buildInputs = [ mariadb libmysqlclient camlp-streams ocamlbuild ];
+   propagatedBuildInputs = [ ctypes ];
+ 
+   strictDeps = true;
