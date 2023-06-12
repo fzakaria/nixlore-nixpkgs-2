@@ -1,40 +1,136 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: build on darwin
-Date: Mon, 12 Jun 2023 17:39:52 +0000
-Message-ID: <237401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: build on darwin
+Date: Mon, 12 Jun 2023 17:39:53 +0000
+Message-ID: <237401.patch.d13769fd8e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <237401@nixpkgs.nixlore.dev>
+References: <237401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237401/commits/d13769fd8e4a22bc302c37e428ea25959b8ceba9
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/221882
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237401
-base-commit: 2c9ecd1f0400076a4d6b2193ad468ff0a7e7fdc5
+ pkgs/servers/clickhouse/default.nix | 45 ++++++++++++++++++-----------
+ pkgs/top-level/all-packages.nix     |  2 +-
+ 2 files changed, 29 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 92955d9d8e91..12d2b3228304 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, stdenv
++, llvmPackages
+ , fetchFromGitHub
+ , cmake
+ , ninja
+@@ -7,6 +7,8 @@
+ , perl
+ , yasm
+ , nixosTests
++, darwin
++, findutils
+ 
+ # currently for BLAKE3 hash function
+ , rustSupport ? true
+@@ -17,7 +19,13 @@
+ , rustPlatform
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  inherit (llvmPackages) stdenv;
++  mkDerivation = (
++    if stdenv.isDarwin
++    then darwin.apple_sdk_11_0.llvmPackages_15.stdenv
++    else llvmPackages.stdenv).mkDerivation;
++in mkDerivation rec {
+   pname = "clickhouse";
+   version = "23.3.3.52";
+ 
+@@ -26,20 +34,16 @@ stdenv.mkDerivation rec {
+     repo = "ClickHouse";
+     rev = "v${version}-lts";
+     fetchSubmodules = true;
+-    hash = "sha256-yeoL3HA1wRDg2+t3FtrM4wBtuu94Lpe4xxGxc09duQI=";
+-    name = "clickhouse-${rev}.tar.gz";
++    hash = "sha256-fVwwMj0WbyCbe4WfpYMGVM6vXFgHsjg9MUZbNyd+a/w=";
+     postFetch = ''
+-      # compress to not exceed the 4GB output limit
+-      # try to make a deterministic tarball
+-      tar -I 'gzip -n' \
+-        --sort=name \
+-        --mtime=1970-01-01 \
+-        --owner=root --group=root \
+-        --numeric-owner --mode=go=rX,u+rw,a-s \
+-        --transform='s@^@source/@S' \
+-        -cf temp  -C "$out" .
+-      rm -r "$out"
+-      mv temp "$out"
++      # delete files that make the source too big
++      rm -rf $out/contrib/llvm-project/llvm/test
++      rm -rf $out/contrib/llvm-project/clang/test
++      rm -rf $out/contrib/croaring/benchmarks
++
++      # fix case insensitivity on macos https://github.com/NixOS/nixpkgs/issues/39308
++      rm -rf $out/contrib/sysroot/linux-*
++      rm -rf $out/contrib/liburing/man
+     '';
+   };
+ 
+@@ -51,6 +55,10 @@ stdenv.mkDerivation rec {
+     perl
+   ] ++ lib.optionals stdenv.isx86_64 [
+     yasm
++  ] ++ lib.optionals stdenv.isDarwin [
++    llvmPackages.bintools
++    findutils
++    darwin.bootstrap_cmds
+   ] ++ lib.optionals rustSupport [
+     rustc
+     cargo
+@@ -110,6 +118,9 @@ stdenv.mkDerivation rec {
+       --replace 'git rev-parse --show-toplevel' '$src'
+     substituteInPlace utils/check-style/check-style \
+       --replace 'git rev-parse --show-toplevel' '$src'
++  '' + lib.optionalString stdenv.isDarwin ''
++    sed -i 's|gfind|find|' cmake/tools.cmake
++    sed -i 's|ggrep|grep|' cmake/tools.cmake
+   '' + lib.optionalString rustSupport ''
+ 
+     pushd contrib/corrosion/generator
+@@ -129,7 +140,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DENABLE_TESTS=OFF"
+-    "-DENABLE_CCACHE=0"
++    "-DCOMPILER_CACHE=disabled"
+     "-DENABLE_EMBEDDED_COMPILER=ON"
+     "-DWERROR=OFF"
+   ];
+@@ -157,7 +168,7 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ orivej ];
+ 
+     # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+-    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) platforms.linux;
++    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) (platforms.linux ++ platforms.darwin);
+     broken = stdenv.buildPlatform != stdenv.hostPlatform;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77742af33997..2640a996a6bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25483,7 +25483,7 @@ with pkgs;
+   clamsmtp = callPackage ../servers/mail/clamsmtp { };
+ 
+   clickhouse = callPackage ../servers/clickhouse {
+-    stdenv = llvmPackages_15.stdenv;
++    llvmPackages = llvmPackages_15;
+   };
+ 
+   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
