@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.229 -> 0.6.236
-Date: Mon, 12 Jun 2023 05:00:43 +0000
-Message-ID: <237288.patch.59f6636b3692@nixpkgs.nixlore.dev>
-In-Reply-To: <237288@nixpkgs.nixlore.dev>
-References: <237288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
+Date: Mon, 12 Jun 2023 05:02:58 +0000
+Message-ID: <237151.rc1226084578@nixpkgs.nixlore.dev>
+In-Reply-To: <237151.rc1225948637@nixpkgs.nixlore.dev>
+References: <237151@nixpkgs.nixlore.dev> <237151.rc1225948637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237288/commits/59f6636b3692e3f8f41e738dae292c3391b257e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#discussion_r1226084578
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/brev-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +
+> +  # i686 patches from https://github.com/andrewwutw/build-djgpp/issues/45#issuecomment-1484010755
+> +  patchPhase = ''
+> +    for f in "build-djgpp.sh" "script/${version}" "setenv/copyfile.sh"; do
+> +      substituteInPlace "$f" --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
+> +    done
+> +  '' + lib.optionalString i686Build ''
+> +    sed -e 's/i586/i686/g' -e 's:"Building DXE tools.":"Building DXE tools." ; for Z in src/{makefile.def,dxe/makefile.dxe} ; do ( sed "s/i586/i686/g" $Z > $Z-i686 ; mv -v $Z{-i686,} ) ; done :g' script/${version} >script/${buildVersion}
 
-diff --git a/pkgs/development/misc/brev-cli/default.nix b/pkgs/development/misc/brev-cli/default.nix
-index 35583d835979..ddd5ceee54bb 100644
---- a/pkgs/development/misc/brev-cli/default.nix
-+++ b/pkgs/development/misc/brev-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.229";
-+  version = "0.6.236";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DZ1WLuGoMndnLuvvoOQTkSG0v5Vd5z0zDAs5YLymT18=";
-+    sha256 = "sha256-QfdIGCuXMxrTfeGBf3O9+/OjrFhxNzN6ZGH7cHbcxkw=";
-   };
- 
-   vendorHash = "sha256-IR/tgqh8rS4uN5jSOcopCutbHCKHSU9icUfRhOgu4t8=";
+agreed, refactored into sanity.
