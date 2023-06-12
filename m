@@ -1,40 +1,27 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.53.0 -> 1.53.2
-Date: Mon, 12 Jun 2023 03:56:02 +0000
-Message-ID: <237284.patch.1115715e8239@nixpkgs.nixlore.dev>
-In-Reply-To: <237284@nixpkgs.nixlore.dev>
-References: <237284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
+Date: Mon, 12 Jun 2023 04:00:59 +0000
+Message-ID: <237151.rc1226059363@nixpkgs.nixlore.dev>
+In-Reply-To: <237151.rc1225948653@nixpkgs.nixlore.dev>
+References: <237151@nixpkgs.nixlore.dev> <237151.rc1225948653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237284/commits/1115715e8239ea35101b072beede2a225d4b7141
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#discussion_r1226059363
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +  '' + lib.optionalString i686Build ''
+> +    sed -e 's/i586/i686/g' -e 's:"Building DXE tools.":"Building DXE tools." ; for Z in src/{makefile.def,dxe/makefile.dxe} ; do ( sed "s/i586/i686/g" $Z > $Z-i686 ; mv -v $Z{-i686,} ) ; done :g' script/${version} >script/${buildVersion}
+> +    chmod -v 755 script/${buildVersion}
+> +    sed -e 's/i586/i686/g' setenv/setenv >setenv/setenv-i686
+> +    mv -v setenv/setenv{-i686,}
+> +  '';
+> +
+> +  buildInputs = [ bison curl file flex makeWrapper perl texinfo unzip which ];
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 796d3912f977..5c06c8181e3e 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "raycast";
--  version = "1.53.0";
-+  version = "1.53.2";
- 
-   src = fetchurl {
-     # https://github.com/NixOS/nixpkgs/pull/223495
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
-     # to host GitHub Actions to periodically check for updates
-     # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
-     url = "https://archive.org/download/raycast/raycast-${version}.dmg";
--    sha256 = "sha256-IkLbfuzkgO/E8U8PjZ6NQ28WEVeBumKYbbKpK/LPwNY=";
-+    sha256 = "sha256-e2UGS1LSBj0xZu0gWlb8SiXhx1sZzcZDOGPhg6ziI9c=";
-   };
- 
-   dontPatch = true;
+done
