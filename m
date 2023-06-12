@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] cinnamon.cinnamon-common: Partially backport #236641
-Date: Mon, 12 Jun 2023 08:20:21 +0000
-Message-ID: <237269.merged.1686558021@nixpkgs.nixlore.dev>
-In-Reply-To: <237269@nixpkgs.nixlore.dev>
-References: <237269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.16.4 -> 0.16.7
+Date: Mon, 12 Jun 2023 08:20:29 +0000
+Message-ID: <237289.merged.1686558029@nixpkgs.nixlore.dev>
+In-Reply-To: <237289@nixpkgs.nixlore.dev>
+References: <237289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237269
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237289
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a62f7d912db4905f7bd5aa7e64c17efb7112f044.
+Merged into master as 2be271ed331a371708a1119aa47c8d27324775fa.
