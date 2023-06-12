@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.functoria:_4.3.4_=E2=86=92_4.3.6_?= =?utf-8?q?(w/_fixes_for_OCaml_5.0)?=
-Date: Mon, 12 Jun 2023 05:19:52 +0000
-Message-ID: <236026.c1586601235@nixpkgs.nixlore.dev>
-In-Reply-To: <236026@nixpkgs.nixlore.dev>
-References: <236026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/invidious: add automaticRestart option
+Date: Mon, 12 Jun 2023 06:52:39 +0000
+Message-ID: <236025.rc1226166831@nixpkgs.nixlore.dev>
+In-Reply-To: <236025.rc1222063352@nixpkgs.nixlore.dev>
+References: <236025@nixpkgs.nixlore.dev> <236025.rc1222063352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236026#issuecomment-1586601235
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236025#discussion_r1226166831
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #237290
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -155,6 +159,27 @@ in
+>        description = lib.mdDoc "The Invidious package to use.";
+>      };
+>  
+> +    automaticRestart = {
+
+@infinisil what is your opinion on this ? Should we leave the option (for me, it doesn't hurt anyone) or simply set the restart policy directly (with `mkDefault` though) ?
