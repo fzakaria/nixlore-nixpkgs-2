@@ -1,40 +1,40 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raycast: 1.53.0 -> 1.53.2
-Date: Mon, 12 Jun 2023 03:56:01 +0000
-Message-ID: <237284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raycast: 1.53.0 -> 1.53.2
+Date: Mon, 12 Jun 2023 03:56:02 +0000
+Message-ID: <237284.patch.1115715e8239@nixpkgs.nixlore.dev>
+In-Reply-To: <237284@nixpkgs.nixlore.dev>
+References: <237284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237284/commits/1115715e8239ea35101b072beede2a225d4b7141
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-raycast: 1.53.0 -> 1.53.2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237284
-base-commit: 95a1354eb3438e64ded4c5b2e6aa41301f293020
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index 796d3912f977..5c06c8181e3e 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -6,7 +6,7 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "raycast";
+-  version = "1.53.0";
++  version = "1.53.2";
+ 
+   src = fetchurl {
+     # https://github.com/NixOS/nixpkgs/pull/223495
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+     # to host GitHub Actions to periodically check for updates
+     # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
+     url = "https://archive.org/download/raycast/raycast-${version}.dmg";
+-    sha256 = "sha256-IkLbfuzkgO/E8U8PjZ6NQ28WEVeBumKYbbKpK/LPwNY=";
++    sha256 = "sha256-e2UGS1LSBj0xZu0gWlb8SiXhx1sZzcZDOGPhg6ziI9c=";
+   };
+ 
+   dontPatch = true;
