@@ -1,44 +1,43 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-airflow: fix passthru overriding
-Date: Mon, 12 Jun 2023 18:43:44 +0000
-Message-ID: <237408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-airflow: fix passthru overriding
+Date: Mon, 12 Jun 2023 18:43:45 +0000
+Message-ID: <237408.patch.138565e8df3f@nixpkgs.nixlore.dev>
+In-Reply-To: <237408@nixpkgs.nixlore.dev>
+References: <237408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237408/commits/138565e8df3ff7673a383dfa7a66a069ddc2c310
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Keep the `passthru` attributes from previousAttrs
+while adding new attributes.
 
-Keep the original attributes of `passthru` while adding `passthru.pythonPackages` through `overrideAttrs`.
-
-The issue about `passthru` attributes being discarded is encountered while implementing #234651.
-
-Cc `apache-airflow` maintainers: @bhipple @gbpdt @ingenieroariel
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Graham Bennett <gbpdt@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237408
-base-commit: 82e0e21d6a4a9e4079244586b91a4782eb224ecf
+ pkgs/servers/apache-airflow/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/apache-airflow/default.nix b/pkgs/servers/apache-airflow/default.nix
+index e3b3f0ddc20f..7889cf516e7a 100644
+--- a/pkgs/servers/apache-airflow/default.nix
++++ b/pkgs/servers/apache-airflow/default.nix
+@@ -43,12 +43,14 @@ let
+ in
+ # See note in ./python-package.nix for
+ # instructions on manually testing the web UI
+-with python.pkgs; (toPythonApplication apache-airflow).overrideAttrs (_:{
++with python.pkgs; (toPythonApplication apache-airflow).overrideAttrs (previousAttrs: {
+   # Provide access to airflow's modified python package set
+   # for the cases where external scripts need to import
+   # airflow modules, though *caveat emptor* because many of
+   # these packages will not be built by hydra and many will
+   # not work at all due to the unexpected version overrides
+   # here.
+-  passthru.pythonPackages = python.pkgs;
++  passthru = (previousAttrs.passthru or { }) // {
++    pythonPackages = python.pkgs;
++  };
+ })
