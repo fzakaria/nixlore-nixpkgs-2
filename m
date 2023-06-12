@@ -1,19 +1,19 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gudhi: 3.4.1 -> 3.8.0
-Date: Mon, 12 Jun 2023 09:03:50 +0000
-Message-ID: <236864.r1474418346@nixpkgs.nixlore.dev>
-In-Reply-To: <236864@nixpkgs.nixlore.dev>
-References: <236864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: bubblewrap and disable gamemodeSupport by default
+Date: Mon, 12 Jun 2023 09:14:27 +0000
+Message-ID: <236655.c1586929021@nixpkgs.nixlore.dev>
+In-Reply-To: <236655@nixpkgs.nixlore.dev>
+References: <236655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236864#pullrequestreview-1474418346
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236655#issuecomment-1586929021
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As mentioned by @getchoo, we intend to integrate bwrap on a per-instance basis upstream. 
 
-LGTM, nice job!
+One issue that needs to be solved in our impl as well as here is xdg-open. Flatpak does it using portals and proxying *some* dbus interfaces using `xdg-dbus-proxy`.
 
-Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
+Also when I start the bwrapped launcher from this PR I get a warning that the data directory is at a temporary location. Relevant upstream code: https://github.com/PrismLauncher/PrismLauncher/blob/bfe7e3afed286de02dfc1ec4cc2b39f31972d295/launcher/ui/MainWindow.cpp#L1748-L1755
