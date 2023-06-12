@@ -1,45 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.36.9 -> 0.36.10
-Date: Mon, 12 Jun 2023 21:50:09 +0000
-Message-ID: <237432.patch.8f35b33597b5@nixpkgs.nixlore.dev>
-In-Reply-To: <237432@nixpkgs.nixlore.dev>
-References: <237432@nixpkgs.nixlore.dev>
+Subject: Documentation: wgautomesh
+Date: Mon, 12 Jun 2023 21:51:59 +0000
+Message-ID: <237433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237432/commits/8f35b33597b5fa73150d90f87fda65a8ec60dade
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237433
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
+Module `wgautomesh` provides an option [services.wgautomesh.gossipSecretFile](https://search.nixos.org/options?channel=23.05&show=services.wgautomesh.gossipSecretFile&from=0&size=50&sort=alpha_asc&type=packages&query=services.wgautomesh) with the description "File containing the shared secret key to use for gossip encryption. [...].". But there is no information about what the shared secret entails. For example, can it be any string or does it have to be a of a specific format?
+The upstream repo does also not provide this information.
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index a6aa31c03019..0278d711ca59 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -13,11 +13,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.36.9";
-+  version = "0.36.10";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-hWloZBhiJHfnTGVQMuYPZhRvCxD4C+Y0cVF+vQWNU3E=";
-+    sha256 = "sha256-ZnheOHJzoSDnIk8MCOo9L1ss4r7iVwFgImyUM8nyO5c=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration libiconv ];
- 
--  cargoHash = "sha256-bJCK6N4IKwwm9EyixjnACX2x49xa+V+17XaEYACeJWs=";
-+  cargoHash = "sha256-bhIcBj1SZeokVRoF2Pr07FQOK15wScBUavNvlUbjbrA=";
- 
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
+## Proposal
+
+Give a brief sentence describing the format of the shared secret that needs to be stored in that file. E.g., "Can contain any string of arbitrary length" (assuming that's the case).
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237433
