@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: support most of the arches
-Date: Mon, 12 Jun 2023 11:01:14 +0000
-Message-ID: <236581.r1474641707@nixpkgs.nixlore.dev>
-In-Reply-To: <236581@nixpkgs.nixlore.dev>
-References: <236581@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apipkg` build failure on x86_64-linux as of `e3f7ddd4`
+Date: Mon, 12 Jun 2023 11:04:36 +0000
+Message-ID: <236949.c1587101638@nixpkgs.nixlore.dev>
+In-Reply-To: <236949@nixpkgs.nixlore.dev>
+References: <236949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236581#pullrequestreview-1474641707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236949#issuecomment-1587101638
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we compile from source instead?
+This is breaking https://github.com/NixOS/nixpkgs/pull/237197 too.
