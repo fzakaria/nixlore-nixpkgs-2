@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] mupdf: actually build and install the shared libraries version
-Date: Mon, 12 Jun 2023 11:05:18 +0000
-Message-ID: <237337.c1587102910@nixpkgs.nixlore.dev>
-In-Reply-To: <237337@nixpkgs.nixlore.dev>
-References: <237337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/top-level: change extraDependencies from packages to paths
+Date: Mon, 12 Jun 2023 11:08:43 +0000
+Message-ID: <237259.c1587109577@nixpkgs.nixlore.dev>
+In-Reply-To: <237259@nixpkgs.nixlore.dev>
+References: <237259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237337#issuecomment-1587102910
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259#issuecomment-1587109577
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reason for backport: linking against mupdf is broken with the combination of static libraries + pkg-config files we ship.
+Added `pathInStore`.
+
+I'm not sure `extraPaths` is less ambiguous than `extraDependencies` so I've left the option name alone.
