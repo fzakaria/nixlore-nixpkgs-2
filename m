@@ -1,54 +1,66 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] darwin.Libsystem: get asl.h from upstream syslog sources
-Date: Mon, 12 Jun 2023 13:15:50 +0000
-Message-ID: <237348.patch.d2b670291faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] darwin.Libsystem: get pthread headers from darwin.libpthread
+Date: Mon, 12 Jun 2023 13:15:51 +0000
+Message-ID: <237348.patch.a255182f567a@nixpkgs.nixlore.dev>
 In-Reply-To: <237348@nixpkgs.nixlore.dev>
 References: <237348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348/commits/d2b670291fafe771501effe1e4917d92440bf390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348/commits/a255182f567abd87acc59206780627bccab0d10d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some of the headers are symlinked to the root `include` in upstream
+Libsystem, so also symlink them there from `include/pthread`.
 ---
- .../apple-source-releases/Libsystem/default.nix    | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/Libsystem/default.nix       | 4 ++++
+ .../darwin/apple-source-releases/Libsystem/headers.txt       | 5 -----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-index d9747b6cdc06..7f4fd0fe518e 100644
+index 7f4fd0fe518e..c9cc99a6550e 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchzip
-+{ lib, stdenv, buildPackages, fetchzip, fetchFromGitHub
- , appleDerivation', xnu, Libc, Libm, libdispatch, Libinfo
- , dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto
- , copyfile, removefile, libresolvHeaders, libresolv, Libnotify, libmalloc, libplatform, libpthread
-@@ -30,6 +30,15 @@ let
-       fi
-     '';
-   };
-+
-+  # Libsystem needs `asl.h` from syslog. This is the version corresponding to the 10.12 SDK
-+  # source release, but it hasn’t changed in newer versions.
-+  syslog.src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = "syslog";
-+    rev = "syslog-349.50.5";
-+    hash = "sha256-tXLW/TNsluhO1X9Rv3FANyzyOe5TE/hZz0gVo7JGvHA=";
-+  };
- in
- appleDerivation' stdenv {
-   dontBuild = true;
-@@ -63,6 +72,9 @@ appleDerivation' stdenv {
+@@ -72,6 +72,10 @@ appleDerivation' stdenv {
  
      (cd ${buildPackages.darwin.cctools.dev}/include/mach-o && find . -name '*.h' | copyHierarchy $out/include/mach-o)
  
-+    # Copy `asl.h` from the syslog sources since it is no longer provided as part of Libc.
-+    cp ${syslog.src}/libsystem_asl.tproj/include/asl.h $out/include
++    for header in pthread.h pthread_impl.h pthread_spis.h sched.h; do
++      ln -s "$out/include/pthread/$header" "$out/include/$header"
++    done
 +
-     mkdir -p $out/include/os
+     # Copy `asl.h` from the syslog sources since it is no longer provided as part of Libc.
+     cp ${syslog.src}/libsystem_asl.tproj/include/asl.h $out/include
  
-     cp ${darling.src}/src/libc/os/activity.h $out/include/os
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
+index cdca44c7292c..b6e608f81ebf 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/headers.txt
+@@ -1381,7 +1381,6 @@ protocols/routed.h
+ protocols/rwhod.h
+ protocols/talkd.h
+ protocols/timed.h
+-pthread.h
+ pthread/introspection.h
+ pthread/pthread.h
+ pthread/pthread_impl.h
+@@ -1389,9 +1388,6 @@ pthread/pthread_spis.h
+ pthread/qos.h
+ pthread/sched.h
+ pthread/spawn.h
+-pthread_impl.h
+-pthread_spis.h
+-pthread_workqueue.h
+ pwd.h
+ ranlib.h
+ readpassphrase.h
+@@ -1414,7 +1410,6 @@ rpc/xdr.h
+ rpcsvc/yp_prot.h
+ rpcsvc/ypclnt.h
+ runetype.h
+-sched.h
+ search.h
+ secure/_common.h
+ secure/_stdio.h
