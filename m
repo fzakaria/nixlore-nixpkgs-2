@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: wrapAppsHook: unify wrapper generation Gapps/Python/Qt/...
-Date: Mon, 12 Jun 2023 12:25:00 +0000
-Message-ID: <102949.c1587237994@nixpkgs.nixlore.dev>
-In-Reply-To: <102949@nixpkgs.nixlore.dev>
-References: <102949@nixpkgs.nixlore.dev>
+Subject: Re: KDE applications icon missing and theme broken
+Date: Mon, 12 Jun 2023 14:06:42 +0000
+Message-ID: <103016.c1587414234@nixpkgs.nixlore.dev>
+In-Reply-To: <103016@nixpkgs.nixlore.dev>
+References: <103016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949#issuecomment-1587237994
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103016#issuecomment-1587414234
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, it's 2023, it's been 6 years since https://github.com/NixOS/nixpkgs/issues/25351, we're still shipping broken packages but we now have structured attributes (opt-in via `__structuredAttrs = true`) in stdenv. What's the next step?
-
-If this is not going to be done for the couple of release, I would ask you to reconsider merging https://github.com/NixOS/nixpkgs/pull/83321, which works well and is a significantly simpler solution. I understand the appeal of a grand unified wrapping scheme to solve all this issues, but if it's going to take ten years, I rather implement the stop gap solution now: it's not going to make the matter any worse.
+I am also able to reproduce this issue on Nixos 23.11. If this cannot be re-opened, should I make a new issue?
