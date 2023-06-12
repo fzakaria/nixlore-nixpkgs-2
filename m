@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-ujson: 5.7.0.5 -> 5.8.0.0
-Date: Mon, 12 Jun 2023 13:01:20 +0000
-Message-ID: <237346.patch.feb76c2a63c5@nixpkgs.nixlore.dev>
-In-Reply-To: <237346@nixpkgs.nixlore.dev>
-References: <237346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: disable failing test `test.fileclone` on aarch64-darwin
+Date: Mon, 12 Jun 2023 13:05:19 +0000
+Message-ID: <237145.c1587306695@nixpkgs.nixlore.dev>
+In-Reply-To: <237145@nixpkgs.nixlore.dev>
+References: <237145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237346/commits/feb76c2a63c5d90ee8a1f4bcc6d70cf237106a0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237145#issuecomment-1587306695
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-ujson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Huh that's really strange, flaky tests are a huge pain to deal with 😞. ~~The builds in hydra (for aarch64-darwin) have been successful since March, so I think it'd be better to keep it enabled: https://hydra.nixos.org/job/nixpkgs/staging-next/python310Packages.debugpy.aarch64-darwin/all.~~
 
-diff --git a/pkgs/development/python-modules/types-ujson/default.nix b/pkgs/development/python-modules/types-ujson/default.nix
-index 5de3554a42e2..45737880fe24 100644
---- a/pkgs/development/python-modules/types-ujson/default.nix
-+++ b/pkgs/development/python-modules/types-ujson/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-ujson";
--  version = "5.7.0.5";
-+  version = "5.8.0.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-f/Kmd2BI5q1qvH6+39Qq4bbABVEq/7rkTK8/selrXRI=";
-+    hash = "sha256-KFao0Ig0db7IDBrHcsAG6mkSFcxV3tIWR7XIfIYknLs=";
-   };
- 
-   doCheck = false;
+~~It seems like you may have just caught a gap where it wasn't finished building?~~
+
+EDIT: Oh oops - wrong package sorry!
+
+I'm curious though, what filesystem are you using on your mac for the nix store? I think it should just default to APFS? - which should support file cloning.
