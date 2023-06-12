@@ -1,24 +1,22 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: init at 1.22.0
-Date: Mon, 12 Jun 2023 09:01:47 +0000
-Message-ID: <236839.rc1226328587@nixpkgs.nixlore.dev>
-In-Reply-To: <236839.rc1226071466@nixpkgs.nixlore.dev>
-References: <236839@nixpkgs.nixlore.dev> <236839.rc1226071466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gudhi: 3.4.1 -> 3.8.0
+Date: Mon, 12 Jun 2023 09:02:45 +0000
+Message-ID: <236864.c1586898015@nixpkgs.nixlore.dev>
+In-Reply-To: <236864@nixpkgs.nixlore.dev>
+References: <236864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236839#discussion_r1226328587
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236864#issuecomment-1586898015
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-> @@ -0,0 +1,40 @@
-> +{ buildGoModule, lib, installShellFiles, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "deck";
-> +  version = "1.22.0";
-> +  sha = "7447a09";
+Result of `nixpkgs-review pr 236864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the advice. Let me update this part.
+  4 packages built:
+
+- python310Packages.gudhi
+- python310Packages.gudhi.dist
+- python311Packages.gudhi
+- python311Packages.gudhi.dist
