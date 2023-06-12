@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_stable: 2.13.3 -> 2.13.4
-Date: Mon, 12 Jun 2023 08:06:11 +0000
-Message-ID: <237260.merged.1686557171@nixpkgs.nixlore.dev>
-In-Reply-To: <237260@nixpkgs.nixlore.dev>
-References: <237260@nixpkgs.nixlore.dev>
+Subject: Package request: kbin
+Date: Mon, 12 Jun 2023 08:06:47 +0000
+Message-ID: <237307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237307
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a9fca0b266f35493a5714b74741e8230aa96a5b.
+**Project description**
+
+kbin is an open source reddit-like content aggregator and microblogging platform for the [fediverse](https://en.wikipedia.org/wiki/Fediverse) it is an alternative to software like lemmy, but does interoperate with it and other ActivityPub software.
+
+**Metadata**
+
+* homepage URL: https://kbin.pub/en
+* source URL: https://git.kbin.pub/
+* license: agpl v3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237307
