@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvmomi: 8.0.1.0 -> 8.0.1.0.1
-Date: Mon, 12 Jun 2023 13:25:16 +0000
-Message-ID: <237353.patch.26a04d344223@nixpkgs.nixlore.dev>
-In-Reply-To: <237353@nixpkgs.nixlore.dev>
-References: <237353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.Libsystem: fix existing file error during build
+Date: Mon, 12 Jun 2023 13:31:56 +0000
+Message-ID: <237348.rc1226673630@nixpkgs.nixlore.dev>
+In-Reply-To: <237348.rc1226656861@nixpkgs.nixlore.dev>
+References: <237348@nixpkgs.nixlore.dev> <237348.rc1226656861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237353/commits/26a04d344223abd4ba08048efcb95cc2c761e42b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348#discussion_r1226673630
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libc/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libc/default.nix
+> @@ -1,4 +1,4 @@
+> -{ appleDerivation', stdenvNoCC, ed, unifdef, Libc_old, Libc_10-9 }:
+> +{ appleDerivation', fetchFromGitHub, stdenvNoCC, ed, unifdef, Libc_10-9, xnu }:
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index 0eede926edc9..5d53d72ea18f 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvmomi";
--  version = "8.0.1.0";
-+  version = "8.0.1.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "vmware";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JVs7+GTILBeuKjGadhQWF5peHPPdaAPE1sJKyP9hdlk=";
-+    hash = "sha256-MT0jT4wT8+4OEsIDWZbiqWK+3YASfVtOQT2KkadfwbM=";
-   };
- 
-   propagatedBuildInputs = [
+I’ll drop and repush. I think those are left over from an earlier approach I took that copied the files into Libc, which wouldn’t actually resolve the issue of conflicts when building Libsystem.
