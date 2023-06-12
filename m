@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: use finalAttrs pattern
-Date: Mon, 12 Jun 2023 17:21:27 +0000
-Message-ID: <236943.c1587749728@nixpkgs.nixlore.dev>
-In-Reply-To: <236943@nixpkgs.nixlore.dev>
-References: <236943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wamr: use finalAttrs pattern
+Date: Mon, 12 Jun 2023 17:33:28 +0000
+Message-ID: <236944.merged.1686591208@nixpkgs.nixlore.dev>
+In-Reply-To: <236944@nixpkgs.nixlore.dev>
+References: <236944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236943#issuecomment-1587749728
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236944
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #237397
+Merged into master as fbb732aebc1f375f2b5fb8e5d938c995864e8d2e.
