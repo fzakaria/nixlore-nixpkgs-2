@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/writeTextFile: set as executable before `checkPhase`
-Date: Sun, 11 Jun 2023 07:44:22 +0000
-Message-ID: <201721.closed.1686469462@nixpkgs.nixlore.dev>
-In-Reply-To: <201721@nixpkgs.nixlore.dev>
-References: <201721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] timidity: add enableVorbis option
+Date: Mon, 12 Jun 2023 08:22:24 +0000
+Message-ID: <201828.r1474327696@nixpkgs.nixlore.dev>
+In-Reply-To: <201828@nixpkgs.nixlore.dev>
+References: <201828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201721
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828#pullrequestreview-1474327696
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Can you add a `passthru.tests` as described in https://nixos.org/manual/nixpkgs/stable/#ssec-nixos-tests-linking?
+
+Also, why don't the tests run on darwin? I can't find any place forbidding this.
