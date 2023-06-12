@@ -1,15 +1,51 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] coqPackages: update InfSeqExt, StructTact, Cheerios, and Verdi
-Date: Mon, 12 Jun 2023 08:26:45 +0000
-Message-ID: <237301.merged.1686558405@nixpkgs.nixlore.dev>
-In-Reply-To: <237301@nixpkgs.nixlore.dev>
-References: <237301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Refactor platformio fix ide
+Date: Mon, 12 Jun 2023 08:30:05 +0000
+Message-ID: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237301
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5d3e4f99aaf6c0bfbb7476912e693adc9141ca2f.
+###### Description of changes
+
+- [x] Add platformio as a python module
+- [ ] (planned/consider?) modifying `core.nix` and `chrootenv.nix` to use the python module as a dependency, thereby mirroring upstream structure and facilitating fixing the IDE (vscode extension)
+
+**Rationale**
+
+The current `nixpkgs` version does not work with the IDE (`vscode` extension), because the extension calls `python -m platformio` as executable to interact with the "backend server".
+
+The goal would be to have the package `platformio-core` expose both a `python` environment with the required modules, most importantly `platformio` within the env, (possibly also accepting an optional argument for "extra pyPackages" (or just an overridden `pkgs.python3` instance passed in?)) and the `pio` executable.
+
+This package would then (for the "normal usecase") be instantiated in an FHS `nix-shell` or `devShell` e.g. loaded via `direnv`, and be automatically picked up by a started `vscode` that has the `platformio-ide` extension.
+
+Probably the best way to implement this is to have a `platformio` `python3` package (already implemented as part of this PR), and use it as a dependecy in the "normal" nix packages. This probably means that most of the "heavy lifting" will only be present in the expression for the python module, and the others would be highly simplified and "just" take care of instantiating their respective environments.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237313
+base-commit: 444752ec8d2f4155955a3a9e18a4015796489053
