@@ -1,24 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Mon, 12 Jun 2023 22:10:45 +0000
-Message-ID: <236295.rc1227292132@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.patch.a3527512d7a9@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.patch.a3527512d7a9@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 22:56:49 +0000
+Message-ID: <236295.rc1227321128@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.rc1227291573@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.rc1227291573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227292132
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227321128
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -70,6 +92,10 @@ in
->  
->    config =
->      lib.mkIf cfg.enable {
-> +      warnings = lib.optional (cfg.settings.federation.enabled) ''
-> +        This option was removed in 0.17.0 and no longer has any effect.
-> +      '';
+> @@ -16,6 +16,20 @@ in
+> [...]
+> +      defaultText = literalExpression "pkgs.lemmy-server";
+> +    };
+> +
+> +    packages.lemmy-ui = mkOption {
+> +      type = types.package;
+> +      description = lib.mdDoc "lemmy-ui package to use.";
+> +      default = pkgs.lemmy-ui;
+> +      defaultText = literalExpression "pkgs.lemmy-ui";
 
-Why not use `mkRemovedOptionModule`?
+Ah cool, thanks
