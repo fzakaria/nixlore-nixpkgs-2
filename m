@@ -1,15 +1,15 @@
-From: "bquast" <bquast@users.noreply.github.com>
+From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krop core dumps when attempting to crop a PDF
-Date: Mon, 12 Jun 2023 14:36:49 +0000
-Message-ID: <226012.c1587478575@nixpkgs.nixlore.dev>
-In-Reply-To: <226012@nixpkgs.nixlore.dev>
-References: <226012@nixpkgs.nixlore.dev>
+Subject: Re: fzf 0.39.0 missing runtime dependency bc
+Date: Mon, 12 Jun 2023 16:37:49 +0000
+Message-ID: <225579.c1587682883@nixpkgs.nixlore.dev>
+In-Reply-To: <225579@nixpkgs.nixlore.dev>
+References: <225579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226012#issuecomment-1587478575
-X-GitHub-Login: bquast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225579#issuecomment-1587682883
+X-GitHub-Login: DanielSiepmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I uninstalled pypdf2 v. 3.0.1 and installed pypdf (all smalls) 2.12.1, then it works
+Thanks @msfjarvis. I'm pretty new, is there any doc how I could test this on my machine?
