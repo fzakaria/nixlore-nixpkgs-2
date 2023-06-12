@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algolia-cli: 1.3.6 -> 1.3.7
-Date: Mon, 12 Jun 2023 23:47:31 +0000
-Message-ID: <237448.patch.4daf4a4add82@nixpkgs.nixlore.dev>
-In-Reply-To: <237448@nixpkgs.nixlore.dev>
-References: <237448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lact: init at 0.4.3
+Date: Mon, 12 Jun 2023 23:51:41 +0000
+Message-ID: <237430.rc1227349403@nixpkgs.nixlore.dev>
+In-Reply-To: <237430.rc1227342911@nixpkgs.nixlore.dev>
+References: <237430@nixpkgs.nixlore.dev> <237430.rc1227342911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237448/commits/4daf4a4add82882bcf812b8ff60a5b193e6b44e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237430#discussion_r1227349403
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/algolia-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/system/lact/default.nix b/pkgs/tools/system/lact/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      --replace ExecStart={lact,$out/bin/lact}
+> +
+> +    substituteInPlace res/io.github.lact-linux.desktop \
+> +      --replace Exec={lact,$out/bin/lact}
+> +
+> +    pushd $cargoDepsCopy/pciid-parser
+> +    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+> +    sed 's|@hwdata@|${hwdata}|g' < ${./pci-ids.patch} | patch -p1
 
-diff --git a/pkgs/development/tools/algolia-cli/default.nix b/pkgs/development/tools/algolia-cli/default.nix
-index 95f6e85f1b4a..5e7f69d42604 100644
---- a/pkgs/development/tools/algolia-cli/default.nix
-+++ b/pkgs/development/tools/algolia-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "algolia-cli";
--  version = "1.3.6";
-+  version = "1.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "algolia";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-SNQhDmiRz0J3MlJbYUAQgiXeLv3oZVAMnavkAeRrnEA=";
-+    hash = "sha256-Mg8GSomBP0jt+16S18tOq2f7HkVpCZbNz/A/g9Afk/I=";
-   };
- 
--  vendorHash = "sha256-QgNL7pp0KH1RUV69BFVtHpaLHrPp4UQhEtOEiRmfAi0=";
-+  vendorHash = "sha256-cNuBTH7L2K4TgD0H9FZ9CjhE5AGXADaniGLD9Lhrtrk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+not using `patches` because it doesn't work in this case with `pushd` and the hash changes
+not using `substituteAll` because this is shorter and also #237216
