@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-efi: fix musl build
-Date: Mon, 12 Jun 2023 19:52:26 +0000
-Message-ID: <236720.merged.1686599546@nixpkgs.nixlore.dev>
-In-Reply-To: <236720@nixpkgs.nixlore.dev>
-References: <236720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semantic-release: init at 21.0.5
+Date: Mon, 12 Jun 2023 20:02:22 +0000
+Message-ID: <236683.c1588000331@nixpkgs.nixlore.dev>
+In-Reply-To: <236683@nixpkgs.nixlore.dev>
+References: <236683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236720
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683#issuecomment-1588000331
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7e1d5489772422e1d8eb38cee51606cfd21fe7db.
+@AndersonTorres thank you for taking a look. I addressed your comments and update the commit message accordingly
