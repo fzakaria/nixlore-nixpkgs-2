@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: Fix generated hostPlatform.system
-Date: Mon, 12 Jun 2023 10:26:56 +0000
-Message-ID: <237218.merged.1686565616@nixpkgs.nixlore.dev>
-In-Reply-To: <237218@nixpkgs.nixlore.dev>
-References: <237218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos-generate-config: Fix generated hostPlatform.system
+Date: Mon, 12 Jun 2023 10:27:40 +0000
+Message-ID: <237329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237218
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237329
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed551f4ecf4cb0989c1249619ffc5a6e59608152.
+Bot-based backport to `release-23.05`, triggered by a label in #237218.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237329
+base-commit: 5d3e4f99aaf6c0bfbb7476912e693adc9141ca2f
