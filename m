@@ -1,28 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: install bash completion
-Date: Mon, 12 Jun 2023 14:21:13 +0000
-Message-ID: <237359.r1475060869@nixpkgs.nixlore.dev>
-In-Reply-To: <237359@nixpkgs.nixlore.dev>
-References: <237359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushellPlugins.query: 0.80.0 -> 0.81.0
+Date: Mon, 12 Jun 2023 14:21:57 +0000
+Message-ID: <237363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237359#pullrequestreview-1475060869
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237363
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-Hi! :)
+Just a simple update
 
-Can you please retitle your commit from
-`timew: install bash completion` to 
-`timewarrior: install bash completion`?
+###### Things done
 
-The part in front of the `:` should refer to the `pname`, not the executable name.
-Our PR-CI (ofborg) parses commit messages to check what to build.
- 
-Thank you!
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Note for other maintainers: The upstream [develop branch](https://github.com/GothenburgBitFactory/timewarrior/blob/develop/completion/timew.fish) (unreleased, [permalink](https://github.com/GothenburgBitFactory/timewarrior/blob/213798a29aef7ab8bc75234b65e51ec05eb1ca57/completion/timew.fish)) contains a `fish` completion file as well, that could be added to `installShellCompletion` next version bump.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237363
+base-commit: 06375c5962ed3a4298bc91c1ac25fd121437a479
