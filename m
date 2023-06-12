@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-chat-downloader: switch to maintained fork
-Date: Sun, 11 Jun 2023 23:06:13 +0000
-Message-ID: <234711.merged.1686524773@nixpkgs.nixlore.dev>
-In-Reply-To: <234711@nixpkgs.nixlore.dev>
-References: <234711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk_11_0.stdenv: replace extraBuildInputs with CF from 11.0 SDK
+Date: Mon, 12 Jun 2023 09:55:22 +0000
+Message-ID: <234863.merged.1686563722@nixpkgs.nixlore.dev>
+In-Reply-To: <234863@nixpkgs.nixlore.dev>
+References: <234863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234711
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234863
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4aef90d7b9151fb0dddf423b35ebbdd054f35d5.
+Merged into staging as e23fe5c0b68090f4a5522d03c80bf8176d1aff5a.
