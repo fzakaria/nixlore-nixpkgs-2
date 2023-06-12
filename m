@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
-Date: Mon, 12 Jun 2023 14:32:09 +0000
-Message-ID: <236389.rc1226773638@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 14:36:39 +0000
+Message-ID: <236389.rc1226779647@nixpkgs.nixlore.dev>
 In-Reply-To: <236389.rc1223938689@nixpkgs.nixlore.dev>
 References: <236389@nixpkgs.nixlore.dev> <236389.rc1223938689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1226773638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1226779647
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    security.pki.enable = mkIf cfg.useHostCerts false;
 
-I don't think PKI is something you can disable. The packages you install will rely on it anyway. They generally can't even be configured to work without it, so the idea that `security.pki.enable = false;` would disable this crucial security feature is not realistic, and not something anyone would want in real life systems. Probably not even in tests.
-
-How about `security.pki.etc.enableCACert` or something like that?
-
-I think it would also make more sense for the `ca.nix` module to be responsible for handling this use case. That way it can't be accidentally forgotten about when `ca.nix` is inevitably changed in a way that's not compatible with mounted files.
+Besides mounted files, this module could support mutable ca files, which is similar but does not require virtualization or any kind of mount.
+In both cases, the added value of this module is the knowledge of which files should be symlinked to the certificate file; whether that's a file that's composed from n immutable sources, or a single mutable or mounted file.
