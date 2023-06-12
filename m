@@ -1,40 +1,104 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim: enable structured attributes
-Date: Mon, 12 Jun 2023 21:16:26 +0000
-Message-ID: <237425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim: enable structured attributes
+Date: Mon, 12 Jun 2023 21:16:27 +0000
+Message-ID: <237425.patch.34bd54052818@nixpkgs.nixlore.dev>
+In-Reply-To: <237425@nixpkgs.nixlore.dev>
+References: <237425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237425/commits/34bd54052818def0816348dd356929727cd347b8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-to make configuration easier/more dynamic
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237425
-base-commit: 7fb0efd757a1e12e51951b6e0f127d3fdabd0e66
+ pkgs/applications/editors/neovim/wrapper.nix | 32 ++++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 0fbb54df01ac..b19126b70c90 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -7,7 +7,10 @@
+ , neovimUtils
+ , vimUtils
+ , perl
++, lndir
+ }:
++
++# unwrapped neovim
+ neovim:
+ 
+ let
+@@ -72,8 +75,14 @@ let
+   in
+   assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
+ 
+-  symlinkJoin {
++  stdenv.mkDerivation (finalAttrs: {
+       name = "neovim-${lib.getVersion neovim}${extraName}";
++
++      __structuredAttrs = true;
++      dontUnpack = true;
++      inherit viAlias vimAlias withNodeJs withPython3 withPerl;
++      inherit providerLuaRc packpathDirs;
++
+       # Remove the symlinks created by symlinkJoin which we need to perform
+       # extra actions upon
+       postBuild = lib.optionalString stdenv.isLinux ''
+@@ -81,22 +90,22 @@ let
+         substitute ${neovim}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
+           --replace 'Name=Neovim' 'Name=Neovim wrapper'
+       ''
+-      + lib.optionalString withPython3 ''
++      + lib.optionalString finalAttrs.withPython3 ''
+         makeWrapper ${python3Env.interpreter} $out/bin/nvim-python3 --unset PYTHONPATH
+       ''
+       + lib.optionalString (rubyEnv != null) ''
+         ln -s ${rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
+       ''
+-      + lib.optionalString withNodeJs ''
++      + lib.optionalString finalAttrs.withNodeJs ''
+         ln -s ${nodePackages.neovim}/bin/neovim-node-host $out/bin/nvim-node
+       ''
+-      + lib.optionalString withPerl ''
++      + lib.optionalString finalAttrs.withPerl ''
+         ln -s ${perlEnv}/bin/perl $out/bin/nvim-perl
+       ''
+-      + lib.optionalString vimAlias ''
++      + lib.optionalString finalAttrs.vimAlias ''
+         ln -s $out/bin/nvim $out/bin/vim
+       ''
+-      + lib.optionalString viAlias ''
++      + lib.optionalString finalAttrs.viAlias ''
+         ln -s $out/bin/nvim $out/bin/vi
+       ''
+       + lib.optionalString (manifestRc != null) (let
+@@ -139,11 +148,16 @@ let
+         makeWrapper ${lib.escapeShellArgs finalMakeWrapperArgs} ${wrapperArgsStr}
+       '';
+ 
+-    paths = [ neovim ];
++    buildPhase = ''
++      mkdir -p $out
++      for i in ${neovim}; do
++        lndir -silent $i $out
++      done
++    '';
+ 
+     preferLocalBuild = true;
+ 
+-    nativeBuildInputs = [ makeWrapper ];
++    nativeBuildInputs = [ makeWrapper lndir ];
+     passthru = {
+       inherit providerLuaRc packpathDirs;
+       unwrapped = neovim;
+@@ -159,6 +173,6 @@ let
+       # prefer wrapper over the package
+       priority = (neovim.meta.priority or 0) - 1;
+     };
+-  };
++  });
+ in
+   lib.makeOverridable wrapper
