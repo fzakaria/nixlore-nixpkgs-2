@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: disable failing test `test.fileclone` on aarch64-darwin
-Date: Mon, 12 Jun 2023 17:59:03 +0000
-Message-ID: <237145.c1587813056@nixpkgs.nixlore.dev>
-In-Reply-To: <237145@nixpkgs.nixlore.dev>
-References: <237145@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python 3.10 - anyio 3.6.2
+Date: Mon, 12 Jun 2023 18:00:02 +0000
+Message-ID: <237398.c1587814701@nixpkgs.nixlore.dev>
+In-Reply-To: <237398@nixpkgs.nixlore.dev>
+References: <237398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237145#issuecomment-1587813056
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237398#issuecomment-1587814701
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think hydra darwin builders use ZFS, which has caused some problems before. Let's put that in a comment as the probable cause, then I'm OK to merge this.
+> I'm not sure who to tag for Python packages
+
+You can find the maintainers here
+
+https://github.com/NixOS/nixpkgs/blob/443629518cf00ca7cedc7e357ac8027e7c40f150/pkgs/development/python-modules/anyio/default.nix#L106
