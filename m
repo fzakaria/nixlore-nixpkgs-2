@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Mon, 12 Jun 2023 11:07:31 +0000
-Message-ID: <217229.rc1226485423@nixpkgs.nixlore.dev>
-In-Reply-To: <217229@nixpkgs.nixlore.dev>
-References: <217229@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 18:10:31 +0000
+Message-ID: <217229.rc1227060849@nixpkgs.nixlore.dev>
+In-Reply-To: <217229.rc1226482679@nixpkgs.nixlore.dev>
+References: <217229@nixpkgs.nixlore.dev> <217229.rc1226482679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1226485423
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1227060849
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/development/tools/zigmod/buildZigmodPackage.nix b/pkgs/development/tools/zigmod/buildZigmodPackage.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +      # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
-> +      tar --owner=0 --group=0 --numeric-owner --format=gnu \
-> +          --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
-> +          -czf $out -C ${depsDir} .
-> +    '';
+> +} @ attrs:
+> +let
+> +  depsDir = ".zigmod";
 > +
-> +    outputHash = "sha256-bx6oLKO9KmoHqteWacGfe+CEgDVJG5Yndepov/mnSCc=";
-> +    outputHashAlgo = "sha256";
+> +  deps = stdenv.mkDerivation {
+> +    inherit src;
+> +
+> +    name = "${name}-deps";
 
-```suggestion
-```
-Redundant with Sri hashes
+Dependencies are likely to be updated with the update of the package. Or do you mean something else?
