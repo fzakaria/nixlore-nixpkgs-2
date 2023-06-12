@@ -1,60 +1,123 @@
 From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] platformio (python module with fix): bump to 6.1.16
-Date: Mon, 12 Jun 2023 08:30:09 +0000
-Message-ID: <237313.patch.7cf4311fca1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fix for new python3Packages behaviour and rebase
+Date: Mon, 12 Jun 2023 08:30:10 +0000
+Message-ID: <237313.patch.68602593da4d@nixpkgs.nixlore.dev>
 In-Reply-To: <237313@nixpkgs.nixlore.dev>
 References: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313/commits/7cf4311fca1a1f247d4f4bb769c3e4e6498b0e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313/commits/68602593da4db55f7448599bcc00d46e43b1ed73
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/platformio/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/embedded/platformio/core.nix | 57 ++++++++++---------
+ 1 file changed, 29 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/platformio/default.nix b/pkgs/development/python-modules/platformio/default.nix
-index ed667ab1186a..deb292a00340 100644
---- a/pkgs/development/python-modules/platformio/default.nix
-+++ b/pkgs/development/python-modules/platformio/default.nix
-@@ -8,19 +8,18 @@
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index 7a739443c37a..c125dc859b3f 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -8,9 +8,7 @@
    spdx-license-list-data,
-   substituteAll,
+   replaceVars,
  }:
 -
- with python3.pkgs;
- buildPythonPackage rec {
+-with python3Packages;
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
    pname = "platformio";
+   version = "6.1.18";
+   pyproject = true;
+@@ -30,7 +28,7 @@ buildPythonApplication rec {
  
--  version = "6.1.11";
-+  version = "6.1.16";
+   patches = [
+     (replaceVars ./interpreter.patch {
+-      interpreter = (python3Packages.python.withPackages (_: propagatedBuildInputs)).interpreter;
++      inherit (python3Packages.python.withPackages (_: propagatedBuildInputs)) interpreter;
+     })
+     (replaceVars ./use-local-spdx-license-list.patch {
+       spdx_license_list_data = spdx-license-list-data.json;
+@@ -55,36 +53,39 @@ buildPythonApplication rec {
  
-   # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
-   src = fetchFromGitHub {
-     owner = "platformio";
-     repo = "platformio-core";
-     rev = "v${version}";
--    sha256 = "sha256-NR4UyAt8q5sUGtz1Sy6E8Of7y9WrH9xpcAWzLBeDQmo=";
-+    sha256 = "sha256-hZgbLUk2Krynut5uD6GMxWA+95y8ONNUmv4kaAltumk=";
-   };
- 
-   # outputs = [ "out" ];
-@@ -91,6 +90,7 @@ buildPythonPackage rec {
-     "tests/misc/test_maintenance.py"
-     # requires internet connection
-     "tests/misc/ino2cpp/test_ino2cpp.py"
-+    "tests/project/test_metadata.py"
+   nativeBuildInputs = [
+     installShellFiles
+-    setuptools
++    python3Packages.setuptools
    ];
  
-   disabledTests = [
-@@ -160,6 +160,7 @@ buildPythonPackage rec {
-       "test_misc.py::test_ping_internet_ips"
-       "test_misc.py::test_platformio_cli"
-       "test_pkgmanifest.py::test_packages"
-+      "test_metadata.py::test_metadata_dump"
+   pythonRelaxDeps = true;
+ 
+   propagatedBuildInputs =
+     [
+-      aiofiles
+-      ajsonrpc
+-      bottle
+-      click
+-      click-completion
+-      colorama
+       git
+-      lockfile
+-      marshmallow
+-      pyelftools
+-      pyserial
+-      requests
+-      semantic-version
+-      setuptools
+       spdx-license-list-data.json
+-      starlette
+-      tabulate
+-      uvicorn
+-      wsproto
+-      zeroconf
+     ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+-      chardet
++    ++ (map (p: python3Packages.${p})
++      [
++        "aiofiles"
++        "ajsonrpc"
++        "bottle"
++        "click"
++        "click-completion"
++        "colorama"
++        "lockfile"
++        "marshmallow"
++        "pyelftools"
++        "pyserial"
++        "requests"
++        "semantic-version"
++        "setuptools"
++        "starlette"
++        "tabulate"
++        "uvicorn"
++        "wsproto"
++        "zeroconf"
++      ])
++    ++ lib.optionals (python3Packages.stdenv.hostPlatform.isDarwin && python3Packages.hostPlatform.isAarch64) [
++      python3Packages.chardet
+     ];
+ 
+   preCheck = ''
+@@ -93,8 +94,8 @@ buildPythonApplication rec {
+   '';
+ 
+   nativeCheckInputs = [
+-    jsondiff
+-    pytestCheckHook
++    python3Packages.jsondiff
++    python3Packages.pytestCheckHook
+   ];
+ 
+   # Install udev rules into a separate output so all of platformio-core is not a dependency if
+@@ -203,7 +204,7 @@ buildPythonApplication rec {
      ]);
+ 
+   passthru = {
+-    python = python3Packages.python;
++    inherit (python3Packages) python;
+   };
  
    meta = with lib; {
