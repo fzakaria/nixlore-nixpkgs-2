@@ -1,19 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timidity: add enableVorbis option
-Date: Mon, 12 Jun 2023 08:22:24 +0000
-Message-ID: <201828.r1474327696@nixpkgs.nixlore.dev>
-In-Reply-To: <201828@nixpkgs.nixlore.dev>
-References: <201828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fail2ban: RFC42-ize
+Date: Mon, 12 Jun 2023 08:36:01 +0000
+Message-ID: <201907.rc1226292151@nixpkgs.nixlore.dev>
+In-Reply-To: <201907.rc1225452831@nixpkgs.nixlore.dev>
+References: <201907@nixpkgs.nixlore.dev> <201907.rc1225452831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828#pullrequestreview-1474327696
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#discussion_r1226292151
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  testScript = ''
+> +    import time
+> +
+> +    machine.wait_for_unit("multi-user.target")
+> +
+> +    # Let fail2ban start and read its config
+> +    time.sleep(5)
 
-Can you add a `passthru.tests` as described in https://nixos.org/manual/nixpkgs/stable/#ssec-nixos-tests-linking?
-
-Also, why don't the tests run on darwin? I can't find any place forbidding this.
+Soooo, it seems I don't know how to read and there is an option `--test` to check the config
