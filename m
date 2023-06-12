@@ -1,55 +1,51 @@
-From: "figsoda" <figsoda@pm.me>
+From: "kamalmarhubi" <kamalmarhubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] funzzy: 1.0.0 -> 1.0.1
-Date: Mon, 12 Jun 2023 19:34:13 +0000
-Message-ID: <237417.patch.5be27f190e68@nixpkgs.nixlore.dev>
-In-Reply-To: <237417@nixpkgs.nixlore.dev>
-References: <237417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.polars: Fix build on darwin
+Date: Mon, 12 Jun 2023 19:45:45 +0000
+Message-ID: <237418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237417/commits/5be27f190e686ad1f6df3413487f806b72128fa2
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237418
+X-GitHub-Login: kamalmarhubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cristianoliveira/funzzy/compare/v1.0.0...v1.0.1
+The build had been failing with an error like
 
-Changelog: https://github.com/cristianoliveira/funzzy/releases/tag/v1.0.1
+       Compiling py-polars v0.17.11 (/private/tmp/nix-build-python3.10-polars-0.17.11.drv-0/source/py-polars)
+    error: linking with `/nix/store/0a46pjq0isnpbzf4wi6v1pdcvaj6i43m-clang-wrapper-11.1.0/bin/cc` failed: exit status: 1
+      |
+      = note: LC_ALL="C" PATH="/nix/store/9zglgb7pvcvv7lxwdxzvjqs1w4kfyfgv-rustc-1.69.0/lib/rustlib/aarch64-apple-darwin/bin:/nix/store/x1nk3q6shnsfqphmq2l27gf585wnpf1x-python3-3.10.11/bin:/nix/store/g9kv74wk0xyikshim0drwbgf67zcc3qh-python3.10-p>
+      = note: ld: framework not found Security
+              clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+
+Adding the Security framework to buildInputs appears to have solved that.
+
+Demonstration:
+
+    $ read -r -d '' PYSRC <<EOF
+    import platform
+    print(platform.platform())
+
+    import polars as pl
+
+    s = pl.Series("a", [1, 2, 3, 4, 5])
+    print(s)
+    EOF
+    $ nix shell --impure --expr \
+    "with builtins.getFlake \"$PWD\"; with legacyPackages.aarch64-darwin; python3.withPackages (ps: with ps; [ polars ])" \
+    --command python -c "$PYSRC"
+    macOS-13.4-arm64-arm-64bit
+    shape: (5,)
+    Series: 'a' [i64]
+    [
+            1
+            2
+            3
+            4
+            5
+    ]
+
 ---
- pkgs/development/tools/misc/funzzy/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/funzzy/default.nix b/pkgs/development/tools/misc/funzzy/default.nix
-index 570ff6faebb2..7b144d5ba76f 100644
---- a/pkgs/development/tools/misc/funzzy/default.nix
-+++ b/pkgs/development/tools/misc/funzzy/default.nix
-@@ -7,21 +7,26 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "funzzy";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "cristianoliveira";
-     repo = "funzzy";
-     rev = "v${version}";
--    hash = "sha256-6rScRkiVot6VORpCu8kMOun8q2QKaNDQ8Qh9LfEUYis=";
-+    hash = "sha256-Qqj/omtjUVtsjMh2LMmwlJ4d8fIwMT7mdD4odzI49u8=";
-   };
- 
--  cargoHash = "sha256-KQWesfmFmAo8rC7GoqyufnEGA+tgOLGA950O6lSWWEg=";
-+  cargoHash = "sha256-pv05r5irKULRvik8kWyuT7/sr7GUDj0oExyyoGrMD6k=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
-   ];
- 
-+  # Cargo.lock is outdated
-+  preConfigure = ''
-+    cargo metadata --offline
-+  '';
-+
-   meta = with lib; {
-     description = "A lightweight watcher";
-     homepage = "https://github.com/cristianoliveira/funzzy";
+GitHub: https://github.com/NixOS/nixpkgs/pull/237418
+base-commit: f51499490bd8edb94b8cd31b5500b9b0a23807b2
