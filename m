@@ -1,48 +1,47 @@
-From: "Joshua Chapman" <joshua.chapman@joshuachp.dev>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timewarrior: install bash completion
-Date: Mon, 12 Jun 2023 14:02:44 +0000
-Message-ID: <237359.patch.025cb1e9b0ed@nixpkgs.nixlore.dev>
-In-Reply-To: <237359@nixpkgs.nixlore.dev>
-References: <237359@nixpkgs.nixlore.dev>
+Subject: catppuccin-kde does not install any files
+Date: Mon, 12 Jun 2023 14:02:59 +0000
+Message-ID: <237360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237359/commits/025cb1e9b0ed6a09f4f7cacbb2ffe9ccb1ad5287
-X-GitHub-Login: joshuachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237360
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The completions files are not installed by default, so we need to
-install them manually.  This is done by adding the installShellFiles
-build input and calling installShellCompletion in postInstall.
----
- pkgs/applications/misc/timewarrior/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+### Describe the bug
+The package `catppuccin-kde` is installed with empty files.
 
-diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
-index 0918b91f48c5..026f5ae5014e 100644
---- a/pkgs/applications/misc/timewarrior/default.nix
-+++ b/pkgs/applications/misc/timewarrior/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, asciidoctor }:
-+{ lib, stdenv, fetchFromGitHub, cmake, asciidoctor, installShellFiles }:
- 
- stdenv.mkDerivation rec {
-   pname = "timewarrior";
-@@ -12,10 +12,15 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ cmake asciidoctor ];
-+  nativeBuildInputs = [ cmake asciidoctor installShellFiles ];
- 
-   dontUseCmakeBuildDir = true;
- 
-+  postInstall = ''
-+    installShellCompletion --cmd timew \
-+      --bash completion/timew-completion.bash
-+  '';
-+
-   meta = with lib; {
-     description = "A command-line time tracker";
-     homepage = "https://timewarrior.net";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#catppuccin-kde`
+2. `cd` to the result/ directory
+3. Open any file
+The files will be empty
+
+### Expected behavior
+The files are populated according to their original source.
+
+### Additional context
+Likely a result of running an install script.
+
+### Notify maintainers
+
+@michaelBelsanti 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"                    
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.5-xanmod1, NixOS, 23.11 (Tapir), 23.11.20230611.75a5ebf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix Super) 2.17.0pre20230604_518ce77`
+ - nixpkgs: `/nix/store/3lv5x5bn3bvy0xmd35ds3dsmvk23591w-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237360
