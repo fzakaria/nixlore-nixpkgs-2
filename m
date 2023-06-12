@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "souxd" <souxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: put each version in a separate file
-Date: Fri, 09 Jun 2023 21:19:28 +0000
-Message-ID: <211172.c1585139631@nixpkgs.nixlore.dev>
-In-Reply-To: <211172@nixpkgs.nixlore.dev>
-References: <211172@nixpkgs.nixlore.dev>
+Subject: Re: mirage-im: not working
+Date: Mon, 12 Jun 2023 20:42:52 +0000
+Message-ID: <211066.c1588063183@nixpkgs.nixlore.dev>
+In-Reply-To: <211066@nixpkgs.nixlore.dev>
+References: <211066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211172#issuecomment-1585139631
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211066#issuecomment-1588063183
+X-GitHub-Login: souxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased again.
+Mirage has been forked
+https://mx-moment.xyz/
+https://gitlab.com/mx-moment/moment
