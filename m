@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd, wpa_supplicant: Enable 802.11ax (Wi-Fi 6) support
-Date: Mon, 12 Jun 2023 16:54:32 +0000
-Message-ID: <237190.r1475387257@nixpkgs.nixlore.dev>
-In-Reply-To: <237190@nixpkgs.nixlore.dev>
-References: <237190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.31.1 -> 0.32.1
+Date: Mon, 12 Jun 2023 16:55:03 +0000
+Message-ID: <237351.c1587707830@nixpkgs.nixlore.dev>
+In-Reply-To: <237351@nixpkgs.nixlore.dev>
+References: <237351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237190#pullrequestreview-1475387257
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237351#issuecomment-1587707830
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yeah just the CLI, I think the GUI would best be packaged separately since it depends on GTK4 and will make the closure much larger.
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+This and the gui is versioned separately and uses different tags (which wasn't present when I packaged it, so I used fetchCrate instead, I will switch to github tags on the next update)
