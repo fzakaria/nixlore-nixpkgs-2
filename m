@@ -1,38 +1,52 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "mlyxshi" <mlyxdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hysteria: 1.3.4 -> 1.3.5
-Date: Mon, 12 Jun 2023 05:29:38 +0000
-Message-ID: <237292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hysteria: 1.3.4 -> 1.3.5
+Date: Mon, 12 Jun 2023 05:29:39 +0000
+Message-ID: <237292.patch.1bcccfa84fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <237292@nixpkgs.nixlore.dev>
+References: <237292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237292/commits/1bcccfa84fbe0af85a1ffc42a96db80566849537
 X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237292
-base-commit: 4e3d46a3ea37d09c3d6dda557a0623c18ed58afe
+ pkgs/tools/networking/hysteria/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+index 978d6d7c2bb2..4b63992e85c5 100644
+--- a/pkgs/tools/networking/hysteria/default.nix
++++ b/pkgs/tools/networking/hysteria/default.nix
+@@ -4,16 +4,16 @@
+ }:
+ buildGoModule rec {
+   pname = "hysteria";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   src = fetchFromGitHub {
+-    owner = "HyNetwork";
++    owner = "apernet";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Xmc6xkOepvLDHcIHaYyJIO2e3yIWQxPEacS7Wx09eAM=";
++    hash = "sha256-gNAK+WOowBlEzUYX25cQxywerNlMIx7cqG1wV9iLS5s=";
+   };
+ 
+-  vendorSha256 = "sha256-hpV+16yU03fT8FIfxbEnIcafn6H/IMpMns9onPPPrDk=";
++  vendorHash = "sha256-Ixfwqrg+4/dzJLj3q7NbgpUXFj4qGKT0QVFQV/X4pqw=";
+   proxyVendor = true;
+ 
+   ldflags = [
+@@ -31,7 +31,7 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "A feature-packed proxy & relay utility optimized for lossy, unstable connections";
+-    homepage = "https://github.com/HyNetwork/hysteria";
++    homepage = "https://github.com/apernet/hysteria";
+     license = licenses.mit;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ oluceps ];
