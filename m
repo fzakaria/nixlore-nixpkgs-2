@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20230422 -> 20230522
-Date: Mon, 12 Jun 2023 12:18:55 +0000
-Message-ID: <237314.merged.1686572335@nixpkgs.nixlore.dev>
-In-Reply-To: <237314@nixpkgs.nixlore.dev>
-References: <237314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived: 2.2.7 -> 2.2.8
+Date: Mon, 12 Jun 2023 12:20:19 +0000
+Message-ID: <237308.merged.1686572419@nixpkgs.nixlore.dev>
+In-Reply-To: <237308@nixpkgs.nixlore.dev>
+References: <237308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237308
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb62f270be6edf01b9bf40c42b24608e40b2ec4d.
+Merged into master as b7e50951e115904ce31b733ae4cf77e2ee57bb74.
