@@ -1,25 +1,20 @@
-From: "MarkGhanz" <MarkGhanz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: LACT
-Date: Mon, 12 Jun 2023 15:53:01 +0000
-Message-ID: <237380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nextcloud25: 25.0.6 -> 25.0.7
+Date: Mon, 12 Jun 2023 15:53:59 +0000
+Message-ID: <237381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237380
-X-GitHub-Login: MarkGhanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237381
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-22.11`, triggered by a label in #236821.
 
-LACT is an AMD GPU controller on Linux that doesn't have to run in background like corectrl. It uses GTK4 and rust.
-
-**Metadata**
-
-* homepage URL: [LACT](https://github.com/ilya-zlobintsev/LACT)
-* source URL: https://github.com/ilya-zlobintsev/LACT
-* license: MIT
-* platforms: Linux
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/237380
+GitHub: https://github.com/NixOS/nixpkgs/pull/237381
+base-commit: eef86b8a942913a828b9ef13722835f359deef29
