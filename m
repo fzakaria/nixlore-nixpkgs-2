@@ -1,22 +1,18 @@
-From: "ryane" <ryane@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kfilt: init at 0.0.8
-Date: Mon, 12 Jun 2023 00:37:20 +0000
-Message-ID: <236962.rc1225974350@nixpkgs.nixlore.dev>
-In-Reply-To: <236962.rc1225957731@nixpkgs.nixlore.dev>
-References: <236962@nixpkgs.nixlore.dev> <236962.rc1225957731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mutter,_gnome-shell:_44.1_=E2=86=92_44.2?=
+Date: Mon, 12 Jun 2023 00:38:30 +0000
+Message-ID: <237042.c1586401597@nixpkgs.nixlore.dev>
+In-Reply-To: <237042@nixpkgs.nixlore.dev>
+References: <237042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236962#discussion_r1225974350
-X-GitHub-Login: ryane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237042#issuecomment-1586401597
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13982,6 +13982,15 @@
->      githubId = 889991;
->      name = "Ryan Artecona";
->    };
-> +  ryane = {
+For nixos-unstable, usually 1-3 days
 
-985558701d98a1ac3c8ba4288b1764add5c93dda
+- https://nixos.wiki/wiki/Nix_channels#Channel_update_process
+- https://nixpk.gs/pr-tracker.html?pr=237042
