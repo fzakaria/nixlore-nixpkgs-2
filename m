@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Mon, 12 Jun 2023 11:06:29 +0000
-Message-ID: <217229.rc1226484409@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 11:07:07 +0000
+Message-ID: <217229.rc1226485030@nixpkgs.nixlore.dev>
 In-Reply-To: <217229@nixpkgs.nixlore.dev>
 References: <217229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1226484409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1226485030
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/zigmod/buildZigmodPackage.nix b/pkgs/development/tools/zigmod/buildZigmodPackage.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
+> @@ -0,0 +1,93 @@
 > [...]
-> +    tar -xf ${deps} -C $sourceRoot/${depsDir}
-> +  '' + postUnpack;
+> +  '';
 > +
-> +  buildPhase = attrs.buildPhase or ''
-> +    runHook preBuild
+> +  depsDir = "zig-cache/zigmod";
 > +
-> +    zigmod fetch
-> +    zig build -Drelease-safe -Dcpu=baseline --prefix $out
+> +  deps = stdenv.mkDerivation {
+> +    inherit src postUnpack preBuild;
+> +
+> +    name = pname + "-" + version + "-deps.tar.gz";
 
-How to supply more flags without overwriting buildPhase?
+Use pname+version
