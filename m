@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.teslajsonpy: 3.8.1 -> 3.9.0
-Date: Mon, 12 Jun 2023 05:46:46 +0000
-Message-ID: <237293.c1586622592@nixpkgs.nixlore.dev>
-In-Reply-To: <237293@nixpkgs.nixlore.dev>
-References: <237293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eks-node-viewer: fix license, fix version
+Date: Mon, 12 Jun 2023 05:51:15 +0000
+Message-ID: <237281.r1474079048@nixpkgs.nixlore.dev>
+In-Reply-To: <237281@nixpkgs.nixlore.dev>
+References: <237281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237293#issuecomment-1586622592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237281#pullrequestreview-1474079048
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.teslajsonpy
-- python310Packages.teslajsonpy.dist
-- python311Packages.teslajsonpy
-- python311Packages.teslajsonpy.dist
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
