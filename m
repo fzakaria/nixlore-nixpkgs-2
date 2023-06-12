@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] `lib`: Working with nested attrsets of packages
-Date: Fri, 09 Jun 2023 22:39:05 +0000
-Message-ID: <202517.rc1224858302@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2023 00:34:59 +0000
+Message-ID: <202517.rc1225973880@nixpkgs.nixlore.dev>
 In-Reply-To: <202517.rc1224776933@nixpkgs.nixlore.dev>
 References: <202517@nixpkgs.nixlore.dev> <202517.rc1224776933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517#discussion_r1224858302
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517#discussion_r1225973880
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,22 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  /*
 > +    `joinAttrsRecursive <joinPath> <upTo>` flattens nested attribute sets by
 
-Actually you can `join` `attrsOf`, based on Haskell's idea of what that word should mean.
-
-```haskell
-join :: Monad m => m (m a) -> m a
-```
-
-where `m` can be something like `attrsOf` (ignoring the fact that its `Monad` instance would be unlawful)
-
-```haskell
-join :: AttrsOf (AttrsOf a) -> AttrsOf a
-```
-
-Now make it recursive (not easily represented in Haskell syntax, fwiw), and additionally use the other meaning of `join` for the string combobulation and you have `joinAttrsRecursive`.
-
-I think there's something poetic about using both meanings of "join", but maybe that's just me.
-
-Anyway, `join` and `flatten` are close to synonymous between languages, and using a different word for the unlawful variation that we're dealing with here seems appropriate to me.
-
-`flatten` may be easier to find though, so idk.
+Well, it's quite a stretch, but okay.
