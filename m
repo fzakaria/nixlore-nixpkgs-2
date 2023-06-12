@@ -1,15 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apipkg` build failure on x86_64-linux as of `e3f7ddd4`
-Date: Mon, 12 Jun 2023 11:04:36 +0000
-Message-ID: <236949.c1587101638@nixpkgs.nixlore.dev>
-In-Reply-To: <236949@nixpkgs.nixlore.dev>
-References: <236949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
+Date: Mon, 12 Jun 2023 11:05:06 +0000
+Message-ID: <236656.c1587102566@nixpkgs.nixlore.dev>
+In-Reply-To: <236656@nixpkgs.nixlore.dev>
+References: <236656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236949#issuecomment-1587101638
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1587102566
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is breaking https://github.com/NixOS/nixpkgs/pull/237197 too.
+Hello hello, I bring the failures: https://hydra.nixos.org/eval/1796336#tabs-now-fail — :D
