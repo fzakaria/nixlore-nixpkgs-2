@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 2.0.0-rc.3 -> 2.0.0-rc.5
-Date: Mon, 12 Jun 2023 07:59:22 +0000
-Message-ID: <237306.patch.1bbb56892d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <237306@nixpkgs.nixlore.dev>
-References: <237306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.15.0 -> 0.16.0
+Date: Mon, 12 Jun 2023 08:02:35 +0000
+Message-ID: <237221.merged.1686556955@nixpkgs.nixlore.dev>
+In-Reply-To: <237221@nixpkgs.nixlore.dev>
+References: <237221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237306/commits/1bbb56892d6a324a348c31031da3df07347fc839
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237221
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index f7c71318a3d6..338ebdfb1f58 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles, stdenv }:
- 
- let
--  version = "2.0.0-rc.3";
--  sha256 = "1ag3w97kzgqkpkw2lipv9x7wccr69zq47giffliya4sayj1y371y";
--  manifestsSha256 = "0gg6n5d3a7sypms540k4ycnrbg6nqlwymphszwbcjahdsjcmi40p";
-+  version = "2.0.0-rc.5";
-+  sha256 = "1akxmnbldsm7h4wf40jxsn56njdd5srkr6a3gsi223anl9c43gpx";
-+  manifestsSha256 = "1vra1vqw38r17fdkcj5a5rmifpdzi29z5qggzy4h9bqsqhxy488f";
- 
-   manifests = fetchzip {
-     url =
-@@ -23,7 +23,7 @@ in buildGoModule rec {
-     inherit sha256;
-   };
- 
--  vendorSha256 = "sha256-PFutjxDYwe9C52L3MfjFz9CJHbh77ADICaKXlKCuwuo=";
-+  vendorSha256 = "sha256-kw1V2eFoqrTB+1dBQYqOopr7+AMY1OB80vM8UN4rsso=";
- 
-   postUnpack = ''
-     cp -r ${manifests} source/cmd/flux/manifests
+Merged into master as 57d61c717c2059b0c9c31cb250cef31e6ea39475.
