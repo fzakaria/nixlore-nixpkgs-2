@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bearer: 1.9.0 -> 1.11.0
-Date: Mon, 12 Jun 2023 22:51:25 +0000
-Message-ID: <237443.patch.4ebc4f74783b@nixpkgs.nixlore.dev>
-In-Reply-To: <237443@nixpkgs.nixlore.dev>
-References: <237443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Mon, 12 Jun 2023 22:55:09 +0000
+Message-ID: <237439.rc1227320249@nixpkgs.nixlore.dev>
+In-Reply-To: <237439@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237443/commits/4ebc4f74783bd02abd3a3d534225962d633d0d16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1227320249
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bearer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/unit-files.nix b/pkgs/top-level/unit-files.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  baseDirectory = ../unit;
+> +
+> +  entries = readDir baseDirectory;
+> +  shards = attrNames entries;
+> +
+> +  # Return the name mappings in a single shard
+> +  # Type: String -> AttrsOf Path
+> +  namesForShard = shard:
 
-diff --git a/pkgs/development/tools/bearer/default.nix b/pkgs/development/tools/bearer/default.nix
-index 6ca484de1506..1ddf5460b7ed 100644
---- a/pkgs/development/tools/bearer/default.nix
-+++ b/pkgs/development/tools/bearer/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "bearer";
--  version = "1.9.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "bearer";
-     repo = "bearer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p+nQiIZfTScS6zNc8+qa+X5onfSecJzIrwMkWonJ3/w=";
-+    hash = "sha256-JbxITOF+6LxITA1Ujy9ZbCO9vSym/qfbEascKDvogJk=";
-   };
- 
--  vendorHash = "sha256-FRB01Tfz87MZp4V0HPeiEgYV8KEPcbzkeUM0uIBh6DU=";
-+  vendorHash = "sha256-MKfD6RBMaCxB09SX0FlH+mJnzXyw2KkkOnVvBTMdb/w=";
- 
-   subPackages = [
-     "cmd/bearer"
+If this function returned a list of name value pairs instead, and calling `builtins.listToAttrs` only after merging all lists, what would be the performance characteristic of that? Would it allow us to get rid of the binaryMerge? Especially given that `builtins.concatLists` exists, but maybe I'm naive to hope that it would be faster because of that.
