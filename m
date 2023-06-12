@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rpy2: 3.5.11 -> 3.5.12
-Date: Mon, 12 Jun 2023 21:44:43 +0000
-Message-ID: <237422.merged.1686606283@nixpkgs.nixlore.dev>
-In-Reply-To: <237422@nixpkgs.nixlore.dev>
-References: <237422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-script: 0.27.0 -> 0.28.0
+Date: Mon, 12 Jun 2023 21:45:35 +0000
+Message-ID: <237349.merged.1686606335@nixpkgs.nixlore.dev>
+In-Reply-To: <237349@nixpkgs.nixlore.dev>
+References: <237349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237349
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ef68bf896712a0f82bfa7b1dd1b93ed367e80a.
+Merged into master as 1eced16c41c25140e9001eecdd4807484c9952e4.
