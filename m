@@ -1,47 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.26.3 -> 1.27.0
-Date: Mon, 12 Jun 2023 22:55:53 +0000
-Message-ID: <237444.patch.6f3ea67cff55@nixpkgs.nixlore.dev>
-In-Reply-To: <237444@nixpkgs.nixlore.dev>
-References: <237444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Mon, 12 Jun 2023 23:01:26 +0000
+Message-ID: <237439.rc1227324074@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1227320249@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1227320249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237444/commits/6f3ea67cff553268fe0b562b97c54bac94ac2e70
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1227324074
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/influxdata/telegraf/compare/v1.26.3...v1.27.0
+> diff --git a/pkgs/top-level/unit-files.nix b/pkgs/top-level/unit-files.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  baseDirectory = ../unit;
+> +
+> +  entries = readDir baseDirectory;
+> +  shards = attrNames entries;
+> +
+> +  # Return the name mappings in a single shard
+> +  # Type: String -> AttrsOf Path
+> +  namesForShard = shard:
 
-Changelog: https://github.com/influxdata/telegraf/blob/v1.27.0/CHANGELOG.md
----
- pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index 4f8108472dc5..45a793ee2abf 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.26.3";
-+  version = "1.27.0";
- 
-   excludedPackages = "test";
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    sha256 = "sha256-B1jYtJFj9hQT2ub9KaeoiWJZN9CHyZzA7juk0JZ0ZAo=";
-+    sha256 = "sha256-uA3vmFVYTr0iUDFpYPHSzpsCXzGE0qdIw+5LoVzfkug=";
-   };
- 
--  vendorHash = "sha256-dwUVmUzQn66Pz4vY9JIHVImiM4FwbAPZctSach/jH4c=";
-+  vendorHash = "sha256-CHYJOnPfE7En9PXnpt+nWFPRDMh8RPDcgOS/gJu9l3w=";
-   proxyVendor = true;
- 
-   ldflags = [
+Lists unfortunately have the same performance characteristics as attribute sets: `++` has complexity $O(l + r)$ with $l$ and $r$ being the sizes of the left and right side respectively. So because you'd still need to `foldl'` the lists using `++`, it would give poorer performance again.
