@@ -1,21 +1,29 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: wrap in `pkgs.bash`
-Date: Tue, 13 Jun 2023 18:10:56 +0000
-Message-ID: <237601.c1589802203@nixpkgs.nixlore.dev>
-In-Reply-To: <237601@nixpkgs.nixlore.dev>
-References: <237601@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_realesrgan-ncnn-vulkan_0.1.3.2_=E2=86=92_0.2.0?=
+Date: Tue, 13 Jun 2023 18:18:26 +0000
+Message-ID: <237603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237601#issuecomment-1589802203
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237603
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, this should work - but it does not.
+- Package name: realesrgan-ncnn-vulkan
+- Latest released version: 0.2.0
 
-```
-❯ nix build github:srid/nixpkgs/patch-9#process-compose && cat result/bin/process-compose
-#! /nix/store/f2fi9x1fnwly702yqdlsjhy46pcgz5vi-bash-5.2-p15/bin/bash -e
-exec -a "$0" "/nix/store/vvvm0h959agfd8wiyk6ivnp7b1ynq1xn-process-compose-0.45.0/bin/.process-compose-wrapped"  "$@"
-```
+- Current version on the unstable channel: 0.1.3.2
+- Current version on the stable/release channel: 0.1.3.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@TilCreator
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237603
