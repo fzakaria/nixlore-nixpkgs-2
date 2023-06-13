@@ -1,42 +1,164 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build gcc parallel and reproducible
-Date: Tue, 13 Jun 2023 15:17:32 +0000
-Message-ID: <237577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "gcc: install info files serially"
+Date: Tue, 13 Jun 2023 15:17:33 +0000
+Message-ID: <237577.patch.e8d0aa9d1901@nixpkgs.nixlore.dev>
+In-Reply-To: <237577@nixpkgs.nixlore.dev>
+References: <237577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237577/commits/e8d0aa9d19014bb74a75071e70b7175e9bf58722
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Because the build still uses a pre-4.4 version of GNU Make,
+this option makes the whole build serial rather than only
+the installation.
 
-Improves the fix in #229898
+See also https://gcc.gnu.org/PR109898
 
-###### Things done
-
-tested on nixos-unstable, then rebased onto staging
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit f3995cee01fad5aeb5b67de8426a7a0321c74ebf.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237577
-base-commit: d7d5b4188282c20c9ffb306361ac68ec349665c9
+ pkgs/development/compilers/gcc/10/default.nix     |  1 -
+ pkgs/development/compilers/gcc/11/default.nix     |  1 -
+ pkgs/development/compilers/gcc/12/default.nix     |  1 -
+ pkgs/development/compilers/gcc/4.8/default.nix    |  1 -
+ pkgs/development/compilers/gcc/4.9/default.nix    |  1 -
+ pkgs/development/compilers/gcc/6/default.nix      |  1 -
+ pkgs/development/compilers/gcc/7/default.nix      |  1 -
+ pkgs/development/compilers/gcc/8/default.nix      |  1 -
+ pkgs/development/compilers/gcc/9/default.nix      |  1 -
+ .../gcc/install-info-files-serially.patch         | 15 ---------------
+ 10 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/install-info-files-serially.patch
+
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index df1cbdf18983..b8cb350311c8 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -55,7 +55,6 @@ let majorVersion = "10";
+       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
+       ../fix-bug-80431.patch
+       ../11/fix-struct-redefinition-on-glibc-2.36.patch
+-      ../install-info-files-serially.patch
+     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+       ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 8513f03d2da1..878766a1264c 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -59,7 +59,6 @@ let majorVersion = "11";
+       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
+       ../fix-bug-80431.patch
+       ./fix-struct-redefinition-on-glibc-2.36.patch
+-      ../install-info-files-serially.patch
+     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+       ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index f0886f862c97..51d9f85bbbe3 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -68,7 +68,6 @@ let majorVersion = "12";
+         ../gnat-cflags-11.patch
+         ../gcc-12-gfortran-driving.patch
+         ../ppc-musl.patch
+-        ../install-info-files-serially.patch
+ 
+         # backport ICE fix on ccache code
+         ./lambda-ICE-PR109241.patch
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 90489fd3fb1c..99c8ef399b5d 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -74,7 +74,6 @@ let majorVersion = "4";
+         ../struct-ucontext-4.8.patch
+         ../sigsegv-not-declared.patch
+         ../res_state-not-declared.patch
+-        ../install-info-files-serially.patch
+         # gcc-11 compatibility
+         (fetchpatch {
+           name = "gcc4-char-reload.patch";
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index ec0f4cde781d..90880752ca7a 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -63,7 +63,6 @@ let majorVersion = "4";
+       [ ../9/fix-struct-redefinition-on-glibc-2.36.patch ../use-source-date-epoch.patch
+         ../parallel-bconfig.patch ./parallel-strsignal.patch
+         ./libsanitizer.patch
+-        ../install-info-files-serially.patch
+         (fetchpatch {
+           name = "avoid-ustat-glibc-2.28.patch";
+           url = "https://gitweb.gentoo.org/proj/gcc-patches.git/plain/4.9.4/gentoo/100_all_avoid-ustat-glibc-2.28.patch?id=55fcb515620a8f7d3bb77eba938aa0fcf0d67c96";
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index 965a987aab35..df1523f78b2b 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -68,7 +68,6 @@ let majorVersion = "6";
+ 
+       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
+       ../fix-bug-80431.patch
+-      ../install-info-files-serially.patch
+     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+       ++ optional langAda ../gnat-cflags.patch
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 6ec689ab2524..0f7309fc1efc 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -61,7 +61,6 @@ let majorVersion = "7";
+         ../fix-bug-80431.patch
+ 
+         ../9/fix-struct-redefinition-on-glibc-2.36.patch
+-        ../install-info-files-serially.patch
+       ]
+       ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optionals targetPlatform.isNetBSD [
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 1baed9137856..8d70948eda51 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -50,7 +50,6 @@ let majorVersion = "8";
+       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
+       ../fix-bug-80431.patch
+       ../9/fix-struct-redefinition-on-glibc-2.36.patch
+-      ../install-info-files-serially.patch
+     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index aceb912d7a69..f68a4c2d947a 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -59,7 +59,6 @@ let majorVersion = "9";
+       ./fix-struct-redefinition-on-glibc-2.36.patch
+       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
+       ../fix-bug-80431.patch
+-      ../install-info-files-serially.patch
+     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
+diff --git a/pkgs/development/compilers/gcc/install-info-files-serially.patch b/pkgs/development/compilers/gcc/install-info-files-serially.patch
+deleted file mode 100644
+index bec7c0a158d0..000000000000
+--- a/pkgs/development/compilers/gcc/install-info-files-serially.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff -Naur gcc-12.2.0/gcc/Makefile.in gcc-12.2.0-new/gcc/Makefile.in
+---- gcc-12.2.0/gcc/Makefile.in	2022-08-19 10:09:52.280658631 +0200
+-+++ gcc-12.2.0-new/gcc/Makefile.in	2023-05-04 14:35:44.401420184 +0200
+-@@ -3781,6 +3781,11 @@
+- 	  fi; \
+- 	fi
+- 
+-+# We don't care about the order in which the info files are built, but
+-+# install-info doesn't support multiple parallel invocations writing to
+-+# the same `dir-file`, so we have to disable parallelism for that reason:
+-+.NOTPARALLEL: install-info
+-+
+- # Install the info files.
+- # $(INSTALL_DATA) might be a relative pathname, so we can't cd into srcdir
+- # to do the install.
