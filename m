@@ -1,45 +1,41 @@
 From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dhcpcd: Fetch source from GitHub
-Date: Tue, 13 Jun 2023 12:02:57 +0000
-Message-ID: <237552.patch.5a907fd122e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openresolv: Fetch source from GitHub
+Date: Tue, 13 Jun 2023 12:02:58 +0000
+Message-ID: <237552.patch.5dc750a92b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <237552@nixpkgs.nixlore.dev>
 References: <237552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237552/commits/5a907fd122e2d7af0ea952e4f3b326a07af4730d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237552/commits/5dc750a92b4cfb4186180c0b83e603a44ac432cf
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 10 ++++++----
+ pkgs/tools/networking/openresolv/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 87162c4e0d4d..40cfa4077227 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , stdenv
--, fetchurl
-+, fetchFromGitHub
- , fetchpatch
- , pkg-config
- , udev
-@@ -14,9 +14,11 @@ stdenv.mkDerivation rec {
-   pname = "dhcpcd";
-   version = "9.4.1";
+diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
+index f486c903c5d6..eb97e24b1f7c 100644
+--- a/pkgs/tools/networking/openresolv/default.nix
++++ b/pkgs/tools/networking/openresolv/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, makeWrapper, coreutils }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openresolv";
+   version = "3.12.0";
  
 -  src = fetchurl {
--    url = "mirror://roy/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-gZNXY07+0epc9E7AGyTT0/iFL+yLQkmSXcxWZ8VON2w=";
+-    url = "mirror://roy/openresolv/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-QrMFCOhXoihTXGMeqsk2hi2G7KaMFLXAvzh7oXa5G5c=";
 +  src = fetchFromGitHub {
 +    owner = "NetworkConfiguration";
-+    repo = "dhcpcd";
++    repo = "openresolv";
 +    rev = "v${version}";
-+    sha256 = "sha256-qyxON+TsAKMwAI19b5P+dT/sgxpW6m1giGcf/boFpHc=";
++    sha256 = "sha256-lEyqOf2NGWnH44pDVNVSWZeuhXx7z0ru4KuXu2RuyIg=";
    };
  
-   patches = [
+   nativeBuildInputs = [ makeWrapper ];
