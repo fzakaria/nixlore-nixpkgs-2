@@ -1,76 +1,77 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310.pkgs.cliche: init at 0.10.108
-Date: Tue, 13 Jun 2023 14:22:31 +0000
-Message-ID: <237568.patch.fab29d171792@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310.pkgs.recline: init at 2023.5
+Date: Tue, 13 Jun 2023 14:22:32 +0000
+Message-ID: <237568.patch.fde17beb21ef@nixpkgs.nixlore.dev>
 In-Reply-To: <237568@nixpkgs.nixlore.dev>
 References: <237568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568/commits/fab29d1717927b6cccb718f5fc29424f0e1c880e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568/commits/fde17beb21ef54497eda04327f5cfd8ca4fa87c3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cliche/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/recline/default.nix        | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/cliche/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/recline/default.nix
 
-diff --git a/pkgs/development/python-modules/cliche/default.nix b/pkgs/development/python-modules/cliche/default.nix
+diff --git a/pkgs/development/python-modules/recline/default.nix b/pkgs/development/python-modules/recline/default.nix
 new file mode 100644
-index 000000000000..0630381ac541
+index 000000000000..9bafa54880f5
 --- /dev/null
-+++ b/pkgs/development/python-modules/cliche/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/recline/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, ipdb
++, pudb
 +, pytestCheckHook
++, setuptools
 +}:
 +
-+buildPythonPackage {
-+  pname = "cliche";
-+  version = "0.10.108";
-+  format = "setuptools";
++buildPythonPackage rec {
++  pname = "recline";
++  version = "2023.5";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "kootenpv";
-+    repo = "cliche";
-+    rev = "80a9ae2e90f4493880b669d5db51f1d4038589df"; # no tags
-+    sha256 = "sha256-7/icSneLQzwdkRL/mS4RjsgnKa6YIVvGCmdS6pB6r5Y=";
++    owner = "NetApp";
++    repo = "recline";
++    rev = "v${version}";
++    sha256 = "sha256-jsWOPkzhN4D+Q/lK5yWg1kTgFkmOEIQY8O7oAXq5Nak=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "ipdb == 0.13.9" "ipdb"
-+  '';
++  nativeBuildInputs = [
++    setuptools
++  ];
 +
-+  propagatedBuildInputs = [ ipdb ];
++  nativeCheckInputs = [
++    pudb
++    pytestCheckHook
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "cliche" ];
++  pythonImportsCheck = [ "recline" ];
 +
 +  meta = with lib; {
-+    description = "Build a simple command-line interface from your functions :computer:";
-+    homepage = "https://github.com/kootenpv/cliche";
-+    license = licenses.mit;
++    description = "This library helps you quickly implement an interactive command-based application";
++    homepage = "https://github.com/NetApp/recline";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95ddb8b3fa7e..6612080036a6 100644
+index 6612080036a6..45954d1ed459 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1873,6 +1873,8 @@ self: super: with self; {
+@@ -10476,6 +10476,8 @@ self: super: with self; {
  
-   class-doc = callPackage ../development/python-modules/class-doc { };
+   recipe-scrapers = callPackage ../development/python-modules/recipe-scrapers { };
  
-+  cliche = callPackage ../development/python-modules/cliche { };
++  recline = callPackage ../development/python-modules/recline { };
 +
-   click = callPackage ../development/python-modules/click { };
- 
-   clickclick = callPackage ../development/python-modules/clickclick { };
+   recoll = toPythonModule (pkgs.recoll.override {
+     python3Packages = self;
+   });
