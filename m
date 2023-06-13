@@ -1,75 +1,76 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310.pkgs.netapp-lib: init at 2021.6.25
-Date: Tue, 13 Jun 2023 14:22:30 +0000
-Message-ID: <237568.patch.156daca04b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310.pkgs.cliche: init at 0.10.108
+Date: Tue, 13 Jun 2023 14:22:31 +0000
+Message-ID: <237568.patch.fab29d171792@nixpkgs.nixlore.dev>
 In-Reply-To: <237568@nixpkgs.nixlore.dev>
 References: <237568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568/commits/156daca04b87d8089042a6efcb7294659c5b0e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568/commits/fab29d1717927b6cccb718f5fc29424f0e1c880e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/netapp-lib/default.nix     | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/netapp-lib/default.nix
+ .../python-modules/cliche/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cliche/default.nix
 
-diff --git a/pkgs/development/python-modules/netapp-lib/default.nix b/pkgs/development/python-modules/netapp-lib/default.nix
+diff --git a/pkgs/development/python-modules/cliche/default.nix b/pkgs/development/python-modules/cliche/default.nix
 new file mode 100644
-index 000000000000..b84ff5613ecc
+index 000000000000..0630381ac541
 --- /dev/null
-+++ b/pkgs/development/python-modules/netapp-lib/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/cliche/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, lxml
-+, six
-+, xmltodict
++, fetchFromGitHub
++, ipdb
++, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "netapp-lib";
-+  version = "2021.6.25";
++buildPythonPackage {
++  pname = "cliche";
++  version = "0.10.108";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-1g4FCSMyS8T6F/T8BOqak4h1nJis8g9jaOluA4FTNpA=";
++  src = fetchFromGitHub {
++    owner = "kootenpv";
++    repo = "cliche";
++    rev = "80a9ae2e90f4493880b669d5db51f1d4038589df"; # no tags
++    sha256 = "sha256-7/icSneLQzwdkRL/mS4RjsgnKa6YIVvGCmdS6pB6r5Y=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    lxml
-+    six
-+    xmltodict
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "ipdb == 0.13.9" "ipdb"
++  '';
 +
-+  # no tests in sdist and no other download available
-+  doCheck = false;
++  propagatedBuildInputs = [ ipdb ];
 +
-+  pythonImportsCheck = [ "netapp_lib" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "cliche" ];
 +
 +  meta = with lib; {
-+    description = "netapp-lib is required for Ansible deployments to interact with NetApp storage systems";
-+    homepage = "https://netapp.io/";
-+    license = licenses.asl20;
++    description = "Build a simple command-line interface from your functions :computer:";
++    homepage = "https://github.com/kootenpv/cliche";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9051f34031d..95ddb8b3fa7e 100644
+index 95ddb8b3fa7e..6612080036a6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6680,6 +6680,8 @@ self: super: with self; {
+@@ -1873,6 +1873,8 @@ self: super: with self; {
  
-   netaddr = callPackage ../development/python-modules/netaddr { };
+   class-doc = callPackage ../development/python-modules/class-doc { };
  
-+  netapp-lib = callPackage ../development/python-modules/netapp-lib { };
++  cliche = callPackage ../development/python-modules/cliche { };
 +
-   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
+   click = callPackage ../development/python-modules/click { };
  
-   netdata = callPackage ../development/python-modules/netdata { };
+   clickclick = callPackage ../development/python-modules/clickclick { };
