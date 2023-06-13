@@ -1,42 +1,81 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.parmap:_1.2.4_=E2=86=92_1.2.5?=
-Date: Tue, 13 Jun 2023 04:54:38 +0000
-Message-ID: <237479.patch.eb464f2771a3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.cudf:_0.9_=E2=86=92_0.10?=
+Date: Tue, 13 Jun 2023 04:54:39 +0000
+Message-ID: <237479.patch.635e71f62c73@nixpkgs.nixlore.dev>
 In-Reply-To: <237479@nixpkgs.nixlore.dev>
 References: <237479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237479/commits/eb464f2771a3796dd54c27d58fe58e9ee6a493e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237479/commits/635e71f62c734dc1f2a9d8f61b43bb032a183c83
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/parmap/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../ocaml-modules/cudf/default.nix            | 43 ++++++-------------
+ 1 file changed, 12 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/parmap/default.nix b/pkgs/development/ocaml-modules/parmap/default.nix
-index 18e1975b698d..a8885aa27f27 100644
---- a/pkgs/development/ocaml-modules/parmap/default.nix
-+++ b/pkgs/development/ocaml-modules/parmap/default.nix
-@@ -1,12 +1,14 @@
--{ lib, fetchurl, buildDunePackage, dune-configurator }:
-+{ lib, fetchFromGitHub, buildDunePackage, dune-configurator }:
+diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+index 6cef074498d6..18ea3defa193 100644
+--- a/pkgs/development/ocaml-modules/cudf/default.nix
++++ b/pkgs/development/ocaml-modules/cudf/default.nix
+@@ -1,46 +1,27 @@
+-{ lib, fetchurl, stdenv, ocaml, ocamlbuild, findlib, extlib, glib, perl, pkg-config, stdlib-shims, ounit }:
++{ lib, buildDunePackage, ocaml, fetchFromGitLab, extlib, ounit2 }:
  
- buildDunePackage rec {
-   pname = "parmap";
--  version = "1.2.4";
-+  version = "1.2.5";
+-stdenv.mkDerivation rec {
+-  pname = "ocaml${ocaml.version}-cudf";
+-  version = "0.9";
++buildDunePackage rec {
++  pname = "cudf";
++  version = "0.10";
  
 -  src = fetchurl {
--    url = "https://github.com/rdicosmo/${pname}/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "sha256-BTkSEjIK3CVNloJACFo6eQ6Ob9o/cdrA9xuv87NKas4=";
-+  src = fetchFromGitHub {
-+    owner = "rdicosmo";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-tBu7TGtDOe5FbxLZuz6nl+65aN9FHIngq/O4dJWzr3Q=";
-   };
+-    url = "https://gforge.inria.fr/frs/download.php/36602/cudf-0.9.tar.gz";
+-    sha256 = "sha256-mTLk2V3OI1sUNIYv84nM3reiirf0AuozG5ZzLCmn4Rw=";
+-  };
++  minimalOCamlVersion = "4.07";
  
-   minimalOCamlVersion = "4.03";
+-  buildFlags = [
+-    "all"
+-    "opt"
+-  ];
++  src = fetchFromGitLab {
++    owner = "irill";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-E4KXKnso/Q3ZwcYpKPgvswNR9qd/lafKljPMxfStedM=";
++  };
+ 
+-  nativeBuildInputs = [
+-    findlib
+-    ocaml
+-    ocamlbuild
+-    pkg-config
+-    perl
+-  ];
+-  buildInputs = [
+-    glib
+-    stdlib-shims
+-  ];
+   propagatedBuildInputs = [
+     extlib
+   ];
+ 
+-  checkTarget = [
+-    "all"
+-    "test"
+-  ];
+   checkInputs = [
+-    ounit
++    ounit2
+   ];
+   doCheck = lib.versionAtLeast ocaml.version "4.08";
+ 
+-  preInstall = "mkdir -p $OCAMLFIND_DESTDIR";
+-  installFlags = [ "BINDIR=$(out)/bin" ];
+-
+   meta = with lib; {
+     description = "A library for CUDF format";
+     homepage = "https://www.mancoosi.org/cudf/";
