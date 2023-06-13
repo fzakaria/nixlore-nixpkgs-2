@@ -1,41 +1,102 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 16.0.2 -> 16.0.4
-Date: Tue, 13 Jun 2023 09:49:10 +0000
-Message-ID: <237530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: 16.0.2 -> 16.0.4
+Date: Tue, 13 Jun 2023 09:49:11 +0000
+Message-ID: <237530.patch.73273ec030dc@nixpkgs.nixlore.dev>
+In-Reply-To: <237530@nixpkgs.nixlore.dev>
+References: <237530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237530/commits/73273ec030dce04b970923e09af6687f8d9e3324
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`release-22.11` backport in #237529
-
-###### Description of changes
 https://gitlab.com/gitlab-org/gitlab/-/blob/v16.0.4-ee/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237530
-base-commit: 0d4ee8fee9f9d868459ca392942c9b147383fab8
+ .../applications/version-management/gitlab/data.json | 12 ++++++------
+ .../version-management/gitlab/gitaly/default.nix     |  4 ++--
+ .../gitlab/gitlab-pages/default.nix                  |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix              |  2 +-
+ 4 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 82996fe58857..3a84e60d8fa5 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,14 +1,14 @@
+ {
+-  "version": "16.0.2",
+-  "repo_hash": "sha256-qAwO/5eyyYdpwSUg3lC8jOFoBc8H6yhgiHUbx+Ww6Uc=",
++  "version": "16.0.4",
++  "repo_hash": "sha256-xJWu0Ybrde+/hdOAvnOXIgzjzI++y3cZj85Ay3jLweI=",
+   "yarn_hash": "0yy04jnfvn5dgciqd105xiwg7chjwp3w6iqbjpylak9h82ci6wlh",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v16.0.2-ee",
++  "rev": "v16.0.4-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "16.0.2",
+-    "GITLAB_PAGES_VERSION": "16.0.2",
++    "GITALY_SERVER_VERSION": "16.0.4",
++    "GITLAB_PAGES_VERSION": "16.0.4",
+     "GITLAB_SHELL_VERSION": "14.20.0",
+-    "GITLAB_WORKHORSE_VERSION": "16.0.2"
++    "GITLAB_WORKHORSE_VERSION": "16.0.4"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index e6dc566d4e10..1d33244f7b66 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "16.0.2";
++  version = "16.0.4";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -24,7 +24,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      sha256 = "sha256-dtGtWV+lfTp9pKipAHx3FUIPaUobiRLsKYbULpuIgRY=";
++      sha256 = "sha256-173jbi+zJ4Tqgsv14An8gk+HisayCkoIBQW5MdpFZp4=";
+     };
+ 
+     vendorSha256 = "sha256-KBhTI70eReZGSd7RxwGXcUGa0wDo7q5tU9fUhrLeFO0=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+index 3be7ff6f2ce2..93f07edcdafa 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "gitlab-pages";
+-  version = "16.0.2";
++  version = "16.0.4";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-pages";
+     rev = "v${version}";
+-    sha256 = "sha256-AUX6JIkElYZHjy/RFBVXRb3ZnbWkaNyApZNMT6zsBAU=";
++    sha256 = "sha256-nBhMwo5fSTaiJm6S1hyJ2KqjWRjtsvf1jhBQcJpDNQw=";
+   };
+ 
+   vendorHash = "sha256-s3HHoz9URACuVVhePQQFviTqlQU7vCLOjTJPBlus1Vo=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index b79b88137ddb..700bb609ff9f 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "16.0.2";
++  version = "16.0.4";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
