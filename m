@@ -1,42 +1,35 @@
-From: "Alexis211" <Alexis211@users.noreply.github.com>
+From: "Alex Auvolat" <alex@adnab.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wgautomesh: clearer documentation for `gossip_secret_file`
-Date: Tue, 13 Jun 2023 08:05:05 +0000
-Message-ID: <237507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wgautomesh: clearer documentation for `gossip_secret_file`
+Date: Tue, 13 Jun 2023 08:05:06 +0000
+Message-ID: <237507.patch.bbd4ce7d5e33@nixpkgs.nixlore.dev>
+In-Reply-To: <237507@nixpkgs.nixlore.dev>
+References: <237507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237507/commits/bbd4ce7d5e33e678f85475970985339651273cdc
 X-GitHub-Login: Alexis211
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Improve documentation of the `services.wgautomesh.gossip_secret_file` configuration option.
-
-Fix #237433
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237507
-base-commit: 0b1adfffb4a3b022e32c92108f922502853bc20c
+ nixos/modules/services/networking/wgautomesh.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/wgautomesh.nix b/nixos/modules/services/networking/wgautomesh.nix
+index 7549d82eae0b..094281403f73 100644
+--- a/nixos/modules/services/networking/wgautomesh.nix
++++ b/nixos/modules/services/networking/wgautomesh.nix
+@@ -35,8 +35,10 @@ in
+     gossipSecretFile = mkOption {
+       type = types.path;
+       description = mdDoc ''
+-        File containing the shared secret key to use for gossip encryption.
+-        Required if `enableGossipEncryption` is set.
++        File containing the gossip secret, a shared secret key to use for gossip
++        encryption.  Required if `enableGossipEncryption` is set.  This file
++        may contain any arbitrary-length utf8 string.  To generate a new gossip
++        secret, use a command such as `openssl rand -base64 32`.
+       '';
+     };
+     enablePersistence = mkOption {
