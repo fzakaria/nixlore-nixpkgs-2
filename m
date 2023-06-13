@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2: 1.7.3331 -> 1.7.4554
-Date: Thu, 08 Jun 2023 16:28:34 +0000
-Message-ID: <219156.merged.1686241714@nixpkgs.nixlore.dev>
-In-Reply-To: <219156@nixpkgs.nixlore.dev>
-References: <219156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: increase systemd device timeout
+Date: Tue, 13 Jun 2023 14:32:54 +0000
+Message-ID: <219106.c1589437031@nixpkgs.nixlore.dev>
+In-Reply-To: <219106@nixpkgs.nixlore.dev>
+References: <219106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219106#issuecomment-1589437031
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4146925c7d2d6878905fc76920b8f905bc54c5a.
+Unfortunately, I don't know any other way than to just wait long enough.
+The default value for DefaultDeviceTimeoutSec is indeed 90s, and I set it to 300s to follow DefaultTimeoutStartSec, as I think it makes sense to keep these two settings in sync.
+The 300s value was chosen in #44916 because it matched [the VM's connection timeout at the time](https://github.com/NixOS/nixpkgs/blob/c85748baaffb2ce9532cbc9e928e5304c72f9103/nixos/lib/test-driver/Machine.pm#L251), however there is no longer a timeout since the test driver was rewritten from Perl to Python.
+Thus, we could set both settings to 180s or any other value instead, as long as we are sure it's big enough.
