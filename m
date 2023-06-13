@@ -1,42 +1,167 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "Archit Gupta" <archit@accelbread.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/usbguard: add USBGuard dbus daemon option
-Date: Tue, 13 Jun 2023 04:43:28 +0000
-Message-ID: <237477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/usbguard: add USBGuard dbus daemon option
+Date: Tue, 13 Jun 2023 04:43:29 +0000
+Message-ID: <237477.patch.cbb69aa1c1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <237477@nixpkgs.nixlore.dev>
+References: <237477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237477/commits/cbb69aa1c1e69720233e26eda2abf578a53128b8
 X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The usbguard package includes the dbus daemon, but the NixOS config option does not provide a service file or its necessary polkit rules.
+The usbguard package includes the dbus daemon, but the NixOS config
+option does not provide a service file or its necessary polkit rules.
 
 Enabling the dbus daemon allows use of Gnome's USBGuard support.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237477
-base-commit: 5a4d1a6897e116e7e3d5bc4117679dcf8fbce39d
+ nixos/modules/services/security/usbguard.nix | 125 +++++++++++++------
+ 1 file changed, 84 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index 1d846b194077..651f5255ac83 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -150,6 +150,8 @@ in
+           Generate device specific rules including the "via-port" attribute.
+         '';
+       };
++
++      dbus.enable = mkEnableOption (lib.mdDoc "USBGuard dbus daemon");
+     };
+   };
+ 
+@@ -160,49 +162,90 @@ in
+ 
+     environment.systemPackages = [ cfg.package ];
+ 
+-    systemd.services.usbguard = {
+-      description = "USBGuard daemon";
+-
+-      wantedBy = [ "basic.target" ];
+-      wants = [ "systemd-udevd.service" ];
+-
+-      # make sure an empty rule file exists
+-      preStart = ''[ -f "${ruleFile}" ] || touch ${ruleFile}'';
+-
+-      serviceConfig = {
+-        Type = "simple";
+-        ExecStart = "${cfg.package}/bin/usbguard-daemon -P -k -c ${daemonConfFile}";
+-        Restart = "on-failure";
+-
+-        StateDirectory = [
+-          "usbguard"
+-          "usbguard/IPCAccessControl.d"
+-        ];
+-
+-        AmbientCapabilities = "";
+-        CapabilityBoundingSet = "CAP_CHOWN CAP_FOWNER";
+-        DeviceAllow = "/dev/null rw";
+-        DevicePolicy = "strict";
+-        IPAddressDeny = "any";
+-        LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
+-        NoNewPrivileges = true;
+-        PrivateDevices = true;
+-        PrivateTmp = true;
+-        ProtectControlGroups = true;
+-        ProtectHome = true;
+-        ProtectKernelModules = true;
+-        ProtectSystem = true;
+-        ReadOnlyPaths = "-/";
+-        ReadWritePaths = "-/dev/shm -/tmp";
+-        RestrictAddressFamilies = [ "AF_UNIX" "AF_NETLINK" ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = "@system-service";
+-        UMask = "0077";
++    systemd.services = {
++      usbguard = {
++        description = "USBGuard daemon";
++
++        wantedBy = [ "basic.target" ];
++        wants = [ "systemd-udevd.service" ];
++
++        # make sure an empty rule file exists
++        preStart = ''[ -f "${ruleFile}" ] || touch ${ruleFile}'';
++
++        serviceConfig = {
++          Type = "simple";
++          ExecStart = "${cfg.package}/bin/usbguard-daemon -P -k -c ${daemonConfFile}";
++          Restart = "on-failure";
++
++          StateDirectory = [
++            "usbguard"
++            "usbguard/IPCAccessControl.d"
++          ];
++
++          AmbientCapabilities = "";
++          CapabilityBoundingSet = "CAP_CHOWN CAP_FOWNER";
++          DeviceAllow = "/dev/null rw";
++          DevicePolicy = "strict";
++          IPAddressDeny = "any";
++          LockPersonality = true;
++          MemoryDenyWriteExecute = true;
++          NoNewPrivileges = true;
++          PrivateDevices = true;
++          PrivateTmp = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectKernelModules = true;
++          ProtectSystem = true;
++          ReadOnlyPaths = "-/";
++          ReadWritePaths = "-/dev/shm -/tmp";
++          RestrictAddressFamilies = [ "AF_UNIX" "AF_NETLINK" ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          SystemCallArchitectures = "native";
++          SystemCallFilter = "@system-service";
++          UMask = "0077";
++        };
++      };
++
++      usbguard-dbus = mkIf cfg.dbus.enable {
++        description = "USBGuard D-Bus Service";
++
++        wantedBy = [ "multi-user.target" ];
++        requires = [ "usbguard.service" ];
++
++        serviceConfig = {
++          Type = "dbus";
++          BusName = "org.usbguard1";
++          ExecStart = "${cfg.package}/bin/usbguard-dbus --system";
++          Restart = "on-failure";
++        };
++
++        aliases = [ "dbus-org.usbguard.service" ];
+       };
+     };
++
++    security.polkit.extraConfig =
++      let
++        groupCheck = (lib.concatStrings (map
++          (g: "subject.isInGroup(\"${g}\") || ")
++          cfg.IPCAllowedGroups))
++        + "false";
++      in
++      optionalString cfg.dbus.enable ''
++        polkit.addRule(function(action, subject) {
++            if ((action.id == "org.usbguard.Policy1.listRules" ||
++                 action.id == "org.usbguard.Policy1.appendRule" ||
++                 action.id == "org.usbguard.Policy1.removeRule" ||
++                 action.id == "org.usbguard.Devices1.applyDevicePolicy" ||
++                 action.id == "org.usbguard.Devices1.listDevices" ||
++                 action.id == "org.usbguard1.getParameter" ||
++                 action.id == "org.usbguard1.setParameter") &&
++                subject.active == true && subject.local == true &&
++                (${groupCheck})) {
++                    return polkit.Result.YES;
++            }
++        });
++      '';
+   };
+   imports = [
+     (mkRemovedOptionModule [ "services" "usbguard" "ruleFile" ] "The usbguard module now uses ${defaultRuleFile} as ruleFile. Alternatively, use services.usbguard.rules to configure rules.")
