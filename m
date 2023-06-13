@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cariddi: 1.3.1 -> 1.3.2
-Date: Tue, 13 Jun 2023 20:24:59 +0000
-Message-ID: <237615.merged.1686687899@nixpkgs.nixlore.dev>
-In-Reply-To: <237615@nixpkgs.nixlore.dev>
-References: <237615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.38.5 -> 2.40.0
+Date: Tue, 13 Jun 2023 20:27:55 +0000
+Message-ID: <237588.r1478001280@nixpkgs.nixlore.dev>
+In-Reply-To: <237588@nixpkgs.nixlore.dev>
+References: <237588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237588#pullrequestreview-1478001280
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5308d03f0bb072f19954f5ece337fcee8e93f0fd.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
