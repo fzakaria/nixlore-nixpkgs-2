@@ -1,32 +1,30 @@
 From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] slipstream: init at 1.9.1
-Date: Tue, 13 Jun 2023 23:17:17 +0000
-Message-ID: <237651.patch.65e54a769aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] slipstream: remove platforms
+Date: Tue, 13 Jun 2023 23:17:18 +0000
+Message-ID: <237651.patch.eb65a8b165e6@nixpkgs.nixlore.dev>
 In-Reply-To: <237651@nixpkgs.nixlore.dev>
 References: <237651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/65e54a769aeb829c3a5ab99dbd37cc45fc08dd8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/eb65a8b165e6e3cbbd78f541f638ef29baf014e0
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+don't set platforms for a java app
 ---
- pkgs/tools/games/slipstream/default.nix       | 41 +++++++++++++++++++
- pkgs/tools/games/slipstream/project-info.json |  1 +
- pkgs/tools/games/slipstream/wrapper.sh        | 11 +++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/games/slipstream/default.nix
- create mode 100644 pkgs/tools/games/slipstream/project-info.json
- create mode 100755 pkgs/tools/games/slipstream/wrapper.sh
-
-[nixlore: this patch is 815530 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/tools/games/slipstream/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/games/slipstream/default.nix b/pkgs/tools/games/slipstream/default.nix
-diff --git a/pkgs/tools/games/slipstream/project-info.json b/pkgs/tools/games/slipstream/project-info.json
-diff --git a/pkgs/tools/games/slipstream/wrapper.sh b/pkgs/tools/games/slipstream/wrapper.sh
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/65e54a769aeb829c3a5ab99dbd37cc45fc08dd8d.patch
+index fd805958e796..08ac1869996b 100644
+--- a/pkgs/tools/games/slipstream/default.nix
++++ b/pkgs/tools/games/slipstream/default.nix
+@@ -36,6 +36,5 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Vhati/Slipstream-Mod-Manager";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ mib ];
+-    platforms = [ "x86_64-linux" ];
+   };
+ }
