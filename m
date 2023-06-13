@@ -1,27 +1,19 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upscayl: init at 2.5.5
-Date: Tue, 13 Jun 2023 06:56:23 +0000
-Message-ID: <237494.rc1227618924@nixpkgs.nixlore.dev>
-In-Reply-To: <237494.rc1227609155@nixpkgs.nixlore.dev>
-References: <237494@nixpkgs.nixlore.dev> <237494.rc1227609155@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 06:58:36 +0000
+Message-ID: <237494.c1588662458@nixpkgs.nixlore.dev>
+In-Reply-To: <237494@nixpkgs.nixlore.dev>
+References: <237494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494#discussion_r1227618924
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494#issuecomment-1588662458
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/upscayl/default.nix b/pkgs/applications/graphics/upscayl/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      cp ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-> +      cp ${appimageContents}/${pname}.png $out/share/pixmaps/${pname}.png
-> +
-> +      substituteInPlace $out/share/applications/${pname}.desktop \
-> +        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
-> +    '';
-> +
-> +    meta = with lib; {
+I haven't been able to run it locally.
 
-Set the license to `licenses.agpl3Only;` for now and will create an issue to confirm if the author wants to support only that version or future versions of the AGPL license.
+The command I used is: `nix run github:Icy-Thought/nixpkgs/upscayl#upscayl`, the error is: `error: unable to execute '/nix/store/qaavjzab4lhxx64fx7m9mvinshzk8ywa-upscayl-2.5.5/bin/upscayl': No such file or directory`.
+
+Are you missing something like `mv $out/bin/${pname}-${version} $out/bin/${pname}` ?
