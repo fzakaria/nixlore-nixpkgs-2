@@ -1,32 +1,49 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `lib.path.hasPrefix`: init
-Date: Tue, 13 Jun 2023 18:43:36 +0000
-Message-ID: <237610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.path.append: Add a law
+Date: Tue, 13 Jun 2023 18:43:37 +0000
+Message-ID: <237610.patch.866f75e5b957@nixpkgs.nixlore.dev>
+In-Reply-To: <237610@nixpkgs.nixlore.dev>
+References: <237610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610/commits/866f75e5b9579a4c4f6391b68c2a31633ab13e30
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+With removePrefix introduced in a future commit this law can then be
+used to derive
 
-Adds a function to `lib.path`:
-- `lib.path.hasPrefix :: Path -> Path -> Bool`: Whether the first path is a prefix of the second path:
-  ```nix
-  lib.path.hasPrefix ./. ./lib
-  -> true
-  ```
+        removePrefix p (append p s) == subpath.normalise s
+        => (wrap with append)
+        append p (removePrefix p (append p s)) == append p (subpath.normalise s)
+        => (append is not influenced by subpath normalisation)
+        append p (removePrefix p (append p s)) == append p s
+        => (substitute q = append p s)
+        append p (removePrefix p q) == q
 
-This is split off from #210423, relating to other work in [the path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
-
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-###### Things done
-- [x] Wrote docs
-- [x] Wrote tests
-
+Not included in the docs because it's not that important, just shows
+that the first statement is more general than the second one (because
+this derivation doesn't work the other way)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237610
-base-commit: 95c729c030b3011c5c89107ac9fa30f7249135fe
+ lib/path/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index a4a08668ae62..442060c18643 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -108,6 +108,12 @@ in /* No rec! Add dependencies on this file at the top. */ {
+     More specifically, it checks that the first argument is a [path value type](https://nixos.org/manual/nix/stable/language/values.html#type-path"),
+     and that the second argument is a valid subpath string (see `lib.path.subpath.isValid`).
+ 
++    Laws:
++
++    - Not influenced by subpath normalisation
++
++        append p s == append p (subpath.normalise s)
++
+     Type:
+       append :: Path -> String -> Path
+ 
