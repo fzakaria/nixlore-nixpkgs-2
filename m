@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sympa: 6.2.70 -> 6.2.72
-Date: Tue, 13 Jun 2023 21:07:58 +0000
-Message-ID: <237632.patch.e624b4f1ae8c@nixpkgs.nixlore.dev>
-In-Reply-To: <237632@nixpkgs.nixlore.dev>
-References: <237632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs instead of 'then {}'
+Date: Tue, 13 Jun 2023 21:11:09 +0000
+Message-ID: <237631.c1590032932@nixpkgs.nixlore.dev>
+In-Reply-To: <237631@nixpkgs.nixlore.dev>
+References: <237631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237632/commits/e624b4f1ae8c2adf3d374eaae6c76f54dc9ced17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237631#issuecomment-1590032932
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/sympa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/sympa/default.nix b/pkgs/servers/mail/sympa/default.nix
-index 7e409934fad0..5d29f6fbb536 100644
---- a/pkgs/servers/mail/sympa/default.nix
-+++ b/pkgs/servers/mail/sympa/default.nix
-@@ -61,13 +61,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "sympa";
--  version = "6.2.70";
-+  version = "6.2.72";
- 
-   src = fetchFromGitHub {
-     owner = "sympa-community";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/gaJ17IwB6ZC7OT9gxA5uUhTAHXeqsEh/x4AzAARups=";
-+    sha256 = "sha256-8G6MxpqVa3E5J/68E7tljcXF4w7OmNkI0nJwsgxJE28=";
-   };
- 
-   configureFlags = [
+@GrahamcOfBorg build lispPackages.clsql
