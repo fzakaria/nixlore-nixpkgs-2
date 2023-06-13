@@ -1,81 +1,72 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] buildBazelPackage: add support for `bazel run` targets
-Date: Tue, 13 Jun 2023 22:43:36 +0000
-Message-ID: <237648.patch.eb964781ed62@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.ml-dtypes: init at 0.2.0
+Date: Tue, 13 Jun 2023 22:43:37 +0000
+Message-ID: <237648.patch.b9adc9380e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <237648@nixpkgs.nixlore.dev>
 References: <237648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237648/commits/eb964781ed62c4952cf3730731529cb34e9d540e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237648/commits/b9adc9380e0c925953b661a8343e206d926648f5
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-bazel-package/default.nix           | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../python-modules/ml-dtypes/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ml-dtypes/default.nix
 
-diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-index f9de0ad468b2..452e1ea998ed 100644
---- a/pkgs/build-support/build-bazel-package/default.nix
-+++ b/pkgs/build-support/build-bazel-package/default.nix
-@@ -10,9 +10,12 @@ args@{
- , bazelFlags ? []
- , bazelBuildFlags ? []
- , bazelTestFlags ? []
-+, bazelRunFlags ? []
-+, runTargetFlags ? []
- , bazelFetchFlags ? []
--, bazelTargets
-+, bazelTargets ? [] # We should rename this to bazelTargets at some point
- , bazelTestTargets ? []
-+, bazelRunTarget ? null
- , buildAttrs
- , fetchAttrs
+diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+new file mode 100644
+index 000000000000..bac9b56619da
+--- /dev/null
++++ b/pkgs/development/python-modules/ml-dtypes/default.nix
+@@ -0,0 +1,33 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, numpy
++, pybind11
++}:
++
++buildPythonPackage rec {
++  pname = "ml-dtypes";
++  version = "0.2.0";
++  # As of 2023-06-06, they have both pyproject.toml and setup.py, seems like setuptools works more easily.
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "jax-ml";
++    repo = "ml_dtypes";
++    rev = "refs/tags/v${version}";
++    # ml-dtypes has eigen pinned as a submodule. My efforts to use nixpkgs's eigen have thus far failed :/
++    fetchSubmodules = true;
++    hash = "sha256-eqajWUwylIYsS8gzEaCZLLr+1+34LXWhfKBjuwsEhhI=";
++  };
++
++  nativeBuildInputs = [ numpy pybind11 ];
++
++  pythonImportsCheck = [ "ml_dtypes" ];
++
++  meta = with lib; {
++    description = "A stand-alone implementation of several NumPy dtype extensions used in machine learning";
++    homepage = "https://github.com/jax-ml/ml_dtypes";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a1693f83d0e..58f4d366d2ee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6319,6 +6319,8 @@ self: super: with self; {
  
-@@ -50,13 +53,17 @@ let
-     bazelFlags = bazelFlags;
-     bazelBuildFlags = bazelBuildFlags;
-     bazelTestFlags = bazelTestFlags;
-+    bazelRunFlags = bazelRunFlags;
-+    runTargetFlags = runTargetFlags;
-     bazelFetchFlags = bazelFetchFlags;
-+    bazelTargets = bazelTargets;
-     bazelTestTargets = bazelTestTargets;
-+    bazelRunTarget = bazelRunTarget;
-     dontAddBazelOpts = dontAddBazelOpts;
-   };
-   fBuildAttrs = fArgs // buildAttrs;
-   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
--  bazelCmd = { cmd, additionalFlags, targets }:
-+  bazelCmd = { cmd, additionalFlags, targets, targetRunFlags ? [ ] }:
-     lib.optionalString (targets != [ ]) ''
-       # See footnote called [USER and BAZEL_USE_CPP_ONLY_TOOLCHAIN variables]
-       BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
-@@ -73,7 +80,8 @@ let
-         "''${host_linkopts[@]}" \
-         $bazelFlags \
-         ${lib.strings.concatStringsSep " " additionalFlags} \
--        ${lib.strings.concatStringsSep " " targets}
-+        ${lib.strings.concatStringsSep " " targets} \
-+        ${lib.optionalString (targetRunFlags != []) " -- " + lib.strings.concatStringsSep " " targetRunFlags}
-     '';
-   # we need this to chmod dangling symlinks on darwin, gnu coreutils refuses to do so:
-   # chmod: cannot operate on dangling symlink '$symlink'
-@@ -262,6 +270,15 @@ stdenv.mkDerivation (fBuildAttrs // {
-         targets = fBuildAttrs.bazelTargets;
-       }
-     }
-+    ${
-+      bazelCmd {
-+        cmd = "run";
-+        additionalFlags = fBuildAttrs.bazelRunFlags ++ ["--jobs" "$NIX_BUILD_CORES"];
-+        # Bazel run only accepts a single target, but `bazelCmd` expects `targets` to be a list.
-+        targets = if fBuildAttrs.bazelRunTarget == null then [] else [fBuildAttrs.bazelRunTarget];
-+        targetRunFlags = fBuildAttrs.runTargetFlags;
-+      }
-+    }
-     runHook postBuild
-   '';
- })
+   ml-collections = callPackage ../development/python-modules/ml-collections { };
+ 
++  ml-dtypes = callPackage ../development/python-modules/ml-dtypes { };
++
+   mlflow = callPackage ../development/python-modules/mlflow { };
+ 
+   mlrose = callPackage ../development/python-modules/mlrose { };
