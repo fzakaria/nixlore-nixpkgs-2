@@ -1,31 +1,21 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tone: fix compatibility with .NET 6.0.18 libraries
-Date: Tue, 13 Jun 2023 18:07:34 +0000
-Message-ID: <237602.patch.4bcb858f3713@nixpkgs.nixlore.dev>
-In-Reply-To: <237602@nixpkgs.nixlore.dev>
-References: <237602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: wrap in `pkgs.bash`
+Date: Tue, 13 Jun 2023 18:10:56 +0000
+Message-ID: <237601.c1589802203@nixpkgs.nixlore.dev>
+In-Reply-To: <237601@nixpkgs.nixlore.dev>
+References: <237601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237602/commits/4bcb858f37137266857239906f492857ce9d015a
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237601#issuecomment-1589802203
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tone/nuget-deps.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Odd, this should work - but it does not.
 
-diff --git a/pkgs/applications/audio/tone/nuget-deps.nix b/pkgs/applications/audio/tone/nuget-deps.nix
-index 3093809f2bd3..d5cbfdad364b 100644
---- a/pkgs/applications/audio/tone/nuget-deps.nix
-+++ b/pkgs/applications/audio/tone/nuget-deps.nix
-@@ -28,7 +28,7 @@
-   (fetchNuGet { pname = "Microsoft.Extensions.Options.ConfigurationExtensions"; version = "7.0.0"; sha256 = "1liyprh0zha2vgmqh92n8kkjz61zwhr7g16f0gmr297z2rg1j5pj"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "2.0.0"; sha256 = "1xppr5jbny04slyjgngxjdm0maxdh47vq481ps944d7jrfs0p3mb"; })
-   (fetchNuGet { pname = "Microsoft.Extensions.Primitives"; version = "7.0.0"; sha256 = "1b4km9fszid9vp2zb3gya5ni9fn8bq62bzaas2ck2r7gs0sdys80"; })
--  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.16"; sha256 = "0rn46d2lrdyv8cjl2xxjj8zgahv1x4mz4z56vvw6zqfa10g5cnjh"; })
-+  (fetchNuGet { pname = "Microsoft.NETCore.App.Crossgen2.linux-x64"; version = "6.0.18"; sha256 = "12661jkck5wqwc6cr8vq71lqn7k0jm0q86qxw51a0vph24m77irj"; })
-   (fetchNuGet { pname = "Newtonsoft.Json"; version = "13.0.2"; sha256 = "1p9splg1min274dpz7xdfgzrwkyfd3xlkygwpr1xgjvvyjvs6b0i"; })
-   (fetchNuGet { pname = "Sandreas.AudioMetadata"; version = "0.1.1"; sha256 = "11ibv23h7qj5qshibmlsqmjca51dqbhib9p1gz66c5kqhk7ci38j"; })
-   (fetchNuGet { pname = "Sandreas.Files"; version = "1.1.2"; sha256 = "08qk229q2y1dpdxdnp8xi9mgk8fgpjxrxm4z6ak8n09npp67nhn0"; })
+```
+❯ nix build github:srid/nixpkgs/patch-9#process-compose && cat result/bin/process-compose
+#! /nix/store/f2fi9x1fnwly702yqdlsjhy46pcgz5vi-bash-5.2-p15/bin/bash -e
+exec -a "$0" "/nix/store/vvvm0h959agfd8wiyk6ivnp7b1ynq1xn-process-compose-0.45.0/bin/.process-compose-wrapped"  "$@"
+```
