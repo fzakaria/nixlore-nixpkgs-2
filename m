@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Tue, 13 Jun 2023 10:50:41 +0000
-Message-ID: <234615.rc1227929106@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1227402471@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1227402471@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 12:04:45 +0000
+Message-ID: <234615.rc1228015374@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1227359058@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1227359058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227929106
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1228015374
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-> @@ -1,55 +1,174 @@
+> diff --git a/lib/gvariant.nix b/lib/gvariant.nix
+> @@ -0,0 +1,181 @@
 > [...]
-> +      ))
-> +  );
->  in
->  {
-> -  ###### interface
-> -
->    options = {
->      programs.dconf = {
+> +
+> +  mkValue = v:
+> +    if builtins.isBool v then
+> +      mkBoolean v
+> +    else if builtins.isInt v then
+> +      mkInt32 v
+> +    else if builtins.isFloat v then
+> +      mkDouble v
 
-This can work as an inspiration: https://github.com/NixOS/nixpkgs/blob/6ff5f398b75089eac83d2c0b5b75240240735fc7/nixos/tests/fontconfig-default-fonts.nix
+I removed this. What's the GSettings module?
