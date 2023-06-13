@@ -1,42 +1,126 @@
-From: "astrobeastie" <astrobeastie@users.noreply.github.com>
+From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prism-model-checker: init at 4.8.1
-Date: Tue, 13 Jun 2023 10:54:43 +0000
-Message-ID: <237540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prism-model-checker: init at 4.8.1
+Date: Tue, 13 Jun 2023 10:54:44 +0000
+Message-ID: <237540.patch.8bddbe02c523@nixpkgs.nixlore.dev>
+In-Reply-To: <237540@nixpkgs.nixlore.dev>
+References: <237540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237540/commits/8bddbe02c5237627616ad997b54c66bd03694401
 X-GitHub-Login: astrobeastie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-"PRISM is a probabilistic model checker, a tool for formal modelling and analysis of systems that exhibit random or probabilistic behaviour. It has been used to analyse systems from many different [application domains](http://www.prismmodelchecker.org/casestudies/), including communication and multimedia protocols, randomised distributed algorithms, security protocols, biological systems and many others."
-
-source: http://www.prismmodelchecker.org/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237540
-base-commit: ab37482a7966b33953652843949cc362b38e8c83
+ .../pr/prism-model-checker/package.nix        | 101 ++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prism-model-checker/package.nix
+
+diff --git a/pkgs/by-name/pr/prism-model-checker/package.nix b/pkgs/by-name/pr/prism-model-checker/package.nix
+new file mode 100644
+index 000000000000..ffab24608469
+--- /dev/null
++++ b/pkgs/by-name/pr/prism-model-checker/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  stdenv,
++  gccStdenv,
++  coreutils,
++  fetchFromGitHub,
++  openjdk,
++  jre,
++  cctools,
++  copyDesktopItems,
++  makeDesktopItem,
++  makeWrapper,
++}:
++let
++  stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
++  pname = "prism-model-checker";
++  version = "4.8.1";
++
++  src = fetchFromGitHub {
++    owner = "prismmodelchecker";
++    repo = "prism";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-igFRIjPfx0BFpQjaW/vgMEnH2HLC06aL3IMHh+ELB6U=";
++  };
++
++  nativeBuildInputs = [
++    openjdk
++    copyDesktopItems
++    makeWrapper
++  ] ++ lib.optionals stdenv'.hostPlatform.isDarwin [ cctools ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "prism-model-checker-xprism";
++      desktopName = "XPrism";
++      type = "Application";
++      icon = "prism-model-checker";
++      terminal = false;
++      categories = [
++        "Science"
++        "Math"
++      ];
++      exec = "xprism";
++      comment = "Probabalistic Symbolic Model Checker";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace prism/install.sh --replace-fail "/bin/mv" "mv"
++  '';
++
++  makeFlags = [
++    "JAVA_DIR=${openjdk}"
++    "release_config"
++    "clean_all"
++    "all"
++    "binary"
++  ];
++  preBuild = ''
++    cd prism
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir --parents $out/share/
++    cp -r bin/ $out/
++    cp -r lib/ $out/
++    cp -r etc/{scripts,syntax-highlighters,prism{.css,.tex,-eclipse-formatter.xml}} -t $out/share
++    for size in 16 24 32 48 64 128 256; do
++        mkdir --parents $out/share/icons/hicolor/''${size}x''${size}/apps
++        cp etc/icons/p''${size}.png $out/share/icons/hicolor/''${size}x''${size}/apps/prism-model-checker.png
++    done
++
++    mv install.sh $out/
++    cd $out
++    ./install.sh
++    rm install.sh
++
++    for f in $out/bin/*; do
++      wrapProgram $f \
++          --set JAVA_HOME ${jre.home} \
++          --set PRISM_JAVA ${lib.getExe jre} \
++          --prefix PATH: ${lib.makeBinPath [ jre ]}
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Probabalistic Symbolic Model Checker";
++
++    homepage = "https://www.prismmodelchecker.org";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.astrobeastie ];
++    platforms = lib.platforms.unix;
++    mainProgram = "prism";
++  };
++})
