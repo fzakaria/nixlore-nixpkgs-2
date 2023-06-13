@@ -1,19 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 23.3.2.37 -> 23.3.3.52
-Date: Tue, 13 Jun 2023 09:52:39 +0000
-Message-ID: <237519.c1588952351@nixpkgs.nixlore.dev>
-In-Reply-To: <237519@nixpkgs.nixlore.dev>
-References: <237519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goawk: 1.23.2 -> 1.23.3
+Date: Tue, 13 Jun 2023 09:52:49 +0000
+Message-ID: <237220.rc1227857140@nixpkgs.nixlore.dev>
+In-Reply-To: <237220.patch.2f7018402716@nixpkgs.nixlore.dev>
+References: <237220@nixpkgs.nixlore.dev> <237220.patch.2f7018402716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237519#issuecomment-1588952351
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237220#discussion_r1227857140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/text/goawk/default.nix b/pkgs/tools/text/goawk/default.nix
+> @@ -1,14 +1,15 @@
+>  { buildGoModule, fetchFromGitHub, lib, stdenv, gawk }:
+>  
+> -buildGoModule rec {
+> +let version = "1.23.3";
+> +in buildGoModule {
 
-  1 package failed to build:
-
-- clickhouse
+```suggestion
+buildGoModule rec {
+```
