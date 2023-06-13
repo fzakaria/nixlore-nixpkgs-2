@@ -1,15 +1,15 @@
-From: "leg7" <leg7@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Sat, 10 Jun 2023 22:41:40 +0000
-Message-ID: <97682.c1585839847@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: network not working
+Date: Tue, 13 Jun 2023 21:11:01 +0000
+Message-ID: <97610.c1590032810@nixpkgs.nixlore.dev>
+In-Reply-To: <97610@nixpkgs.nixlore.dev>
+References: <97610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-1585839847
-X-GitHub-Login: leg7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97610#issuecomment-1590032810
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a problem.
+closing as it was fixed previously, and should no longer be relevant with recent unityhub 3 update.
