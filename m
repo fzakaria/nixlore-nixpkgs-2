@@ -1,51 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ytt: install completions
-Date: Tue, 13 Jun 2023 00:22:39 +0000
-Message-ID: <237451.patch.17a36446ae44@nixpkgs.nixlore.dev>
-In-Reply-To: <237451@nixpkgs.nixlore.dev>
-References: <237451@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gtk3_3.24.37_=E2=86=92_3.24.38?=
+Date: Tue, 13 Jun 2023 00:27:39 +0000
+Message-ID: <237452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237451/commits/17a36446ae44becb0abe2a54f404d6b6f7814409
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237452
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ytt/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+- Package name: [gtk3](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gtk/3.x.nix)
+- Latest released version: 3.24.38
+- Current version on the unstable channel: 3.24.37
+- Current version on the stable/release channel: 3.24.37
+- Release [Notes](https://gitlab.gnome.org/GNOME/gtk/-/blob/3e6fd55ee00d4209ce2f2af292829e4d6f674adc/NEWS)
 
-diff --git a/pkgs/development/tools/ytt/default.nix b/pkgs/development/tools/ytt/default.nix
-index b75a78e57b59..8adf3a9d4e79 100644
---- a/pkgs/development/tools/ytt/default.nix
-+++ b/pkgs/development/tools/ytt/default.nix
-@@ -1,4 +1,5 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+
- buildGoModule rec {
-   pname = "ytt";
-   version = "0.45.3";
-@@ -12,12 +13,21 @@ buildGoModule rec {
- 
-   vendorHash = null;
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   ldflags = [
-     "-X github.com/vmware-tanzu/carvel-ytt/pkg/version.Version=${version}"
-   ];
- 
-   subPackages = [ "cmd/ytt" ];
- 
-+  postInstall = ''
-+    installShellCompletion --cmd ytt \
-+      --bash <($out/bin/ytt completion bash) \
-+      --fish <($out/bin/ytt completion fish) \
-+      --zsh <($out/bin/ytt completion zsh)
-+  '';
-+
-   meta = with lib; {
-     description = "YAML templating tool that allows configuration of complex software via reusable templates with user-provided values";
-     homepage = "https://get-ytt.io";
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+(teams.gnome.members):
+@bobby285271
+@hedning
+@jtojnar
+@dasj19
+@maxeaubrey
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+Reason for request: gtk3.24.37 modified freedesktop startup notifications (fixing it in some people's setups, breaking it in others). 3.24.38 includes a fix for the breaking people (specific to Wayland users using a compositor that doesn't support startup notifications). Ideally would like a [backport] to 23.05 (so people on the upgrade path don't find this broken as I did).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237452
