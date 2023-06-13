@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyreadstat: 1.2.1 -> 1.2.2
-Date: Tue, 13 Jun 2023 05:41:58 +0000
-Message-ID: <237478.merged.1686634918@nixpkgs.nixlore.dev>
-In-Reply-To: <237478@nixpkgs.nixlore.dev>
-References: <237478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: patch `bc` dependency in fzf-tmux
+Date: Tue, 13 Jun 2023 05:43:33 +0000
+Message-ID: <237365.c1588582954@nixpkgs.nixlore.dev>
+In-Reply-To: <237365@nixpkgs.nixlore.dev>
+References: <237365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237478
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237365#issuecomment-1588582954
+X-GitHub-Login: DanielSiepmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2c328c3ac2923fa9060fd507ecd830470157b0b.
+Worked for me
