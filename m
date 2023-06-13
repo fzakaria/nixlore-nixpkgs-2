@@ -1,15 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 4.1.6140 -> 4.1.7300
-Date: Tue, 13 Jun 2023 03:25:14 +0000
-Message-ID: <237453.merged.1686626714@nixpkgs.nixlore.dev>
-In-Reply-To: <237453@nixpkgs.nixlore.dev>
-References: <237453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jruby: 9.3.9.0 -> 9.4.3.0
+Date: Tue, 13 Jun 2023 03:26:05 +0000
+Message-ID: <237187.rc1227480730@nixpkgs.nixlore.dev>
+In-Reply-To: <237187.rc1225922060@nixpkgs.nixlore.dev>
+References: <237187@nixpkgs.nixlore.dev> <237187.rc1225922060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237453
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237187#discussion_r1227480730
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e5e0f7f7f6f2ff7e54cf5238ea821679a6e0ba.
+> diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+> @@ -1,27 +1,28 @@
+> -{ lib, stdenv, callPackage, fetchurl, makeWrapper, jre }:
+> +{ lib, stdenv, callPackage, fetchurl, makeBinaryWrapper, jre }:
+>  
+>  let
+>  # The version number here is whatever is reported by the RUBY_VERSION string
+> -rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "5" "7" "";
+> +rubyVersion = callPackage ../ruby/ruby-version.nix {} "3" "1" "4" "";
+>  jruby = stdenv.mkDerivation rec {
+
+Thanks for reviewing. I refactored the expression to use the `finalAttrs` pattern.
