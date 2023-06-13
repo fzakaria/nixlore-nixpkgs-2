@@ -1,31 +1,39 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ticker: add maintainer sarcasticadmin
-Date: Tue, 13 Jun 2023 05:46:28 +0000
-Message-ID: <237483.patch.238ee02f1371@nixpkgs.nixlore.dev>
-In-Reply-To: <237483@nixpkgs.nixlore.dev>
-References: <237483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: fix hash
+Date: Tue, 13 Jun 2023 05:49:26 +0000
+Message-ID: <237480.c1588587079@nixpkgs.nixlore.dev>
+In-Reply-To: <237480@nixpkgs.nixlore.dev>
+References: <237480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237483/commits/238ee02f13714222a322dda723453dd8d7063fe4
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237480#issuecomment-1588587079
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7d3dd6bf7dcf7f97a1f80fb913e4bb9621efb80)
----
- pkgs/applications/misc/ticker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-index 00cf216cb0b4..bb3322a27881 100644
---- a/pkgs/applications/misc/ticker/default.nix
-+++ b/pkgs/applications/misc/ticker/default.nix
-@@ -30,6 +30,6 @@ buildGoModule rec {
-     homepage = "https://github.com/achannarasappa/ticker";
-     changelog = "https://github.com/achannarasappa/ticker/releases/tag/v${version}";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ siraben ];
-+    maintainers = with maintainers; [ siraben sarcasticadmin ];
-   };
- }
+Result of `nixpkgs-review pr 237480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- rage
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+rage:
+
+got build log for '/nix/store/irw3crvwiywy6czwzcb2r9lai1xkyaz6-rage-0.9.2' from 'daemon'
+When evaluating attribute ‘rage’:
+warning: environment-variables-go-to-env
+Environment variable `PKG_CONFIG_ALLOW_CROSS` should be moved to `env` attribute rather than being passed directly to ‘stdenv.mkDerivation’.
+
+Near pkgs/build-support/rust/build-rust-package/default.nix:141:3:
+```
+    |
+141 |   PKG_CONFIG_ALLOW_CROSS =
+    |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/environment-variables-go-to-env.md
