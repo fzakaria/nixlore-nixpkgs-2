@@ -1,31 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: split debuginfod into its own output
-Date: Mon, 12 Jun 2023 18:21:47 +0000
-Message-ID: <235618.c1587850454@nixpkgs.nixlore.dev>
-In-Reply-To: <235618@nixpkgs.nixlore.dev>
-References: <235618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upscayl: init at 2.5.1
+Date: Tue, 13 Jun 2023 09:08:29 +0000
+Message-ID: <235627.c1588872317@nixpkgs.nixlore.dev>
+In-Reply-To: <235627@nixpkgs.nixlore.dev>
+References: <235627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235618#issuecomment-1587850454
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235627#issuecomment-1588872317
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying this patch on gdb:
-
-```
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 129b55e7409..528f6cd3719 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ ncurses readline gmp mpfr expat libipt zlib zstd guile sourceHighlight ]
-     ++ lib.optional pythonSupport python3
-     ++ lib.optional doCheck dejagnu
--    ++ lib.optional enableDebuginfod (elfutils.override { enableDebuginfod = true; });
-+    ++ lib.optional enableDebuginfod (elfutils.override { enableDebuginfod = true; }).debuginfod;
- 
-   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
- 
-```
+I think we can close this PR since upscayl 2.5.5 has already been merged.
