@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] openresolv: 3.12.0 -> 3.13.2
-Date: Tue, 13 Jun 2023 13:27:27 +0000
-Message-ID: <237563.patch.fe0b00287c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Merge master into staging-next
+Date: Tue, 13 Jun 2023 13:27:28 +0000
+Message-ID: <237563.patch.34c63e95ff41@nixpkgs.nixlore.dev>
 In-Reply-To: <237563@nixpkgs.nixlore.dev>
 References: <237563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/fe0b00287c11dc6ce8c050d45071097b59c22940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/34c63e95ff4182e9e3df4adeb34b2bff10c54722
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openresolv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
-index eb97e24b1f7c..e937c6bcdf60 100644
---- a/pkgs/tools/networking/openresolv/default.nix
-+++ b/pkgs/tools/networking/openresolv/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openresolv";
--  version = "3.12.0";
-+  version = "3.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "openresolv";
-     rev = "v${version}";
--    sha256 = "sha256-lEyqOf2NGWnH44pDVNVSWZeuhXx7z0ru4KuXu2RuyIg=";
-+    sha256 = "sha256-rpfzAIzuiO+QTFhN+tHND+OQOyX/GUPvLLX3CSSwqA4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+[nixlore: commit 34c63e95ff4182e9e3df4adeb34b2bff10c54722 is a merge and has no patch of its own.]
