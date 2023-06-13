@@ -1,42 +1,38 @@
-From: "ners" <ners@gmx.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: add missing ICU dependency
-Date: Tue, 13 Jun 2023 14:58:57 +0000
-Message-ID: <237575.patch.9907ef83ecb0@nixpkgs.nixlore.dev>
-In-Reply-To: <237575@nixpkgs.nixlore.dev>
-References: <237575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmilter: fix build on darwin
+Date: Tue, 13 Jun 2023 15:12:12 +0000
+Message-ID: <237576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237575/commits/9907ef83ecb052f0077f74fe122842676d7ed483
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jetbrains-toolbox/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-index 5a107c4aa564..3358b765208f 100644
---- a/pkgs/applications/misc/jetbrains-toolbox/default.nix
-+++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-@@ -6,7 +6,7 @@
- , makeWrapper
- , runCommand
- , appimageTools
--, patchelf
-+, icu
- }:
- let
-   pname = "jetbrains-toolbox";
-@@ -54,7 +54,9 @@ stdenv.mkDerivation {
-     runHook preInstall
- 
-     install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
--    makeWrapper ${appimage}/bin/${pname}-${version} $out/bin/${pname} --append-flags "--update-failed"
-+    makeWrapper ${appimage}/bin/${pname}-${version} $out/bin/${pname} \
-+      --append-flags "--update-failed" \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
- 
-     runHook postInstall
-   '';
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237576
+base-commit: a62bcbcd129bc39c1e46d04a5428d04c469a9669
