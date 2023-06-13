@@ -1,32 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rage: fix hash
-Date: Tue, 13 Jun 2023 05:08:11 +0000
-Message-ID: <237480.patch.28eaa7ebc151@nixpkgs.nixlore.dev>
-In-Reply-To: <237480@nixpkgs.nixlore.dev>
-References: <237480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 2.4 -> 2.5
+Date: Tue, 13 Jun 2023 05:19:02 +0000
+Message-ID: <237165.merged.1686633542@nixpkgs.nixlore.dev>
+In-Reply-To: <237165@nixpkgs.nixlore.dev>
+References: <237165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237480/commits/28eaa7ebc151292f24b32d17016ad3aa950ecfc5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream retagged v0.9.2
----
- pkgs/tools/security/rage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/rage/default.nix b/pkgs/tools/security/rage/default.nix
-index bf17556b03a6..ea8e304099c0 100644
---- a/pkgs/tools/security/rage/default.nix
-+++ b/pkgs/tools/security/rage/default.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "str4d";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JLtP3zimNL1UIFsbvtV2JO3PVV6w9VnfjpROs2UoFcU=";
-+    hash = "sha256-hFuuwmwe0ti4Y8mSJyNqUIhZjFC6qtv6W5cwtNjPUFQ=";
-   };
- 
-   cargoHash = "sha256-1gtLWU6uiWzUfYy9y3pb2vcnUC3H+Mf9rglmqNd989M=";
+Merged into master as 286750603db1d6734967d49d0a3636c2d6091649.
