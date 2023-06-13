@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
-Date: Tue, 13 Jun 2023 16:31:49 +0000
-Message-ID: <221318.rc1228412126@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 17:07:26 +0000
+Message-ID: <221318.rc1228449996@nixpkgs.nixlore.dev>
 In-Reply-To: <221318.rc1228255553@nixpkgs.nixlore.dev>
 References: <221318@nixpkgs.nixlore.dev> <221318.rc1228255553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1228412126
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1228449996
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,23 @@ Content-Transfer-Encoding: 8bit
 > +          "user-search"
 > +        ];
 
-No, list as option defaults are additive. You'd need to `lib.mkForce` to overwrite the defaults.
+but
+```nix
+with import <nixpkgs/lib>;
+(evalModules {
+  modules = [
+    {
+      options.kek = mkOption {
+        type = types.listOf types.str;
+        default = [ "a" "b" ];
+      };
+    }
+    {
+      kek = [ "c" ];
+    }
+  ];
+}).config.kek
+```
+evaluates to
+
+`["c"]`
