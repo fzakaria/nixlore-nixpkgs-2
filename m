@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elfutils: revert "split debuginfod into its own output"
-Date: Tue, 13 Jun 2023 17:07:23 +0000
-Message-ID: <237595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elfutils: revert "split debuginfod into its own output"
+Date: Tue, 13 Jun 2023 17:07:24 +0000
+Message-ID: <237595.patch.6b45fcc3a72c@nixpkgs.nixlore.dev>
+In-Reply-To: <237595@nixpkgs.nixlore.dev>
+References: <237595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237595/commits/6b45fcc3a72cb4a3954cce35485374ac9cccaf27
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 This reverts commit d7ccc25142f62b4c25a75ae016a1ff552cc446d4.
 
 THe change broke builds of `gdb` and `linuxPackages_latest.systemtap`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237595
-base-commit: 51c0c12cd4a9402ba631e2762a53f0ef34a6c9ef
+ pkgs/development/tools/misc/elfutils/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index faf7496b25f9..83a30f3e6f17 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -41,8 +41,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs tests/*.sh
+-  '' + lib.optionalString enableDebuginfod ''
+-    sed -i '1i DESTDIR=$(debuginfod)' debuginfod/Makefile.in
+   '' + lib.optionalString stdenv.hostPlatform.isRiscV ''
+     # disable failing test:
+     #
+@@ -50,10 +48,7 @@ stdenv.mkDerivation rec {
+     sed -i s/run-backtrace-dwarf.sh//g tests/Makefile.in
+   '';
+ 
+-  # debuginfod goes in its own output, as it increases closure size
+-  # significantly by depending on gcc. Many uses, such as libbpf
+-  # (depended on by systemd), don't need debuginfod.
+-  outputs = [ "bin" "dev" "out" "man" ] ++ lib.optional enableDebuginfod "debuginfod";
++  outputs = [ "bin" "dev" "out" "man" ];
+ 
+   # We need bzip2 in NativeInputs because otherwise we can't unpack the src,
+   # as the host-bzip2 will be in the path.
