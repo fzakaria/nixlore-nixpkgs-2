@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocryptfs: 2.3.2 -> 2.4.0
-Date: Tue, 13 Jun 2023 01:16:14 +0000
-Message-ID: <237459.patch.8b25845df346@nixpkgs.nixlore.dev>
-In-Reply-To: <237459@nixpkgs.nixlore.dev>
-References: <237459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustus: 0.7.2 -> 0.7.3
+Date: Tue, 13 Jun 2023 01:23:44 +0000
+Message-ID: <237457.c1588362608@nixpkgs.nixlore.dev>
+In-Reply-To: <237457@nixpkgs.nixlore.dev>
+References: <237457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237459/commits/8b25845df346fe9875ef21287f54ad332e8f1969
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237457#issuecomment-1588362608
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gocryptfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 237457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/gocryptfs/default.nix b/pkgs/tools/filesystems/gocryptfs/default.nix
-index ef9fe7b781b2..23446ce998d9 100644
---- a/pkgs/tools/filesystems/gocryptfs/default.nix
-+++ b/pkgs/tools/filesystems/gocryptfs/default.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "gocryptfs";
--  version = "2.3.2";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1+g8n6n2i7UKr4C5ZLNF5ceqdu3EYx4R6rQALVoGwTs=";
-+    sha256 = "sha256-lStaMj2f8lQZx2E42o4ikPmFQzydlN3PFKwFvUx37SI=";
-   };
- 
--  vendorHash = "sha256-7eAyuyqAvFQjkvsrkJEvop0veX7sGGX6xXAdUNuOXWU=";
-+  vendorHash = "sha256-ir7FR7ndbPhzUOCVPrYO0SEe03wDFIP74I4X6HJxtE8=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+  1 package built:
+
+- rustus
