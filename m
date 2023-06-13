@@ -1,40 +1,48 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "troydm" <d.geurkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtl8192eu: update at 4.4.1.20230613
-Date: Tue, 13 Jun 2023 16:34:31 +0000
-Message-ID: <237586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rtl8192eu: update at 4.4.1.20230613
+Date: Tue, 13 Jun 2023 16:34:32 +0000
+Message-ID: <237586.patch.3243db4cca7b@nixpkgs.nixlore.dev>
+In-Reply-To: <237586@nixpkgs.nixlore.dev>
+References: <237586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237586/commits/3243db4cca7b72161d4a48bbc44a1836b8473376
 X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-rtl8192eu kernel module updated to latest version with 6.1/6.3 compatible changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237586
-base-commit: ac641371a9803a293a123eba769219d57acf42cb
+ pkgs/os-specific/linux/rtl8192eu/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8192eu/default.nix b/pkgs/os-specific/linux/rtl8192eu/default.nix
+index c91353e465e3..32b97b59c52e 100644
+--- a/pkgs/os-specific/linux/rtl8192eu/default.nix
++++ b/pkgs/os-specific/linux/rtl8192eu/default.nix
+@@ -6,13 +6,13 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+ 
+ in stdenv.mkDerivation rec {
+   pname = "rtl8192eu";
+-  version = "${kernel.version}-4.4.1.20220614";
++  version = "${kernel.version}-4.4.1.20230613";
+ 
+   src = fetchFromGitHub {
+     owner = "Mange";
+     repo = "rtl8192eu-linux-driver";
+-    rev = "6ba1f320963376f15ea216238c0b62ff3e71fa82";
+-    sha256 = "sha256-c5swRxSjWT1tCcR7tfFKdAdVVmAEYgMZuOwUxGYYESI=";
++    rev = "f2fc8af7ab58d2123eed1aa4428e713cdfc27976";
++    sha256 = "sha256-OgsxBcXoIP8h9Z0bLsG91/s/+r89Tdn2dPOt4p3sx8k=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://github.com/Mange/rtl8192eu-linux-driver";
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
+-    broken = stdenv.hostPlatform.isAarch64 || kernel.kernelAtLeast "5.18";
++    broken = stdenv.hostPlatform.isAarch64;
+     maintainers = with maintainers; [ troydm ];
+   };
+ }
