@@ -1,22 +1,15 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Sun, 11 Jun 2023 18:47:36 +0000
-Message-ID: <222536.rc1225892239@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1225858832@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1225858832@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 00:18:51 +0000
+Message-ID: <222536.c1588282549@nixpkgs.nixlore.dev>
+In-Reply-To: <222536@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1225892239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#issuecomment-1588282549
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-> @@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
->      CONFIG_HS20=y
->      CONFIG_HT_OVERRIDES=y
->      CONFIG_IEEE80211AC=y
-> +    CONFIG_IEEE80211AX=y
-
-Sorry again for the confusion. The redundant definitions have been removed.
+Based on @2xsaiko's suggestion I've replaced `extraConfig` with `extraSettings` to make this as compatible with RFC 42 as reasonably possible without introducing future maintenance concerns.
