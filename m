@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upscayl: init at 2.5.5
-Date: Tue, 13 Jun 2023 07:09:06 +0000
-Message-ID: <237494.rc1227632014@nixpkgs.nixlore.dev>
-In-Reply-To: <237494.patch.cd587988357f@nixpkgs.nixlore.dev>
-References: <237494@nixpkgs.nixlore.dev> <237494.patch.cd587988357f@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 07:10:05 +0000
+Message-ID: <237494.rc1227632981@nixpkgs.nixlore.dev>
+In-Reply-To: <237494.rc1227632014@nixpkgs.nixlore.dev>
+References: <237494@nixpkgs.nixlore.dev> <237494.rc1227632014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494#discussion_r1227632014
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494#discussion_r1227632981
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      # Correcting undesired package naming:
 
-This is not necessary since this is the default behavior.
+The comment?
