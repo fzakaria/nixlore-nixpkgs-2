@@ -1,44 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dropbox: 11.36.0 -> 11.36.2
-Date: Tue, 13 Jun 2023 16:27:39 +0000
-Message-ID: <237585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dropbox: 11.36.0 -> 11.36.2
+Date: Tue, 13 Jun 2023 16:27:40 +0000
+Message-ID: <237585.patch.2c765fb123fa@nixpkgs.nixlore.dev>
+In-Reply-To: <237585@nixpkgs.nixlore.dev>
+References: <237585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237585/commits/2c765fb123fa2caa0b09c17a3d6a60116d85ca69
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes dependency specification for which we had to patch the build.
-
-https://github.com/dropbox/dropbox-sdk-python/compare/v11.36.0...v11.36.2
-
-Supersedes #226595
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237585
-base-commit: 2ec0003a69186d61b26d2e6eb5266c502915a577
+ pkgs/development/python-modules/dropbox/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
+index 5c8f4287e6b7..762b9b7ff8cf 100644
+--- a/pkgs/development/python-modules/dropbox/default.nix
++++ b/pkgs/development/python-modules/dropbox/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dropbox";
+-  version = "11.36.0";
++  version = "11.36.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "dropbox";
+     repo = "dropbox-sdk-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-J2AaGkD4TMDcVzTtdcNH0bgy6de+BRjYdtTaRL3lYrs=";
++    hash = "sha256-d++lxsbwPxnz1JPguWkImHXB+GQpMa9Uo3JNIxIe2ok=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -42,10 +42,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace ">= 2.*" ">= 2.0" \
+       --replace "'pytest-runner == 5.2.0'," ""
+-    substituteInPlace test/requirements.txt \
+-      --replace ">=2.*" ">=2.0"
+   '';
+ 
+   doCheck = true;
+@@ -53,6 +50,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [
+     "dropbox"
+   ];
++
+   nativeBuildInputs = [ sphinxHook ];
+ 
+   # Set SCOPED_USER_DROPBOX_TOKEN environment variable to a valid value.
