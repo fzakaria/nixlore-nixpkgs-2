@@ -1,26 +1,40 @@
 From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] slipstream: use buildMavenPackage
-Date: Tue, 13 Jun 2023 23:17:21 +0000
-Message-ID: <237651.patch.f70b53ea0b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] slipstream: run {pre,post}Install hooks
+Date: Tue, 13 Jun 2023 23:17:22 +0000
+Message-ID: <237651.patch.d2891886e261@nixpkgs.nixlore.dev>
 In-Reply-To: <237651@nixpkgs.nixlore.dev>
 References: <237651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/f70b53ea0b207fd2b6f380d4b439bd677ad851e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/d2891886e261dd9f95ac4d532112f1279e445ffd
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/games/slipstream/default.nix       | 17 ++++++++---------
- pkgs/tools/games/slipstream/project-info.json |  1 -
- 2 files changed, 8 insertions(+), 10 deletions(-)
- delete mode 100644 pkgs/tools/games/slipstream/project-info.json
-
-[nixlore: this patch is 814683 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/tools/games/slipstream/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/tools/games/slipstream/default.nix b/pkgs/tools/games/slipstream/default.nix
-diff --git a/pkgs/tools/games/slipstream/project-info.json b/pkgs/tools/games/slipstream/project-info.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f70b53ea0b207fd2b6f380d4b439bd677ad851e6.patch
+index 549aa075a84c..c68f7dd94612 100644
+--- a/pkgs/tools/games/slipstream/default.nix
++++ b/pkgs/tools/games/slipstream/default.nix
+@@ -19,6 +19,8 @@ mavenWithJdk.buildMavenPackage rec {
+   nativeBuildInputs = [ mavenWithJdk makeWrapper ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/share/java
+     install -Dm644 target/ftl-mod-manager-${version}.jar $out/share/java
+     install -Dm644 target/modman.jar $out/share/java
+@@ -26,6 +28,8 @@ mavenWithJdk.buildMavenPackage rec {
+     makeWrapper ${wrapper} $out/bin/${pname} \
+       --suffix PATH : ${lib.makeBinPath [ jdk ]} \
+       --set jar_file "$out/share/java/modman.jar"
++
++    runHook postInstall
+   '';
+ 
+   wrapper = ./wrapper.sh;
