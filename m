@@ -1,15 +1,15 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqitch: add Algorithm::Backoff
-Date: Tue, 13 Jun 2023 08:52:44 +0000
-Message-ID: <237371.c1588845844@nixpkgs.nixlore.dev>
-In-Reply-To: <237371@nixpkgs.nixlore.dev>
-References: <237371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 21.2.8 -> 21.3.7
+Date: Tue, 13 Jun 2023 08:53:35 +0000
+Message-ID: <237496.merged.1686646415@nixpkgs.nixlore.dev>
+In-Reply-To: <237496@nixpkgs.nixlore.dev>
+References: <237496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237371#issuecomment-1588845844
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237496
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was written to address #237321 . The plaintiff, there, claimed that this change set (PR) fixes that issue.
+Merged into master as 313b938d21ad04e882dfdd4ed920518d243d922e.
