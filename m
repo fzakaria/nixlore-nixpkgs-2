@@ -1,19 +1,25 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fzf 0.39.0 missing runtime dependency bc
-Date: Mon, 12 Jun 2023 18:09:35 +0000
-Message-ID: <225579.c1587830685@nixpkgs.nixlore.dev>
-In-Reply-To: <225579@nixpkgs.nixlore.dev>
-References: <225579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: various fixes
+Date: Tue, 13 Jun 2023 16:58:16 +0000
+Message-ID: <225860.c1589694737@nixpkgs.nixlore.dev>
+In-Reply-To: <225860@nixpkgs.nixlore.dev>
+References: <225860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225579#issuecomment-1587830685
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860#issuecomment-1589694737
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @msfjarvis. I'm pretty new, is there any doc how I could test this on my machine?
+Result of `nixpkgs-review pr 225860` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If you're using Nix channels then you can replace your `nixpkgs` channel with `https://github.com/msfjarvis/nixpkgs/archive/refs/heads/hs/fix-fzf-tmux.tar.gz` and rebuild, which will build all your packages from my PR branch, including `fzf`.
+  7 packages built:
 
-If you're using Nix Flakes then you can change the nixpkgs input to be `github:msfjarvis/nixpkgs/hs/fix-fzf-tmux` which has the same effect.
+- chickenPackages_5.chickenEggs.git
+- chickenPackages_5.chickenEggs.inotify
+- chickenPackages_5.chickenEggs.lazy-ffi
+- chickenPackages_5.chickenEggs.opengl
+- chickenPackages_5.chickenEggs.posix-shm
+- chickenPackages_5.chickenEggs.stemmer
+- chickenPackages_5.chickenEggs.stfl
