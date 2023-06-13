@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.34.0 -> 0.34.1
-Date: Tue, 13 Jun 2023 07:44:15 +0000
-Message-ID: <237484.merged.1686642255@nixpkgs.nixlore.dev>
-In-Reply-To: <237484@nixpkgs.nixlore.dev>
-References: <237484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmwaw: 0.3.21 -> 0.3.22
+Date: Tue, 13 Jun 2023 07:54:23 +0000
+Message-ID: <237340.c1588747803@nixpkgs.nixlore.dev>
+In-Reply-To: <237340@nixpkgs.nixlore.dev>
+References: <237340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237484
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237340#issuecomment-1588747803
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1adfffb4a3b022e32c92108f922502853bc20c.
+@ofborg build paperwork
