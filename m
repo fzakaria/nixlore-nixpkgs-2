@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: discard string context for X-Restart-Triggers
-Date: Tue, 13 Jun 2023 17:54:34 +0000
-Message-ID: <236367.c1589778405@nixpkgs.nixlore.dev>
-In-Reply-To: <236367@nixpkgs.nixlore.dev>
-References: <236367@nixpkgs.nixlore.dev>
+Subject: Re: Unityhub on unstable(3.4.2) can't open Unity Editor 2019.4.39f1
+Date: Tue, 13 Jun 2023 18:05:03 +0000
+Message-ID: <236381.c1589794763@nixpkgs.nixlore.dev>
+In-Reply-To: <236381@nixpkgs.nixlore.dev>
+References: <236381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236367#issuecomment-1589778405
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236381#issuecomment-1589794763
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know but that sounds reasonable but it also shows that oversights can happen which could be easily avoided.
-
-I don't know what this means w.r.t this PR.
+Hm this is very strange, just to clarify, it works with newer versions of Unity?
