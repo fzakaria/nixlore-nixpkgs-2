@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Tue, 13 Jun 2023 16:47:24 +0000
-Message-ID: <231951.rc1228428507@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 17:27:09 +0000
+Message-ID: <231951.rc1228469767@nixpkgs.nixlore.dev>
 In-Reply-To: <231951.rc1228368521@nixpkgs.nixlore.dev>
 References: <231951@nixpkgs.nixlore.dev> <231951.rc1228368521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228428507
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228469767
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  uefiPkgs = import ../../../../. {
 
-No, because we were not able to get an agreement of what is (x86_64|aarch64|...)-uefi in nixpkgs I believe.
-
-I argue we should try to go with this thing for now and I am interested to know how we can do this better in the future, rust-hypervisor-firmware has the same issue.
+I really don't want to set even more of a precedent that re-importing Nixpkgs like this is okay.  (I would have objected to the rust-hypervisor-firmware change if I'd noticed it in time.)  We need a consensus on how to handle UEFI.  There are still open questions that are waiting for an answer from you — does building for Windows even work for aarch64 UEFI, for example?  @amjoseph-nixpkgs had a convincing sounding opinion that it would not.
