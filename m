@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build of some GUI apps when cudaSupport is enabled
-Date: Tue, 13 Jun 2023 09:37:13 +0000
-Message-ID: <234731.merged.1686649033@nixpkgs.nixlore.dev>
-In-Reply-To: <234731@nixpkgs.nixlore.dev>
-References: <234731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Tue, 13 Jun 2023 10:22:21 +0000
+Message-ID: <234615.rc1227892013@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1227398859@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1227398859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234731
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227892013
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddf174183e0378f62f80c7165e74ac45fcbf8924.
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -1,55 +1,174 @@
+> [...]
+> +        default = [ ];
+>          description = lib.mdDoc "A list of packages which provide dconf profiles and databases in {file}`/etc/dconf`.";
+>        };
+>      };
+>    };
+>  
+> -  ###### implementation
+> +  config = lib.mkIf cfg.enable {
+
+I am not sure. Just that this is a BC break.
