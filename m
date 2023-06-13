@@ -1,17 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moonraker and optional runtime dependencies
-Date: Tue, 13 Jun 2023 17:11:16 +0000
-Message-ID: <236834.c1589714274@nixpkgs.nixlore.dev>
-In-Reply-To: <236834@nixpkgs.nixlore.dev>
-References: <236834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-dart: init at 2.1.0
+Date: Tue, 13 Jun 2023 17:53:51 +0000
+Message-ID: <236557.r1477762742@nixpkgs.nixlore.dev>
+In-Reply-To: <236557@nixpkgs.nixlore.dev>
+References: <236557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236834#issuecomment-1589714274
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236557#pullrequestreview-1477762742
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cab404 yes, this PR looks like the solution.
+Approved.
 
-Does it work though? I really hope you can check it, so I can merge it.
+Reviewed-by: anna328p <anna328p@users.noreply.github.com>
