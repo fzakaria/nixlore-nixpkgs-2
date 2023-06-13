@@ -1,21 +1,21 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: reduce source build time and binary size significantly
-Date: Tue, 13 Jun 2023 03:06:40 +0000
-Message-ID: <232426.c1588453837@nixpkgs.nixlore.dev>
-In-Reply-To: <232426@nixpkgs.nixlore.dev>
-References: <232426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc12: 12.2.0 -> 12.3.0
+Date: Tue, 13 Jun 2023 10:24:48 +0000
+Message-ID: <232075.c1589007129@nixpkgs.nixlore.dev>
+In-Reply-To: <232075@nixpkgs.nixlore.dev>
+References: <232075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232426#issuecomment-1588453837
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232075#issuecomment-1589007129
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional supporting infrastructure which would be nice:
+Hi, since this merged I find that `gcc` builds using only one core; very slow.
 
-- track statistics about ELFs (dt_needed, run paths, etc.)
-- track closure size
-- track build time
+gcc-12.2.0 does not exhibit this problem.
 
-@SomeoneSerge I believe you had mentioned possibly getting some of this information from a Hercules CI instance?
+Is anybody else experiencing this?
+
+gcc-12.3.0 refactored the magic backdoor that gcc uses to talk to gnumake's jobserver; I suspect that is the culprit.
