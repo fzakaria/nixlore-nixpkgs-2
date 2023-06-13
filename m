@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Mon, 12 Jun 2023 23:32:32 +0000
-Message-ID: <225401.c1588247076@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Tue, 13 Jun 2023 06:54:21 +0000
+Message-ID: <225513.c1588657361@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1588247076
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1588657361
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, Symfony Flex downloads recipes and does things on the user codebase, but the user **must** commit those changes in the repo in the end.
+There's still something different about package resolution in Julia 1.9 I'm trying to figure out. It's causing an error when trying to install `Plots`.
 
-So my guess is that this builder **will work** with Symfony Flex if the upstream developers made a good job by including all the changes induced by it in git.
+> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
 
-But please, feel free to give it a try and report the errors where you prefer, I don't mind.
+:+1: I'll squash into a single commit after figuring out the Julia 1.9 issue
