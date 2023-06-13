@@ -1,81 +1,71 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.cudf:_0.9_=E2=86=92_0.10?=
-Date: Tue, 13 Jun 2023 04:54:39 +0000
-Message-ID: <237479.patch.635e71f62c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.dose3: cleanup
+Date: Tue, 13 Jun 2023 04:54:40 +0000
+Message-ID: <237479.patch.b4e057c88d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <237479@nixpkgs.nixlore.dev>
 References: <237479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237479/commits/635e71f62c734dc1f2a9d8f61b43bb032a183c83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237479/commits/b4e057c88d3a97d2c11a0ba61775d222dbc459a9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cudf/default.nix            | 43 ++++++-------------
- 1 file changed, 12 insertions(+), 31 deletions(-)
+ .../ocaml-modules/dose3/default.nix           | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
-index 6cef074498d6..18ea3defa193 100644
---- a/pkgs/development/ocaml-modules/cudf/default.nix
-+++ b/pkgs/development/ocaml-modules/cudf/default.nix
-@@ -1,46 +1,27 @@
--{ lib, fetchurl, stdenv, ocaml, ocamlbuild, findlib, extlib, glib, perl, pkg-config, stdlib-shims, ounit }:
-+{ lib, buildDunePackage, ocaml, fetchFromGitLab, extlib, ounit2 }:
+diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
+index 1146da5d3067..4210dde025c0 100644
+--- a/pkgs/development/ocaml-modules/dose3/default.nix
++++ b/pkgs/development/ocaml-modules/dose3/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildDunePackage, fetchFromGitLab
+-, camlzip, ocamlgraph, parmap, re, stdlib-shims
+-, base64, bz2, extlib, cudf
+-, dpkg, git, ocaml, ounit, python39, python39Packages
++, ocamlgraph, parmap, re, stdlib-shims
++, base64, extlib, cudf
++, ocaml, ounit
+ }:
  
--stdenv.mkDerivation rec {
--  pname = "ocaml${ocaml.version}-cudf";
--  version = "0.9";
-+buildDunePackage rec {
-+  pname = "cudf";
-+  version = "0.10";
+ buildDunePackage rec {
+@@ -15,8 +15,7 @@ buildDunePackage rec {
+     sha256 = "sha256-K0fYSAWV48Rers/foDrEIqieyJ0PvpXkuYrFrZGBkkE=";
+   };
  
--  src = fetchurl {
--    url = "https://gforge.inria.fr/frs/download.php/36602/cudf-0.9.tar.gz";
--    sha256 = "sha256-mTLk2V3OI1sUNIYv84nM3reiirf0AuozG5ZzLCmn4Rw=";
--  };
+-  minimalOCamlVersion = "4.03";
+-  useDune2 = true;
 +  minimalOCamlVersion = "4.07";
  
--  buildFlags = [
--    "all"
--    "opt"
--  ];
-+  src = fetchFromGitLab {
-+    owner = "irill";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-E4KXKnso/Q3ZwcYpKPgvswNR9qd/lafKljPMxfStedM=";
-+  };
+   buildInputs = [
+     parmap
+@@ -24,8 +23,6 @@ buildDunePackage rec {
  
--  nativeBuildInputs = [
--    findlib
--    ocaml
--    ocamlbuild
--    pkg-config
--    perl
--  ];
--  buildInputs = [
--    glib
--    stdlib-shims
--  ];
    propagatedBuildInputs = [
+     base64
+-    bz2
+-    camlzip
+     cudf
      extlib
+     ocamlgraph
+@@ -33,17 +30,10 @@ buildDunePackage rec {
+     stdlib-shims
    ];
  
--  checkTarget = [
--    "all"
--    "test"
+-  nativeCheckInputs = [
+-    python39                  # Replaces: conf-python-3
+-    python39Packages.pyyaml   # Replaces: conf-python3-yaml
+-    git
 -  ];
    checkInputs = [
--    ounit
-+    ounit2
+-    dpkg                      # Replaces: conf-dpkg
+     ounit
    ];
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
+-  doCheck = false; # Tests are failing.
+-                   # To enable tests use: lib.versionAtLeast ocaml.version "4.04";
++  doCheck = lib.versionAtLeast ocaml.version "4.08";
  
--  preInstall = "mkdir -p $OCAMLFIND_DESTDIR";
--  installFlags = [ "BINDIR=$(out)/bin" ];
--
    meta = with lib; {
-     description = "A library for CUDF format";
-     homepage = "https://www.mancoosi.org/cudf/";
+     description = "Dose library (part of Mancoosi tools)";
