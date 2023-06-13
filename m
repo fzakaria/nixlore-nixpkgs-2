@@ -1,30 +1,32 @@
-From: "mib" <mib@kanp.ai>
+From: "mib" <mib@mib.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] slipstream: remove platforms
-Date: Tue, 13 Jun 2023 23:17:18 +0000
-Message-ID: <237651.patch.eb65a8b165e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] slipstream: use hash not sha256 for github fetch
+Date: Tue, 13 Jun 2023 23:17:19 +0000
+Message-ID: <237651.patch.0020bf2ff058@nixpkgs.nixlore.dev>
 In-Reply-To: <237651@nixpkgs.nixlore.dev>
 References: <237651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/eb65a8b165e6e3cbbd78f541f638ef29baf014e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651/commits/0020bf2ff058fd9216f80d0c3f43168ae825fc45
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't set platforms for a java app
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
- pkgs/tools/games/slipstream/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/games/slipstream/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/games/slipstream/default.nix b/pkgs/tools/games/slipstream/default.nix
-index fd805958e796..08ac1869996b 100644
+index 08ac1869996b..9b8a098a6c67 100644
 --- a/pkgs/tools/games/slipstream/default.nix
 +++ b/pkgs/tools/games/slipstream/default.nix
-@@ -36,6 +36,5 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Vhati/Slipstream-Mod-Manager";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ mib ];
--    platforms = [ "x86_64-linux" ];
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "Vhati";
+     repo = "Slipstream-Mod-Manager";
+     rev = "v${version}";
+-    sha256 = "sha256-F+o94Oh9qxVdfgwdmyOv+WZl1BjQuzhQWaVrAgScgIU=";
++    hash = "sha256-F+o94Oh9qxVdfgwdmyOv+WZl1BjQuzhQWaVrAgScgIU=";
    };
- }
+ 
+   nativeBuildInputs = [ makeWrapper ];
