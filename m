@@ -1,168 +1,246 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] nixos/make-options-doc: remove options postprocessing
-Date: Tue, 13 Jun 2023 12:41:46 +0000
-Message-ID: <237557.patch.1418c986b00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] nixos/doc: remove docbook options compatibility
+Date: Tue, 13 Jun 2023 12:41:47 +0000
+Message-ID: <237557.patch.20152b426935@nixpkgs.nixlore.dev>
 In-Reply-To: <237557@nixpkgs.nixlore.dev>
 References: <237557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/1418c986b00d2386baac359ee80e004fdba5083c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/20152b4269356ab04cab7b3c7b0df3fea3455637
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with everything being rendered from markdown now we no longer need to
-postprocess any options.xml that may be requested from elsewhere. we'll
-don't need to keep the module path check either since that's done by
-optionsJSON now.
+no longer needed or useful, and may even produce false positives now
+that markdown is the default language for option docs.
 ---
- nixos/lib/make-options-doc/default.nix        |  13 +-
- .../postprocess-option-descriptions.xsl       | 115 ------------------
- 2 files changed, 1 insertion(+), 127 deletions(-)
- delete mode 100644 nixos/lib/make-options-doc/postprocess-option-descriptions.xsl
+ nixos/doc/manual/default.nix            | 86 +++++++------------------
+ nixos/lib/make-options-doc/default.nix  |  1 -
+ nixos/lib/make-options-doc/mergeJSON.py | 60 -----------------
+ 3 files changed, 24 insertions(+), 123 deletions(-)
 
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 782275b382cd..cc28fe6d16ca 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -202,14 +202,8 @@ in rec {
+ 
+   # Generate the NixOS manual.
+   manualHTML = runCommand "nixos-manual-html"
+-    { nativeBuildInputs =
+-        if allowDocBook then [
+-          buildPackages.libxml2.bin
+-          buildPackages.libxslt.bin
+-        ] else [
+-          buildPackages.nixos-render-docs
+-        ];
+-      inputs = lib.optionals (! allowDocBook) (lib.sourceFilesBySuffices ./. [ ".md" ]);
++    { nativeBuildInputs = [ buildPackages.nixos-render-docs ];
++      inputs = lib.sourceFilesBySuffices ./. [ ".md" ];
+       meta.description = "The NixOS manual in HTML format";
+       allowedReferences = ["out"];
+     }
+@@ -222,38 +216,23 @@ in rec {
+       cp ${../../../doc/overrides.css} $dst/overrides.css
+       cp -r ${pkgs.documentation-highlighter} $dst/highlightjs
+ 
+-      ${if allowDocBook then ''
+-          xsltproc \
+-            ${manualXsltprocOptions} \
+-            --stringparam id.warnings "1" \
+-            --nonet --output $dst/ \
+-            ${docbook_xsl_ns}/xml/xsl/docbook/xhtml/chunktoc.xsl \
+-            ${manual-combined}/manual-combined.xml \
+-            |& tee xsltproc.out
+-          grep "^ID recommended on" xsltproc.out &>/dev/null && echo "error: some IDs are missing" && false
+-          rm xsltproc.out
+-
+-          mkdir -p $dst/images/callouts
+-          cp ${docbook_xsl_ns}/xml/xsl/docbook/images/callouts/*.svg $dst/images/callouts/
+-        '' else ''
+-          ${prepareManualFromMD}
+-
+-          # TODO generator is set like this because the docbook/md manual compare workflow will
+-          # trigger if it's different
+-          nixos-render-docs -j $NIX_BUILD_CORES manual html \
+-            --manpage-urls ${manpageUrls} \
+-            --revision ${lib.escapeShellArg revision} \
+-            --generator "DocBook XSL Stylesheets V${docbook_xsl_ns.version}" \
+-            --stylesheet style.css \
+-            --stylesheet overrides.css \
+-            --stylesheet highlightjs/mono-blue.css \
+-            --script ./highlightjs/highlight.pack.js \
+-            --script ./highlightjs/loader.js \
+-            --toc-depth 1 \
+-            --chunk-toc-depth 1 \
+-            ./manual.md \
+-            $dst/index.html
+-        ''}
++      ${prepareManualFromMD}
++
++      # TODO generator is set like this because the docbook/md manual compare workflow will
++      # trigger if it's different
++      nixos-render-docs -j $NIX_BUILD_CORES manual html \
++        --manpage-urls ${manpageUrls} \
++        --revision ${lib.escapeShellArg revision} \
++        --generator "DocBook XSL Stylesheets V${docbook_xsl_ns.version}" \
++        --stylesheet style.css \
++        --stylesheet overrides.css \
++        --stylesheet highlightjs/mono-blue.css \
++        --script ./highlightjs/highlight.pack.js \
++        --script ./highlightjs/loader.js \
++        --toc-depth 1 \
++        --chunk-toc-depth 1 \
++        ./manual.md \
++        $dst/index.html
+ 
+       mkdir -p $out/nix-support
+       echo "nix-build out $out" >> $out/nix-support/hydra-build-products
+@@ -319,10 +298,6 @@ in rec {
+   manpages = runCommand "nixos-manpages"
+     { nativeBuildInputs = [
+         buildPackages.installShellFiles
+-      ] ++ lib.optionals allowDocBook [
+-        buildPackages.libxml2.bin
+-        buildPackages.libxslt.bin
+-      ] ++ lib.optionals (! allowDocBook) [
+         buildPackages.nixos-render-docs
+       ];
+       allowedReferences = ["out"];
+@@ -331,24 +306,11 @@ in rec {
+       # Generate manpages.
+       mkdir -p $out/share/man/man8
+       installManPage ${./manpages}/*
+-      ${if allowDocBook
+-        then ''
+-          xsltproc --nonet \
+-            --maxdepth 6000 \
+-            --param man.output.in.separate.dir 1 \
+-            --param man.output.base.dir "'$out/share/man/'" \
+-            --param man.endnotes.are.numbered 0 \
+-            --param man.break.after.slash 1 \
+-            ${docbook_xsl_ns}/xml/xsl/docbook/manpages/docbook.xsl \
+-            ${manpages-combined}
+-        ''
+-        else ''
+-          mkdir -p $out/share/man/man5
+-          nixos-render-docs -j $NIX_BUILD_CORES options manpage \
+-            --revision ${lib.escapeShellArg revision} \
+-            ${optionsJSON}/share/doc/nixos/options.json \
+-            $out/share/man/man5/configuration.nix.5
+-        ''}
++      mkdir -p $out/share/man/man5
++      nixos-render-docs -j $NIX_BUILD_CORES options manpage \
++        --revision ${lib.escapeShellArg revision} \
++        ${optionsJSON}/share/doc/nixos/options.json \
++        $out/share/man/man5/configuration.nix.5
+     '';
+ 
+ }
 diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-index 5cfc24533c23..4ba8a9d95b36 100644
+index 4ba8a9d95b36..26819597a1f9 100644
 --- a/nixos/lib/make-options-doc/default.nix
 +++ b/nixos/lib/make-options-doc/default.nix
-@@ -178,17 +178,6 @@ in rec {
-       --varlist-id ${lib.escapeShellArg variablelistId} \
-       --id-prefix ${lib.escapeShellArg optionIdPrefix} \
-       ${optionsJSON}/share/doc/nixos/options.json \
--      options.xml
+@@ -139,7 +139,6 @@ in rec {
+       TOUCH_IF_DB=$dst/.used-docbook \
+       python ${./mergeJSON.py} \
+         ${lib.optionalString warningsAreErrors "--warnings-are-errors"} \
+-        ${if allowDocBook then "--warn-on-docbook" else "--error-on-docbook"} \
+         $baseJSON $options \
+         > $dst/options.json
+ 
+diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+index b4f72b8a3fdc..4be83fcb827b 100644
+--- a/nixos/lib/make-options-doc/mergeJSON.py
++++ b/nixos/lib/make-options-doc/mergeJSON.py
+@@ -43,19 +43,11 @@ def unpivot(options: Dict[Key, Option]) -> Dict[str, JSON]:
+     return result
+ 
+ warningsAreErrors = False
+-warnOnDocbook = False
+-errorOnDocbook = False
+ optOffset = 0
+ for arg in sys.argv[1:]:
+     if arg == "--warnings-are-errors":
+         optOffset += 1
+         warningsAreErrors = True
+-    if arg == "--warn-on-docbook":
+-        optOffset += 1
+-        warnOnDocbook = True
+-    elif arg == "--error-on-docbook":
+-        optOffset += 1
+-        errorOnDocbook = True
+ 
+ options = pivot(json.load(open(sys.argv[1 + optOffset], 'r')))
+ overrides = pivot(json.load(open(sys.argv[2 + optOffset], 'r')))
+@@ -84,38 +76,10 @@ for (k, v) in overrides.items():
+ 
+ severity = "error" if warningsAreErrors else "warning"
+ 
+-def is_docbook(o, key):
+-    val = o.get(key, {})
+-    if not isinstance(val, dict):
+-        return False
+-    return val.get('_type', '') == 'literalDocBook'
 -
--    if grep /nixpkgs/nixos/modules options.xml; then
--      echo "The manual appears to depend on the location of Nixpkgs, which is bad"
--      echo "since this prevents sharing via the NixOS channel.  This is typically"
--      echo "caused by an option default that refers to a relative path (see above"
--      echo "for hints about the offending path)."
--      exit 1
--    fi
+ # check that every option has a description
+ hasWarnings = False
+ hasErrors = False
+-hasDocBook = False
+ for (k, v) in options.items():
+-    if warnOnDocbook or errorOnDocbook:
+-        kind = "error" if errorOnDocbook else "warning"
+-        if isinstance(v.value.get('description', {}), str):
+-            hasErrors |= errorOnDocbook
+-            hasDocBook = True
+-            print(
+-                f"\x1b[1;31m{kind}: option {v.name} description uses DocBook\x1b[0m",
+-                file=sys.stderr)
+-        elif is_docbook(v.value, 'defaultText'):
+-            hasErrors |= errorOnDocbook
+-            hasDocBook = True
+-            print(
+-                f"\x1b[1;31m{kind}: option {v.name} default uses DocBook\x1b[0m",
+-                file=sys.stderr)
+-        elif is_docbook(v.value, 'example'):
+-            hasErrors |= errorOnDocbook
+-            hasDocBook = True
+-            print(
+-                f"\x1b[1;31m{kind}: option {v.name} example uses DocBook\x1b[0m",
+-                file=sys.stderr)
 -
--    ${pkgs.libxslt.bin}/bin/xsltproc \
--      -o "$out" ${./postprocess-option-descriptions.xsl} options.xml
-+      "$out"
-   '';
- }
-diff --git a/nixos/lib/make-options-doc/postprocess-option-descriptions.xsl b/nixos/lib/make-options-doc/postprocess-option-descriptions.xsl
-deleted file mode 100644
-index 1201c7612c2e..000000000000
---- a/nixos/lib/make-options-doc/postprocess-option-descriptions.xsl
-+++ /dev/null
-@@ -1,115 +0,0 @@
--<?xml version="1.0"?>
+     if v.value.get('description', None) is None:
+         hasWarnings = True
+         print(f"\x1b[1;31m{severity}: option {v.name} has no description\x1b[0m", file=sys.stderr)
+@@ -126,30 +90,6 @@ for (k, v) in options.items():
+             f"\x1b[1;31m{severity}: option {v.name} has no type. Please specify a valid type, see " +
+             "https://nixos.org/manual/nixos/stable/index.html#sec-option-types\x1b[0m", file=sys.stderr)
+ 
+-if hasDocBook:
+-    (why, what) = (
+-        ("disallowed for in-tree modules", "contribution") if errorOnDocbook
+-        else ("deprecated for option documentation", "module")
+-    )
+-    print("Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. " +
+-        "NixOS is in the process of migrating from DocBook to Markdown, and " +
+-        f"DocBook is {why}. To change your {what} to "+
+-        "use Markdown, apply mdDoc and literalMD and use the *MD variants of option creation " +
+-        "functions where they are available. For example:\n" +
+-        "\n" +
+-        "  example.foo = mkOption {\n" +
+-        "    description = lib.mdDoc ''your description'';\n" +
+-        "    defaultText = lib.literalMD ''your description of default'';\n" +
+-        "  };\n" +
+-        "\n" +
+-        "  example.enable = mkEnableOption (lib.mdDoc ''your thing'');\n" +
+-        "  example.package = mkPackageOptionMD pkgs \"your-package\" {};\n" +
+-        "  imports = [ (mkAliasOptionModuleMD [ \"example\" \"args\" ] [ \"example\" \"settings\" ]) ];",
+-        file = sys.stderr)
+-    with open(os.getenv('TOUCH_IF_DB'), 'x'):
+-        # just make sure it exists
+-        pass
 -
--<xsl:stylesheet version="1.0"
--                xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
--                xmlns:str="http://exslt.org/strings"
--                xmlns:exsl="http://exslt.org/common"
--                xmlns:db="http://docbook.org/ns/docbook"
--                xmlns:nixos="tag:nixos.org"
--                extension-element-prefixes="str exsl">
--  <xsl:output method='xml' encoding="UTF-8" />
--
--  <xsl:template match="@*|node()">
--    <xsl:copy>
--      <xsl:apply-templates select="@*|node()" />
--    </xsl:copy>
--  </xsl:template>
--
--  <xsl:template name="break-up-description">
--    <xsl:param name="input" />
--    <xsl:param name="buffer" />
--
--    <!-- Every time we have two newlines following each other, we want to
--         break it into </para><para>. -->
--    <xsl:variable name="parbreak" select="'&#xa;&#xa;'" />
--
--    <!-- Similar to "(head:tail) = input" in Haskell. -->
--    <xsl:variable name="head" select="$input[1]" />
--    <xsl:variable name="tail" select="$input[position() &gt; 1]" />
--
--    <xsl:choose>
--      <xsl:when test="$head/self::text() and contains($head, $parbreak)">
--        <!-- If the haystack provided to str:split() directly starts or
--             ends with $parbreak, it doesn't generate a <token/> for that,
--             so we are doing this here. -->
--        <xsl:variable name="splitted-raw">
--          <xsl:if test="starts-with($head, $parbreak)"><token /></xsl:if>
--          <xsl:for-each select="str:split($head, $parbreak)">
--            <token><xsl:value-of select="node()" /></token>
--          </xsl:for-each>
--          <!-- Something like ends-with($head, $parbreak), but there is
--               no ends-with() in XSLT, so we need to use substring(). -->
--          <xsl:if test="
--            substring($head, string-length($head) -
--                             string-length($parbreak) + 1) = $parbreak
--          "><token /></xsl:if>
--        </xsl:variable>
--        <xsl:variable name="splitted"
--                      select="exsl:node-set($splitted-raw)/token" />
--        <!-- The buffer we had so far didn't contain any text nodes that
--             contain a $parbreak, so we can put the buffer along with the
--             first token of $splitted into a para element. -->
--        <para xmlns="http://docbook.org/ns/docbook">
--          <xsl:apply-templates select="exsl:node-set($buffer)" />
--          <xsl:apply-templates select="$splitted[1]/node()" />
--        </para>
--        <!-- We have already emitted the first splitted result, so the
--             last result is going to be set as the new $buffer later
--             because its contents may not be directly followed up by a
--             $parbreak. -->
--        <xsl:for-each select="$splitted[position() &gt; 1
--                              and position() &lt; last()]">
--          <para xmlns="http://docbook.org/ns/docbook">
--            <xsl:apply-templates select="node()" />
--          </para>
--        </xsl:for-each>
--        <xsl:call-template name="break-up-description">
--          <xsl:with-param name="input" select="$tail" />
--          <xsl:with-param name="buffer" select="$splitted[last()]/node()" />
--        </xsl:call-template>
--      </xsl:when>
--      <!-- Either non-text node or one without $parbreak, which we just
--           want to buffer and continue recursing. -->
--      <xsl:when test="$input">
--        <xsl:call-template name="break-up-description">
--          <xsl:with-param name="input" select="$tail" />
--          <!-- This essentially appends $head to $buffer. -->
--          <xsl:with-param name="buffer">
--            <xsl:if test="$buffer">
--              <xsl:for-each select="exsl:node-set($buffer)">
--                <xsl:apply-templates select="." />
--              </xsl:for-each>
--            </xsl:if>
--            <xsl:apply-templates select="$head" />
--          </xsl:with-param>
--        </xsl:call-template>
--      </xsl:when>
--      <!-- No more $input, just put the remaining $buffer in a para. -->
--      <xsl:otherwise>
--        <para xmlns="http://docbook.org/ns/docbook">
--          <xsl:apply-templates select="exsl:node-set($buffer)" />
--        </para>
--      </xsl:otherwise>
--    </xsl:choose>
--  </xsl:template>
--
--  <xsl:template match="nixos:option-description">
--    <xsl:choose>
--      <!--
--        Only process nodes that are comprised of a single <para/> element,
--        because if that's not the case the description already contains
--        </para><para> in between and we need no further processing.
--      -->
--      <xsl:when test="count(db:para) > 1">
--        <xsl:apply-templates select="node()" />
--      </xsl:when>
--      <xsl:otherwise>
--        <xsl:call-template name="break-up-description">
--          <xsl:with-param name="input"
--                          select="exsl:node-set(db:para/node())" />
--        </xsl:call-template>
--      </xsl:otherwise>
--    </xsl:choose>
--  </xsl:template>
--
--</xsl:stylesheet>
+ if hasErrors:
+     sys.exit(1)
+ if hasWarnings and warningsAreErrors:
