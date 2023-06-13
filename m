@@ -1,45 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
-Date: Tue, 13 Jun 2023 23:23:28 +0000
-Message-ID: <236494.c1590185399@nixpkgs.nixlore.dev>
-In-Reply-To: <236494@nixpkgs.nixlore.dev>
-References: <236494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
+Date: Tue, 13 Jun 2023 23:27:52 +0000
+Message-ID: <236389.rc1228801922@nixpkgs.nixlore.dev>
+In-Reply-To: <236389.rc1223938689@nixpkgs.nixlore.dev>
+References: <236389@nixpkgs.nixlore.dev> <236389.rc1223938689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#issuecomment-1590185399
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1228801922
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1003,8 +1026,14 @@ in
+> [...]
+>        };
+> +      certs = mkIf cfg.useHostCerts {
+> +        source = ''"$TMPDIR"/certs'';
+> +        target = "/etc/ssl/certs";
+> +      };
+>      };
+>  
+> +    security.pki.enable = mkIf cfg.useHostCerts false;
 
-  27 packages built:
-
-- fusesoc
-- fusesoc.dist
-- glasgow
-- glasgow.dist
-- mcy
-- openroad
-- python310Packages.amaranth
-- python310Packages.amaranth-boards
-- python310Packages.amaranth-boards.dist
-- python310Packages.amaranth-soc
-- python310Packages.amaranth-soc.dist
-- python310Packages.amaranth.dist
-- python310Packages.edalize
-- python310Packages.edalize.dist
-- python311Packages.amaranth
-- python311Packages.amaranth-boards
-- python311Packages.amaranth-boards.dist
-- python311Packages.amaranth-soc
-- python311Packages.amaranth-soc.dist
-- python311Packages.amaranth.dist
-- python311Packages.edalize
-- python311Packages.edalize.dist
-- silice
-- symbiyosys
-- yosys
-- yosys-bluespec
-- yosys-ghdl
+I've updated the name of the option to `security.pki.installCACerts`. I like the idea of supporting mutable CA files, however I would prefer not to do it in this PR as I think it would be out of the scope of this PR and potentially quite complex.
