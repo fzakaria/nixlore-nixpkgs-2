@@ -1,27 +1,27 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Mon, 12 Jun 2023 23:01:40 +0000
-Message-ID: <236295.rc1227324163@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.rc1220735094@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.rc1220735094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: make Espanso.app on darwin
+Date: Tue, 13 Jun 2023 00:39:37 +0000
+Message-ID: <236412.rc1227376669@nixpkgs.nixlore.dev>
+In-Reply-To: <236412.patch.98477c827dec@nixpkgs.nixlore.dev>
+References: <236412@nixpkgs.nixlore.dev> <236412.patch.98477c827dec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227324163
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236412#discussion_r1227376669
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -16,6 +16,20 @@ in
+> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+> @@ -105,10 +106,22 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +    packages.lemmy-server = mkOption {
-> +      type = types.package;
-> +      description = lib.mdDoc "lemmy-server package to use.";
-> +      default = pkgs.lemmy-server;
-> +      defaultText = literalExpression "pkgs.lemmy-server";
-> +    };
+> +      --replace '"/usr/local/bin/espanso"' '"${placeholder "out"}/bin/espanso"'
+> +  '';
 > +
-> +    packages.lemmy-ui = mkOption {
+>    # Some tests require networking
+>    doCheck = false;
+> 
+> -  postInstall = ''
+> +  postInstall = if (!stdenv.isDarwin) then ''
 
-(The diff is outdated but the question still stands.)
+Invert the logic - use `if stdenv.isDarwin then` instead.
