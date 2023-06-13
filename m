@@ -1,25 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goawk: 1.23.2 -> 1.23.3
+Subject: [PATCH 0/2] [Backport release-22.11] groestlcoin: 24.0.1 -> 25.0
 Date: Tue, 13 Jun 2023 09:52:49 +0000
-Message-ID: <237220.rc1227857140@nixpkgs.nixlore.dev>
-In-Reply-To: <237220.patch.2f7018402716@nixpkgs.nixlore.dev>
-References: <237220@nixpkgs.nixlore.dev> <237220.patch.2f7018402716@nixpkgs.nixlore.dev>
+Message-ID: <237533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237220#discussion_r1227857140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237533
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/goawk/default.nix b/pkgs/tools/text/goawk/default.nix
-> @@ -1,14 +1,15 @@
->  { buildGoModule, fetchFromGitHub, lib, stdenv, gawk }:
->  
-> -buildGoModule rec {
-> +let version = "1.23.3";
-> +in buildGoModule {
+Bot-based backport to `release-22.11`, triggered by a label in #236499.
 
-```suggestion
-buildGoModule rec {
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237533
+base-commit: 176b43ddf1b5d8acc449b0cb28a8dac7bd9484b9
