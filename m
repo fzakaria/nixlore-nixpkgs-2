@@ -1,25 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: 141.2 -> 142
-Date: Tue, 13 Jun 2023 17:34:43 +0000
-Message-ID: <218173.c1589745687@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 20:06:01 +0000
+Message-ID: <218173.c1589952219@nixpkgs.nixlore.dev>
 In-Reply-To: <218173@nixpkgs.nixlore.dev>
 References: <218173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218173#issuecomment-1589745687
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218173#issuecomment-1589952219
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+I'm not sure why the bot tried to backport this to 22.11?
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-218173-to-release-22.11 origin/release-22.11
-cd .worktree/backport-218173-to-release-22.11
-git checkout -b backport-218173-to-release-22.11
-ancref=$(git merge-base 02cd0a5dfcb99b162791bade2d2888c8187a6a92 27684f8832048988eecdced28f3879db396a9b7e)
-git cherry-pick -x $ancref..27684f8832048988eecdced28f3879db396a9b7e
-```
+* This doesn't need to be backported to release-22.11 because it already was: https://github.com/NixOS/nixpkgs/pull/220024
+* If release-22.11 really needs a mindustry update, it would be https://github.com/NixOS/nixpkgs/pull/225703 142 -> 143.1 and then https://github.com/NixOS/nixpkgs/pull/233553 143.1 -> 144.3
+    * But release-22.11 probably doesn't need a mindustry update because 22.11 is only supported [for another two weeks](https://nixos.org/manual/nixos/stable/release-notes.html#sec-release-22.11)
+* release-23.05 is at 143.1 and master/unstable is at 144.3.  If any backports are needed, it would be https://github.com/NixOS/nixpkgs/pull/233553 143.1 -> 144.3 into release-23.05
+* 144.3 is currently the latest upstream release.
