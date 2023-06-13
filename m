@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmwaw: 0.3.21 -> 0.3.22
-Date: Tue, 13 Jun 2023 09:25:51 +0000
-Message-ID: <237340.merged.1686648351@nixpkgs.nixlore.dev>
-In-Reply-To: <237340@nixpkgs.nixlore.dev>
-References: <237340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwps: 0.4.13 -> 0.4.14
+Date: Tue, 13 Jun 2023 09:26:05 +0000
+Message-ID: <237412.c1588902175@nixpkgs.nixlore.dev>
+In-Reply-To: <237412@nixpkgs.nixlore.dev>
+References: <237412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237412#issuecomment-1588902175
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bba553f4512f09f0cba01521a3134f9a649f947.
+@ofborg build paperwork
