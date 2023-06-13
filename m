@@ -1,31 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.client: fix build
-Date: Tue, 13 Jun 2023 17:00:04 +0000
-Message-ID: <237572.c1589697442@nixpkgs.nixlore.dev>
-In-Reply-To: <237572@nixpkgs.nixlore.dev>
-References: <237572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.13.4 -> 0.14.0
+Date: Tue, 13 Jun 2023 17:01:30 +0000
+Message-ID: <237592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237572#issuecomment-1589697442
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237592
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237572` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- lua54Packages.luadbi-mysql
-- zoneminder
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  8 packages built:
-
-- lua51Packages.luadbi-mysql
-- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
-- lua53Packages.luadbi-mysql
-- luajitPackages.luadbi-mysql
-- perl534Packages.MySQLDiff
-- perl534Packages.MySQLDiff.devdoc
-- perl536Packages.MySQLDiff
-- perl536Packages.MySQLDiff.devdoc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237592
+base-commit: 699d8d314d0679dae1bf9939e3e88357eae8b772
