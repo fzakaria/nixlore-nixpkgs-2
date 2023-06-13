@@ -1,17 +1,122 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sqitch 1.3.1: Can't locate Algorithm/Backoff/Exponential.pm in @INC
-Date: Tue, 13 Jun 2023 08:53:55 +0000
-Message-ID: <237321.c1588847609@nixpkgs.nixlore.dev>
-In-Reply-To: <237321@nixpkgs.nixlore.dev>
-References: <237321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.iron-nvim: init at 2023-06-04
+Date: Tue, 13 Jun 2023 08:54:59 +0000
+Message-ID: <237367.c1588849173@nixpkgs.nixlore.dev>
+In-Reply-To: <237367@nixpkgs.nixlore.dev>
+References: <237367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237321#issuecomment-1588847609
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237367#issuecomment-1588849173
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Awesome. Thanks for checking that PR. So it seems that #237371 fixes closes this issue, right?
+Result of `nixpkgs-review pr 237367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- That is correct!
+  104 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.YouCompleteMe
+- vimPlugins.barbecue-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chad
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.codeium-vim
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.dial-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.edgy-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.glance-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.iron-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.mkdx
+- vimPlugins.modicator-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neoformat
+- vimPlugins.neotest-haskell
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-extensions
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-ts-rainbow2
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rnvimr
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.tagalong-vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.typst-vim
+- vimPlugins.vimtex
