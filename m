@@ -1,42 +1,85 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muzika: unstable-2023-06-07 -> unstable-2023-11-07
-Date: Tue, 13 Jun 2023 10:22:33 +0000
-Message-ID: <237537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muzika: unstable-2023-06-07 -> unstable-2023-11-07
+Date: Tue, 13 Jun 2023 10:22:34 +0000
+Message-ID: <237537.patch.2699484d57ff@nixpkgs.nixlore.dev>
+In-Reply-To: <237537@nixpkgs.nixlore.dev>
+References: <237537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237537/commits/2699484d57ff42254c88197d4d4ac68c06d61df6
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Requires Gnome-Keyring to be running in the background. For non-Gnome desktops:
-```
-gnome-keyring-daemon --start -d --components=pkcs11,secrets,ssh
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237537
-base-commit: 64891e361bc375a00e2da0b98a07267d17abfa2e
+ pkgs/applications/audio/muzika/default.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/muzika/default.nix b/pkgs/applications/audio/muzika/default.nix
+index 6605ebc9dcca..86a3f1961983 100644
+--- a/pkgs/applications/audio/muzika/default.nix
++++ b/pkgs/applications/audio/muzika/default.nix
+@@ -17,46 +17,56 @@
+ , wrapGAppsHook4
+ , yarn
+ , nodejs
++, blueprint-compiler
++, libsecret
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "muzika";
+-  version = "unstable-2023-06-07";
++  version = "unstable-2023-11-07";
+ 
+   src = fetchFromGitHub {
+     owner = "vixalien";
+     repo = "muzika";
+-    rev = "d0ca7eebad67082e73513ebd7ca04edb1fdec7ce";
+-    hash = "sha256-ycnHpyYaUJZgproTLCWCVzsvnUisXlq3fqlij1KryWA=";
++    rev = "69c25e066297c45f4ce42d84d5d4c200789fbedf";
++    hash = "sha256-Uof72o6HG4pYj1KZ8KgCwQA+0m778ezZxmt3TohNZcY=";
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    # Remove git command from version query
++    sed -i '2d' meson.build
++  '';
++
+   nativeBuildInputs = [
++    blueprint-compiler
+     desktop-file-utils
+     gobject-introspection
+     meson
+     ninja
+     nodejs
+     pkg-config
++    prefetch-yarn-deps
+     wrapGAppsHook4
+     yarn
+-    prefetch-yarn-deps
+   ];
+ 
+   buildInputs = [
+     gjs
+     glib-networking
++    gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-rs
+     gtk4
+     libadwaita
++    libsecret
+     libsoup_3
+   ];
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-FvPEbYIydgfyKKsf2jnXUbPEhIboPi3wR7BWzEuo72Q=";
++    hash = "sha256-/NkLfBmQGvgufF9ajgs7DQsBkWUUK4Bslhy7VmCBrGg=";
+   };
+ 
+   preConfigure = ''
