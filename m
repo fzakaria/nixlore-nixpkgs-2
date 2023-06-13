@@ -1,39 +1,42 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage: fix hash
-Date: Tue, 13 Jun 2023 05:49:26 +0000
-Message-ID: <237480.c1588587079@nixpkgs.nixlore.dev>
-In-Reply-To: <237480@nixpkgs.nixlore.dev>
-References: <237480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-agent: 0.34.0 -> 0.34.1
+Date: Tue, 13 Jun 2023 05:54:52 +0000
+Message-ID: <237484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237480#issuecomment-1588587079
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237484
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Description of changes
 
-Result of `nixpkgs-review pr 237480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/grafana/agent/blob/v0.34.1/CHANGELOG.md
+https://github.com/grafana/agent/releases/tag/v0.34.1
+diff: https://github.com/grafana/agent/compare/v0.34.0...v0.34.1
 
-1 package built:
+###### Things done
 
-- rage
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-rage:
-
-got build log for '/nix/store/irw3crvwiywy6czwzcb2r9lai1xkyaz6-rage-0.9.2' from 'daemon'
-When evaluating attribute ‘rage’:
-warning: environment-variables-go-to-env
-Environment variable `PKG_CONFIG_ALLOW_CROSS` should be moved to `env` attribute rather than being passed directly to ‘stdenv.mkDerivation’.
-
-Near pkgs/build-support/rust/build-rust-package/default.nix:141:3:
-```
-    |
-141 |   PKG_CONFIG_ALLOW_CROSS =
-    |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/environment-variables-go-to-env.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237484
+base-commit: f2c328c3ac2923fa9060fd507ecd830470157b0b
