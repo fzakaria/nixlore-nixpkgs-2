@@ -1,35 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Tue, 13 Jun 2023 18:19:05 +0000
-Message-ID: <231951.c1589811853@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 19:28:50 +0000
+Message-ID: <231951.rc1228601631@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1228368521@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1228368521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#issuecomment-1589811853
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228601631
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't the question about reimporting nixpkgs at least for x86_64 Linux
-orthogonal from aarch64 ?
-
-But yes, I agree. I will check for AArch64 and I will report.
-
-Le mar. 13 juin 2023 à 19:27, Alyssa Ross ***@***.***> a
-écrit :
-
-> ***@***.**** commented on this pull request.
-> ------------------------------
->
-> In pkgs/tools/system/lanzaboote/tool.nix
-> <https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228469767>:
->
-> > @@ -0,0 +1,67 @@
-> +{ systemd
-> +, makeWrapper
-> +, stdenv
+> diff --git a/pkgs/tools/system/lanzaboote/tool.nix b/pkgs/tools/system/lanzaboote/tool.nix
+> @@ -0,0 +1,67 @@
+> [...]
 > +, binutils-unwrapped
 > +, sbsigntool
 > +, rustPlatform
@@ -38,22 +23,11 @@ Le mar. 13 juin 2023 à 19:27, Alyssa Ross ***@***.***> a
 > +}:
 > +let
 > +  uefiPkgs = import ../../../../. {
->
-> I really don't want to set even more of a precedent that re-importing
-> Nixpkgs like this is okay. (I would have objected to the
-> rust-hypervisor-firmware change if I'd noticed it in time.) We need a
-> consensus on how to handle UEFI. There are still open questions that are
-> waiting for an answer from you — does building for Windows even work for
-> aarch64 UEFI, for example? @amjoseph-nixpkgs
-> <https://github.com/amjoseph-nixpkgs> had a convincing sounding opinion
-> that it would not.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228469767>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRDVREW5SVHCBNDUNQ3XLCPHRANCNFSM6AAAAAAYBODJ3U>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+
+> I really don't want to set even more of a precedent that re-importing Nixpkgs like this is okay
+
+:+1: :+1: :+1: :+1:  yes please don't reimport nixpkgs.  That is the path to madness.
+
+It looks like you don't use `uefiPkgs` for anything other than the `hostPlatform` of `buildRustPackage`.  So really all that's needed is a uefi-targeted `rustc`, not a full nixpkgs, right?
+
+If so, we should be able to sidestep the whole debate over what nixpkgs' uefi triple is, because we don't really need one.  We just need a rustc, not a complete packageset.
