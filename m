@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeshift: 22.11.2 -> 23.06.2
-Date: Tue, 13 Jun 2023 14:29:29 +0000
-Message-ID: <237558.merged.1686666569@nixpkgs.nixlore.dev>
-In-Reply-To: <237558@nixpkgs.nixlore.dev>
-References: <237558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: remove romildo from OCaml
+Date: Tue, 13 Jun 2023 14:29:37 +0000
+Message-ID: <237565.r1477326766@nixpkgs.nixlore.dev>
+In-Reply-To: <237565@nixpkgs.nixlore.dev>
+References: <237565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237558
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237565#pullrequestreview-1477326766
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c366a1e37a4f5f2d10ea070cfcbbce2ed5d8eed0.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
