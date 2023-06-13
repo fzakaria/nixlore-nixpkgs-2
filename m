@@ -1,17 +1,53 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplib: 0.12.5 -> 0.12.6
-Date: Tue, 13 Jun 2023 20:01:09 +0000
-Message-ID: <237578.r1477966004@nixpkgs.nixlore.dev>
-In-Reply-To: <237578@nixpkgs.nixlore.dev>
-References: <237578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] dotnet-sdk_6: 6.0.406 -> 6.0.410, dotnet-sdk_7: 7.0.201 -> 7.0.304
+Date: Tue, 13 Jun 2023 20:06:16 +0000
+Message-ID: <237619.c1589952782@nixpkgs.nixlore.dev>
+In-Reply-To: <237619@nixpkgs.nixlore.dev>
+References: <237619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237578#pullrequestreview-1477966004
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237619#issuecomment-1589952782
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 237619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+  35 packages built:
+
+- ArchiSteamFarm
+- boogie
+- btcpayserver
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_7
+- dotnet-runtime
+- dotnet-runtime_7
+- dotnet-sdk
+- dotnet-sdk_7
+- formula
+- galaxy-buds-client
+- github-runner
+- jackett
+- jellyfin
+- jetbrains.rider
+- lidarr
+- marksman
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- radarr
+- ryujinx
+- scarab
+- wasabiwallet
+- xivlauncher
