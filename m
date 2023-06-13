@@ -1,111 +1,108 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] lib: turn *MD functions into aliases
-Date: Tue, 13 Jun 2023 12:41:48 +0000
-Message-ID: <237557.patch.d36f950d4053@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] nixos/make-options-doc: deprecate docbook outputs
+Date: Tue, 13 Jun 2023 12:41:49 +0000
+Message-ID: <237557.patch.f52f531a4e47@nixpkgs.nixlore.dev>
 In-Reply-To: <237557@nixpkgs.nixlore.dev>
 References: <237557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/d36f950d405369abca5144b14a201bc25c4a080a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/f52f531a4e4791f79902ed3f4162bfd8ae899c01
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with docbook gone and MD the default these aren't needed any more. we
-can't remove them yet because there's thousands of uses, but maybe some
-day we can.
----
- lib/modules.nix | 19 +++++++------------
- lib/options.nix | 19 +++++++------------
- 2 files changed, 14 insertions(+), 24 deletions(-)
+they're no longer necessary for us and will almost definitely start to
+rot now (like commonmark and asciidoc outputs did previously). most
+existing users seem to take the docbook output and run it through pandoc
+to generate html, those can easily migrate to use commonmark instead.
+other users will hopefully pipe up when they notice that things they rely
+on are going away.
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 4dc8c663b2fe..5821aeab20c7 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1146,14 +1146,11 @@ let
-     use = id;
-   };
+optionsUsedDocbook has only been around for one release and only exposed
+to allow other places to generate warnings, so that does not deserve
+such precautions.
+---
+ nixos/doc/manual/default.nix           |  2 +-
+ nixos/lib/make-options-doc/default.nix | 37 +++++++++++---------------
+ nixos/modules/misc/documentation.nix   |  8 ------
+ 3 files changed, 16 insertions(+), 31 deletions(-)
+
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index cc28fe6d16ca..ef7803fb75b0 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -198,7 +198,7 @@ let
+     '';
  
--  /* Transitional version of mkAliasOptionModule that uses MD docs. */
--  mkAliasOptionModuleMD = from: to: doRename {
--    inherit from to;
--    visible = true;
--    warn = false;
--    use = id;
--    markdown = true;
--  };
-+  /* Transitional version of mkAliasOptionModule that uses MD docs.
-+
-+     This function is no longer necessary and merely an alias of `mkAliasOptionModule`.
-+  */
-+  mkAliasOptionModuleMD = mkAliasOptionModule;
+ in rec {
+-  inherit (optionsDoc) optionsJSON optionsNix optionsDocBook optionsUsedDocbook;
++  inherit (optionsDoc) optionsJSON optionsNix optionsDocBook;
  
-   /* mkDerivedConfig : Option a -> (a -> Definition b) -> Definition b
+   # Generate the NixOS manual.
+   manualHTML = runCommand "nixos-manual-html"
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 26819597a1f9..99515b5b8276 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -157,26 +157,19 @@ in rec {
+       echo "file json-br $dst/options.json.br" >> $out/nix-support/hydra-build-products
+     '';
  
-@@ -1175,7 +1172,7 @@ let
-       (opt.highestPrio or defaultOverridePriority)
-       (f opt.value);
+-  optionsUsedDocbook = pkgs.runCommand "options-used-docbook" {} ''
+-    if [ -e ${optionsJSON}/share/doc/nixos/.used-docbook ]; then
+-      echo 1
+-    else
+-      echo 0
+-    fi >"$out"
+-  '';
+-
+-  optionsDocBook = pkgs.runCommand "options-docbook.xml" {
+-    nativeBuildInputs = [
+-      pkgs.nixos-render-docs
+-    ];
+-  } ''
+-    nixos-render-docs -j $NIX_BUILD_CORES options docbook \
+-      --manpage-urls ${pkgs.path + "/doc/manpage-urls.json"} \
+-      --revision ${lib.escapeShellArg revision} \
+-      --document-type ${lib.escapeShellArg documentType} \
+-      --varlist-id ${lib.escapeShellArg variablelistId} \
+-      --id-prefix ${lib.escapeShellArg optionIdPrefix} \
+-      ${optionsJSON}/share/doc/nixos/options.json \
+-      "$out"
+-  '';
++  optionsDocBook = lib.warn "optionsDocBook is deprecated since 23.11 and will be removed in 24.05"
++    (pkgs.runCommand "options-docbook.xml" {
++      nativeBuildInputs = [
++        pkgs.nixos-render-docs
++      ];
++    } ''
++      nixos-render-docs -j $NIX_BUILD_CORES options docbook \
++        --manpage-urls ${pkgs.path + "/doc/manpage-urls.json"} \
++        --revision ${lib.escapeShellArg revision} \
++        --document-type ${lib.escapeShellArg documentType} \
++        --varlist-id ${lib.escapeShellArg variablelistId} \
++        --id-prefix ${lib.escapeShellArg optionIdPrefix} \
++        ${optionsJSON}/share/doc/nixos/options.json \
++        "$out"
++    '');
+ }
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index e6a56a8cdf28..820450e3ce2a 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -345,14 +345,6 @@ in
+     (mkIf cfg.nixos.enable {
+       system.build.manual = manual;
  
--  doRename = { from, to, visible, warn, use, withPriority ? true, markdown ? false }:
-+  doRename = { from, to, visible, warn, use, withPriority ? true }:
-     { config, options, ... }:
-     let
-       fromOpt = getAttrFromPath from options;
-@@ -1186,9 +1183,7 @@ let
-     {
-       options = setAttrByPath from (mkOption {
-         inherit visible;
--        description = if markdown
--          then lib.mdDoc "Alias of {option}`${showOption to}`."
--          else "Alias of <option>${showOption to}</option>.";
-+        description = "Alias of {option}`${showOption to}`.";
-         apply = x: use (toOf config);
-       } // optionalAttrs (toType != null) {
-         type = toType;
-diff --git a/lib/options.nix b/lib/options.nix
-index 11a3984aa47e..c42bc1e6c67e 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -100,10 +100,7 @@ rec {
-     name: mkOption {
-     default = false;
-     example = true;
--    description =
--      if name ? _type && name._type == "mdDoc"
--      then lib.mdDoc "Whether to enable ${name.text}."
--      else "Whether to enable ${name}.";
-+    description = "Whether to enable ${name}.";
-     type = lib.types.bool;
-   };
- 
-@@ -185,10 +182,10 @@ rec {
-           (if isList example then "pkgs." + concatStringsSep "." example else example);
-       });
- 
--  /* Like mkPackageOption, but emit an mdDoc description instead of DocBook. */
--  mkPackageOptionMD = pkgs: name: extra:
--    let option = mkPackageOption pkgs name extra;
--    in option // { description = lib.mdDoc option.description; };
-+  /* Alias of mkPackageOption. Previously used to create options with markdown
-+     documentation, which is no longer required.
-+  */
-+  mkPackageOptionMD = mkPackageOption;
- 
-   /* This option accepts anything, but it does not produce any result.
- 
-@@ -347,11 +344,9 @@ rec {
-   literalExample = lib.warn "literalExample is deprecated, use literalExpression instead, or use literalMD for a non-Nix description." literalExpression;
- 
-   /* Transition marker for documentation that's already migrated to markdown
--     syntax.
-+     syntax. This is a no-op and no longer needed.
-   */
--  mdDoc = text:
--    if ! isString text then throw "mdDoc expects a string."
--    else { _type = "mdDoc"; inherit text; };
-+  mdDoc = lib.id;
- 
-   /* For use in the `defaultText` and `example` option attributes. Causes the
-      given MD text to be inserted verbatim in the documentation, for when
+-      system.activationScripts.check-manual-docbook = ''
+-        if [[ $(cat ${manual.optionsUsedDocbook}) = 1 ]]; then
+-          echo -e "\e[31;1mwarning\e[0m: This configuration contains option documentation in docbook." \
+-                  "Support for docbook is deprecated and will be removed after NixOS 23.05." \
+-                  "See nix-store --read-log ${builtins.unsafeDiscardStringContext manual.optionsJSON.drvPath}"
+-        fi
+-      '';
+-
+       environment.systemPackages = []
+         ++ optional cfg.man.enable manual.manpages
+         ++ optionals cfg.doc.enable [ manual.manualHTML nixos-help ];
