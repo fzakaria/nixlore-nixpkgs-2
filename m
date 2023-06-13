@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: 2023.511.0 -> 2023.610.0
-Date: Tue, 13 Jun 2023 17:48:01 +0000
-Message-ID: <237240.merged.1686678481@nixpkgs.nixlore.dev>
-In-Reply-To: <237240@nixpkgs.nixlore.dev>
-References: <237240@nixpkgs.nixlore.dev>
+Subject: Re: gpt2tc wrong cpu flags
+Date: Tue, 13 Jun 2023 19:55:28 +0000
+Message-ID: <237166.c1589929829@nixpkgs.nixlore.dev>
+In-Reply-To: <237166@nixpkgs.nixlore.dev>
+References: <237166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237240
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237166#issuecomment-1589929829
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dccad7919abb060e1a74ac112c774f0003f34d9d.
+Unfortunately nixpkgs doesn't let you test for CPU flags. The architecture checks aren't that granular.
