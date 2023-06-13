@@ -1,38 +1,75 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310.pkgs.netapp-ontap: init at 9.12.1.0
-Date: Tue, 13 Jun 2023 14:22:29 +0000
-Message-ID: <237568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310.pkgs.netapp-lib: init at 2021.6.25
+Date: Tue, 13 Jun 2023 14:22:30 +0000
+Message-ID: <237568.patch.156daca04b87@nixpkgs.nixlore.dev>
+In-Reply-To: <237568@nixpkgs.nixlore.dev>
+References: <237568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568/commits/156daca04b87d8089042a6efcb7294659c5b0e90
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237568
-base-commit: df1f68ad9ca14a01e6d81b806203fb628fb74c81
+ .../python-modules/netapp-lib/default.nix     | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netapp-lib/default.nix
+
+diff --git a/pkgs/development/python-modules/netapp-lib/default.nix b/pkgs/development/python-modules/netapp-lib/default.nix
+new file mode 100644
+index 000000000000..b84ff5613ecc
+--- /dev/null
++++ b/pkgs/development/python-modules/netapp-lib/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, lxml
++, six
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "netapp-lib";
++  version = "2021.6.25";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-1g4FCSMyS8T6F/T8BOqak4h1nJis8g9jaOluA4FTNpA=";
++  };
++
++  propagatedBuildInputs = [
++    lxml
++    six
++    xmltodict
++  ];
++
++  # no tests in sdist and no other download available
++  doCheck = false;
++
++  pythonImportsCheck = [ "netapp_lib" ];
++
++  meta = with lib; {
++    description = "netapp-lib is required for Ansible deployments to interact with NetApp storage systems";
++    homepage = "https://netapp.io/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9051f34031d..95ddb8b3fa7e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6680,6 +6680,8 @@ self: super: with self; {
+ 
+   netaddr = callPackage ../development/python-modules/netaddr { };
+ 
++  netapp-lib = callPackage ../development/python-modules/netapp-lib { };
++
+   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
+ 
+   netdata = callPackage ../development/python-modules/netdata { };
