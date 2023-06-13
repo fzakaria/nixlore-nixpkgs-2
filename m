@@ -1,31 +1,43 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Tue, 13 Jun 2023 13:23:01 +0000
-Message-ID: <234615.rc1228126571@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1227436606@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1227436606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: fix build with updated Darwin stdenv
+Date: Tue, 13 Jun 2023 16:40:13 +0000
+Message-ID: <234868.c1589665154@nixpkgs.nixlore.dev>
+In-Reply-To: <234868@nixpkgs.nixlore.dev>
+References: <234868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1228126571
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234868#issuecomment-1589665154
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-> @@ -1,55 +1,174 @@
-> [...]
-> +                    options = {
-> +                      keyfiles = lib.mkOption {
-> +                        type = with lib.types; listOf (oneOf [ path package ]);
-> +                        default = [ ];
-> +                        description = lib.mdDoc "A list of dconf keyfiles.";
-> +                      };
-> +                      settings = lib.mkOption {
-> +                        type = lib.types.attrs;
+I think this override is still not working, I put a `type strip` in the `postBuild` of `rav1e` and strip seems to still point to cctools-port.
 
-This design is inherited from https://github.com/NixOS/nixpkgs/pull/189099 and the locks implementation is based on this. I feel that this design can help organize the settings in a Nix style and the user can still choose to use the HM style.
+```
+> nix repl .
+warning: future versions of Nix will require using `--file` to load a file
+Welcome to Nix 2.11.1. Type :? for help.
 
-> Is it just to make locks implementation cleaner?
+Loading installable ''...
+Added 19369 variables.
+nix-repl> stdenvCctoolsLlvm = overrideCC stdenv (stdenv.cc.override {bintools = stdenv.cc.bintools.override {bintools = stdenv.cc.bintools.bintools.override { cctools = darwin.cctools-llvm.override { llvmPackages = llvmPackages_15; }; }; };})
+nix-repl> :b rav1e.override { stdenv = stdenvCctoolsLlvm; }
+error: builder for '/nix/store/s0zib706v36smjh066288l1v5dp37cj1-rav1e-0.6.6.drv' failed with exit code 1;
+       last 10 log lines:
+       >    Compiling arg_enum_proc_macro v0.3.2
+       >    Compiling simd_helpers v0.1.0
+       >    Compiling scan_fmt v0.2.6
+       >    Compiling y4m v0.8.0
+       >    Compiling git2 v0.15.0
+       >    Compiling built v0.5.2
+       >    Compiling rav1e v0.6.6 (/private/tmp/nix-build-rav1e-0.6.6.drv-0/rav1e-0.6.6.tar.gz)
+       >     Finished release [optimized + debuginfo] target(s) in 8m 47s
+       > BLAAAAH
+       > strip is /nix/store/nr4b3hbhh1izmcngzryb26rhwk37gkvz-cctools-binutils-darwin-973.0.1/bin/strip
+       For full logs, run 'nix log /nix/store/s0zib706v36smjh066288l1v5dp37cj1-rav1e-0.6.6.drv'.
+> ls -l /nix/store/nr4b3hbhh1izmcngzryb26rhwk37gkvz-cctools-binutils-darwin-973.0.1/bin/strip
+lrwxr-xr-x  1 root  nixbld  74  1 jan  1970 /nix/store/nr4b3hbhh1izmcngzryb26rhwk37gkvz-cctools-binutils-darwin-973.0.1/bin/strip@ -> /nix/store/p42pyk9rzvdpv0gxc3rx2jx9hh4pck76-cctools-port-973.0.1/bin/strip
+```
 
-Yes, looks like it's easier to implement the lockSubpaths in this design.
+This is on `9bb343d628ba (HEAD, upstream/master) Merge pull request #237548 from rnhmjoj/pr-fix-rel` to try to reproduce the build failure.
