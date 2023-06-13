@@ -1,15 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge staging-next into staging
-Date: Tue, 13 Jun 2023 13:27:29 +0000
-Message-ID: <237563.patch.88e268b42f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] xorg.xf86inputkeyboard: set meta.platforms
+Date: Tue, 13 Jun 2023 13:27:30 +0000
+Message-ID: <237563.patch.1d35186f4098@nixpkgs.nixlore.dev>
 In-Reply-To: <237563@nixpkgs.nixlore.dev>
 References: <237563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/88e268b42f49c71f72d52dd0cb1b44995a4ddc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/1d35186f4098b394a4c6fd0cf3f0e2d5465e8c92
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 88e268b42f49c71f72d52dd0cb1b44995a4ddc37 is a merge and has no patch of its own.]
+---
+ pkgs/servers/x11/xorg/overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 7d6ae61b560b..142163b22112 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -419,7 +419,11 @@ self: super:
+     };
+   });
+ 
+-  xf86inputkeyboard = brokenOnDarwin super.xf86inputkeyboard; # never worked: https://hydra.nixos.org/job/nixpkgs/trunk/xorg.xf86inputkeyboard.x86_64-darwin
++  xf86inputkeyboard = super.xf86inputkeyboard.overrideAttrs (attrs: {
++    meta = attrs.meta // {
++      platforms = lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
++    };
++  });
+ 
+   xf86inputlibinput = super.xf86inputlibinput.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" ];
