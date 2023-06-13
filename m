@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] add grafanaPlugins.grafana-clickhouse-datasource
-Date: Tue, 13 Jun 2023 08:36:06 +0000
-Message-ID: <237514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add moody
+Date: Tue, 13 Jun 2023 08:36:07 +0000
+Message-ID: <237514.patch.162c2720e925@nixpkgs.nixlore.dev>
+In-Reply-To: <237514@nixpkgs.nixlore.dev>
+References: <237514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237514/commits/162c2720e925bf7cc678f2cd28a5a863d335efed
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #234347.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7c9a792a3e2820180761a334058a7f29597b5fb5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237514
-base-commit: 7aa581e668e10b2de63fbdd91d5b4c67fb5c1436
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c1fcd1df199b..08644d617898 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10697,6 +10697,12 @@
+       fingerprint = "6460 4147 C434 F65E C306  A21F 135E EDD0 F719 34F3";
+     }];
+   };
++  moody = {
++    email = "moody@posixcafe.org";
++    github = "majiru";
++    githubId = 3579600;
++    name = "Jacob Moody";
++  };
+   moosingin3space = {
+     email = "moosingin3space@gmail.com";
+     github = "moosingin3space";
