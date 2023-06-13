@@ -1,25 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.steamship: 2.16.9 -> 2.17.7
-Date: Tue, 13 Jun 2023 06:28:02 +0000
-Message-ID: <237466.c1588625979@nixpkgs.nixlore.dev>
-In-Reply-To: <237466@nixpkgs.nixlore.dev>
-References: <237466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.parmap:_1.2.4_=E2=86=92_1.2.5;_cu?= =?utf-8?q?df:_0.9_=E2=86=92_0.10?=
+Date: Tue, 13 Jun 2023 06:29:14 +0000
+Message-ID: <237479.c1588627111@nixpkgs.nixlore.dev>
+In-Reply-To: <237479@nixpkgs.nixlore.dev>
+References: <237479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237466#issuecomment-1588625979
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237479#issuecomment-1588627111
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took three hours.🫠
-Result of `nixpkgs-review pr 237466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 237479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  3 packages built:
 
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.steamship
-- python310Packages.steamship.dist
-- python311Packages.steamship
-- python311Packages.steamship.dist
+- coccinelle
+- cvehound
+- cvehound.dist
