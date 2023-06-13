@@ -1,80 +1,40 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sqitch 1.3.1: Can't locate Algorithm/Backoff/Exponential.pm in @INC
-Date: Tue, 13 Jun 2023 08:00:53 +0000
-Message-ID: <237321.c1588758256@nixpkgs.nixlore.dev>
-In-Reply-To: <237321@nixpkgs.nixlore.dev>
-References: <237321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ironwail: init at 0.7.0
+Date: Tue, 13 Jun 2023 08:01:30 +0000
+Message-ID: <237506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237321#issuecomment-1588758256
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237506
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @datafoo Could you please try
-> 
-> ```shell
-> nix build github:johnrichardrinehart/nixpkgs/fix/sqitch-add-algorithm-backoff#sqitchPg && ./result/bin/sqitch
-> ```
-> 
-> from #237371 ?
+###### Description of changes
 
-I use NixOps with flakes to deploy the machine on which I reported the problem. I am not sure of the nix way of testing but here is what I did:
+This adds the latest release of ironwail, a QuakeSpasm fork that is easier to use and has better support for larger levels, amongst other things.
 
-```nix
-{
-  inputs = {
-    nixpkgs = { url = github:NixOS/nixpkgs/nixos-23.05-small; };
-    # [...]
-    nixpkgsSqitch = {
-      url = github:johnrichardrinehart/nixpkgs/fix/sqitch-add-algorithm-backoff;
-    };
-  };
+###### Things done
 
-  outputs = { self, nixpkgs, nixpkgsSqitch, ... }@inputs: {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    nixopsConfigurations.default = {
-
-      inherit nixpkgs;
-
-      defaults = { config, ... }: {
-        nixpkgs.overlays = [
-          (final: prev: {
-            sqitchPg = nixpkgsSqitch.legacyPackages.${prev.system}.sqitchPg;
-          })
-        ];
-
-        # [...]
-      };
-
-      # Machines
-      # [...]
-    };
-
-  };
-}
-
-```
-
-I can see that a new version of Sqitch was built and the test ran successfully:
-
-```log
-# journalctl -S 07:48 -u sqitch-cluster.service -u sqitch-myapp-default-profile.service 
-Jun 13 07:48:17 myserver systemd[1]: Starting Sqitch deployment for cluster...
-Jun 13 07:48:17 myserver systemd[1]: Starting Sqitch deployment for myapp-default-profile...
-Jun 13 07:48:18 myserver sqitch-cluster[5980]: Blocked by another instance of Sqitch working on db:pg://postgres@localhost:5432/postgres; waiting 60 seconds...
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]: Adding registry tables to db:pg://postgres@localhost:5432/postgres
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]: Deploying changes to db:pg://postgres@localhost:5432/postgres
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + role/owner ........... ok
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + role/application ..... ok
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + role/eventstore ...... ok
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + database/repo ........ ok
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + database/eventstore .. ok
-Jun 13 07:48:18 myserver sqitch-myapp-default-profile[5981]:   + database/readstore ... ok
-Jun 13 07:48:18 myserver systemd[1]: Finished Sqitch deployment for myapp-default-profile.
-Jun 13 07:48:19 myserver sqitch-cluster[5980]: Adding registry tables to db:pg://postgres@localhost:5432/postgres
-Jun 13 07:48:19 myserver sqitch-cluster[5980]: Deploying changes to db:pg://postgres@localhost:5432/postgres
-Jun 13 07:48:19 myserver sqitch-cluster[5980]:   + database/postgres.privileges .. ok
-Jun 13 07:48:19 myserver systemd[1]: Finished Sqitch deployment for cluster.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237506
+base-commit: 7c2a4a4bbf673a15ec02a16c0e5b931a14b402a6
