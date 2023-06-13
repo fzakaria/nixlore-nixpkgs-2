@@ -1,35 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] xorg.xf86inputkeyboard: set meta.platforms
-Date: Tue, 13 Jun 2023 13:27:30 +0000
-Message-ID: <237563.patch.1d35186f4098@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] openexr: increase test timeout
+Date: Tue, 13 Jun 2023 13:27:31 +0000
+Message-ID: <237563.patch.6c6abbacd3c8@nixpkgs.nixlore.dev>
 In-Reply-To: <237563@nixpkgs.nixlore.dev>
 References: <237563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/1d35186f4098b394a4c6fd0cf3f0e2d5465e8c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/6c6abbacd3c8d9e551149d69b055150d791aff64
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The default timeout is 1500.  We've been seeing consistent timeouts on
+builders under high load.  Let's see if this helps.
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 7d6ae61b560b..142163b22112 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -419,7 +419,11 @@ self: super:
-     };
-   });
+Link: https://github.com/NixOS/nixpkgs/pull/234754#issuecomment-1611387839
+Fixes: https://github.com/NixOS/nixpkgs/pull/240660
+---
+ pkgs/development/libraries/openexr/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index 38e0fadd0738..048d91432b53 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -48,7 +48,9 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
--  xf86inputkeyboard = brokenOnDarwin super.xf86inputkeyboard; # never worked: https://hydra.nixos.org/job/nixpkgs/trunk/xorg.xf86inputkeyboard.x86_64-darwin
-+  xf86inputkeyboard = super.xf86inputkeyboard.overrideAttrs (attrs: {
-+    meta = attrs.meta // {
-+      platforms = lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
-+    };
-+  });
+-  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic "-DCMAKE_SKIP_RPATH=ON";
++  cmakeFlags = [
++    "-DCMAKE_CTEST_ARGUMENTS=--timeout;3600"
++  ] ++ lib.optional stdenv.hostPlatform.isStatic "-DCMAKE_SKIP_RPATH=ON";
  
-   xf86inputlibinput = super.xf86inputlibinput.overrideAttrs (attrs: {
-     outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [ ilmbase zlib ];
