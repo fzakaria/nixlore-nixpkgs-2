@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use lib.optionalAttrs instead of 'then {}'
-Date: Tue, 13 Jun 2023 18:14:59 +0000
-Message-ID: <235924.merged.1686680099@nixpkgs.nixlore.dev>
-In-Reply-To: <235924@nixpkgs.nixlore.dev>
-References: <235924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTest: adds support for lib.extend
+Date: Tue, 13 Jun 2023 18:19:45 +0000
+Message-ID: <235874.c1589812670@nixpkgs.nixlore.dev>
+In-Reply-To: <235874@nixpkgs.nixlore.dev>
+References: <235874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235924
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874#issuecomment-1589812670
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7907dd9d6b7d3aa95b1ab1c3037ca00a72e69658.
+`lib.extend` is something you can do in your overlay. And if you evaluate a system with it, it would work. But this would not carry over to the nixos evaluation used in the `nixosTests` because the non-customized version of lib is used.
