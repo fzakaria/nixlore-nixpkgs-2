@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bgpq4: 1.9 -> 1.10
-Date: Tue, 13 Jun 2023 10:53:41 +0000
-Message-ID: <237532.merged.1686653621@nixpkgs.nixlore.dev>
-In-Reply-To: <237532@nixpkgs.nixlore.dev>
-References: <237532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lact: init at 0.4.3
+Date: Tue, 13 Jun 2023 10:53:43 +0000
+Message-ID: <237430.rc1227932131@nixpkgs.nixlore.dev>
+In-Reply-To: <237430.rc1227342911@nixpkgs.nixlore.dev>
+References: <237430@nixpkgs.nixlore.dev> <237430.rc1227342911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237532
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237430#discussion_r1227932131
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e79209f108bccf7e9615fe7cd0773ebbc55d7f7.
+> diff --git a/pkgs/tools/system/lact/default.nix b/pkgs/tools/system/lact/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      --replace ExecStart={lact,$out/bin/lact}
+> +
+> +    substituteInPlace res/io.github.lact-linux.desktop \
+> +      --replace Exec={lact,$out/bin/lact}
+> +
+> +    pushd $cargoDepsCopy/pciid-parser
+> +    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+> +    sed 's|@hwdata@|${hwdata}|g' < ${./pci-ids.patch} | patch -p1
+
+I see, thanks for pointing out.
