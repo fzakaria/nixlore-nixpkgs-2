@@ -1,80 +1,36 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Services keep running after main process exit
-Date: Tue, 13 Jun 2023 17:12:00 +0000
-Message-ID: <237591.c1589715103@nixpkgs.nixlore.dev>
-In-Reply-To: <237591@nixpkgs.nixlore.dev>
-References: <237591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.32.3.7162-b0a36929b -> 1.32.3.7192-7aa441827
+Date: Tue, 13 Jun 2023 17:26:04 +0000
+Message-ID: <237597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237591#issuecomment-1589715103
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237597
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Things done
 
-|               | NixOS 23.05 | NixOS unstable |
-|---------------|-------------|----------------|
-| systemd 253.3 | No bug      | No bug         |
-| systemd 253.5 | Bug         | Bug            |
-|               |             |                |
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Details
-### NixOS unstable with systemd 253.5: Bug
-```bash
-
-read -d '' src <<'EOF' || true
-{
-  containers.test = {
-    privateNetwork = true;
-    config = let
-      pkgs_23_05 = import (builtins.fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/bb8b5735d6f7e06b9ddd27de115b0600c1ffbdb4.tar.gz";
-        sha256 = "0ml0d8vribld3jq4kplzz5k0by1niqc9az5pwqqj64nk7sm4swhz";
-      }) {};
-    in {
-      systemd.package = pkgs_23_05.systemd;
-      systemd.services.show-bug = {
-        wantedBy = [ "multi-user.target" ];
-        script = ''
-          /run/current-system/systemd/bin/systemctl --version
-          sleep infinity &
-        '';
-      };
-    };
-  };
-}
-EOF
-# nixpkgs-unstable 23.05 as of 2023-06-13
-rev=7e63eed145566cca98158613f3700515b4009ce3
-extra-container shell --nixpkgs-path "fetchTarball https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" -E "$src" --run c systemctl status show-bug
-```
-### NixOS 23.05 with systemd 253.3: No bug
-```bash
-
-read -d '' src <<'EOF' || true
-{
-  containers.test = {
-    privateNetwork = true;
-    config = let
-      pkgs_unstable = import (builtins.fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/7e63eed145566cca98158613f3700515b4009ce3.tar.gz";
-        sha256 = "0xqxx0dn43cllzimpgma72i1rvlrbgdhrcfv45yd27m4yaqybmxy";
-      }) {};
-    in {
-      systemd.package = pkgs_unstable.systemd;
-      systemd.services.show-bug = {
-        wantedBy = [ "multi-user.target" ];
-        script = ''
-          /run/current-system/systemd/bin/systemctl --version
-          sleep infinity &
-        '';
-      };
-    };
-  };
-}
-EOF
-# NixOS 23.05 as of 2023-06-13
-rev=bb8b5735d6f7e06b9ddd27de115b0600c1ffbdb4
-extra-container shell --nixpkgs-path "fetchTarball https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" -E "$src" --run c systemctl status show-bug
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237597
+base-commit: 445347375f3c68a6fc6e2b265a5fe4048ac4494c
