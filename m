@@ -1,32 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: build on darwin
-Date: Tue, 13 Jun 2023 09:49:59 +0000
-Message-ID: <237401.c1588948023@nixpkgs.nixlore.dev>
-In-Reply-To: <237401@nixpkgs.nixlore.dev>
-References: <237401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] gitlab-runner: 16.0.1 -> 16.0.2
+Date: Tue, 13 Jun 2023 09:50:41 +0000
+Message-ID: <237518.merged.1686649841@nixpkgs.nixlore.dev>
+In-Reply-To: <237518@nixpkgs.nixlore.dev>
+References: <237518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237401#issuecomment-1588948023
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: attribute 'clang15Stdenv' missing
-
-       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-5/pkgs/servers/clickhouse/default.nix:26:10:
-
-           25|     if stdenv.isDarwin
-           26|     then darwin.apple_sdk_11_0.clang15Stdenv
-             |          ^
-           27|     else stdenv).mkDerivation;
-```
-
-```
-$ NIXPKGS_ALLOW_ALIASES=0 nix-instantiate -A [darwin.apple](http://darwin.apple/)_sdk_11_0.clang15Stdenv --system aarch64-darwin
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/cb297nvflk9z6ji23kgrr44yl3a8ljnl-stdenv-darwin.drv
-```
-
-Any ideas?
+Merged into release-23.05 as 78c0359b1ee499d88b11831b0abce16c4d3fc3b3.
