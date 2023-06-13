@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] zimg: 3.0.4 -> 3.0.5
-Date: Tue, 13 Jun 2023 13:27:34 +0000
-Message-ID: <237563.patch.e27bbea50676@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python310Packages.exceptiongroup: 1.1.0 -> 1.1.2
+Date: Tue, 13 Jun 2023 13:27:35 +0000
+Message-ID: <237563.patch.b6d093238c39@nixpkgs.nixlore.dev>
 In-Reply-To: <237563@nixpkgs.nixlore.dev>
 References: <237563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/e27bbea50676ed9a0d17d528de4a66ce5c68d441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/b6d093238c3980219b05c7e715ec72d2408fa2a7
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/agronholm/exceptiongroup/blob/1.1.2/CHANGES.rst
 ---
- pkgs/development/libraries/zimg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/exceptiongroup/default.nix          | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
-index 60a20bf8a5dc..dbd6c9582dd7 100644
---- a/pkgs/development/libraries/zimg/default.nix
-+++ b/pkgs/development/libraries/zimg/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
+index e6f40fa90ebd..61eef0a05abe 100644
+--- a/pkgs/development/python-modules/exceptiongroup/default.nix
++++ b/pkgs/development/python-modules/exceptiongroup/default.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "zimg";
--  version = "3.0.4";
-+  version = "3.0.5";
+ buildPythonPackage rec {
+   pname = "exceptiongroup";
+-  version = "1.1.0";
++  version = "1.1.2";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner  = "sekrit-twc";
-     repo   = "zimg";
-     rev    = "release-${version}";
--    sha256 = "1069x49l7kh1mqcq1h3f0m5j0h832jp5x230bh4c613ymgg5kn00";
-+    sha256 = "sha256-DCSqHCnOyIvKtIAfprb8tgtzLn67Ix6BWyeIliu0HO4=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "exceptiongroup";
+     rev = version;
+-    hash = "sha256-XQcYYz4MOxWj9QlgM6KuwBaCHjYzGRkQw3cN5WBSnAo=";
++    hash = "sha256-19taP6adzmO4zH2As1OTXeYNFj6KwjhxBr09X+SrZRk=";
    };
  
-   outputs = [ "out" "dev" "doc" ];
+   nativeBuildInputs = [
+@@ -33,12 +33,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = if (pythonAtLeast "3.11") then [
+-    # regression in 3.11.4
+-    # https://github.com/agronholm/exceptiongroup/issues/64
+-    "test_catch_handler_raises"
+-  ] else null;
+-
+   pythonImportsCheck = [
+     "exceptiongroup"
+   ];
