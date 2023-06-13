@@ -1,49 +1,84 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pylsp-mypy: 0.6.6 -> 0.6.7
-Date: Tue, 13 Jun 2023 04:25:53 +0000
-Message-ID: <237476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pylsp-mypy: 0.6.6 -> 0.6.7
+Date: Tue, 13 Jun 2023 04:25:54 +0000
+Message-ID: <237476.patch.8c00cae9ce2d@nixpkgs.nixlore.dev>
+In-Reply-To: <237476@nixpkgs.nixlore.dev>
+References: <237476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237476/commits/8c00cae9ce2dc06b619e958263defbba2f875ce4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/python-lsp/pylsp-mypy/compare/0.6.6...0.6.7
-
-In addition:
-
-1. Incorporate update to `tomli` done in https://github.com/python-lsp/pylsp-mypy/commit/77070a0f8fefd09856bf4dac4fb35b60612144f7.
-2. Update the repository and homepage links to use the new GitHub owner name.
-3. Fetch a patch to fix a hanging test.
-4. Change the format to "pyproject", since the project has a pyproject.toml.
-
-This will close https://github.com/NixOS/nixpkgs/issues/235603.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237476
-base-commit: 202850e1a11a939364cef0f326cb1352b3f2d8cd
+ .../python-modules/pylsp-mypy/default.nix     | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylsp-mypy/default.nix b/pkgs/development/python-modules/pylsp-mypy/default.nix
+index 5793cccd55ba..3a5879633114 100644
+--- a/pkgs/development/python-modules/pylsp-mypy/default.nix
++++ b/pkgs/development/python-modules/pylsp-mypy/default.nix
+@@ -2,31 +2,46 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , fetchpatch
++, setuptools
+ , mypy
+ , pytestCheckHook
+ , python-lsp-server
+ , pythonOlder
+-, toml
++, tomli
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pylsp-mypy";
+-  version = "0.6.6";
+-  format = "setuptools";
++  version = "0.6.7";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "Richardk2n";
++    owner = "python-lsp";
+     repo = "pylsp-mypy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-9B+GSEoQEqd1W/g0oup4xULKWOF0TgSG5DfBtyWA3vs=";
++    hash = "sha256-ZsNIw0xjxnU9Ue0C7TlhzVOCOCKEbCa2CsiiqeMb14I=";
+   };
+ 
++  patches = [
++    # https://github.com/python-lsp/pylsp-mypy/pull/64
++    (fetchpatch {
++      name = "fix-hanging-test.patch";
++      url = "https://github.com/python-lsp/pylsp-mypy/commit/90d28edb474135007804f1e041f88713a95736f9.patch";
++      hash = "sha256-3DVyUXVImRemXCuyoXlYbPJm6p8OnhBdEKmwjx88ets=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     mypy
+     python-lsp-server
+-    toml
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
+   nativeCheckInputs = [
+@@ -44,7 +59,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Mypy plugin for the Python LSP Server";
+-    homepage = "https://github.com/Richardk2n/pylsp-mypy";
++    homepage = "https://github.com/python-lsp/pylsp-mypy";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cpcloud ];
+   };
