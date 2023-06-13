@@ -1,15 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-23.05] Emacs refactor - Round II
-Date: Tue, 13 Jun 2023 08:25:53 +0000
-Message-ID: <237354.c1588801270@nixpkgs.nixlore.dev>
-In-Reply-To: <237354@nixpkgs.nixlore.dev>
-References: <237354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
+Date: Tue, 13 Jun 2023 08:26:09 +0000
+Message-ID: <237427.rc1227735946@nixpkgs.nixlore.dev>
+In-Reply-To: <237427.rc1227716576@nixpkgs.nixlore.dev>
+References: <237427@nixpkgs.nixlore.dev> <237427.rc1227716576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237354#issuecomment-1588801270
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#discussion_r1227735946
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would have waited a little for this to hit unstable users.
+> diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+> @@ -34,9 +34,11 @@ let
+>  
+>    stagesCustom = import ./custom args;
+>  
+> +  removeFunctions = a: lib.filterAttrs (_: v: !builtins.isFunction v) a;
+
+Added your solution with the test I previously wrote (almost unchanged)
+- #237512
