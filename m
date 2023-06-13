@@ -1,87 +1,40 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutecapture: init at 1.4.0
-Date: Tue, 13 Jun 2023 18:36:08 +0000
-Message-ID: <237607.patch.a6446c112e61@nixpkgs.nixlore.dev>
-In-Reply-To: <237607@nixpkgs.nixlore.dev>
-References: <237607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ugs: init at 2.0.17
+Date: Tue, 13 Jun 2023 18:37:02 +0000
+Message-ID: <237608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237607/commits/a6446c112e61a7006d683e2f930aa4b19e60f1e4
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237608
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Gotos/CuteCapture/
----
- .../video/cutecapture/default.nix             | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/video/cutecapture/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/video/cutecapture/default.nix b/pkgs/applications/video/cutecapture/default.nix
-new file mode 100644
-index 000000000000..48d9c238964e
---- /dev/null
-+++ b/pkgs/applications/video/cutecapture/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, libusb1
-+, sfml
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cutecapture";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Gotos";
-+    repo = "cutecapture";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-V8BlZykh9zOTcEypu96Ft9/6CtjsybtD8lBsg9sF5sQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
-+
-+  buildInputs = [
-+    libusb1
-+    sfml
-+  ];
-+
-+  postPatch = ''
-+    cat > get_version.sh <<EOF
-+    #!${stdenv.shell}
-+    echo ${lib.escapeShellArg finalAttrs.version}
-+    EOF
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 -t $out/lib/udev/rules.d 95-{3,}dscapture.rules
-+  '';
-+
-+  meta = with lib; {
-+    description = "A (3)DS capture software for Linux and Mac";
-+    homepage = "https://github.com/Gotos/CuteCapture";
-+    license = licenses.asl20;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ raphaelr ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80f2008f8163..a194e6b099ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29565,6 +29565,8 @@ with pkgs;
- 
-   cheesecutter = callPackage ../applications/audio/cheesecutter { };
- 
-+  cutecapture = callPackage ../applications/video/cutecapture { };
-+
-   milkytracker = callPackage ../applications/audio/milkytracker { };
- 
-   ptcollab = libsForQt5.callPackage ../applications/audio/ptcollab { };
+Adds the [Universal GCode Sender](https://winder.github.io/ugs_website/) to Nixpkgs. This package is largely copy pasting from `games/unciv/default.nix`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237608
+base-commit: b753a7498bfadcbdea21f1f26a7574c3441cbed4
