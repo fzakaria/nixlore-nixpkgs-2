@@ -1,43 +1,30 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: =?utf-8?q?Albin_Otterh=C3=A4ll?= <dev@a12l.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune-focus: init at 2022-11-01
-Date: Tue, 13 Jun 2023 21:22:18 +0000
-Message-ID: <237634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune-focus: init at 2022-11-01
+Date: Tue, 13 Jun 2023 21:22:19 +0000
+Message-ID: <237634.patch.522904034ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <237634@nixpkgs.nixlore.dev>
+References: <237634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237634/commits/522904034ec624680d1e44b80df3b087a7f3fc52
 X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-1. Added the URL to [kakoune-focus's repo](https://github.com/caksoylar/kakoune-focus) to `kakoune-plugin-names`; and then
-3. ran `./update.py`.
-
-I've followed the relevant instructions in `default.nix`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237634
-base-commit: 1f5a30f31065c3ffdcfa7243b35c75c1e9657f4d
+ pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+index b856308c7831..65b82f05573c 100644
+--- a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
++++ b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+@@ -8,6 +8,7 @@ https://github.com/occivink/kakoune-buffer-switcher/,,
+ https://github.com/Delapouite/kakoune-buffers/,,
+ https://github.com/danr/kakoune-easymotion/,,
+ https://github.com/kakoune-editor/kakoune-extra-filetypes/,,
++https://github.com/caksoylar/kakoune-focus,,
+ https://github.com/listentolist/kakoune-rainbow/,,
+ https://github.com/Delapouite/kakoune-registers/,,
+ https://github.com/occivink/kakoune-vertical-selection/,,
