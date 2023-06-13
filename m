@@ -1,44 +1,39 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: 23.3.2.37 -> 23.3.3.52
-Date: Tue, 13 Jun 2023 08:47:22 +0000
-Message-ID: <237519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 23.3.2.37 -> 23.3.3.52
+Date: Tue, 13 Jun 2023 08:47:23 +0000
+Message-ID: <237519.patch.cbf66dd4b489@nixpkgs.nixlore.dev>
+In-Reply-To: <237519@nixpkgs.nixlore.dev>
+References: <237519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237519/commits/cbf66dd4b489b0a2adb36b6c98858ab86b227426
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changes:
-https://github.com/ClickHouse/ClickHouse/compare/v23.3.2.37-lts...v23.3.3.52-lts
-
-Includes an update of the vendored curl dependency which fixes some CVEs
-And a bunch of bugfixes including something with IPv6 addresses in protobuf
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237519
-base-commit: 3fc89747ed3abb658cef013c3345b22f4ed99b2e
+ pkgs/servers/clickhouse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 758acecc93ec..92955d9d8e91 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "23.3.2.37";
++  version = "23.3.3.52";
+ 
+   src = fetchFromGitHub rec {
+     owner = "ClickHouse";
+     repo = "ClickHouse";
+     rev = "v${version}-lts";
+     fetchSubmodules = true;
+-    hash = "sha256-G/5KZ4vd9w5g0yB6bzyM8VX3l32Di+a6Ll87NK3GOrg=";
++    hash = "sha256-yeoL3HA1wRDg2+t3FtrM4wBtuu94Lpe4xxGxc09duQI=";
+     name = "clickhouse-${rev}.tar.gz";
+     postFetch = ''
+       # compress to not exceed the 4GB output limit
