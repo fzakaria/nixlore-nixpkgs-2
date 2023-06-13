@@ -1,17 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeshift: 22.11.2 -> 23.06.2
-Date: Tue, 13 Jun 2023 12:59:32 +0000
-Message-ID: <237558.c1589265439@nixpkgs.nixlore.dev>
-In-Reply-To: <237558@nixpkgs.nixlore.dev>
-References: <237558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.merlin:_4.8_=E2=86=92_4.9?=
+Date: Tue, 13 Jun 2023 13:04:09 +0000
+Message-ID: <237561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237558#issuecomment-1589265439
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237561
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested btrfs snapshot. There are no new hardcode absolute paths introduced in this bump except the one from meson.build I think, but I don't think we have fixed all of the existing one right now :sweat_smile:
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/assets/20080233/f9b7d7a9-60c2-44a9-baea-ea99b6161e36
+Add the newest versions of `merlin`.
+
+This is also a dependency of the future version of ocaml-lsp. @voodoos
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237561
+base-commit: 57ff649c8cdfa8c0fac2291ef6e6294989eba680
