@@ -1,32 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: add override for PostgreSQL database assertion
-Date: Tue, 13 Jun 2023 14:21:28 +0000
-Message-ID: <236062.rc1228213647@nixpkgs.nixlore.dev>
-In-Reply-To: <236062.rc1227862131@nixpkgs.nixlore.dev>
-References: <236062@nixpkgs.nixlore.dev> <236062.rc1227862131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronin: 2.0.1 -> 2.0.3
+Date: Tue, 13 Jun 2023 15:06:02 +0000
+Message-ID: <236278.c1589499044@nixpkgs.nixlore.dev>
+In-Reply-To: <236278@nixpkgs.nixlore.dev>
+References: <236278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236062#discussion_r1228213647
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236278#issuecomment-1589499044
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-> @@ -189,6 +191,18 @@ in {
->          '';
->        };
->  
-> +      overrideLocalPostgresCheck = mkOption {
+I spent some time patching and trying to build battery-included `ronin-code-asm` by including `yasm` binary. This is what I know and what I tried.
 
-> However, I find it surprising / magic(TM) that this is at all dependent on the database URL as configured in the synapse configuration
+0. It is possible to specify the path of `yasm`, giving it as a function parameter. I asked to maintainer of the project and they confirmed.
 
-Yeah, noticed that too and wanted to fix it later on, but right now I have a different idea:
+1. Use `makeWrapper`. It worked without any pain, but it worked only in `ronin irb`. Not as a library.
 
-* drop the assertion because it was mainly supposed to be a helper to ease the migration. Currently, everyone who runs synapse should have postgres configured properly and everyone who's about to do so can see from the docs that configuring postgres manually is required, i.e. there's no real value to keep the assertion.
-* add a `requires = ` that adds `postgresql.service` the same way `after` does. This will work fine for the majority of the cases.
-* in your edge case you can fix the problem on your own entirely by doing `systemd.services.matrix-synapse.requires = lib.mkForce [];`.
+2. Use `substituteInPlace` in `postInstall` hook. It seems [it's possible](https://nixos.org/manual/nixpkgs/stable/#developing-with-ruby) to patch `ruby-code-asm` gem while building `ronin`. (See #Gem-specific configurations and workarounds)
+  ```nix
+  gemConfig = defaultGemConfig // {
+    ronin-code-asm = attrs: {
+      postInstall = ''
+        # There is only one matching if you search the whole code including `YASM::Command.run` method.
+        substituteInPlace $out/${attrs.ruby.gemPath}/gems/${attrs.gemName}-${attrs.version}/lib/ronin/code/asm/program.rb \
+          --replace "YASM::Command.run(" "YASM::Command.run(
+            command_path: '${lib.makeBinPath [ yasm ]}/yasm',"
+      '';
+    };
+  };
+  ```
 
-And finally, we don't need to come up with an option name on our own then ;-)
+3. Use `substituteInPlace` in `postPatch` hook.
+  ```nix
+  gemConfig = defaultGemConfig // {
+    ronin-code-asm = attrs: {
+      dontBuild = false;
+      postPatch = ''
+        substituteInPlace lib/ronin/code/asm/program.rb \
+          --replace "YASM::Command.run(" "YASM::Command.run(
+            command_path: '${lib.makeBinPath [ yasm ]}/yasm',"
+      '';
+    };
+  };
+  ```
 
-wdyt?
+Note: Method 2 and 3 didn't worked. The best way to use `ronin-code-asm` is still `nix-shell -p ronin yasm`.
