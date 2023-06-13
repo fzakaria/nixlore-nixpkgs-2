@@ -1,30 +1,25 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop is broken on Wayland
-Date: Tue, 13 Jun 2023 14:18:21 +0000
-Message-ID: <222043.c1589411268@nixpkgs.nixlore.dev>
-In-Reply-To: <222043@nixpkgs.nixlore.dev>
-References: <222043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsurface: add dependencies for transports
+Date: Tue, 13 Jun 2023 17:37:45 +0000
+Message-ID: <222037.c1589749435@nixpkgs.nixlore.dev>
+In-Reply-To: <222037@nixpkgs.nixlore.dev>
+References: <222037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222043#issuecomment-1589411268
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222037#issuecomment-1589749435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding a data point. Having Wayland disabled actually caused more bugs for me.
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-Re-enabling Wayland via @Corristo 's overlay helped fix my compositor crashing whenever I clicked on certain UI like "preferences" in the "file" menu.
-
-Currently running:
-- [hyprland - rev df98db50924c05f0bd7a8c95cdab5d4ece13a1f1](https://github.com/hyprwm/Hyprland/tree/df98db50924c05f0bd7a8c95cdab5d4ece13a1f1) with `nvidiaPatches` set to `true`
-
-and have the following env variables set:
-
-```
-WLR_NO_HARDWARE_CURSORS=1
-WLR_RENDERER=vulkan
-GBM_BACKEND=nvidia
-LIBVA_DRIVER_NAME=nvidia
-__GLX_VENDOR_LIBRARY_NAME=nvidia
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-222037-to-release-22.11 origin/release-22.11
+cd .worktree/backport-222037-to-release-22.11
+git checkout -b backport-222037-to-release-22.11
+ancref=$(git merge-base 7f55ff0b2104d2867b88ffe1784b595aace3ff0f af4e12adb785c10892c61a1244bf86694c82782d)
+git cherry-pick -x $ancref..af4e12adb785c10892c61a1244bf86694c82782d
 ```
