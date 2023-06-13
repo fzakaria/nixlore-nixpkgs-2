@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/setup-etc.pl: Cleanup setup-etc.pl
-Date: Mon, 15 May 2023 16:26:13 +0000
-Message-ID: <167863.rc1194073532@nixpkgs.nixlore.dev>
-In-Reply-To: <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
-References: <167863@nixpkgs.nixlore.dev> <167863.patch.5559cf76265d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/argonone: init
+Date: Tue, 13 Jun 2023 09:23:19 +0000
+Message-ID: <167907.c1588897979@nixpkgs.nixlore.dev>
+In-Reply-To: <167907@nixpkgs.nixlore.dev>
+References: <167907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167863#discussion_r1194073532
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167907#issuecomment-1588897979
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/setup-etc.pl b/nixos/modules/system/etc/setup-etc.pl
-> @@ -1,86 +1,109 @@
-> [...]
-> -use File::Slurp;
-> -
-> -my $etc = $ARGV[0] or die;
-> -my $static = "/etc/static";
-> -
-> -sub atomicSymlink {
-> -    my ($source, $target) = @_;
-> +#! @perl@/bin/perl
+> LGTM
+> 
+> --
+> 
+> For using this module, it is necessary to add nixos-hardware to flake.nix: `{ inputs.nixos-hardware.url = "github:NixOS/nixos-hardware/master"; }`
+> 
+> Then, load module: `{ imports = [ nixos-hardware.nixosModules.raspberry-pi-4 ]; }`
+> 
+> Activate argonone: `{ hardware.argonone.enable = true; }`
 
-Where is this used?
+Where would I put the import - is it configuration.nix (that I load as a module for my nixos system)? How do I make it available there?
