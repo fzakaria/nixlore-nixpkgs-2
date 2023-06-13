@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: remove unused build inputs
-Date: Tue, 13 Jun 2023 22:24:11 +0000
-Message-ID: <237625.rc1228762475@nixpkgs.nixlore.dev>
-In-Reply-To: <237625.rc1228752848@nixpkgs.nixlore.dev>
-References: <237625@nixpkgs.nixlore.dev> <237625.rc1228752848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.05.15 -> 23.06.11
+Date: Tue, 13 Jun 2023 22:24:21 +0000
+Message-ID: <237623.merged.1686695061@nixpkgs.nixlore.dev>
+In-Reply-To: <237623@nixpkgs.nixlore.dev>
+References: <237623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237625#discussion_r1228762475
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237623
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -1,23 +1,22 @@
->  { lib, stdenv, fetchFromGitHub, fetchpatch, substituteAll, swaybg
->  , meson, ninja, pkg-config, wayland-scanner, scdoc
->  , wayland, libxkbcommon, pcre2, json_c, libevdev
-> -, pango, cairo, libinput, libcap, pam, gdk-pixbuf, librsvg
-> +
-> +, pango, cairo, libinput, gdk-pixbuf, librsvg
-
-That would break the signature on the commit.
+Merged into master as 8d5640f72d80ee1844308631f40a6354211a3a1f.
