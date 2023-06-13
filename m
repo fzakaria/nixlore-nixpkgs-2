@@ -1,22 +1,27 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Tue, 13 Jun 2023 20:01:43 +0000
-Message-ID: <236295.rc1228637439@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.rc1227903824@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.rc1227903824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: make Espanso.app on darwin
+Date: Tue, 13 Jun 2023 20:23:29 +0000
+Message-ID: <236412.rc1228657244@nixpkgs.nixlore.dev>
+In-Reply-To: <236412.rc1227376669@nixpkgs.nixlore.dev>
+References: <236412@nixpkgs.nixlore.dev> <236412.rc1227376669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1228637439
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236412#discussion_r1228657244
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -71,6 +85,10 @@ in
->  
->    config =
->      lib.mkIf cfg.enable {
-> +      warnings = lib.optional (cfg.settings.federation.enabled) ''
+> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+> @@ -105,10 +106,22 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      --replace '"/usr/local/bin/espanso"' '"${placeholder "out"}/bin/espanso"'
+> +  '';
+> +
+>    # Some tests require networking
+>    doCheck = false;
+> 
+> -  postInstall = ''
+> +  postInstall = if (!stdenv.isDarwin) then ''
 
-For removing the option I opened https://github.com/NixOS/nixpkgs/pull/237471; I'll look into how to hide this then I guess.
+Thanks, done!
