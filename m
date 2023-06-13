@@ -1,15 +1,32 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Services keep running after main process exit
-Date: Tue, 13 Jun 2023 18:42:21 +0000
-Message-ID: <237591.c1589843778@nixpkgs.nixlore.dev>
-In-Reply-To: <237591@nixpkgs.nixlore.dev>
-References: <237591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lib.path.hasPrefix`: init
+Date: Tue, 13 Jun 2023 18:43:36 +0000
+Message-ID: <237610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237591#issuecomment-1589843778
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco, thank you! Can I hand this issue off to you for upstream reporting?
+###### Description of changes
+
+Adds a function to `lib.path`:
+- `lib.path.hasPrefix :: Path -> Path -> Bool`: Whether the first path is a prefix of the second path:
+  ```nix
+  lib.path.hasPrefix ./. ./lib
+  -> true
+  ```
+
+This is split off from #210423, relating to other work in [the path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+###### Things done
+- [x] Wrote docs
+- [x] Wrote tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237610
+base-commit: 95c729c030b3011c5c89107ac9fa30f7249135fe
