@@ -1,42 +1,98 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timeshift: 22.11.2 -> 23.06.2
-Date: Tue, 13 Jun 2023 12:44:36 +0000
-Message-ID: <237558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timeshift: 22.11.2 -> 23.06.2
+Date: Tue, 13 Jun 2023 12:44:37 +0000
+Message-ID: <237558.patch.f5c313f2fcd6@nixpkgs.nixlore.dev>
+In-Reply-To: <237558@nixpkgs.nixlore.dev>
+References: <237558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237558/commits/f5c313f2fcd6b5b0695db18d758a010a144fcf51
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/linuxmint/timeshift/compare/22.11.2...23.06.2
-
-###### Description of changes
-
-Picked from [#235371](https://github.com/NixOS/nixpkgs/pull/235371/files), should be fine to update as separate PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237558
-base-commit: 9bb343d628baf5b1a29b3d58ba64d7b5fe2916d9
+ .../backup/timeshift/unwrapped.nix            | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 8e86b35cf7cc..6c2a42923908 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -2,9 +2,11 @@
+ , stdenv
+ , fetchFromGitHub
+ , gettext
++, help2man
++, meson
++, ninja
+ , pkg-config
+ , vala
+-, which
+ , gtk3
+ , json-glib
+ , libgee
+@@ -15,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timeshift";
+-  version = "22.11.2";
++  version = "23.06.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "timeshift";
+     rev = version;
+-    sha256 = "yZNERRoNZ1K7BRiAu7sqVQyhghsS/AeZSODMVSm46oY=";
++    sha256 = "epj0oaV+4lebRxcj6MQ2+lJ3juv9JZ+2UPLRc6UisX4=";
+   };
+ 
+   patches = [
+@@ -29,6 +31,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
++    substituteInPlace ./files/meson.build \
++      --replace "/etc/timeshift" "$out/etc/timeshift"
+     while IFS="" read -r -d $'\0' FILE; do
+       substituteInPlace "$FILE" \
+         --replace "/sbin/blkid" "${util-linux}/bin/blkid"
+@@ -42,9 +46,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     gettext
++    help2man
++    meson
++    ninja
+     pkg-config
+     vala
+-    which
+   ];
+ 
+   buildInputs = [
+@@ -55,14 +61,6 @@ stdenv.mkDerivation rec {
+     xapp
+   ];
+ 
+-  preBuild = ''
+-    makeFlagsArray+=( \
+-      "-C" "src" \
+-      "prefix=$out" \
+-      "sysconfdir=$out/etc" \
+-    )
+-  '';
+-
+   meta = with lib; {
+     description = "A system restore tool for Linux";
+     longDescription = ''
+@@ -70,7 +68,7 @@ stdenv.mkDerivation rec {
+       Snapshots can be restored using TimeShift installed on the system or from Live CD or USB.
+     '';
+     homepage = "https://github.com/linuxmint/timeshift";
+-    license = licenses.gpl3;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ ShamrockLee bobby285271 ];
+   };
