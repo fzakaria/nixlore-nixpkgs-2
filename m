@@ -1,32 +1,23 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Tue, 13 Jun 2023 16:18:59 +0000
-Message-ID: <225401.c1589631247@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 16:25:25 +0000
+Message-ID: <225401.c1589643916@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1589631247
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1589643916
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If i build `kbin-core` without anything extra, I will hit the following error:
+Ok I got it now.  I believe there are 3 ways to fix this:
 
-```
-> running tests
-> Executing composerInstallCheckHook
-> ./composer.json is valid for simple usage with Composer but has
-> strict errors that make it unable to be published as a package
-> See https://getcomposer.org/doc/04-schema.md for details on the schema
-> # Publish errors
-> - name : The property name is required
-> - description : The property description is required
-> # General warnings
-> - require.composer/package-versions-deprecated : exact version constraints (1.11.99.5) should be avoided if the package follows semantic versioning
-```
+1. Remove the `composer validate` from the builder
+2. Submit a pull request against the upstream project, explaining that running `composer validate` against their `composer.json` is throwing an error
+3. Create a patch to be included in the wrapper (`patches = [ ./add-name-and-description.patch ];`)
 
-Following the link https://getcomposer.org/doc/04-schema.md it describes `name` and `description` only as required for "published packages (libraries)". However kbin's compose.json defines its type as `"type": "project"` instead of a library.
+By far, the second solution is the best for me.
 
-I am primarily asking for clarification if this is expected behavior when its not required for the type which composer.json describes itself as. The issue is rather easily fixed by adding a `"name"` and `"description"` tags to the json file with a patch.
+We should also open an issue in https://github.com/composer/composer and ask them more information. Is the documentation wrong or the Validate command's logic ?
