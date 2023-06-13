@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagparser: 12.0.0 -> 12.1.0
-Date: Tue, 13 Jun 2023 12:58:01 +0000
-Message-ID: <237473.c1589262838@nixpkgs.nixlore.dev>
-In-Reply-To: <237473@nixpkgs.nixlore.dev>
-References: <237473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgautomesh: clearer documentation for `gossip_secret_file`
+Date: Tue, 13 Jun 2023 12:58:25 +0000
+Message-ID: <237507.r1477112476@nixpkgs.nixlore.dev>
+In-Reply-To: <237507@nixpkgs.nixlore.dev>
+References: <237507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237473#issuecomment-1589262838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237507#pullrequestreview-1477112476
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tageditor
+Approved.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
