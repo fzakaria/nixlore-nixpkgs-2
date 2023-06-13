@@ -1,27 +1,17 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigmod: init at 90
-Date: Mon, 12 Jun 2023 18:11:57 +0000
-Message-ID: <217229.rc1227062435@nixpkgs.nixlore.dev>
-In-Reply-To: <217229.rc1226485030@nixpkgs.nixlore.dev>
-References: <217229@nixpkgs.nixlore.dev> <217229.rc1226485030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
+Date: Tue, 13 Jun 2023 20:02:29 +0000
+Message-ID: <217243.c1589944715@nixpkgs.nixlore.dev>
+In-Reply-To: <217243@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217229#discussion_r1227062435
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#issuecomment-1589944715
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/zigmod/default.nix b/pkgs/development/tools/zigmod/default.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +  '';
-> +
-> +  depsDir = "zig-cache/zigmod";
-> +
-> +  deps = stdenv.mkDerivation {
-> +    inherit src postUnpack preBuild;
-> +
-> +    name = pname + "-" + version + "-deps.tar.gz";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've changed the position of the `-deps` part, but I still insist on using `.tar.gz` for archives.
+https://discourse.nixos.org/t/zurich-23-05-zhf-hackathon-and-workshop-report/29093/1
