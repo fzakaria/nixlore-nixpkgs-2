@@ -1,13 +1,13 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Tue, 13 Jun 2023 10:18:25 +0000
-Message-ID: <231951.rc1227887696@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 10:29:14 +0000
+Message-ID: <231951.rc1227899429@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1227887696@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1227887696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1227887696
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1227899429
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          package = mkOption {
 
-Can we use mkPackageOptionMD?
+Yes, we can
