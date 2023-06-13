@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 21.2.8 -> 21.3.7
-Date: Tue, 13 Jun 2023 08:53:35 +0000
-Message-ID: <237496.merged.1686646415@nixpkgs.nixlore.dev>
-In-Reply-To: <237496@nixpkgs.nixlore.dev>
-References: <237496@nixpkgs.nixlore.dev>
+Subject: Re: Sqitch 1.3.1: Can't locate Algorithm/Backoff/Exponential.pm in @INC
+Date: Tue, 13 Jun 2023 08:53:55 +0000
+Message-ID: <237321.c1588847609@nixpkgs.nixlore.dev>
+In-Reply-To: <237321@nixpkgs.nixlore.dev>
+References: <237321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237496
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237321#issuecomment-1588847609
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313b938d21ad04e882dfdd4ed920518d243d922e.
+> Awesome. Thanks for checking that PR. So it seems that #237371 fixes closes this issue, right?
+
+ That is correct!
