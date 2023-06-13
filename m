@@ -1,38 +1,35 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] nixos/doc: set meta generator for html manuals properly
-Date: Tue, 13 Jun 2023 12:41:51 +0000
-Message-ID: <237557.patch.6fcb6eee774e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] lib: unhide _module.args
+Date: Tue, 13 Jun 2023 12:41:52 +0000
+Message-ID: <237557.patch.b9756b4de176@nixpkgs.nixlore.dev>
 In-Reply-To: <237557@nixpkgs.nixlore.dev>
 References: <237557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/6fcb6eee774e3e5cc9b49f1b6a081ad5f992f5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557/commits/b9756b4de176bbf2086702050d24f8f90fd0f4d9
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we no longer have to look like docbook-xslt generates our manuals
-exclusively, so let's put something useful in there instead.
+this was a temporary fix that should hopefully no longer be necessary.
 ---
- nixos/doc/manual/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ lib/modules.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index 03f0d26fdf93..40af4c1fa0b0 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -103,12 +103,10 @@ in rec {
- 
-       ${prepareManualFromMD}
- 
--      # TODO generator is set like this because the docbook/md manual compare workflow will
--      # trigger if it's different
-       nixos-render-docs -j $NIX_BUILD_CORES manual html \
-         --manpage-urls ${manpageUrls} \
-         --revision ${lib.escapeShellArg revision} \
--        --generator "DocBook XSL Stylesheets V${docbook_xsl_ns.version}" \
-+        --generator "nixos-render-docs ${lib.version}" \
-         --stylesheet style.css \
-         --stylesheet overrides.css \
-         --stylesheet highlightjs/mono-blue.css \
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 5821aeab20c7..9dcdb12bdcb1 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -134,11 +134,6 @@ let
+             ${if prefix == []
+               then null  # unset => visible
+               else "internal"} = true;
+-            # TODO: hidden during the markdown transition to not expose downstream
+-            # users of the docs infra to markdown if they're not ready for it.
+-            # we don't make this visible conditionally because it can impact
+-            # performance (https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368246192)
+-            visible = false;
+             # TODO: Change the type of this option to a submodule with a
+             # freeformType, so that individual arguments can be documented
+             # separately
