@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.207.0 -> 0.208.0
-Date: Tue, 13 Jun 2023 02:57:57 +0000
-Message-ID: <237465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.207.0 -> 0.208.0
+Date: Tue, 13 Jun 2023 02:57:58 +0000
+Message-ID: <237465.patch.fb7456dbd628@nixpkgs.nixlore.dev>
+In-Reply-To: <237465@nixpkgs.nixlore.dev>
+References: <237465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237465/commits/fb7456dbd628266a678d6642f73a99fd7451f358
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/facebook/flow/compare/v0.207.0...v0.208.0
 
 Changelog: https://github.com/facebook/flow/raw/v0.208.0/Changelog.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237465
-base-commit: 486d2ce7d68af106bb5eccc46bc9f1fd4c7294b4
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index b69391f0fdc2..ef6f265fda7a 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flow";
+-  version = "0.207.0";
++  version = "0.208.0";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "sha256-0qEo1drdtIxdZriaLNm+T1J00wJoeBbtox5LDmrLX4Y=";
++    sha256 = "sha256-fZWSTSq8C4LwOuZaR4HtxJ5jwVKqmcIzf2zTyHeK1Cs=";
+   };
+ 
+   postPatch = ''
