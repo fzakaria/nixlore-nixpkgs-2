@@ -1,38 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libopus: enable intrinsics only on supported platforms
-Date: Tue, 13 Jun 2023 06:17:50 +0000
-Message-ID: <237486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopus: enable intrinsics only on supported platforms
+Date: Tue, 13 Jun 2023 06:17:51 +0000
+Message-ID: <237486.patch.c8b533c1f1d7@nixpkgs.nixlore.dev>
+In-Reply-To: <237486@nixpkgs.nixlore.dev>
+References: <237486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237486/commits/c8b533c1f1d79eef34f27d3e5e6a82c1fbcde430
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237486
-base-commit: 4e55ee11ce6dc780f191fcf719fd1ef40144de0f
+ pkgs/development/libraries/libopus/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
+index 6c6e55a528e4..679de601aa79 100644
+--- a/pkgs/development/libraries/libopus/default.nix
++++ b/pkgs/development/libraries/libopus/default.nix
+@@ -7,6 +7,8 @@
+ , ninja
+ , fixedPoint ? false
+ , withCustomModes ? true
++, withIntrinsics ? stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isx86
++, withAsm ? false
+ 
+ # tests
+ , ffmpeg-headless
+@@ -46,7 +48,9 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     (lib.mesonBool "fixed-point" fixedPoint)
+     (lib.mesonBool "custom-modes" withCustomModes)
+-    (lib.mesonEnable "asm" false)
++    (lib.mesonEnable "intrinsics" withIntrinsics)
++    (lib.mesonEnable "rtcd" (withIntrinsics || withAsm))
++    (lib.mesonEnable "asm" withAsm)
+     (lib.mesonEnable "docs" false)
+   ];
+ 
