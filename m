@@ -1,42 +1,31 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] d2: 0.4.2 -> 0.5.1
-Date: Tue, 13 Jun 2023 08:10:31 +0000
-Message-ID: <237509.patch.d0ef16f091a3@nixpkgs.nixlore.dev>
-In-Reply-To: <237509@nixpkgs.nixlore.dev>
-References: <237509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
+Date: Tue, 13 Jun 2023 08:10:39 +0000
+Message-ID: <237427.c1588774720@nixpkgs.nixlore.dev>
+In-Reply-To: <237427@nixpkgs.nixlore.dev>
+References: <237427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237509/commits/d0ef16f091a3af95dc0dccb20b8bc44919df0bcf
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#issuecomment-1588774720
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/d2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Perhaps we could fix 100% of the problem by fixing function comparison in Nix?
 
-diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
-index efddd0ab6c79..839e36bba8f4 100644
---- a/pkgs/tools/text/d2/default.nix
-+++ b/pkgs/tools/text/d2/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "d2";
--  version = "0.4.2";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "terrastruct";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kfpCu79lJUxPvxSKplRziVnDyohY8xnxnO3ZoG2WgEs=";
-+    hash = "sha256-Oq6bJ/cX+kDyVUVP/RpCIcNeWpT3HESUMmR6mEi9X4Q=";
-   };
- 
--  vendorHash = "sha256-oPI6FPfBIPKZDLoyGblcG5UcmoFWufZ2NIEClpSIJzU=";
-+  vendorHash = "sha256-SocBC/1LrdSQNfcNVa9nnPaq/UvLVIghHlUSJB7ImBk=";
- 
-   excludedPackages = [ "./e2etests" ];
- 
+It's fundamentally unfixable because of undecidability. We _should_ make it throw, but that's a big breaking change.
+I suppose we could make equality overridable. That would still take a while to be available in Nixpkgs, fwiw.
+
+> ```
+> error: Neither nixpkgs.hostPlatform nor the legacy option nixpkgs.system has been set.
+> ```
+
+That shouldn't happen. You've specified `pkgs` manually, so the options in `misc/nixpkgs.nix` should be ignored. However, it is set through `_module.args.pkgs` and not through `nixpkgs.pkgs` so `misc/nixpkgs.nix` doesn't know that it should disable its assertions.
+
+I've added a safe alternative read-only nixpkgs module as part of this.
+ - https://github.com/NixOS/nixpkgs/pull/230523
+
+Maybe that should be loaded by `nixosSystem`/`eval-config.nix` when `pkgs` is set, or maybe its behavior should be integrated into the standard module. That's a quite a challenge, not to break existing configs while making subtle changes there, but if we're willing to break the `pkgs` argument behavior anyway...
+
+For now you could fix your example by setting the `nixpkgs.pkgs` option instead of the `nixosSystem` `pkgs` argument.
