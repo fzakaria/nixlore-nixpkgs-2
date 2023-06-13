@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] diffutils: 3.9 -> 3.10
-Date: Mon, 12 Jun 2023 12:36:29 +0000
-Message-ID: <233306.c1587258244@nixpkgs.nixlore.dev>
-In-Reply-To: <233306@nixpkgs.nixlore.dev>
-References: <233306@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.kernels.linux_5_4_hardened
+Date: Tue, 13 Jun 2023 08:40:30 +0000
+Message-ID: <233268.closed.1686645630@nixpkgs.nixlore.dev>
+In-Reply-To: <233268@nixpkgs.nixlore.dev>
+References: <233268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233306#issuecomment-1587258244
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233268
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diffutils 3.10 appears to hang on Rosetta 2 during the `test-c-stack` test like gnugrep 3.11 does. I expect this is going to be an issue with anything using gnulib and the `test-c-stack` test under Rosetta 2.
+Closed.
