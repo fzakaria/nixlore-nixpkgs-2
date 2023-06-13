@@ -1,21 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
-Date: Sun, 11 Jun 2023 06:57:32 +0000
-Message-ID: <160923.c1586044865@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 15:59:50 +0000
+Message-ID: <160923.c1589599890@nixpkgs.nixlore.dev>
 In-Reply-To: <160923@nixpkgs.nixlore.dev>
 References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1586044865
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1589599890
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potential workaround for i3 users if your xdg-desktop-portal is failing to start your browser due to path issues:
-
-```
-    services.xserver.windowManager.i3.extraSessionCommands = ''
-      systemctl --user import-environment PATH
-    '';
-```
+Is this supposed to work in `steam-run`? I just tried it and it fails. See the issue here https://github.com/NixOS/nixpkgs/issues/237581
