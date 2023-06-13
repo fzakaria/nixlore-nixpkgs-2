@@ -1,40 +1,58 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_grafanaPlugins.grafanaPlugin:_add_platform_only_whe?= =?utf-8?q?n_multiple_zipHash=E2=80=A6?=
-Date: Tue, 13 Jun 2023 08:34:19 +0000
-Message-ID: <237513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafanaPlugins.grafanaPlugin: add platform only when multiple zipHash are specified
+Date: Tue, 13 Jun 2023 08:34:20 +0000
+Message-ID: <237513.patch.3aeed401b910@nixpkgs.nixlore.dev>
+In-Reply-To: <237513@nixpkgs.nixlore.dev>
+References: <237513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237513/commits/3aeed401b91035a5403ac67c1c2dd0738db0ea83
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… are specified
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237513
-base-commit: 7005cdfa529ce62445a2229632e0d101f7578bf3
+ .../grafana/plugins/grafana-plugin.nix        | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
+index 25a381e2a8fa..7894e759b168 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-plugin.nix
+@@ -4,17 +4,24 @@
+ let plat = stdenvNoCC.targetPlatform.system; in stdenvNoCC.mkDerivation ({
+   inherit pname version;
+ 
+-  src = (fetchurl {
+-    name = "${pname}-${version}-${plat}.zip";
+-    hash = if lib.isAttrs zipHash then zipHash.${plat} or (throw "unsupported system") else zipHash;
+-    url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download" +
+-    {
+-      x86_64-linux = "?os=linux&arch=amd64";
+-      aarch64-linux = "?os=linux&arch=arm64";
+-      x86_64-darwin = "?os=darwin&arch=amd64";
+-      aarch64-darwin = "?os=darwin&arch=arm64";
+-     }.${plat} or (throw "unknown system");
+-  });
++  src = if lib.isAttrs zipHash then
++    fetchurl {
++      name = "${pname}-${version}-${plat}.zip";
++      hash = zipHash.${plat} or (throw "unsupported system");
++      url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download" + {
++        x86_64-linux = "?os=linux&arch=amd64";
++        aarch64-linux = "?os=linux&arch=arm64";
++        x86_64-darwin = "?os=darwin&arch=amd64";
++        aarch64-darwin = "?os=darwin&arch=arm64";
++      }.${plat} or (throw "unknown system");
++    }
++  else
++    fetchurl {
++      name = "${pname}-${version}.zip";
++      hash = zipHash;
++      url = "https://grafana.com/api/plugins/${pname}/versions/${version}/download";
++    }
++  ;
+ 
+   nativeBuildInputs = [ unzip ];
+ 
