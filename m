@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Tue, 13 Jun 2023 00:03:57 +0000
-Message-ID: <234615.rc1227355389@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 00:04:58 +0000
+Message-ID: <234615.rc1227355804@nixpkgs.nixlore.dev>
 In-Reply-To: <234615.patch.da614d98e954@nixpkgs.nixlore.dev>
 References: <234615@nixpkgs.nixlore.dev> <234615.patch.da614d98e954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227355389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1227355804
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if builtins.isList vs then
 > +      if vs == [ ] then "" else typeOf (head vs)
 
-And maybe ensure homogeneity.
+This also means `typeOf []` will return an invalid `a` type string.
