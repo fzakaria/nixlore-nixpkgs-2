@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_semgrep_1.15_=E2=86=92_1.24?=
-Date: Tue, 13 Jun 2023 15:08:27 +0000
-Message-ID: <235417.c1589505233@nixpkgs.nixlore.dev>
-In-Reply-To: <235417@nixpkgs.nixlore.dev>
-References: <235417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
+Date: Tue, 13 Jun 2023 16:07:33 +0000
+Message-ID: <235466.rc1228381892@nixpkgs.nixlore.dev>
+In-Reply-To: <235466.patch.f3dde5bf8cbd@nixpkgs.nixlore.dev>
+References: <235466@nixpkgs.nixlore.dev> <235466.patch.f3dde5bf8cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235417#issuecomment-1589505233
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#discussion_r1228381892
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/security/semgrep/update.sh b/pkgs/tools/security/semgrep/update.sh
+> @@ -50,43 +50,54 @@ fetchgithub() {
+> [...]
+> +  pname = \"semgrep\";
+> +  version = \"$VERSION\";
+> +  format = \"wheel\";
+> +  dist = python;
+> +  python = \"cp37.cp38.cp39.py37.py38.py39\";
+> +  platform = \"$PLATFORM\";
+> +}
+> +"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2328
+I believe you need to add it to the `nix-shell` list of packages?
