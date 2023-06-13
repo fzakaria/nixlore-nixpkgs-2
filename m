@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_grafanaPlugins.grafanaPlugin:_add_platform_only?= =?utf-8?q?_when_multiple_zipHash=E2=80=A6?=
-Date: Tue, 13 Jun 2023 08:34:44 +0000
-Message-ID: <237513.c1588819204@nixpkgs.nixlore.dev>
-In-Reply-To: <237513@nixpkgs.nixlore.dev>
-References: <237513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] add grafanaPlugins.grafana-clickhouse-datasource
+Date: Tue, 13 Jun 2023 08:36:06 +0000
+Message-ID: <237514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237513#issuecomment-1588819204
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237514
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @majiru
+Bot-based backport to `release-23.05`, triggered by a label in #234347.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237514
+base-commit: 7aa581e668e10b2de63fbdd91d5b4c67fb5c1436
