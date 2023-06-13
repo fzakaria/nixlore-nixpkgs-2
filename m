@@ -1,28 +1,24 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Tue, 13 Jun 2023 01:40:51 +0000
-Message-ID: <236295.rc1227421079@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.rc1220735094@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.rc1220735094@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 01:42:12 +0000
+Message-ID: <236295.rc1227422535@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.rc1222335019@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.rc1222335019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227421079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227422535
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -16,6 +16,20 @@ in
-> [...]
-> +    packages.lemmy-server = mkOption {
-> +      type = types.package;
-> +      description = lib.mdDoc "lemmy-server package to use.";
-> +      default = pkgs.lemmy-server;
-> +      defaultText = literalExpression "pkgs.lemmy-server";
-> +    };
-> +
-> +    packages.lemmy-ui = mkOption {
+> @@ -26,7 +40,15 @@ in
+>  
+>      caddy.enable = mkEnableOption (lib.mdDoc "exposing lemmy with the caddy reverse proxy");
+>  
+> -    database.createLocally = mkEnableOption (lib.mdDoc "creation of database on the instance");
+> +    database = {
+> +      createLocally = mkEnableOption (lib.mdDoc "creation of database on the instance");
 
-my comment wasn't very clear, I would say go for something like 2
-create a `services.lemmy.server.package`
+oh we use it just in the assertions, got it.
