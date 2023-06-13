@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: govulncheck-db
-Date: Tue, 13 Jun 2023 09:29:25 +0000
-Message-ID: <237338.closed.1686648565@nixpkgs.nixlore.dev>
-In-Reply-To: <237338@nixpkgs.nixlore.dev>
-References: <237338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab-runner: 16.0.1 -> 16.0.2
+Date: Tue, 13 Jun 2023 09:30:45 +0000
+Message-ID: <237517.merged.1686648645@nixpkgs.nixlore.dev>
+In-Reply-To: <237517@nixpkgs.nixlore.dev>
+References: <237517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237517
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into release-22.11 as 176b43ddf1b5d8acc449b0cb28a8dac7bd9484b9.
