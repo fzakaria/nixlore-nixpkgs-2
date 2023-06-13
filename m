@@ -1,21 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtkeychain: 0.12.0 -> 0.14.1
-Date: Tue, 13 Jun 2023 20:14:39 +0000
-Message-ID: <237566.c1589963768@nixpkgs.nixlore.dev>
-In-Reply-To: <237566@nixpkgs.nixlore.dev>
-References: <237566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 4.9.0 -> 4.17.2
+Date: Tue, 13 Jun 2023 20:17:22 +0000
+Message-ID: <237600.r1477987558@nixpkgs.nixlore.dev>
+In-Reply-To: <237600@nixpkgs.nixlore.dev>
+References: <237600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237566#issuecomment-1589963768
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237600#pullrequestreview-1477987558
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it looks like it's a problem with PDAL using some x86 extension that the machine I was building on does not support:
+Approved.
 
-```
--- Found PDAL: /nix/store/j897bs54lnvnxmak74m0rd4r6ava307d-pdal-2.5.4/lib/libpdalcpp.so;/nix/store/j897bs54lnvnxmak74m0rd4r6ava307d-pdal-2.5.4/lib/libpdal_util.so (Process terminated due to: Illegal instruction.Process terminated due to: Illegal instruction.Process terminated due to: Illegal instruction)
-```
-
-I did manage to build `qgis`, because that was scheduled on a different machine.
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
