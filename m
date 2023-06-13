@@ -1,15 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: make Espanso.app on darwin
-Date: Tue, 13 Jun 2023 00:40:25 +0000
-Message-ID: <236412.r1476013939@nixpkgs.nixlore.dev>
-In-Reply-To: <236412@nixpkgs.nixlore.dev>
-References: <236412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
+Date: Tue, 13 Jun 2023 01:40:51 +0000
+Message-ID: <236295.rc1227421079@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.rc1220735094@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.rc1220735094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236412#pullrequestreview-1476013939
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227421079
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -16,6 +16,20 @@ in
+> [...]
+> +    packages.lemmy-server = mkOption {
+> +      type = types.package;
+> +      description = lib.mdDoc "lemmy-server package to use.";
+> +      default = pkgs.lemmy-server;
+> +      defaultText = literalExpression "pkgs.lemmy-server";
+> +    };
+> +
+> +    packages.lemmy-ui = mkOption {
+
+my comment wasn't very clear, I would say go for something like 2
+create a `services.lemmy.server.package`
