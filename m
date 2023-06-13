@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-lsp: 1.0.0 -> 1.0.2
-Date: Tue, 13 Jun 2023 10:17:11 +0000
-Message-ID: <237536.patch.0d910a46f163@nixpkgs.nixlore.dev>
-In-Reply-To: <237536@nixpkgs.nixlore.dev>
-References: <237536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muzika: unstable-2023-06-07 -> unstable-2023-11-07
+Date: Tue, 13 Jun 2023 10:22:33 +0000
+Message-ID: <237537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237536/commits/0d910a46f163bbf71042854d0990951139870e10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237537
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/slint-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/slint-lsp/default.nix b/pkgs/development/tools/misc/slint-lsp/default.nix
-index fcbe98003151..7ece35e9c94e 100644
---- a/pkgs/development/tools/misc/slint-lsp/default.nix
-+++ b/pkgs/development/tools/misc/slint-lsp/default.nix
-@@ -25,14 +25,14 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "slint-lsp";
--  version = "1.0.0";
-+  version = "1.0.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Ua8ENLxmfYv6zF/uihT49ZpphFaC3zS882cttJ/rvc4=";
-+    sha256 = "sha256-KSpfi8hXMz5A5ra+oxOmKieKpjCTB565JDNrRwtIwxU=";
-   };
- 
--  cargoHash = "sha256-IzjOAy9zTtsD4jHjI1oVXBg7Si1AeDNH8ATK4yO8WVw=";
-+  cargoHash = "sha256-tmbJBxQoXpHmBJI1z42Kg1XrZ+9+DE5nLmkIp5cWCF4=";
- 
-   nativeBuildInputs = [ cmake pkg-config fontconfig ];
-   buildInputs = rpathLibs ++ [ xorg.libxcb.dev ]
+Requires Gnome-Keyring to be running in the background. For non-Gnome desktops:
+```
+gnome-keyring-daemon --start -d --components=pkcs11,secrets,ssh
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237537
+base-commit: 64891e361bc375a00e2da0b98a07267d17abfa2e
