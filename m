@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Tue, 13 Jun 2023 15:57:16 +0000
-Message-ID: <225401.c1589595695@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't set platforms.unix for buildGoModule
+Date: Tue, 13 Jun 2023 16:15:17 +0000
+Message-ID: <225362.merged.1686672917@nixpkgs.nixlore.dev>
+In-Reply-To: <225362@nixpkgs.nixlore.dev>
+References: <225362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1589595695
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225362
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imsofi Can you please elaborate your last comment, I don't really understand what you're trying to explain.
+Merged into master as 2ec0003a69186d61b26d2e6eb5266c502915a577.
