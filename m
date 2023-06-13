@@ -1,25 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitea: requires database"
-Date: Tue, 13 Jun 2023 14:09:52 +0000
-Message-ID: <237544.c1589395954@nixpkgs.nixlore.dev>
-In-Reply-To: <237544@nixpkgs.nixlore.dev>
-References: <237544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Tue, 13 Jun 2023 14:20:56 +0000
+Message-ID: <237439.rc1228212869@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1228104849@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1228104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237544#issuecomment-1589395954
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1228212869
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about we add a sleep timer in the ExecStartPre to make sure gitea starts after postgres is fully operational. I don't love the idea, but it's better than a hard crash.
+> diff --git a/pkgs/top-level/unit-files.nix b/pkgs/top-level/unit-files.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  # Approach     | cpuTime [ms] | gc.totalBytes [MB]
+> +  # linear merge | 33.4 ± 4.8   | 126.075
+> +  # concatMap    | 21.9 ± 2.6   |   5.824
+> +  # binary merge | 16.6 ± 2.5   |   7.102
+> +  #
+> +  # The lowest evaluation time is achieved with the binary merge algorithm, even despite the slightly higher memory usage.
+> +  # However if https://github.com/NixOS/nix/issues/7676 were implemented in the future, the concatMap-based approach could be much more performant.
+> +  # Alternatively, other Nix builtins to speed up this computation would help too.
 
-Did you actually have an issue with that? I can't remember a single time where this happened to me (and I maintain quite a bunch of machines at work where this _could_ happen and additionally a few more personal ones). Also, `postgresql.service` is of type `notify` which means that it notifies on its own when it's ready.
+Unfortunate. We'd need a builtin like `concatAttrs` and maybe also `concatMapAttrs` for this then.
 
-That said: if I start `gitea.service` and I have a local DB I want to ensure that systemd also _starts_ `postgresql.service` (i.e. not an ordering requirement - that's what `After=` is for, but a relationship that comes into effect when starting/stopping things) and this is what Wants/Requires is for.
-
-Now if I want to perform a maintenance on a DB server on a machine, I'd like to ensure that all services using it are stopped. That means when running `systemctl stop postgresql.service`, it also stops everything that has `Requires=postgresql.service` defined. So IMHO that choice is correct.
-
-Now to your issue: it should be checked whether a local postgres instance is desired (e.g. by looking at the db url) and if that's not the case, skip the `requires`/`after` declaration.
-
-But all in all :-1: to the current approach in here.
+What about exposing your `binaryMerge` as `lib.concatAttrs`, so that a) people don't have to ad-hoc define it like done here and b) there is a greater chance of elevating this into a builtin later on?
