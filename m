@@ -1,25 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: 2.2.6 -> 2.4.0
-Date: Tue, 13 Jun 2023 17:37:10 +0000
-Message-ID: <221316.c1589748688@nixpkgs.nixlore.dev>
-In-Reply-To: <221316@nixpkgs.nixlore.dev>
-References: <221316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tanidvr: init at 1.4.1
+Date: Tue, 13 Jun 2023 19:09:03 +0000
+Message-ID: <221087.rc1228584895@nixpkgs.nixlore.dev>
+In-Reply-To: <221087.patch.da83e7667ee5@nixpkgs.nixlore.dev>
+References: <221087@nixpkgs.nixlore.dev> <221087.patch.da83e7667ee5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221316#issuecomment-1589748688
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221087#discussion_r1228584895
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/video/tanidvr/default.nix b/pkgs/applications/video/tanidvr/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "TaniDVR is a CLI tool for managing and capturing video from Linux-based OEM surveillance DVRs which use DVR-IP protocol";
+> +    homepage = "https://sourceforge.net/projects/tanidvr";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = [ lib.maintainers.pho ];
+> +    platforms = with lib.platforms; linux;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-221316-to-release-22.11 origin/release-22.11
-cd .worktree/backport-221316-to-release-22.11
-git checkout -b backport-221316-to-release-22.11
-ancref=$(git merge-base 4259097351ae188dcf3af3a31036416fc5c6e05e b0092a99620f023397c7536ec7190d72828654b4)
-git cherry-pick -x $ancref..b0092a99620f023397c7536ec7190d72828654b4
+```suggestion
+    platforms = lib.platforms.linux;
 ```
