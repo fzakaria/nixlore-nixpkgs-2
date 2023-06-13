@@ -1,35 +1,28 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 115.0.5790.13 -> 115.0.5790.24
-Date: Tue, 13 Jun 2023 23:22:43 +0000
-Message-ID: <237653.patch.df795e158560@nixpkgs.nixlore.dev>
-In-Reply-To: <237653@nixpkgs.nixlore.dev>
-References: <237653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: drop obsolete kernel reference
+Date: Tue, 13 Jun 2023 23:22:53 +0000
+Message-ID: <237620.rc1228798786@nixpkgs.nixlore.dev>
+In-Reply-To: <237620.rc1228784157@nixpkgs.nixlore.dev>
+References: <237620@nixpkgs.nixlore.dev> <237620.rc1228784157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237653/commits/df795e15856007bd4e627fc50b3331715f747a11
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237620#discussion_r1228798786
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+> @@ -44,7 +44,6 @@ stdenv.mkDerivation {
+>      homepage = "https://github.com/linux-apfs/linux-apfs-rw";
+>      license = licenses.gpl2Only;
+>      platforms = platforms.linux;
+> -    broken = kernel.kernelOlder "4.9";
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7448cf05a97b..15f88e8da4f1 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "115.0.5790.13",
--    "sha256": "0ias5jn8lwpds3gsmjps0rlks58ln5znwx52h767f8mc9y24fagx",
--    "sha256bin64": "11v374p82k8xbak37c377km9y2hvy8avw6mjl9az5kzb2am3g566",
-+    "version": "115.0.5790.24",
-+    "sha256": "1lrq9v5lsnq4cawc8fk396c5r12ckb8isknri49qrr2vkrbhqq1k",
-+    "sha256bin64": "02l1in8jz3xwjxhk45y802p9dnk4czx8cyv22f2h8839gzfafmgl",
-     "deps": {
-       "gn": {
-         "version": "2023-05-19",
+> Kernel 4.4 is older than 4.9, but is supported until 2027.
+
+There's no official upstream support anymore, though and we don't even have it packaged in here anymore.
+
+> and if someone who happens to have to run a legacy kernel tries to install APFS
+
+In that case you should pin nixpkgs to a revision that's known to work. It would be really bad if we could never clean up anything in this repository.
