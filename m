@@ -1,27 +1,39 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.05] ticker: 4.15.10 -> 4.15.14
-Date: Tue, 13 Jun 2023 05:46:25 +0000
-Message-ID: <237483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ticker: 4.5.10 -> 4.5.13
+Date: Tue, 13 Jun 2023 05:46:26 +0000
+Message-ID: <237483.patch.85d5d9ecd9e0@nixpkgs.nixlore.dev>
+In-Reply-To: <237483@nixpkgs.nixlore.dev>
+References: <237483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237483/commits/85d5d9ecd9e06b8e2cc4601bf16a8bc4296636bb
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Originally proposed as part of: https://github.com/NixOS/nixpkgs/pull/236402
-
-However backport [failed](https://github.com/NixOS/nixpkgs/pull/236402#issuecomment-1580883127) due to requiring the additional patch for the intermediate version bump [4.15.10 -> 4.15.13](https://github.com/NixOS/nixpkgs/pull/235564)
-
-This will fix the current broken behavior for `ticker` due to API changes:https://github.com/achannarasappa/ticker/issues/247#issuecomment-1579741355
-
-- [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-
-    Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit b4b31f88768ed58738e496987c1254b0ae77b285)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237483
-base-commit: c702c94e85489a9c8737588190eb46e417ea5224
+ pkgs/applications/misc/ticker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
+index 51751ddc580c..b7fdb8797b51 100644
+--- a/pkgs/applications/misc/ticker/default.nix
++++ b/pkgs/applications/misc/ticker/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "ticker";
+-  version = "4.5.10";
++  version = "4.5.13";
+ 
+   src = fetchFromGitHub {
+     owner = "achannarasappa";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2CELRY6V7/6PcC5s4XjOqadxXc5SbS0vstqLEej3xnI=";
++    hash = "sha256-0T4Cl9o21Tt4ZFeY7kUe4Obu4IY9JMLBwUqgs4rZx1U=";
+   };
+ 
+   vendorHash = "sha256-c7wU9LLRlS9kOhE4yAiKAs/npQe8lvSwPcd+/D8o9rk=";
