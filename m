@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gotr00t0day" <gotr00t0day@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assemblyscript: init at 0.27.5
-Date: Thu, 08 Jun 2023 06:12:43 +0000
-Message-ID: <216888.merged.1686204763@nixpkgs.nixlore.dev>
-In-Reply-To: <216888@nixpkgs.nixlore.dev>
-References: <216888@nixpkgs.nixlore.dev>
+Subject: Re: zellij stopped working
+Date: Tue, 13 Jun 2023 03:33:37 +0000
+Message-ID: <216961.c1588471093@nixpkgs.nixlore.dev>
+In-Reply-To: <216961@nixpkgs.nixlore.dev>
+References: <216961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216888
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216961#issuecomment-1588471093
+X-GitHub-Login: gotr00t0day
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4114a9167a9049a0627b9dbc0071631e88815d07.
+I'm having the same issue
