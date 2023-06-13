@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: install bash completion
-Date: Tue, 13 Jun 2023 13:16:57 +0000
-Message-ID: <237359.merged.1686662217@nixpkgs.nixlore.dev>
-In-Reply-To: <237359@nixpkgs.nixlore.dev>
-References: <237359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironwail: init at 0.7.0
+Date: Tue, 13 Jun 2023 13:24:17 +0000
+Message-ID: <237506.r1477171096@nixpkgs.nixlore.dev>
+In-Reply-To: <237506@nixpkgs.nixlore.dev>
+References: <237506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237359
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237506#pullrequestreview-1477171096
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6215cd86026157ed9f9b6af3a6b2005eaa0cf4f5.
+Changes requested.
+
+Could you please reformat your commit log ?
+
+It should be: `ironwail: init at 0.7.0`, the trailing dot needs to be removed.
