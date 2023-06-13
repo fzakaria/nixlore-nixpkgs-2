@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid hardcoding toolchains in build tools / compilers
-Date: Sat, 03 Jun 2023 12:04:33 +0000
-Message-ID: <185742.c1574895463@nixpkgs.nixlore.dev>
-In-Reply-To: <185742@nixpkgs.nixlore.dev>
-References: <185742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
+Date: Tue, 13 Jun 2023 19:28:18 +0000
+Message-ID: <185825.c1589898092@nixpkgs.nixlore.dev>
+In-Reply-To: <185825@nixpkgs.nixlore.dev>
+References: <185825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185742#issuecomment-1574895463
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#issuecomment-1589898092
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/my-issues-when-pushing-nixos-to-companies/28629/10
+I've rebased on master now and pushed it, but it might be worth considering updating the upstream ref to a more recent one instead. Either way, I haven't done that without warning, only rebased it and ensured it still builds and runs as intended.
