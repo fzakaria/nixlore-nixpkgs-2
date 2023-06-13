@@ -1,15 +1,20 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #241782 from mweinelt/sqlalchemy-2.0.18
-Date: Tue, 13 Jun 2023 13:28:29 +0000
-Message-ID: <237563.patch.4c424451ec75@nixpkgs.nixlore.dev>
-In-Reply-To: <237563@nixpkgs.nixlore.dev>
-References: <237563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] consul: 1.15.2 -> 1.15.3
+Date: Tue, 13 Jun 2023 13:33:06 +0000
+Message-ID: <237564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237563/commits/4c424451ec7543320f174cde54c9ebc0f8999f0e
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237564
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4c424451ec7543320f174cde54c9ebc0f8999f0e is a merge and has no patch of its own.]
+Bot-based backport to `release-23.05`, triggered by a label in #237434.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237564
+base-commit: 61b277bd3a2449b8a4e79034616c867a862b3b99
