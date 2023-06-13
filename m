@@ -1,27 +1,17 @@
 From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
-Date: Tue, 13 Jun 2023 03:18:47 +0000
-Message-ID: <236295.rc1227477704@nixpkgs.nixlore.dev>
-In-Reply-To: <236295.rc1222332976@nixpkgs.nixlore.dev>
-References: <236295@nixpkgs.nixlore.dev> <236295.rc1222332976@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 03:37:40 +0000
+Message-ID: <236295.c1588473488@nixpkgs.nixlore.dev>
+In-Reply-To: <236295@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1227477704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#issuecomment-1588473488
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -149,10 +167,9 @@ in
-> [...]
->  
->          environment = {
-> -          LEMMY_CONFIG_LOCATION = "/run/lemmy/config.hjson";
-> -
-> -          # Verify how this is used, and don't put the password in the nix store
-> -          LEMMY_DATABASE_URL = with cfg.settings.database;"postgres:///${database}?host=${host}";
-> +          LEMMY_CONFIG_LOCATION = "${settingsFormat.generate "config.hjson" cfg.settings}";
-> +        } // optionalAttrs (cfg.database.uri != null) {
+> personally it all looks good, it just depends what you want to do with the `lemmy.ui` vs `lemmy.server` thing.
 
-Oh I didn't realize `mkIf` would work for this lol, good idea
+It seems like Lemmy has multiple different frontends so it might technically be best to have two separate `services.lemmy` and `services.lemmy-ui` NixOS modules, but I'm not confident that's a good idea. I think making use of the existing `ui` section is reasonable.
