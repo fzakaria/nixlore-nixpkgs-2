@@ -1,17 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qt5: fix build with Darwin sandbox enabled
-Date: Tue, 13 Jun 2023 16:43:06 +0000
-Message-ID: <234122.c1589669977@nixpkgs.nixlore.dev>
-In-Reply-To: <234122@nixpkgs.nixlore.dev>
-References: <234122@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 17:09:32 +0000
+Message-ID: <234122.rc1228452144@nixpkgs.nixlore.dev>
+In-Reply-To: <234122.patch.d014e56db450@nixpkgs.nixlore.dev>
+References: <234122@nixpkgs.nixlore.dev> <234122.patch.d014e56db450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122#issuecomment-1589669977
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122#discussion_r1228452144
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if I should clarify the commit message. The segmentation fault is what happens when it can’t access the ICU data. That’s odd the sandbox denial is not showing up in your logs.
+> diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
+> @@ -34,6 +34,9 @@ mkDerivation rec {
+>      })
+>    ];
+>  
+> +  # HACK `propagatedSandboxProfile` does not appear to actually propagate the sandbox profile
 
-As for not building when `sandbox = true`, there doesn’t seem to be any fix for that. Qt links against the system CoreFoundation, which may need to access system ICU data. Unfortunately, there’s no way around that.
+```suggestion
+  # HACK `propagatedSandboxProfile` does not appear to actually propagate the sandbox profile from `qt5.qtbase`
+```
