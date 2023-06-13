@@ -1,40 +1,68 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] npm-check: init at 6.0.1
-Date: Tue, 13 Jun 2023 08:16:15 +0000
-Message-ID: <237510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] npm-check: init at 6.0.1
+Date: Tue, 13 Jun 2023 08:16:16 +0000
+Message-ID: <237510.patch.85f213aabeb8@nixpkgs.nixlore.dev>
+In-Reply-To: <237510@nixpkgs.nixlore.dev>
+References: <237510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510/commits/85f213aabeb804b466dfc8eeb561041f945f2464
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We already have `npm-check-updates` in `node-packages.json`. IMO `npm-check` is clearer and less of a blunt instrument to use, so it should be made available also.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237510
-base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
+ pkgs/development/tools/npm-check/default.nix | 29 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/npm-check/default.nix
+
+diff --git a/pkgs/development/tools/npm-check/default.nix b/pkgs/development/tools/npm-check/default.nix
+new file mode 100644
+index 000000000000..112cce25ca2c
+--- /dev/null
++++ b/pkgs/development/tools/npm-check/default.nix
+@@ -0,0 +1,29 @@
++{ buildNpmPackage
++, fetchFromGitHub
++, lib
++}:
++
++buildNpmPackage rec {
++  pname = "npm-check";
++  version = "6.0.1";
++
++  src = fetchFromGitHub {
++    owner = "dylang";
++    repo = pname;
++    rev = "v" + (toString version);
++    hash = "sha256-F7bMvGqOxJzoaw25VR6D90UNwT8HxZ4PZhhQEvQFDn4=";
++  };
++
++  npmDepsHash = "sha256-KRLgLWikcCWMF8/cOxThom6DHE9ar6WO/9HtosJQnLE=";
++
++  npmFlags = [ "--legacy-peer-deps" ];
++
++  dontNpmBuild = true;
++
++  meta = with lib; {
++    description = "Check for outdated, incorrect, and unused dependencies.";
++    homepage = "https://github.com/dylang/npm-check";
++    license = licenses.mit;
++    maintainers = [ maintainers.thomasjm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25c408635a47..63a0974af0b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10555,6 +10555,8 @@ with pkgs;
+ 
+   notable = callPackage ../applications/misc/notable { };
+ 
++  npm-check = callPackage ../development/tools/npm-check { };
++
+   nth = with python3Packages; toPythonApplication name-that-hash;
+ 
+   ntlmrecon = callPackage ../tools/security/ntlmrecon { };
