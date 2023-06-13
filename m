@@ -1,48 +1,81 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upscayl: init at 2.5.5
-Date: Tue, 13 Jun 2023 06:40:17 +0000
-Message-ID: <237494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upscayl: init at 2.5.5
+Date: Tue, 13 Jun 2023 06:40:18 +0000
+Message-ID: <237494.patch.cd587988357f@nixpkgs.nixlore.dev>
+In-Reply-To: <237494@nixpkgs.nixlore.dev>
+References: <237494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237494/commits/cd587988357f3db3af8e8b66d6b3995cc39c849f
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Since the previous Upscayl (#192465) package has been neglected for quite some time I decided to create a new PR with the latest package update.
-
-> **Note**
-Package location has changed from `pkgs/applications/video` (original) -> ``pkgs/applications/graphics` because Upscayl does not support videos up-scaling. It is a`Free and Open Source AI Image Upscaler`.
-
-Also, if you still want to remain as the package maintainers @TheZombie1999, then do create a PR and add yourself to the maintainers list! :)
-
-###### Changelog:
-- https://github.com/upscayl/upscayl/releases/tag/v2.5.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237494
-base-commit: ec8dc75b86c427d2272be2d21e2d7dac2de257c3
+ .../applications/graphics/upscayl/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/graphics/upscayl/default.nix
+
+diff --git a/pkgs/applications/graphics/upscayl/default.nix b/pkgs/applications/graphics/upscayl/default.nix
+new file mode 100644
+index 000000000000..f4ec256aecb8
+--- /dev/null
++++ b/pkgs/applications/graphics/upscayl/default.nix
+@@ -0,0 +1,42 @@
++{
++  appimageTools,
++  fetchurl,
++  lib,
++}: let
++  pname = "upscayl";
++  version = "2.5.5";
++
++  src = fetchurl {
++    url = "https://github.com/upscayl/upscayl/releases/download/v${version}/upscayl-${version}-linux.AppImage";
++    hash = "sha256-qpLxOGphR9iHvtb8AZZaMict/g8wLkL7Dhr4mt3LZdk=";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++in
++  appimageTools.wrapType2 {
++    inherit pname version src;
++
++    extraPkgs = pkgs: with pkgs; [vulkan-headers vulkan-loader];
++
++    extraInstallCommands = ''
++      mkdir -p $out/share/{applications,pixmaps}
++
++      cp ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++      cp ${appimageContents}/${pname}.png $out/share/pixmaps/${pname}.png
++
++      mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
++    '';
++
++    meta = with lib; {
++      description = "Free and Open Source AI Image Upscaler";
++      homepage = "https://upscayl.github.io/";
++      maintainers = with maintainers; [icy-thought];
++      license = licenses.agpl3Only;
++      platforms = platforms.linux;
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e26435ed865e..7d6c1f6b99c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27984,6 +27984,8 @@ with pkgs;
+ 
+   upower = callPackage ../os-specific/linux/upower { };
+ 
++  upscayl = callPackage ../applications/graphics/upscayl { };
++
+   usbguard = callPackage ../os-specific/linux/usbguard { };
+ 
+   usbguard-notifier = callPackage ../os-specific/linux/usbguard-notifier { };
