@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add Nixpkgs invocation helper modules
-Date: Tue, 13 Jun 2023 08:41:55 +0000
-Message-ID: <231940.rc1227758822@nixpkgs.nixlore.dev>
-In-Reply-To: <231940.rc1194073143@nixpkgs.nixlore.dev>
-References: <231940@nixpkgs.nixlore.dev> <231940.rc1194073143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
+Date: Tue, 13 Jun 2023 10:18:25 +0000
+Message-ID: <231951.rc1227887696@nixpkgs.nixlore.dev>
+In-Reply-To: <231951@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231940#discussion_r1227758822
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1227887696
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -70,6 +84,66 @@
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -238,10 +262,46 @@ in {
 > [...]
-> +      };
 > +
-> +      /*
-> +        https://flake.parts
-> +        Maintainer: @roberth
-> +      */
-> +      flakeModules = {
-> +        pkgs = { flake-parts-lib, ... }: {
+> +          privateKeyFile = mkOption {
+> +            type = types.path;
+> +            default = "${config.pkiBundle}/keys/db/db.key";
+> +            description = "Private key to sign your boot files";
+> +          };
+> +
+> +          package = mkOption {
 
-I've removed the flake-parts module for now. Flake-parts users will still be able to use the generic pkgs module.
+Can we use mkPackageOptionMD?
