@@ -1,31 +1,26 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
-Date: Tue, 13 Jun 2023 08:10:39 +0000
-Message-ID: <237427.c1588774720@nixpkgs.nixlore.dev>
-In-Reply-To: <237427@nixpkgs.nixlore.dev>
-References: <237427@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2023 08:13:51 +0000
+Message-ID: <237427.rc1227716576@nixpkgs.nixlore.dev>
+In-Reply-To: <237427.patch.e5e5fd10b798@nixpkgs.nixlore.dev>
+References: <237427@nixpkgs.nixlore.dev> <237427.patch.e5e5fd10b798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#issuecomment-1588774720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#discussion_r1227716576
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we could fix 100% of the problem by fixing function comparison in Nix?
+> diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+> @@ -34,9 +34,11 @@ let
+>  
+>    stagesCustom = import ./custom args;
+>  
+> +  removeFunctions = a: lib.filterAttrs (_: v: !builtins.isFunction v) a;
 
-It's fundamentally unfixable because of undecidability. We _should_ make it throw, but that's a big breaking change.
-I suppose we could make equality overridable. That would still take a while to be available in Nixpkgs, fwiw.
+I wrote a similar equality function here https://github.com/NixOS/nixpkgs/pull/231940/files#diff-2165823a8d82c5dd1353601bd290df8bd431f9ee2096750d9ef655cf5d251998
 
-> ```
-> error: Neither nixpkgs.hostPlatform nor the legacy option nixpkgs.system has been set.
-> ```
+It's a bit more selective about the arguments it ignores, but that might make it unnecessarily fragile. I feel like your solution is probably better.
 
-That shouldn't happen. You've specified `pkgs` manually, so the options in `misc/nixpkgs.nix` should be ignored. However, it is set through `_module.args.pkgs` and not through `nixpkgs.pkgs` so `misc/nixpkgs.nix` doesn't know that it should disable its assertions.
-
-I've added a safe alternative read-only nixpkgs module as part of this.
- - https://github.com/NixOS/nixpkgs/pull/230523
-
-Maybe that should be loaded by `nixosSystem`/`eval-config.nix` when `pkgs` is set, or maybe its behavior should be integrated into the standard module. That's a quite a challenge, not to break existing configs while making subtle changes there, but if we're willing to break the `pkgs` argument behavior anyway...
-
-For now you could fix your example by setting the `nixpkgs.pkgs` option instead of the `nixosSystem` `pkgs` argument.
+Though still fragile if someone puts a function in a nested attrset.
