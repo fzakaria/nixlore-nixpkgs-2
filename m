@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "andreiz" <andreiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ctranslate2: add withOneDNN, withOpenblas, withRuy
-Date: Wed, 14 Jun 2023 19:17:32 +0000
-Message-ID: <237788.c1591845691@nixpkgs.nixlore.dev>
-In-Reply-To: <237788@nixpkgs.nixlore.dev>
-References: <237788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse.tools.synadm: 0.41.2 -> 0.41.3
+Date: Wed, 14 Jun 2023 19:23:20 +0000
+Message-ID: <237796.c1591851934@nixpkgs.nixlore.dev>
+In-Reply-To: <237796@nixpkgs.nixlore.dev>
+References: <237796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788#issuecomment-1591845691
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237796#issuecomment-1591851934
+X-GitHub-Login: andreiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If libretranslate breaks, then it should disable the backend that breaks it, no?
-
-Works for me
+Yes, sorry, I fat-fingered it. Will update with the proper commit shortly.
