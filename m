@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadd-notification-center: unstable-2022-11-07 -> 2.0.3
-Date: Wed, 14 Jun 2023 11:44:01 +0000
-Message-ID: <235192.merged.1686743041@nixpkgs.nixlore.dev>
-In-Reply-To: <235192@nixpkgs.nixlore.dev>
-References: <235192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] build-support/gradle: init
+Date: Wed, 14 Jun 2023 11:46:59 +0000
+Message-ID: <235058.c1591037555@nixpkgs.nixlore.dev>
+In-Reply-To: <235058@nixpkgs.nixlore.dev>
+References: <235058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235192
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235058#issuecomment-1591037555
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a30e2972e0e236cff0973ecb31daee73fc5192e.
+> From what I see it's demonstrably false (see this for example)
+
+See https://github.com/NixOS/nixpkgs/pull/217084#issuecomment-1456894554.
+Yes there are exceptions when it's not possible in another way, but using a Cargo.lock in nixpkgs is an exception rather than the rule as discussed in the link I provided.
+
+> Can you link me to the discussion?
+
+* One example is the link I provided above
+* Another example is https://github.com/NixOS/nix/issues/2270 (and the PRs linked in there)
