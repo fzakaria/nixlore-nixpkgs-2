@@ -1,45 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
-Date: Wed, 14 Jun 2023 01:43:28 +0000
-Message-ID: <236494.c1590313171@nixpkgs.nixlore.dev>
-In-Reply-To: <236494@nixpkgs.nixlore.dev>
-References: <236494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/lemmy: misc improvements
+Date: Wed, 14 Jun 2023 02:01:48 +0000
+Message-ID: <236295.rc1228885763@nixpkgs.nixlore.dev>
+In-Reply-To: <236295.rc1227903824@nixpkgs.nixlore.dev>
+References: <236295@nixpkgs.nixlore.dev> <236295.rc1227903824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#issuecomment-1590313171
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236295#discussion_r1228885763
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236494` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -71,6 +85,10 @@ in
+>  
+>    config =
+>      lib.mkIf cfg.enable {
+> +      warnings = lib.optional (cfg.settings.federation.enabled) ''
 
-  1 package marked as broken and skipped:
-
-- yosys-bluespec
-
-  23 packages failed to build:
-
-- fusesoc
-- fusesoc.dist
-- glasgow
-- glasgow.dist
-- mcy
-- python310Packages.amaranth
-- python310Packages.amaranth-boards
-- python310Packages.amaranth-boards.dist
-- python310Packages.amaranth-soc
-- python310Packages.amaranth-soc.dist
-- python310Packages.amaranth.dist
-- python310Packages.edalize
-- python310Packages.edalize.dist
-- python311Packages.amaranth
-- python311Packages.amaranth-boards
-- python311Packages.amaranth-boards.dist
-- python311Packages.amaranth-soc
-- python311Packages.amaranth-soc.dist
-- python311Packages.amaranth.dist
-- python311Packages.edalize
-- python311Packages.edalize.dist
-- symbiyosys
-- yosys
+Okay I think [this recent force-push](https://github.com/NixOS/nixpkgs/compare/a8058c7b4c7bc445e1c8b1c23e470d565dacd640..a3527512d7a9fbad6a20aab6eacfcae101028757) should hide it. Kinda hacks, not sure if that's the intended way to do this.
