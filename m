@@ -1,40 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.lru-dict: 1.1.8 -> 1.2.0
-Date: Wed, 14 Jun 2023 08:28:17 +0000
-Message-ID: <237706.patch.45ec47130e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.lru-dict: add changelog to meta
+Date: Wed, 14 Jun 2023 08:28:18 +0000
+Message-ID: <237706.patch.aaf31d4c1543@nixpkgs.nixlore.dev>
 In-Reply-To: <237706@nixpkgs.nixlore.dev>
 References: <237706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237706/commits/45ec47130e54ff791947fc4b27f076b1c484e276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237706/commits/aaf31d4c15438ce08700ffc4347ab3ca2c2ddd80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/lru-dict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lru-dict/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/lru-dict/default.nix b/pkgs/development/python-modules/lru-dict/default.nix
-index 75921e8a8518..d35c8be20b4d 100644
+index d35c8be20b4d..7ce32f9cdef5 100644
 --- a/pkgs/development/python-modules/lru-dict/default.nix
 +++ b/pkgs/development/python-modules/lru-dict/default.nix
-@@ -6,7 +6,7 @@
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  let
-   pname = "lru-dict";
--  version = "1.1.8";
-+  version = "1.2.0";
- in
- buildPythonPackage {
+@@ -12,6 +13,8 @@ buildPythonPackage {
    inherit pname version;
-@@ -14,7 +14,7 @@ buildPythonPackage {
+   format = "setuptools";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-h4vI70Bz5c+5U9/Bz0WF20HouBTAEGq9400A7g0LMRU=";
-+    hash = "sha256-E8VngvGdaN302NsBcAQRkoWWFlFMcGsSbQ3y7HKhG9c=";
+     hash = "sha256-E8VngvGdaN302NsBcAQRkoWWFlFMcGsSbQ3y7HKhG9c=";
+@@ -28,6 +31,7 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "Fast and memory efficient LRU cache for Python";
+     homepage = "https://github.com/amitdev/lru-dict";
++    changelog = "https://github.com/amitdev/lru-dict/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
    };
- 
-   nativeCheckInputs = [
