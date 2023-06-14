@@ -1,51 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] polkadot: fix build
-Date: Wed, 14 Jun 2023 23:33:36 +0000
-Message-ID: <237849.patch.3651ba3404e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] felix-fm: fix build
+Date: Wed, 14 Jun 2023 23:33:37 +0000
+Message-ID: <237849.patch.bd5583e3e017@nixpkgs.nixlore.dev>
 In-Reply-To: <237849@nixpkgs.nixlore.dev>
 References: <237849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/3651ba3404e91cd3959336790a9b284e4da7b5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/bd5583e3e0170ac324d3d1835a4bee35a249514e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/polkadot/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/file-managers/felix-fm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index 3a9d24b96b9e..70ef9897ab29 100644
---- a/pkgs/applications/blockchains/polkadot/default.nix
-+++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -1,12 +1,15 @@
- { fetchFromGitHub
- , lib
-+, pkg-config
- , protobuf
- , rocksdb
- , rustPlatform
- , stdenv
- , Security
- , SystemConfiguration
-+, zstd
+diff --git a/pkgs/applications/file-managers/felix-fm/default.nix b/pkgs/applications/file-managers/felix-fm/default.nix
+index bdaa7abe04b7..3d6426edcedd 100644
+--- a/pkgs/applications/file-managers/felix-fm/default.nix
++++ b/pkgs/applications/file-managers/felix-fm/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , pkg-config
+ , bzip2
++, oniguruma
+ , zstd
+ , zoxide
  }:
-+
- rustPlatform.buildRustPackage rec {
-   pname = "polkadot";
-   version = "0.9.42";
-@@ -39,9 +42,10 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
+@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage rec {
  
--  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-+  buildInputs = [ zstd ]
-+    ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+   buildInputs = [
+     bzip2
++    oniguruma
+     zstd
+   ];
  
--  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+  nativeBuildInputs = [ rustPlatform.bindgenHook pkg-config ];
- 
-   preBuild = ''
-     export SUBSTRATE_CLI_GIT_COMMIT_HASH=$(cat .git_commit)
