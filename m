@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.17.3 -> 0.17.4
-Date: Wed, 14 Jun 2023 12:13:28 +0000
-Message-ID: <237740.c1591075691@nixpkgs.nixlore.dev>
-In-Reply-To: <237740@nixpkgs.nixlore.dev>
-References: <237740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: fix launching issue on wayland
+Date: Wed, 14 Jun 2023 12:13:37 +0000
+Message-ID: <237722.c1591075890@nixpkgs.nixlore.dev>
+In-Reply-To: <237722@nixpkgs.nixlore.dev>
+References: <237722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237740#issuecomment-1591075691
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237722#issuecomment-1591075890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matejc
+The package is unfree and cannot be build on ofborg.
