@@ -1,15 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartoMinimal: 1.2.475 -> 1.3.361
-Date: Wed, 14 Jun 2023 19:27:19 +0000
-Message-ID: <237639.c1591856754@nixpkgs.nixlore.dev>
-In-Reply-To: <237639@nixpkgs.nixlore.dev>
-References: <237639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jax/jaxlib upgrade
+Date: Wed, 14 Jun 2023 19:40:02 +0000
+Message-ID: <237648.rc1230083762@nixpkgs.nixlore.dev>
+In-Reply-To: <237648.rc1229540457@nixpkgs.nixlore.dev>
+References: <237648@nixpkgs.nixlore.dev> <237648.rc1229540457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237639#issuecomment-1591856754
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237648#discussion_r1230083762
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -262,6 +270,15 @@ stdenv.mkDerivation (fBuildAttrs // {
+>          targets = fBuildAttrs.bazelTargets;
+>        }
+>      }
+> +    ${
+> +      bazelCmd {
+> +        cmd = "run";
+> +        additionalFlags = fBuildAttrs.bazelRunFlags ++ ["--jobs" "$NIX_BUILD_CORES"];
+
+done in https://github.com/NixOS/nixpkgs/pull/237648/commits/9114a2593e9f7a5f215a8692e7f73df903b0e133
