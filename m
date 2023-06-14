@@ -1,45 +1,80 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ctranslate2: add withOneDNN, withOpenblas, withRuy
-Date: Wed, 14 Jun 2023 16:23:49 +0000
-Message-ID: <237788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] oneDNN_2: init at 2.7.1
+Date: Wed, 14 Jun 2023 16:23:50 +0000
+Message-ID: <237788.patch.2dfe86a148d2@nixpkgs.nixlore.dev>
+In-Reply-To: <237788@nixpkgs.nixlore.dev>
+References: <237788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788/commits/2dfe86a148d2edf3ddaad55f12bd53818817e75c
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update oneDNN to 3.1.1 and add oneDNN_2 package for compatibility with migraphx and onnxruntime.
-
-Disable withOneDNN by default until the https://github.com/OpenNMT/CTranslate2/issues/1294 is fixed.
-
-Required for https://github.com/NixOS/nixpkgs/pull/228563
-
-Closes: https://github.com/NixOS/nixpkgs/pull/201938
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237788
-base-commit: 01d3f6f7a8d84a91cc1ab821a3b21e8c0ec5b8b7
+ pkgs/development/libraries/oneDNN/2.nix | 41 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/oneDNN/2.nix
+
+diff --git a/pkgs/development/libraries/oneDNN/2.nix b/pkgs/development/libraries/oneDNN/2.nix
+new file mode 100644
+index 000000000000..fd47a05a1bc9
+--- /dev/null
++++ b/pkgs/development/libraries/oneDNN/2.nix
+@@ -0,0 +1,41 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
++
++# This was originally called mkl-dnn, then it was renamed to dnnl, and it has
++# just recently been renamed again to oneDNN. See here for details:
++# https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
++stdenv.mkDerivation rec {
++  pname = "oneDNN";
++  version = "2.7.1";
++
++  src = fetchFromGitHub {
++    owner = "oneapi-src";
++    repo = "oneDNN";
++    rev = "v${version}";
++    sha256 = "sha256-HBCuSZkApd/6UkAxz/KDFb/gyX2SI1S2GwgXAXSTU/c=";
++  };
++
++  outputs = [ "out" "dev" "doc" ];
++
++  nativeBuildInputs = [ cmake ];
++
++  # Tests fail on some Hydra builders, because they do not support SSE4.2.
++  doCheck = false;
++
++  # Fixup bad cmake paths
++  postInstall = ''
++    substituteInPlace $out/lib/cmake/dnnl/dnnl-config.cmake \
++      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
++
++    substituteInPlace $out/lib/cmake/dnnl/dnnl-targets.cmake \
++      --replace "\''${_IMPORT_PREFIX}/" ""
++  '';
++
++  meta = with lib; {
++    description = "oneAPI Deep Neural Network Library (oneDNN)";
++    homepage = "https://01.org/oneDNN";
++    changelog = "https://github.com/oneapi-src/oneDNN/releases/tag/v${version}";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ alexarice bhipple ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d243d151e3b..b78a74a9f871 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23416,6 +23416,8 @@ with pkgs;
+ 
+   oneDNN = callPackage ../development/libraries/oneDNN { };
+ 
++  oneDNN_2 = callPackage ../development/libraries/oneDNN/2.nix { };
++
+   onedrive = callPackage ../applications/networking/sync/onedrive { };
+ 
+   oneko = callPackage ../applications/misc/oneko { };
