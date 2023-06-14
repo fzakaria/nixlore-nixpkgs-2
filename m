@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
-Date: Wed, 14 Jun 2023 21:52:28 +0000
-Message-ID: <237151.r1480342312@nixpkgs.nixlore.dev>
-In-Reply-To: <237151@nixpkgs.nixlore.dev>
-References: <237151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
+Date: Wed, 14 Jun 2023 21:56:50 +0000
+Message-ID: <237427.c1592044314@nixpkgs.nixlore.dev>
+In-Reply-To: <237427@nixpkgs.nixlore.dev>
+References: <237427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#pullrequestreview-1480342312
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#issuecomment-1592044314
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> For now you could fix your example by setting the nixpkgs.pkgs option instead of the nixosSystem pkgs argument.
 
-Some more modifications.
+This seems to me missing the binary cache, I am rebuilding too many things. Tried both `localSystem.system = "x86_64-linux"` and `localSystem = "x86_64-linux"`.
+
+This is not a problem when I pass `pkgs` to `nixosSystem` and manually set the option `config.nixpkgs.hostPlatform`.
