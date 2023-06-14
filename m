@@ -1,41 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] rye: fix build
-Date: Wed, 14 Jun 2023 23:33:48 +0000
-Message-ID: <237849.patch.312d0b116261@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] scryer-prolog: fix build
+Date: Wed, 14 Jun 2023 23:33:49 +0000
+Message-ID: <237849.patch.9999998f69db@nixpkgs.nixlore.dev>
 In-Reply-To: <237849@nixpkgs.nixlore.dev>
 References: <237849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/312d0b11626150a6a301f0cf5bcc7576136f887c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/9999998f69dbaa7f8a37ce98cc32a77a12a0391b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rye/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/scryer-prolog/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-index 189158a0b066..cfb50d6f612f 100644
---- a/pkgs/development/tools/rye/default.nix
-+++ b/pkgs/development/tools/rye/default.nix
-@@ -6,6 +6,7 @@
+diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
+index 3d52511def17..0680afc839a2 100644
+--- a/pkgs/development/compilers/scryer-prolog/default.nix
++++ b/pkgs/development/compilers/scryer-prolog/default.nix
+@@ -2,6 +2,7 @@
+ , rustPlatform
+ , fetchFromGitHub
  , pkg-config
- , stdenv
- , SystemConfiguration
-+, zstd
- }:
++, libsodium
+ , openssl
+ , gmp
+ , libmpc
+@@ -28,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+   };
  
- rustPlatform.buildRustPackage rec {
-@@ -33,8 +34,8 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [
-     git
-     openssl
--  ]
--  ++ lib.optional stdenv.isDarwin SystemConfiguration;
-+    zstd
-+  ] ++ lib.optional stdenv.isDarwin SystemConfiguration;
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl gmp libmpc mpfr ];
++  buildInputs = [ libsodium openssl gmp libmpc mpfr ];
  
-   nativeCheckInputs = [ git ];
+   CARGO_FEATURE_USE_SYSTEM_LIBS = true;
  
