@@ -1,24 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Wed, 14 Jun 2023 13:08:12 +0000
-Message-ID: <237640.rc1229593283@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expidus.file-manager: init at 0.1.2
+Date: Wed, 14 Jun 2023 13:08:19 +0000
+Message-ID: <237660.rc1229593499@nixpkgs.nixlore.dev>
+In-Reply-To: <237660.patch.27c3ccab53c3@nixpkgs.nixlore.dev>
+References: <237660@nixpkgs.nixlore.dev> <237660.patch.27c3ccab53c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1229593283
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237660#discussion_r1229593499
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2807,6 +2807,8 @@ self: super: with self; {
->  
->    djangoql = callPackage ../development/python-modules/djangoql { };
->  
-> +  django-rapyd-modernauth = callPackage ../development/python-modules/django-rapyd-modernauth { };
-> +
->    django-ranged-response = callPackage ../development/python-modules/django-ranged-response { };
+> diff --git a/pkgs/desktops/expidus/file-manager/default.nix b/pkgs/desktops/expidus/file-manager/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib, flutter, fetchFromGitHub }:
+> +with lib;
+> +let
+> +  version = "0.1.2";
+> +in flutter.buildFlutterApplication {
+> +  pname = "expidus-file-manager";
+> +  inherit version;
 
-These two need to be swapped.
+```suggestion
+{ lib, flutter, fetchFromGitHub }:
+
+flutter.buildFlutterApplication rec {
+  pname = "expidus-file-manager";
+  version = "0.1.2";
+```
