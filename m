@@ -1,24 +1,15 @@
-From: "daemonspudguy" <daemonspudguy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SGDBoop
-Date: Wed, 14 Jun 2023 22:01:53 +0000
-Message-ID: <237833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages_5.chickenEggs.scheme2c-compatibility: fix build on x86_64-darwin
+Date: Wed, 14 Jun 2023 22:03:39 +0000
+Message-ID: <237766.merged.1686780219@nixpkgs.nixlore.dev>
+In-Reply-To: <237766@nixpkgs.nixlore.dev>
+References: <237766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237833
-X-GitHub-Login: daemonspudguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237766
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-SGDBoop is a program that is used to add custom artwork to games on Steam, including non-Steam games
-
-**Metadata**
-
-* homepage URL: https://www.steamgriddb.com/boop
-* source URL: https://github.com/SteamGridDB/SGDBoop
-* license: CC-BY-NC-SA 4.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/237833
+Merged into master as e6ea8b5856340cf0c81204467733ebcc854fd2dc.
