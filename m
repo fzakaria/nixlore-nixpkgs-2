@@ -1,26 +1,23 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lemmy 0.17.4 is out and update.sh is malfunctioning
-Date: Wed, 14 Jun 2023 13:47:28 +0000
-Message-ID: <237717.c1591244452@nixpkgs.nixlore.dev>
-In-Reply-To: <237717@nixpkgs.nixlore.dev>
-References: <237717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tmp: enable cleanOnBoot by default
+Date: Wed, 14 Jun 2023 13:51:39 +0000
+Message-ID: <237759.rc1229657431@nixpkgs.nixlore.dev>
+In-Reply-To: <237759.rc1229587835@nixpkgs.nixlore.dev>
+References: <237759@nixpkgs.nixlore.dev> <237759.rc1229587835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237717#issuecomment-1591244452
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237759#discussion_r1229657431
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯  oil --version
-OSH version 0.15.0
-Release Date: 2023-05-03 19:03:21+00:00
-Arch: x86_64
-OS: Linux
-Platform: #1-NixOS SMP PREEMPT_DYNAMIC Tue May 30 13:17:29 UTC 2023
-Compiler: GCC 12.3.0
-Interpreter: OVM
-Interpreter version: 2.7.13
-Bytecode: bytecode-opy.zip
-```
+> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+> @@ -16,7 +16,7 @@ in
+>      boot.tmp = {
+>        cleanOnBoot = mkOption {
+>          type = types.bool;
+> -        default = false;
+> +        default = true;
+
+Yes it would require an entry in the release notes
