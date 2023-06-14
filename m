@@ -1,30 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
-Date: Wed, 14 Jun 2023 14:38:08 +0000
-Message-ID: <235454.rc1229730152@nixpkgs.nixlore.dev>
-In-Reply-To: <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
-References: <235454@nixpkgs.nixlore.dev> <235454.patch.bbe26112d429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.18.1 -> 1.19.0
+Date: Wed, 14 Jun 2023 21:30:19 +0000
+Message-ID: <235474.c1592016469@nixpkgs.nixlore.dev>
+In-Reply-To: <235474@nixpkgs.nixlore.dev>
+References: <235474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1229730152
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235474#issuecomment-1592016469
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/banana-vera/default.nix b/pkgs/development/tools/analysis/banana-vera/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    "-DPANDOC=OFF"
-> +  ];
-> +
-> +  meta = {
-> +    mainProgram = "vera++";
-> +    description = "A fork of vera using python3.10";
-> +    homepage = "https://github.com/Epitech/banana-vera";
-> +    license = [ lib.licenses.boost ];
-
-```suggestion
-    license = lib.licenses.boost;
-```
-LGTM except this.
+I've also gotten 1.20 to _build_ both on linux and mac, but turns out it seg faults when running on mac. Not sure why.
+https://github.com/alexfmpe/nixpkgs/commit/be32a974ab3d7097904f698dbf915a5cdc1913f9
