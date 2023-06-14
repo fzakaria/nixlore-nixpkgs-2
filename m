@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Wed, 14 Jun 2023 13:44:49 +0000
-Message-ID: <234615.rc1229647166@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1227409709@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1227409709@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 14:18:30 +0000
+Message-ID: <234615.rc1229698871@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.patch.fb52d5df8669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1229647166
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1229698871
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/gvariant.nix b/lib/gvariant.nix
-> @@ -0,0 +1,181 @@
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -175,6 +175,41 @@ rec {
 > [...]
-> +  isDictionaryEntry = hasPrefix "{";
-> +  isMaybe = hasPrefix "m";
-> +  isTuple = hasPrefix "(";
+> +         (path: value: [ { "${lib.concatStringsSep "." path}" = value; } ] )
+> +         { a.b = 1; c.d = 2; }
+> +         => { "a.b" = 1; "c.d" = 2; }
 > +
-> +  # Returns the GVariant value that most closely matches the given Nix
-> +  # value. If no GVariant value can be found then `null` is returned.
-> +
-> +  mkValue = v:
+> +     Type:
+> +       flattenAttrsCond :: (AttrSet -> Bool) -> ([String] -> a -> AttrSet) -> AttrSet -> AttrSet
+> +  */
+> +  flattenAttrsCond =
 
-Nice. Please also add it to https://github.com/NixOS/nixpkgs/blob/2ba28b9c95690e40187c99d6756e98ac58d678b2/doc/doc-support/default.nix#L6 so that it is included in the Nixpkgs manual (buildable with `nix-build pkgs/top-level/release.nix -A manual`).
+It would be good to synchronize on this function with other similar efforts in #221608 and #202517
