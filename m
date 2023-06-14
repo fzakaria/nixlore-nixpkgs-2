@@ -1,17 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "13k" <13k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1: fix build with X11, Wayland or GL disabled
-Date: Mon, 12 Jun 2023 17:21:58 +0000
-Message-ID: <191685.c1587750388@nixpkgs.nixlore.dev>
-In-Reply-To: <191685@nixpkgs.nixlore.dev>
-References: <191685@nixpkgs.nixlore.dev>
+Subject: Re: Operator Mono Nerd Font
+Date: Wed, 14 Jun 2023 01:24:28 +0000
+Message-ID: <191827.c1590294568@nixpkgs.nixlore.dev>
+In-Reply-To: <191827@nixpkgs.nixlore.dev>
+References: <191827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191685#issuecomment-1587750388
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191827#issuecomment-1590294568
+X-GitHub-Login: 13k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been further work on making X11/Wayland optional for gstreamer packages since this was last rebased. Could you assess the current state of those derivations and if this PR is still necessary, rebase on them?
-
-Thank you for this work!
+afaik, Operator is not a free typeface: https://www.typography.com/fonts/operator/overview
