@@ -1,40 +1,30 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcitx5: Remove unused import+variable
-Date: Wed, 14 Jun 2023 23:17:36 +0000
-Message-ID: <237845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcitx5: Remove unused import
+Date: Wed, 14 Jun 2023 23:17:37 +0000
+Message-ID: <237845.patch.0822545ba810@nixpkgs.nixlore.dev>
+In-Reply-To: <237845@nixpkgs.nixlore.dev>
+References: <237845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237845/commits/0822545ba81049977bb164a8095ed19f9d0d0bf5
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Detected and changed by `ruff --fix`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237845
-base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
+ pkgs/tools/inputmethods/fcitx5/update.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/update.py b/pkgs/tools/inputmethods/fcitx5/update.py
+index 7fae6c604183..c64e00a3813f 100755
+--- a/pkgs/tools/inputmethods/fcitx5/update.py
++++ b/pkgs/tools/inputmethods/fcitx5/update.py
+@@ -2,7 +2,6 @@
+ #!nix-shell -i python3 -p nix-update nix-prefetch-github python3Packages.requests
+ 
+ from nix_prefetch_github import *
+-import json
+ import requests
+ import subprocess
+ 
