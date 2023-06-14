@@ -1,42 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: set ZPOOL=y
-Date: Wed, 14 Jun 2023 11:38:00 +0000
-Message-ID: <237734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: set ZPOOL=y
+Date: Wed, 14 Jun 2023 11:38:01 +0000
+Message-ID: <237734.patch.8741952f9f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <237734@nixpkgs.nixlore.dev>
+References: <237734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237734/commits/8741952f9f1b833e77cad28cd12c21d2e13588c5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZBUD depends on ZPOOL.  If we get asked about ZPOOL first, by default it would be set to m, and it would then not be possible to set ZBUD=y.
+ZBUD depends on ZPOOL.  If we get asked about ZPOOL first, by default
+it would be set to m, and it would then not be possible to set ZBUD=y.
 
 This fixes, for example, building Linux 5.15 for microblazeel-linux.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237734
-base-commit: 15a51db1a925c062610bd05eadc7b55549f23aa1
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 44997740aea3..3941ea642831 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -690,6 +690,7 @@ let
+       ZRAM           = module;
+       ZRAM_WRITEBACK = option yes;
+       ZSWAP          = option yes;
++      ZPOOL          = yes;
+       ZBUD           = option yes;
+       ZSMALLOC       = module;
+     };
