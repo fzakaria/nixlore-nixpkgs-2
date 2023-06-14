@@ -1,29 +1,30 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
-Date: Wed, 14 Jun 2023 13:07:44 +0000
-Message-ID: <237557.rc1229592612@nixpkgs.nixlore.dev>
-In-Reply-To: <237557.rc1228791568@nixpkgs.nixlore.dev>
-References: <237557@nixpkgs.nixlore.dev> <237557.rc1228791568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expidus.file-manager: init at 0.1.2
+Date: Wed, 14 Jun 2023 13:08:06 +0000
+Message-ID: <237660.rc1229593083@nixpkgs.nixlore.dev>
+In-Reply-To: <237660.patch.27c3ccab53c3@nixpkgs.nixlore.dev>
+References: <237660@nixpkgs.nixlore.dev> <237660.patch.27c3ccab53c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1229592612
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237660#discussion_r1229593083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1146,14 +1141,11 @@ let
-> [...]
-> -    use = id;
-> -    markdown = true;
-> -  };
-> +  /* Transitional version of mkAliasOptionModule that uses MD docs.
-> +
-> +     This function is no longer necessary and merely an alias of `mkAliasOptionModule`.
-> +  */
-> +  mkAliasOptionModuleMD = mkAliasOptionModule;
+> diff --git a/pkgs/desktops/expidus/default.nix b/pkgs/desktops/expidus/default.nix
+> @@ -0,0 +1,5 @@
+> +{ lib, callPackage }:
+> +with lib;
+> +genAttrs [
+> +  "file-manager"
+> +] (name: callPackage (./. + "/${name}") {})
 
-we can't add loud deprecation warnings to any of these public apis before all supported nixos versions agree on what the documentation language *is*, otherwise we'll risk breaking out-of-tree modules, backports (official in nixpkgs and unofficial by users), and who knows what else. this applies to all functions that are now aliases or no-ops.
+```suggestion
+{ callPackage }:
 
-refactorings in nixpkgs modules are less critical, but we're not going to do any. out-of-tree modules wouldn't be affected by this, but backports would be, and we're frankly sick of refactoring docs. if you want to see this done you're totally free to open a follow-up pr once this is done, but we won't be doing it.
+{
+ file-manager = callPackage ./file-manager { };
+}
+```
+otherwise we cannot overwrite inputs of specific packages
