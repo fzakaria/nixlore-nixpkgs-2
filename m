@@ -1,15 +1,34 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc12: mark broken for MIPS64 with unspecified ABI
-Date: Wed, 14 Jun 2023 17:17:25 +0000
-Message-ID: <237780.c1591688421@nixpkgs.nixlore.dev>
-In-Reply-To: <237780@nixpkgs.nixlore.dev>
-References: <237780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] enochecker-test: init at 0.9.0
+Date: Wed, 14 Jun 2023 17:19:39 +0000
+Message-ID: <237770.rc1229942673@nixpkgs.nixlore.dev>
+In-Reply-To: <237770.rc1229876073@nixpkgs.nixlore.dev>
+References: <237770@nixpkgs.nixlore.dev> <237770.rc1229876073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237780#issuecomment-1591688421
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237770#discussion_r1229942673
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=e08835fd3a4a6559b79c26db9b18df0e838d943e looks like a good candidate, added in gcc-13+ (did not test yet).
+> diff --git a/pkgs/development/python-modules/enochecker_test/default.nix b/pkgs/development/python-modules/enochecker_test/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    pytest
+> +    requests
+> +    tomli
+> +    typish
+> +    urllib3
+> +  ];
+> +
+> +  doCheck = false;
+
+These tests seem to require network access.
+Please leave a comment and keep `doCheck = false`.
+
+> Is it even when the package isn't really meant to be imported since it mainly contains a to-be executed script?
+
+I thought it was a python package.
+How about moving it from python-modules to the top level and calling it with `buildPythonApplication`?
+We don't need `pythonImportsCheck` here.
