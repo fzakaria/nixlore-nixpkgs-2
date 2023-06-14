@@ -1,30 +1,44 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] ctranslate2: add misuzu as maintainer
-Date: Wed, 14 Jun 2023 16:23:55 +0000
-Message-ID: <237788.patch.c17a04710364@nixpkgs.nixlore.dev>
-In-Reply-To: <237788@nixpkgs.nixlore.dev>
-References: <237788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rtl8188eus-aircrack,rtl8821ce,vmware: no longer broken on 5.4 hardened
+Date: Wed, 14 Jun 2023 16:27:22 +0000
+Message-ID: <237789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788/commits/c17a04710364d124142b76a7df809759441c4cbb
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237789
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ctranslate2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
-index 2491fee0b2b4..3d56fd9b198b 100644
---- a/pkgs/development/libraries/ctranslate2/default.nix
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -62,6 +62,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/OpenNMT/CTranslate2";
-     changelog = "https://github.com/OpenNMT/CTranslate2/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexa ];
-+    maintainers = with maintainers; [ hexa misuzu ];
-   };
- }
+This is a follow up of https://github.com/NixOS/nixpkgs/pull/235027
+
+These modules were marked as broken as kernel 5.4 hardened was itself broken.
+
+This PR should get backported to 23.05.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237789
+base-commit: 0b62a4642d074926e94018aff3d707af5302da6f
