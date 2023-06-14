@@ -1,31 +1,17 @@
-From: =?utf-8?q?Sol=C3=A8ne_Rapenne?= <solene.rapenne@tweag.io>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tmp: enable cleanOnBoot by default
-Date: Wed, 14 Jun 2023 13:02:39 +0000
-Message-ID: <237759.patch.9e0a8b2c2c02@nixpkgs.nixlore.dev>
-In-Reply-To: <237759@nixpkgs.nixlore.dev>
-References: <237759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNimPackage: doCheck by default
+Date: Wed, 14 Jun 2023 13:03:21 +0000
+Message-ID: <237738.r1479391346@nixpkgs.nixlore.dev>
+In-Reply-To: <237738@nixpkgs.nixlore.dev>
+References: <237738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237759/commits/9e0a8b2c2c02ffd63ba5aa4489a4d4172fb952db
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237738#pullrequestreview-1479391346
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/tmp.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-index fd16cd3fba42..bd0313fa61e3 100644
---- a/nixos/modules/system/boot/tmp.nix
-+++ b/nixos/modules/system/boot/tmp.nix
-@@ -16,7 +16,7 @@ in
-     boot.tmp = {
-       cleanOnBoot = mkOption {
-         type = types.bool;
--        default = false;
-+        default = true;
-         description = lib.mdDoc ''
-           Whether to delete all files in {file}`/tmp` during boot.
-         '';
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
