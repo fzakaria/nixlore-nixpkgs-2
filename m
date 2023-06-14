@@ -1,46 +1,38 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.flet: 0.6.2 -> 0.7.4
-Date: Wed, 14 Jun 2023 07:27:55 +0000
-Message-ID: <237696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.flet-core: 0.6.2 -> 0.7.4
+Date: Wed, 14 Jun 2023 07:27:56 +0000
+Message-ID: <237696.patch.73e539e956ea@nixpkgs.nixlore.dev>
+In-Reply-To: <237696@nixpkgs.nixlore.dev>
+References: <237696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237696/commits/73e539e956ea6b5e815c475cd92e57b5f0659bdb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/flet-dev/flet/releases/tag/v0.7.4
-https://github.com/flet-dev/flet/releases/tag/v0.7.3
-https://github.com/flet-dev/flet/releases/tag/v0.7.2
-https://github.com/flet-dev/flet/releases/tag/v0.7.1
-https://github.com/flet-dev/flet/releases/tag/v0.7.0
-
-Also relaxed the `httpx` dependency in preparation for https://github.com/NixOS/nixpkgs/pull/237274/. These dependencies have been updated in the unreleased version, so this can be removed once that is available.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237696
-base-commit: 0b62a4642d074926e94018aff3d707af5302da6f
+ pkgs/development/python-modules/flet-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flet-core/default.nix b/pkgs/development/python-modules/flet-core/default.nix
+index 1ed4f0625a3f..fae29247deab 100644
+--- a/pkgs/development/python-modules/flet-core/default.nix
++++ b/pkgs/development/python-modules/flet-core/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "flet-core";
+-  version = "0.6.2";
++  version = "0.7.4";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     pname = "flet_core";
+     inherit version;
+-    hash = "sha256-WMkm+47xhuYz1HsiPfF7YbOCg7Xlbj9oHI9nVtwAb/w=";
++    hash = "sha256-8WG7odYiGrew4GwD+MUuzQPmDn7V/GmocBproqsbCNw=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
