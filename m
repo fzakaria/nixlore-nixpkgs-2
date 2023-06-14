@@ -1,19 +1,15 @@
-From: "sestrella" <sestrella@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semantic-release: init at 21.0.5
-Date: Wed, 14 Jun 2023 18:04:22 +0000
-Message-ID: <236683.rc1229988980@nixpkgs.nixlore.dev>
-In-Reply-To: <236683.rc1229807332@nixpkgs.nixlore.dev>
-References: <236683@nixpkgs.nixlore.dev> <236683.rc1229807332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-dart: init at 2.1.0
+Date: Wed, 14 Jun 2023 19:23:48 +0000
+Message-ID: <236557.merged.1686770628@nixpkgs.nixlore.dev>
+In-Reply-To: <236557@nixpkgs.nixlore.dev>
+References: <236557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236683#discussion_r1229988980
-X-GitHub-Login: sestrella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236557
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/semantic-release/default.nix b/pkgs/development/tools/semantic-release/default.nix
-> @@ -0,0 +1,35 @@
-> +{ cctools, buildNpmPackage, fetchFromGitHub, lib, python3, stdenv }:
-
-@natsukium thank you, I reformatted this file accordingly
+Merged into master as 6fe245d92cd0b5cb1e3ddb3eced13d8a248e0ba5.
