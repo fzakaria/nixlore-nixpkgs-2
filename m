@@ -1,27 +1,19 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Wed, 14 Jun 2023 18:24:55 +0000
-Message-ID: <237640.rc1230010182@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.rc1229508053@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.rc1229508053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune-focus: init at 2022-11-01
+Date: Wed, 14 Jun 2023 18:28:16 +0000
+Message-ID: <237634.c1591784452@nixpkgs.nixlore.dev>
+In-Reply-To: <237634@nixpkgs.nixlore.dev>
+References: <237634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1230010182
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237634#issuecomment-1591784452
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    meta = with lib; {
-> +        description = "A Django application that provides a custom User model where the username is the email address.";
-> +        homepage = "https://github.com/karthicraghupathi/django_rapyd_modernauth";
-> +        license = licenses.afl20;
-> +        maintainers = [ maintainers.greg ];
-> +    };
-> +
-> +    doCheck = false;
+> the script suffers from the same issue as #232078 , run an update until we fix the issue please.
 
-Because the tests do not get packaged with the PyPI package by upsteam, so they can't be run during our install.
+How would I go about running an update, if the problem is that the update mechanism is broken?
+
+Also #237627 seem to suffer the same problem.
