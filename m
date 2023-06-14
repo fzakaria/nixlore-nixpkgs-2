@@ -1,27 +1,27 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] refmt: init at 1.16.0
-Date: Wed, 14 Jun 2023 20:27:08 +0000
-Message-ID: <236054.rc1230129295@nixpkgs.nixlore.dev>
-In-Reply-To: <236054.rc1229923462@nixpkgs.nixlore.dev>
-References: <236054@nixpkgs.nixlore.dev> <236054.rc1229923462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTest: adds support for lib.extend
+Date: Wed, 14 Jun 2023 20:37:16 +0000
+Message-ID: <235874.rc1230142081@nixpkgs.nixlore.dev>
+In-Reply-To: <235874.rc1229388818@nixpkgs.nixlore.dev>
+References: <235874@nixpkgs.nixlore.dev> <235874.rc1229388818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236054#discussion_r1230129295
-X-GitHub-Login: deemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874#discussion_r1230142081
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/refmt/default.nix b/pkgs/development/tools/refmt/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/nixos/tests/nixos-test-driver/lib-extend.nix b/nixos/tests/nixos-test-driver/lib-extend.nix
+> @@ -0,0 +1,27 @@
 > [...]
+> +    overlays = [
+> +      (new: old: {
+> +        lib = old.lib.extend (self: super: {
+> +          sorry_dave = "sorry dave";
+> +        });
+> +      })
+> +    ];
 > +  };
-> +
-> +  vendorSha256 = "sha256-MiYUDEF9W0VAiOX6uE8doXtGAekIrA1cfA8A2a7xd2I=";
-> +
-> +  meta = with lib; {
-> +    description = "Reformat HCL <-> JSON <-> YAML";
-> +    homepage = "https://github.com/rjeczalik/refmt";
-> +    license = licenses.agpl3;
 
-Done!
+Oh yeah you're right! I completely forgot about `pkgs.extend`! I was focused on my use-case that made use of overlays, but pkgs.extend just works the same here.
