@@ -1,25 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Kernel updates for 2023-06-14
-Date: Wed, 14 Jun 2023 16:38:33 +0000
-Message-ID: <237784.c1591624353@nixpkgs.nixlore.dev>
-In-Reply-To: <237784@nixpkgs.nixlore.dev>
-References: <237784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.biopandas: init at 0.4.1; python310Packages.mmtf-python: init at 1.1.3
+Date: Wed, 14 Jun 2023 16:38:41 +0000
+Message-ID: <237755.c1591624540@nixpkgs.nixlore.dev>
+In-Reply-To: <237755@nixpkgs.nixlore.dev>
+References: <237755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237784#issuecomment-1591624353
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237755#issuecomment-1591624540
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 237755` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-237784-to-release-22.11 origin/release-22.11
-cd .worktree/backport-237784-to-release-22.11
-git checkout -b backport-237784-to-release-22.11
-ancref=$(git merge-base 0b62a4642d074926e94018aff3d707af5302da6f 3bc51b29e6a842a0df1c2ce48b57f36561210929)
-git cherry-pick -x $ancref..3bc51b29e6a842a0df1c2ce48b57f36561210929
-```
+  8 packages built:
+
+- python310Packages.biopandas
+- python310Packages.biopandas.dist
+- python310Packages.mmtf-python
+- python310Packages.mmtf-python.dist
+- python311Packages.biopandas
+- python311Packages.biopandas.dist
+- python311Packages.mmtf-python
+- python311Packages.mmtf-python.dist
