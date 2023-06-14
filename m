@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] linux/hardened/patches/6.1: 6.1.32-hardened1 -> 6.1.33-hardened1
-Date: Wed, 14 Jun 2023 18:48:36 +0000
-Message-ID: <237806.patch.705d94cec376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Manual backport] Kernel updates for 2023-06-14 - 22.11
+Date: Wed, 14 Jun 2023 18:48:42 +0000
+Message-ID: <237806.merged.1686768522@nixpkgs.nixlore.dev>
 In-Reply-To: <237806@nixpkgs.nixlore.dev>
 References: <237806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237806/commits/705d94cec376048595a220b1c2a88cd6080d3e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237806
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bc51b29e6a842a0df1c2ce48b57f36561210929)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index fafa891e9578..48cf3595dbc1 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.1": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.1.32-hardened1.patch",
--            "sha256": "00sg3zmvvnyvc4j82lcj4r7yw5hwvc253w0g2fr1hqqvh4fhinhw",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.32-hardened1/linux-hardened-6.1.32-hardened1.patch"
-+            "name": "linux-hardened-6.1.33-hardened1.patch",
-+            "sha256": "1mfimfs9v6a852vrpckr9v0hlbqy34c3lj5fj50m7m8x25qsin5a",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.33-hardened1/linux-hardened-6.1.33-hardened1.patch"
-         },
--        "sha256": "0v0saai735jzaj3dbpgp6sbdi95n3lmv78pbg1xy9fd2kfhbg23w",
--        "version": "6.1.32"
-+        "sha256": "1kfj7mi3n2lfaw4spz5cbvcl1md038figabyg80fha3kxal6nzdq",
-+        "version": "6.1.33"
-     }
- }
+Merged into release-22.11 as a92e9a39addfc79356db2e4f01aa5af63d3b9663.
