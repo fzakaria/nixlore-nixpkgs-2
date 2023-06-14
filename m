@@ -1,23 +1,18 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt5: fix build with Darwin sandbox enabled
-Date: Wed, 14 Jun 2023 13:34:05 +0000
-Message-ID: <234122.rc1229631375@nixpkgs.nixlore.dev>
-In-Reply-To: <234122.rc1229584906@nixpkgs.nixlore.dev>
-References: <234122@nixpkgs.nixlore.dev> <234122.rc1229584906@nixpkgs.nixlore.dev>
+Subject: Re: Resend missed Nixpkgs Maintainers organization invites
+Date: Wed, 14 Jun 2023 14:19:20 +0000
+Message-ID: <234293.c1591312895@nixpkgs.nixlore.dev>
+In-Reply-To: <234293@nixpkgs.nixlore.dev>
+References: <234293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122#discussion_r1229631375
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234293#issuecomment-1591312895
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qtpass/default.nix b/pkgs/applications/misc/qtpass/default.nix
-> @@ -34,6 +34,9 @@ mkDerivation rec {
->      })
->    ];
->  
-> +  # HACK `propagatedSandboxProfile` does not appear to actually propagate the sandbox profile from `qt5.qtbase`
-> +  sandboxProfile = qtbase.__sandboxProfile;
+To label you need to be in the org, to be in the org you need to post here, not really an alternative other than posting elsewhere too.
 
-I pushed updated commits for qtpass and qtkeychain to use `__propagatedSandboxProfile`.
+If you really want a short term solution an option you have right now is to backport the changes yourself without the label automation but it's a bit more effort.
+Go to release branch -> make new branch -> cherry pick commit you want -> push -> create PR against release branch
