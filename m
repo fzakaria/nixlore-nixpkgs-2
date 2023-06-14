@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/invidious: add automaticRestart option
-Date: Wed, 14 Jun 2023 14:01:41 +0000
-Message-ID: <236025.rc1229673261@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 14:20:03 +0000
+Message-ID: <236025.rc1229701173@nixpkgs.nixlore.dev>
 In-Reply-To: <236025.rc1222063352@nixpkgs.nixlore.dev>
 References: <236025@nixpkgs.nixlore.dev> <236025.rc1222063352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236025#discussion_r1229673261
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236025#discussion_r1229701173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    automaticRestart = {
 
-I'd say let's not have these options, they really feel like an implementation detail that doesn't need to be exposed to users. And yeah users can still customize the underlying options if really needed.
+Ok done.
