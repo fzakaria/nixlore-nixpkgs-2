@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
-Date: Tue, 13 Jun 2023 21:05:58 +0000
-Message-ID: <234801.c1590027026@nixpkgs.nixlore.dev>
-In-Reply-To: <234801@nixpkgs.nixlore.dev>
-References: <234801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.simpleOptions: new function to simplify options declaration
+Date: Wed, 14 Jun 2023 01:06:21 +0000
+Message-ID: <234990.c1590275761@nixpkgs.nixlore.dev>
+In-Reply-To: <234990@nixpkgs.nixlore.dev>
+References: <234990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234801#issuecomment-1590027026
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#issuecomment-1590275761
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check if https://github.com/NixOS/nixpkgs/issues/223127#issuecomment-1590020581 fixes your issue?
+I was thinking, the best use case for this is complex options (mix of attr/list/submodule) instead of simple options, maybe I give the function a bad name :thinking:
