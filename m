@@ -1,57 +1,44 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.sydtest: Unbreak by disabling test suite.
-Date: Wed, 14 Jun 2023 09:21:33 +0000
-Message-ID: <237713.patch.b70e8652a626@nixpkgs.nixlore.dev>
-In-Reply-To: <237713@nixpkgs.nixlore.dev>
-References: <237713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] degrib: init at 2.25
+Date: Wed, 14 Jun 2023 09:22:21 +0000
+Message-ID: <237714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237713/commits/b70e8652a626b894d1002e1dc1fc9529e82cbee5
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237714
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d18e14702ab7..8851a105c31e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5193,7 +5193,6 @@ broken-packages:
-   - sws
-   - syb-extras
-   - syb-with-class-instances-text
--  - sydtest
-   - syfco
-   - sym
-   - symantic
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9e6e13425678..3da6c3daff3e 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1246,4 +1246,7 @@ self: super: builtins.intersectAttrs super {
-   # Disable checks to break dependency loop with SCalendar
-   scalendar = dontCheck super.scalendar;
- 
-+  # Sydtest has a brittle test suite that will only work with the exact
-+  # versions that it ships with.
-+  sydtest = dontCheck super.sydtest;
- }
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ede7c9cdf947..5fdf4925a1ad 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -282431,8 +282431,6 @@ self: {
-        testToolDepends = [ sydtest-discover ];
-        description = "A modern testing framework for Haskell with good defaults and advanced testing features";
-        license = "unknown";
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "sydtest_0_15_0_0" = callPackage
+Adds 23 year old software, [degrib](https://vlab.noaa.gov/web/mdl/degrib-download) to Nixpkgs. In the interest of archival, it would be very nice if this program was in Nixpkgs, due to the fact that tarballs.nixos.org would play a role in mirroring and archiving this software.
+
+The reason the latest (2.26) was not packaged is because it seems not to compile for various reasons in multiple contexts (Ubuntu, etc). Perhaps they forgot to test it.
+
+@boozedog and myself worked on this together.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237714
+base-commit: 39b3edb19d29865da7d09b8590594e4ec2167cd3
