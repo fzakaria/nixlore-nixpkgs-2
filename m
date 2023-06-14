@@ -1,35 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_error:_could_not_dynamically_open_plugin_file_=E2=80=A6_lib?= =?utf-8?q?nix=5Fdoc=5Fplugin.so?=
-Date: Wed, 14 Jun 2023 03:50:45 +0000
-Message-ID: <237637.c1590420224@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 03:57:23 +0000
+Message-ID: <237637.c1590425254@nixpkgs.nixlore.dev>
 In-Reply-To: <237637@nixpkgs.nixlore.dev>
 References: <237637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237637#issuecomment-1590420224
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237637#issuecomment-1590425254
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greetings @tdillenburg 
+I have a hunch as to why this is happening: most likely you're using a newer version of Nix to build your configuration (the default behaviour of nixos-rebuild is to reexec Nix of the version from the new config but probably *not* with the new nix.conf from the config (bug??)) and so that newer version of Nix is being used with the old nix.conf to build the new NixOS config. 
 
-Is my understanding correct 
+It's plausible that you can avoid this by either using --fast with nixos-rebuild to disable such reexec or pass `--plugin-files ""` to Nix to fix it temporarily (although you would have to read the nixos-rebuild sources to figure out how). 
 
-- you had previously `nix.extraOptions = "plugin-files = ${pkgs.nix-doc}/lib/libnix_doc_plugin.so";` in your nixos configuration ?
-- after recent upgrade nix commands eg `nix-env` dont work  because of ABI incompatibility when it tries to load nix-doc?
-
-if that's the case, and we are confident that removing `plugin-files = ${pkgs.nix-doc}/lib/libnix_doc_plugin.so` from nix.conf will solve the issue, then you can just copy the nix.conf over that symlink and edit it manually.
-
-
-```
-cd /etc/nix
-sudo rm nix.conf 
-sudo cp /etc/static/nix/nix.conf .
-ls
-sudo nvim nix.conf   # or editor of your choice, the file is read only so you will need to use `:w!` for neovim
-```
-
-If that fixes nix, the after next nixos-rebuild /etc/nix/nix.conf will be restored to correct symlink
-
-Hopefully this helps
+I believe that this problem is sadly unavoidable without somehow detecting linker errors and bailing on the dynamic library loading, which, maybe that's possible but I doubt it.
