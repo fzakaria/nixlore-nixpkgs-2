@@ -1,15 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1e: fix build with updated Darwin stdenv
-Date: Wed, 14 Jun 2023 20:36:27 +0000
-Message-ID: <234868.merged.1686774987@nixpkgs.nixlore.dev>
-In-Reply-To: <234868@nixpkgs.nixlore.dev>
-References: <234868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-langservers-extracted: repackage with buildNpmPackage
+Date: Wed, 14 Jun 2023 20:46:12 +0000
+Message-ID: <234888.rc1230150486@nixpkgs.nixlore.dev>
+In-Reply-To: <234888.patch.e45eeed3410a@nixpkgs.nixlore.dev>
+References: <234888@nixpkgs.nixlore.dev> <234888.patch.e45eeed3410a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234868
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234888#discussion_r1230150486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50512e605433302fa1261c0c801546e9fca6d643.
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -41,9 +41,9 @@ mapAliases {
+>    "@antora/cli" = pkgs.antora; # Added 2023-05-06
+>    "@githubnext/github-copilot-cli" = pkgs.github-copilot-cli; # Added 2023-05-02
+>    "@google/clasp" = pkgs.google-clasp; # Added 2023-05-07
+> -  "@nestjs/cli" = pkgs.nest-cli; # Added 2023-05-06
+
+I think we sorted that first because it starts with the special character
