@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] terraform-providers.fastly: 5.0.0 -> 5.1.0
-Date: Wed, 14 Jun 2023 03:36:27 +0000
-Message-ID: <237677.patch.55b1be205830@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] terraform-providers.hcloud: 1.39.0 -> 1.40.0
+Date: Wed, 14 Jun 2023 03:36:28 +0000
+Message-ID: <237677.patch.f519f6ea562e@nixpkgs.nixlore.dev>
 In-Reply-To: <237677@nixpkgs.nixlore.dev>
 References: <237677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237677/commits/55b1be2058308e9a55e1d77a4f7e2a084e9f39fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237677/commits/f519f6ea562ee8b373d185aa49b3b5b00df6ecf9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0882632af6e6..782ec0128f57 100644
+index 782ec0128f57..5acaeb44f2e4 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -381,11 +381,11 @@
-     "vendorHash": "sha256-E1gzdES/YVxQq2J47E2zosvud2C/ViBeQ8+RfNHMBAg="
-   },
-   "fastly": {
--    "hash": "sha256-zjeiA09kTc9qE+YGGrmMhken7oh3pX309t6VKE/fKN0=",
-+    "hash": "sha256-ZskfmyYqUFa848uAl+ejBUaYiD0dWdwUyWBw5TKRrHg=",
-     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
-     "owner": "fastly",
-     "repo": "terraform-provider-fastly",
--    "rev": "v5.0.0",
-+    "rev": "v5.1.0",
-     "spdx": "MPL-2.0",
+@@ -484,13 +484,13 @@
      "vendorHash": null
    },
+   "hcloud": {
+-    "hash": "sha256-aqx6oMIqMUgpVMInZPxGFPT9i+pBdU3ufjM6YUSiOss=",
++    "hash": "sha256-PAsXAZMCo4mXLLh2h40xN9SuTnCnScwdjAT2j5HvNrI=",
+     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
+     "owner": "hetznercloud",
+     "repo": "terraform-provider-hcloud",
+-    "rev": "v1.39.0",
++    "rev": "v1.40.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-qa6DUmzL+JB/WTJM+a5VDvBCsrbt8gq/LeqzdAHLm0Q="
++    "vendorHash": "sha256-dORrQ0gmSLOfyPOuFE84h9OkFI9yslRBfYhwnZM3iQc="
+   },
+   "helm": {
+     "hash": "sha256-mGrQ5YKNsv1+Vkan5ohMXnTYofhCQPuTFjemXF/g+tA=",
