@@ -1,48 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.lru-dict: add changelog to meta
-Date: Wed, 14 Jun 2023 08:28:18 +0000
-Message-ID: <237706.patch.aaf31d4c1543@nixpkgs.nixlore.dev>
-In-Reply-To: <237706@nixpkgs.nixlore.dev>
-References: <237706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxdvdrip: 1.76 -> 1.77
+Date: Wed, 14 Jun 2023 08:35:01 +0000
+Message-ID: <237707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237706/commits/aaf31d4c15438ce08700ffc4347ab3ca2c2ddd80
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237707
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- pkgs/development/python-modules/lru-dict/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/lru-dict/default.nix b/pkgs/development/python-modules/lru-dict/default.nix
-index d35c8be20b4d..7ce32f9cdef5 100644
---- a/pkgs/development/python-modules/lru-dict/default.nix
-+++ b/pkgs/development/python-modules/lru-dict/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- let
-@@ -12,6 +13,8 @@ buildPythonPackage {
-   inherit pname version;
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-E8VngvGdaN302NsBcAQRkoWWFlFMcGsSbQ3y7HKhG9c=";
-@@ -28,6 +31,7 @@ buildPythonPackage {
-   meta = with lib; {
-     description = "Fast and memory efficient LRU cache for Python";
-     homepage = "https://github.com/amitdev/lru-dict";
-+    changelog = "https://github.com/amitdev/lru-dict/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-   };
+it runs, but cant actually tests with real dvd
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237707
+base-commit: b80586e5cfa435e451c368aca4f9fbbaa4f2eaa9
