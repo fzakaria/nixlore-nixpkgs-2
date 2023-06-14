@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PANGO - Some fonts don't work on nixos 22.11
-Date: Mon, 12 Jun 2023 06:51:14 +0000
-Message-ID: <229585.c1586690517@nixpkgs.nixlore.dev>
-In-Reply-To: <229585@nixpkgs.nixlore.dev>
-References: <229585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-websocket: init at 4.9.1-compat
+Date: Wed, 14 Jun 2023 13:08:03 +0000
+Message-ID: <229624.merged.1686748083@nixpkgs.nixlore.dev>
+In-Reply-To: <229624@nixpkgs.nixlore.dev>
+References: <229624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229585#issuecomment-1586690517
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229624
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-rebuild` isn't meant to touch `~/.cache/*`.  I suspect it could even be confusing.  Improving keying in fontconfig's cache would most likely be a better way for such cases.
+Merged into master as b5abb77a5864632e839e199cd9f7ca365a92e20d.
