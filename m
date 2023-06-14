@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Wed, 14 Jun 2023 13:33:58 +0000
-Message-ID: <237439.rc1229631211@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 13:37:18 +0000
+Message-ID: <237439.rc1229635960@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1228104849@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1228104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1229631211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1229635960
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # However if https://github.com/NixOS/nix/issues/7676 were implemented in the future, the concatMap-based approach could be much more performant.
 > +  # Alternatively, other Nix builtins to speed up this computation would help too.
 
-`concatMapAttrs` being a `foldl'`, it is very close to the _linear merge_ implementation, so I would not expect it to perform better as implemented. Turning it into an optimized primitive in nix itself may be worth it though.
-
-> I'm unhappy about that name [`concatMapAttrs`]
-
-I am to blame for that, see discussion in
- - https://github.com/NixOS/nixpkgs/pull/201527
-
-I'd be open to discuss it there if you can think of a better name that follows a useful naming convention. It's less than a year old, so I think it's worth renaming _if_ it produces a significant improvement.
+Fwiw Nix, as implemented in `NixOS/nix`, can't make use of the property that the attributes are already in lexicographical order. The internal ordering of attributes is an arbitrary ordering on internalized strings. Nonetheless, I expect a native implementation to be able to beat what we can do in the language.
