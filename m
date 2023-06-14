@@ -1,20 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ugs: init at 2.0.17
-Date: Wed, 14 Jun 2023 07:52:52 +0000
-Message-ID: <237608.r1478748472@nixpkgs.nixlore.dev>
-In-Reply-To: <237608@nixpkgs.nixlore.dev>
-References: <237608@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 07:56:25 +0000
+Message-ID: <237608.rc1229177703@nixpkgs.nixlore.dev>
+In-Reply-To: <237608.rc1229172423@nixpkgs.nixlore.dev>
+References: <237608@nixpkgs.nixlore.dev> <237608.rc1229172423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237608#pullrequestreview-1478748472
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237608#discussion_r1229177703
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Matthew,
+> diff --git a/pkgs/tools/misc/ugs/default.nix b/pkgs/tools/misc/ugs/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    exec = "ugs";
+> +    comment = "A cross-platform G-Code sender for GRBL, Smoothieware, TinyG and G2core.";
+> +    desktopName = "Universal-G-Code-Sender";
+> +    categories = [ "Game" ];
+> +  };
+> +
+> +in
+> +stdenv.mkDerivation rec {
 
-I added non-blocking comments in here, it would be nice to implement them.
-Regardless of your decision, I'll merge this PR in any case at some point.
-
-Cheers!
+Why?
