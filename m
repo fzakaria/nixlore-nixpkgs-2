@@ -1,23 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib`: Working with nested attrsets of packages
-Date: Mon, 12 Jun 2023 00:34:59 +0000
-Message-ID: <202517.rc1225973880@nixpkgs.nixlore.dev>
-In-Reply-To: <202517.rc1224776933@nixpkgs.nixlore.dev>
-References: <202517@nixpkgs.nixlore.dev> <202517.rc1224776933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Wed, 14 Jun 2023 16:43:44 +0000
+Message-ID: <202526.c1591632771@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517#discussion_r1225973880
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1591632771
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -125,6 +125,44 @@ rec {
->    */
->    concatMapAttrs = f: flip pipe [ (mapAttrs f) attrValues (foldl' mergeAttrs { }) ];
-> 
-> +  /*
-> +    `joinAttrsRecursive <joinPath> <upTo>` flattens nested attribute sets by
+For what it’s worth, I wanted to know how fast I can get made a `-march=znver3` to compile clang.
+My benchmark – compiling SuperTuxKart (2 runs) – went from 30 s (clang compiled in default stdenv) to 31 s (clang compiled in stdenv with znver3).
 
-Well, it's quite a stretch, but okay.
+At least in this case, there wasn’t much to gain.
