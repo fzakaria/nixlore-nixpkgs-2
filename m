@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skate: 0.2.1 -> 0.2.2
-Date: Wed, 14 Jun 2023 16:31:17 +0000
-Message-ID: <237790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skate: 0.2.1 -> 0.2.2
+Date: Wed, 14 Jun 2023 16:31:18 +0000
+Message-ID: <237790.patch.5390997c8383@nixpkgs.nixlore.dev>
+In-Reply-To: <237790@nixpkgs.nixlore.dev>
+References: <237790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237790/commits/5390997c8383e0b9205210d528b969ecd063e87b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/charmbracelet/skate/compare/v0.2.1...v0.2.2
 
 Changelog: https://github.com/charmbracelet/skate/releases/tag/v0.2.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237790
-base-commit: 0b62a4642d074926e94018aff3d707af5302da6f
+ pkgs/applications/misc/skate/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/skate/default.nix b/pkgs/applications/misc/skate/default.nix
+index f8ccc2d3eab8..6dc73d74411f 100644
+--- a/pkgs/applications/misc/skate/default.nix
++++ b/pkgs/applications/misc/skate/default.nix
+@@ -2,25 +2,25 @@
+ 
+ buildGoModule rec {
+   pname = "skate";
+-  version = "0.2.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "skate";
+     rev = "v${version}";
+-    sha256 = "sha256-7ieXQM1Z4q4f37YSEcGs7sBAZH+64OCrWp7uBP5VNqI=";
++    hash = "sha256-Kum8IdgvRC75RLafCac0fkNn/VKvWFW48IK5tqLH/ME=";
+   };
+ 
+-  vendorSha256 = "sha256-/Q8T4/KaHglhdxMQg9v5H+mHZpuHFcLRAbh6CzaFJKU=";
+-
+-  doCheck = false;
++  proxyVendor = true;
++  vendorHash = "sha256-xNM4qmpv+wcoiGrQ585N3VoKW6tio0cdHmUHRl2Pvio=";
+ 
+   ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
+ 
+   meta = with lib; {
+     description = "A personal multi-machine syncable key value store";
+     homepage = "https://github.com/charmbracelet/skate";
++    changelog = "https://github.com/charmbracelet/skate/releases/tag/${src.rev}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ penguwin ];
++    maintainers = with maintainers; [ figsoda penguwin ];
+   };
+ }
