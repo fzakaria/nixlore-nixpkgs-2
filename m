@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-polaris: 8.0.0 -> 8.2.1
-Date: Wed, 14 Jun 2023 13:53:19 +0000
-Message-ID: <237659.merged.1686750799@nixpkgs.nixlore.dev>
-In-Reply-To: <237659@nixpkgs.nixlore.dev>
-References: <237659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: init at 0.0.6.1+2023-06-18
+Date: Wed, 14 Jun 2023 13:56:32 +0000
+Message-ID: <237664.c1591262819@nixpkgs.nixlore.dev>
+In-Reply-To: <237664@nixpkgs.nixlore.dev>
+References: <237664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237659
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237664#issuecomment-1591262819
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f186fe991aba2e4f5b7f589eb49286e489988c33.
+@oluceps do you accept being a co-maintainer?
