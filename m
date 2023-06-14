@@ -1,42 +1,42 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_openjdk11:_11.0.18+10_=E2=86=92_11.0.19+7?=
-Date: Wed, 14 Jun 2023 02:27:20 +0000
-Message-ID: <237667.patch.1997c731f1e5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_openjdk17:_17.0.6+10_=E2=86=92_17.0.7+7?=
+Date: Wed, 14 Jun 2023 02:27:21 +0000
+Message-ID: <237667.patch.b8ad87becf89@nixpkgs.nixlore.dev>
 In-Reply-To: <237667@nixpkgs.nixlore.dev>
 References: <237667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237667/commits/1997c731f1e5a0057fa2e9a1c846cc0d572a5919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237667/commits/b8ad87becf89bf83a0f5957b7834073f5319530e
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11.nix | 6 +++---
+ pkgs/development/compilers/openjdk/17.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index af7bfead3982..e9b8961d5e59 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+index 9cb0b811b516..9aa952156d29 100644
+--- a/pkgs/development/compilers/openjdk/17.nix
++++ b/pkgs/development/compilers/openjdk/17.nix
 @@ -11,8 +11,8 @@
  let
-   major = "11";
-   minor = "0";
--  update = "18";
--  build = "10";
-+  update = "19";
-+  build = "7";
+   version = {
+     feature = "17";
+-    interim = ".0.6";
+-    build = "10";
++    interim = ".0.7";
++    build = "7";
+   };
  
    # when building a headless jdk, also bootstrap it with a headless jdk
-   openjdk-bootstrap = openjdk11-bootstrap.override { gtkSupport = !headless; };
-@@ -25,7 +25,7 @@ let
+@@ -26,7 +26,7 @@ let
        owner = "openjdk";
-       repo = "jdk${major}u";
-       rev = "jdk-${version}";
--      sha256 = "sha256-QGOpMIrWwOtIcUY/CLbTRDvcVTG2xioZu46v+n+IIQ4=";
-+      sha256 = "sha256-mp8toB1dWcwOtMqNFd7UwRg8pLJckovqD/LD5p9zUoA=";
+       repo = "jdk${version.feature}u";
+       rev = "jdk-${version.feature}${version.interim}+${version.build}";
+-      sha256 = "sha256-zPpINi++3Ct0PCwlwlfhceh/ploMkclw+MgeI9dULdc=";
++      sha256 = "sha256-S6QOB4Tbi+K1yjvvywTfvwFI2eX8AiqIx5c3zfxcskc=";
      };
  
      nativeBuildInputs = [ pkg-config autoconf unzip ];
