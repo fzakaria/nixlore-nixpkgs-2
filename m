@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpx: 0.23.3 -> 0.24.1
-Date: Wed, 14 Jun 2023 07:51:09 +0000
-Message-ID: <237274.c1590662464@nixpkgs.nixlore.dev>
-In-Reply-To: <237274@nixpkgs.nixlore.dev>
-References: <237274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 380 -> 382
+Date: Wed, 14 Jun 2023 08:20:51 +0000
+Message-ID: <237121.merged.1686730851@nixpkgs.nixlore.dev>
+In-Reply-To: <237121@nixpkgs.nixlore.dev>
+References: <237121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237274#issuecomment-1590662464
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237121
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind adding a commit updating [`pytest-httpx`](https://github.com/Colin-b/pytest_httpx) to v0.22.0? It seems intended to move in lockstep with `httpx`.
+Merged into staging as 15a51db1a925c062610bd05eadc7b55549f23aa1.
