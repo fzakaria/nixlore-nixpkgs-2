@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
-Date: Wed, 14 Jun 2023 09:04:12 +0000
-Message-ID: <234651.r1478894308@nixpkgs.nixlore.dev>
-In-Reply-To: <234651@nixpkgs.nixlore.dev>
-References: <234651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Wed, 14 Jun 2023 09:07:04 +0000
+Message-ID: <234615.rc1229273167@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1227414568@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1227414568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#pullrequestreview-1478894308
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1229273167
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this. I am very happy to see support for `finalAttrs` in `buildPython*`. Regarding the discussion on "how to get there", I can't say much; I've been out of that for too long now I'd argue. As long as there is no degradation in the interface (and there does not seem to be) I'd say it is fine from my point of view.
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -1,55 +1,174 @@
+> [...]
+> +                description = lib.mdDoc ''
+> +                  List of data sources for the profile. An element can be an attrset,
+> +                  or the path of an already compiled database. Each element is converted
+> +                  to a file-db.
+> +
+> +                  A key is searched from up to down and the first result takes the
+> +                  priorit. If a lock for a particular key is installed then the
+> +                  last locked key takes the priorit. This can be used to enforce
+
+I'm not sure what you mean. What's your suggestion?
