@@ -1,42 +1,52 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insync: fix launching issue on wayland
-Date: Wed, 14 Jun 2023 10:23:31 +0000
-Message-ID: <237722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insync: fix launching issue on wayland
+Date: Wed, 14 Jun 2023 10:23:32 +0000
+Message-ID: <237722.patch.8ecdb2048d18@nixpkgs.nixlore.dev>
+In-Reply-To: <237722@nixpkgs.nixlore.dev>
+References: <237722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237722/commits/8ecdb2048d182b3bca8ec07e11ddf5339ba58c1e
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Per report from https://github.com/NixOS/nixpkgs/issues/236365#issuecomment-1581241418, after investigation, it is possible to reproduce that insync cannot start when wayland is enabled.
-
-This patch fixes it, by setting XDG_ROOT_DIR correctly in the binary wrapper of insync.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237722
-base-commit: 6d1d80a232a355a65dc4d3bfea1f108e8dac1340
+ pkgs/applications/networking/insync/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
+index 968770ecd0be..282d45513ced 100644
+--- a/pkgs/applications/networking/insync/default.nix
++++ b/pkgs/applications/networking/insync/default.nix
+@@ -10,6 +10,7 @@
+ , libdrm
+ , libGL
+ , wayland
++, xkeyboard_config
+ , libthai
+ }:
+ 
+@@ -88,18 +89,16 @@ let
+     # for including insync's xdg data dirs
+     extraOutputsToInstall = [ "share" ];
+ 
+-    targetPkgs = pkgs: [
++    targetPkgs = pkgs: with pkgs; [
+       insync-pkg
+-    ];
+-
+-    multiPkgs = pkgs: with pkgs; [
+-      # apparently only package needed for the FHS :)
+       libudev0-shim
+     ];
+ 
+     runScript = writeShellScript "insync-wrapper.sh" ''
+     # QT_STYLE_OVERRIDE was used to suppress a QT warning, it should have no actual effect for this binary.
+     export QT_STYLE_OVERRIDE=Fusion
++    # xkb configuration needed: https://github.com/NixOS/nixpkgs/issues/236365
++    export XKB_CONFIG_ROOT=${xkeyboard_config}/share/X11/xkb/
+     exec "${insync-pkg.outPath}/lib/insync/insync" "$@"
+     '';
+ 
