@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-securitycenter: 1.21.0 -> 1.22.0
-Date: Wed, 14 Jun 2023 21:34:25 +0000
-Message-ID: <237830.patch.e1e5733d93d4@nixpkgs.nixlore.dev>
-In-Reply-To: <237830@nixpkgs.nixlore.dev>
-References: <237830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.6.21 -> 3.6.22
+Date: Wed, 14 Jun 2023 21:35:30 +0000
+Message-ID: <237785.c1592021012@nixpkgs.nixlore.dev>
+In-Reply-To: <237785@nixpkgs.nixlore.dev>
+References: <237785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237830/commits/e1e5733d93d4c859237cbfb035b863d8d7364a01
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237785#issuecomment-1592021012
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-securitycenter/blob/v1.22.0/CHANGELOG.md
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 237785` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 4118f7040b5f..067699219167 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.21.0";
-+  version = "1.22.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zk5yZYevzpWmTOAAJgdNx9lnoTxjaq5XFJ+2hDQOBuc=";
-+    hash = "sha256-lRFWozkurWzP3v80VkvH9XrFobrqFsQ9J3jtUeKl1AE=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- lua-language-server
