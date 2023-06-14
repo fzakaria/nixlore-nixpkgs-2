@@ -1,12 +1,12 @@
 From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] obs-tuna: init at 1.9.6
-Date: Wed, 14 Jun 2023 20:07:18 +0000
-Message-ID: <237813.rc1230107904@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 20:07:43 +0000
+Message-ID: <237813.rc1230108216@nixpkgs.nixlore.dev>
 In-Reply-To: <237813.patch.35881fdd9de7@nixpkgs.nixlore.dev>
 References: <237813@nixpkgs.nixlore.dev> <237813.patch.35881fdd9de7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237813#discussion_r1230107904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237813#discussion_r1230108216
 X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/obs-studio/plugins/obs-tuna/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-tuna/default.nix
 > @@ -0,0 +1,36 @@
 > +{ lib, stdenv, fetchFromGitHub, obs-studio, cmake, zlib, curl, taglib, dbus
+> +, pkgconfig, qtbase, wrapQtAppsHook }:
 
 ```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
-, obs-studio
-, cmake
-, zlib
-, curl
-, taglib
-, dbus
-, pkg-config
-, qtbase
-, wrapQtAppsHook
-}:
 ```
