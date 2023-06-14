@@ -1,33 +1,20 @@
-From: "Jairo Llopis" <973709+yajo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pkgutil-resolve-name: disable unexisting checks
-Date: Wed, 14 Jun 2023 11:00:04 +0000
-Message-ID: <237729.patch.acf257276d95@nixpkgs.nixlore.dev>
-In-Reply-To: <237729@nixpkgs.nixlore.dev>
-References: <237729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] buildNimPackage: refactor to use overlay-style overrideAttrs
+Date: Wed, 14 Jun 2023 11:14:30 +0000
+Message-ID: <237730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237729/commits/acf257276d958a1507513f48bbd0c7c2a9e7b1ae
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237730
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../python-modules/pkgutil-resolve-name/default.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #237727.
 
-diff --git a/pkgs/development/python-modules/pkgutil-resolve-name/default.nix b/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-index 79c5c209d07b..d70cfd1c4345 100644
---- a/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-+++ b/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-@@ -17,6 +17,9 @@ buildPythonPackage rec {
-     hash = "sha256-NX1snmp1VlPP14iTgXwIU682XdUeyX89NYqBk3O70XQ=";
-   };
- 
-+  # has no tests
-+  doCheck = false;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237730
+base-commit: ddf4688dc7aeb14e8a3c549cb6aa6337f187a884
