@@ -1,19 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauri-mobile: unstable-2023-04-25 -> unstable-2023-06-06
-Date: Wed, 14 Jun 2023 01:49:49 +0000
-Message-ID: <231887.c1590317030@nixpkgs.nixlore.dev>
-In-Reply-To: <231887@nixpkgs.nixlore.dev>
-References: <231887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
+Date: Wed, 14 Jun 2023 06:24:49 +0000
+Message-ID: <231951.rc1229073040@nixpkgs.nixlore.dev>
+In-Reply-To: <231951@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231887#issuecomment-1590317030
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1229073040
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 231887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/system/lanzaboote/stub.nix b/pkgs/tools/system/lanzaboote/stub.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # Necessary because otherwise we will get (useless) hardening options in front of
+> +  # -flavor link which will break the whole command-line processing for the ld.lld linker.
+> +  hardeningDisable = [ "all" ];
+> +
+> +  meta = with lib; {
+> +    description = "Lanzaboote UEFI stub for SecureBoot enablement on NixOS systems";
+> +    homepage = "https://github.com/nix-community/lanzaboote";
+> +    license = licenses.mit;
 
-  1 package built:
-
-- tauri-mobile
+```suggestion
+    license = licenses.gpl3Only;
+```
