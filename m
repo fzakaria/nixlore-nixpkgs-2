@@ -1,29 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
-Date: Tue, 13 Jun 2023 22:34:39 +0000
-Message-ID: <235466.rc1228768127@nixpkgs.nixlore.dev>
-In-Reply-To: <235466.rc1228714021@nixpkgs.nixlore.dev>
-References: <235466@nixpkgs.nixlore.dev> <235466.rc1228714021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] build-support/gradle: init
+Date: Wed, 14 Jun 2023 05:08:16 +0000
+Message-ID: <235058.c1590477824@nixpkgs.nixlore.dev>
+In-Reply-To: <235058@nixpkgs.nixlore.dev>
+References: <235058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#discussion_r1228768127
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235058#issuecomment-1590477824
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/semgrep/semgrep-core.nix b/pkgs/tools/security/semgrep/semgrep-core.nix
-> @@ -1,21 +1,48 @@
-> [...]
-> +    unzip
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    runHook preUnpack
-> +    unzip $src
-> +    runHook postUnpack
-> +  '';
+> It was already decided against committing cargo lockfiles for each package requiring those because of concerns re size of the download tarball.
 
-Not sure. I thought it got upset because the extension is .whl
-
-I can try again without
+Can you link me to the discussion? From what I see it's demonstrably false (see [this](https://github.com/NixOS/nixpkgs/blob/d7ac3423d321b8b145ccdd1aed9dfdb280f5e391/pkgs/applications/misc/onagre/Cargo.lock) for example)
