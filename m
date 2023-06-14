@@ -1,31 +1,26 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] odin: 0.13.0 -> dev-2023-05
-Date: Tue, 13 Jun 2023 10:25:42 +0000
-Message-ID: <202665.rc1227895743@nixpkgs.nixlore.dev>
-In-Reply-To: <202665.rc1227813569@nixpkgs.nixlore.dev>
-References: <202665@nixpkgs.nixlore.dev> <202665.rc1227813569@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 17:48:32 +0000
+Message-ID: <202665.rc1229972422@nixpkgs.nixlore.dev>
+In-Reply-To: <202665.rc1227813189@nixpkgs.nixlore.dev>
+References: <202665@nixpkgs.nixlore.dev> <202665.rc1227813189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202665#discussion_r1227895743
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202665#discussion_r1229972422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25604,7 +25604,9 @@ with pkgs;
->  
->    octomap = callPackage ../development/libraries/octomap { };
->  
-> -  odin = callPackage ../development/compilers/odin { };
-> +  odin = callPackage ../development/compilers/odin {
-> +    MacOSX-SDK = if darwin.apple_sdk ? sdk then darwin.apple_sdk.sdk else darwin.apple_sdk.MacOSX-SDK;
+> diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
+> @@ -38,6 +45,7 @@ in stdenv.mkDerivation rec {
+>      mkdir -p $out/bin
+>      cp odin $out/bin/odin
+>      cp -r core $out/bin/core
+> +    cp -r vendor $out/bin/vendor
 
-In my testing it seemed that Odin requires the `sysroot` flag pointing at the apple sdk to compile correctly on macos. Currently there are two `apple_sdk` definitions in nixpkgs:
+> As they are folders I do not believe they can cause name collisions, correct?
 
--   https://github.com/NixOS/nixpkgs/blob/3fc89747ed3abb658cef013c3345b22f4ed99b2e/pkgs/os-specific/darwin/apple-sdk/default.nix#L5
-    here it is called `sdk`
-- https://github.com/NixOS/nixpkgs/blob/3fc89747ed3abb658cef013c3345b22f4ed99b2e/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix#L23
-    here it is called `MacOSX-SDK`
+If you have a binary named vendor or core it should complain.
 
-hence why I needed to check if `sdk` exists, otherwise use `MacOSX-SDK`
+Can we move the binary somewhere else like share? Then we can have the directories next to it. Also bin should not contain directories.
