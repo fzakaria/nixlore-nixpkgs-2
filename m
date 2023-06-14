@@ -1,36 +1,32 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "clefru" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qemu-guest: Ensure virtiofs is available in initrd
-Date: Wed, 14 Jun 2023 08:06:17 +0000
-Message-ID: <237701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu-guest: Ensure virtiofs is available in initrd
+Date: Wed, 14 Jun 2023 08:06:18 +0000
+Message-ID: <237701.patch.90c74a785ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <237701@nixpkgs.nixlore.dev>
+References: <237701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237701/commits/90c74a785ea7f5befe0157a1d15cf2584a028559
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Making virtiofs available early allows for "root on virtiofs" configurations.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable: `cd nixos/tests && nix-build systemd.nix && nix-build systemd-initrd-modprobe.nix`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237701
-base-commit: fe2991bd8812138c7330497930bfac60aafc901b
+ nixos/modules/profiles/qemu-guest.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/qemu-guest.nix b/nixos/modules/profiles/qemu-guest.nix
+index 8b3df97ae0db..e2279ef26782 100644
+--- a/nixos/modules/profiles/qemu-guest.nix
++++ b/nixos/modules/profiles/qemu-guest.nix
+@@ -4,7 +4,7 @@
+ { config, lib, ... }:
+ 
+ {
+-  boot.initrd.availableKernelModules = [ "virtio_net" "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_scsi" "9p" "9pnet_virtio" ];
++  boot.initrd.availableKernelModules = [ "virtio_net" "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_scsi" "9p" "9pnet_virtio" "virtiofs" ];
+   boot.initrd.kernelModules = [ "virtio_balloon" "virtio_console" "virtio_rng" ];
+ 
+   boot.initrd.postDeviceCommands = lib.mkIf (!config.boot.initrd.systemd.enable)
