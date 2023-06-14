@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 4.9.0 -> 4.17.2
-Date: Wed, 14 Jun 2023 13:02:57 +0000
-Message-ID: <237600.merged.1686747777@nixpkgs.nixlore.dev>
-In-Reply-To: <237600@nixpkgs.nixlore.dev>
-References: <237600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
+Date: Wed, 14 Jun 2023 13:07:44 +0000
+Message-ID: <237557.rc1229592612@nixpkgs.nixlore.dev>
+In-Reply-To: <237557.rc1228791568@nixpkgs.nixlore.dev>
+References: <237557@nixpkgs.nixlore.dev> <237557.rc1228791568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1229592612
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 285e7a7bb755e759b1983412f06094846643e8cb.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1146,14 +1141,11 @@ let
+> [...]
+> -    use = id;
+> -    markdown = true;
+> -  };
+> +  /* Transitional version of mkAliasOptionModule that uses MD docs.
+> +
+> +     This function is no longer necessary and merely an alias of `mkAliasOptionModule`.
+> +  */
+> +  mkAliasOptionModuleMD = mkAliasOptionModule;
+
+we can't add loud deprecation warnings to any of these public apis before all supported nixos versions agree on what the documentation language *is*, otherwise we'll risk breaking out-of-tree modules, backports (official in nixpkgs and unofficial by users), and who knows what else. this applies to all functions that are now aliases or no-ops.
+
+refactorings in nixpkgs modules are less critical, but we're not going to do any. out-of-tree modules wouldn't be affected by this, but backports would be, and we're frankly sick of refactoring docs. if you want to see this done you're totally free to open a follow-up pr once this is done, but we won't be doing it.
