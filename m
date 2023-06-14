@@ -1,27 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
-Date: Wed, 14 Jun 2023 08:22:43 +0000
-Message-ID: <235466.rc1229211996@nixpkgs.nixlore.dev>
-In-Reply-To: <235466.rc1228381892@nixpkgs.nixlore.dev>
-References: <235466@nixpkgs.nixlore.dev> <235466.rc1228381892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Cinnamon 5.8
+Date: Wed, 14 Jun 2023 08:22:52 +0000
+Message-ID: <235371.c1590712147@nixpkgs.nixlore.dev>
+In-Reply-To: <235371@nixpkgs.nixlore.dev>
+References: <235371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#discussion_r1229211996
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235371#issuecomment-1590712147
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/semgrep/update.sh b/pkgs/tools/security/semgrep/update.sh
-> @@ -50,43 +50,54 @@ fetchgithub() {
-> [...]
-> +  pname = \"semgrep\";
-> +  version = \"$VERSION\";
-> +  format = \"wheel\";
-> +  dist = python;
-> +  python = \"cp37.cp38.cp39.py37.py38.py39\";
-> +  platform = \"$PLATFORM\";
-> +}
-> +"
+(Last call?) If you wish to review please do, I think I will merge this very soon.
 
-you're right. added
+It is probably worth to mention Mint-Y (mint-themes 2.1.2) changed how they themed notifications, so instead of the change announced in https://blog.linuxmint.com/?p=4513, notifications looks like this instead (accent color only appeared on top border):
+
+https://github.com/NixOS/nixpkgs/assets/20080233/16f89446-5f30-43bd-b108-c85c239b55fd
