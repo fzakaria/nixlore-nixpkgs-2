@@ -1,63 +1,40 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensearch: 2.7.0 -> 2.8.0
-Date: Wed, 14 Jun 2023 08:21:23 +0000
-Message-ID: <237705.patch.1b31f969c2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <237705@nixpkgs.nixlore.dev>
-References: <237705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.lru-dict: 1.1.8 -> 1.2.0
+Date: Wed, 14 Jun 2023 08:28:16 +0000
+Message-ID: <237706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237705/commits/1b31f969c2ada5c2b84e4696478f9026a235e6c0
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/opensearch/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: https://github.com/amitdev/lru-dict/releases/tag/v1.2.0
 
-diff --git a/pkgs/servers/search/opensearch/default.nix b/pkgs/servers/search/opensearch/default.nix
-index 609b71cffdf3..8e4514eb0bc2 100644
---- a/pkgs/servers/search/opensearch/default.nix
-+++ b/pkgs/servers/search/opensearch/default.nix
-@@ -4,7 +4,6 @@
- , fetchurl
- , makeWrapper
- , jre_headless
--, util-linux
- , gnugrep
- , coreutils
- , autoPatchelfHook
-@@ -14,15 +13,15 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "opensearch";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchurl {
-     url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${version}/opensearch-${version}-linux-x64.tar.gz";
--    hash = "sha256-qghqFcwfGDtKVyJW3Hb9Ad8UPh2dfhzxwyCZOp7mGmM=";
-+    hash = "sha256-64vWis+YQfjOw8eaYi1nggq/Q2ErqqcEuISXPGROypc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jre_headless util-linux ];
-+  buildInputs = [ jre_headless ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -34,11 +33,12 @@ stdenvNoCC.mkDerivation rec {
-       --replace 'bin/opensearch-keystore' "$out/bin/opensearch-keystore"
- 
-     wrapProgram $out/bin/opensearch \
--      --prefix PATH : "${lib.makeBinPath [ util-linux gnugrep coreutils ]}" \
-+      --prefix PATH : "${lib.makeBinPath [ gnugrep coreutils ]}" \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$out/plugins/opensearch-knn/lib/" \
-       --set JAVA_HOME "${jre_headless}"
- 
-     wrapProgram $out/bin/opensearch-plugin --set JAVA_HOME "${jre_headless}"
-+    wrapProgram $out/bin/opensearch-cli --set JAVA_HOME "${jre_headless}"
- 
-     runHook postInstall
-   '';
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237706
+base-commit: e48a8bee4397343acdc029261926ccde3193e745
