@@ -1,39 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] rustdesk: fix build
-Date: Wed, 14 Jun 2023 23:33:50 +0000
-Message-ID: <237849.patch.1337bb6fe7c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] moon: fix build
+Date: Wed, 14 Jun 2023 23:33:51 +0000
+Message-ID: <237849.patch.00000000d2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <237849@nixpkgs.nixlore.dev>
 References: <237849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/1337bb6fe7c5b6b0e4324116aa9d0b062314b469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/00000000d2d3df2ace785c24881aae5c48d41ae6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/remote/rustdesk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../development/tools/build-managers/moon/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-index 1f2972ee3127..8f77704fb210 100644
---- a/pkgs/applications/networking/remote/rustdesk/default.nix
-+++ b/pkgs/applications/networking/remote/rustdesk/default.nix
-@@ -11,6 +11,7 @@
- , clang
- , gtk3
- , xdotool
-+, libsodium
- , libxcb
- , libXfixes
- , alsa-lib
-@@ -96,7 +97,7 @@ rustPlatform.buildRustPackage rec {
-     '';
+diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
+index 16e4f5c274a5..fcc28850739d 100644
+--- a/pkgs/development/tools/build-managers/moon/default.nix
++++ b/pkgs/development/tools/build-managers/moon/default.nix
+@@ -5,6 +5,7 @@
+ , stdenv
+ , openssl
+ , pkg-config
++, zstd
+ }:
  
-   nativeBuildInputs = [ pkg-config cmake makeWrapper copyDesktopItems yasm nasm clang wrapGAppsHook rustPlatform.bindgenHook ];
--  buildInputs = [ alsa-lib pulseaudio libXfixes libxcb xdotool gtk3 libvpx libopus libXtst libyuv ];
-+  buildInputs = [ alsa-lib pulseaudio libsodium libXfixes libxcb xdotool gtk3 libvpx libopus libXtst libyuv ];
+ rustPlatform.buildRustPackage rec {
+@@ -24,10 +25,12 @@ rustPlatform.buildRustPackage rec {
+     RUSTFLAGS = "-C strip=symbols";
+   };
  
-   # Checks require an active X display.
-   doCheck = false;
+-  buildInputs = [ openssl ] ++
+-    lib.optionals stdenv.isDarwin [
+-      darwin.apple_sdk.frameworks.Security
+-      darwin.apple_sdk.frameworks.SystemConfiguration
++  buildInputs = [
++    openssl
++    zstd
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+   nativeBuildInputs = [ pkg-config ];
+ 
