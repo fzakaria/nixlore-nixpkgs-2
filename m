@@ -1,42 +1,39 @@
-From: "Gobidev" <Gobidev@users.noreply.github.com>
+From: "Adrian Groh" <adrian.groh@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pfetch-rs: init at 2.7.0
-Date: Wed, 14 Jun 2023 20:14:15 +0000
-Message-ID: <237819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gobidev
+Date: Wed, 14 Jun 2023 20:14:16 +0000
+Message-ID: <237819.patch.46e39be44e92@nixpkgs.nixlore.dev>
+In-Reply-To: <237819@nixpkgs.nixlore.dev>
+References: <237819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819/commits/46e39be44e92159f191433057a508ab63bdf3b5a
 X-GitHub-Login: Gobidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a new package for pfetch-rs, a rewrite of the pfetch system information tool in Rust.
-
-It also adds myself as a maintainer of this package.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit adds myself as a maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237819
-base-commit: 7062e5519bdeae9f3535787f5f8a225ccc231b11
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 76a8fcfcb18d..506c2c4d63d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5916,6 +5916,15 @@
+     githubId = 25820499;
+     name = "Roman Kretschmer";
+   };
++  gobidev = {
++    email = "adrian.groh@t-online.de";
++    github = "Gobidev";
++    githubId = 50576978;
++    name = "Adrian Groh";
++    keys = [{
++      fingerprint = "62BD BF30 83E9 7076 9665 B60B 3AA3 153E 98B0 D771";
++    }];
++  };
+   goertzenator = {
+     email = "daniel.goertzen@gmail.com";
+     github = "goertzenator";
