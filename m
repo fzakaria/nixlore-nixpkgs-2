@@ -1,15 +1,27 @@
-From: "JoshVanL" <JoshVanL@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dapr-cli: 1.10.0 -> 1.11.0
-Date: Wed, 14 Jun 2023 12:47:05 +0000
-Message-ID: <237643.c1591125710@nixpkgs.nixlore.dev>
-In-Reply-To: <237643@nixpkgs.nixlore.dev>
-References: <237643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkminer: init at 2.8
+Date: Wed, 14 Jun 2023 12:47:19 +0000
+Message-ID: <237680.rc1229561285@nixpkgs.nixlore.dev>
+In-Reply-To: <237680.patch.64ac9d57b4a3@nixpkgs.nixlore.dev>
+References: <237680@nixpkgs.nixlore.dev> <237680.patch.64ac9d57b4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237643#issuecomment-1591125710
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237680#discussion_r1229561285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested. LGTM.
+> diff --git a/pkgs/tools/security/networkminer/default.nix b/pkgs/tools/security/networkminer/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    msbuild /p:Configuration=Release NetworkMiner.sln
+> +
+> +    runHook postBuild
+> +  '';
+
+We can't use the standard options for this?
