@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unxip: init at 2.1
-Date: Wed, 14 Jun 2023 13:59:34 +0000
-Message-ID: <230390.rc1229670148@nixpkgs.nixlore.dev>
-In-Reply-To: <230390.patch.2b7e4c0a0d1f@nixpkgs.nixlore.dev>
-References: <230390@nixpkgs.nixlore.dev> <230390.patch.2b7e4c0a0d1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
+Date: Wed, 14 Jun 2023 18:35:43 +0000
+Message-ID: <230270.c1591793051@nixpkgs.nixlore.dev>
+In-Reply-To: <230270@nixpkgs.nixlore.dev>
+References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230390#discussion_r1229670148
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1591793051
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
-> @@ -246,6 +248,14 @@ in rec {
-> [...]
->          '';
->        });
-> +
-> +      Compression = lib.overrideDerivation super.Compression (drv: {
-> +        installPhase = drv.installPhase + ''
-> +          # Our libSystem derivation contains headers for this, but no tbds.
-> +          # To prevent a larger rebuild, package it here for now.
-> +          cp ${MacOSX-SDK}/usr/lib/libcompression.tbd $out/lib/
-
-We are having a large rebuild now anyway so could we drop this?
+Could be nice to add lwt_eio too: https://github.com/ocaml-multicore/lwt_eio
