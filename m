@@ -1,49 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] garage: fix build, little cleanup
-Date: Wed, 14 Jun 2023 23:33:52 +0000
-Message-ID: <237849.patch.52ef77a9688b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] xh: fix build
+Date: Wed, 14 Jun 2023 23:33:53 +0000
+Message-ID: <237849.patch.78c5de1c7baf@nixpkgs.nixlore.dev>
 In-Reply-To: <237849@nixpkgs.nixlore.dev>
 References: <237849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/52ef77a9688b01a45e0598933d070ab85e4c7247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237849/commits/78c5de1c7bafece6025bd1aead8e8ee981f0feed
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/garage/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/xh/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index c783e2275d3a..b98b4a71144c 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, rustPlatform, fetchFromGitea, openssl, pkg-config, protobuf
--, cacert, testers, Security, garage, nixosTests }:
-+{ lib, stdenv, rustPlatform, fetchFromGitea, libsodium, openssl, pkg-config, protobuf, zstd
-+, cacert, Security, garage, nixosTests }:
- let
-   generic = { version, sha256, cargoSha256, eol ? false, broken ? false }: rustPlatform.buildRustPackage {
-     pname = "garage";
-@@ -18,7 +18,9 @@ let
-     nativeBuildInputs = [ protobuf pkg-config ];
+diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
+index e2ca793384ab..fea4bdcd65e4 100644
+--- a/pkgs/tools/networking/xh/default.nix
++++ b/pkgs/tools/networking/xh/default.nix
+@@ -7,6 +7,7 @@
+ , stdenv
+ , Security
+ , openssl
++, oniguruma
+ }:
  
-     buildInputs = [
-+      libsodium
-       openssl
-+      zstd
-     ] ++ lib.optional stdenv.isDarwin Security;
+ rustPlatform.buildRustPackage rec {
+@@ -26,7 +27,9 @@ rustPlatform.buildRustPackage rec {
  
-     checkInputs = [
-@@ -62,7 +64,7 @@ let
-       homepage = "https://garagehq.deuxfleurs.fr";
-       license = lib.licenses.agpl3Only;
-       maintainers = with lib.maintainers; [ nickcao _0x4A6F teutat3s raitobezarius ];
--      knownVulnerabilities = (lib.optional eol "Garage version ${version} is EOL");
-+      knownVulnerabilities = lib.optional eol "Garage version ${version} is EOL";
-       inherit broken;
-     };
-   };
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+-  buildInputs = lib.optionals withNativeTls
++  buildInputs = [
++    oniguruma
++  ] ++ lib.optionals withNativeTls
+     (if stdenv.isDarwin then [ Security ] else [ openssl ]);
+ 
+   postInstall = ''
