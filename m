@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] switch-to-configuration.pl: fix inverted dry-activate logic for swap
-Date: Wed, 14 Jun 2023 12:46:35 +0000
-Message-ID: <237750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] switch-to-configuration.pl: fix inverted dry-activate logic for swap
+Date: Wed, 14 Jun 2023 12:46:36 +0000
+Message-ID: <237750.patch.2b5a2668d1c8@nixpkgs.nixlore.dev>
+In-Reply-To: <237750@nixpkgs.nixlore.dev>
+References: <237750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237750/commits/2b5a2668d1c8755ba1bb66509e1a7f2959667d8f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #237720.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit a97fe8990df0809a75c9f37c5de268dc176e292d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237750
-base-commit: 5f9a74bcbb34838752febf461a1ae66a7ca1432a
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index de6e43dd30d8..a77a6ed52ebb 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -655,7 +655,7 @@ foreach my $device (keys(%{$cur_swaps})) {
+         # "systemctl stop" here because systemd has lots of alias
+         # units that prevent a stop from actually calling
+         # "swapoff".
+-        if ($action ne "dry-activate") {
++        if ($action eq "dry-activate") {
+             print STDERR "would stop swap device: $device\n";
+         } else {
+             print STDERR "stopping swap device: $device\n";
