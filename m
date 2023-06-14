@@ -1,101 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.biopandas: init at 0.4.1
-Date: Wed, 14 Jun 2023 12:58:24 +0000
-Message-ID: <237755.patch.be04cbebe130@nixpkgs.nixlore.dev>
-In-Reply-To: <237755@nixpkgs.nixlore.dev>
-References: <237755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs: update `emacs2nix` and elpa-devel packages
+Date: Wed, 14 Jun 2023 13:02:07 +0000
+Message-ID: <237756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237755/commits/be04cbebe13032e527737f3f6d978a70cc67b3b9
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237756
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/biopandas/default.nix      | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/biopandas/default.nix
+-------
 
-diff --git a/pkgs/development/python-modules/biopandas/default.nix b/pkgs/development/python-modules/biopandas/default.nix
-new file mode 100644
-index 000000000000..d33a9faf4403
---- /dev/null
-+++ b/pkgs/development/python-modules/biopandas/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, looseversion
-+, mmtf-python
-+, nose
-+, numpy
-+, pandas
-+, pythonRelaxDepsHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "biopandas";
-+  version = "0.4.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "BioPandas";
-+    repo = "biopandas";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-PRdemBo+bB2xJWmF2NylFTfNwEEo67i6XSaeDAFmQ/c=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "looseversion"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    pandas
-+    mmtf-python
-+    looseversion
-+  ];
-+
-+  nativeCheckInputs = [
-+    nose
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    nosetests
-+
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [
-+    "biopandas"
-+  ];
-+
-+  meta = {
-+    description = "Working with molecular structures in pandas DataFrames";
-+    homepage = "https://github.com/BioPandas/biopandas";
-+    changelog = "https://github.com/BioPandas/biopandas/releases/tag/${src.rev}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1987c5660ad8..2362edd2c54a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1316,6 +1316,8 @@ self: super: with self; {
- 
-   binwalk-full = self.binwalk.override { visualizationSupport = true; };
- 
-+  biopandas = callPackage ../development/python-modules/biopandas { };
-+
-   biopython = callPackage ../development/python-modules/biopython { };
- 
-   biplist = callPackage ../development/python-modules/biplist { };
+###### Description of changes
+
+This PR updates `emacs2nix` to a revision that is capable of handling versions that have non-numeric characters. Now packages like `org` are available from `elpa-devel`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237756
+base-commit: afa8ae289ad65139d930ec92d6ec2edef06c4789
