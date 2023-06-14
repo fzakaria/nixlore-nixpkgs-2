@@ -1,17 +1,38 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: update `emacs2nix` and elpa-devel packages
-Date: Wed, 14 Jun 2023 18:22:18 +0000
-Message-ID: <237756.c1591775039@nixpkgs.nixlore.dev>
-In-Reply-To: <237756@nixpkgs.nixlore.dev>
-References: <237756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] age-plugin-tpm: init at unstable-2023-05-02
+Date: Wed, 14 Jun 2023 18:22:53 +0000
+Message-ID: <237801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237756#issuecomment-1591775039
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237801
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I have tried running `update-elpa-devel` with the old version of `emacs2nix` on Nixpkgs `master`, and I still observe the duplication, but only when I don't delete `elpa-devel-generated.nix` beforehand...wtf?
+###### Description of changes
 
-I guess it should be safe to merge this PR since the update-overlay script deletes the previous `elpa-devel-generated.nix`.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237801
+base-commit: 7873a6b2493d30a73ccda556793e07f8b9f568d9
