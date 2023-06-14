@@ -1,80 +1,38 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-tpm: init at unstable-2023-05-02
-Date: Wed, 14 Jun 2023 18:22:54 +0000
-Message-ID: <237801.patch.c6dfb26702fa@nixpkgs.nixlore.dev>
-In-Reply-To: <237801@nixpkgs.nixlore.dev>
-References: <237801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/ceph: add options to configure package used by each component
+Date: Wed, 14 Jun 2023 18:33:06 +0000
+Message-ID: <237802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237801/commits/c6dfb26702fa23aaa1c289af3cf5b61ff0915c73
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/security/age-plugin-tpm/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/security/age-plugin-tpm/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/age-plugin-tpm/default.nix b/pkgs/tools/security/age-plugin-tpm/default.nix
-new file mode 100644
-index 000000000000..d79f8805c943
---- /dev/null
-+++ b/pkgs/tools/security/age-plugin-tpm/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, swtpm
-+}:
-+
-+buildGoModule {
-+  pname = "age-plugin-tpm";
-+  version = "unstable-2023-05-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "Foxboron";
-+    repo = "age-plugin-tpm";
-+    rev = "c570739b05c067087c44f651efce6890eedc0647";
-+    hash = "sha256-xlJtyNAYi/6vBWLsjymFLGfr30w80OplwG2xGTEB118=";
-+  };
-+
-+  vendorHash = "sha256-S9wSxw0ZMibCOspgGt5vjzFhPL+bZncjTdIX2mkX5vE=";
-+
-+  postConfigure = ''
-+    substituteInPlace vendor/github.com/foxboron/swtpm_test/swtpm.go \
-+      --replace "/usr/share/swtpm/swtpm-create-user-config-files" "${swtpm}/share/swtpm/swtpm-create-user-config-files"
-+  '';
-+
-+  nativeCheckInputs = [
-+    swtpm
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = with lib; {
-+    description = "TPM 2.0 plugin for age";
-+    homepage = "https://github.com/Foxboron/age-plugin-tpm";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ kranzes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bb2c80d05f2..c31e215d6ca7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6553,6 +6553,8 @@ with pkgs;
- 
-   agebox = callPackage ../tools/security/agebox { };
- 
-+  age-plugin-tpm = callPackage ../tools/security/age-plugin-tpm { };
-+
-   age-plugin-yubikey = darwin.apple_sdk_11_0.callPackage ../tools/security/age-plugin-yubikey {
-     inherit (darwin.apple_sdk_11_0.frameworks) Foundation PCSC IOKit;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237802
+base-commit: ff1cd885da89c8f27091d7cf45af95b97970170f
