@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.17.3 -> 0.17.4
-Date: Wed, 14 Jun 2023 12:19:27 +0000
-Message-ID: <237740.c1591083900@nixpkgs.nixlore.dev>
-In-Reply-To: <237740@nixpkgs.nixlore.dev>
-References: <237740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38Packages.jsonschema: depend on pkgutil-resolve-name
+Date: Wed, 14 Jun 2023 12:19:39 +0000
+Message-ID: <237729.r1479286683@nixpkgs.nixlore.dev>
+In-Reply-To: <237729@nixpkgs.nixlore.dev>
+References: <237729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237740#issuecomment-1591083900
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237729#pullrequestreview-1479286683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR got the wrong hashes.
+This should target master.
+
+Also why do we need this? 3.8 is EOL.
