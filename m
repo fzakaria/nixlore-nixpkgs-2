@@ -1,67 +1,42 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pi-acp: 0.0.35 -> 0.0.36
-Date: Sat, 12 Dec 2026 23:46:34 +0000
-Message-ID: <601597.patch.4116db8be71c@nixpkgs.nixlore.dev>
-In-Reply-To: <601597@nixpkgs.nixlore.dev>
-References: <601597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensearch: 2.7.0 -> 2.8.0
+Date: Wed, 14 Jun 2023 08:21:22 +0000
+Message-ID: <237705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601597/commits/4116db8be71c6f1fd07727500da352d8dde7e993
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237705
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/svkozak/pi-acp/releases/tag/v0.0.36
+###### Description of changes
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Update opensearch
+
+supersedes #237445
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/pi/pi-acp/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pi-acp/package.nix b/pkgs/by-name/pi/pi-acp/package.nix
-index 3dd02e2edea7..65fd9c06518f 100644
---- a/pkgs/by-name/pi/pi-acp/package.nix
-+++ b/pkgs/by-name/pi/pi-acp/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "pi-acp";
--  version = "0.0.35";
-+  version = "0.0.36";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "svkozak";
-     repo = "pi-acp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/5ga4YEi5GZ95ru+9gDpXp9iWVqmLeInIHddskO4uXg=";
-+    hash = "sha256-a/96CITPWY0EablzibxhbD3H4QYusWFBbo1nSz0YZKs=";
-   };
- 
--  npmDepsHash = "sha256-BtLtlL0zpoOzN094Wf9GZrpfQm4eVpcITzMxfEeMpKI=";
-+  npmDepsHash = "sha256-15pACGGJYxTnlfsfsWmKh7gNx5wHyNSWYNXRIfruthw=";
- 
-   postPatch = ''
-     # Run pi from nixpkgs unless PI_ACP_PI_COMMAND says otherwise. In the source rather than a
-@@ -30,9 +30,6 @@ buildNpmPackage (finalAttrs: {
-       --replace-fail ": 'pi'" ": '${lib.getExe pi-coding-agent}'"
-     substituteInPlace test/unit/pi-command.test.ts \
-       --replace-fail "defaultPiCommand(), 'pi')" "defaultPiCommand(), '${lib.getExe pi-coding-agent}')"
--    # The version shown at session start
--    substituteInPlace src/acp/agent.ts \
--      --replace-fail "spawnSync('pi', ['--version']" "spawnSync('${lib.getExe pi-coding-agent}', ['--version']"
- 
-     # The tests write fake `pi` launchers with a `#!/usr/bin/env node` shebang; the build sandbox
-     # has no /usr/bin/env.
-@@ -43,6 +40,9 @@ buildNpmPackage (finalAttrs: {
-   doCheck = true;
-   checkPhase = ''
-     runHook preCheck
-+    # Look pi up on PATH as upstream does: the session tests empty PATH so `pi --version` fails
-+    # fast, and running the real pi in each new session exceeds their 3 s timeout.
-+    export PI_ACP_PI_COMMAND=pi
-     npm test
-     runHook postCheck
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/237705
+base-commit: c5c01f0b6105c26573847e436ef43d3e69a557dc
