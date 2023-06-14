@@ -1,16 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTest: adds support for lib.extend
-Date: Tue, 13 Jun 2023 22:36:00 +0000
-Message-ID: <235874.c1590143921@nixpkgs.nixlore.dev>
-In-Reply-To: <235874@nixpkgs.nixlore.dev>
-References: <235874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: init at 0.6.1
+Date: Wed, 14 Jun 2023 01:18:21 +0000
+Message-ID: <235929.c1590288337@nixpkgs.nixlore.dev>
+In-Reply-To: <235929@nixpkgs.nixlore.dev>
+References: <235929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235874#issuecomment-1590143921
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235929#issuecomment-1590288337
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chreekat I'm still confused by your 'code looks different than the description". could you review the first commit first, then the second one.
-The second one is just here to bring a test (and it adds noise to the overall diff). But the fix here is really one line.
+I'm getting just a timeout failure from the darwin based build. I'm going to merge this for now, but happy to come back to this later if needs be.
