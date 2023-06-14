@@ -1,18 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] npm-check: init at 6.0.1
-Date: Wed, 14 Jun 2023 17:02:26 +0000
-Message-ID: <237510.c1591664696@nixpkgs.nixlore.dev>
-In-Reply-To: <237510@nixpkgs.nixlore.dev>
-References: <237510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
+Date: Wed, 14 Jun 2023 17:09:07 +0000
+Message-ID: <237151.rc1229932021@nixpkgs.nixlore.dev>
+In-Reply-To: <237151.rc1229460842@nixpkgs.nixlore.dev>
+References: <237151@nixpkgs.nixlore.dev> <237151.rc1229460842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510#issuecomment-1591664696
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#discussion_r1229932021
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please add it using buildNpmPackage?
-We don't want to add new packages to node-packages as much as possible.
+> diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    which
+> +  ];
+> +
+> +  hardeningDisable = [ "format" ];
+> +
+> +  buildPhase = ''
+> +    mkdir download; pushd download
+> +    ln -s "${s.autoconf}"   "${baseNameOf s.autoconf.url}"
 
-see, https://github.com/NixOS/nixpkgs/issues/229475
+nice catch https://github.com/NixOS/nix/blob/master/src/libexpr/fetchurl.nix
