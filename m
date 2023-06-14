@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] emacs: disable withXwidgets on darwin
-Date: Wed, 14 Jun 2023 09:55:59 +0000
-Message-ID: <237703.merged.1686736559@nixpkgs.nixlore.dev>
-In-Reply-To: <237703@nixpkgs.nixlore.dev>
-References: <237703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackage.{cohttp,github-unix}: fix for OCaml 5.0
+Date: Wed, 14 Jun 2023 11:17:36 +0000
+Message-ID: <237686.rc1229432525@nixpkgs.nixlore.dev>
+In-Reply-To: <237686.patch.021d3b1b2fbc@nixpkgs.nixlore.dev>
+References: <237686@nixpkgs.nixlore.dev> <237686.patch.021d3b1b2fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237703
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237686#discussion_r1229432525
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as ddf4688dc7aeb14e8a3c549cb6aa6337f187a884.
+> diff --git a/pkgs/development/ocaml-modules/github/unix.nix b/pkgs/development/ocaml-modules/github/unix.nix
+> @@ -6,7 +6,9 @@ buildDunePackage {
+>    pname = "github-unix";
+>    inherit (github) version src;
+>  
+> -  duneVersion = "3";
+> +  postPatch = ''
+> +    substituteInPlace unix/dune --replace 'github bytes' github
+
+As a nit, this is inconsistent with other substitutions.
+```suggestion
+    substituteInPlace unix/dune --replace 'github bytes' 'github'
+```
