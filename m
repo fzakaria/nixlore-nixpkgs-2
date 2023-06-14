@@ -1,38 +1,56 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.41.1 -> 0.42.0
-Date: Wed, 14 Jun 2023 21:04:34 +0000
-Message-ID: <237822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: 0.41.1 -> 0.42.0
+Date: Wed, 14 Jun 2023 21:04:35 +0000
+Message-ID: <237822.patch.00c88c06b1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <237822@nixpkgs.nixlore.dev>
+References: <237822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237822/commits/00c88c06b1c6a1c529e5e2707f5be4e0b82fea03
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237822
-base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
+ pkgs/tools/misc/fzf/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index f9cbf8e3542a..17959b3d1a12 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -10,7 +10,6 @@
+ , glibcLocales
+ , testers
+ , fzf
+-, fetchpatch
+ }:
+ 
+ let
+@@ -25,23 +24,15 @@ let
+ in
+ buildGoModule rec {
+   pname = "fzf";
+-  version = "0.41.1";
++  version = "0.42.0";
+ 
+   src = fetchFromGitHub {
+     owner = "junegunn";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-YnWc+yStyoZoCKxEMhQC6Z4FZ/OVRaVsAJPtAzGiJVk=";
++    hash = "sha256-+65R7cbj62UXw3ZYXIK9VcAeGnpP4pLigr21awoPLi4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "update-test-case.patch";
+-      url = "https://github.com/junegunn/fzf/commit/448d7e0c5a717128d499f6a09a978b7addd1d925.patch";
+-      hash = "sha256-54UYW8x78ZcjPwDWmGLVLxw2E910wme2TkBN7YAr1L8=";
+-    })
+-  ];
+-
+   vendorHash = "sha256-O6OjBbrVAxDQd27ar2mmFkU1XyVM2C8SJWJ54rgaf2s=";
+ 
+   CGO_ENABLED = 0;
