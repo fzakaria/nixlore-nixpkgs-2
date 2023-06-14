@@ -1,42 +1,38 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_jetbrains.jdk:_17.0.6-b829.9_=E2=86=92_17.0.7-b829.?= =?utf-8?q?16?=
-Date: Wed, 14 Jun 2023 02:27:22 +0000
-Message-ID: <237667.patch.d106eaeb837d@nixpkgs.nixlore.dev>
-In-Reply-To: <237667@nixpkgs.nixlore.dev>
-References: <237667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elf-dissector: unstable-2020-11-14 -> unstable-2023-06-06 & fix build
+Date: Wed, 14 Jun 2023 02:30:16 +0000
+Message-ID: <237668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237667/commits/d106eaeb837d2892fbf2afc9deb62ad864916fd9
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237668
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index f5328e0b9d98..377f66ca97bc 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -29,8 +29,8 @@
- 
- openjdk17.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk-jcef";
--  javaVersion = "17.0.6";
--  build = "829.9";
-+  javaVersion = "17.0.7";
-+  build = "829.16";
-   # To get the new tag:
-   # git clone https://github.com/jetbrains/jetbrainsruntime
-   # cd jetbrainsruntime
-@@ -43,7 +43,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash = "sha256-E0pk2dz+iLKuQqMvczWNwy9ifLO8YGKXlKt3MQgiRXo=";
-+    hash = "sha256-b3wW52knkYUeG8h4naTQLGUedhAMiPnUsn3zFAiJCwM=";
-   };
- 
-   BOOT_JDK = openjdk17-bootstrap.home;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237668
+base-commit: 515819f138530305a60faf15c912a640da984b89
