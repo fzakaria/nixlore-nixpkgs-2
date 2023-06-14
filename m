@@ -1,15 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
-Date: Wed, 14 Jun 2023 07:24:09 +0000
-Message-ID: <237151.c1590623847@nixpkgs.nixlore.dev>
-In-Reply-To: <237151@nixpkgs.nixlore.dev>
-References: <237151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpx: 0.23.3 -> 0.24.1
+Date: Wed, 14 Jun 2023 07:51:09 +0000
+Message-ID: <237274.c1590662464@nixpkgs.nixlore.dev>
+In-Reply-To: <237274@nixpkgs.nixlore.dev>
+References: <237274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#issuecomment-1590623847
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237274#issuecomment-1590662464
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres I've split out the files as you suggested, I haven't structured a package like this before so would appreciate some critique, thanks for your guidance so far.
+Would you mind adding a commit updating [`pytest-httpx`](https://github.com/Colin-b/pytest_httpx) to v0.22.0? It seems intended to move in lockstep with `httpx`.
