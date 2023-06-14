@@ -1,40 +1,61 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemmy: 0.17.3 -> 0.17.4
-Date: Wed, 14 Jun 2023 12:10:15 +0000
-Message-ID: <237740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemmy: 0.17.3 -> 0.17.4
+Date: Wed, 14 Jun 2023 12:10:16 +0000
+Message-ID: <237740.patch.058e8ea0c470@nixpkgs.nixlore.dev>
+In-Reply-To: <237740@nixpkgs.nixlore.dev>
+References: <237740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237740/commits/058e8ea0c470379451ed8c5bafb70488478d33be
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Just a simple update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237740
-base-commit: f6f60c349e3a099af767a0cce7ca6053e1d217f0
+ pkgs/servers/web-apps/lemmy/package.json | 2 +-
+ pkgs/servers/web-apps/lemmy/pin.json     | 8 ++++----
+ pkgs/servers/web-apps/lemmy/ui.nix       | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/package.json b/pkgs/servers/web-apps/lemmy/package.json
+index e774447f7caa..a01cf033df30 100644
+--- a/pkgs/servers/web-apps/lemmy/package.json
++++ b/pkgs/servers/web-apps/lemmy/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "lemmy-ui",
+   "description": "An isomorphic UI for lemmy",
+-  "version": "0.17.3",
++  "version": "0.17.4",
+   "author": "Dessalines <tyhou13@gmx.com>",
+   "license": "AGPL-3.0",
+   "scripts": {
+diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+index 5b7b9aa49a58..ca3b8f4b2264 100644
+--- a/pkgs/servers/web-apps/lemmy/pin.json
++++ b/pkgs/servers/web-apps/lemmy/pin.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": "0.17.3",
+-  "serverSha256": "sha256-BOYJQLxamzfHKzfbzJEL3BEwPAlJegc+BBi0eSxuTW4=",
+-  "serverCargoSha256": "sha256-gYWcaSIPR8FXk6blzEnuN27v5fushwk4LJEl6g3W+W8=",
+-  "uiSha256": "sha256-MsQjfX0hS1eZMQql7xWQZKAM2H4EzbbLKZcAw4mfiCE=",
++  "version": "0.17.4",
++  "serverSha256": "sha256-lF5/Y8VAM0NGJDKcfvKQWRg4zQ2gCvNhVQLNmuUjdg8=",
++  "serverCargoSha256": "sha256-3In2W+cSVtMkaKrn1hWOVL/V/qkKlH30qGPi3rNdpQI=",
++  "uiSha256": "sha256-g72EQOYHtBZ3vCu8aSmoPILuOJ8yiC4W7nDOtmFqK0o=",
+   "uiYarnDepsSha256": "sha256-aZAclSaFZJvuK+FpCBWboGaVEOEJTxq2jnWk0A6iAFw="
+ }
+diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
+index 24e7b87f5c70..5844bc39dab9 100644
+--- a/pkgs/servers/web-apps/lemmy/ui.nix
++++ b/pkgs/servers/web-apps/lemmy/ui.nix
+@@ -75,6 +75,6 @@ mkYarnPackage {
+     homepage = "https://join-lemmy.org/";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ happysalada billewanick ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
