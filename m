@@ -1,27 +1,27 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Wed, 14 Jun 2023 09:07:04 +0000
-Message-ID: <234615.rc1229273167@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1227414568@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1227414568@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 10:20:54 +0000
+Message-ID: <234615.rc1229372375@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1227409709@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1227409709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1229273167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1229372375
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-> @@ -1,55 +1,174 @@
+> diff --git a/lib/gvariant.nix b/lib/gvariant.nix
+> @@ -0,0 +1,181 @@
 > [...]
-> +                description = lib.mdDoc ''
-> +                  List of data sources for the profile. An element can be an attrset,
-> +                  or the path of an already compiled database. Each element is converted
-> +                  to a file-db.
+> +  isDictionaryEntry = hasPrefix "{";
+> +  isMaybe = hasPrefix "m";
+> +  isTuple = hasPrefix "(";
 > +
-> +                  A key is searched from up to down and the first result takes the
-> +                  priorit. If a lock for a particular key is installed then the
-> +                  last locked key takes the priorit. This can be used to enforce
+> +  # Returns the GVariant value that most closely matches the given Nix
+> +  # value. If no GVariant value can be found then `null` is returned.
+> +
+> +  mkValue = v:
 
-I'm not sure what you mean. What's your suggestion?
+I added docs for every functions.
