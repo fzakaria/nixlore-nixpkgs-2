@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datashader: 0.14.4 -> 0.15.0
-Date: Wed, 14 Jun 2023 11:17:01 +0000
-Message-ID: <237731.patch.8700152e8a70@nixpkgs.nixlore.dev>
-In-Reply-To: <237731@nixpkgs.nixlore.dev>
-References: <237731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] buildNimPackage: refactor to use overlay-style overrideAttrs
+Date: Wed, 14 Jun 2023 11:18:08 +0000
+Message-ID: <237730.c1590997480@nixpkgs.nixlore.dev>
+In-Reply-To: <237730@nixpkgs.nixlore.dev>
+References: <237730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237731/commits/8700152e8a7062953dbc375a723acc0643bbd854
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237730#issuecomment-1590997480
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datashader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index d9c5b1b4464d..3382b4c99e97 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "datashader";
--  version = "0.14.4";
-+  version = "0.15.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AkHmEflRvjJFlycI5adpuxg6+/zu7Dzy7vbYCvd1b70=";
-+    hash = "sha256-gbBIGnVTDnE8+s9CHaXgYspXkYMkZph/cLWXJMwDhy8=";
-   };
- 
-   propagatedBuildInputs = [
+This doesn't fit normal criteria but it does reduce evauation overhead without altering results.
