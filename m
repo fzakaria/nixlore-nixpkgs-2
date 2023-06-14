@@ -1,31 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lemmy-ui: set meta.platforms to nodejs.meta.platforms
-Date: Wed, 14 Jun 2023 09:36:23 +0000
-Message-ID: <237716.patch.25eebef99b67@nixpkgs.nixlore.dev>
-In-Reply-To: <237716@nixpkgs.nixlore.dev>
-References: <237716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sydtest: Unbreak by disabling test suite.
+Date: Wed, 14 Jun 2023 09:40:44 +0000
+Message-ID: <237713.c1590853840@nixpkgs.nixlore.dev>
+In-Reply-To: <237713@nixpkgs.nixlore.dev>
+References: <237713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237716/commits/25eebef99b67b940f76485cc217ad00688e4e516
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237713#issuecomment-1590853840
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lemmy-ui should run everywhere that nodejs does.
----
- pkgs/servers/web-apps/lemmy/ui.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
-index 24e7b87f5c70..6213b246f30f 100644
---- a/pkgs/servers/web-apps/lemmy/ui.nix
-+++ b/pkgs/servers/web-apps/lemmy/ui.nix
-@@ -75,6 +75,6 @@ mkYarnPackage {
-     homepage = "https://join-lemmy.org/";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ happysalada billewanick ];
--    platforms = platforms.linux;
-+    inherit (nodejs.meta) platforms;
-   };
- }
+Thx! Note, that you targeted the wrong branch, but I fixed that.
