@@ -1,39 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nix-ld: 1.1.0 -> 1.2.1
-Date: Wed, 14 Jun 2023 16:33:03 +0000
-Message-ID: <237793.patch.c6e8899d9eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/nix-ld: also test NIX_LD fallback
+Date: Wed, 14 Jun 2023 16:33:04 +0000
+Message-ID: <237793.patch.f3ae11b096bf@nixpkgs.nixlore.dev>
 In-Reply-To: <237793@nixpkgs.nixlore.dev>
 References: <237793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237793/commits/c6e8899d9eed425dc1bdcde7a008f30e2947d814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237793/commits/f3ae11b096bfd522de2c1afb69a4e53b4a71d188
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mic92/nix-ld/compare/1.1.0...1.2.1
 ---
- pkgs/os-specific/linux/nix-ld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/nix-ld.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/nix-ld/default.nix b/pkgs/os-specific/linux/nix-ld/default.nix
-index 6e0af1217219..534955f0b857 100644
---- a/pkgs/os-specific/linux/nix-ld/default.nix
-+++ b/pkgs/os-specific/linux/nix-ld/default.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nix-ld";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mic92";
-     repo = "nix-ld";
-     rev = version;
--    sha256 = "sha256-dM9YPN+yq6sHmRhJQinYdAVXBkTgEtrVQcsd/mIIX0o=";
-+    sha256 = "sha256-NitUt9LBJMpAbbKC98aRPYMfxZFq3PHH6ieqM4MVO08=";
-   };
- 
-   doCheck = true;
+diff --git a/nixos/tests/nix-ld.nix b/nixos/tests/nix-ld.nix
+index 8733f5b0c397..c62c0437e04e 100644
+--- a/nixos/tests/nix-ld.nix
++++ b/nixos/tests/nix-ld.nix
+@@ -13,5 +13,8 @@ import ./make-test-python.nix ({ lib, pkgs, ...} :
+   testScript = ''
+     start_all()
+     machine.succeed("hello")
++
++    # test fallback if NIX_LD is not set
++    machine.succeed("unset NIX_LD; unset NIX_LD_LIBRARY_PATH; hello")
+  '';
+ })
