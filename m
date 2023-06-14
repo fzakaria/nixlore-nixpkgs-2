@@ -1,15 +1,30 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsWithPackagesFromUsePackage fails at build time
-Date: Wed, 14 Jun 2023 03:26:02 +0000
-Message-ID: <237559.c1590398908@nixpkgs.nixlore.dev>
-In-Reply-To: <237559@nixpkgs.nixlore.dev>
-References: <237559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-06-14
+Date: Wed, 14 Jun 2023 03:36:25 +0000
+Message-ID: <237677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237559#issuecomment-1590398908
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237677
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you need to stick to `22.11` and simultaneously use a newer revision of the overlay, you can alternatively wait till https://github.com/NixOS/nixpkgs/pull/237675 makes it way into the `22.11` channel.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/5262598679
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237677
+base-commit: 515819f138530305a60faf15c912a640da984b89
