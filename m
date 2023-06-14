@@ -1,15 +1,15 @@
 From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.eio:_init_at_0.10;_mtime:_1.4.0_?= =?utf-8?q?=E2=86=92_2.0.0;_iomux_init_at_0.3;_domain-local-await:_init_at?= =?utf-8?q?_0.2.0?=
-Date: Wed, 14 Jun 2023 18:35:43 +0000
-Message-ID: <230270.c1591793051@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 18:37:40 +0000
+Message-ID: <230270.c1591795504@nixpkgs.nixlore.dev>
 In-Reply-To: <230270@nixpkgs.nixlore.dev>
 References: <230270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1591793051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230270#issuecomment-1591795504
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be nice to add lwt_eio too: https://github.com/ocaml-multicore/lwt_eio
+`iomux` needs `hardeningDisable = [ "strictoverflow" ];` to work on macOS...
