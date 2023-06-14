@@ -1,22 +1,19 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages:_fixes_for_OCaml_=E2=89=A5_5.0?=
-Date: Wed, 14 Jun 2023 18:22:42 +0000
-Message-ID: <237304.c1591775519@nixpkgs.nixlore.dev>
-In-Reply-To: <237304@nixpkgs.nixlore.dev>
-References: <237304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.32 -> 1.11.33
+Date: Wed, 14 Jun 2023 18:40:03 +0000
+Message-ID: <237070.c1591798064@nixpkgs.nixlore.dev>
+In-Reply-To: <237070@nixpkgs.nixlore.dev>
+References: <237070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237304#issuecomment-1591775519
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237070#issuecomment-1591798064
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bz2 could have been fixed with
+> I noticed the electron 25 update lead to element crashing on startup when using NIXOS_OZONE_WL=1 with sway on aarch64-linux
 
-```
-    postPatch = ''
-      substituteInPlace bz2.ml --replace "Pervasives" "Stdlib"
-      substituteInPlace bz2.mli --replace "Pervasives" "Stdlib"
-    '';
-```
+Is that what happened to element? I noticed it crashing as of today too with sway on x86_64-linux
+
+Do you know if the issue has to do with our electron/element packaging or should I attempt to debug the issue?
