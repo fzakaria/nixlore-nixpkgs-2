@@ -1,15 +1,28 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Remove roy mirror
-Date: Wed, 14 Jun 2023 07:13:14 +0000
-Message-ID: <237552.c1590609479@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 07:16:45 +0000
+Message-ID: <237552.c1590614147@nixpkgs.nixlore.dev>
 In-Reply-To: <237552@nixpkgs.nixlore.dev>
 References: <237552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237552#issuecomment-1590609479
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237552#issuecomment-1590614147
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damnit, sorry. I followed the `CONTRIBUTING.md` instructions and the `git rebase --onto upstream/staging... upstream/master` didn't change anything. So I did a straight rebase onto `staging` and pushed _that_, and ... yeah. Sorry for the noise.
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
+
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
