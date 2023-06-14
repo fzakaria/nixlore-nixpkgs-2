@@ -1,28 +1,17 @@
-From: "colino17" <colino17@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Wed, 14 Jun 2023 01:24:39 +0000
-Message-ID: <232136.c1590294695@nixpkgs.nixlore.dev>
-In-Reply-To: <232136@nixpkgs.nixlore.dev>
-References: <232136@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: reduce source build time and binary size significantly
+Date: Wed, 14 Jun 2023 13:07:17 +0000
+Message-ID: <232426.c1591175266@nixpkgs.nixlore.dev>
+In-Reply-To: <232426@nixpkgs.nixlore.dev>
+References: <232426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#issuecomment-1590294695
-X-GitHub-Login: colino17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232426#issuecomment-1591175266
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the response. I had tinkered with it after my initial response and came up with a similar solution.
+On https://github.com/NixOS/nixpkgs/issues/237761: should fat bins be the default?
 
-I added this to my config:
-
-```nix
-let gasket = config.boot.kernelPackages.callPackage /etc/nixos/packages/coral.nix {}; in
-...
-{
-...
-  boot.extraModulePackages = [ gasket ];
-...
-}
-```
-And then created a second file at /etc/nixos/packages/coral.nix that was a copy of your default.nix
+@SomeoneSerge you mentioned that there might already be an issue to track that discussion -- how does it fit in with the broader "which capabilities do we provide by default, and in what way"? As in, multi-capability binaries vs. single-capability binaries.
