@@ -1,15 +1,38 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove roy mirror
-Date: Wed, 14 Jun 2023 12:04:43 +0000
-Message-ID: <237693.merged.1686744283@nixpkgs.nixlore.dev>
-In-Reply-To: <237693@nixpkgs.nixlore.dev>
-References: <237693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
+Date: Wed, 14 Jun 2023 12:12:15 +0000
+Message-ID: <237640.rc1229507346@nixpkgs.nixlore.dev>
+In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1229507346
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 98ba032fe3a6143e650533447d910498abae5457.
+> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +    django,
+> +    python-dotenv,
+> +    pytz,
+> +    setuptools,
+> +    sqlparse,
+> +    zipp
+> +}:
+
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchPypi
+, django
+, python-dotenv
+, pytz
+, setuptools
+, sqlparse
+, zipp
+}:
+```
