@@ -1,15 +1,16 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Audiobookshelf package and module
-Date: Sat, 03 Jun 2023 02:17:57 +0000
-Message-ID: <201552.c1574571737@nixpkgs.nixlore.dev>
-In-Reply-To: <201552@nixpkgs.nixlore.dev>
-References: <201552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/attrsets: add concatMapAttrs
+Date: Wed, 14 Jun 2023 13:32:56 +0000
+Message-ID: <201527.c1591219562@nixpkgs.nixlore.dev>
+In-Reply-To: <201527@nixpkgs.nixlore.dev>
+References: <201527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201552#issuecomment-1574571737
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527#issuecomment-1591219562
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this PR can be updated to just include the nixos module?
+EDIT: Comment turned into issue
+ - https://github.com/NixOS/nixpkgs/issues/237776
