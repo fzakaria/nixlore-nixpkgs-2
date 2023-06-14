@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Juanjo Presa" <juanjop@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] emacsPackages.elpaDevelPackages: init
-Date: Wed, 14 Jun 2023 03:23:03 +0000
-Message-ID: <237675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.elpaDevelPackages: init
+Date: Wed, 14 Jun 2023 03:23:04 +0000
+Message-ID: <237675.patch.e51320936490@nixpkgs.nixlore.dev>
+In-Reply-To: <237675@nixpkgs.nixlore.dev>
+References: <237675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237675/commits/e513209364905c3d733544b2c3ffba7cce1a2270
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #235947.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2d6b28f0680eb5a03c95d51101788ea7f0d70a33)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237675
-base-commit: 2b273c2351fe1ab490158cf8acc8aafad02592ce
+ .../elisp-packages/elpa-devel-generated.nix   | 6775 +++++++++++++++++
+ .../elisp-packages/elpa-devel-packages.nix    |   62 +
+ .../emacs/elisp-packages/emacs2nix.nix        |    4 +-
+ .../emacs/elisp-packages/update-elpa-devel    |    4 +
+ pkgs/top-level/emacs-packages.nix             |    7 +
+ 5 files changed, 6850 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+ create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
+
+[nixlore: this patch is 265018 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel b/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e513209364905c3d733544b2c3ffba7cce1a2270.patch
