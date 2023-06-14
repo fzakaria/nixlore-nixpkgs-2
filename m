@@ -1,44 +1,30 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rtl8188eus-aircrack,rtl8821ce,vmware: no longer broken on 5.4 hardened
-Date: Wed, 14 Jun 2023 16:27:22 +0000
-Message-ID: <237789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rtl8188eus-aircrack: no longer broken on 5.4 hardened
+Date: Wed, 14 Jun 2023 16:27:23 +0000
+Message-ID: <237789.patch.151938f7827b@nixpkgs.nixlore.dev>
+In-Reply-To: <237789@nixpkgs.nixlore.dev>
+References: <237789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237789/commits/151938f7827b94d0323d5490cd9df0066a40b782
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a follow up of https://github.com/NixOS/nixpkgs/pull/235027
-
-These modules were marked as broken as kernel 5.4 hardened was itself broken.
-
-This PR should get backported to 23.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237789
-base-commit: 0b62a4642d074926e94018aff3d707af5302da6f
+ pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+index ecfd6a87e6b4..66a3ce76920e 100644
+--- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+@@ -40,6 +40,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/aircrack-ng/rtl8188eus";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ fortuneteller2k ];
+-    broken = (lib.versionAtLeast kernel.version "5.17") || ((lib.versions.majorMinor kernel.version) == "5.4" && kernel.isHardened);
++    broken = lib.versionAtLeast kernel.version "5.17";
+   };
+ }
