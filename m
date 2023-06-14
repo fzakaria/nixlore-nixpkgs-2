@@ -1,34 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.54 -> 9.2.55
-Date: Wed, 14 Jun 2023 07:33:50 +0000
-Message-ID: <237694.c1590637280@nixpkgs.nixlore.dev>
-In-Reply-To: <237694@nixpkgs.nixlore.dev>
-References: <237694@nixpkgs.nixlore.dev>
+Subject: The backport bot tries to backport a second time if labels are updated
+Date: Wed, 14 Jun 2023 07:40:45 +0000
+Message-ID: <237699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237694#issuecomment-1590637280
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237699
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  16 packages built:
+The backport bot tries to create a backport pr every time labels are updated, even when a backport already happened and/or the pr is closed.
 
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python311Packages.ailment
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.archinfo
-- python311Packages.claripy
-- python311Packages.cle
-- python311Packages.pyvex
+### Steps To Reproduce
+
+See any pull request here: https://github.com/NixOS/nixpkgs/issues?q=label%3A%2212.+first-time+contribution%22+label%3A%22backport+release-23.05%22 or https://github.com/NixOS/nixpkgs/issues?q=label%3A%2212.+first-time+contribution%22+label%3A%22backport+release-22.11%22
+
+### Expected behavior
+
+Redundant backports are not attempted
+
+### Screenshots
+
+![image](https://github.com/NixOS/nixpkgs/assets/8182846/df4bb60e-55c0-4428-9dd5-53d310e280d1)
+
+### Additional context
+
+https://github.com/NixOS/nixpkgs/pull/218173#issuecomment-1589952219
+
+### Notify maintainers
+
+@domenkozar
+
+### Metadata
+
+n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237699
