@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration.pl: fix inverted dry-activate logic for swap
-Date: Wed, 14 Jun 2023 12:26:03 +0000
-Message-ID: <237720.r1479302057@nixpkgs.nixlore.dev>
-In-Reply-To: <237720@nixpkgs.nixlore.dev>
-References: <237720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] zammad: fix path to sendmail
+Date: Wed, 14 Jun 2023 12:26:26 +0000
+Message-ID: <237744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237720#pullrequestreview-1479302057
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237744
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #237025.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237744
+base-commit: 49f0e35d67eb2b3c5b0104567d3a861818e136b3
