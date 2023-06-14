@@ -1,38 +1,82 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.genson: init at 1.2.2
-Date: Wed, 14 Jun 2023 15:13:32 +0000
-Message-ID: <237775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.genson: init at 1.2.2
+Date: Wed, 14 Jun 2023 15:13:33 +0000
+Message-ID: <237775.patch.3ef8e0756529@nixpkgs.nixlore.dev>
+In-Reply-To: <237775@nixpkgs.nixlore.dev>
+References: <237775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237775/commits/3ef8e0756529f0494f76ff0a2bc1eaa2676c990f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237775
-base-commit: 94930d463b3c7b50eb6a6a8a25089759a8431f59
+ .../python-modules/genson/default.nix         | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/genson/default.nix
+
+diff --git a/pkgs/development/python-modules/genson/default.nix b/pkgs/development/python-modules/genson/default.nix
+new file mode 100644
+index 000000000000..673381c84f34
+--- /dev/null
++++ b/pkgs/development/python-modules/genson/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, unittestCheckHook
++, setuptools
++, jsonschema
++}:
++
++buildPythonPackage rec {
++  pname = "genson";
++  version = "1.2.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  # The Pypi tarball doesn't contain some test data
++  src = fetchFromGitHub {
++    owner = "wolverdude";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-3RaGY/F//Zt3aOH5ZO+jvRc6vn0+yT14MTYg6yCzO3w=";
++  };
++
++  # patches = [ ./fix-test-bin.patch ];
++  postPatch = ''
++    substituteInPlace test/test_bin.py \
++      --replace "BIN_PATH = " "BIN_PATH = \"$out/bin/genson\" # "
++  '';
++
++  nativeBuildInputs = [ unittestCheckHook setuptools ];
++
++  propagatedBuildInputs = [ jsonschema ];
++
++  pythonImportsCheck = [ pname ];
++
++  meta = with lib; {
++    description = "A powerful, user-friendly JSON Schema generator built in Python";
++    homepage = "https://github.com/wolverdude/genson/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7fca1b3036eb..44c95a08ad30 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4889,6 +4889,8 @@ self: super: with self; {
+ 
+   gensim = callPackage ../development/python-modules/gensim { };
+ 
++  genson = callPackage ../development/python-modules/genson { };
++
+   gentools = callPackage ../development/python-modules/gentools { };
+ 
+   genzshcomp = callPackage ../development/python-modules/genzshcomp { };
