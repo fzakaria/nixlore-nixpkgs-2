@@ -1,16 +1,28 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.8.3 -> 4.8.4
-Date: Wed, 14 Jun 2023 17:49:59 +0000
-Message-ID: <237767.c1591734008@nixpkgs.nixlore.dev>
-In-Reply-To: <237767@nixpkgs.nixlore.dev>
-References: <237767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvgm: unstable-2023-04-22 -> unstable-2023-05-17
+Date: Wed, 14 Jun 2023 17:52:13 +0000
+Message-ID: <237735.r1480011312@nixpkgs.nixlore.dev>
+In-Reply-To: <237735@nixpkgs.nixlore.dev>
+References: <237735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237767#issuecomment-1591734008
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237735#pullrequestreview-1480011312
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested compilation of all packages that depend on this change using nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD". Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in ./result/bin/)
+Approved.
+
+Result of `nixpkgs-review pr 237735` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- libvgm
+- libvgm.dev
+- mmlgui
+- vgmplay-libvgm
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
