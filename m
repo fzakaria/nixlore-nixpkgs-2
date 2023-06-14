@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Tue, 13 Jun 2023 13:23:14 +0000
-Message-ID: <233386.c1589310273@nixpkgs.nixlore.dev>
-In-Reply-To: <233386@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.7.9 -> 1.7.14
+Date: Wed, 14 Jun 2023 10:04:00 +0000
+Message-ID: <233469.merged.1686737040@nixpkgs.nixlore.dev>
+In-Reply-To: <233469@nixpkgs.nixlore.dev>
+References: <233469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386#issuecomment-1589310273
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233469
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't understand the point of configuring settings in terms of their aliases
-
-Me too, but if others will insist, perhaps we can force the user to use (in this example) `watchDelay` and not `fsWatcherDelayS`, by triggering a warning or `throw`ing an error if the later is used.
-
-I'll be able to live with the above suggestion, but I still think it's not too bad to ask our users to change some of these settings in order to conform to upstream's terminology - making us and the NixOS modules' users' maintenance burden easier
+Merged into master as 6d1d80a232a355a65dc4d3bfea1f108e8dac1340.
