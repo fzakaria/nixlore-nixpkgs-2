@@ -1,42 +1,50 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoist-electron: 1.0.8 -> 8.3.3
-Date: Wed, 14 Jun 2023 01:44:08 +0000
-Message-ID: <237663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoist-electron: 1.0.8 -> 8.3.3
+Date: Wed, 14 Jun 2023 01:44:09 +0000
+Message-ID: <237663.patch.1c30b4b8287c@nixpkgs.nixlore.dev>
+In-Reply-To: <237663@nixpkgs.nixlore.dev>
+References: <237663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237663/commits/1c30b4b8287ca0c12f4250ce53721df90b6c52c3
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update todoist-electron to the latest .AppImage and also update Electron to a supported version.
-
-This closes #231111
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also bump dependency:
+electron_21 -> electron_24
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237663
-base-commit: 2fd2dc90b0344da41ddc83c31e032fae3141832a
+ pkgs/applications/misc/todoist-electron/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
+index 50e8a2ea10d8..67c9f83683b8 100644
+--- a/pkgs/applications/misc/todoist-electron/default.nix
++++ b/pkgs/applications/misc/todoist-electron/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_21, libsecret }:
++{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron_24, libsecret }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "todoist-electron";
+-  version = "1.0.9";
++  version = "8.3.3";
+ 
+   src = fetchurl {
+-    url = "https://electron-dl.todoist.com/linux/Todoist-${version}.AppImage";
+-    sha256 = "sha256-DfNFDiGYTFGetVRlAjpV/cdWcGzRDEGZjR0Dc9aAtXc=";
++    url = "https://electron-dl.todoist.com/linux/Todoist-linux-x86_64-${version}.AppImage";
++    hash = "sha256-X928hCrYVOBTEZq1hmZWgWlabtOzQrLUuptF/SJcAto=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${electron_21}/bin/electron $out/bin/${pname} \
++    makeWrapper ${electron_24}/bin/electron $out/bin/todoist-electron \
+       --add-flags $out/share/${pname}/resources/app.asar \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc libsecret ]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
