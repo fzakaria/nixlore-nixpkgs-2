@@ -1,43 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.10.5 -> 0.11.0
-Date: Wed, 14 Jun 2023 19:07:56 +0000
-Message-ID: <237804.r1480125898@nixpkgs.nixlore.dev>
-In-Reply-To: <237804@nixpkgs.nixlore.dev>
-References: <237804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "quartoMinimal: 1.2.475 -> 1.3.361"
+Date: Wed, 14 Jun 2023 19:16:33 +0000
+Message-ID: <237809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237804#pullrequestreview-1480125898
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237809
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#237639
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  21 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- apx
-- charliecloud
-- docker
-- docker-buildx
-- docker-client
-- docker-client.man
-- docker-gc
-- docker.man
-- fn-cli
-- nvidia-docker
-- pipework
-- python310Packages.jupyter-repo2docker
-- python310Packages.jupyter-repo2docker.dist
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237809
+base-commit: ddb6fe5ba3df04acaebc8013f4714f0a369d4050
