@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vyper: 0.3.8 -> 0.3.9
-Date: Mon, 05 Jun 2023 15:02:37 +0000
-Message-ID: <193253.c1576970508@nixpkgs.nixlore.dev>
-In-Reply-To: <193253@nixpkgs.nixlore.dev>
-References: <193253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Run `nixosTests` on darwin
+Date: Wed, 14 Jun 2023 18:33:07 +0000
+Message-ID: <193336.rc1230019985@nixpkgs.nixlore.dev>
+In-Reply-To: <193336.rc1020331254@nixpkgs.nixlore.dev>
+References: <193336@nixpkgs.nixlore.dev> <193336.rc1020331254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193253#issuecomment-1576970508
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193336#discussion_r1230019985
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #236102
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -139,16 +139,35 @@ with pkgs;
+> [...]
+> +        # Linux VM, but all VM hosting happens on darwin.
+> +        let linuxSystem = "${stdenv.buildPlatform.parsed.cpu.name}-linux";
+> +        in {
+> +          hostPkgs = pkgs;
+> +          pkgs = import ../.. { inherit config overlays; system = linuxSystem; };
+> +          system = linuxSystem;
+> +        }
+> +      else throw "Don't know how to configure NixOS for VM host ${stdenv.buildPlatform.system} and/or VM guest ${stdenv.hostPlatform.system} built on ${stdenv.buildPlatform.system}";
+
+How about `pkgsLinux` (in `pkgs`)
