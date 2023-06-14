@@ -1,40 +1,76 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Wed, 14 Jun 2023 21:09:09 +0000
-Message-ID: <237824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] guacamole-client: init at 1.5.2
+Date: Wed, 14 Jun 2023 21:09:10 +0000
+Message-ID: <237824.patch.7224fd53ab08@nixpkgs.nixlore.dev>
+In-Reply-To: <237824@nixpkgs.nixlore.dev>
+References: <237824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824/commits/7224fd53ab08b747580c03d0c0e19c0316939ee9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR closes https://github.com/NixOS/nixpkgs/issues/17879
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237824
-base-commit: 9a12eb1007314259b5cf916da26472277e5ae560
+ pkgs/servers/guacamole-client/default.nix | 37 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/servers/guacamole-client/default.nix
+
+diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
+new file mode 100644
+index 000000000000..542b301f0038
+--- /dev/null
++++ b/pkgs/servers/guacamole-client/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "guacamole-client";
++  version = "1.5.2";
++
++  src = fetchurl {
++    url = "https://archive.apache.org/dist/guacamole/${finalAttrs.version}/binary/guacamole-${finalAttrs.version}.war";
++    hash = "sha256-hu/DABbkA4lI2MGlw3oLBeONrdMQTbbsA3VbxuMRHEA=";
++  };
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/webapps
++    cp $src $out/webapps/guacamole.war
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Clientless remote desktop gateway";
++    homepage = "https://guacamole.apache.org/";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.drupol ];
++    platforms = [ "x86_64-linux" "i686-linux" ];
++    sourceProvenance = [
++      lib.sourceTypes.binaryBytecode
++    ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 59096154d82f..1e6b5f0605a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31337,6 +31337,8 @@ with pkgs;
+ 
+   gtkpod = callPackage ../applications/audio/gtkpod { };
+ 
++  guacamole-client = callPackage ../servers/guacamole-client { };
++
+   q4wine = libsForQt5.callPackage ../applications/misc/q4wine { };
+ 
+   qrcodegen = callPackage ../development/libraries/qrcodegen { };
