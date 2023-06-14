@@ -1,38 +1,65 @@
 From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add onemoresuza
-Date: Wed, 14 Jun 2023 22:04:08 +0000
-Message-ID: <237834.patch.eff41f420fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wallust: init at 2.4.1
+Date: Wed, 14 Jun 2023 22:04:09 +0000
+Message-ID: <237834.patch.68aeac65f5ad@nixpkgs.nixlore.dev>
 In-Reply-To: <237834@nixpkgs.nixlore.dev>
 References: <237834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237834/commits/eff41f420fea03f5a5ed656eb2973e6be3be1fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237834/commits/68aeac65f5ad323ebe8d7784cac8960f7ad4dafe
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/misc/wallust/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/wallust/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6b088a78d8a7..ee910a4882f1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12017,6 +12017,15 @@
-     github = "jackyliu16";
-     githubId = 50787361;
-   };
-+  onemoresuza = {
-+    name = "Coutinho de Souza";
-+    email = "dev@onemoresuza.mailer.me";
-+    github = "onemoresuza";
-+    githubId = 106456302;
-+    keys = [{
-+      fingerprint = "484F D3B8 BAD7 BF5D 8B68  2AEA A2ED 1159 935E 4D7E";
-+    }];
+diff --git a/pkgs/applications/misc/wallust/default.nix b/pkgs/applications/misc/wallust/default.nix
+new file mode 100644
+index 000000000000..4755ce24b7d2
+--- /dev/null
++++ b/pkgs/applications/misc/wallust/default.nix
+@@ -0,0 +1,26 @@
++{lib, fetchgit, rustPlatform}:
++
++let
++  repoUrl = "https://codeberg.org/explosion-mental/wallust";
++in rustPlatform.buildRustPackage rec {
++  pname = "wallust";
++  version = "2.4.1";
++
++  src = fetchgit {
++    url = "${repoUrl}.git";
++    rev = version;
++    sha256 = "sha256-7zSUyj8Zzk8rsDe7ukPaV02HH7VQ+yjh+wM5TZzJxSA=";
 +  };
-   onixie = {
-     email = "onixie@gmail.com";
-     github = "onixie";
++
++  cargoSha256 = "sha256-toqt5vqEsflhqFargEcCXrb6ab748mn6k6/RH5d/3RA=";
++
++  meta = with lib; {
++    description = "A better pywall";
++    homepage = repoUrl;
++    license = licenses.mit;
++    maintainers = with maintainers; [onemoresuza];
++    downloadPage = "${repoUrl}/releases/tag/${version}";
++    platforms = platforms.unix;
++    mainProgram = "wallust";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6e5abe1fcde..fe1dbce04217 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35836,6 +35836,8 @@ with pkgs;
+ 
+   yuview = libsForQt5.yuview;
+ 
++  wallust = callPackage ../applications/misc/wallust { };
++
+   zam-plugins = callPackage ../applications/audio/zam-plugins { };
+ 
+   zammad = callPackage ../applications/networking/misc/zammad { };
