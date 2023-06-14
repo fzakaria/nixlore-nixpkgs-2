@@ -1,29 +1,18 @@
-From: "fwc" <fwc@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enochecker-test: init at 0.9.0
-Date: Wed, 14 Jun 2023 17:04:23 +0000
-Message-ID: <237770.rc1229927178@nixpkgs.nixlore.dev>
-In-Reply-To: <237770.rc1229876073@nixpkgs.nixlore.dev>
-References: <237770@nixpkgs.nixlore.dev> <237770.rc1229876073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse.tools.synadm: 0.41.2 -> 0.41.3
+Date: Wed, 14 Jun 2023 17:05:41 +0000
+Message-ID: <237796.r1479937447@nixpkgs.nixlore.dev>
+In-Reply-To: <237796@nixpkgs.nixlore.dev>
+References: <237796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237770#discussion_r1229927178
-X-GitHub-Login: fwc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237796#pullrequestreview-1479937447
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/enochecker_test/default.nix b/pkgs/development/python-modules/enochecker_test/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    pytest
-> +    requests
-> +    tomli
-> +    typish
-> +    urllib3
-> +  ];
-> +
-> +  doCheck = false;
+Changes requested.
 
-> Anyway, `pythonImportsCheck` is needed.
-
-Is it even when the package isn't really meant to be imported since it mainly contains a to-be executed script?
+Please remove the release note entry and squash your commits into a single one titled `synadm: 0.41.2 -> 0.41.3`.
+Thank you! :)
