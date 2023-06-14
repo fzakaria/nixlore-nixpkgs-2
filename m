@@ -1,38 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comical: refactor
-Date: Wed, 14 Jun 2023 14:50:13 +0000
-Message-ID: <237771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comical: refactor
+Date: Wed, 14 Jun 2023 14:50:14 +0000
+Message-ID: <237771.patch.60772dfe01b0@nixpkgs.nixlore.dev>
+In-Reply-To: <237771@nixpkgs.nixlore.dev>
+References: <237771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237771/commits/60772dfe01b0aacbe1546e627be5bd9e121572a3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237771
-base-commit: 39b3edb19d29865da7d09b8590594e4ec2167cd3
+ .../applications/graphics/comical/default.nix | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/comical/default.nix b/pkgs/applications/graphics/comical/default.nix
+index 00733e8a603b..208c0ea821cd 100644
+--- a/pkgs/applications/graphics/comical/default.nix
++++ b/pkgs/applications/graphics/comical/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, wxGTK32, util-linux, zlib, Cocoa }:
++{ lib
++, stdenv
++, fetchurl
++, hexdump
++, wxGTK32
++, zlib
++, Cocoa
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "comical";
+@@ -6,14 +13,19 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/comical/comical-${version}.tar.gz";
+-    sha256 = "0b6527cc06b25a937041f1eb248d0fd881cf055362097036b939817f785ab85e";
++    hash = "sha256-C2UnzAayWpNwQfHrJI0P2IHPBVNiCXA2uTmBf3hauF4=";
+   };
+ 
+-  patches = [ ./wxgtk-3.2.patch ];
++  patches = [
++    ./wxgtk-3.2.patch
++  ];
++
++  nativeBuildInputs = [
++    hexdump
++  ];
+ 
+   buildInputs = [
+     wxGTK32
+-    util-linux
+     zlib
+   ] ++ lib.optionals stdenv.isDarwin [
+     Cocoa
+@@ -25,7 +37,9 @@ stdenv.mkDerivation rec {
+     "CXX=${stdenv.cc.targetPrefix}c++"
+   ];
+ 
+-  preInstall = "mkdir -pv $out/bin";
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
+ 
+   meta = {
+     description = "Viewer of CBR and CBZ files, often used to store scanned comics";
