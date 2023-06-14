@@ -1,36 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackage.{cohttp,github-unix}: fix for OCaml 5.0
-Date: Wed, 14 Jun 2023 05:39:43 +0000
-Message-ID: <237686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.cohttp: fix for OCaml 5.0
+Date: Wed, 14 Jun 2023 05:39:44 +0000
+Message-ID: <237686.patch.4e0d46886790@nixpkgs.nixlore.dev>
+In-Reply-To: <237686@nixpkgs.nixlore.dev>
+References: <237686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237686/commits/4e0d4688679067ea9b29da6db0817a922c805775
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237686
-base-commit: ba1a6ec548000d4a50719d14e6f73f63016674d5
+ pkgs/development/ocaml-modules/cohttp/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+index 4747b7b8ef4c..8a1df8618dbf 100644
+--- a/pkgs/development/ocaml-modules/cohttp/default.nix
++++ b/pkgs/development/ocaml-modules/cohttp/default.nix
+@@ -9,13 +9,16 @@ buildDunePackage rec {
+   version = "5.1.0";
+ 
+   minimalOCamlVersion = "4.08";
+-  duneVersion = "3";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-v${version}.tbz";
+-    sha256 = "sha256-mINgeBO7DSsWd84gYjQNUQFqbh8KBZ+S2bYI/iVWMAc=";
++    hash = "sha256-mINgeBO7DSsWd84gYjQNUQFqbh8KBZ+S2bYI/iVWMAc=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace cohttp/src/dune --replace 'bytes base64' 'base64'
++  '';
++
+   buildInputs = [ jsonm ppx_sexp_conv ];
+ 
+   propagatedBuildInputs = [ base64 re stringext uri-sexp ];
