@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Wed, 14 Jun 2023 14:52:27 +0000
-Message-ID: <237439.rc1229752558@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 14:55:24 +0000
+Message-ID: <237439.rc1229757079@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1229732651@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1229732651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1229752558
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1229757079
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  #   /\       O(2m + m)     = O(3m)
 > +  #  /\ m      O(m + m)      = O(2m)
 
-nit²: `O(m) = O(m + m)`, so so both are correct
+Only as long as your O(2m), O(3m)… O(nm) do not want to have the same constant.
+
+Ideally it would even be `Θ(·)`, not `O(·)`…
