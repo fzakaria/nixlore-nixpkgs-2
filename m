@@ -1,27 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Tue, 13 Jun 2023 22:56:07 +0000
-Message-ID: <231951.rc1228782744@nixpkgs.nixlore.dev>
-In-Reply-To: <231951.rc1228368521@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev> <231951.rc1228368521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauri-mobile: unstable-2023-04-25 -> unstable-2023-06-06
+Date: Wed, 14 Jun 2023 01:49:49 +0000
+Message-ID: <231887.c1590317030@nixpkgs.nixlore.dev>
+In-Reply-To: <231887@nixpkgs.nixlore.dev>
+References: <231887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1228782744
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231887#issuecomment-1590317030
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/lanzaboote/tool.nix b/pkgs/tools/system/lanzaboote/tool.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, binutils-unwrapped
-> +, sbsigntool
-> +, rustPlatform
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +let
-> +  uefiPkgs = import ../../../../. {
+Result of `nixpkgs-review pr 231887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Introduced in d212bb81dcd4fa8b724d93e997aff287aa9c3c69
+  1 package built:
+
+- tauri-mobile
