@@ -1,25 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bump signal-desktop and signal-desktop-beta versions
-Date: Tue, 13 Jun 2023 17:41:34 +0000
-Message-ID: <226620.c1589757656@nixpkgs.nixlore.dev>
-In-Reply-To: <226620@nixpkgs.nixlore.dev>
-References: <226620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
+Date: Wed, 14 Jun 2023 00:31:30 +0000
+Message-ID: <226734.c1590250580@nixpkgs.nixlore.dev>
+In-Reply-To: <226734@nixpkgs.nixlore.dev>
+References: <226734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226620#issuecomment-1589757656
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#issuecomment-1590250580
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-226620-to-release-22.11 origin/release-22.11
-cd .worktree/backport-226620-to-release-22.11
-git checkout -b backport-226620-to-release-22.11
-ancref=$(git merge-base 484beb15dd5f7a5d3b1ad2a36dfaa325977b671b 6036c9910617bf470ff280779681285678bc0208)
-git cherry-pick -x $ancref..6036c9910617bf470ff280779681285678bc0208
-```
+getting this error building it.
+error: builder for '/nix/store/ccilmlgd4cc6aj5hfd9pbjnlv77jikfh-python3.10-onnxruntime-1.15.0.drv' failed with exit code 1;
+       last 10 log lines:
+       >     libgcc_s.so.1 -> found: /nix/store/5gk8zqasr9hdhm9nhl0y7g0g7bf5lvbc-gcc-12.2.0-libgcc/lib
+       > setting RPATH to: /nix/store/yazs3bdl481s2kyffgsa825ihy1adn8f-gcc-12.2.0-lib/lib:/nix/store/5gk8zqasr9hdhm9nhl0y7g0g7bf5lvbc-gcc-12.2.0-libgcc/lib
+       > auto-patchelf: 2 dependencies could not be satisfied
+       > error: auto-patchelf could not satisfy dependency libprotobuf-lite.so.32 wanted by /nix/store/9gybmja6g15d9ndg6cavi4myhl2bh8y0-python3.10-onnxruntime-1.15.0/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.so
