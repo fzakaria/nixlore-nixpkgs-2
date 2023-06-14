@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2023-06-10 -> 2023-06-14
-Date: Wed, 14 Jun 2023 21:05:22 +0000
-Message-ID: <237810.merged.1686776722@nixpkgs.nixlore.dev>
-In-Reply-To: <237810@nixpkgs.nixlore.dev>
-References: <237810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.14.7.2928 -> 5.14.10.3738
+Date: Wed, 14 Jun 2023 21:05:30 +0000
+Message-ID: <237764.c1591984572@nixpkgs.nixlore.dev>
+In-Reply-To: <237764@nixpkgs.nixlore.dev>
+References: <237764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237810
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237764#issuecomment-1591984572
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beaf2303c228d10cefb1646f90fe72e080342d1f.
+Result of `nixpkgs-review pr 237764` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zoom-us
