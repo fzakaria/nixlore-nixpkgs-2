@@ -1,19 +1,15 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-focus: init at 2022-11-01
-Date: Wed, 14 Jun 2023 18:28:16 +0000
-Message-ID: <237634.c1591784452@nixpkgs.nixlore.dev>
-In-Reply-To: <237634@nixpkgs.nixlore.dev>
-References: <237634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
+Date: Wed, 14 Jun 2023 18:31:28 +0000
+Message-ID: <237640.c1591788051@nixpkgs.nixlore.dev>
+In-Reply-To: <237640@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237634#issuecomment-1591784452
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#issuecomment-1591788051
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the script suffers from the same issue as #232078 , run an update until we fix the issue please.
-
-How would I go about running an update, if the problem is that the update mechanism is broken?
-
-Also #237627 seem to suffer the same problem.
+OK, I've addressed the comments. The only outstanding one is the tests question. Upstream does not package tests out of the git repo for use from the PyPI package source.
