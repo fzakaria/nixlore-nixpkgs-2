@@ -1,39 +1,80 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyJhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ios: init at 1.0.115
-Date: Wed, 14 Jun 2023 12:37:04 +0000
-Message-ID: <237747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ios: init at 1.0.115
+Date: Wed, 14 Jun 2023 12:37:05 +0000
+Message-ID: <237747.patch.5b4a509dbb66@nixpkgs.nixlore.dev>
+In-Reply-To: <237747@nixpkgs.nixlore.dev>
+References: <237747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237747/commits/5b4a509dbb667d9f6c746b08df9ca2796cc5d483
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Package for running various commands on ios devices, written in Golang - https://github.com/danielpaulus/go-ios .
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237747
-base-commit: d857b1261c86d7d8ff567112aa53b9e985a97e92
+ pkgs/tools/misc/go-ios/default.nix | 41 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/misc/go-ios/default.nix
+
+diff --git a/pkgs/tools/misc/go-ios/default.nix b/pkgs/tools/misc/go-ios/default.nix
+new file mode 100644
+index 000000000000..d16e023a9eb1
+--- /dev/null
++++ b/pkgs/tools/misc/go-ios/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "go-ios";
++  version = "1.0.115";
++
++  src = fetchFromGitHub {
++    owner = "danielpaulus";
++    repo = "go-ios";
++    rev = "v${version}";
++    sha256 = "sha256-pvgdGBLgRHvnGdAyA4Rrexkh5oRzVT7AYgKfLNfSf7M=";
++  };
++
++  vendorSha256 = "sha256-lLpvpT0QVVyy12HmtOQxagT0JNwRO7CcfkGhCpouH8w=";
++
++  excludedPackages = [
++    "restapi"
++  ];
++
++  checkFlags = [
++    "-tags=fast"
++  ];
++
++  postInstall = ''
++    # aligns the binary with what is expected from go-ios
++    mv $out/bin/go-ios $out/bin/ios
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "An operating system independent implementation of iOS device features";
++    homepage = "https://github.com/danielpaulus/go-ios";
++    license = licenses.mit;
++    maintainers = with maintainers; [ eyjhb ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e769b5162ad3..2e762d6fc2c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -883,6 +883,8 @@ with pkgs;
+ 
+   gomi = callPackage ../tools/misc/gomi { };
+ 
++  go-ios = callPackage ../tools/misc/go-ios { };
++
+   graph-easy = callPackage ../tools/graphics/graph-easy { };
+ 
+   mangal = callPackage ../applications/misc/mangal { };
