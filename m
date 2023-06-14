@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.apispec-webframeworks: init at 0.5.2
-Date: Wed, 14 Jun 2023 07:03:55 +0000
-Message-ID: <237201.merged.1686726235@nixpkgs.nixlore.dev>
-In-Reply-To: <237201@nixpkgs.nixlore.dev>
-References: <237201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.typer: 0.7.0 -> 0.9.0
+Date: Wed, 14 Jun 2023 07:04:09 +0000
+Message-ID: <237113.merged.1686726249@nixpkgs.nixlore.dev>
+In-Reply-To: <237113@nixpkgs.nixlore.dev>
+References: <237113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237113
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51ccd76a5c257fa2a41d6d83d42a2770a5a47481.
+Merged into master as d2ad111310a786a02a0fce2533429aa48b51116e.
