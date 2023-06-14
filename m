@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
-Date: Wed, 14 Jun 2023 01:41:21 +0000
-Message-ID: <237557.rc1228876103@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 01:43:48 +0000
+Message-ID: <237557.rc1228877210@nixpkgs.nixlore.dev>
 In-Reply-To: <237557.rc1228791568@nixpkgs.nixlore.dev>
 References: <237557@nixpkgs.nixlore.dev> <237557.rc1228791568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1228876103
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1228877210
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  mkAliasOptionModuleMD = mkAliasOptionModule;
 
-There's only ~10 calls to `mkAliasOptionModuleMD` in nixpkgs master. I'd say ideally we'd just replace all calls in-tree with `mkAliasOptionModule` in this PR, and then do another PR to remove `mkAliasOptionModuleMD` itself. Otherwise this deprecated function could stay around for a long time until someone takes the time to clean up.
+there may be uses out of tree we don't know about. keeping the alias doesn't hurt while we're not sure whether it's used anywhere else, and we'd really rather keep this pr focused on removing docbook instead of tacking on refactorings that removing docbook allows to happen.
