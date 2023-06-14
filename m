@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Wed, 14 Jun 2023 12:14:59 +0000
-Message-ID: <237640.c1591077723@nixpkgs.nixlore.dev>
-In-Reply-To: <237640@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: 5.4.6 -> 5.4.8
+Date: Wed, 14 Jun 2023 12:23:36 +0000
+Message-ID: <237695.c1591090320@nixpkgs.nixlore.dev>
+In-Reply-To: <237695@nixpkgs.nixlore.dev>
+References: <237695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#issuecomment-1591077723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237695#issuecomment-1591090320
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message prefix should be ``python310Packages.django-rapyd-modernauth``
+```
+8 packages marked as broken and skipped:
+octavePackages.fem-fenics octavePackages.image-acquisition octavePackages.level-set octavePackages.parallel octavePackages.sparsersb octavePackages.tisean octavePackages.vibes octavePackages.vrml
+
+179 packages built:
+abracadabra albert bpm-tools breath-theme cantor coqPackages.interval cubicsdr dump1090 eplot feedgnuplot fityk fornalder gama gitstats gnuplot gnuplot_aquaterm gnuplot_qt gnuradio3_8Packages.ais gnuradio3_8Packages.limesdr gnuradio3_8Packages.osmosdr gnuradio3_8Packages.osmosdr.dev gnuradio3_9Packages.osmosdr gnuradio3_9Packages.osmosdr.dev gnuradioPackages.osmosdr gnuradioPackages.osmosdr.dev gqrx gqrx-gr-audio gqrx-portaudio gretl image-analyzer iozone labplot latte-dock libqalculate libqalculate.dev libqalculate.doc librsb libsForQt5.bismuth libsForQt5.kde-cli-tools libsForQt5.kdeplasma-addons libsForQt5.kdev-php libsForQt5.kdev-python libsForQt5.kdevelop libsForQt5.kdevelop-unwrapped libsForQt5.khotkeys libsForQt5.khotkeys.bin libsForQt5.khotkeys.dev libsForQt5.kinfocenter libsForQt5.kmenuedit libsForQt5.krohnkite libsForQt5.kwin-dynamic-workspaces libsForQt5.kwin-tiling libsForQt5.kzones libsForQt5.parachute libsForQt5.plasma-bigscreen libsForQt5.plasma-browser-integration libsForQt5.plasma-desktop libsForQt5.plasma-disks libsForQt5.plasma-disks.bin libsForQt5.plasma-disks.dev libsForQt5.plasma-mobile libsForQt5.plasma-remotecontrollers libsForQt5.plasma-workspace libsForQt5.plasma-workspace.dev libsForQt5.powerdevil libsForQt5.systemsettings libsForQt5.systemsettings.bin libsForQt5.systemsettings.dev libsForQt5.xdg-desktop-portal-kde lightly-boehs lightly-qt ligo limesuite maxima maxima-ecl minc_widgets nasc octave octaveFull octavePackages.arduino octavePackages.audio octavePackages.bim octavePackages.bsltl octavePackages.cgi octavePackages.communications octavePackages.control octavePackages.data-smoothing octavePackages.database octavePackages.dataframe octavePackages.dicom octavePackages.divand octavePackages.doctest octavePackages.econometrics octavePackages.financial octavePackages.fits octavePackages.fpl octavePackages.fuzzy-logic-toolkit octavePackages.ga octavePackages.general octavePackages.generate_html octavePackages.geometry octavePackages.gsl octavePackages.image octavePackages.instrument-control octavePackages.interval octavePackages.io octavePackages.linear-algebra octavePackages.lssa octavePackages.ltfat octavePackages.mapping octavePackages.matgeom octavePackages.miscellaneous octavePackages.msh octavePackages.mvn octavePackages.nan octavePackages.ncarray octavePackages.netcdf octavePackages.nurbs octavePackages.ocl octavePackages.octclip octavePackages.octproj octavePackages.optics octavePackages.optim octavePackages.optiminterp octavePackages.quaternion octavePackages.queueing octavePackages.signal octavePackages.sockets octavePackages.splines octavePackages.statistics octavePackages.stk octavePackages.strings octavePackages.struct octavePackages.symbolic octavePackages.tsa octavePackages.video octavePackages.windows octavePackages.zeromq openems openwebrx openwebrx.dist pop-launcher pothos python310Packages.python-csxcad python310Packages.python-csxcad.dist python310Packages.python-openems python310Packages.python-openems.dist python310Packages.soapysdr-with-plugins python310Packages.termplotlib python310Packages.termplotlib.dist python311Packages.python-csxcad python311Packages.python-csxcad.dist python311Packages.python-openems python311Packages.python-openems.dist python311Packages.soapysdr-with-plugins python311Packages.termplotlib python311Packages.termplotlib.dist qalculate-gtk qalculate-qt qradiolink qtikz rofi-calc rtl_433 sage sageWithDoc sc-im sdrangel sigdigger siril soapysdr-with-plugins srsran suscan tsung urh urh.dist vpv wacomtablet welle-io wxmaxima
+```
