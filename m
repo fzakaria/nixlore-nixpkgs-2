@@ -1,46 +1,83 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libe-book: build with latest icu version
-Date: Wed, 14 Jun 2023 23:21:51 +0000
-Message-ID: <237846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libe-book: build with latest icu version
+Date: Wed, 14 Jun 2023 23:21:52 +0000
+Message-ID: <237846.patch.a07a127237fc@nixpkgs.nixlore.dev>
+In-Reply-To: <237846@nixpkgs.nixlore.dev>
+References: <237846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237846/commits/a07a127237fc0137fb1d9bc1c48f8ea72a9b7de7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*The number of icu versions in my system closure is too damn high.* :point_up:
+Fix compatibility with the latest icu version and refactor the
+derivation slightly.
 
-Fix compatibility with the latest icu version and refactor the derivation slightly.
-
-Updates the fetcher to use the sourceforge mirror over the unresolvable kent mirror.
+Updates the fetcher to use the sourceforge mirror over the unresolvable
+kent mirror.
 
 Remove icu58 workaround, it is not required anymore.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237846
-base-commit: d4317fa9432de8961c65d2e95b3a598832daf8f3
+ .../libraries/libe-book/default.nix           | 20 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/libe-book/default.nix b/pkgs/development/libraries/libe-book/default.nix
+index 095fb0ff79d0..f066e470568b 100644
+--- a/pkgs/development/libraries/libe-book/default.nix
++++ b/pkgs/development/libraries/libe-book/default.nix
+@@ -15,11 +15,20 @@
+ stdenv.mkDerivation rec {
+   pname = "libe-book";
+   version = "0.1.3";
++
+   src = fetchurl {
+-    url = "https://kent.dl.sourceforge.net/project/libebook/libe-book-${version}/libe-book-${version}.tar.xz";
+-    sha256 = "sha256-fo2P808ngxrKO8b5zFMsL5DSBXx3iWO4hP89HjTf4fk=";
++    url = "mirror://sourceforge/libebook/libe-book-${version}/libe-book-${version}.tar.xz";
++    hash = "sha256-fo2P808ngxrKO8b5zFMsL5DSBXx3iWO4hP89HjTf4fk=";
+   };
++
++  # restore compatibility with icu68+
++  postPatch = ''
++    substituteInPlace src/lib/EBOOKCharsetConverter.cpp --replace \
++      "TRUE, TRUE, &status)" \
++      "true, true, &status)"
++  '';
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     gperf
+     librevenge
+@@ -30,12 +39,9 @@ stdenv.mkDerivation rec {
+     zlib
+     liblangtag
+   ];
+-  # Boost 1.59 compatibility fix
+-  # Attempt removing when updating
+-  postPatch = ''
+-    sed -i 's,^CPPFLAGS.*,\0 -DBOOST_ERROR_CODE_HEADER_ONLY -DBOOST_SYSTEM_NO_DEPRECATED,' src/lib/Makefile.in
+-  '';
++
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-function";
++
+   meta = with lib; {
+     description = "Library for import of reflowable e-book formats";
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25c408635a47..6f647d600126 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22040,9 +22040,7 @@ with pkgs;
+ 
+   liblscp = callPackage ../development/libraries/liblscp { };
+ 
+-  libe-book = callPackage ../development/libraries/libe-book {
+-    icu = icu67;
+-  };
++  libe-book = callPackage ../development/libraries/libe-book { };
+ 
+   libemf2svg = callPackage ../development/libraries/libemf2svg { };
+ 
