@@ -1,33 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: init at 1.0.115
-Date: Wed, 14 Jun 2023 16:42:59 +0000
-Message-ID: <237747.rc1229904022@nixpkgs.nixlore.dev>
-In-Reply-To: <237747.patch.5b4a509dbb66@nixpkgs.nixlore.dev>
-References: <237747@nixpkgs.nixlore.dev> <237747.patch.5b4a509dbb66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.genson: init at 1.2.2
+Date: Wed, 14 Jun 2023 16:43:19 +0000
+Message-ID: <237775.rc1229904358@nixpkgs.nixlore.dev>
+In-Reply-To: <237775.patch.089dcf9e302e@nixpkgs.nixlore.dev>
+References: <237775@nixpkgs.nixlore.dev> <237775.patch.089dcf9e302e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237747#discussion_r1229904022
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237775#discussion_r1229904358
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/go-ios/default.nix b/pkgs/tools/misc/go-ios/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/genson/default.nix b/pkgs/development/python-modules/genson/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    # aligns the binary with what is expected from go-ios
-> +    mv $out/bin/go-ios $out/bin/ios
-> +  '';
+> +, fetchFromGitHub
+> +, jsonschema
+> +}:
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
-> +    description = "This is an operating system independent implementation of iOS device features. You can run UI tests, launch or kill apps, install apps etc. with it.";
+> +buildPythonPackage rec {
+> +  pname = "genson";
+> +  version = "1.2.2";
+> +  format = "setuptools";
 
-E.g.
+This package uses `pyproject.toml` and setuptools as build backend.
 
-```suggestion
-    description = "An operating system independent implementation of iOS device features";
-```
-
-See https://nixos.org/manual/nixpkgs/unstable/#var-meta-description and https://github.com/NixOS/nixpkgs/blob/0138c0f6edc6cc5cdc2f3894a1adc3e0ace4ce1a/CONTRIBUTING.md#submitting-changes
+https://github.com/wolverdude/GenSON/blob/2121a2450ceff5d90c6cabe4be8d6553c2ebca6d/pyproject.toml#L1-L3
