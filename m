@@ -1,17 +1,21 @@
-From: "hugosenari" <hugosenari@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.simpleOptions: new function to simplify options declaration
-Date: Wed, 14 Jun 2023 04:50:28 +0000
-Message-ID: <234990.c1590463471@nixpkgs.nixlore.dev>
-In-Reply-To: <234990@nixpkgs.nixlore.dev>
-References: <234990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.extendMkDerivation: init
+Date: Wed, 14 Jun 2023 06:18:50 +0000
+Message-ID: <234651.rc1229054857@nixpkgs.nixlore.dev>
+In-Reply-To: <234651.rc1210849842@nixpkgs.nixlore.dev>
+References: <234651@nixpkgs.nixlore.dev> <234651.rc1210849842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234990#issuecomment-1590463471
-X-GitHub-Login: hugosenari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1229054857
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, adding "stand alone project" to PR description "alternatives" section.
+> diff --git a/doc/builders/builders.chapter.md b/doc/builders/builders.chapter.md
+> @@ -0,0 +1,42 @@
+> +# The builders {#chap-builders}
+> +
+> +A Builder, in the context of Nixpkgs, are functions that produces derivations. (Don't confuse it with the `builder` input argument of function `derivation`, which refers to the path to the executable that builds the derivation.) Such function is usually designed to follow a specific workflow, so that one can produce a package by specifying a few options instead of messing up with the `derivation` function.
 
-["Stand alone project"](https://github.com/cruel-intentions/flu-type-a) to use it in another projects until we have proper documentation/consensus, also helps validate the idea.
+Following that line of reasoning "build helper" is also incorrect, because we're solely preprocessing before deriving. So in that case "deriver" or "deriver helper" or "derivation preprocessor" or "build planner" is more correct. Though actually they invoke `derivation` as well so they're not solely peprocessors either.
