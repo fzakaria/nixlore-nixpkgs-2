@@ -1,36 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/nix-ld: use mkPackageOptionMD
-Date: Wed, 14 Jun 2023 16:33:06 +0000
-Message-ID: <237793.patch.5ac7371bd1b9@nixpkgs.nixlore.dev>
-In-Reply-To: <237793@nixpkgs.nixlore.dev>
-References: <237793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GNOME updates 2023-06-14
+Date: Wed, 14 Jun 2023 16:34:16 +0000
+Message-ID: <237774.r1479888112@nixpkgs.nixlore.dev>
+In-Reply-To: <237774@nixpkgs.nixlore.dev>
+References: <237774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237793/commits/5ac7371bd1b99ca76930decc457e79fbae7e49ea
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237774#pullrequestreview-1479888112
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/nix-ld.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
-index 9e1297479ed4..d54b3917f89a 100644
---- a/nixos/modules/programs/nix-ld.nix
-+++ b/nixos/modules/programs/nix-ld.nix
-@@ -37,12 +37,7 @@ in
-   meta.maintainers = [ lib.maintainers.mic92 ];
-   options.programs.nix-ld = {
-     enable = lib.mkEnableOption (lib.mdDoc ''nix-ld, Documentation: <https://github.com/Mic92/nix-ld>'');
--    package = lib.mkOption {
--      type = lib.types.package;
--      description = lib.mdDoc "Which package to use for the nix-ld.";
--      default = pkgs.nix-ld;
--      defaultText = lib.literalExpression "pkgs.nix-ld";
--    };
-+    package = lib.mkPackageOptionMD pkgs "nix-ld" { };
-     libraries = lib.mkOption {
-       type = lib.types.listOf lib.types.package;
-       description = lib.mdDoc "Libraries that automatically become available to all programs. The default set includes common libraries.";
+Changelogs look good, if we're already on an alpha let's definitely move to a newer release.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
