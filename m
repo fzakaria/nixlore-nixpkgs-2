@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: various fixes
-Date: Tue, 13 Jun 2023 16:58:50 +0000
-Message-ID: <225860.merged.1686675530@nixpkgs.nixlore.dev>
-In-Reply-To: <225860@nixpkgs.nixlore.dev>
-References: <225860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
+Date: Wed, 14 Jun 2023 12:08:37 +0000
+Message-ID: <225877.c1591068714@nixpkgs.nixlore.dev>
+In-Reply-To: <225877@nixpkgs.nixlore.dev>
+References: <225877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#issuecomment-1591068714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 699d8d314d0679dae1bf9939e3e88357eae8b772.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2332
