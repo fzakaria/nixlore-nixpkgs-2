@@ -1,29 +1,45 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
-Date: Wed, 14 Jun 2023 00:17:00 +0000
-Message-ID: <236389.rc1228830429@nixpkgs.nixlore.dev>
-In-Reply-To: <236389.rc1221394970@nixpkgs.nixlore.dev>
-References: <236389@nixpkgs.nixlore.dev> <236389.rc1221394970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.29 -> 0.30
+Date: Wed, 14 Jun 2023 01:43:28 +0000
+Message-ID: <236494.c1590313171@nixpkgs.nixlore.dev>
+In-Reply-To: <236494@nixpkgs.nixlore.dev>
+References: <236494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1228830429
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236494#issuecomment-1590313171
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-> @@ -67,9 +67,9 @@ in
->         '';
->      };
->      hostPort = mkOption {
-> -      default = 22;
-> +      default = 31022;
+Result of `nixpkgs-review pr 236494` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Alternatively, we could not set a default port, and let the users configure this using an `override` or through the module system.
+  1 package marked as broken and skipped:
 
-Although it would break the following command:
+- yosys-bluespec
 
-```
-$ nix run nixpkgs#darwin.builder
-```
+  23 packages failed to build:
+
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+- mcy
+- python310Packages.amaranth
+- python310Packages.amaranth-boards
+- python310Packages.amaranth-boards.dist
+- python310Packages.amaranth-soc
+- python310Packages.amaranth-soc.dist
+- python310Packages.amaranth.dist
+- python310Packages.edalize
+- python310Packages.edalize.dist
+- python311Packages.amaranth
+- python311Packages.amaranth-boards
+- python311Packages.amaranth-boards.dist
+- python311Packages.amaranth-soc
+- python311Packages.amaranth-soc.dist
+- python311Packages.amaranth.dist
+- python311Packages.edalize
+- python311Packages.edalize.dist
+- symbiyosys
+- yosys
