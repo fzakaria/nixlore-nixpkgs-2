@@ -1,38 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dictdDBs.epo2eng: init at 1.0.1
-Date: Wed, 14 Jun 2023 14:58:16 +0000
-Message-ID: <237772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dictdDBs.epo2eng: init at 1.0.1
+Date: Wed, 14 Jun 2023 14:58:17 +0000
+Message-ID: <237772.patch.894d2b810793@nixpkgs.nixlore.dev>
+In-Reply-To: <237772@nixpkgs.nixlore.dev>
+References: <237772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237772/commits/894d2b8107938b06a4e640534bef2ad59e44ae39
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237772
-base-commit: 39b3edb19d29865da7d09b8590594e4ec2167cd3
+ pkgs/servers/dict/dictd-db.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/dict/dictd-db.nix b/pkgs/servers/dict/dictd-db.nix
+index 4098755af4c6..2e2191c5aaa3 100644
+--- a/pkgs/servers/dict/dictd-db.nix
++++ b/pkgs/servers/dict/dictd-db.nix
+@@ -56,6 +56,10 @@ in rec {
+     url = "mirror://sourceforge/freedict/eng-fra.tar.gz";
+     sha256 = "0fi6rrnbqnhc6lq8d0nmn30zdqkibrah0mxfg27hsn9z7alwbj3m";
+   }) "eng-fra" "en_UK";
++  epo2eng = makeDictdDB (fetchurl {
++    url = "https://download.freedict.org/dictionaries/epo-eng/1.0.1/freedict-epo-eng-1.0.1.dictd.tar.xz";
++    sha256 = "095xwqfc43dnm0g74i83lg03542f064jy2xbn3qnjxiwysz9ksnz";
++  }) "epo-eng" "epo-eng" "eo";
+   jpn2eng = makeDictdDB (fetchurl {
+     url = let version = "0.1";
+           in "mirror://sourceforge/freedict/jpn-eng/${version}/freedict-jpn-eng-${version}.dictd.tar.xz";
