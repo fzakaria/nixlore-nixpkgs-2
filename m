@@ -1,15 +1,17 @@
-From: "andreiz" <andreiz@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse.tools.synadm: 0.41.2 -> 0.41.3
-Date: Wed, 14 Jun 2023 19:23:20 +0000
-Message-ID: <237796.c1591851934@nixpkgs.nixlore.dev>
-In-Reply-To: <237796@nixpkgs.nixlore.dev>
-References: <237796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 4.8.3 -> 4.8.4
+Date: Wed, 14 Jun 2023 19:26:53 +0000
+Message-ID: <237767.r1480155816@nixpkgs.nixlore.dev>
+In-Reply-To: <237767@nixpkgs.nixlore.dev>
+References: <237767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237796#issuecomment-1591851934
-X-GitHub-Login: andreiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237767#pullrequestreview-1480155816
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry, I fat-fingered it. Will update with the proper commit shortly.
+Approved.
+
+Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
