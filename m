@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.typer: 0.7.0 -> 0.9.0
-Date: Wed, 14 Jun 2023 07:04:09 +0000
-Message-ID: <237113.merged.1686726249@nixpkgs.nixlore.dev>
-In-Reply-To: <237113@nixpkgs.nixlore.dev>
-References: <237113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove roy mirror
+Date: Wed, 14 Jun 2023 07:13:14 +0000
+Message-ID: <237552.c1590609479@nixpkgs.nixlore.dev>
+In-Reply-To: <237552@nixpkgs.nixlore.dev>
+References: <237552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237552#issuecomment-1590609479
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2ad111310a786a02a0fce2533429aa48b51116e.
+Damnit, sorry. I followed the `CONTRIBUTING.md` instructions and the `git rebase --onto upstream/staging... upstream/master` didn't change anything. So I did a straight rebase onto `staging` and pushed _that_, and ... yeah. Sorry for the noise.
