@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 2.7.0 -> 2.8.0
-Date: Wed, 14 Jun 2023 12:29:37 +0000
-Message-ID: <237705.merged.1686745777@nixpkgs.nixlore.dev>
-In-Reply-To: <237705@nixpkgs.nixlore.dev>
-References: <237705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemmy: 0.17.3 -> 0.17.4
+Date: Wed, 14 Jun 2023 12:33:26 +0000
+Message-ID: <237716.c1591106134@nixpkgs.nixlore.dev>
+In-Reply-To: <237716@nixpkgs.nixlore.dev>
+References: <237716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237716#issuecomment-1591106134
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d76a7f4232f46d79acfe0120c11be438d5a548fb.
+I didn't use the updater as it was completely broken. This update was manually done.
+
+CC @happysalada
