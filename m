@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rustywind
-Date: Wed, 14 Jun 2023 21:17:36 +0000
-Message-ID: <237807.c1591997124@nixpkgs.nixlore.dev>
-In-Reply-To: <237807@nixpkgs.nixlore.dev>
-References: <237807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrcodegen: fix on darwin
+Date: Wed, 14 Jun 2023 21:18:53 +0000
+Message-ID: <237795.rc1230180704@nixpkgs.nixlore.dev>
+In-Reply-To: <237795.patch.5dec4e04528e@nixpkgs.nixlore.dev>
+References: <237795@nixpkgs.nixlore.dev> <237795.patch.5dec4e04528e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237807#issuecomment-1591997124
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237795#discussion_r1230180704
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#237825
+> diff --git a/pkgs/development/libraries/qrcodegen/default.nix b/pkgs/development/libraries/qrcodegen/default.nix
+> @@ -14,9 +14,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-aci5SFBRNRrSub4XVJ2luHNZ2pAUegjgQ6pD9kpkaTY=";
+>    };
+>  
+> -  preBuild = ''
+> -    cd c/
+> -  '';
+> +  sourceRoot = "source/c";
+
+Why?
