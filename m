@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 23.05 changelog typo fix: buildFHSEnvChrootenv -> buildFHSEnvChroot
-Date: Wed, 14 Jun 2023 11:52:56 +0000
-Message-ID: <237688.merged.1686743576@nixpkgs.nixlore.dev>
-In-Reply-To: <237688@nixpkgs.nixlore.dev>
-References: <237688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove roy mirror
+Date: Wed, 14 Jun 2023 12:04:43 +0000
+Message-ID: <237693.merged.1686744283@nixpkgs.nixlore.dev>
+In-Reply-To: <237693@nixpkgs.nixlore.dev>
+References: <237693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237688
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccdd853b64f08a2aceb623bd9ff3fb3e7d0418d0.
+Merged into staging as 98ba032fe3a6143e650533447d910498abae5457.
