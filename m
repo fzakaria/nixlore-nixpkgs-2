@@ -1,12 +1,12 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
-Date: Tue, 13 Jun 2023 23:32:45 +0000
-Message-ID: <236389.rc1228805193@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jun 2023 00:17:00 +0000
+Message-ID: <236389.rc1228830429@nixpkgs.nixlore.dev>
 In-Reply-To: <236389.rc1221394970@nixpkgs.nixlore.dev>
 References: <236389@nixpkgs.nixlore.dev> <236389.rc1221394970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1228805193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1228830429
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -      default = 22;
 > +      default = 31022;
 
-I've updated this PR and added a way for consumers to be able to override `darwin.builder` more easily:
+Alternatively, we could not set a default port, and let the users configure this using an `override` or through the module system.
 
-[darwin.builder: allow overriding configuration](https://github.com/NixOS/nixpkgs/commit/dac055259ad4b2972abbffd805b672e40d912c2a)
+Although it would break the following command:
 
-My preference would be changing the default so that future users don't have to deal with exposing the VM on port 22, and with the above change, existing users can choose to use the existing port or switch to a different port with the updated instructions in the documentation.
+```
+$ nix run nixpkgs#darwin.builder
+```
