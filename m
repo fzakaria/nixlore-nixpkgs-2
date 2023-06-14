@@ -1,25 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 24.0.1 -> 24.1
-Date: Tue, 13 Jun 2023 17:45:43 +0000
-Message-ID: <232851.c1589765050@nixpkgs.nixlore.dev>
-In-Reply-To: <232851@nixpkgs.nixlore.dev>
-References: <232851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: init at 0.6.0
+Date: Wed, 14 Jun 2023 01:35:43 +0000
+Message-ID: <232891.c1590306531@nixpkgs.nixlore.dev>
+In-Reply-To: <232891@nixpkgs.nixlore.dev>
+References: <232891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232851#issuecomment-1589765050
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232891#issuecomment-1590306531
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-232851-to-release-22.11 origin/release-22.11
-cd .worktree/backport-232851-to-release-22.11
-git checkout -b backport-232851-to-release-22.11
-ancref=$(git merge-base 5dcb4a7ab75229fcd4b98e9cc84f21ac63787f12 2dfec9ca750d68af9a7237fe12d151d70b48055f)
-git cherry-pick -x $ancref..2dfec9ca750d68af9a7237fe12d151d70b48055f
-```
+They have 2 crates with the same version (vrl) one with a git dependency and one without.
+The last release of that crate was in may. I would bet that when the versions finally converge we won't have that problem anymore.
