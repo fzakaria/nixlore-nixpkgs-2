@@ -1,65 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.aiohttp` build failure on x86_64-linux as of `7403dd3f`
-Date: Wed, 14 Jun 2023 01:36:04 +0000
-Message-ID: <237662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
+Date: Wed, 14 Jun 2023 01:41:21 +0000
+Message-ID: <237557.rc1228876103@nixpkgs.nixlore.dev>
+In-Reply-To: <237557.rc1228791568@nixpkgs.nixlore.dev>
+References: <237557@nixpkgs.nixlore.dev> <237557.rc1228791568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237662
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1228876103
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1146,14 +1141,11 @@ let
+> [...]
+> -    use = id;
+> -    markdown = true;
+> -  };
+> +  /* Transitional version of mkAliasOptionModule that uses MD docs.
+> +
+> +     This function is no longer necessary and merely an alias of `mkAliasOptionModule`.
+> +  */
+> +  mkAliasOptionModuleMD = mkAliasOptionModule;
 
-## Issue description
-Build of `python39Packages.aiohttp` failed on x86_64-linux as of 7403dd3fe24c2133089bdeaef593ed02c34fcdae. This is currently breaking `python39Packages.tensorflow-bin`.
-```
-error: builder for '/nix/store/r9s1hlzw8vvxihrr1124b5rlr0j1c45q-python3.9-aiohttp-3.8.4.drv' failed with exit code 1;
-       last 10 log lines:
-       > XFAIL test_web_urldispatcher.py::test_decoded_url_match[pyloop-urldecoded_route_with_regex] - Regression in v3.7: https://github.com/aio-libs/aiohttp/issues/5621
-       > XFAIL test_web_urldispatcher.py::test_decoded_url_match[pyloop-urlencoded_route] - Regression in v3.7: https://github.com/aio-libs/aiohttp/issues/5621
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_match[no_sendfile-pyloop-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_match[no_sendfile-pyloop-Fri, 31 Dec 0000 23:59:59 GMT] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[sendfile-pyloop-additional_etags0-Fri, 31 Dec 9999 23:59:59 GMT] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[sendfile-pyloop-additional_etags1-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[no_sendfile-pyloop-additional_etags0-Fri, 31 Dec 9999 23:59:59 GMT] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > ERROR test_web_sendfile_functional.py::test_static_file_if_none_match[no_sendfile-pyloop-additional_etags1-] - pytest.PytestUnraisableExceptionWarning: Exception ignored in: <coroutine o...
-       > = 2556 passed, 17 skipped, 6 deselected, 7 xfailed, 6 errors in 321.18s (0:05:21) =
-       > /nix/store/74l4x6m97bvry7ccxv51h952ayvg2j46-stdenv-linux/setup: line 1596: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/r9s1hlzw8vvxihrr1124b5rlr0j1c45q-python3.9-aiohttp-3.8.4.drv'.
-error: 1 dependencies of derivation '/nix/store/wbvli2k3ga26g7cgvl1af2hpm923izg6-python3.9-google-auth-2.19.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qffy5pklz2hg58bckcpzhlhrj9588m3q-python3.9-google-auth-oauthlib-1.0.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/223m0774kg8m7kc5nb92qzpj7mm9nrcw-python3.9-tensorboard-2.11.0.drv' failed to build
-error (ignored): error: cannot unlink '/tmp/nix-build-python3.9-scipy-1.10.1.drv-0': Directory not empty
-error: 1 dependencies of derivation '/nix/store/r25lnixvcqqs8sa0ivd0592hy53064j7-python3.9-tensorflow-gpu-2.12.0.drv' failed to build
-```
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/5261570901)
-
-python39Packages.tensorflow-bin maintainers cc: @jyp @abbradar
-python39Packages.aiohttp maintainers cc: @dotlambda
-Other cc: n/a
-
-### Steps to reproduce
-1. Checkout nixpkgs at commit 7403dd3fe24c2133089bdeaef593ed02c34fcdae
-2. Run `nix-build -A python39Packages.aiohttp`
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1038-azure, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.1`
- - nixpkgs: `/nix/store/3dvkvicyllfw049ldrn94rrwigzrgr2k-source`
-```
-Contents of `~/.config/nixpkgs/config.nix`:
-```
-{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
-```
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/5261570901) that created this issue.
-- Internal tags: -3321889342189126935 7346540007659941935
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/237662
+There's only ~10 calls to `mkAliasOptionModuleMD` in nixpkgs master. I'd say ideally we'd just replace all calls in-tree with `mkAliasOptionModule` in this PR, and then do another PR to remove `mkAliasOptionModuleMD` itself. Otherwise this deprecated function could stay around for a long time until someone takes the time to clean up.
