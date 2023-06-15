@@ -1,42 +1,56 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiobookshelf: 2.2.20 -> 2.2.23
-Date: Thu, 15 Jun 2023 10:31:33 +0000
-Message-ID: <237903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: 2.2.20 -> 2.2.23
+Date: Thu, 15 Jun 2023 10:31:34 +0000
+Message-ID: <237903.patch.a2b597dd56a2@nixpkgs.nixlore.dev>
+In-Reply-To: <237903@nixpkgs.nixlore.dev>
+References: <237903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237903/commits/a2b597dd56a270c4717d3e80c5218c7e2a8f9085
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.21
-https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.22
-https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.23
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237903
-base-commit: 686111b8a6a8ab96afa5c2cd50b0787dc7c9ccf6
+ pkgs/servers/audiobookshelf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/audiobookshelf/default.nix b/pkgs/servers/audiobookshelf/default.nix
+index 774cbe9afb6c..f44019bf7cc4 100644
+--- a/pkgs/servers/audiobookshelf/default.nix
++++ b/pkgs/servers/audiobookshelf/default.nix
+@@ -4,13 +4,13 @@ let
+   nodejs = nodejs_18;
+ 
+   pname = "audiobookshelf";
+-  version = "2.2.20";
++  version = "2.2.23";
+ 
+   src = fetchFromGitHub {
+     owner = "advplyr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nQHWmBMPBPgIe1YQi8wFmZGnwHcmYFxzfWPxyTo16zk=";
++    sha256 = "sha256-dmeqxXrVKXFIYI5/CBvGN5wAssY2DC6fIRDr2+0EL+I=";
+   };
+ 
+   client = buildNpmPackage {
+@@ -24,7 +24,7 @@ let
+     NODE_OPTIONS = "--openssl-legacy-provider";
+ 
+     npmBuildScript = "generate";
+-    npmDepsHash = "sha256-gCeLDYuC8uK8lEWTPCxr9NlOS6ADP+1oukYR7/xZ0aA=";
++    npmDepsHash = "sha256-W4S8+4V4CrU9b+nbuH3+kKQKlIkOT9i72+YAWO/3gCQ=";
+   };
+ 
+   wrapper = import ./wrapper.nix {
+@@ -38,7 +38,7 @@ in buildNpmPackage {
+ 
+   dontNpmBuild = true;
+   npmInstallFlags = [ "--only-production" ];
+-  npmDepsHash = "sha256-LYvI+7KXXXyH6UuWEc2YdqoSdvljclLr8LlG7Cm2Pv8=";
++  npmDepsHash = "sha256-XBQNLcFHq6U/yknlXiIEGulTDTw1wLBnhEi3h5dtBuE=";
+ 
+   installPhase = ''
+     mkdir -p $out/opt/client
