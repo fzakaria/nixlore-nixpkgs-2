@@ -1,375 +1,158 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gcc: add args to common/builder.nix, split up script into phases
-Date: Thu, 15 Jun 2023 03:07:42 +0000
-Message-ID: <237856.patch.1157e1d85625@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] gcc: remove `builder = ../builder.sh` from gcc/${version}/default.nix
+Date: Thu, 15 Jun 2023 03:07:43 +0000
+Message-ID: <237856.patch.c413f5a6c104@nixpkgs.nixlore.dev>
 In-Reply-To: <237856@nixpkgs.nixlore.dev>
 References: <237856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856/commits/1157e1d85625dc1ff035f1781079971ed25dbf59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856/commits/c413f5a6c104ab62c41fb1abba919858a8fac56a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds arguments to `builder.nix`, making it a callable
-function, and splits up the single massive shell script into
-separate attributes for each phase.  It also drops the first two
-lines and the last line because these are part of the default
-builder.
-
-All script lines which were not part of a phase function have been
-moved into `preUnpack` since this is the first phase that runs.
-Subsequent commits will move parts of this to more sensible
-locations.
+This commit deletes the custom builder attribute from all gcc versions.
 ---
- .../compilers/gcc/common/builder.nix          | 293 +++++++++---------
- 1 file changed, 143 insertions(+), 150 deletions(-)
+ pkgs/development/compilers/gcc/10/default.nix  | 2 --
+ pkgs/development/compilers/gcc/11/default.nix  | 2 --
+ pkgs/development/compilers/gcc/12/default.nix  | 2 --
+ pkgs/development/compilers/gcc/13/default.nix  | 2 --
+ pkgs/development/compilers/gcc/4.8/default.nix | 2 --
+ pkgs/development/compilers/gcc/4.9/default.nix | 2 --
+ pkgs/development/compilers/gcc/6/default.nix   | 2 --
+ pkgs/development/compilers/gcc/7/default.nix   | 2 --
+ pkgs/development/compilers/gcc/8/default.nix   | 2 --
+ pkgs/development/compilers/gcc/9/default.nix   | 2 --
+ 10 files changed, 20 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 16f319485bef..d8ee1dbfa196 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -1,157 +1,156 @@
--if [ -e .attrs.sh ]; then source .attrs.sh; fi
--source $stdenv/setup
-+{ lib
-+, stdenv
-+}:
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index c61093c67c03..1069ab96b131 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -148,8 +148,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
  
-+originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-+  preUnpack = ''
-+    oldOpts="$(shopt -po nounset)" || true
-+    set -euo pipefail
- 
--oldOpts="$(shopt -po nounset)" || true
--set -euo pipefail
-+    export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
-+    mkdir "$NIX_FIXINC_DUMMY"
- 
-+    if test "$staticCompiler" = "1"; then
-+        EXTRA_LDFLAGS="-static"
-+    else
-+        EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
-+    fi
- 
--export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
--mkdir "$NIX_FIXINC_DUMMY"
+-  builder = ../builder.sh;
 -
--
--if test "$staticCompiler" = "1"; then
--    EXTRA_LDFLAGS="-static"
--else
--    EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
--fi
--
--
--# GCC interprets empty paths as ".", which we don't want.
--if test -z "''${CPATH-}"; then unset CPATH; fi
--if test -z "''${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
--echo "\$CPATH is \`''${CPATH-}'"
--echo "\$LIBRARY_PATH is \`''${LIBRARY_PATH-}'"
--
--if test "$noSysDirs" = "1"; then
--
--    declare \
--        EXTRA_FLAGS_FOR_BUILD EXTRA_FLAGS EXTRA_FLAGS_FOR_TARGET \
--        EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
--
--    # Extract flags from Bintools Wrappers
--    for post in '_FOR_BUILD' ""; do
--        curBintools="NIX_BINTOOLS''${post}"
--
--        declare -a extraLDFlags=()
--        if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
--            # Figure out what extra flags when linking to pass to the gcc
--            # compilers being generated to make sure that they use our libc.
--            extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
--            if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
--                extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
-+    # GCC interprets empty paths as ".", which we don't want.
-+    if test -z "''${CPATH-}"; then unset CPATH; fi
-+    if test -z "''${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
-+    echo "\$CPATH is \`''${CPATH-}'"
-+    echo "\$LIBRARY_PATH is \`''${LIBRARY_PATH-}'"
-+
-+    if test "$noSysDirs" = "1"; then
-+
-+        declare \
-+            EXTRA_FLAGS_FOR_BUILD EXTRA_FLAGS EXTRA_FLAGS_FOR_TARGET \
-+            EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
-+
-+        # Extract flags from Bintools Wrappers
-+        for post in '_FOR_BUILD' ""; do
-+            curBintools="NIX_BINTOOLS''${post}"
-+
-+            declare -a extraLDFlags=()
-+            if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
-+                # Figure out what extra flags when linking to pass to the gcc
-+                # compilers being generated to make sure that they use our libc.
-+                extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
-+                if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
-+                    extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
-+                fi
-+
-+                # The path to the Libc binaries such as `crti.o'.
-+                libc_libdir="$(< "''${!curBintools}/nix-support/orig-libc")/lib"
-+            else
-+                # Hack: support impure environments.
-+                extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
-+                libc_libdir="/usr/lib"
-             fi
--
--            # The path to the Libc binaries such as `crti.o'.
--            libc_libdir="$(< "''${!curBintools}/nix-support/orig-libc")/lib"
--        else
--            # Hack: support impure environments.
--            extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
--            libc_libdir="/usr/lib"
--        fi
--        extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
--                      "''${extraLDFlags[@]}")
--        for i in "''${extraLDFlags[@]}"; do
--            declare EXTRA_LDFLAGS''${post}+=" -Wl,$i"
-+            extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
-+                          "''${extraLDFlags[@]}")
-+            for i in "''${extraLDFlags[@]}"; do
-+                declare EXTRA_LDFLAGS''${post}+=" -Wl,$i"
-+            done
-         done
--    done
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "1wg4xdizkksmwi66mvv2v4pk3ja8x64m7v9gzhykzd3wrmdpsaf9";
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 92abdebe49b3..533da464ad46 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -161,8 +161,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
  
--    # Extract flags from CC Wrappers
--    for post in '_FOR_BUILD' ""; do
--        curCC="NIX_CC''${post}"
--        curFIXINC="NIX_FIXINC_DUMMY''${post}"
-+        # Extract flags from CC Wrappers
-+        for post in '_FOR_BUILD' ""; do
-+            curCC="NIX_CC''${post}"
-+            curFIXINC="NIX_FIXINC_DUMMY''${post}"
-+
-+            declare -a extraFlags=()
-+            if [[ -e "''${!curCC}/nix-support/orig-libc" ]]; then
-+                # Figure out what extra compiling flags to pass to the gcc compilers
-+                # being generated to make sure that they use our libc.
-+                extraFlags=($(< "''${!curCC}/nix-support/libc-crt1-cflags") $(< "''${!curCC}/nix-support/libc-cflags"))
-+
-+                # The path to the Libc headers
-+                libc_devdir="$(< "''${!curCC}/nix-support/orig-libc-dev")"
-+
-+                # Use *real* header files, otherwise a limits.h is generated that
-+                # does not include Libc's limits.h (notably missing SSIZE_MAX,
-+                # which breaks the build).
-+                declare NIX_FIXINC_DUMMY''${post}="$libc_devdir/include"
-+            else
-+                # Hack: support impure environments.
-+                extraFlags=("-isystem" "/usr/include")
-+                declare NIX_FIXINC_DUMMY''${post}=/usr/include
-+            fi
- 
--        declare -a extraFlags=()
--        if [[ -e "''${!curCC}/nix-support/orig-libc" ]]; then
--            # Figure out what extra compiling flags to pass to the gcc compilers
--            # being generated to make sure that they use our libc.
--            extraFlags=($(< "''${!curCC}/nix-support/libc-crt1-cflags") $(< "''${!curCC}/nix-support/libc-cflags"))
-+            extraFlags=("-I''${!curFIXINC}" "''${extraFlags[@]}")
-+
-+            # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
-+            # sure to explictly add them so that files compiled with the bootstrap
-+            # compiler are optimized and (optionally) contain debugging information
-+            # (info "(gccinstall) Building").
-+            if test -n "''${dontStrip-}"; then
-+                extraFlags=("-O2" "-g" "''${extraFlags[@]}")
-+            else
-+                # Don't pass `-g' at all; this saves space while building.
-+                extraFlags=("-O2" "''${extraFlags[@]}")
-+            fi
- 
--            # The path to the Libc headers
--            libc_devdir="$(< "''${!curCC}/nix-support/orig-libc-dev")"
-+            declare EXTRA_FLAGS''${post}="''${extraFlags[*]}"
-+        done
- 
--            # Use *real* header files, otherwise a limits.h is generated that
--            # does not include Libc's limits.h (notably missing SSIZE_MAX,
--            # which breaks the build).
--            declare NIX_FIXINC_DUMMY''${post}="$libc_devdir/include"
--        else
--            # Hack: support impure environments.
--            extraFlags=("-isystem" "/usr/include")
--            declare NIX_FIXINC_DUMMY''${post}=/usr/include
-+        if test -z "''${targetConfig-}"; then
-+            # host = target, so the flags are the same
-+            EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
-+            EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
-         fi
- 
--        extraFlags=("-I''${!curFIXINC}" "''${extraFlags[@]}")
-+        # CFLAGS_FOR_TARGET are needed for the libstdc++ configure script to find
-+        # the startfiles.
-+        # FLAGS_FOR_TARGET are needed for the target libraries to receive the -Bxxx
-+        # for the startfiles.
-+        makeFlagsArray+=(
-+            "BUILD_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
-+            "SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
-+            "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
- 
--        # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
--        # sure to explictly add them so that files compiled with the bootstrap
--        # compiler are optimized and (optionally) contain debugging information
--        # (info "(gccinstall) Building").
--        if test -n "''${dontStrip-}"; then
--            extraFlags=("-O2" "-g" "''${extraFlags[@]}")
--        else
--            # Don't pass `-g' at all; this saves space while building.
--            extraFlags=("-O2" "''${extraFlags[@]}")
--        fi
-+            "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
-+            #"LDFLAGS=$EXTRA_LDFLAGS"
-+            "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
- 
--        declare EXTRA_FLAGS''${post}="''${extraFlags[*]}"
--    done
-+            "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
-+            "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
-+            "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
- 
--    if test -z "''${targetConfig-}"; then
--        # host = target, so the flags are the same
--        EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
--        EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
--    fi
-+            # It seems there is a bug in GCC 5
-+            #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-+            #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
- 
--    # CFLAGS_FOR_TARGET are needed for the libstdc++ configure script to find
--    # the startfiles.
--    # FLAGS_FOR_TARGET are needed for the target libraries to receive the -Bxxx
--    # for the startfiles.
--    makeFlagsArray+=(
--        "BUILD_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
--        "SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
--        "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
+-  builder = ../builder.sh;
 -
--        "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
--        #"LDFLAGS=$EXTRA_LDFLAGS"
--        "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
--
--        "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
--        "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
--        "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
--
--        # It seems there is a bug in GCC 5
--        #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
--        #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
--
--        "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
--        "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
--        "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
--    )
--
--    if test -z "''${targetConfig-}"; then
--        makeFlagsArray+=(
--            "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
--            "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-+            "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-+            "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-+            "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-         )
--    fi
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     hash = "sha256-Py2yIrAH6KSiPNW6VnJu8I6LHx6yBV7nLBQCzqc6jdk=";
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 9665c2a9fe85..02a594be2b57 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -205,8 +205,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
  
--    if test "$crossStageStatic" == 1; then
--        # We don't want the gcc build to assume there will be a libc providing
--        # limits.h in this stage
--        makeFlagsArray+=(
--            'LIMITS_H_TEST=false'
--        )
--    else
--        makeFlagsArray+=(
--            'LIMITS_H_TEST=true'
--        )
-+        if test -z "''${targetConfig-}"; then
-+            makeFlagsArray+=(
-+                "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-+                "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-+            )
-+        fi
-+
-+        if test "$crossStageStatic" == 1; then
-+            # We don't want the gcc build to assume there will be a libc providing
-+            # limits.h in this stage
-+            makeFlagsArray+=(
-+                'LIMITS_H_TEST=false'
-+            )
-+        else
-+            makeFlagsArray+=(
-+                'LIMITS_H_TEST=true'
-+            )
-+        fi
-     fi
--fi
- 
--eval "$oldOpts"
-+    eval "$oldOpts"
-+  '';
- 
--providedPreConfigure="$preConfigure";
--preConfigure() {
-+  preConfigure = (originalAttrs.preConfigure or "") + ''
-     if test -n "$newlibSrc"; then
-         tar xvf "$newlibSrc" -C ..
-         ln -s ../newlib-*/newlib newlib
-@@ -174,23 +173,19 @@ preConfigure() {
-         configureFlags="$configureFlags --with-build-sysroot=`pwd`/.."
-     fi
- 
--    # Eval the preConfigure script from nix expression.
--    eval "$providedPreConfigure"
+-  builder = ../builder.sh;
 -
-     # Perform the build in a different directory.
-     mkdir ../build
-     cd ../build
-     configureScript=../$sourceRoot/configure
--}
--
--
--postConfigure() {
--    # Don't store the configure flags in the resulting executables.
--    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/d' -i Makefile
--}
-+  '';
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "sha256-lJpdT5nnhkIak7Uysi/6tVeN5zITaZdbka7Jet/ajDs=";
+diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
+index 1b73c251ce6f..60200bc1e6ea 100644
+--- a/pkgs/development/compilers/gcc/13/default.nix
++++ b/pkgs/development/compilers/gcc/13/default.nix
+@@ -199,8 +199,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
  
-+  postConfigure = ''
-+    # Avoid store paths when embedding ./configure flags into gcc.
-+    # Mangled arguments are still useful when reporting bugs upstream.
-+    sed -e "/TOPLEVEL_CONFIGURE_ARGUMENTS=/ s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i Makefile
-+  '';
- 
--preInstall() {
-+  preInstall = ''
-     mkdir -p "$out/''${targetConfig}/lib"
-     mkdir -p "''${!outputLib}/''${targetConfig}/lib"
-     # Make ‘lib64’ symlinks to ‘lib’.
-@@ -203,10 +198,9 @@ preInstall() {
-         ln -s lib "$out/''${targetConfig}/lib32"
-         ln -s lib "''${!outputLib}/''${targetConfig}/lib32"
-     fi
--}
-+  '';
- 
+-  builder = ../builder.sh;
 -
--postInstall() {
-+  postInstall = ''
-     # Move runtime libraries to lib output.
-     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.so*" "''${!outputLib}"
-     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.la"  "''${!outputLib}"
-@@ -284,6 +278,5 @@ postInstall() {
-             ln -sf "$man_prefix"gcc.1 "$i"
-         fi
-     done
--}
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "sha256-YdaE8Kpedqxlha2ImKJCeq3ol57V5/hUkihsTfwT7oY=";
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index fa856eff96e5..10a5d7e6a89a 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -197,8 +197,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
 -
--genericBuild
-+  '';
-+}))
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.bz2";
+     sha256 = "08yggr18v373a1ihj0rg2vd6psnic42b518xcgp3r9k81xz1xyr2";
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index bab79f968db3..1e3c284e0b19 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -214,8 +214,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
+-
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.bz2";
+     sha256 = "14l06m7nvcvb0igkbip58x59w3nq6315k6jcz3wr9ch1rn9d44bc";
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index f443babb4b70..e7c18c8bd696 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -203,8 +203,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
+-
+   src = if stdenv.targetPlatform.isVc4 then fetchFromGitHub {
+     owner = "itszor";
+     repo = "gcc-vc4";
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 5b6ea7ead50a..d677ab5d58d4 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -153,8 +153,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
+-
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "0qg6kqc5l72hpnj4vr6l0p69qav0rh4anlkk3y55540zy3klc6dq";
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index f903e264b0af..f008f80c6114 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -134,8 +134,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
+-
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "0l7d4m9jx124xsk6xardchgy2k5j5l2b15q322k31f0va4d8826k";
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 289212a13635..d0289f6d65be 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -148,8 +148,6 @@ lib.pipe (stdenv.mkDerivation ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
+ 
+-  builder = ../builder.sh;
+-
+   src = fetchurl {
+     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
+     sha256 = "13ygjmd938m0wmy946pxdhz9i1wq7z4w10l6pvidak0xxxj9yxi7";
