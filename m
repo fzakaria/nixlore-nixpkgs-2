@@ -1,44 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.w3lib: disable regressed test
-Date: Thu, 15 Jun 2023 21:46:22 +0000
-Message-ID: <238004.patch.4da393353d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/w3lib/default.nix
+Date: Thu, 15 Jun 2023 21:46:23 +0000
+Message-ID: <238004.patch.9bd307cf97b0@nixpkgs.nixlore.dev>
 In-Reply-To: <238004@nixpkgs.nixlore.dev>
 References: <238004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238004/commits/4da393353d6420853a80d5c115bc9b6a5ac9b6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238004/commits/9bd307cf97b0c44a30e57303547021ba57987b89
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And remove tests that are working again from disabledTests.
+Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
 ---
- pkgs/development/python-modules/w3lib/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/w3lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
-index a01b1e5f5f9d..a8edf965cb6b 100644
+index a8edf965cb6b..08ce68fdd616 100644
 --- a/pkgs/development/python-modules/w3lib/default.nix
 +++ b/pkgs/development/python-modules/w3lib/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonAtLeast
- , pythonOlder
- }:
- 
-@@ -25,8 +26,10 @@ buildPythonPackage rec {
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
      "w3lib"
    ];
  
--  disabledTests = [
--    "test_add_or_replace_parameter"
-+  disabledTests = lib.optional (pythonAtLeast "3.11") [
-+    # regressed on Python 3.11.4
-+    # https://github.com/scrapy/w3lib/issues/212
-+    "test_safe_url_string_url"
-   ];
- 
-   meta = with lib; {
+-  disabledTests = lib.optional (pythonAtLeast "3.11") [
++  disabledTests = lib.optionals (pythonAtLeast "3.11") [
+     # regressed on Python 3.11.4
+     # https://github.com/scrapy/w3lib/issues/212
+     "test_safe_url_string_url"
