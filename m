@@ -1,21 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud27: init
-Date: Thu, 15 Jun 2023 18:36:27 +0000
-Message-ID: <237736.c1593550583@nixpkgs.nixlore.dev>
-In-Reply-To: <237736@nixpkgs.nixlore.dev>
-References: <237736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-ld: 1.2.1 -> 1.2.2
+Date: Thu, 15 Jun 2023 18:40:00 +0000
+Message-ID: <237962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237736#issuecomment-1593550583
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237962
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disregard re apcu, that's fine.
+Diff: https://github.com/mic92/nix-ld/compare/1.2.1...1.2.2
 
-But... apparently you'd have to set `extraOptions."memcache.local"` etc because that's a key, not a dereference of an associative PHP array.
+###### Description of changes
 
-I completely missed that because the patches touching this somewhat went under my radar (I've seen the first one briefly, but never had sufficient time to review it). It worked for me fine because I configured that using `nextcloud-occ` (just like the old VM tests do).
+###### Things done
 
-Will push a fix, please retry then, that should fix your issue (confirmed that this warning appears when removing all `memcache.*` options from my `config.php`).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237962
+base-commit: cc3e5198707b9b5523643e791677d4135fb3aee7
