@@ -1,74 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloudPackages.apps.qownnotesapi: init at 23.6.0
-Date: Thu, 15 Jun 2023 21:06:41 +0000
-Message-ID: <237988.patch.1cb9ad903695@nixpkgs.nixlore.dev>
-In-Reply-To: <237988@nixpkgs.nixlore.dev>
-References: <237988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvscode-server: 1.79.0 -> 1.79.1
+Date: Thu, 15 Jun 2023 21:07:02 +0000
+Message-ID: <237989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237988/commits/1cb9ad903695e5a6ba117fe3840c9cd44aec7cb2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237989
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/packages/25.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/26.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
- 3 files changed, 21 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/servers/nextcloud/packages/25.json b/pkgs/servers/nextcloud/packages/25.json
-index bb93b61cd758..d37b8530de3b 100644
---- a/pkgs/servers/nextcloud/packages/25.json
-+++ b/pkgs/servers/nextcloud/packages/25.json
-@@ -169,6 +169,16 @@
-       "agpl"
-     ]
-   },
-+  "qownnotesapi": {
-+    "sha256": "1hkcqcc6y7x0zrc88qqmsf7mz0dl1kk06gsl6la3kr33fxr0cp0k",
-+    "url": "https://github.com/pbek/qownnotesapi/releases/download/v23.6.0/qownnotesapi-nc.tar.gz",
-+    "version": "23.6.0",
-+    "description": "QOwnNotesAPI is the Nextcloud/ownCloud API for [QOwnNotes](http://www.qownnotes.org), the open source notepad for Linux, macOS and Windows, that works together with the notes application of Nextcloud/ownCloud.\n\nThe only purpose of this App is to provide API access to your Nextcloud/ownCloud server for your QOwnNotes desktop installation, you cannot use this App for anything else, if you don't have QOwnNotes installed on your desktop computer!",
-+    "homepage": "https://github.com/pbek/qownnotesapi",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "registration": {
-     "sha256": "07dqc670qmdb3c8jjnj7azxxspjhiv6m9nrj960y3rjabyzy25m9",
-     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.1.0/registration-v2.1.0.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
-index 833f15fdd1b0..bcff05b3f238 100644
---- a/pkgs/servers/nextcloud/packages/26.json
-+++ b/pkgs/servers/nextcloud/packages/26.json
-@@ -169,6 +169,16 @@
-       "agpl"
-     ]
-   },
-+  "qownnotesapi": {
-+    "sha256": "1hkcqcc6y7x0zrc88qqmsf7mz0dl1kk06gsl6la3kr33fxr0cp0k",
-+    "url": "https://github.com/pbek/qownnotesapi/releases/download/v23.6.0/qownnotesapi-nc.tar.gz",
-+    "version": "23.6.0",
-+    "description": "QOwnNotesAPI is the Nextcloud/ownCloud API for [QOwnNotes](http://www.qownnotes.org), the open source notepad for Linux, macOS and Windows, that works together with the notes application of Nextcloud/ownCloud.\n\nThe only purpose of this App is to provide API access to your Nextcloud/ownCloud server for your QOwnNotes desktop installation, you cannot use this App for anything else, if you don't have QOwnNotes installed on your desktop computer!",
-+    "homepage": "https://github.com/pbek/qownnotesapi",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "registration": {
-     "sha256": "07dqc670qmdb3c8jjnj7azxxspjhiv6m9nrj960y3rjabyzy25m9",
-     "url": "https://github.com/nextcloud-releases/registration/releases/download/v2.1.0/registration-v2.1.0.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index 86e0ac7ef990..8f4ddd98c430 100644
---- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-+++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -16,6 +16,7 @@
- , "onlyoffice"
- , "polls"
- , "previewgenerator"
-+, "qownnotesapi"
- , "registration"
- , "spreed"
- , "tasks"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237989
+base-commit: 6d402731689fbeb403b03a0f486b8c8a26530d5a
