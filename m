@@ -1,25 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gtk3_3.24.37_=E2=86=92_3.24.38?=
-Date: Thu, 15 Jun 2023 00:37:02 +0000
-Message-ID: <237452.c1592164637@nixpkgs.nixlore.dev>
-In-Reply-To: <237452@nixpkgs.nixlore.dev>
-References: <237452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp: init at 12.2.0
+Date: Thu, 15 Jun 2023 00:41:08 +0000
+Message-ID: <237151.rc1230300175@nixpkgs.nixlore.dev>
+In-Reply-To: <237151.rc1230200378@nixpkgs.nixlore.dev>
+References: <237151@nixpkgs.nixlore.dev> <237151.rc1230200378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237452#issuecomment-1592164637
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237151#discussion_r1230300175
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> don't see this version-bump
+> diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    ln -s "${s.mpfr}"       "${s.mpfr.name}"
+> +    popd
+> +    DJGPP_PREFIX=$out ./build-djgpp.sh ${version}
+> +    runHook postBuild
+> +  '';
+> +
+> +  postInstall = let
+> +    extraBinDir = if i686Build then "i686-pc-msdosdjgpp" else "i586-pc-msdosdjgpp";
 
-https://github.com/NixOS/nixpkgs/commit/eb9d4dbe5c35febbe1e2c1118acfb7c279d58900 ([PR tracker](https://nixpk.gs/pr-tracker.html?pr=236817)), I usually just directly browse e.g. https://github.com/NixOS/nixpkgs/blob/staging/pkgs/development/libraries/gtk/3.x.nix to look for version...
-
-> nor a PR for it
-
-It's #236817, I have the (bad) habit of batching updates for the same desktop in one PR since I do the testing in batches, so I would expect it hard to find the corresponding PR... When I don't mention package name or attr path in title [I usually use](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+updates+in%3Atitle+author%3Abobby285271) `xxx updates` or `xxx updates YYYY-MM-DD` (if I am doing it frequent)
-
----
-
-I haven't done the backport yet, I guess I can take a look after the bump is in unstable channel for a while
+moving this into the snippet entirely since it's values are now constrained
