@@ -1,22 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.xz: init at 5.0.8
-Date: Thu, 15 Jun 2023 13:42:20 +0000
-Message-ID: <237870.rc1231037949@nixpkgs.nixlore.dev>
-In-Reply-To: <237870.rc1230986061@nixpkgs.nixlore.dev>
-References: <237870@nixpkgs.nixlore.dev> <237870.rc1230986061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] ssdfs-utils: init at 4.27
+Date: Thu, 15 Jun 2023 13:42:25 +0000
+Message-ID: <237922.merged.1686836545@nixpkgs.nixlore.dev>
+In-Reply-To: <237922@nixpkgs.nixlore.dev>
+References: <237922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237870#discussion_r1231037949
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237922
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-> @@ -83,6 +89,7 @@ lib.makeScope
->        echo ${heirloom.tests.get-version}
->        echo ${mes.compiler.tests.get-version}
->        echo ${tinycc-mes.compiler.tests.chain}
-> +      # echo ${xz.tests.get-version}
-
-Thanks for the catch!
+Merged into release-23.05 as 448565af2fbc82751f355f18ab32210c178e5b4a.
