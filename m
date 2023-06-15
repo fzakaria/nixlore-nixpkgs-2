@@ -1,13 +1,13 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update JAX
-Date: Thu, 15 Jun 2023 13:51:13 +0000
-Message-ID: <227145.rc1231052198@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 13:52:49 +0000
+Message-ID: <227145.rc1231054544@nixpkgs.nixlore.dev>
 In-Reply-To: <227145.rc1229550741@nixpkgs.nixlore.dev>
 References: <227145@nixpkgs.nixlore.dev> <227145.rc1229550741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1231052198
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1231054544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-eqajWUwylIYsS8gzEaCZLLr+1+34LXWhfKBjuwsEhhI=";
 > +    fetchSubmodules = true;
 
-Can `fetchSubmodules` now be removed?
+Done !
