@@ -1,38 +1,119 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rust/default-crate-overrides: sort, format, add onig_sys, zstd-sys, fix openssl-sys
-Date: Thu, 15 Jun 2023 19:46:25 +0000
-Message-ID: <237967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rust/default-crate-overrides: sort and format
+Date: Thu, 15 Jun 2023 19:46:26 +0000
+Message-ID: <237967.patch.58cb3310228f@nixpkgs.nixlore.dev>
+In-Reply-To: <237967@nixpkgs.nixlore.dev>
+References: <237967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237967/commits/58cb3310228f863e2555b13ad19ed9f3244f2358
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237967
-base-commit: 7a53daed2a71fd4b7b177bc48f2f9c996a5bb4b2
+ .../rust/default-crate-overrides.nix          | 66 +++++++++----------
+ 1 file changed, 32 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index e4db2c8a0573..68e36e5cc38b 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -1,46 +1,45 @@
+ { lib
+ , stdenv
++, alsa-lib
+ , atk
+-, pkg-config
++, autoconf
++, automake
++, cairo
++, capnproto
++, clang
++, cmake
+ , curl
+ , darwin
+-, libgit2
+-, gtk3
+-, libssh2
+-, openssl
+-, sqlite
+-, zlib
+ , dbus
+ , dbus-glib
++, fontconfig
++, foundationdb
++, freetype
+ , gdk-pixbuf
+-, cairo
+-, python3
+-, libsodium
+-, postgresql
++, glib
+ , gmp
+ , gobject-introspection
+-, foundationdb
+-, capnproto
+-, nettle
++, graphene
++, gtk3
+ , gtk4
+-, clang
+-, llvmPackages
++, libevdev
++, libgit2
++, libsodium
++, libssh2
++, libtool
+ , linux-pam
++, llvmPackages
++, nettle
++, openssl
+ , pango
+-, cmake
+-, glib
+-, freetype
+-, fontconfig
++, pkg-config
++, postgresql
++, protobuf
++, python3
+ , rdkafka
++, sqlite
+ , udev
+-, libevdev
+-, alsa-lib
+-, graphene
+-, protobuf
+-, autoconf
+-, automake
+-, libtool
+-, ...
++, zlib
+ }:
+ 
+ let
+@@ -52,6 +51,11 @@ in
+     buildInputs = [ alsa-lib ];
+   };
+ 
++  atk-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ atk ];
++  };
++
+   cairo-rs = attrs: {
+     buildInputs = [ cairo ];
+   };
+@@ -296,10 +300,4 @@ in
+   xcb = attrs: {
+     buildInputs = [ python3 ];
+   };
+-
+-  atk-sys = attrs: {
+-    nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [ atk ];
+-  };
+-
+ }
