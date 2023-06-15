@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: reduce source build time and binary size significantly
-Date: Wed, 14 Jun 2023 13:07:17 +0000
-Message-ID: <232426.c1591175266@nixpkgs.nixlore.dev>
-In-Reply-To: <232426@nixpkgs.nixlore.dev>
-References: <232426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap.stage0-posix: support x86_64-linux
+Date: Thu, 15 Jun 2023 03:17:35 +0000
+Message-ID: <232329.c1592285321@nixpkgs.nixlore.dev>
+In-Reply-To: <232329@nixpkgs.nixlore.dev>
+References: <232329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232426#issuecomment-1591175266
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232329#issuecomment-1592285321
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On https://github.com/NixOS/nixpkgs/issues/237761: should fat bins be the default?
-
-@SomeoneSerge you mentioned that there might already be an issue to track that discussion -- how does it fit in with the broader "which capabilities do we provide by default, and in what way"? As in, multi-capability binaries vs. single-capability binaries.
+Not sure if there's any reason to draft this? Let's go with it
