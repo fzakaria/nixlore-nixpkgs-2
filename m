@@ -1,40 +1,44 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.pg: use pkg-config instead of pg_config
-Date: Thu, 15 Jun 2023 03:29:18 +0000
-Message-ID: <237858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.pg: use pkg-config instead of pg_config
+Date: Thu, 15 Jun 2023 03:29:19 +0000
+Message-ID: <237858.patch.1a54459c1057@nixpkgs.nixlore.dev>
+In-Reply-To: <237858@nixpkgs.nixlore.dev>
+References: <237858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237858/commits/1a54459c105754304f5036757b497011e9b8f7ec
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change forces pg native extension to use pkg-config to locate libpq instead of running pg_config. It also removes an unnecessary reference to postgresql package since build flags are embedded in the output at `$out/${ruby.gemPath}/build_info/*`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change forces pg native extension to use pkg-config to locate libpq
+instead of running pg_config. It also removes an unnecessary reference
+to postgresql package since build flags are embedded in the output at
+`$out/${ruby.gemPath}/build_info/*`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237858
-base-commit: bd41eaf4498ae56a051de76de0f8f114a2059a12
+ pkgs/development/ruby-modules/gem-config/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 22794da25167..a9eb1f96ab84 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -573,9 +573,14 @@ in
+   };
+ 
+   pg = attrs: {
+-    buildFlags = [
+-      "--with-pg-config=${postgresql}/bin/pg_config"
+-    ];
++    # Force pkg-config lookup for libpq.
++    # See https://github.com/ged/ruby-pg/blob/6629dec6656f7ca27619e4675b45225d9e422112/ext/extconf.rb#L34-L55
++    #
++    # Note that setting --with-pg-config=${postgresql}/bin/pg_config would add
++    # an unnecessary reference to the entire postgresql package.
++    buildFlags = [ "--with-pg-config=ignore" ];
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ postgresql ];
+   };
+ 
+   psych = attrs: {
