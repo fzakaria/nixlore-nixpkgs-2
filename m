@@ -1,23 +1,40 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-nuget-deps: support netrc and private repositories
-Date: Thu, 15 Jun 2023 13:48:46 +0000
-Message-ID: <237926.r1481632410@nixpkgs.nixlore.dev>
-In-Reply-To: <237926@nixpkgs.nixlore.dev>
-References: <237926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.ev3dev2: fix build failure
+Date: Thu, 15 Jun 2023 13:49:09 +0000
+Message-ID: <237935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237926#pullrequestreview-1481632410
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237935
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-This is definitely an important change that fixes one of my pain points with .NET in Nix, however it cannot be merged in the current state to nixpkgs, since I believe there are multiple problems with using `builtins.fetchurl` in `nixpkgs`.
+Forgot to check my packages for ZHF 🥲
 
-You should instead make it so that `pkgs.fetchurl` is used by default, but a parameter allows using `builtins.fetchurl`. For starters, you can add ie. `private ? false` to `fetchNuGet` in `make-nuget-deps`, and change the fetcher based on that.
+###### Things done
 
-Thanks to that, we'll be able to use the builtin fetcher by setting `private = true;` in `deps.nix`. It will require manually editing the generated `deps.nix`, but it's a starter thats more likely to be accepted into nixpkgs.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also updating `dotnet.section.md` to provide examples on how to setup `netrc` and all would be good.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237935
+base-commit: adae46b0737c349b748655d68aa097b91be2ce8e
