@@ -1,19 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubeswitch pkg missing the script that makes it work
-Date: Thu, 15 Jun 2023 09:55:57 +0000
-Message-ID: <237886.c1592736222@nixpkgs.nixlore.dev>
-In-Reply-To: <237886@nixpkgs.nixlore.dev>
-References: <237886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] extra-container: 0.11 -> 0.12
+Date: Thu, 15 Jun 2023 09:56:30 +0000
+Message-ID: <237894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237886#issuecomment-1592736222
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237894
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @e-minguez, happy first issue!
+This adds compatibility with NixOS 23.05.
 
-About the kubeswitch, indeed, I did make this mistake as I am using it on my work machine which is not NixOS and I had done the standard installation in the past, so I got the binary from Nix, but not the script.
+[Release notes](https://github.com/erikarvstedt/extra-container/blob/master/CHANGELOG.md#012-2023-06-15).
 
-Honestly, I need time and a little bit of searching on how to handle scripts, as I have only messed with Go or Python packages (which have a nice interface, BTW).
+- [x] Tested on x86_64-linux
+
+cc @Lassulus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237894
+base-commit: ddc411a5c4dc76806eebd7c0a6b5b3ae677960fb
