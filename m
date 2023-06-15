@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.3.1 -> 4.3.2
-Date: Thu, 15 Jun 2023 07:51:26 +0000
-Message-ID: <237503.rc1230591290@nixpkgs.nixlore.dev>
-In-Reply-To: <237503.rc1230474581@nixpkgs.nixlore.dev>
-References: <237503@nixpkgs.nixlore.dev> <237503.rc1230474581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: add `gettext` to nativeBuildInputs
+Date: Thu, 15 Jun 2023 08:26:39 +0000
+Message-ID: <237406.c1592597289@nixpkgs.nixlore.dev>
+In-Reply-To: <237406@nixpkgs.nixlore.dev>
+References: <237406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237503#discussion_r1230591290
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237406#issuecomment-1592597289
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
-> @@ -1,29 +1,34 @@
-> [...]
-> -    rev = "v${version}";
-> -    hash = "sha256-Q+Q52W/MhurG3x0CIr0nv31qc4bdaLDk9AGGpMxKOcI=";
-> +    repo = finalAttrs.pname;
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-TmMHn/Zi/ZyJGHobEg9r1uLWu7e+8XJPwCvnUhQlD6I=";
->    };
->  
-> +  withCrypto = true ;
-
-I'm also wondering the same question. I have the feeling that this is not what it is supposed to be done.
+Double checked the build output, and it seems that `perl` maybe still required as a `buildInputs`, since the shebang of `lib/byobu/include/notify_osd` is `#!/usr/bin/perl` (and there's another reference of perl in `lib/byobu/include/mondrian`, which has to be manually patched)
