@@ -1,19 +1,17 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-tuna: init at 1.9.6
-Date: Thu, 15 Jun 2023 09:04:17 +0000
-Message-ID: <237813.c1592654569@nixpkgs.nixlore.dev>
-In-Reply-To: <237813@nixpkgs.nixlore.dev>
-References: <237813@nixpkgs.nixlore.dev>
+Subject: Re: chipsec: don't build kernel module in the Python module
+Date: Thu, 15 Jun 2023 09:06:02 +0000
+Message-ID: <237803.c1592657253@nixpkgs.nixlore.dev>
+In-Reply-To: <237803@nixpkgs.nixlore.dev>
+References: <237803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237813#issuecomment-1592654569
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237803#issuecomment-1592657253
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I believe that chipsec kernel module should be splitted into a separate derivation.
 
-  1 package built:
-
-- obs-studio-plugins.obs-tuna
+Yes, and it should be part of `kernelPackages`.
