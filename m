@@ -1,58 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "mdwn" <mdwn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/systemd-initrd-vconsole: fix test and improve reliability
-Date: Thu, 15 Jun 2023 18:52:10 +0000
-Message-ID: <237963.patch.cd5bf7221c50@nixpkgs.nixlore.dev>
-In-Reply-To: <237963@nixpkgs.nixlore.dev>
-References: <237963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.53.2 -> 1.53.3
+Date: Thu, 15 Jun 2023 18:56:09 +0000
+Message-ID: <237964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237963/commits/cd5bf7221c50592f13b33de2311c0022e50ac55d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237964
+X-GitHub-Login: mdwn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-initrd-vconsole.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Diff: https://github.com/golangci/golangci-lint/compare/v1.53.2...v1.53.3
 
-diff --git a/nixos/tests/systemd-initrd-vconsole.nix b/nixos/tests/systemd-initrd-vconsole.nix
-index b74df410c422..d4c2a57680c1 100644
---- a/nixos/tests/systemd-initrd-vconsole.nix
-+++ b/nixos/tests/systemd-initrd-vconsole.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-   name = "systemd-initrd-vconsole";
- 
-   nodes.machine = { pkgs, ... }: {
--    boot.kernelParams = [ "rd.systemd.unit=rescue.target" ];
-+    boot.kernelParams = lib.mkAfter [ "rd.systemd.unit=rescue.target" "loglevel=3" "udev.log_level=3" "systemd.log_level=warning" ];
- 
-     boot.initrd.systemd = {
-       enable = true;
-@@ -20,14 +20,23 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-     machine.start()
-     machine.wait_for_console_text("Press Enter for maintenance")
-     machine.send_console("\n")
--    machine.wait_for_console_text("Logging in with home")
-+
-+    # Wait for shell to become ready
-+    for _ in range(300):
-+      machine.send_console("printf '%s to receive commands:\\n' Ready\n")
-+      try:
-+        machine.wait_for_console_text("Ready to receive commands:", timeout=1)
-+        break
-+      except Exception:
-+        continue
-+    else:
-+      raise RuntimeError("Rescue shell never became ready")
- 
-     # Check keymap
--    machine.send_console("(printf '%s to receive text: \\n' Ready && read text && echo \"$text\") </dev/tty1\n")
-+    machine.send_console("(printf '%s to receive text:\\n' Ready && read text && echo \"$text\") </dev/tty1\n")
-     machine.wait_for_console_text("Ready to receive text:")
-     for key in "asdfjkl;\n":
-       machine.send_key(key)
-     machine.wait_for_console_text("arstneio")
--    machine.send_console("systemctl poweroff\n")
-   '';
- })
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237964
+base-commit: 4f992e8da039741e40de9cb15450bb621c562df7
