@@ -1,40 +1,45 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.brandonkirbyson.solarized-palenight: init at 1.0.1
-Date: Thu, 15 Jun 2023 20:50:51 +0000
-Message-ID: <237981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.brandonkirbyson.solarized-palenight: init at 1.0.1
+Date: Thu, 15 Jun 2023 20:50:52 +0000
+Message-ID: <237981.patch.22037c90b041@nixpkgs.nixlore.dev>
+In-Reply-To: <237981@nixpkgs.nixlore.dev>
+References: <237981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237981/commits/22037c90b041f343904b24e87bad520e22aefb3e
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add new extension
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237981
-base-commit: 1fab0a6526d0be9e091f18b9d4ace330a726a45e
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 25d7012651df..0bd0552a36ce 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -587,6 +587,22 @@ let
+         };
+       };
+ 
++      brandonkirbyson.solarized-palenight = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "solarized-palenight";
++          publisher = "BrandonKirbyson";
++          version = "1.0.1";
++          sha256 = "sha256-vVbaHSaBX6QzpnYMQlpPsJU1TQYJEBe8jq95muzwN0o=";
++        };
++        meta = {
++          description = " A solarized-palenight theme for vscode";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=BrandonKirbyson.solarized-palenight";
++          homepage = "https://github.com/BrandonKirbyson/Solarized-Palenight";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.sebtm ];
++        };
++      };
++
+       brettm12345.nixfmt-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "nixfmt-vscode";
