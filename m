@@ -1,15 +1,15 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "MarSoft" <MarSoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/buildkite-agents: simplify service definition
-Date: Thu, 15 Jun 2023 23:32:58 +0000
-Message-ID: <236778.c1593845045@nixpkgs.nixlore.dev>
-In-Reply-To: <236778@nixpkgs.nixlore.dev>
-References: <236778@nixpkgs.nixlore.dev>
+Subject: Re: Moonraker and optional runtime dependencies
+Date: Thu, 15 Jun 2023 23:35:45 +0000
+Message-ID: <236834.c1593846488@nixpkgs.nixlore.dev>
+In-Reply-To: <236834@nixpkgs.nixlore.dev>
+References: <236834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236778#issuecomment-1593845045
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236834#issuecomment-1593846488
+X-GitHub-Login: MarSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thank you! Applied and squashed to one commit with details in the message.
+Looks good! I'll test the current state of your PR.
