@@ -1,15 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] natron: 2.3.15 -> 2.5.0
-Date: Wed, 14 Jun 2023 08:12:19 +0000
-Message-ID: <222125.c1590696019@nixpkgs.nixlore.dev>
-In-Reply-To: <222125@nixpkgs.nixlore.dev>
-References: <222125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add indication for the nix option
+Date: Thu, 15 Jun 2023 21:15:20 +0000
+Message-ID: <222390.r1482397404@nixpkgs.nixlore.dev>
+In-Reply-To: <222390@nixpkgs.nixlore.dev>
+References: <222390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222125#issuecomment-1590696019
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222390#pullrequestreview-1482397404
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! But out of curiosity, if you managed to include OpenFX’s plugin, is there any reason why you don’t install them by default? I guess most people would be disturbed if Natron comes without any builtin plugin, and they might not realize that there is another package for that.
+Approved.
+
+Reviewed-by: spinus <spinus@users.noreply.github.com>
