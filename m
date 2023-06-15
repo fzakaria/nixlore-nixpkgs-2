@@ -1,31 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Thu, 15 Jun 2023 21:35:37 +0000
-Message-ID: <237824.rc1231558420@nixpkgs.nixlore.dev>
-In-Reply-To: <237824.patch.a9508880249b@nixpkgs.nixlore.dev>
-References: <237824@nixpkgs.nixlore.dev> <237824.patch.a9508880249b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-philipsjs: 3.0.1 -> 3.1.0
+Date: Thu, 15 Jun 2023 21:36:11 +0000
+Message-ID: <237997.c1593753869@nixpkgs.nixlore.dev>
+In-Reply-To: <237997@nixpkgs.nixlore.dev>
+References: <237997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231558420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237997#issuecomment-1593753869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/webapps
-> +    cp $src $out/webapps/guacamole.war
+Result of `nixpkgs-review pr 237997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    cp $src $out/share/guacamole/guacamole.war
-```
+  5 packages built:
 
-or is that a tomcat thing?
+- home-assistant-component-tests.philips_js
+- python310Packages.ha-philipsjs
+- python310Packages.ha-philipsjs.dist
+- python311Packages.ha-philipsjs
+- python311Packages.ha-philipsjs.dist
