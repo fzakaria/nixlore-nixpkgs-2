@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.logical-unification: 0.4.5 -> 0.4.6
-Date: Thu, 15 Jun 2023 07:33:13 +0000
-Message-ID: <237859.merged.1686814393@nixpkgs.nixlore.dev>
-In-Reply-To: <237859@nixpkgs.nixlore.dev>
-References: <237859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5: Remove unused import+variable
+Date: Thu, 15 Jun 2023 07:33:48 +0000
+Message-ID: <237845.merged.1686814428@nixpkgs.nixlore.dev>
+In-Reply-To: <237845@nixpkgs.nixlore.dev>
+References: <237845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237859
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27f16866d0160ba3662f7038190ce171d70cfcc5.
+Merged into master as f1d066dc1fb8d37f14ddc2d041cb5b7b0aec003a.
