@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/adguardhome: Add `allowDHCP` option
-Date: Thu, 15 Jun 2023 09:22:24 +0000
-Message-ID: <209068.rc1230716092@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 10:28:26 +0000
+Message-ID: <209068.rc1230796102@nixpkgs.nixlore.dev>
 In-Reply-To: <209068.rc1064743475@nixpkgs.nixlore.dev>
 References: <209068@nixpkgs.nixlore.dev> <209068.rc1064743475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209068#discussion_r1230716092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209068#discussion_r1230796102
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,13 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    allowDHCP = mkOption {
 > +      default = attrByPath [ "settings" "dhcp" "enabled" ] false cfg;
 
-```suggestion
-      default = cfg.settings.dhcp.enabled or false;
-```
-
-that should work
-
-```
-nix-repl> lib.some.thing.random or 1
-1
-```
+That appears to be working fine, tests remain passing with this change. I've updated `defaultText` accordingly.
