@@ -1,37 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libe-book: build with latest icu version
-Date: Thu, 15 Jun 2023 01:47:14 +0000
-Message-ID: <237846.c1592214012@nixpkgs.nixlore.dev>
-In-Reply-To: <237846@nixpkgs.nixlore.dev>
-References: <237846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsciter: run deadnix, statix
+Date: Thu, 15 Jun 2023 02:05:48 +0000
+Message-ID: <237850.r1480546812@nixpkgs.nixlore.dev>
+In-Reply-To: <237850@nixpkgs.nixlore.dev>
+References: <237850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237846#issuecomment-1592214012
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237850#pullrequestreview-1480546812
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  19 packages built:
-
-- glabels
-- jpsxdec
-- libe-book
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-still-unwrapped
-- paperwork
-- paperwork.dist
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-backend.dist
-- python310Packages.paperwork-shell
-- python310Packages.paperwork-shell.dist
-- python311Packages.paperwork-backend
-- python311Packages.paperwork-backend.dist
-- python311Packages.paperwork-shell
-- python311Packages.paperwork-shell.dist
-- unoconv
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
