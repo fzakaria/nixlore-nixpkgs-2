@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tomaskala" <tomaskala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plymouth: unstable-2021-10-18 -> unstable-2023-06-05
-Date: Thu, 15 Jun 2023 11:32:40 +0000
-Message-ID: <237908.rc1230872091@nixpkgs.nixlore.dev>
-In-Reply-To: <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
-References: <237908@nixpkgs.nixlore.dev> <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
+Date: Thu, 15 Jun 2023 11:32:49 +0000
+Message-ID: <237838.rc1230872287@nixpkgs.nixlore.dev>
+In-Reply-To: <237838.rc1230252647@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev> <237838.rc1230252647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237908#discussion_r1230872091
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1230872287
+X-GitHub-Login: tomaskala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-> @@ -1,102 +1,112 @@
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -428,7 +454,36 @@ in
 > [...]
-> -    sha256 = "sha256-+AP4ALOFdYFt/8MDXjMaHptkogCwK1iXKuza1zfMaws=";
-> +    rev = "a5eda165689864cc9a25ec14fd8c6da458598f42";
-> +    hash = "sha256-TpMZZ0naC4D0Knmclc8JpmXPfnpM6q8YotIkNX+aRVo=";
->    };
->  
-> +  patches = [
-> +    ./dont-create-broken-symlink.patch
-> +    ./add-runtime-plugin-path.patch
+> +                "Usually in format `/var/lib/postgresql/<version>`";
+> +            };
+> +          };
+> +        });
+> +        default = [];
+> +        description = lib.mdDoc
+> +          "List of postgres versions we support upgrading from";
+> +      };
 
-Please add context (why this patch is needed and high-level overview what it does) as a comment so it is not lost on GitHub.
+I think the idea was to support multiple machines, each possibly running a different postgres version. This way, we could upgrade all of them to the same version with a single configuration. For a single machine, it might be confusing.
+
+To be honest, I'd also prefer a single package & directory to upgrade from. If we decide to keep the list version, I'd add more description why that's useful and how to use it when upgrading just a single machine.
