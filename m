@@ -1,15 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.4-rc4 -> 6.4-rc6
-Date: Thu, 15 Jun 2023 12:15:56 +0000
-Message-ID: <237918.c1592932280@nixpkgs.nixlore.dev>
-In-Reply-To: <237918@nixpkgs.nixlore.dev>
-References: <237918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: make update.sh more robust
+Date: Thu, 15 Jun 2023 12:16:35 +0000
+Message-ID: <237909.c1592933251@nixpkgs.nixlore.dev>
+In-Reply-To: <237909@nixpkgs.nixlore.dev>
+References: <237909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237918#issuecomment-1592932280
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237909#issuecomment-1592933251
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport depends on https://github.com/NixOS/nixpkgs/pull/235175
+The fix is just changing the need in which dir people run the script from.
+
+May I suggest to run this:
+```
+nix-build -A lemmy-server -A lemmy-ui --dry-run
+```
+at the beginning of the script and if by any reason it fails have a nice error message for the user, something in the lines of:
+```
+Error: Please check from which directory you ran the script from, it needs to be run from ./nixpkgs/blabla/ directory. 
+```
+
+Edit: it really does not matter the requirements on where the script is being run, what matter is meaningful error.
