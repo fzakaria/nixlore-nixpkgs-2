@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `lib.path.hasPrefix`: init
-Date: Thu, 15 Jun 2023 21:44:05 +0000
-Message-ID: <237610.rc1231563882@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 21:52:15 +0000
+Message-ID: <237610.rc1231568794@nixpkgs.nixlore.dev>
 In-Reply-To: <237610.rc1231520860@nixpkgs.nixlore.dev>
 References: <237610@nixpkgs.nixlore.dev> <237610.rc1231520860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610#discussion_r1231563882
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610#discussion_r1231568794
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              first argument: "${toString path1}" with root "${toString path1Deconstructed.root}"
 > +              second argument: "${toString path2}" with root "${toString path2Deconstructed.root}"'';
 
-> * We can always remove throws afterwards, it's backwards compatible
-
-We'd break code that relies on this function for input validation. Just because it works for valid inputs doesn't mean that changing it won't lead to hard to troubleshoot problems for others. Basically your third point, but with a time / change aspect added.
+True, though I'd argue that backwards compatibility conventionally only means "If it worked before it should work in the future", a one-way implication, so something not working now doesn't mean it will continue not working in the future.
