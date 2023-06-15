@@ -1,24 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.xz: init at 5.0.8
-Date: Thu, 15 Jun 2023 13:07:06 +0000
-Message-ID: <237870.rc1230986061@nixpkgs.nixlore.dev>
-In-Reply-To: <237870.patch.43f5975c69bd@nixpkgs.nixlore.dev>
-References: <237870@nixpkgs.nixlore.dev> <237870.patch.43f5975c69bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] ocamlPackage.{cohttp,github-unix}: fix for OCaml 5.0
+Date: Thu, 15 Jun 2023 13:08:05 +0000
+Message-ID: <237910.merged.1686834485@nixpkgs.nixlore.dev>
+In-Reply-To: <237910@nixpkgs.nixlore.dev>
+References: <237910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237870#discussion_r1230986061
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237910
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-> @@ -83,6 +89,7 @@ lib.makeScope
->        echo ${heirloom.tests.get-version}
->        echo ${mes.compiler.tests.get-version}
->        echo ${tinycc-mes.compiler.tests.chain}
-> +      # echo ${xz.tests.get-version}
-
-```suggestion
-      echo ${xz.tests.get-version}
-```
+Merged into release-23.05 as 2cbae0bfe916fd043a2c1dc6fd998ded55ed222e.
