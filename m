@@ -1,23 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "code-asher" <code-asher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyatv: 0.12.1 -> 0.13.0
-Date: Thu, 15 Jun 2023 21:30:20 +0000
-Message-ID: <238000.c1593748533@nixpkgs.nixlore.dev>
-In-Reply-To: <238000@nixpkgs.nixlore.dev>
-References: <238000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: 4.12.0 -> 4.13.0
+Date: Thu, 15 Jun 2023 21:31:00 +0000
+Message-ID: <237986.rc1231555163@nixpkgs.nixlore.dev>
+In-Reply-To: <237986.rc1231552203@nixpkgs.nixlore.dev>
+References: <237986@nixpkgs.nixlore.dev> <237986.rc1231552203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238000#issuecomment-1593748533
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237986#discussion_r1231555163
+X-GitHub-Login: code-asher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -57,14 +57,15 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "code-server";
+> -  version = "4.12.0";
+> +  version = "4.13.0";
+> +  commit = "2798322b03e7f446f59c5142215c11711ed7a427";
 
-  5 packages built:
-
-- home-assistant-component-tests.apple_tv
-- python310Packages.pyatv
-- python310Packages.pyatv.dist
-- python311Packages.pyatv
-- python311Packages.pyatv.dist
+Ahh that makes sense!
