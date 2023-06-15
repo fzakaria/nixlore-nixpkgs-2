@@ -1,40 +1,39 @@
-From: "ners" <ners@gmx.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ssdfs-utils: 4.24 -> 4.27
-Date: Thu, 15 Jun 2023 12:36:47 +0000
-Message-ID: <237922.patch.6e9acbf8663d@nixpkgs.nixlore.dev>
-In-Reply-To: <237922@nixpkgs.nixlore.dev>
-References: <237922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.yarl: fix tests
+Date: Thu, 15 Jun 2023 12:41:06 +0000
+Message-ID: <237923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237922/commits/6e9acbf8663dad04a34b0f03d14c80242895075d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d666b34082a04cee0a305f1c1405b215e675c9f)
----
- pkgs/tools/filesystems/ssdfs-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/NixOS/nixpkgs/pull/237233#issuecomment-1592409206
 
-diff --git a/pkgs/tools/filesystems/ssdfs-utils/default.nix b/pkgs/tools/filesystems/ssdfs-utils/default.nix
-index 04f348b2528a..467e24724ff1 100644
---- a/pkgs/tools/filesystems/ssdfs-utils/default.nix
-+++ b/pkgs/tools/filesystems/ssdfs-utils/default.nix
-@@ -12,13 +12,13 @@ stdenv.mkDerivation {
-   # as ssdfs-utils, not ssdfs-tools.
-   pname = "ssdfs-utils";
-   # The version is taken from `configure.ac`, there are no tags.
--  version = "4.24";
-+  version = "4.27";
- 
-   src = fetchFromGitHub {
-     owner = "dubeyko";
-     repo = "ssdfs-tools";
--    rev = "0a3ca85b454e56cf2422f33663639ad13fc792dd";
--    hash = "sha256-pzpwbvo0BR4fG6Cnxb9GdH/UZlJ6C5am7TULSLEzdvI=";
-+    rev = "9b647d73b34dc2e18ed04bfcf5e260ffb8242dd5";
-+    hash = "sha256-7I7h6Szb/oXtkypd7Nk4AFrTEsn9Y/1/u+IaL63zRVI=";
-   };
- 
-   strictDeps = true;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237923
+base-commit: 036d56d643c27efe8755cc0fe3b641a9829f3d9b
