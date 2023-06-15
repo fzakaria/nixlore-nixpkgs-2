@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] ocamlPackage.{cohttp,github-unix}: fix for OCaml 5.0
-Date: Thu, 15 Jun 2023 13:08:05 +0000
-Message-ID: <237910.merged.1686834485@nixpkgs.nixlore.dev>
-In-Reply-To: <237910@nixpkgs.nixlore.dev>
-References: <237910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.xz: init at 5.0.8
+Date: Thu, 15 Jun 2023 13:09:09 +0000
+Message-ID: <237870.r1481529275@nixpkgs.nixlore.dev>
+In-Reply-To: <237870@nixpkgs.nixlore.dev>
+References: <237870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237910
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237870#pullrequestreview-1481529275
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2cbae0bfe916fd043a2c1dc6fd998ded55ed222e.
+Approved.
+
+Is the test meant to be commented out?
+
+Otherwise LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
