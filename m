@@ -1,45 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.yarl: fix tests
-Date: Thu, 15 Jun 2023 12:41:07 +0000
-Message-ID: <237923.patch.f1962a4cf1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <237923@nixpkgs.nixlore.dev>
-References: <237923@nixpkgs.nixlore.dev>
+Subject: Re: Package request: B00merang-Artwork/Windows-10
+Date: Thu, 15 Jun 2023 12:42:59 +0000
+Message-ID: <237726.c1592973235@nixpkgs.nixlore.dev>
+In-Reply-To: <237726@nixpkgs.nixlore.dev>
+References: <237726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237923/commits/f1962a4cf1a50d2e67d0dff5f8e4e0cddd101aa8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237726#issuecomment-1592973235
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yarl/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+<https://b00merang.weebly.com/licensing.html>:
 
-diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
-index 1a1295d29bee..b17b845f3340 100644
---- a/pkgs/development/python-modules/yarl/default.nix
-+++ b/pkgs/development/python-modules/yarl/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , pythonAtLeast
- , pythonOlder
- , idna
-@@ -22,6 +23,14 @@ buildPythonPackage rec {
-     hash = "sha256-SdQ0AsbjATrQl4YCv2v1MoU1xI0ZIwS5G5ejxnkLFWI=";
-   };
- 
-+  patches = [
-+    # https://github.com/aio-libs/yarl/issues/876
-+    (fetchpatch {
-+      url = "https://github.com/aio-libs/yarl/commit/0a94c6e4948e00fff072c0cf367afbf4ac36f906.patch";
-+      hash = "sha256-bqT46OLZLkBef8FQ1L95ITD70mC3+WIkr3+h2ekKrvE=";
-+    })
-+  ];
-+
-   postPatch = ''
-     sed -i '/^addopts/d' setup.cfg
-   '';
+> All our themes are licensed under the GPL v3 license and can be redistributed and modified freely, as long as you publicly share your modifications.
