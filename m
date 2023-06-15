@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: init at 0.6.0
-Date: Wed, 14 Jun 2023 13:06:39 +0000
-Message-ID: <232891.rc1229591210@nixpkgs.nixlore.dev>
-In-Reply-To: <232891@nixpkgs.nixlore.dev>
-References: <232891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap: point bootstrap sources to tarballs.nixos.org
+Date: Thu, 15 Jun 2023 03:44:50 +0000
+Message-ID: <232576.rc1230387941@nixpkgs.nixlore.dev>
+In-Reply-To: <232576.patch.cede8c0f3bb6@nixpkgs.nixlore.dev>
+References: <232576@nixpkgs.nixlore.dev> <232576.patch.cede8c0f3bb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232891#discussion_r1229591210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232576#discussion_r1230387941
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/zincobserve/default.nix b/pkgs/servers/search/zincobserve/default.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+> @@ -25,10 +24,25 @@ rec {
 > [...]
-> +  inherit src version;
-> +
-> +  patches = [
-> +    ./build.rs.patch
-> +  ];
-> +
-> +  preBuild = ''
-> +    cp -r ${web}/share/zincobserve-ui web/dist
+> +  # to instantiate:
+> +  #
+> +  #   /nix/store/<placeholder>.drv
+> +  #
+> +  # and then built:
+> +  #
+> +  #   /nix/store/<placeholder>
+> +  #
 
-Symlinking would not work?
+```suggestion
+```
