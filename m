@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sqlmap: 1.7.5 -> 1.7.6
-Date: Thu, 15 Jun 2023 15:05:57 +0000
-Message-ID: <237896.merged.1686841557@nixpkgs.nixlore.dev>
-In-Reply-To: <237896@nixpkgs.nixlore.dev>
-References: <237896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 114.0.5735.106 -> 114.0.5735.133
+Date: Thu, 15 Jun 2023 15:08:55 +0000
+Message-ID: <237940.c1593255402@nixpkgs.nixlore.dev>
+In-Reply-To: <237940@nixpkgs.nixlore.dev>
+References: <237940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237896
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237940#issuecomment-1593255402
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38030df75255689c1c611452c46897b75d1fc7d9.
+Beat me to it again :) Since you're a maintainer of the ungoogled chromium project itself you might wanna add yourself as maintainer to this package here.
