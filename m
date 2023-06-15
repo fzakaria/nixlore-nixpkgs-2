@@ -1,12 +1,12 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Thu, 15 Jun 2023 20:01:55 +0000
-Message-ID: <237824.rc1231480968@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 20:02:37 +0000
+Message-ID: <237824.rc1231481530@nixpkgs.nixlore.dev>
 In-Reply-To: <237824.r1482294926@nixpkgs.nixlore.dev>
 References: <237824@nixpkgs.nixlore.dev> <237824.r1482294926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231480968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231481530
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +        default = "";
 > +        description = lib.mdDoc ''
-> +          Configuration written to $GUACAMOLE_HOME/guacamole.properties
+> +          Configuration written to $GUACAMOLE_HOME/logback.xml
 > +        '';
 > +      };
 > +
-> +      logbackXml = lib.mkOption {
+> +      userMapping = lib.mkOption {
 > +        type = lib.types.lines;
 
-yikes. xml does not compose like this *at all*. is there any way around this, up to and including making this a list of paths and merging them with xsltproc if there's more than one?
+not sure about the schema of this xml file, but if it's not too complicated this should also be an attrset instead of verbatim xml source.
