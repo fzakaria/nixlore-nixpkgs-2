@@ -1,20 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon: investigate wayland session support
-Date: Thu, 15 Jun 2023 16:43:04 +0000
-Message-ID: <237954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ctranslate2: add withOneDNN, withOpenblas, withRuy
+Date: Thu, 15 Jun 2023 16:44:17 +0000
+Message-ID: <237788.c1593399497@nixpkgs.nixlore.dev>
+In-Reply-To: <237788@nixpkgs.nixlore.dev>
+References: <237788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237954
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788#issuecomment-1593399497
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in title, this is added in https://github.com/elementary/session-settings/commit/cb1176bca8ac84c08f6c2cc62654516c5447a6bb, and should be part of Pantheon 8 (note that next release is 7.1).
+> No, still the same error. Seems like faster-whisper does not like oneDNN. I'm on x86_64-linux.
 
-I have some initial success with ac706f7fce97e418a1da01a74615f75dbe2947e7 (***don't test this**, there are [many issues](https://github.com/orgs/elementary/projects/118) right now*), though compared to https://mastodon.online/@danirabbit/110538647239625497 I might want to specifically investigate the weird dock position
+Is there an easy way to test it?
 
-![](https://github.com/NixOS/nixpkgs/assets/20080233/65771f28-06f1-4757-a975-3ca960ef67c1)
+> Also, not sure why you moved openmp to darwin only
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/237954
+It's not required on linux with `OPENMP_RUNTIME=COMP`, which is [the way they build it](https://github.com/OpenNMT/CTranslate2/blob/59d223abcc7e636c1c2956e62482bc3299cc7766/python/tools/prepare_build_environment_linux.sh#LL56C100-L56C119).
+
+> and exposed withRuy, when we don't even have ruy packaged up
+
+It doesn't require any extra dependencies according to [Build options](https://opennmt.net/CTranslate2/installation.html#build-options).
