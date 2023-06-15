@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake update
-Date: Thu, 15 Jun 2023 01:00:32 +0000
-Message-ID: <237066.c1592177605@nixpkgs.nixlore.dev>
-In-Reply-To: <237066@nixpkgs.nixlore.dev>
-References: <237066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.cinnamon-session: 5.6.0 -> 5.8.0
+Date: Thu, 15 Jun 2023 01:41:45 +0000
+Message-ID: <237303.closed.1686793305@nixpkgs.nixlore.dev>
+In-Reply-To: <237303@nixpkgs.nixlore.dev>
+References: <237303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237066#issuecomment-1592177605
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237303
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two days and I'll merge.
+Closed without merging.
