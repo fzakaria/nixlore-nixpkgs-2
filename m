@@ -1,86 +1,64 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.25.0 -> 1.25.1
-Date: Thu, 15 Jun 2023 06:09:46 +0000
-Message-ID: <237299.c1592425573@nixpkgs.nixlore.dev>
-In-Reply-To: <237299@nixpkgs.nixlore.dev>
-References: <237299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yara: 4.3.1 -> 4.3.2
+Date: Thu, 15 Jun 2023 06:21:36 +0000
+Message-ID: <237503.c1592436306@nixpkgs.nixlore.dev>
+In-Reply-To: <237503@nixpkgs.nixlore.dev>
+References: <237503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237299#issuecomment-1592425573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237503#issuecomment-1592436306
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 237503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  6 packages marked as broken and skipped:
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
+- python310Packages.karton-autoit-ripper
+- python310Packages.karton-config-extractor
+- python310Packages.malduck
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-config-extractor
+- python311Packages.malduck
 
-  63 packages built:
+  37 packages built:
 
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox
-- notus-scanner (python310Packages.notus-scanner)
-- notus-scanner.dist (python310Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.notus-scanner
-- python311Packages.notus-scanner.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- skytemple
-- skytemple.dist
-- tribler
-- tts
-- tts.dist
+- aaxtomp3
+- acquire (python310Packages.acquire)
+- apkid
+- arch-install-scripts
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- dgoss
+- git-ftp
+- imhex
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- pdfmm
+- python310Packages.dissect
+- python310Packages.dissect-target
+- python310Packages.karton-yaramatcher
+- python310Packages.yara-python
+- python311Packages.acquire
+- python311Packages.dissect
+- python311Packages.dissect-target
+- python311Packages.karton-yaramatcher
+- python311Packages.yara-python
+- s0ix-selftest-tool
+- shunit2
+- spyre
+- stacs
+- volatility3
+- wgnord
+- yadm
+- yara
+- yaralyzer
+- zxfer
