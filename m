@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] libretranslate: init at 1.3.11
-Date: Wed, 14 Jun 2023 21:50:35 +0000
-Message-ID: <228563.rc1230206306@nixpkgs.nixlore.dev>
-In-Reply-To: <228563.patch.6c76b3454ae4@nixpkgs.nixlore.dev>
-References: <228563@nixpkgs.nixlore.dev> <228563.patch.6c76b3454ae4@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 06:14:39 +0000
+Message-ID: <228563.rc1230484131@nixpkgs.nixlore.dev>
+In-Reply-To: <228563.rc1230206306@nixpkgs.nixlore.dev>
+References: <228563@nixpkgs.nixlore.dev> <228563.rc1230206306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563#discussion_r1230206306
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563#discussion_r1230484131
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pytestCheckHook
 > +  ];
 
-Move this down below `doCheck`.
+Done!
