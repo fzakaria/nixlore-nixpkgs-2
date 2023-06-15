@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] all-packages: recurse into geph
-Date: Thu, 15 Jun 2023 13:47:21 +0000
-Message-ID: <237934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: recurse into geph
+Date: Thu, 15 Jun 2023 13:47:22 +0000
+Message-ID: <237924.c1593105598@nixpkgs.nixlore.dev>
+In-Reply-To: <237924@nixpkgs.nixlore.dev>
+References: <237924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237924#issuecomment-1593105598
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #237924.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/237934
-base-commit: 448565af2fbc82751f355f18ab32210c178e5b4a
+Successfully created backport PR for `release-23.05`:
+- #237934
