@@ -1,45 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "LiquidZulu" <LiquidZulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.invoke: install shell completions
-Date: Thu, 15 Jun 2023 15:01:20 +0000
-Message-ID: <237946.patch.2dce714dff4c@nixpkgs.nixlore.dev>
-In-Reply-To: <237946@nixpkgs.nixlore.dev>
-References: <237946@nixpkgs.nixlore.dev>
+Subject: Re: Changing from 22.11 to 23.05 has broken libGL
+Date: Thu, 15 Jun 2023 15:02:01 +0000
+Message-ID: <237938.c1593243125@nixpkgs.nixlore.dev>
+In-Reply-To: <237938@nixpkgs.nixlore.dev>
+References: <237938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237946/commits/2dce714dff4c30c5fce406668793da74484260eb
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237938#issuecomment-1593243125
+X-GitHub-Login: LiquidZulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/invoke/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Indeed it is: https://github.com/LiquidZulu/.nixcfg
 
-diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
-index 3b154063404f..e388cccf5932 100644
---- a/pkgs/development/python-modules/invoke/default.nix
-+++ b/pkgs/development/python-modules/invoke/default.nix
-@@ -2,7 +2,7 @@
- , bash
- , buildPythonPackage
- , fetchPypi
--, pythonOlder
-+, stdenv
- }:
- 
- buildPythonPackage rec {
-@@ -26,6 +26,13 @@ buildPythonPackage rec {
-     "invoke"
-   ];
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    mkdir -p $out/share/{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-+    $out/bin/inv --print-completion-script=zsh >$out/share/zsh/site-functions/_inv
-+    $out/bin/inv --print-completion-script=bash >$out/share/bash-completion/completions/inv.bash
-+    $out/bin/inv --print-completion-script=fish >$out/share/fish/vendor_completions.d/inv.fish
-+  '';
-+
-   meta = with lib; {
-     description = "Pythonic task execution";
-     homepage = "https://www.pyinvoke.org/";
+I have been updating the lock files (edit: `nix flake update ~/.nixcfg`) prior to rebuilding (edit: `sudo nixos-rebuild switch --flake ~/.nixcfg`) but perhaps I have made a mistake elsewhere
