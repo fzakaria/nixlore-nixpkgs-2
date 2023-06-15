@@ -1,20 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryfs: unpin boost175
-Date: Thu, 15 Jun 2023 10:43:16 +0000
-Message-ID: <237887.c1592802167@nixpkgs.nixlore.dev>
-In-Reply-To: <237887@nixpkgs.nixlore.dev>
-References: <237887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2023.6.1 -> 2023.6.2
+Date: Thu, 15 Jun 2023 10:46:57 +0000
+Message-ID: <237899.r1481268532@nixpkgs.nixlore.dev>
+In-Reply-To: <237899@nixpkgs.nixlore.dev>
+References: <237899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237887#issuecomment-1592802167
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237899#pullrequestreview-1481268532
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237887` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+poetry dynamic versioning changes LGTM!
 
-- cryfs
-- libsForQt5.plasma-vault (plasma5Packages.plasma-vault)
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
