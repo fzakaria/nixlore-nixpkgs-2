@@ -1,59 +1,87 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "e-minguez" <e-minguez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tectonic: Don't wrap with biber
-Date: Thu, 15 Jun 2023 10:06:52 +0000
-Message-ID: <237900.patch.088998939704@nixpkgs.nixlore.dev>
-In-Reply-To: <237900@nixpkgs.nixlore.dev>
-References: <237900@nixpkgs.nixlore.dev>
+Subject: Build failure: xorriso
+Date: Thu, 15 Jun 2023 10:19:30 +0000
+Message-ID: <237901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237900/commits/08899893970493ac0300780dcf3536b6bb881f77
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237901
+X-GitHub-Login: e-minguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frequently, users complain about incompatibilities between biblatex from
-Tectonic's bundle releases, and Nixpkgs' biber version, compiled from
-texlive's sources. The issue does not happen within Nixpkgs' texlive,
-and Nixpkgs' biber, since both of them are updated at the same time, and
-hence are always compatible with each other. Since Tectonic manages it's
-tex packages bundle by itself, it's natural that there will be
-incompatibilities between Tectonic's user's distribution `biber`, and
-Tectonic's biblatex version from Tectonic's bundle. See upstream's
-issue: https://github.com/tectonic-typesetting/tectonic/issues/893
+### Steps To Reproduce
 
-For the issue not to arise, we simply hope Tectonic's bundle update
-itself not long after Nixpkgs' texlive packages are updated. In anycase,
-`tectonic`'s users in Nixpkgs will be better off dealing with
-incompatibilities without the need to recompile `tectonic` just to
-change the `biber` path in wrapper.
+Steps to reproduce the behavior:
+Try to install `xorriso` on OSX 13.4 (via fleek)
+
+### Build log
+
+```
+❯ fleek search xorriso
+ [*]  Search the package repository
+ [✓]  Reading package cache
+ [i]  Exact Matches
+Package | Version | Description
+xorriso | 1.5.6   | ISO 9660 Rock Ridge file system manipulator
+
+ [i]  Try `fleek add xorriso` to install xorriso
+ [✓]  Operation completed successfully
+
+❯ fleek add --apply xorriso
+ [*]  Add a new package to your configuration
+ [i]  Found exact match for xorriso
+ [i]  exact hits 1
+ [i]  possible matches 1
+ [i]  Adding package xorriso
+ [✓]  Writing configuration files
+ [i]  Applying configuration
+ [i]  Applying configuration
+error: builder for '/nix/store/v2pdyxfralml0mnzgly1mdp7phj24xlx-xorriso-1.5.6.drv' failed with exit code 2;
+       last 10 log lines:
+       > ssize_t rrip_calc_len(Ecma119Image *t, Ecma119Node *n, int type, size_t space,
+       > ^~~~~~~
+       > size_t
+       > /nix/store/s90lrx3nrrsi711pia76c4x5rh3agww7-libSystem-11.0.0/include/sys/_types/_size_t.h:31:32: note: 'size_t' declared here
+       > typedef __darwin_size_t        size_t;
+       >                                ^
+       > 1 error generated.
+       > make[1]: *** [Makefile:1987: libisofs/xorriso_xorriso-fs_image.o] Error 1
+       > make[1]: Leaving directory '/private/tmp/nix-build-xorriso-1.5.6.drv-0/xorriso-1.5.6'
+       > make: *** [Makefile:853: all] Error 2
+       For full logs, run 'nix log /nix/store/v2pdyxfralml0mnzgly1mdp7phj24xlx-xorriso-1.5.6.drv'.
+error: 1 dependencies of derivation '/nix/store/hjwhkbz3niny2bvqiiwx6bsmhh9qmssm-home-manager-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/vadz5vn656plzdfk20gvg7nngxc3iacl-home-manager-fonts.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/pl9gry3r875hwc7sr3zg1n5yyyzyfmdq-home-manager-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/j24l8bap2dih39d7f1zkff9li2y6nsi2-home-manager-generation.drv' failed to build
+  ERROR
+  ERROR   Error: exit status 1
+  ERROR
+  ERROR
+  ERROR   Error:
+  ERROR
+  ERROR   There was an internal error. Run with FLEEK_DEBUG=1 for a detailed error message, and consider reporting it at https://github.com/ublue-os/fleek/issues
+```
+
+### Additional context
+
+I'm not using nix vanilla but fleek
+
+### Notify maintainers
+
+@wegank
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/fqjg9y9pwh9cg2izs76kkv0wwwpsqp1v-source`
+```
+
 ---
- pkgs/tools/typesetting/tectonic/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
-index c3818fe71f8b..c2bace466092 100644
---- a/pkgs/tools/typesetting/tectonic/default.nix
-+++ b/pkgs/tools/typesetting/tectonic/default.nix
-@@ -8,7 +8,6 @@
- , openssl
- , pkg-config
- , makeBinaryWrapper
--, biber
- , icu
- }:
- 
-@@ -31,12 +30,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ icu fontconfig harfbuzz openssl ]
-     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices Cocoa Foundation ]);
- 
--  # Tectonic runs biber when it detects it needs to run it, see:
--  # https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.7.0
--  postInstall = ''
--    wrapProgram $out/bin/tectonic \
--      --prefix PATH : "${lib.getBin biber}/bin"
--  '' + lib.optionalString stdenv.isLinux ''
-+  postInstall = lib.optionalString stdenv.isLinux ''
-     substituteInPlace dist/appimage/tectonic.desktop \
-       --replace Exec=tectonic Exec=$out/bin/tectonic
-     install -D dist/appimage/tectonic.desktop -t $out/share/applications/
+GitHub: https://github.com/NixOS/nixpkgs/issues/237901
