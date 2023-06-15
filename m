@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
-Date: Thu, 15 Jun 2023 12:22:51 +0000
-Message-ID: <236656.c1592943708@nixpkgs.nixlore.dev>
-In-Reply-To: <236656@nixpkgs.nixlore.dev>
-References: <236656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4c: 1.2.3.9 -> 1.2.4.0
+Date: Thu, 15 Jun 2023 12:51:35 +0000
+Message-ID: <236835.merged.1686833495@nixpkgs.nixlore.dev>
+In-Reply-To: <236835@nixpkgs.nixlore.dev>
+References: <236835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1592943708
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236835
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please write a release note for this, maybe introduce a nixpkgs internal change section in 23.11 based on what we have done for 23.05.
+Merged into master as 820430b05d4c3d56ef29c1991490b4c5c916d1ca.
