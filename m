@@ -1,42 +1,47 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "Evgeny Zemtsov" <eze@resoptima.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-nuget-deps: support netrc and private repositories
-Date: Thu, 15 Jun 2023 12:53:08 +0000
-Message-ID: <237926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 20230607.135 -> 20230929.1113
+Date: Thu, 15 Jun 2023 12:53:09 +0000
+Message-ID: <237926.patch.01fea56541bd@nixpkgs.nixlore.dev>
+In-Reply-To: <237926@nixpkgs.nixlore.dev>
+References: <237926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237926/commits/01fea56541bdfeaf14be3c7dc01e17e4bb7768fd
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using builtins.fetchurl instead of pkgs.fetchurl makes it possible to use netrc file from nix.conf to fetch nuget packages from private repositories.
-
-This is a very important change to make the dotnet builder useful in the situations when nix is used as a build system for enterprises.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237926
-base-commit: a7f6f0b654116446461242f5bc8ce4a3636653fe
+ .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+index ae7eb76ee719..b26c1eec97f2 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+@@ -17,7 +17,7 @@
+ }:
+ 
+ let
+-  rev = "6f93deb32ebb3799dfedd896a17a0428a9b461bb";
++  rev = "a3d67c80eb4a3f4ed17d6a4e90f142b8c22ae7ee";
+   python = python3.withPackages (ps: with ps; [
+     epc
+     orjson
+@@ -27,13 +27,13 @@ let
+ in
+ melpaBuild {
+   pname = "lsp-bridge";
+-  version = "20230607.135"; # 1:35 UTC
++  version = "20230929.1113"; # 11:13 UTC
+ 
+   src = fetchFromGitHub {
+     owner = "manateelazycat";
+     repo = "lsp-bridge";
+     inherit rev;
+-    hash = "sha256-4AKKsU+yuLA9qv6mhYPpjBJ8wrbGPMuzN98JXcVPAHg=";
++    hash = "sha256:10ryn6a6f3akphzwf66c3xlqlxd7k5g0703j45aza3j376g6fd03";
+   };
+ 
+   commit = rev;
