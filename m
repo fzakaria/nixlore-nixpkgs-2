@@ -1,23 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag: fixup build on aarch64-linux
-Date: Thu, 15 Jun 2023 21:59:33 +0000
-Message-ID: <237881.rc1231573108@nixpkgs.nixlore.dev>
-In-Reply-To: <237881.rc1231569247@nixpkgs.nixlore.dev>
-References: <237881@nixpkgs.nixlore.dev> <237881.rc1231569247@nixpkgs.nixlore.dev>
+Subject: Re: Bug: "coreutils" options not recognized for "du" and "ls" --block-size command
+Date: Thu, 15 Jun 2023 22:04:40 +0000
+Message-ID: <237975.c1593779546@nixpkgs.nixlore.dev>
+In-Reply-To: <237975@nixpkgs.nixlore.dev>
+References: <237975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237881#discussion_r1231573108
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237975#issuecomment-1593779546
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/stag/default.nix b/pkgs/applications/misc/stag/default.nix
-> @@ -11,14 +11,21 @@ stdenv.mkDerivation {
->      sha256 = "1yrzjhcwrxrxq5jj695wvpgb0pz047m88yq5n5ymkcw5qr78fy1v";
->    };
->  
-> +  patches = [
-> +    # https://github.com/seenaburns/stag/pull/19
+What do you get if you run these commands?
 
-I've concatenated both comments eg `# fix compilation on aarch64 https://github.com/seenaburns/stag/pull/19`
+```bash
+realpath "$(command -v du)"
+realpath "$(command -v ls)"
+```
