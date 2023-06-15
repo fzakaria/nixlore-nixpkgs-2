@@ -1,27 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.hasPrefix`: init
-Date: Thu, 15 Jun 2023 17:04:30 +0000
-Message-ID: <237610.rc1231319051@nixpkgs.nixlore.dev>
-In-Reply-To: <237610.rc1231262800@nixpkgs.nixlore.dev>
-References: <237610@nixpkgs.nixlore.dev> <237610.rc1231262800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
+Date: Thu, 15 Jun 2023 17:16:12 +0000
+Message-ID: <237640.rc1231329547@nixpkgs.nixlore.dev>
+In-Reply-To: <237640.rc1229508053@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev> <237640.rc1229508053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610#discussion_r1231319051
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1231329547
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -149,6 +173,54 @@ in /* No rec! Add dependencies on this file at the top. */ {
+> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  Whether the second path is a prefix of the first path, or equal to it.
-> +  Throws an error if the paths don't share the same filesystem root.
+> +    meta = with lib; {
+> +        description = "A Django application that provides a custom User model where the username is the email address.";
+> +        homepage = "https://github.com/karthicraghupathi/django_rapyd_modernauth";
+> +        license = licenses.afl20;
+> +        maintainers = [ maintainers.greg ];
+> +    };
 > +
-> +  Laws:
-> +
-> +  - Equivalent to whether some subpath exists that can be appended to the first path to get the second path:
-> +
-> +        hasPrefix p q <-> exists s . append p s == q
+> +    doCheck = false;
 
-`<=>` is what I would expect.
+Re-attempting with the GH release.
