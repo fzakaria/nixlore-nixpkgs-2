@@ -1,40 +1,84 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bppsuite: fix homepage
-Date: Thu, 15 Jun 2023 16:19:41 +0000
-Message-ID: <237950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bppsuite: fix homepage
+Date: Thu, 15 Jun 2023 16:19:42 +0000
+Message-ID: <237950.patch.9120f78e06b6@nixpkgs.nixlore.dev>
+In-Reply-To: <237950@nixpkgs.nixlore.dev>
+References: <237950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237950/commits/9120f78e06b6276027a8131ad920f68d5d290032
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Old homepage is down, so point to GitHub instead.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237950
-base-commit: 8a3054c4f31ffa22ad4cca22a8aa271c59ccc91d
+ pkgs/applications/science/biology/bppsuite/default.nix          | 1 +
+ pkgs/development/libraries/science/biology/bpp-core/default.nix | 2 +-
+ pkgs/development/libraries/science/biology/bpp-phyl/default.nix | 1 +
+ .../libraries/science/biology/bpp-popgen/default.nix            | 1 +
+ pkgs/development/libraries/science/biology/bpp-seq/default.nix  | 1 +
+ 5 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/bppsuite/default.nix b/pkgs/applications/science/biology/bppsuite/default.nix
+index 564a38708bcd..a465ca04910d 100644
+--- a/pkgs/applications/science/biology/bppsuite/default.nix
++++ b/pkgs/applications/science/biology/bppsuite/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ bpp-core bpp-seq bpp-phyl bpp-popgen ];
+ 
+   meta = bpp-core.meta // {
++    homepage = "https://github.com/BioPP/bppsuite";
+     changelog = "https://github.com/BioPP/bppsuite/blob/master/ChangeLog";
+   };
+ }
+diff --git a/pkgs/development/libraries/science/biology/bpp-core/default.nix b/pkgs/development/libraries/science/biology/bpp-core/default.nix
+index 102cae24adb9..953fe50a4b03 100644
+--- a/pkgs/development/libraries/science/biology/bpp-core/default.nix
++++ b/pkgs/development/libraries/science/biology/bpp-core/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
+-    homepage = "http://biopp.univ-montp2.fr/wiki/index.php/Main_Page";
++    homepage = "https://github.com/BioPP/bpp-core";
+     changelog = "https://github.com/BioPP/bpp-core/blob/master/ChangeLog";
+     description = "C++ bioinformatics libraries and tools";
+     maintainers = with maintainers; [ bcdarwin ];
+diff --git a/pkgs/development/libraries/science/biology/bpp-phyl/default.nix b/pkgs/development/libraries/science/biology/bpp-phyl/default.nix
+index c11b49aa57eb..0b18dbfcf19a 100644
+--- a/pkgs/development/libraries/science/biology/bpp-phyl/default.nix
++++ b/pkgs/development/libraries/science/biology/bpp-phyl/default.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = bpp-core.meta // {
++    homepage = "https://github.com/BioPP/bpp-phyl";
+     changelog = "https://github.com/BioPP/bpp-phyl/blob/master/ChangeLog";
+   };
+ }
+diff --git a/pkgs/development/libraries/science/biology/bpp-popgen/default.nix b/pkgs/development/libraries/science/biology/bpp-popgen/default.nix
+index 4b9a62eb762b..2cb89b4bbd38 100644
+--- a/pkgs/development/libraries/science/biology/bpp-popgen/default.nix
++++ b/pkgs/development/libraries/science/biology/bpp-popgen/default.nix
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = bpp-core.meta // {
++    homepage = "https://github.com/BioPP/bpp-popgen";
+     changelog = "https://github.com/BioPP/bpp-popgen/blob/master/ChangeLog";
+   };
+ }
+diff --git a/pkgs/development/libraries/science/biology/bpp-seq/default.nix b/pkgs/development/libraries/science/biology/bpp-seq/default.nix
+index 7981fb28ac09..2f6fbf9e362c 100644
+--- a/pkgs/development/libraries/science/biology/bpp-seq/default.nix
++++ b/pkgs/development/libraries/science/biology/bpp-seq/default.nix
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = bpp-core.meta // {
++    homepage = "https://github.com/BioPP/bpp-seq";
+     changelog = "https://github.com/BioPP/bpp-seq/blob/master/ChangeLog";
+   };
+ }
