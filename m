@@ -1,38 +1,22 @@
-From: "Peter Hebden" <peterhebden6@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add git nativeBuildDependency
-Date: Thu, 15 Jun 2023 04:20:00 +0000
-Message-ID: <237862.patch.101f5e503277@nixpkgs.nixlore.dev>
-In-Reply-To: <237862@nixpkgs.nixlore.dev>
-References: <237862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 3.3.2 -> 3.3.3
+Date: Thu, 15 Jun 2023 04:21:35 +0000
+Message-ID: <237835.c1592331247@nixpkgs.nixlore.dev>
+In-Reply-To: <237835@nixpkgs.nixlore.dev>
+References: <237835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862/commits/101f5e5032772f958858a5da43f07958c81e49d7
-X-GitHub-Login: Piturnah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237835#issuecomment-1592331247
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gex/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 237835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
-index 9c56dfb3e441..7f29fd7f9418 100644
---- a/pkgs/applications/version-management/gex/default.nix
-+++ b/pkgs/applications/version-management/gex/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, git
- , openssl
- , pkg-config
- , rustPlatform
-@@ -19,7 +20,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-+FwXm3QN9bt//dWqzkBzsGigyl1SSY4/P29QtV75V6M=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config git ];
-   buildInputs = [ openssl ];
- 
-   meta = with lib; {
+  4 packages built:
+
+- commitizen
+- commitizen.dist
+- pre-commit
+- pre-commit.dist
