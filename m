@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.yaramod: 3.19.1 -> 3.20.0
-Date: Thu, 15 Jun 2023 07:24:41 +0000
-Message-ID: <237865.merged.1686813881@nixpkgs.nixlore.dev>
-In-Reply-To: <237865@nixpkgs.nixlore.dev>
-References: <237865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: 1.2.0 -> 1.4.4
+Date: Thu, 15 Jun 2023 07:28:13 +0000
+Message-ID: <237808.c1592508491@nixpkgs.nixlore.dev>
+In-Reply-To: <237808@nixpkgs.nixlore.dev>
+References: <237808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237865
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237808#issuecomment-1592508491
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25077006f7eb395aaf0cea8fbf134ba07904a6bb.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/236780
