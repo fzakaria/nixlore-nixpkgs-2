@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gudhi: 3.4.1 -> 3.8.0
-Date: Thu, 15 Jun 2023 07:44:59 +0000
-Message-ID: <236864.merged.1686815099@nixpkgs.nixlore.dev>
-In-Reply-To: <236864@nixpkgs.nixlore.dev>
-References: <236864@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.reglang:_1.1.2_=E2=86=92_1.1.3?=
+Date: Thu, 15 Jun 2023 08:11:09 +0000
+Message-ID: <236730.merged.1686816669@nixpkgs.nixlore.dev>
+In-Reply-To: <236730@nixpkgs.nixlore.dev>
+References: <236730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236864
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236730
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd36ee1a2e480cf6cb5b668b95da54df10b3d749.
+Merged into master as 30ee65ee2fd883f0d176ad19e24fe2eeb4a262e4.
