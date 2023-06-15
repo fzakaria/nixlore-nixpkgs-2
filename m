@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `lib.systems.equals`
-Date: Thu, 15 Jun 2023 20:30:49 +0000
-Message-ID: <237512.merged.1686861049@nixpkgs.nixlore.dev>
-In-Reply-To: <237512@nixpkgs.nixlore.dev>
-References: <237512@nixpkgs.nixlore.dev>
+Subject: Re: catppuccin-kde does not install any files
+Date: Thu, 15 Jun 2023 20:51:09 +0000
+Message-ID: <237360.c1593708266@nixpkgs.nixlore.dev>
+In-Reply-To: <237360@nixpkgs.nixlore.dev>
+References: <237360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237512
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237360#issuecomment-1593708266
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff6f51c1c8645d6fad1f95b28195f5a63f520e5.
+Thank you for bringing it to my attention. It was broken by #228274, an auto update that I missed the noti for.
