@@ -1,15 +1,15 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.10.0=E2=86=923.10.4_(current_stab?= =?utf-8?q?le)?=
-Date: Thu, 15 Jun 2023 17:06:14 +0000
-Message-ID: <237325.closed.1686848774@nixpkgs.nixlore.dev>
-In-Reply-To: <237325@nixpkgs.nixlore.dev>
-References: <237325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqitch: add Algorithm::Backoff
+Date: Thu, 15 Jun 2023 19:10:32 +0000
+Message-ID: <237371.c1593589341@nixpkgs.nixlore.dev>
+In-Reply-To: <237371@nixpkgs.nixlore.dev>
+References: <237371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237325
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237371#issuecomment-1593589341
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@datafoo Just a heads-up that @lilyinstarlight was able to take a look and merge this. So, soon you should be good to bump your version of `nixpkgs` :) .
