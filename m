@@ -1,39 +1,60 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ly: 0.2.1 -> 0.6.0
-Date: Thu, 15 Jun 2023 11:36:35 +0000
-Message-ID: <237912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ly: 0.2.1 -> 0.6.0
+Date: Thu, 15 Jun 2023 11:36:36 +0000
+Message-ID: <237912.patch.4a40e22af27f@nixpkgs.nixlore.dev>
+In-Reply-To: <237912@nixpkgs.nixlore.dev>
+References: <237912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237912/commits/4a40e22af27f15dadd2c231ca3f49bb304a89725
 X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Package upgrade, with changes required for building taken from https://github.com/NixOS/nixpkgs/pull/117646
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237912
-base-commit: b7c478e7da24965f3686857a6acc469eff0b2182
+ .../display-managers/ly/default.nix            | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
+index f7081bba4fcb..8b387b36205b 100644
+--- a/pkgs/applications/display-managers/ly/default.nix
++++ b/pkgs/applications/display-managers/ly/default.nix
+@@ -1,19 +1,20 @@
+-{ stdenv, lib, fetchFromGitHub, linux-pam }:
++{ stdenv, lib, fetchFromGitHub, git, linux-pam, libxcb }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ly";
+-  version = "0.2.1";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "cylgom";
++    owner = "fairyglade";
+     repo = "ly";
+-    rev = version;
+-    sha256 = "16gjcrd4a6i4x8q8iwlgdildm7cpdsja8z22pf2izdm6rwfki97d";
++    rev = "v${version}";
++    hash = "sha256-78XD6DK9aQi8hITWJWnFZ3U9zWTcuw3vtRiU3Lhu7O4=";
+     fetchSubmodules = true;
+   };
+ 
+-  buildInputs = [ linux-pam ];
+-  makeFlags = [ "FLAGS=-Wno-error" ];
++  hardeningDisable = [ "all" ];
++  nativeBuildInputs = [ git ];
++  buildInputs = [ libxcb linux-pam ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -23,7 +24,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "TUI display manager";
+     license = licenses.wtfpl;
+-    homepage = "https://github.com/cylgom/ly";
++    homepage = "https://github.com/fairyglade/ly";
+     maintainers = [ maintainers.vidister ];
++    platforms = platforms.linux;
+   };
+ }
