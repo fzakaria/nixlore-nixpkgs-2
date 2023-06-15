@@ -1,33 +1,27 @@
-From: "Vincent Laporte" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/ocaml-modules/github/unix.nix
-Date: Thu, 15 Jun 2023 11:21:46 +0000
-Message-ID: <237910.patch.6332a53a3e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <237910@nixpkgs.nixlore.dev>
-References: <237910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plymouth: unstable-2021-10-18 -> unstable-2023-06-05
+Date: Thu, 15 Jun 2023 11:22:27 +0000
+Message-ID: <237908.rc1230860784@nixpkgs.nixlore.dev>
+In-Reply-To: <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
+References: <237908@nixpkgs.nixlore.dev> <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237910/commits/6332a53a3e9e3923e1948444ea818ef37e30f607
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237908#discussion_r1230860784
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ulrik Strid <ulrik.strid@outlook.com>
-(cherry picked from commit 021d3b1b2fbcc5aa17b85757c5e6d20ba33c5537)
----
- pkgs/development/ocaml-modules/github/unix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,102 +1,112 @@
+> [...]
+>  
+> +  # HACK: We want to install configuration files to $out/etc
+> +  # but GDM should read them from /etc on a NixOS system.
+> +  # With autotools, it was possible to override Make variables
+> +  # at install time but Meson does not support this
+> +  # so we need to convince it to install all files to a temporary
+> +  # location using DESTDIR and then move it to proper one in postInstall.
+> +  DESTDIR = "${placeholder "out"}/dest";
 
-diff --git a/pkgs/development/ocaml-modules/github/unix.nix b/pkgs/development/ocaml-modules/github/unix.nix
-index 82dc6de6c052..342be1069ce9 100644
---- a/pkgs/development/ocaml-modules/github/unix.nix
-+++ b/pkgs/development/ocaml-modules/github/unix.nix
-@@ -7,7 +7,7 @@ buildDunePackage {
-   inherit (github) version src;
- 
-   postPatch = ''
--    substituteInPlace unix/dune --replace 'github bytes' github
-+    substituteInPlace unix/dune --replace 'github bytes' 'github'
-   '';
- 
-   propagatedBuildInputs = [
+Should probably be `env.DESTDIR` now (structured-attrs).
