@@ -1,17 +1,44 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: make update.sh more robust
-Date: Thu, 15 Jun 2023 12:19:10 +0000
-Message-ID: <237909.c1592936944@nixpkgs.nixlore.dev>
-In-Reply-To: <237909@nixpkgs.nixlore.dev>
-References: <237909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] losslesscut-bin: 3.48.2 -> 3.55.2
+Date: Thu, 15 Jun 2023 12:20:30 +0000
+Message-ID: <237919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237909#issuecomment-1592936944
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237919
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada and like @adisbladis mentioned somewhere, I also had a different hash values than the accepted PR for Lemmy 0.17.4 that is now merged in master, meaning manual upgrade process does not produce the same hashes than update script. I can debug this further in 2-3h
+###### Description of changes
 
-Edit: it might be due to the fact that you are not fetching submodules in update.sh but in nix packages you are. Try with `--fetch-submodules` for `nix-prefetch-github` command (not sure what is the default there).
+Update after lagging behind for quite a while.
+
+We could back port this update if the binary works fine on major platforms.
+
+Cc: @markifi for testing
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237919
+base-commit: 905c6263e0c3e88100f3f8c772f93da9dd2b3dfd
