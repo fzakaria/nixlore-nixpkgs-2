@@ -1,51 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python310Packages.flask-jwt-extended: 4.4.4 -> 4.5.2
-Date: Thu, 15 Jun 2023 10:05:06 +0000
-Message-ID: <237899.patch.e6f533ee3d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python310Packages.weconnect: relax requests constraint
+Date: Thu, 15 Jun 2023 10:05:07 +0000
+Message-ID: <237899.patch.4593488d4dd8@nixpkgs.nixlore.dev>
 In-Reply-To: <237899@nixpkgs.nixlore.dev>
 References: <237899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237899/commits/e6f533ee3d07cdeec7f5ba732eaaffc565cd303d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237899/commits/4593488d4dd8d34fd409bba9bda8597758c4ce16
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vimalloc/flask-jwt-extended/releases/tag/4.5.0
-https://github.com/vimalloc/flask-jwt-extended/releases/tag/4.5.1
-https://github.com/vimalloc/flask-jwt-extended/releases/tag/4.5.2
 ---
- .../python-modules/flask-jwt-extended/default.nix            | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/weconnect/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flask-jwt-extended/default.nix b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-index 44c95940d19c..173b029d1533 100644
---- a/pkgs/development/python-modules/flask-jwt-extended/default.nix
-+++ b/pkgs/development/python-modules/flask-jwt-extended/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-jwt-extended";
--  version = "4.4.4";
-+  version = "4.5.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Flask-JWT-Extended";
-     inherit version;
--    hash = "sha256-YrUh11SUwpCmRq6KzHcSNyHkNkeQ8eZK8AONgjlh+/A=";
-+    hash = "sha256-ulYkW6Q7cciuk2eEuGdiXc6LmVb67t7ClTIi5XlC+ws=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/vimalloc/flask-jwt-extended/releases/tag/${version}";
-     description = "JWT extension for Flask";
-     homepage = "https://flask-jwt-extended.readthedocs.io/";
-     license = licenses.mit;
+diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
+index 12b10e17446f..f5ee7e13b4d5 100644
+--- a/pkgs/development/python-modules/weconnect/default.nix
++++ b/pkgs/development/python-modules/weconnect/default.nix
+@@ -47,6 +47,8 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace "setup_requires=SETUP_REQUIRED," "setup_requires=[]," \
+       --replace "tests_require=TEST_REQUIRED," "tests_require=[],"
++    substituteInPlace requirements.txt \
++      --replace "requests~=2.29.0" "requests"
+     substituteInPlace image_extra_requirements.txt \
+       --replace "pillow~=" "pillow>=" \
+       --replace "ascii_magic~=" "ascii_magic>="
