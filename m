@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update JAX
-Date: Thu, 15 Jun 2023 12:21:57 +0000
-Message-ID: <227145.rc1230927315@nixpkgs.nixlore.dev>
-In-Reply-To: <227145.rc1229553184@nixpkgs.nixlore.dev>
-References: <227145@nixpkgs.nixlore.dev> <227145.rc1229553184@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 13:33:02 +0000
+Message-ID: <227145.rc1231024564@nixpkgs.nixlore.dev>
+In-Reply-To: <227145.rc1229550741@nixpkgs.nixlore.dev>
+References: <227145@nixpkgs.nixlore.dev> <227145.rc1229550741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1230927315
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1231024564
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-> @@ -38,56 +38,24 @@ in
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> -      (
-> -        cpuSrcs."${stdenv.hostPlatform.system}"
-> -          or (throw "jaxlib-bin is not supported on ${stdenv.hostPlatform.system}")
-> -      ) else gpuSrc;
-> +    let pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-> +        unsupported = throw "Unsupported system";
-> +        srcs = (import ./binary-hashes.nix version)."${stdenv.system}-${pyVerNoDot}${lib.optionalString cudaSupport "-cuda"}" or unsupported;
-> +    in
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jax-ml";
+> +    repo = "ml_dtypes";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-eqajWUwylIYsS8gzEaCZLLr+1+34LXWhfKBjuwsEhhI=";
+> +    fetchSubmodules = true;
 
-Not relevant anymore.
+I think it is possible to use nixpkgs eigen with the appropriate patching (see https://github.com/NixOS/nixpkgs/pull/227145#issuecomment-1589514671; example: https://github.com/mcwitt/timemachine-flake/blob/0260b5877ec588401204ea4024e03b4d2293a4d9/packages/ml-dtypes.nix#L33-L37)
