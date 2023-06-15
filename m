@@ -1,40 +1,58 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/test-driver: fix `timeout` option for `wait_for_console_text`
-Date: Thu, 15 Jun 2023 18:52:09 +0000
-Message-ID: <237963.patch.e0371e6a2330@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/systemd-initrd-vconsole: fix test and improve reliability
+Date: Thu, 15 Jun 2023 18:52:10 +0000
+Message-ID: <237963.patch.cd5bf7221c50@nixpkgs.nixlore.dev>
 In-Reply-To: <237963@nixpkgs.nixlore.dev>
 References: <237963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237963/commits/e0371e6a233081274b410d96906527a0693a4ecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237963/commits/cd5bf7221c50592f13b33de2311c0022e50ac55d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test_driver/machine.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/systemd-initrd-vconsole.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-index 1d1d5bef9bf4..523c16523272 100644
---- a/nixos/lib/test-driver/test_driver/machine.py
-+++ b/nixos/lib/test-driver/test_driver/machine.py
-@@ -868,7 +868,7 @@ class Machine:
-         # to match multiline regexes.
-         console = io.StringIO()
+diff --git a/nixos/tests/systemd-initrd-vconsole.nix b/nixos/tests/systemd-initrd-vconsole.nix
+index b74df410c422..d4c2a57680c1 100644
+--- a/nixos/tests/systemd-initrd-vconsole.nix
++++ b/nixos/tests/systemd-initrd-vconsole.nix
+@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+   name = "systemd-initrd-vconsole";
  
--        def console_matches() -> bool:
-+        def console_matches(_: Any) -> bool:
-             nonlocal console
-             try:
-                 # This will return as soon as possible and
-@@ -884,7 +884,7 @@ class Machine:
-             if timeout is not None:
-                 retry(console_matches, timeout)
-             else:
--                while not console_matches():
-+                while not console_matches(False):
-                     pass
+   nodes.machine = { pkgs, ... }: {
+-    boot.kernelParams = [ "rd.systemd.unit=rescue.target" ];
++    boot.kernelParams = lib.mkAfter [ "rd.systemd.unit=rescue.target" "loglevel=3" "udev.log_level=3" "systemd.log_level=warning" ];
  
-     def send_key(
+     boot.initrd.systemd = {
+       enable = true;
+@@ -20,14 +20,23 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+     machine.start()
+     machine.wait_for_console_text("Press Enter for maintenance")
+     machine.send_console("\n")
+-    machine.wait_for_console_text("Logging in with home")
++
++    # Wait for shell to become ready
++    for _ in range(300):
++      machine.send_console("printf '%s to receive commands:\\n' Ready\n")
++      try:
++        machine.wait_for_console_text("Ready to receive commands:", timeout=1)
++        break
++      except Exception:
++        continue
++    else:
++      raise RuntimeError("Rescue shell never became ready")
+ 
+     # Check keymap
+-    machine.send_console("(printf '%s to receive text: \\n' Ready && read text && echo \"$text\") </dev/tty1\n")
++    machine.send_console("(printf '%s to receive text:\\n' Ready && read text && echo \"$text\") </dev/tty1\n")
+     machine.wait_for_console_text("Ready to receive text:")
+     for key in "asdfjkl;\n":
+       machine.send_key(key)
+     machine.wait_for_console_text("arstneio")
+-    machine.send_console("systemctl poweroff\n")
+   '';
+ })
