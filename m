@@ -1,22 +1,46 @@
-From: "yakimant" <yakimant@users.noreply.github.com>
+From: "e-minguez" <e-minguez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android SDK Tools broken: Cannot locate latest build tools
-Date: Thu, 15 Jun 2023 09:11:15 +0000
-Message-ID: <237721.c1592670830@nixpkgs.nixlore.dev>
-In-Reply-To: <237721@nixpkgs.nixlore.dev>
-References: <237721@nixpkgs.nixlore.dev>
+Subject: Kubeswitch pkg missing the script that makes it work
+Date: Thu, 15 Jun 2023 09:12:32 +0000
+Message-ID: <237886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237721#issuecomment-1592670830
-X-GitHub-Login: yakimant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237886
+X-GitHub-Login: e-minguez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned this workaround in my initial message.
+### Describe the bug
+Kubeswitch requires both the binary and a script https://github.com/danielfoehrKn/kubeswitch/blob/master/docs/installation.md#switch-command
 
-A bit of our case:
-`apkanalyzer` from `tools` was used historicatlly (it can only run on JDK8).
-So now we are switching Android SDK Tools to Android SDK Command-Line Tools (it can only run on JDK11, so we upgrade it too).
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install kubeswitch
+2. Try to use `switch`
 
-This issue was created to highlight the issue with `apkanalyzer` from `tools` in nixpkgs.
-It is there, but you cannot run it. I propose either to remove `tools` or fix the issue for better clarity.
+### Expected behavior
+Kubeconfig is set as intended
+
+### Screenshots
+
+### Additional context
+https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/tools/kubeswitch/default.nix only adds the binary, not the script itself.
+
+On the other hand, I'm not using nix directly but via fleek.
+
+### Notify maintainers
+@bryanasdev000
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/fqjg9y9pwh9cg2izs76kkv0wwwpsqp1v-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237886
