@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.8.15 -> 1.9.2
-Date: Thu, 15 Jun 2023 07:34:57 +0000
-Message-ID: <233324.rc1230570194@nixpkgs.nixlore.dev>
-In-Reply-To: <233324.rc1230288650@nixpkgs.nixlore.dev>
-References: <233324@nixpkgs.nixlore.dev> <233324.rc1230288650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] diffutils: 3.9 -> 3.10
+Date: Thu, 15 Jun 2023 07:39:14 +0000
+Message-ID: <233306.c1592523144@nixpkgs.nixlore.dev>
+In-Reply-To: <233306@nixpkgs.nixlore.dev>
+References: <233306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233324#discussion_r1230570194
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233306#issuecomment-1592523144
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -122,18 +123,18 @@ let
-> [...]
->    # daemon, plug-ins and libfwupdplugin go to out
->    # CLI programs go to out
->    outputs = [ "out" "lib" "dev" "devdoc" "man" "installedTests" ];
->  
->    src = fetchFromGitHub {
-> -    owner = "fwupd";
-> -    repo = "fwupd";
-> +    owner = finalAttrs.pname;
-
-Right, I reverted this part, thanks.
+For this staging-next iteration [we got lucky](https://hydra.nixos.org/build/223928772#tabs-buildsteps) to build rosetta-free, but I expect we'll need a workaround soon.  (of course, people also do builds themselves)
