@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] python3Packages.mypy: 1.0.1 -> 1.3.0
-Date: Thu, 15 Jun 2023 09:37:25 +0000
-Message-ID: <236265.c1592709351@nixpkgs.nixlore.dev>
-In-Reply-To: <236265@nixpkgs.nixlore.dev>
-References: <236265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ondir: init at 0.2.3
+Date: Thu, 15 Jun 2023 10:10:33 +0000
+Message-ID: <236218.merged.1686823833@nixpkgs.nixlore.dev>
+In-Reply-To: <236218@nixpkgs.nixlore.dev>
+References: <236218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236265#issuecomment-1592709351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236218
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duckdb got updated in the meantime and my last force push should fix most of the build failures.
+Merged into master as 686111b8a6a8ab96afa5c2cd50b0787dc7c9ccf6.
