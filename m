@@ -1,24 +1,42 @@
-From: "code-asher" <code-asher@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: 4.12.0 -> 4.13.0
-Date: Thu, 15 Jun 2023 21:32:59 +0000
-Message-ID: <237986.rc1231556518@nixpkgs.nixlore.dev>
-In-Reply-To: <237986.rc1231552203@nixpkgs.nixlore.dev>
-References: <237986@nixpkgs.nixlore.dev> <237986.rc1231552203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pycodestyle: Fix tests on python 3.11.4
+Date: Thu, 15 Jun 2023 21:33:27 +0000
+Message-ID: <238001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237986#discussion_r1231556518
-X-GitHub-Login: code-asher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -57,14 +57,15 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "code-server";
-> -  version = "4.12.0";
-> +  version = "4.13.0";
-> +  commit = "2798322b03e7f446f59c5142215c11711ed7a427";
+Applies a modified version of upstreams patch to fix the tests, only upstream only recognized the issue from 3.12, while it hit us on 3.11.4.
 
-Done.
+for #237233
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238001
+base-commit: d4f6cac30b26a69fb243318af83741682dedefd9
