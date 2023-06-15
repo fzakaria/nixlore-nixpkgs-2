@@ -1,24 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
-Date: Thu, 15 Jun 2023 15:25:23 +0000
-Message-ID: <235798.c1593285554@nixpkgs.nixlore.dev>
-In-Reply-To: <235798@nixpkgs.nixlore.dev>
-References: <235798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.24 -> 3.1.41, llvmPackages_16: 16.0.1 -> 16.0.6, binaryen: 112 -> 113
+Date: Thu, 15 Jun 2023 15:38:09 +0000
+Message-ID: <235624.rc1231206817@nixpkgs.nixlore.dev>
+In-Reply-To: <235624.rc1220150329@nixpkgs.nixlore.dev>
+References: <235624@nixpkgs.nixlore.dev> <235624.rc1220150329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#issuecomment-1593285554
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235624#discussion_r1231206817
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if this patch is right.
-(I think XDG_DATA_HOME would be better than XDG_CACHE_HOME.)
+> diff --git a/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch
+> @@ -49,8 +49,10 @@ index 057431208322..56f0dcb258da 100644
+> [...]
+>  +    set(_install_rpath "${LLVM_LIBRARY_OUTPUT_INTDIR}" "${CMAKE_INSTALL_FULL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
+>     elseif(UNIX)
+> --    set(_install_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
+> -+    set(_install_rpath "\$ORIGIN/../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
+> +-    set(_build_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
+> +-    set(_install_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}")
+> ++    set(_build_rpath "\$ORIGIN/../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
+> ++    set(_install_rpath "\$ORIGIN/../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}")
 
-For example, referring to mecab as a similar package, it seems to be imported into nix as `mecab-ipadic`.
-But `mecab-ipadic` is 40MB, whereas this `unidic` is 700MB or more.
+(thanks for the CC) - I was a little disappointed (per discussion) to see this break and tried but failed to argue that the old behaviour should be kept. I guess their packaging flow happens in an environment where they don't actually install, so they have to drop the build path from the install rpath.
 
-Also, since this package can use any path of dictionaries, it may be a good idea to let users download unidic individually.
-
-@SuperSandro2000 san, how should nixpkgs handle data that packages depend on?
-When using the downloader provided by the `unidic`, it tries to write data under ${unidic}, so I think following up by patching or something is necessary.
+Having a patch to fix this does seem unfortunate if it could be handled by updating `CMAKE_INSTALL_RPATH`. Which seems a big if. I value not having a patch which seems likely to break in the future.
