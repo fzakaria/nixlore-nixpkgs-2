@@ -1,37 +1,40 @@
-From: "khaser" <a-horohorin@mail.ru>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.lime: added import checks
-Date: Thu, 15 Jun 2023 20:15:58 +0000
-Message-ID: <237973.patch.e8c418cb95b7@nixpkgs.nixlore.dev>
-In-Reply-To: <237973@nixpkgs.nixlore.dev>
-References: <237973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.52.122 -> 1.52.126
+Date: Thu, 15 Jun 2023 20:19:53 +0000
+Message-ID: <237974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973/commits/e8c418cb95b717c54512c6902b5571d00baea540
-X-GitHub-Login: khaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237974
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lime/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+https://community.brave.com/t/release-channel-1-52-126/492068/1
 
-diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
-index bb5ce2b4fcc5..a3296f09c52c 100644
---- a/pkgs/development/python-modules/lime/default.nix
-+++ b/pkgs/development/python-modules/lime/default.nix
-@@ -43,6 +43,14 @@ buildPythonPackage rec {
-     "lime/tests/test_lime_text.py"
-   ];
- 
-+  pythonImportsCheck = [
-+    "lime.exceptions"
-+    "lime.explanation"
-+    "lime.lime_base"
-+    "lime.lime_image"
-+    "lime.lime_text"
-+  ];
-+
-   meta = with lib; {
-     description = "Local Interpretable Model-Agnostic Explanations for machine learning classifiers";
-     homepage = "https://github.com/marcotcr/lime";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237974
+base-commit: 95c729c030b3011c5c89107ac9fa30f7249135fe
