@@ -1,42 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.pg: use pkg-config instead of pg_config
-Date: Thu, 15 Jun 2023 10:04:48 +0000
-Message-ID: <237858.c1592750019@nixpkgs.nixlore.dev>
-In-Reply-To: <237858@nixpkgs.nixlore.dev>
-References: <237858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38Packages.jsonschema: depend on pkgutil-resolve-name
+Date: Thu, 15 Jun 2023 10:05:00 +0000
+Message-ID: <237729.c1592750266@nixpkgs.nixlore.dev>
+In-Reply-To: <237729@nixpkgs.nixlore.dev>
+References: <237729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237858#issuecomment-1592750019
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237729#issuecomment-1592750266
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- discourse
-- discourseAllPlugins
-- rubyPackages_2_7.pg
-- rubyPackages_2_7.sequel_pg
-
-  15 packages built:
-
-- gitlab
-- gitlab-ee
-- ledger-web
-- mastodon
-- metasploit
-- msfpc
-- pgsync
-- redmine
-- rubyPackages.pg (rubyPackages_3_1.pg)
-- rubyPackages.sequel_pg (rubyPackages_3_1.sequel_pg)
-- rubyPackages_3_0.pg
-- rubyPackages_3_0.sequel_pg
-- rubyPackages_3_2.pg
-- rubyPackages_3_2.sequel_pg
-- social-engineer-toolkit
-
-@tie just checking did you ommit broken/skipped packages ?
+Ah I see... Well, I need this patch and I'm gonna use it. I can maintain it downstream if you prefer, but I thought that it'd be useful here just in case somebody else needs it. It's up to you! 😊
