@@ -1,39 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fheroes2: 1.0.4 -> 1.0.5
-Date: Thu, 15 Jun 2023 23:01:03 +0000
-Message-ID: <238016.patch.4370f458816b@nixpkgs.nixlore.dev>
-In-Reply-To: <238016@nixpkgs.nixlore.dev>
-References: <238016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aws-lambda-builders: 1.28.0 -> 1.34.0
+Date: Thu, 15 Jun 2023 23:06:19 +0000
+Message-ID: <237889.c1593828552@nixpkgs.nixlore.dev>
+In-Reply-To: <237889@nixpkgs.nixlore.dev>
+References: <237889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238016/commits/4370f458816b033ead1404214a4ae71ee47881d2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237889#issuecomment-1593828552
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ihhub/fheroes2/releases/tag/1.0.5
----
- pkgs/games/fheroes2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You're going to have a hard time convincing me to review anything amazon/google/oracle/meta related.
 
-diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
-index f61983a2c737..77f9340b1b02 100644
---- a/pkgs/games/fheroes2/default.nix
-+++ b/pkgs/games/fheroes2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fheroes2";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "ihhub";
-     repo = "fheroes2";
-     rev = version;
--    sha256 = "sha256-+XlOx5gIQzYru2CwWKqTSdIlxuNfiUjDEsnvP6kDUYg=";
-+    sha256 = "sha256-h9kWeq7NgJUChqH49nJNuG/6fzAOteZlKUs6Vtbv7Ww=";
-   };
- 
-   nativeBuildInputs = [ imagemagick ];
+:-) ok, I will keep that in mind in the future
