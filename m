@@ -1,49 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python310Packages.pyjwt: 2.6.0 -> 2.7.0
-Date: Thu, 15 Jun 2023 10:05:04 +0000
-Message-ID: <237899.patch.786f14431730@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] home-assistant: 2023.6.1 -> 2023.6.2
+Date: Thu, 15 Jun 2023 10:05:05 +0000
+Message-ID: <237899.patch.e5396c67e0f1@nixpkgs.nixlore.dev>
 In-Reply-To: <237899@nixpkgs.nixlore.dev>
 References: <237899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237899/commits/786f1443173095fc0ed3ac3bbce9cb1f93262261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237899/commits/e5396c67e0f169ebab99d88659baec33e08cfc71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jpadilla/pyjwt/blob/2.7.0/CHANGELOG.rst
+https://github.com/home-assistant/core/releases/tag/2023.6.2
 ---
- pkgs/development/python-modules/pyjwt/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 13 ++++++-------
+ pkgs/servers/home-assistant/default.nix            |  6 +++---
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index ac0a493cd611..55e682e07414 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 16eb57b27372..7547228bef26 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pyjwt";
--  version = "2.6.0";
-+  version = "2.7.0";
-   format = "pyproject";
+ {
+-  version = "2023.6.1";
++  version = "2023.6.2";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+@@ -2010,9 +2010,8 @@
+     "keyboard" = ps: with ps; [
+     ]; # missing inputs: pyuserinput
+     "keyboard_remote" = ps: with ps; [
+-      aionotify
+       evdev
+-    ];
++    ]; # missing inputs: asyncinotify
+     "keymitt_ble" = ps: with ps; [
+       pymicrobot
+       aioesphomeapi
+@@ -2863,7 +2862,8 @@
+       opensensemap-api
+     ];
+     "opensky" = ps: with ps; [
+-    ]; # missing inputs: python-opensky
++      python-opensky
++    ];
+     "opentherm_gw" = ps: with ps; [
+       pyotgw
+     ];
+@@ -2877,8 +2877,7 @@
+       pyopnsense
+     ];
+     "opple" = ps: with ps; [
+-      pyoppleio
+-    ];
++    ]; # missing inputs: pyoppleio-legacy
+     "oralb" = ps: with ps; [
+       aioesphomeapi
+       aiohttp-cors
+@@ -3352,7 +3351,7 @@
+       pyruckus
+     ];
+     "russound_rio" = ps: with ps; [
+-    ]; # missing inputs: russound_rio
++    ]; # missing inputs: russound-rio
+     "russound_rnet" = ps: with ps; [
+     ]; # missing inputs: russound
+     "ruuvi_gateway" = ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 15844cfd01ab..3262dd2af806 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -296,7 +296,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.6.1";
++  hassVersion = "2023.6.2";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -312,7 +312,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
    src = fetchPypi {
-     pname = "PyJWT";
-     inherit version;
--    hash = "sha256-aShcfjH8RPaKH+swnpSODfUyWdV5KV5s/isXkjKfBf0=";
-+    hash = "sha256-vWyko8QoXBotQ0nloDX9+PuU4EzND8vmuiidrpzD4HQ=";
+     inherit pname version;
+-    hash = "sha256-8F2KiV/lujTbaWQl0IfCwzQ7HxNioHAHcffi7lL2hzs=";
++    hash = "sha256-WPjqKCktCEk7yPrz8/GDphoFtD4Q3j0cIxUxOEwc/i0=";
    };
  
-   postPatch = ''
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "jwt" ];
+   # Secondary source is git for tests
+@@ -320,7 +320,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ojiNHl+sm1mLiM+rjESeR2zPOCGkG3RQ9to6VfetmZQ=";
++    hash = "sha256-qAwNuCoQN2r++QvKCTdNs7AePszSxwrFaY5FHXf3Vy8=";
+   };
  
-   meta = with lib; {
-+    changelog = "https://github.com/jpadilla/pyjwt/blob/${version}/CHANGELOG.rst";
-     description = "JSON Web Token implementation in Python";
-     homepage = "https://github.com/jpadilla/pyjwt";
-     license = licenses.mit;
+   nativeBuildInputs = with python.pkgs; [
