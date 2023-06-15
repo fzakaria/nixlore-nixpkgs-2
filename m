@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag: fixup build on aarch64-linux
-Date: Thu, 15 Jun 2023 21:53:17 +0000
-Message-ID: <237881.rc1231569446@nixpkgs.nixlore.dev>
-In-Reply-To: <237881.patch.2281a4b8841b@nixpkgs.nixlore.dev>
-References: <237881@nixpkgs.nixlore.dev> <237881.patch.2281a4b8841b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfetch-rs: init at 2.7.0
+Date: Thu, 15 Jun 2023 21:53:25 +0000
+Message-ID: <237819.c1593767600@nixpkgs.nixlore.dev>
+In-Reply-To: <237819@nixpkgs.nixlore.dev>
+References: <237819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237881#discussion_r1231569446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819#issuecomment-1593767600
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/stag/default.nix b/pkgs/applications/misc/stag/default.nix
-> @@ -11,14 +11,21 @@ stdenv.mkDerivation {
->      sha256 = "1yrzjhcwrxrxq5jj695wvpgb0pz047m88yq5n5ymkcw5qr78fy1v";
-
-rev should be chaned to `rev = "v${version}";`
+Works as expected on x86_64-linux.
