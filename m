@@ -1,60 +1,316 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] gcc: use standard builder instead of custom builder.sh
-Date: Thu, 15 Jun 2023 03:07:39 +0000
-Message-ID: <237856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] gcc: copy gcc/builder.sh to gcc/common/builder.nix
+Date: Thu, 15 Jun 2023 03:07:40 +0000
+Message-ID: <237856.patch.caf22a33eb11@nixpkgs.nixlore.dev>
+In-Reply-To: <237856@nixpkgs.nixlore.dev>
+References: <237856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856/commits/caf22a33eb1119004a7f5b9b9faafab6dad7f976
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Please review the commits in this PR separately, ignoring whitespace**.
-
-If you read them that way, most of them are trivial.  You can skip the first six commits, which are from this PR (merged to `master` but has not yet reached `staging`):
-
-- https://github.com/NixOS/nixpkgs/pull/238154
-
-##### Description of changes
-
-This PR causes our gcc expressions (all 10 of them) to use the standard builder instead of their own custom `builder.sh`.
-
-This PR deliberately does the minimum amount possible to achieve that, because it is likely to merge-conflict with almost any other PR which touches any version of GCC.  Most of the commits in this PR are simple, repeatable operations (like search and replace) to try to make it easier to rebase them past any conflicts.
-
-Most of the benefits of this PR will be realized in future PRs (see the last few commits of https://github.com/NixOS/nixpkgs/pull/238069)
-
-
-##### Future Benefits
-
-- Right now changing even a single bit in `gcc/builder.sh` causes a mass rebuild of every package on every platform.  This is crazy.
-  - I would like to do a significant amount of work on our cross-compilation scheme, and almost none of that work should trigger mass rebuilds or have to go through `staging`.
-- Overriding build phases is painful with `builder.sh`; see the [gymnastics with "extra fixup phases"](https://github.com/NixOS/nixpkgs/blob/d403dd77cedc41b31bfe99564c08fdcfddcc05aa/pkgs/development/compilers/gcc/common/libgcc.nix#L17-L19) I had to add to `libgcc.nix`.  Those will go away.
-- We're currently passing a ton of variables into the builder environment, many of which could be accessed directly by Nix conditionals.
-
-And, ultimately the big long-term benefit:
-
-- Stop maintaining 10 copies of everything, and risking subtle hard-to-notice bugs if one copy gets out of sync with the others.  Our `gcc` expression should look like our [`boost`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/boost/generic.nix) and [`nix`](https://github.com/NixOS/nixpkgs/blob/a056d3567cfa95b732d13a34347ae8babc3deb94/pkgs/tools/package-management/nix/common.nix#L164-L187) expressions, using `lib.versions` when it is necessary to set minimum versions for things like patch applicability or configure flags.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux `gcc48,gcc49,gcc6,gcc7,gcc8,gcc9,gcc10,gcc11,gcc12,gcc13`
-  - [ ] aarch64-linux (cross from `x86_64-linux`): in progress
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit is left unsquashed to make review of the subsequent
+commits easier.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237856
-base-commit: ae6388356f777e8d1e8baa609e17f2b1aba51617
+ .../compilers/gcc/common/builder.nix          | 289 ++++++++++++++++++
+ 1 file changed, 289 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/common/builder.nix
+
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+new file mode 100644
+index 000000000000..5147df1e4cc0
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -0,0 +1,289 @@
++if [ -e .attrs.sh ]; then source .attrs.sh; fi
++source $stdenv/setup
++
++
++oldOpts="$(shopt -po nounset)" || true
++set -euo pipefail
++
++
++export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
++mkdir "$NIX_FIXINC_DUMMY"
++
++
++if test "$staticCompiler" = "1"; then
++    EXTRA_LDFLAGS="-static"
++else
++    EXTRA_LDFLAGS="-Wl,-rpath,${!outputLib}/lib"
++fi
++
++
++# GCC interprets empty paths as ".", which we don't want.
++if test -z "${CPATH-}"; then unset CPATH; fi
++if test -z "${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
++echo "\$CPATH is \`${CPATH-}'"
++echo "\$LIBRARY_PATH is \`${LIBRARY_PATH-}'"
++
++if test "$noSysDirs" = "1"; then
++
++    declare \
++        EXTRA_FLAGS_FOR_BUILD EXTRA_FLAGS EXTRA_FLAGS_FOR_TARGET \
++        EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
++
++    # Extract flags from Bintools Wrappers
++    for post in '_FOR_BUILD' ''; do
++        curBintools="NIX_BINTOOLS${post}"
++
++        declare -a extraLDFlags=()
++        if [[ -e "${!curBintools}/nix-support/orig-libc" ]]; then
++            # Figure out what extra flags when linking to pass to the gcc
++            # compilers being generated to make sure that they use our libc.
++            extraLDFlags=($(< "${!curBintools}/nix-support/libc-ldflags") $(< "${!curBintools}/nix-support/libc-ldflags-before" || true))
++            if [ -e ${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
++                extraLDFlags=-dynamic-linker=$(< ${!curBintools}/nix-support/dynamic-linker)
++            fi
++
++            # The path to the Libc binaries such as `crti.o'.
++            libc_libdir="$(< "${!curBintools}/nix-support/orig-libc")/lib"
++        else
++            # Hack: support impure environments.
++            extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
++            libc_libdir="/usr/lib"
++        fi
++        extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
++                      "${extraLDFlags[@]}")
++        for i in "${extraLDFlags[@]}"; do
++            declare EXTRA_LDFLAGS${post}+=" -Wl,$i"
++        done
++    done
++
++    # Extract flags from CC Wrappers
++    for post in '_FOR_BUILD' ''; do
++        curCC="NIX_CC${post}"
++        curFIXINC="NIX_FIXINC_DUMMY${post}"
++
++        declare -a extraFlags=()
++        if [[ -e "${!curCC}/nix-support/orig-libc" ]]; then
++            # Figure out what extra compiling flags to pass to the gcc compilers
++            # being generated to make sure that they use our libc.
++            extraFlags=($(< "${!curCC}/nix-support/libc-crt1-cflags") $(< "${!curCC}/nix-support/libc-cflags"))
++
++            # The path to the Libc headers
++            libc_devdir="$(< "${!curCC}/nix-support/orig-libc-dev")"
++
++            # Use *real* header files, otherwise a limits.h is generated that
++            # does not include Libc's limits.h (notably missing SSIZE_MAX,
++            # which breaks the build).
++            declare NIX_FIXINC_DUMMY${post}="$libc_devdir/include"
++        else
++            # Hack: support impure environments.
++            extraFlags=("-isystem" "/usr/include")
++            declare NIX_FIXINC_DUMMY${post}=/usr/include
++        fi
++
++        extraFlags=("-I${!curFIXINC}" "${extraFlags[@]}")
++
++        # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
++        # sure to explictly add them so that files compiled with the bootstrap
++        # compiler are optimized and (optionally) contain debugging information
++        # (info "(gccinstall) Building").
++        if test -n "${dontStrip-}"; then
++            extraFlags=("-O2" "-g" "${extraFlags[@]}")
++        else
++            # Don't pass `-g' at all; this saves space while building.
++            extraFlags=("-O2" "${extraFlags[@]}")
++        fi
++
++        declare EXTRA_FLAGS${post}="${extraFlags[*]}"
++    done
++
++    if test -z "${targetConfig-}"; then
++        # host = target, so the flags are the same
++        EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
++        EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
++    fi
++
++    # CFLAGS_FOR_TARGET are needed for the libstdc++ configure script to find
++    # the startfiles.
++    # FLAGS_FOR_TARGET are needed for the target libraries to receive the -Bxxx
++    # for the startfiles.
++    makeFlagsArray+=(
++        "BUILD_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
++        "SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
++        "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
++
++        "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
++        #"LDFLAGS=$EXTRA_LDFLAGS"
++        "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
++
++        "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
++        "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
++        "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
++
++        # It seems there is a bug in GCC 5
++        #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
++        #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
++
++        "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++        "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++        "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++    )
++
++    if test -z "${targetConfig-}"; then
++        makeFlagsArray+=(
++            "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
++            "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++        )
++    fi
++
++    if test "$crossStageStatic" == 1; then
++        # We don't want the gcc build to assume there will be a libc providing
++        # limits.h in this stage
++        makeFlagsArray+=(
++            'LIMITS_H_TEST=false'
++        )
++    else
++        makeFlagsArray+=(
++            'LIMITS_H_TEST=true'
++        )
++    fi
++fi
++
++eval "$oldOpts"
++
++providedPreConfigure="$preConfigure";
++preConfigure() {
++    if test -n "$newlibSrc"; then
++        tar xvf "$newlibSrc" -C ..
++        ln -s ../newlib-*/newlib newlib
++        # Patch to get armvt5el working:
++        sed -i -e 's/ arm)/ arm*)/' newlib/configure.host
++    fi
++
++    # Bug - they packaged zlib
++    if test -d "zlib"; then
++        # This breaks the build without-headers, which should build only
++        # the target libgcc as target libraries.
++        # See 'configure:5370'
++        rm -Rf zlib
++    fi
++
++    if test -n "$crossMingw" -a -n "$crossStageStatic"; then
++        mkdir -p ../mingw
++        # --with-build-sysroot expects that:
++        cp -R $libcCross/include ../mingw
++        configureFlags="$configureFlags --with-build-sysroot=`pwd`/.."
++    fi
++
++    # Eval the preConfigure script from nix expression.
++    eval "$providedPreConfigure"
++
++    # Perform the build in a different directory.
++    mkdir ../build
++    cd ../build
++    configureScript=../$sourceRoot/configure
++}
++
++
++postConfigure() {
++    # Don't store the configure flags in the resulting executables.
++    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/d' -i Makefile
++}
++
++
++preInstall() {
++    mkdir -p "$out/${targetConfig}/lib"
++    mkdir -p "${!outputLib}/${targetConfig}/lib"
++    # Make ‘lib64’ symlinks to ‘lib’.
++    if [ -n "$linkLib64toLib" ]; then
++        ln -s lib "$out/${targetConfig}/lib64"
++        ln -s lib "${!outputLib}/${targetConfig}/lib64"
++    fi
++    # Make ‘lib32’ symlinks to ‘lib’.
++    if [ -n "$linkLib32toLib" ]; then
++        ln -s lib "$out/${targetConfig}/lib32"
++        ln -s lib "${!outputLib}/${targetConfig}/lib32"
++    fi
++}
++
++
++postInstall() {
++    # Move runtime libraries to lib output.
++    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.so*" "${!outputLib}"
++    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.la"  "${!outputLib}"
++    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dylib" "${!outputLib}"
++    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dll.a" "${!outputLib}"
++    moveToOutput "share/gcc-*/python" "${!outputLib}"
++
++    if [ -z "$enableShared" ]; then
++        moveToOutput "${targetConfig+$targetConfig/}lib/lib*.a" "${!outputLib}"
++    fi
++
++    for i in "${!outputLib}/${targetConfig}"/lib/*.{la,py}; do
++        substituteInPlace "$i" --replace "$out" "${!outputLib}"
++    done
++
++    if [ -n "$enableMultilib" ]; then
++        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.so*" "${!outputLib}"
++        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.la"  "${!outputLib}"
++        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.dylib" "${!outputLib}"
++
++        for i in "${!outputLib}/${targetConfig}"/lib64/*.{la,py}; do
++            substituteInPlace "$i" --replace "$out" "${!outputLib}"
++        done
++    fi
++
++    # Remove `fixincl' to prevent a retained dependency on the
++    # previous gcc.
++    rm -rf $out/libexec/gcc/*/*/install-tools
++    rm -rf $out/lib/gcc/*/*/install-tools
++
++    # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
++    rm -rf $out/bin/gccbug
++
++    if type "install_name_tool"; then
++        for i in "${!outputLib}"/lib/*.*.dylib "${!outputLib}"/lib/*.so.[0-9]; do
++            install_name_tool -id "$i" "$i" || true
++            for old_path in $(otool -L "$i" | grep "$out" | awk '{print $1}'); do
++              new_path=`echo "$old_path" | sed "s,$out,${!outputLib},"`
++              install_name_tool -change "$old_path" "$new_path" "$i" || true
++            done
++        done
++    fi
++
++    # Cross-compiler specific:
++    # --with-headers=$dir option triggers gcc to make a private copy
++    # of $dir headers and use it later as `-isysroot`. This prevents
++    # cc-wrapper from overriding libc headers with `-idirafter`.
++    # It should be safe to drop it and rely solely on the cc-wrapper.
++    local sysinc_dir=$out/${targetConfig+$targetConfig/}sys-include
++    if [ -d "$sysinc_dir" ]; then
++        chmod -R u+w "$out/${targetConfig+$targetConfig/}sys-include"
++        rm -rfv "$out/${targetConfig+$targetConfig/}sys-include"
++    fi
++
++    # Get rid of some "fixed" header files
++    rm -rfv $out/lib/gcc/*/*/include-fixed/{root,linux,sys/mount.h,bits/statx.h}
++
++    # Replace hard links for i686-pc-linux-gnu-gcc etc. with symlinks.
++    for i in $out/bin/*-gcc*; do
++        if cmp -s $out/bin/gcc $i; then
++            ln -sfn gcc $i
++        fi
++    done
++
++    for i in $out/bin/c++ $out/bin/*-c++* $out/bin/*-g++*; do
++        if cmp -s $out/bin/g++ $i; then
++            ln -sfn g++ $i
++        fi
++    done
++
++    # Two identical man pages are shipped (moving and compressing is done later)
++    for i in "$out"/share/man/man1/*g++.1; do
++        if test -e "$i"; then
++            man_prefix=`echo "$i" | sed "s,.*/\(.*\)g++.1,\1,"`
++            ln -sf "$man_prefix"gcc.1 "$i"
++        fi
++    done
++}
++
++genericBuild
