@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dariof4" <dariof4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conda: use chroot instead of bubblewrap
-Date: Wed, 14 Jun 2023 16:03:47 +0000
-Message-ID: <233614.closed.1686758627@nixpkgs.nixlore.dev>
-In-Reply-To: <233614@nixpkgs.nixlore.dev>
-References: <233614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/lisp: Add clarification about arguments to buildASDFSystem
+Date: Thu, 15 Jun 2023 23:52:03 +0000
+Message-ID: <233672.r1482527388@nixpkgs.nixlore.dev>
+In-Reply-To: <233672@nixpkgs.nixlore.dev>
+References: <233672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233614
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233672#pullrequestreview-1482527388
+X-GitHub-Login: dariof4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: dariof4 <dariof4@users.noreply.github.com>
