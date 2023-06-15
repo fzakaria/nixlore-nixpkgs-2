@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.twilio: 8.2.2 -> 8.3.0
-Date: Thu, 15 Jun 2023 21:53:12 +0000
-Message-ID: <238009.patch.172716fd9898@nixpkgs.nixlore.dev>
-In-Reply-To: <238009@nixpkgs.nixlore.dev>
-References: <238009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stag: fixup build on aarch64-linux
+Date: Thu, 15 Jun 2023 21:53:17 +0000
+Message-ID: <237881.rc1231569446@nixpkgs.nixlore.dev>
+In-Reply-To: <237881.patch.2281a4b8841b@nixpkgs.nixlore.dev>
+References: <237881@nixpkgs.nixlore.dev> <237881.patch.2281a4b8841b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238009/commits/172716fd98986c80f82c40e5b87451e25295d20e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237881#discussion_r1231569446
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twilio/twilio-python/compare/refs/tags/8.2.2...8.3.0
+> diff --git a/pkgs/applications/misc/stag/default.nix b/pkgs/applications/misc/stag/default.nix
+> @@ -11,14 +11,21 @@ stdenv.mkDerivation {
+>      sha256 = "1yrzjhcwrxrxq5jj695wvpgb0pz047m88yq5n5ymkcw5qr78fy1v";
 
-Changelog: https://github.com/twilio/twilio-python/blob/8.3.0/CHANGES.md
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index 475af0b4d4aa..7a8cc909d72f 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "8.2.2";
-+  version = "8.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-UXQMDP5JjxTnHpvw730Yz0U8/CwYdRz3R64TP0Zgbcw=";
-+    hash = "sha256-PtTdc4EdvrHSXDDYN0TtDwEO/mubifCr2U4AE67OJIc=";
-   };
- 
-   propagatedBuildInputs = [
+rev should be chaned to `rev = "v${version}";`
