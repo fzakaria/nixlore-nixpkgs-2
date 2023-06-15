@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pufferpanel: build frontend from source
-Date: Thu, 15 Jun 2023 09:20:04 +0000
-Message-ID: <234124.r1481106456@nixpkgs.nixlore.dev>
-In-Reply-To: <234124@nixpkgs.nixlore.dev>
-References: <234124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt5: fix build with Darwin sandbox enabled
+Date: Thu, 15 Jun 2023 14:04:48 +0000
+Message-ID: <234122.merged.1686837888@nixpkgs.nixlore.dev>
+In-Reply-To: <234122@nixpkgs.nixlore.dev>
+References: <234122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234124#pullrequestreview-1481106456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234122
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if that is not working than we have a special case herre which probably requires some more work.
+Merged into staging as c1fa08fd9d3364bcd0a5658323727b2d48d6e2d0.
