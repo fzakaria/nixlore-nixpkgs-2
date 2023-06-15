@@ -1,40 +1,110 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: updateAutotoolsGnuConfigScriptsHook unconditionally
-Date: Thu, 15 Jun 2023 19:47:22 +0000
-Message-ID: <237968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: updateAutotoolsGnuConfigScriptsHook unconditionally
+Date: Thu, 15 Jun 2023 19:47:23 +0000
+Message-ID: <237968.patch.3b8e3c1f3de2@nixpkgs.nixlore.dev>
+In-Reply-To: <237968@nixpkgs.nixlore.dev>
+References: <237968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237968/commits/3b8e3c1f3de24472dd6dbd1fcdb3912a067bd70c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unlike autoreconfHook, updateAutotoolsGnuConfigScriptsHook adds almost no compilations.  Therefore, in the interest of building the same source code on every platform wherever possible, let's eliminate the conditional guards around updateAutotoolsGnuConfigScriptsHook in stdenv.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unlike autoreconfHook, updateAutotoolsGnuConfigScriptsHook adds
+almost no compilations.  Therefore, in the interest of building the
+same source code on every platform wherever possible, let's
+eliminate the conditional guards around
+updateAutotoolsGnuConfigScriptsHook in stdenv.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237968
-base-commit: 0d726f08b652eb225c1da0b2085704d44096ac26
+ pkgs/stdenv/linux/default.nix | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 9cfe21e3640d..e10e09c56f84 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -310,8 +310,7 @@ in
+     };
+ 
+     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+-    extraNativeBuildInputs =
+-      lib.optional (localSystem.isLoongArch64) prevStage.updateAutotoolsGnuConfigScriptsHook;
++    extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+   })
+ 
+   # First rebuild of gcc; this is linked against all sorts of junk
+@@ -391,8 +390,7 @@ in
+       };
+ 
+       # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+-      extraNativeBuildInputs =
+-        lib.optional (localSystem.isLoongArch64) prevStage.updateAutotoolsGnuConfigScriptsHook;
++      extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+     })
+ 
+   # 2nd stdenv that contains our own rebuilt binutils and is used for
+@@ -477,8 +475,7 @@ in
+ 
+     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+     # `libtool` comes with obsolete config.sub/config.guess that don't recognize Risc-V.
+-    extraNativeBuildInputs =
+-      lib.optional (localSystem.isLoongArch64 || localSystem.isRiscV) prevStage.updateAutotoolsGnuConfigScriptsHook;
++    extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+   })
+ 
+ 
+@@ -516,10 +513,11 @@ in
+         passthru = a.passthru // { inherit (self) gmp mpfr libmpc isl; };
+       });
+     };
+-    extraNativeBuildInputs = [ prevStage.patchelf ] ++
++    extraNativeBuildInputs = [
++      prevStage.patchelf
+       # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-      lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-                   prevStage.updateAutotoolsGnuConfigScriptsHook;
++      prevStage.updateAutotoolsGnuConfigScriptsHook
++    ];
+   })
+ 
+ 
+@@ -572,10 +570,11 @@ in
+         shell = self.bash + "/bin/bash";
+       };
+     };
+-    extraNativeBuildInputs = [ prevStage.patchelf prevStage.xz ] ++
++    extraNativeBuildInputs = [
++      prevStage.patchelf prevStage.xz
+       # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-      lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-                   prevStage.updateAutotoolsGnuConfigScriptsHook;
++      prevStage.updateAutotoolsGnuConfigScriptsHook
++    ];
+   })
+ 
+   # Construct the final stdenv.  It uses the Glibc and GCC, and adds
+@@ -610,10 +609,11 @@ in
+       initialPath =
+         ((import ../generic/common-path.nix) {pkgs = prevStage;});
+ 
+-      extraNativeBuildInputs = [ prevStage.patchelf ] ++
++      extraNativeBuildInputs = [
++        prevStage.patchelf
+         # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-        lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-        prevStage.updateAutotoolsGnuConfigScriptsHook;
++        prevStage.updateAutotoolsGnuConfigScriptsHook
++      ];
+ 
+       cc = prevStage.gcc;
+ 
+@@ -650,6 +650,7 @@ in
+         ++ (with gcc-unwrapped.passthru; [
+           gmp libmpc mpfr isl
+         ])
++        ++ [ prevStage.gnu-config ]
+       ;
+ 
+       overrides = self: super: {
