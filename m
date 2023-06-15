@@ -1,17 +1,18 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "kayhide" <kayhide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 141.2 -> 142
-Date: Wed, 14 Jun 2023 07:41:34 +0000
-Message-ID: <218173.c1590649346@nixpkgs.nixlore.dev>
-In-Reply-To: <218173@nixpkgs.nixlore.dev>
-References: <218173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
+Date: Thu, 15 Jun 2023 07:49:27 +0000
+Message-ID: <218239.c1592537939@nixpkgs.nixlore.dev>
+In-Reply-To: <218239@nixpkgs.nixlore.dev>
+References: <218239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218173#issuecomment-1590649346
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#issuecomment-1592537939
+X-GitHub-Login: kayhide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duh, sorry :facepalm:.
-
-I reported the issue in #237699
+@drupol Hello, thank you for reviewing.
+I followed your instructions and I took care of all your requests.
+And I also rebased onto the current master (to solve conflicts).
+Please take a look.
