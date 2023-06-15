@@ -1,24 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwedid: init at 0.3.2
-Date: Thu, 15 Jun 2023 14:48:57 +0000
-Message-ID: <237942.rc1231135023@nixpkgs.nixlore.dev>
-In-Reply-To: <237942@nixpkgs.nixlore.dev>
-References: <237942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: add tests
+Date: Thu, 15 Jun 2023 14:51:24 +0000
+Message-ID: <237933.rc1231138269@nixpkgs.nixlore.dev>
+In-Reply-To: <237933.patch.fd800d851f46@nixpkgs.nixlore.dev>
+References: <237933@nixpkgs.nixlore.dev> <237933.patch.fd800d851f46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237942#discussion_r1231135023
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#discussion_r1231138269
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -16,6 +16,8 @@
->  
->  - [GoToSocial](https://gotosocial.org/), an ActivityPub social network server, written in Golang. Available as [services.gotosocial](#opt-services.gotosocial.enable).
->  
-> +- [rwedid](https://codeberg.org/ral/rwedid), A tool to read and write EDID data over an I2C bus. Available as [programs.rwedid](#opt-programs.river.enable).
+> diff --git a/nixos/tests/qownnotes.nix b/nixos/tests/qownnotes.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +        machine.wait_for_text("Nextcloud")
+> +        machine.send_key("ret")
+> +        machine.wait_for_text("App metric")
+> +        machine.send_key("ret")
+> +
+> +        # The main window should now show up
+> +        machine.wait_for_text("QOwnNotes - ${pkgs.qownnotes.version}")
+> +        machine.wait_for_console_text("QOwnNotes server listening on port 22222")
 
-```suggestion
-- [rwedid](https://codeberg.org/ral/rwedid), A tool to read and write EDID data over an I2C bus. Available as [programs.rwedid](#opt-programs.rwedid.enable).
-```
+We can double check this with `machine.wait_for_open_port`
