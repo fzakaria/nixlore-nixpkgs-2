@@ -1,38 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] capstone: build with cmake
-Date: Thu, 15 Jun 2023 14:03:37 +0000
-Message-ID: <237939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] capstone: build with cmake
+Date: Thu, 15 Jun 2023 14:03:38 +0000
+Message-ID: <237939.patch.19d28fc464aa@nixpkgs.nixlore.dev>
+In-Reply-To: <237939@nixpkgs.nixlore.dev>
+References: <237939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237939/commits/19d28fc464aa1070d4d302af3d59af15bbc3aaf4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237939
-base-commit: f84036f2b1d4dc61f57c3644e522d9610ee60e86
+ .../libraries/capstone/default.nix            | 24 +++----------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/libraries/capstone/default.nix b/pkgs/development/libraries/capstone/default.nix
+index a2ace544b7c9..ff33c7bd0979 100644
+--- a/pkgs/development/libraries/capstone/default.nix
++++ b/pkgs/development/libraries/capstone/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
++, cmake
+ , fetchFromGitHub
+-, pkg-config
+ , fixDarwinDylibNames
+ }:
+ 
+@@ -16,31 +16,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-XMwQ7UaPC8YYu4yxsE4bbR3leYPfBHu5iixSLz05r3g=";
+   };
+ 
+-  # replace faulty macos detection
+-  postPatch = lib.optionalString stdenv.isDarwin ''
+-    sed -i 's/^IS_APPLE := .*$/IS_APPLE := 1/' Makefile
+-  '';
+-
+-  configurePhase = "patchShebangs make.sh ";
+-  buildPhase = "PREFIX=$out ./make.sh";
+-
+-  doCheck = true;
+-  checkPhase = ''
+-    # first remove fuzzing steps from check target
+-    substituteInPlace Makefile --replace "fuzztest fuzzallcorp" ""
+-    make check
+-  '';
+-
+-  installPhase = (lib.optionalString stdenv.isDarwin "HOMEBREW_CAPSTONE=1 ")
+-    + "PREFIX=$out ./make.sh install";
+-
+   nativeBuildInputs = [
+-    pkg-config
++    cmake
+   ] ++ lib.optionals stdenv.isDarwin [
+     fixDarwinDylibNames
+   ];
+ 
+-  enableParallelBuilding = true;
++  doCheck = true;
+ 
+   meta = {
+     description = "Advanced disassembly library";
