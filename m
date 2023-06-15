@@ -1,24 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag: fixup build on aarch64-linux
+Subject: Package request: hypermail
 Date: Thu, 15 Jun 2023 20:10:36 +0000
-Message-ID: <237881.rc1231487945@nixpkgs.nixlore.dev>
-In-Reply-To: <237881.rc1230882493@nixpkgs.nixlore.dev>
-References: <237881@nixpkgs.nixlore.dev> <237881.rc1230882493@nixpkgs.nixlore.dev>
+Message-ID: <237971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237881#discussion_r1231487945
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237971
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/stag/default.nix b/pkgs/applications/misc/stag/default.nix
-> @@ -11,14 +11,21 @@ stdenv.mkDerivation {
->      sha256 = "1yrzjhcwrxrxq5jj695wvpgb0pz047m88yq5n5ymkcw5qr78fy1v";
->    };
->  
-> +  patches = [
-> +    # https://github.com/seenaburns/stag/pull/19
-> +    (fetchpatch {
+**Project description**
 
-done
+> Hypermail is a program that takes a file of mail messages in UNIX mailbox format and generates a set of cross-referenced HTML documents. 
+
+**Metadata**
+
+* homepage URL: https://hypermail-project.org/
+* source URL: https://github.com/hypermail-project/hypermail
+* license: [GPL-2.0 license](https://github.com/hypermail-project/hypermail/blob/master/COPYING)
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237971
