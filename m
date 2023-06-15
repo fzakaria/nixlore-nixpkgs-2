@@ -1,47 +1,16 @@
-From: "networkException" <git@nwex.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 114.0.5735.106 -> 114.0.5735.133
-Date: Thu, 15 Jun 2023 21:13:04 +0000
-Message-ID: <237993.patch.14e1c8dad2bf@nixpkgs.nixlore.dev>
-In-Reply-To: <237993@nixpkgs.nixlore.dev>
-References: <237993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 114.0.5735.106 -> 114.0.5735.133
+Date: Thu, 15 Jun 2023 21:13:05 +0000
+Message-ID: <237940.c1593731213@nixpkgs.nixlore.dev>
+In-Reply-To: <237940@nixpkgs.nixlore.dev>
+References: <237940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237993/commits/14e1c8dad2bfab412f9de7cdeb8f5eddbb7e1692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237940#issuecomment-1593731213
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc8af837c8e9b4554e23933f5389fb9881ee8530)
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 5f1e0f9a73ff..0e12f7095ae4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "114.0.5735.106",
--    "sha256": "0jihf4gv7n2kkp78n42ha4ick8mzixb4xrfdk84iqazmifrb066z",
--    "sha256bin64": "1zlw9gjb2fmjf1d952adqg07cyq60yck0aarz20lcvv2jzb7s46i",
-+    "version": "114.0.5735.133",
-+    "sha256": "0qnj4gr4b9gmla1hbz1ir64hfmpc45vzkg0hmw9h6m72r4gfr2c2",
-+    "sha256bin64": "0gk9l1xspbqdxv9q16zdcrrr6bxx677cnz7vv4pgg85k1pwhyw3g",
-     "deps": {
-       "gn": {
-         "version": "2023-04-19",
-@@ -56,8 +56,8 @@
-         "sha256": "01xrh9m9m6x8lz0vxwdw2mrhrvnw93zpg09hwdhqakj06agf4jjk"
-       },
-       "ungoogled-patches": {
--        "rev": "114.0.5735.106-1",
--        "sha256": "1aac1711mbr3jwxbnjkl5kxvb64bhwnw0ls1wj7w7pmka5gmardv"
-+        "rev": "114.0.5735.133-1",
-+        "sha256": "1i9ql4b2rn9jryyc3hfr9kh8ccf5a4gvpwsp9lnp9jc2gryrv70y"
-       }
-     }
-   }
+Successfully created backport PR for `release-23.05`:
+- #237993
