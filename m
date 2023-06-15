@@ -1,38 +1,51 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Thu, 15 Jun 2023 21:44:14 +0000
-Message-ID: <238002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkchromecast: add qt5.qtwayland
+Date: Thu, 15 Jun 2023 21:44:15 +0000
+Message-ID: <238002.patch.50fe7ed8d635@nixpkgs.nixlore.dev>
+In-Reply-To: <238002@nixpkgs.nixlore.dev>
+References: <238002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002/commits/50fe7ed8d63577bf999832e0c16a63db0327bc0e
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238002
-base-commit: dfcc258054145d563bae98ffd7f69cc9bb21c81e
+ pkgs/applications/networking/mkchromecast/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
+index de08620cf8a3..fa734e7dea53 100644
+--- a/pkgs/applications/networking/mkchromecast/default.nix
++++ b/pkgs/applications/networking/mkchromecast/default.nix
+@@ -13,6 +13,7 @@
+ , opusTools
+ , gst_all_1
+ , enableSonos ? true
++, qtwayland
+ }:
+ let packages = [
+   vorbis-tools
+@@ -27,17 +28,18 @@ let packages = [
+ ] ++ lib.optionals stdenv.isLinux [ pulseaudio ];
+ 
+ in
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication {
+   pname = "mkchromecast-unstable";
+   version = "2022-10-31";
+ 
+-  src = fetchFromGitHub rec {
++  src = fetchFromGitHub {
+     owner = "muammar";
+     repo = "mkchromecast";
+     rev = "0de9fd78c4122dec4f184aeae2564790b45fe6dc";
+     sha256 = "sha256-dxsIcBPrZaXlsfzOEXhYj2qoK5LRducJG2ggMrMMl9Y=";
+   };
+ 
++  buildInputs = lib.optional stdenv.isLinux qtwayland;
+   propagatedBuildInputs = with python3Packages; ([
+     pychromecast
+     psutil
