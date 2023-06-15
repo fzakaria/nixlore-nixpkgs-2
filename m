@@ -1,58 +1,24 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopware-cli: 0.1.78 -> 0.2.0
-Date: Thu, 15 Jun 2023 08:41:55 +0000
-Message-ID: <237880.patch.6575871b37cf@nixpkgs.nixlore.dev>
-In-Reply-To: <237880@nixpkgs.nixlore.dev>
-References: <237880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala_3: 3.2.2 -> 3.3.0, scala_2_13: 2.13.10 -> 2.13.11, scala_2_12: 2.12.15 -> 2.12.18
+Date: Thu, 15 Jun 2023 08:46:57 +0000
+Message-ID: <237874.c1592628713@nixpkgs.nixlore.dev>
+In-Reply-To: <237874@nixpkgs.nixlore.dev>
+References: <237874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237880/commits/6575871b37cfb51fdcc57bc22f3a838cba291874
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237874#issuecomment-1592628713
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/shopware-cli/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 237874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/shopware-cli/default.nix b/pkgs/tools/misc/shopware-cli/default.nix
-index e30ea8e5526e..4eb442d05f1c 100644
---- a/pkgs/tools/misc/shopware-cli/default.nix
-+++ b/pkgs/tools/misc/shopware-cli/default.nix
-@@ -3,22 +3,22 @@
- , fetchFromGitHub
- , installShellFiles
- , makeWrapper
--, dart-sass-embedded
-+, dart-sass
- }:
- 
- buildGoModule rec {
-   pname = "shopware-cli";
--  version = "0.1.78";
-+  version = "0.2.0";
-   src = fetchFromGitHub {
-     repo = "shopware-cli";
-     owner = "FriendsOfShopware";
-     rev = version;
--    hash = "sha256-IJOT4hnh/ufF8x9EXAJ6TaXVD3qoyv+NqDXqH9XB9C4=";
-+    hash = "sha256-IWp4cgZd6td2hOMd2r4v3MI5kY1PqLhLGAIJ3VLvgEA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
--  vendorHash = "sha256-MoqLxEPxApxMyGKGiPfdehdmKacpwL0BqRP7rEC0TdY=";
-+  vendorHash = "sha256-JTjz39zw5Il37V6V7mOQuCYiPJnnizBhkBHBAg2DvSU=";
- 
-   postInstall = ''
-     export HOME="$(mktemp -d)"
-@@ -30,7 +30,7 @@ buildGoModule rec {
- 
-   preFixup = ''
-     wrapProgram $out/bin/shopware-cli \
--      --prefix PATH : ${lib.makeBinPath [ dart-sass-embedded ]}
-+      --prefix PATH : ${lib.makeBinPath [ dart-sass ]}
-   '';
- 
-   ldflags = [
+  6 packages built:
+
+- dotty (scala_3)
+- isabelle
+- isabelle-components.isabelle-linter
+- scala (scala_2_13)
+- scala_2_12
+- tlaps
