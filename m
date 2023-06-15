@@ -1,21 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.xz: init at 5.0.8
-Date: Thu, 15 Jun 2023 13:09:09 +0000
-Message-ID: <237870.r1481529275@nixpkgs.nixlore.dev>
-In-Reply-To: <237870@nixpkgs.nixlore.dev>
-References: <237870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] sqitch: add Algorithm::Backoff
+Date: Thu, 15 Jun 2023 13:09:56 +0000
+Message-ID: <237931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237870#pullrequestreview-1481529275
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237931
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #237371.
 
-Is the test meant to be commented out?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Otherwise LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237931
+base-commit: 2cbae0bfe916fd043a2c1dc6fd998ded55ed222e
