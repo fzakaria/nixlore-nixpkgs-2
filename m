@@ -1,17 +1,20 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 525.116.04 -> 535.54.03
-Date: Thu, 15 Jun 2023 16:41:56 +0000
-Message-ID: <237818.c1593396755@nixpkgs.nixlore.dev>
-In-Reply-To: <237818@nixpkgs.nixlore.dev>
-References: <237818@nixpkgs.nixlore.dev>
+Subject: Pantheon: investigate wayland session support
+Date: Thu, 15 Jun 2023 16:43:04 +0000
+Message-ID: <237954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237818#issuecomment-1593396755
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237954
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears to be that, more specifically https://github.com/swidtags/swid-linux-notes
+As mentioned in title, this is added in https://github.com/elementary/session-settings/commit/cb1176bca8ac84c08f6c2cc62654516c5447a6bb, and should be part of Pantheon 8 (note that next release is 7.1).
 
-It looks like it won't be useful without a nixos-level way of collecting all the swidtags in the system closure.
+I have some initial success with ac706f7fce97e418a1da01a74615f75dbe2947e7 (***don't test this**, there are [many issues](https://github.com/orgs/elementary/projects/118) right now*), though compared to https://mastodon.online/@danirabbit/110538647239625497 I might want to specifically investigate the weird dock position
+
+![](https://github.com/NixOS/nixpkgs/assets/20080233/65771f28-06f1-4757-a975-3ca960ef67c1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/237954
