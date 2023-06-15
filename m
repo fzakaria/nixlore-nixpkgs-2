@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: replace util-linux with unixtools.col
-Date: Thu, 15 Jun 2023 12:35:17 +0000
-Message-ID: <237911.c1592962568@nixpkgs.nixlore.dev>
-In-Reply-To: <237911@nixpkgs.nixlore.dev>
-References: <237911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] ssdfs-utils: init at 4.27
+Date: Thu, 15 Jun 2023 12:36:26 +0000
+Message-ID: <237921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237911#issuecomment-1592962568
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237921
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237911` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #233413.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- calc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237921
+base-commit: 5eedf3fd412d0187d73211f5400077780717995d
