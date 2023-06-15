@@ -1,40 +1,74 @@
-From: "DChalcraft" <DChalcraft@users.noreply.github.com>
+From: "Dominic Chalcraft" <dominic@audioboom.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manticoresearch: 5.0.3 -> 6.0.4
-Date: Thu, 15 Jun 2023 13:04:31 +0000
-Message-ID: <237929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manticoresearch: 5.0.3 -> 6.0.4
+Date: Thu, 15 Jun 2023 13:04:32 +0000
+Message-ID: <237929.patch.2c821a977e98@nixpkgs.nixlore.dev>
+In-Reply-To: <237929@nixpkgs.nixlore.dev>
+References: <237929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237929/commits/2c821a977e988cbec52560f9fb73d216bfc5b83f
 X-GitHub-Login: DChalcraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update manticore from 5.0.3 to 6.0.4 - [changelog](https://manual.manticoresearch.com/Changelog#Version-6.0.4).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237929
-base-commit: f9f131ceb277acda9666adfba5d02fed8f3ca83b
+ pkgs/servers/search/manticoresearch/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
+index 2611798248a6..e1bbcd3538ce 100644
+--- a/pkgs/servers/search/manticoresearch/default.nix
++++ b/pkgs/servers/search/manticoresearch/default.nix
+@@ -1,16 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, fetchurl
+ , bison, cmake, flex, pkg-config
+ , boost, icu, libstemmer, mariadb-connector-c, re2
++, nlohmann_json
+ }:
+ let
+   columnar = stdenv.mkDerivation rec {
+     pname = "columnar";
+-    version = "c16-s5"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's GetColumnar.cmake
++    version = "c18-s6"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's GetColumnar.cmake
+     src = fetchFromGitHub {
+       owner = "manticoresoftware";
+       repo = "columnar";
+       rev = version;
+-      sha256 = "sha256-iHB82FeA0rq9eRuDzY+AT/MiaRIGETsnkNPCqKRXgq8=";
++      sha256 = "sha256-/HGh1Wktb65oXKCjGxMl+8kNwEEfPzGT4UxGoGS4+8c=";
+     };
+     nativeBuildInputs = [ cmake ];
+     cmakeFlags = [ "-DAPI_ONLY=ON" ];
+@@ -24,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "manticoresearch";
+-  version = "5.0.3";
++  version = "6.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "manticoresoftware";
+     repo = "manticoresearch";
+     rev = version;
+-    sha256 = "sha256-samZYwDYgI9jQ7jcoMlpxulSFwmqyt5bkxG+WZ9eXuk=";
++    sha256 = "sha256-enSK3hlGUtrPVA/qF/AFiDJN8CbaTHCzYadBorZLE+c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
+     icu.dev
+     libstemmer
+     mariadb-connector-c
++    nlohmann_json
+     re2
+   ];
+ 
+@@ -54,6 +56,7 @@ stdenv.mkDerivation rec {
+ 
+     # supply our own packages rather than letting manticore download dependencies during build
+     sed -i 's/^with_get/with_menu/' CMakeLists.txt
++    sed -i 's/include(GetNLJSON)/find_package(nlohmann_json)/' CMakeLists.txt
+   '';
+ 
+   cmakeFlags = [
