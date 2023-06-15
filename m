@@ -1,42 +1,50 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: add armv6l-linux to platforms
-Date: Thu, 15 Jun 2023 21:00:01 +0000
-Message-ID: <237984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: add armv6l-linux to platforms
+Date: Thu, 15 Jun 2023 21:00:02 +0000
+Message-ID: <237984.patch.87ebad10d6d9@nixpkgs.nixlore.dev>
+In-Reply-To: <237984@nixpkgs.nixlore.dev>
+References: <237984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237984/commits/87ebad10d6d90a6a72408d4bebb7912ce2b16485
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`armv6l-linux` was incorrectly added to the list of platforms without host tools in #227987. `arm-unknown-linux-gnueabihf` is present in the list of [Tier 2 targets with host tools](https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-2-with-host-tools), and this target corresponds to our `armv6l-linux` platform.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @alyssais
-
+armv6l-linux was incorrectly added to the list of platforms without host
+tools in #227987. arm-unknown-linux-gnueabihf is present in the list of
+Tier 2 targets with host tools, and this target corresponds to our
+armv6l-linux platform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237984
-base-commit: 6d402731689fbeb403b03a0f486b8c8a26530d5a
+ pkgs/build-support/rust/build-rust-package/default.nix | 3 +--
+ pkgs/development/compilers/rust/rustc.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index aa620132c1af..9b2e62fc240a 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -162,8 +162,7 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+       # Platforms without host tools from
+       # https://doc.rust-lang.org/nightly/rustc/platform-support.html
+       "armv7a-darwin"
+-      "armv5tel-linux" "armv6l-linux" "armv7a-linux" "m68k-linux"
+-      "riscv32-linux"
++      "armv5tel-linux" "armv7a-linux" "m68k-linux" "riscv32-linux"
+       "armv6l-netbsd"
+       "x86_64-redox"
+       "wasm32-wasi"
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 5d1430344d0d..05b8249d82e8 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -238,7 +238,7 @@ in stdenv.mkDerivation rec {
+       "x86_64-darwin" "i686-darwin" "aarch64-darwin"
+       "i686-freebsd13" "x86_64-freebsd13"
+       "x86_64-solaris"
+-      "aarch64-linux" "armv7l-linux" "i686-linux" "mipsel-linux"
++      "aarch64-linux" "armv6l-linux" "armv7l-linux" "i686-linux" "mipsel-linux"
+       "mips64el-linux" "powerpc64-linux" "powerpc64le-linux"
+       "riscv64-linux" "s390x-linux" "x86_64-linux"
+       "aarch64-netbsd" "armv7l-netbsd" "i686-netbsd" "powerpc-netbsd"
