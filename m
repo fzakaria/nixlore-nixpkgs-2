@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Jolg42" <Jolg42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: disable wayland for now
-Date: Thu, 15 Jun 2023 13:06:01 +0000
-Message-ID: <237925.r1481526793@nixpkgs.nixlore.dev>
-In-Reply-To: <237925@nixpkgs.nixlore.dev>
-References: <237925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.13.0 -> 4.15.0
+Date: Thu, 15 Jun 2023 13:06:39 +0000
+Message-ID: <237916.r1481528121@nixpkgs.nixlore.dev>
+In-Reply-To: <237916@nixpkgs.nixlore.dev>
+References: <237916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237925#pullrequestreview-1481526793
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237916#pullrequestreview-1481528121
+X-GitHub-Login: Jolg42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Running it like this since weeks, would recommend.
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Reviewed-by: Jolg42 <Jolg42@users.noreply.github.com>
