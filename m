@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plymouth: unstable-2021-10-18 -> unstable-2023-06-05
-Date: Thu, 15 Jun 2023 11:21:21 +0000
-Message-ID: <237908.rc1230859614@nixpkgs.nixlore.dev>
-In-Reply-To: <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
-References: <237908@nixpkgs.nixlore.dev> <237908.patch.5220b6e2e03e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] ocamlPackage.{cohttp,github-unix}: fix for OCaml 5.0
+Date: Thu, 15 Jun 2023 11:21:43 +0000
+Message-ID: <237910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237908#discussion_r1230859614
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237910
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-> @@ -1,102 +1,112 @@
-> [...]
-> +        rm -r "$DESTDIR/''${!o}"
-> +    done
-> +    # Ensure the DESTDIR is removed.
-> +    rmdir "$DESTDIR/nix/store" "$DESTDIR/nix" "$DESTDIR"
->    '';
->  
-> +  # HACK: We want to install configuration files to $out/etc
-> +  # but GDM should read them from /etc on a NixOS system.
+Bot-based backport to `release-23.05`, triggered by a label in #237686.
 
-GDM → plymouth
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237910
+base-commit: 97b04e163202924735122e8d1c588a4736366077
