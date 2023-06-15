@@ -1,34 +1,23 @@
-From: "K900" <me@0upti.me>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-packages: recurse into geph
-Date: Thu, 15 Jun 2023 13:47:22 +0000
-Message-ID: <237934.patch.0d90ae7c1e69@nixpkgs.nixlore.dev>
-In-Reply-To: <237934@nixpkgs.nixlore.dev>
-References: <237934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-nuget-deps: support netrc and private repositories
+Date: Thu, 15 Jun 2023 13:48:46 +0000
+Message-ID: <237926.r1481632410@nixpkgs.nixlore.dev>
+In-Reply-To: <237926@nixpkgs.nixlore.dev>
+References: <237926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237934/commits/0d90ae7c1e69e905694f12d5758c9a36e262b820
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237926#pullrequestreview-1481632410
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's actually a set of two packages.
+Changes requested.
 
-(cherry picked from commit c430464f0ad0140b91f57a2ff4cca41f5fdcd6d6)
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is definitely an important change that fixes one of my pain points with .NET in Nix, however it cannot be merged in the current state to nixpkgs, since I believe there are multiple problems with using `builtins.fetchurl` in `nixpkgs`.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ad189d5372a..796fd883c6e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20480,7 +20480,7 @@ with pkgs;
-   gecode_6 = qt5.callPackage ../development/libraries/gecode { };
-   gecode = gecode_6;
- 
--  geph = callPackages ../applications/networking/geph { };
-+  geph = recurseIntoAttrs (callPackages ../applications/networking/geph { });
- 
-   gephi = callPackage ../applications/science/misc/gephi { };
- 
+You should instead make it so that `pkgs.fetchurl` is used by default, but a parameter allows using `builtins.fetchurl`. For starters, you can add ie. `private ? false` to `fetchNuGet` in `make-nuget-deps`, and change the fetcher based on that.
+
+Thanks to that, we'll be able to use the builtin fetcher by setting `private = true;` in `deps.nix`. It will require manually editing the generated `deps.nix`, but it's a starter thats more likely to be accepted into nixpkgs.
+
+Also updating `dotnet.section.md` to provide examples on how to setup `netrc` and all would be good.
