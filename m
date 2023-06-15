@@ -1,15 +1,29 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.25.0 -> 1.25.1
-Date: Thu, 15 Jun 2023 07:15:11 +0000
-Message-ID: <237299.r1480854372@nixpkgs.nixlore.dev>
-In-Reply-To: <237299@nixpkgs.nixlore.dev>
-References: <237299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yara: 4.3.1 -> 4.3.2
+Date: Thu, 15 Jun 2023 07:35:29 +0000
+Message-ID: <237503.rc1230570737@nixpkgs.nixlore.dev>
+In-Reply-To: <237503.rc1230474581@nixpkgs.nixlore.dev>
+References: <237503@nixpkgs.nixlore.dev> <237503.rc1230474581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237299#pullrequestreview-1480854372
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237503#discussion_r1230570737
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-besides minor nit LGTM, I think we can merge once all checks go green
+> diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
+> @@ -1,29 +1,34 @@
+> [...]
+> -    rev = "v${version}";
+> -    hash = "sha256-Q+Q52W/MhurG3x0CIr0nv31qc4bdaLDk9AGGpMxKOcI=";
+> +    repo = finalAttrs.pname;
+> +    rev = "refs/tags/v${finalAttrs.version}";
+> +    hash = "sha256-TmMHn/Zi/ZyJGHobEg9r1uLWu7e+8XJPwCvnUhQlD6I=";
+>    };
+>  
+> +  withCrypto = true ;
+
+no need to delay merge because of my question, while I understand recursive attributes change (`finalAttrs`), I would like to know why `callPackage` arguments were migrated to attributes
+
+cheers,
