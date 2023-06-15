@@ -1,29 +1,23 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Thu, 15 Jun 2023 02:40:30 +0000
-Message-ID: <222981.rc1230353784@nixpkgs.nixlore.dev>
-In-Reply-To: <222981.patch.f27d444fbcd4@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev> <222981.patch.f27d444fbcd4@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 02:52:40 +0000
+Message-ID: <222981.r1480517325@nixpkgs.nixlore.dev>
+In-Reply-To: <222981@nixpkgs.nixlore.dev>
+References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#discussion_r1230353784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#pullrequestreview-1480517325
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset.nix b/lib/fileset.nix
-> @@ -0,0 +1,993 @@
-> [...]
-> +
-> +  - If the value is a file set already, return it directly
-> +
-> +  - If the value is a path pointing to a file, return a file set with that single file
-> +
-> +  - If the value is a path pointing to a directory, return a file set with all files contained in that directory
-> +
-> +  This function is mostly not needed because all functions in `lib.fileset` will implicitly apply it for arguments that are expected to be a file set.
+Approved.
 
-```suggestion
-  This function will rarely be needed because all functions in `lib.fileset` will implicitly apply it for arguments that are expected to be a file set.
-```
+The mechanics of this are really sound. Great work. Implementation guts may need a bit more clarity, especially because that's where all the magic is done it shouldn't be magical.
+
+Most of the examples in the prose section can go to the respective functions' documentation. The derivation-related stuff absolutely needs to be documented in `mkDerivation`, otherwise it will be very hard to discover. And instead of showing how to play around with the library, the prose should briefly provide some rationale and guidance.
+
+We could pair on the remaining text when the examples are out of the way.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
