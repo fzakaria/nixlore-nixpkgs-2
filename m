@@ -1,12 +1,12 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qownnotes: add tests
-Date: Thu, 15 Jun 2023 15:31:53 +0000
-Message-ID: <237933.rc1231199156@nixpkgs.nixlore.dev>
-In-Reply-To: <237933.rc1231132991@nixpkgs.nixlore.dev>
-References: <237933@nixpkgs.nixlore.dev> <237933.rc1231132991@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2023 15:35:33 +0000
+Message-ID: <237933.rc1231203606@nixpkgs.nixlore.dev>
+In-Reply-To: <237933.rc1231134000@nixpkgs.nixlore.dev>
+References: <237933@nixpkgs.nixlore.dev> <237933.rc1231134000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#discussion_r1231199156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#discussion_r1231203606
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,72 @@
 > [...]
 > +
-> +  {
-> +    imports = [
-> +      ./common/user-account.nix
-> +      ./common/x11.nix
-> +    ];
-> +
 > +    services.xserver.enable = true;
+> +
+> +    qt = {
+> +      enable = true;
+> +      platformTheme = "kde";
+> +      style = "breeze";
+> +    };
 
-Thank you!
+No, thank you!
