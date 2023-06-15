@@ -1,20 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/pixelfed: Fix missing permissions for nginx serving files
-Date: Thu, 15 Jun 2023 21:52:31 +0000
-Message-ID: <237324.r1482437332@nixpkgs.nixlore.dev>
-In-Reply-To: <237324@nixpkgs.nixlore.dev>
-References: <237324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyabc: init at 1.3.8.6
+Date: Thu, 15 Jun 2023 22:00:09 +0000
+Message-ID: <237197.rc1231573477@nixpkgs.nixlore.dev>
+In-Reply-To: <237197.rc1225949985@nixpkgs.nixlore.dev>
+References: <237197@nixpkgs.nixlore.dev> <237197.rc1225949985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237324#pullrequestreview-1482437332
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237197#discussion_r1231573477
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +# requires python39 due to https://stackoverflow.com/a/71902541
+> +python39.pkgs.buildPythonApplication rec {
+> +  pname = "easyabc";
+> +  version = "1.3.8.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jwdj";
+> +    repo = pname;
 
-Without this, new installations don't show any image.
-That's quite problematic for a photo sharing app.
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+Also I've been asked to set `repo = pname` before: https://github.com/NixOS/nixpkgs/pull/109651#discussion_r559215198
