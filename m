@@ -1,27 +1,16 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
-Date: Thu, 15 Jun 2023 17:01:01 +0000
-Message-ID: <237838.rc1231315691@nixpkgs.nixlore.dev>
-In-Reply-To: <237838.rc1230252647@nixpkgs.nixlore.dev>
-References: <237838@nixpkgs.nixlore.dev> <237838.rc1230252647@nixpkgs.nixlore.dev>
+Subject: Re: Android SDK Tools broken: Cannot locate latest build tools
+Date: Thu, 15 Jun 2023 17:05:25 +0000
+Message-ID: <237721.c1593438399@nixpkgs.nixlore.dev>
+In-Reply-To: <237721@nixpkgs.nixlore.dev>
+References: <237721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1231315691
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237721#issuecomment-1593438399
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -428,7 +454,36 @@ in
-> [...]
-> +                "Usually in format `/var/lib/postgresql/<version>`";
-> +            };
-> +          };
-> +        });
-> +        default = [];
-> +        description = lib.mdDoc
-> +          "List of postgres versions we support upgrading from";
-> +      };
-
-I think I agree that the single option is probably better. For multiple hosts, they can be overridden with `lib.mkOverride` and friends.
+unfortunately, we cannot remove the `tools` because the standard Android SDK keeps installing it, so we have to follow their steps, unless it's not the case anymore :D
+Regarding the fix, it doesn't look like it's adding any value, because of the reasons we mentioned above. If I had infinite time I would spend some of it to solve this interesting problem, but unfortunately I don't, but if someone solves it, I would be happy :)
