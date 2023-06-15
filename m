@@ -1,34 +1,27 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidanson.vscode-markdownlint: 0.50.0 -> 0.51.0
-Date: Thu, 15 Jun 2023 20:41:29 +0000
-Message-ID: <237979.patch.e807220c2e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <237979@nixpkgs.nixlore.dev>
-References: <237979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tart: init at 1.6.0
+Date: Thu, 15 Jun 2023 20:42:55 +0000
+Message-ID: <237895.rc1231516809@nixpkgs.nixlore.dev>
+In-Reply-To: <237895.patch.b229e7636327@nixpkgs.nixlore.dev>
+References: <237895@nixpkgs.nixlore.dev> <237895.patch.b229e7636327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237979/commits/e807220c2e5e6eb90d5da314d29730832d767f1d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237895#discussion_r1231516809
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd6c817a8c6f6fc8530de54ac152b81055ffa67a)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/tart/default.nix b/pkgs/applications/virtualization/tart/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchzip
+> +}:
+> +stdenvNoCC.mkDerivation rec {
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5e09169b9665..83f8dff635bc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -757,8 +757,8 @@ let
-         mktplcRef = {
-           name = "vscode-markdownlint";
-           publisher = "DavidAnson";
--          version = "0.50.0";
--          sha256 = "sha256-F+lryIhSudDz68t1eGrfqI8EuoUUOWU5LfWj0IRCQyY=";
-+          version = "0.51.0";
-+          sha256 = "sha256-Xtr8cqcPrcrKpJBxQcY1j9Gl4CC6U3ZazS4bdBtdzUk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DavidAnson.vscode-markdownlint/changelog";
+I think we should use the `finalAttrs` pattern here. Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
