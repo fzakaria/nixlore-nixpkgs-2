@@ -1,39 +1,39 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.mathcomp-analysis: etc
-Date: Thu, 15 Jun 2023 12:59:50 +0000
-Message-ID: <237928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hb dep is added later, after we check the version number
+Date: Thu, 15 Jun 2023 12:59:51 +0000
+Message-ID: <237928.patch.8c2fccc52542@nixpkgs.nixlore.dev>
+In-Reply-To: <237928@nixpkgs.nixlore.dev>
+References: <237928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237928/commits/8c2fccc525426a1ac5370b8748756934e20e20bf
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-hb dep is added later, after we check the version number
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237928
-base-commit: c143bb1da6f539c7c0030eb0729b41f27c978492
+ pkgs/development/coq-modules/mathcomp-analysis/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 27825c0564e6..4f6ffba3359f 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -29,7 +29,6 @@ let
+       { cases = [ (range "8.13" "8.15") (range "1.13" "1.14") ]; out = "0.5.1"; }
+       { cases = [ (range "8.13" "8.15") (range "1.12" "1.14") ]; out = "0.3.13"; }
+       { cases = [ (range "8.11" "8.14") (range "1.12" "1.13") ]; out = "0.3.10"; }
+-      { cases = [ (range "8.11" "8.12") "1.11.0" ];              out = "0.3.4"; }
+       { cases = [ (range "8.10" "8.12") "1.11.0" ];              out = "0.3.3"; }
+       { cases = [ (range "8.10" "8.11") "1.11.0" ];              out = "0.3.1"; }
+       { cases = [ (range "8.8"  "8.11") (range "1.8" "1.10") ];  out = "0.2.3"; }
+@@ -39,7 +38,7 @@ let
+   packages = [ "classical" "analysis" ];
+ 
+   mathcomp_ = package: let
+-      classical-deps = [ mathcomp.algebra mathcomp-finmap hierarchy-builder ];
++      classical-deps = [ mathcomp.algebra mathcomp-finmap ];
+       analysis-deps = [ mathcomp.field mathcomp-bigenough ];
+       intra-deps = if package == "single" then []
+         else map mathcomp_ (head (splitList (lib.pred.equal package) packages));
