@@ -1,38 +1,45 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.pyinvoke: install shell completions
-Date: Thu, 15 Jun 2023 15:01:19 +0000
-Message-ID: <237946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.invoke: install shell completions
+Date: Thu, 15 Jun 2023 15:01:20 +0000
+Message-ID: <237946.patch.2dce714dff4c@nixpkgs.nixlore.dev>
+In-Reply-To: <237946@nixpkgs.nixlore.dev>
+References: <237946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237946/commits/2dce714dff4c30c5fce406668793da74484260eb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237946
-base-commit: 6fd39f3661dfcdb0021de859b6377b0d8afce138
+ pkgs/development/python-modules/invoke/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
+index 3b154063404f..e388cccf5932 100644
+--- a/pkgs/development/python-modules/invoke/default.nix
++++ b/pkgs/development/python-modules/invoke/default.nix
+@@ -2,7 +2,7 @@
+ , bash
+ , buildPythonPackage
+ , fetchPypi
+-, pythonOlder
++, stdenv
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,6 +26,13 @@ buildPythonPackage rec {
+     "invoke"
+   ];
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    mkdir -p $out/share/{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
++    $out/bin/inv --print-completion-script=zsh >$out/share/zsh/site-functions/_inv
++    $out/bin/inv --print-completion-script=bash >$out/share/bash-completion/completions/inv.bash
++    $out/bin/inv --print-completion-script=fish >$out/share/fish/vendor_completions.d/inv.fish
++  '';
++
+   meta = with lib; {
+     description = "Pythonic task execution";
+     homepage = "https://www.pyinvoke.org/";
