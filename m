@@ -1,46 +1,77 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "StepBroBD" <Hi@StepBroBD.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raycast: 1.53.2 -> 1.53.3
-Date: Thu, 15 Jun 2023 18:07:36 +0000
-Message-ID: <237960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raycast: 1.53.2 -> 1.53.3
+Date: Thu, 15 Jun 2023 18:07:37 +0000
+Message-ID: <237960.patch.7b85087a31a1@nixpkgs.nixlore.dev>
+In-Reply-To: <237960@nixpkgs.nixlore.dev>
+References: <237960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237960/commits/7b85087a31a1a8865555a6f414d5a1105f882575
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+after communicating with the Raycast team (thanks Sorin), they added API for
+1. Getting the latest version of Raycast via REST endpoint https://releases.raycast.com/releases/latest
+2. Versioned download in the format of https://releases.raycast.com/releases/<version>/download
 
-After communicating with the Raycast team (thanks Sorin), they added API for:
-
-1. Getting the latest version of Raycast via REST endpoint `https://releases.raycast.com/releases/latest`, and
-
-2. Versioned download in the format of `https://releases.raycast.com/releases/<version>/download`.
-
-This update deprecates download via Internet Archive and switches to official download API.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This update deprecates download via internet archive and switches to official download API
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237960
-base-commit: 147635ed43d836f93f64dcb1b51a5fb2362a697a
+ pkgs/os-specific/darwin/raycast/default.nix | 14 ++++----------
+ pkgs/os-specific/darwin/raycast/update.sh   |  8 ++++----
+ 2 files changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index 5c06c8181e3e..4772991e88a5 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -6,18 +6,12 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "raycast";
+-  version = "1.53.2";
++  version = "1.53.3";
+ 
+   src = fetchurl {
+-    # https://github.com/NixOS/nixpkgs/pull/223495
+-    # official download API: https://api.raycast.app/v2/download
+-    # this returns an AWS CloudFront signed URL with expiration timestamp and signature
+-    # the returned URL will always be the latest Raycast which might result in an impure derivation
+-    # the package maintainer created a repo (https://github.com/stepbrobd/raycast-overlay)
+-    # to host GitHub Actions to periodically check for updates
+-    # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
+-    url = "https://archive.org/download/raycast/raycast-${version}.dmg";
+-    sha256 = "sha256-e2UGS1LSBj0xZu0gWlb8SiXhx1sZzcZDOGPhg6ziI9c=";
++    name = "Raycast.dmg";
++    url = "https://releases.raycast.com/releases/${version}/download?build=universal";
++    sha256 = "sha256-FHCNySTtP7Dxa2UAlYoHD4u5ammLuhOQKC3NGpxcyYo=";
+   };
+ 
+   dontPatch = true;
+diff --git a/pkgs/os-specific/darwin/raycast/update.sh b/pkgs/os-specific/darwin/raycast/update.sh
+index d8f4e109da21..f338f5f278fc 100755
+--- a/pkgs/os-specific/darwin/raycast/update.sh
++++ b/pkgs/os-specific/darwin/raycast/update.sh
+@@ -3,10 +3,10 @@
+ 
+ set -eo pipefail
+ 
+-new_version="$(ia list raycast | grep -Eo '^raycast-.*\.dmg$' | sort -r | head -n1 | sed -E 's/^raycast-([0-9]+\.[0-9]+\.[0-9]+)\.dmg$/\1/')"
+-old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
++new_version=$(curl --silent https://releases.raycast.com/releases/latest | jq -r '.version')
++old_version=$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)
+ 
+-if [[ "$new_version" == "$old_version" ]]; then
++if [[ $new_version == $old_version ]]; then
+     echo "Already up to date."
+     exit 0
+ else
+@@ -15,6 +15,6 @@ else
+     rm ./default.nix.bak
+ fi
+ 
+-hash="$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://archive.org/download/raycast/raycast-$new_version.dmg" | jq -r '.hash')"
++hash=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://releases.raycast.com/releases/$new_version/download?build=universal" | jq -r '.hash')
+ sed -Ei.bak '/ *sha256 = /{N;N; s@("sha256-)[^;"]+@"'"$hash"'@}' ./default.nix
+ rm ./default.nix.bak
