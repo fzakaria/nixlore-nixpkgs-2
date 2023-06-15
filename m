@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: disable wayland for now
-Date: Thu, 15 Jun 2023 15:51:19 +0000
-Message-ID: <237925.c1593327916@nixpkgs.nixlore.dev>
-In-Reply-To: <237925@nixpkgs.nixlore.dev>
-References: <237925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: add tests
+Date: Thu, 15 Jun 2023 16:01:23 +0000
+Message-ID: <237933.c1593343001@nixpkgs.nixlore.dev>
+In-Reply-To: <237933@nixpkgs.nixlore.dev>
+References: <237933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237925#issuecomment-1593327916
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#issuecomment-1593343001
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging and fixing what I missed :innocent:
+Result of `nixpkgs-review pr 237933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
