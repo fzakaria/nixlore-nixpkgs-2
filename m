@@ -1,40 +1,42 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-bridge: 3.1.2 -> 3.2.0
-Date: Thu, 15 Jun 2023 20:56:29 +0000
-Message-ID: <237983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-bridge: 3.1.2 -> 3.2.0
+Date: Thu, 15 Jun 2023 20:56:30 +0000
+Message-ID: <237983.patch.794debf8adad@nixpkgs.nixlore.dev>
+In-Reply-To: <237983@nixpkgs.nixlore.dev>
+References: <237983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237983/commits/794debf8adad3a408a6013cc296291d5099f3f2a
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237983
-base-commit: 6d402731689fbeb403b03a0f486b8c8a26530d5a
+ pkgs/applications/networking/protonmail-bridge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+index c583a241344d..52c91673b3a9 100644
+--- a/pkgs/applications/networking/protonmail-bridge/default.nix
++++ b/pkgs/applications/networking/protonmail-bridge/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "protonmail-bridge";
+-  version = "3.1.2";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonMail";
+     repo = "proton-bridge";
+     rev = "v${version}";
+-    hash = "sha256-/+kl1ywaYf+kDsSbyJVeb5AxOetY9ANCNqE4YDL1/ek=";
++    hash = "sha256-1gllk6pRMEf4hYUN/i4jHZ5zwx9C+eoTOn3h+w7Pr0U=";
+   };
+ 
+-  vendorHash = "sha256-206Y5Dl/E7OXQS8GVLQneCh7voGN9a9dUe6kAw8xN5E=";
++  vendorHash = "sha256-41Le59X4TW105X3q+r3U1y1hZLz7Hup7TS/zP2E4v0M=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
