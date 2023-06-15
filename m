@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: `darwin.builder` does not belong to the `Builder` part
-Date: Thu, 15 Jun 2023 05:09:37 +0000
-Message-ID: <235858.c1592368598@nixpkgs.nixlore.dev>
-In-Reply-To: <235858@nixpkgs.nixlore.dev>
-References: <235858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: fix name in desktop file
+Date: Thu, 15 Jun 2023 10:14:53 +0000
+Message-ID: <235679.r1481213175@nixpkgs.nixlore.dev>
+In-Reply-To: <235679@nixpkgs.nixlore.dev>
+References: <235679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235858#issuecomment-1592368598
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235679#pullrequestreview-1481213175
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably belongs best under `Packages`, which is essentially a space for bigger / more important / different packages to be described.
+Approved.
+
+Reviewed-by: SuperSamus <SuperSamus@users.noreply.github.com>
