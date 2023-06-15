@@ -1,54 +1,42 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] himalaya: 0.8.0 -> 0.8.1
-Date: Thu, 15 Jun 2023 22:17:53 +0000
-Message-ID: <238010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] himalaya: 0.8.0 -> 0.8.1
+Date: Thu, 15 Jun 2023 22:17:54 +0000
+Message-ID: <238010.patch.06289256ab01@nixpkgs.nixlore.dev>
+In-Reply-To: <238010@nixpkgs.nixlore.dev>
+References: <238010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238010/commits/06289256ab01c111c29ae27f349d7f3dc6a99ece
 X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/soywod/himalaya/releases/tag/v0.8.1
-
-### Added
-
-- Implemented OAuth 2.0 refresh token flow for IMAP and SMTP, which means that access tokens are now automatically refreshed and is transparent for users.
-- Added `imap-oauth2-redirect-host` and `smtp-oauth2-redirect-host` options to customize the redirect server host name (default: `localhost`).
-- Added `imap-oauth2-redirect-port` and `smtp-oauth2-redirect-port` options to customize the redirect server port (default: `9999`).
-- Added `email-listing-datetime-fmt` to customize envelopes datetime format. See format spec [here](https://docs.rs/chrono/latest/chrono/format/strftime/index.html).
-- Added `email-listing-local-datetime` to transform envelopes datetime's timezone to the user's local one. For example, if the user's local is set to `UTC`, the envelope date `2023-06-15T09:00:00+02:00` becomes `2023-06-15T07:00:00-00:00`.
-
-### Fixed
-
-- Fixed missing `<` and `>` around `Message-ID` and `In-Reply-To` headers.
-
 ---
+ .../networking/mailreaders/himalaya/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/238010
-base-commit: 5d486408b510035c76b31d8d880c830d773b40a4
+diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+index 0cb848f65cfc..eb517e76c9e1 100644
+--- a/pkgs/applications/networking/mailreaders/himalaya/default.nix
++++ b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "himalaya";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "soywod";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-kK/F3Geiuz0CgGSE0sCOfSZjg9gEPLyUEilzb+SdIM8=";
++    hash = "sha256-N/g5//yIVot2vHPD/staVneO9eWPx0jT5dnYpcs1SZU=";
+   };
+ 
+-  cargoSha256 = "4L09lWD8tRJvBPzQlSdk4aa1QY7sVw26OwgMzscN1j8=";
++  cargoSha256 = "hjkCvyzsBzfP4FGSli0acrVCfbRC0V7uBecV5VSiClI=";
+ 
+   nativeBuildInputs = lib.optional (installManPages || installShellCompletions) installShellFiles;
+ 
