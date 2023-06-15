@@ -1,248 +1,375 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] gcc: make common/builder.nix into valid Nix syntax
-Date: Thu, 15 Jun 2023 03:07:41 +0000
-Message-ID: <237856.patch.72284b0d404d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] gcc: add args to common/builder.nix, split up script into phases
+Date: Thu, 15 Jun 2023 03:07:42 +0000
+Message-ID: <237856.patch.1157e1d85625@nixpkgs.nixlore.dev>
 In-Reply-To: <237856@nixpkgs.nixlore.dev>
 References: <237856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856/commits/72284b0d404d1b1c30f2013a88e8a44df65bb405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856/commits/1157e1d85625dc1ff035f1781079971ed25dbf59
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit performs two search-and-replace operations:
+This commit adds arguments to `builder.nix`, making it a callable
+function, and splits up the single massive shell script into
+separate attributes for each phase.  It also drops the first two
+lines and the last line because these are part of the default
+builder.
 
-- replace all `${` with `''${`
-- replace `''` with `""` in shell scripts
-
-This commit is left unsquashed to make review of the subsequent
-commits easier.
+All script lines which were not part of a phase function have been
+moved into `preUnpack` since this is the first phase that runs.
+Subsequent commits will move parts of this to more sensible
+locations.
 ---
- .../compilers/gcc/common/builder.nix          | 108 +++++++++---------
- 1 file changed, 54 insertions(+), 54 deletions(-)
+ .../compilers/gcc/common/builder.nix          | 293 +++++++++---------
+ 1 file changed, 143 insertions(+), 150 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 5147df1e4cc0..16f319485bef 100644
+index 16f319485bef..d8ee1dbfa196 100644
 --- a/pkgs/development/compilers/gcc/common/builder.nix
 +++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -13,15 +13,15 @@ mkdir "$NIX_FIXINC_DUMMY"
- if test "$staticCompiler" = "1"; then
-     EXTRA_LDFLAGS="-static"
- else
--    EXTRA_LDFLAGS="-Wl,-rpath,${!outputLib}/lib"
-+    EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
- fi
+@@ -1,157 +1,156 @@
+-if [ -e .attrs.sh ]; then source .attrs.sh; fi
+-source $stdenv/setup
++{ lib
++, stdenv
++}:
  
++originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
++  preUnpack = ''
++    oldOpts="$(shopt -po nounset)" || true
++    set -euo pipefail
  
- # GCC interprets empty paths as ".", which we don't want.
--if test -z "${CPATH-}"; then unset CPATH; fi
--if test -z "${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
--echo "\$CPATH is \`${CPATH-}'"
--echo "\$LIBRARY_PATH is \`${LIBRARY_PATH-}'"
-+if test -z "''${CPATH-}"; then unset CPATH; fi
-+if test -z "''${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
-+echo "\$CPATH is \`''${CPATH-}'"
-+echo "\$LIBRARY_PATH is \`''${LIBRARY_PATH-}'"
+-oldOpts="$(shopt -po nounset)" || true
+-set -euo pipefail
++    export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
++    mkdir "$NIX_FIXINC_DUMMY"
  
- if test "$noSysDirs" = "1"; then
++    if test "$staticCompiler" = "1"; then
++        EXTRA_LDFLAGS="-static"
++    else
++        EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
++    fi
  
-@@ -30,73 +30,73 @@ if test "$noSysDirs" = "1"; then
-         EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
- 
-     # Extract flags from Bintools Wrappers
--    for post in '_FOR_BUILD' ''; do
--        curBintools="NIX_BINTOOLS${post}"
-+    for post in '_FOR_BUILD' ""; do
-+        curBintools="NIX_BINTOOLS''${post}"
- 
-         declare -a extraLDFlags=()
--        if [[ -e "${!curBintools}/nix-support/orig-libc" ]]; then
-+        if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
-             # Figure out what extra flags when linking to pass to the gcc
-             # compilers being generated to make sure that they use our libc.
--            extraLDFlags=($(< "${!curBintools}/nix-support/libc-ldflags") $(< "${!curBintools}/nix-support/libc-ldflags-before" || true))
--            if [ -e ${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
--                extraLDFlags=-dynamic-linker=$(< ${!curBintools}/nix-support/dynamic-linker)
-+            extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
-+            if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
-+                extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
+-export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
+-mkdir "$NIX_FIXINC_DUMMY"
+-
+-
+-if test "$staticCompiler" = "1"; then
+-    EXTRA_LDFLAGS="-static"
+-else
+-    EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
+-fi
+-
+-
+-# GCC interprets empty paths as ".", which we don't want.
+-if test -z "''${CPATH-}"; then unset CPATH; fi
+-if test -z "''${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
+-echo "\$CPATH is \`''${CPATH-}'"
+-echo "\$LIBRARY_PATH is \`''${LIBRARY_PATH-}'"
+-
+-if test "$noSysDirs" = "1"; then
+-
+-    declare \
+-        EXTRA_FLAGS_FOR_BUILD EXTRA_FLAGS EXTRA_FLAGS_FOR_TARGET \
+-        EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
+-
+-    # Extract flags from Bintools Wrappers
+-    for post in '_FOR_BUILD' ""; do
+-        curBintools="NIX_BINTOOLS''${post}"
+-
+-        declare -a extraLDFlags=()
+-        if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
+-            # Figure out what extra flags when linking to pass to the gcc
+-            # compilers being generated to make sure that they use our libc.
+-            extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
+-            if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
+-                extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
++    # GCC interprets empty paths as ".", which we don't want.
++    if test -z "''${CPATH-}"; then unset CPATH; fi
++    if test -z "''${LIBRARY_PATH-}"; then unset LIBRARY_PATH; fi
++    echo "\$CPATH is \`''${CPATH-}'"
++    echo "\$LIBRARY_PATH is \`''${LIBRARY_PATH-}'"
++
++    if test "$noSysDirs" = "1"; then
++
++        declare \
++            EXTRA_FLAGS_FOR_BUILD EXTRA_FLAGS EXTRA_FLAGS_FOR_TARGET \
++            EXTRA_LDFLAGS_FOR_BUILD EXTRA_LDFLAGS_FOR_TARGET
++
++        # Extract flags from Bintools Wrappers
++        for post in '_FOR_BUILD' ""; do
++            curBintools="NIX_BINTOOLS''${post}"
++
++            declare -a extraLDFlags=()
++            if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
++                # Figure out what extra flags when linking to pass to the gcc
++                # compilers being generated to make sure that they use our libc.
++                extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
++                if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
++                    extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
++                fi
++
++                # The path to the Libc binaries such as `crti.o'.
++                libc_libdir="$(< "''${!curBintools}/nix-support/orig-libc")/lib"
++            else
++                # Hack: support impure environments.
++                extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
++                libc_libdir="/usr/lib"
              fi
- 
-             # The path to the Libc binaries such as `crti.o'.
--            libc_libdir="$(< "${!curBintools}/nix-support/orig-libc")/lib"
-+            libc_libdir="$(< "''${!curBintools}/nix-support/orig-libc")/lib"
-         else
-             # Hack: support impure environments.
-             extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
-             libc_libdir="/usr/lib"
-         fi
-         extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
--                      "${extraLDFlags[@]}")
--        for i in "${extraLDFlags[@]}"; do
--            declare EXTRA_LDFLAGS${post}+=" -Wl,$i"
-+                      "''${extraLDFlags[@]}")
-+        for i in "''${extraLDFlags[@]}"; do
-+            declare EXTRA_LDFLAGS''${post}+=" -Wl,$i"
+-
+-            # The path to the Libc binaries such as `crti.o'.
+-            libc_libdir="$(< "''${!curBintools}/nix-support/orig-libc")/lib"
+-        else
+-            # Hack: support impure environments.
+-            extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
+-            libc_libdir="/usr/lib"
+-        fi
+-        extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
+-                      "''${extraLDFlags[@]}")
+-        for i in "''${extraLDFlags[@]}"; do
+-            declare EXTRA_LDFLAGS''${post}+=" -Wl,$i"
++            extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
++                          "''${extraLDFlags[@]}")
++            for i in "''${extraLDFlags[@]}"; do
++                declare EXTRA_LDFLAGS''${post}+=" -Wl,$i"
++            done
          done
-     done
+-    done
  
-     # Extract flags from CC Wrappers
--    for post in '_FOR_BUILD' ''; do
--        curCC="NIX_CC${post}"
--        curFIXINC="NIX_FIXINC_DUMMY${post}"
-+    for post in '_FOR_BUILD' ""; do
-+        curCC="NIX_CC''${post}"
-+        curFIXINC="NIX_FIXINC_DUMMY''${post}"
+-    # Extract flags from CC Wrappers
+-    for post in '_FOR_BUILD' ""; do
+-        curCC="NIX_CC''${post}"
+-        curFIXINC="NIX_FIXINC_DUMMY''${post}"
++        # Extract flags from CC Wrappers
++        for post in '_FOR_BUILD' ""; do
++            curCC="NIX_CC''${post}"
++            curFIXINC="NIX_FIXINC_DUMMY''${post}"
++
++            declare -a extraFlags=()
++            if [[ -e "''${!curCC}/nix-support/orig-libc" ]]; then
++                # Figure out what extra compiling flags to pass to the gcc compilers
++                # being generated to make sure that they use our libc.
++                extraFlags=($(< "''${!curCC}/nix-support/libc-crt1-cflags") $(< "''${!curCC}/nix-support/libc-cflags"))
++
++                # The path to the Libc headers
++                libc_devdir="$(< "''${!curCC}/nix-support/orig-libc-dev")"
++
++                # Use *real* header files, otherwise a limits.h is generated that
++                # does not include Libc's limits.h (notably missing SSIZE_MAX,
++                # which breaks the build).
++                declare NIX_FIXINC_DUMMY''${post}="$libc_devdir/include"
++            else
++                # Hack: support impure environments.
++                extraFlags=("-isystem" "/usr/include")
++                declare NIX_FIXINC_DUMMY''${post}=/usr/include
++            fi
  
-         declare -a extraFlags=()
--        if [[ -e "${!curCC}/nix-support/orig-libc" ]]; then
-+        if [[ -e "''${!curCC}/nix-support/orig-libc" ]]; then
-             # Figure out what extra compiling flags to pass to the gcc compilers
-             # being generated to make sure that they use our libc.
--            extraFlags=($(< "${!curCC}/nix-support/libc-crt1-cflags") $(< "${!curCC}/nix-support/libc-cflags"))
-+            extraFlags=($(< "''${!curCC}/nix-support/libc-crt1-cflags") $(< "''${!curCC}/nix-support/libc-cflags"))
+-        declare -a extraFlags=()
+-        if [[ -e "''${!curCC}/nix-support/orig-libc" ]]; then
+-            # Figure out what extra compiling flags to pass to the gcc compilers
+-            # being generated to make sure that they use our libc.
+-            extraFlags=($(< "''${!curCC}/nix-support/libc-crt1-cflags") $(< "''${!curCC}/nix-support/libc-cflags"))
++            extraFlags=("-I''${!curFIXINC}" "''${extraFlags[@]}")
++
++            # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
++            # sure to explictly add them so that files compiled with the bootstrap
++            # compiler are optimized and (optionally) contain debugging information
++            # (info "(gccinstall) Building").
++            if test -n "''${dontStrip-}"; then
++                extraFlags=("-O2" "-g" "''${extraFlags[@]}")
++            else
++                # Don't pass `-g' at all; this saves space while building.
++                extraFlags=("-O2" "''${extraFlags[@]}")
++            fi
  
-             # The path to the Libc headers
--            libc_devdir="$(< "${!curCC}/nix-support/orig-libc-dev")"
-+            libc_devdir="$(< "''${!curCC}/nix-support/orig-libc-dev")"
+-            # The path to the Libc headers
+-            libc_devdir="$(< "''${!curCC}/nix-support/orig-libc-dev")"
++            declare EXTRA_FLAGS''${post}="''${extraFlags[*]}"
++        done
  
-             # Use *real* header files, otherwise a limits.h is generated that
-             # does not include Libc's limits.h (notably missing SSIZE_MAX,
-             # which breaks the build).
--            declare NIX_FIXINC_DUMMY${post}="$libc_devdir/include"
-+            declare NIX_FIXINC_DUMMY''${post}="$libc_devdir/include"
-         else
-             # Hack: support impure environments.
-             extraFlags=("-isystem" "/usr/include")
--            declare NIX_FIXINC_DUMMY${post}=/usr/include
-+            declare NIX_FIXINC_DUMMY''${post}=/usr/include
+-            # Use *real* header files, otherwise a limits.h is generated that
+-            # does not include Libc's limits.h (notably missing SSIZE_MAX,
+-            # which breaks the build).
+-            declare NIX_FIXINC_DUMMY''${post}="$libc_devdir/include"
+-        else
+-            # Hack: support impure environments.
+-            extraFlags=("-isystem" "/usr/include")
+-            declare NIX_FIXINC_DUMMY''${post}=/usr/include
++        if test -z "''${targetConfig-}"; then
++            # host = target, so the flags are the same
++            EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
++            EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
          fi
  
--        extraFlags=("-I${!curFIXINC}" "${extraFlags[@]}")
-+        extraFlags=("-I''${!curFIXINC}" "''${extraFlags[@]}")
+-        extraFlags=("-I''${!curFIXINC}" "''${extraFlags[@]}")
++        # CFLAGS_FOR_TARGET are needed for the libstdc++ configure script to find
++        # the startfiles.
++        # FLAGS_FOR_TARGET are needed for the target libraries to receive the -Bxxx
++        # for the startfiles.
++        makeFlagsArray+=(
++            "BUILD_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
++            "SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
++            "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
  
-         # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
-         # sure to explictly add them so that files compiled with the bootstrap
-         # compiler are optimized and (optionally) contain debugging information
-         # (info "(gccinstall) Building").
--        if test -n "${dontStrip-}"; then
--            extraFlags=("-O2" "-g" "${extraFlags[@]}")
-+        if test -n "''${dontStrip-}"; then
-+            extraFlags=("-O2" "-g" "''${extraFlags[@]}")
-         else
-             # Don't pass `-g' at all; this saves space while building.
--            extraFlags=("-O2" "${extraFlags[@]}")
-+            extraFlags=("-O2" "''${extraFlags[@]}")
-         fi
+-        # BOOT_CFLAGS defaults to `-g -O2'; since we override it below, make
+-        # sure to explictly add them so that files compiled with the bootstrap
+-        # compiler are optimized and (optionally) contain debugging information
+-        # (info "(gccinstall) Building").
+-        if test -n "''${dontStrip-}"; then
+-            extraFlags=("-O2" "-g" "''${extraFlags[@]}")
+-        else
+-            # Don't pass `-g' at all; this saves space while building.
+-            extraFlags=("-O2" "''${extraFlags[@]}")
+-        fi
++            "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
++            #"LDFLAGS=$EXTRA_LDFLAGS"
++            "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
  
--        declare EXTRA_FLAGS${post}="${extraFlags[*]}"
-+        declare EXTRA_FLAGS''${post}="''${extraFlags[*]}"
-     done
+-        declare EXTRA_FLAGS''${post}="''${extraFlags[*]}"
+-    done
++            "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
++            "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
++            "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
  
--    if test -z "${targetConfig-}"; then
-+    if test -z "''${targetConfig-}"; then
-         # host = target, so the flags are the same
-         EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
-         EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
-@@ -128,7 +128,7 @@ if test "$noSysDirs" = "1"; then
-         "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-     )
+-    if test -z "''${targetConfig-}"; then
+-        # host = target, so the flags are the same
+-        EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
+-        EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
+-    fi
++            # It seems there is a bug in GCC 5
++            #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
++            #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
  
--    if test -z "${targetConfig-}"; then
-+    if test -z "''${targetConfig-}"; then
-         makeFlagsArray+=(
-             "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-             "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-@@ -191,44 +191,44 @@ postConfigure() {
+-    # CFLAGS_FOR_TARGET are needed for the libstdc++ configure script to find
+-    # the startfiles.
+-    # FLAGS_FOR_TARGET are needed for the target libraries to receive the -Bxxx
+-    # for the startfiles.
+-    makeFlagsArray+=(
+-        "BUILD_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
+-        "SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY_FOR_BUILD"
+-        "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
+-
+-        "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
+-        #"LDFLAGS=$EXTRA_LDFLAGS"
+-        "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
+-
+-        "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
+-        "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
+-        "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
+-
+-        # It seems there is a bug in GCC 5
+-        #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
+-        #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
+-
+-        "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
+-        "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
+-        "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
+-    )
+-
+-    if test -z "''${targetConfig-}"; then
+-        makeFlagsArray+=(
+-            "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
+-            "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++            "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++            "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++            "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
+         )
+-    fi
  
+-    if test "$crossStageStatic" == 1; then
+-        # We don't want the gcc build to assume there will be a libc providing
+-        # limits.h in this stage
+-        makeFlagsArray+=(
+-            'LIMITS_H_TEST=false'
+-        )
+-    else
+-        makeFlagsArray+=(
+-            'LIMITS_H_TEST=true'
+-        )
++        if test -z "''${targetConfig-}"; then
++            makeFlagsArray+=(
++                "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
++                "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
++            )
++        fi
++
++        if test "$crossStageStatic" == 1; then
++            # We don't want the gcc build to assume there will be a libc providing
++            # limits.h in this stage
++            makeFlagsArray+=(
++                'LIMITS_H_TEST=false'
++            )
++        else
++            makeFlagsArray+=(
++                'LIMITS_H_TEST=true'
++            )
++        fi
+     fi
+-fi
  
- preInstall() {
--    mkdir -p "$out/${targetConfig}/lib"
--    mkdir -p "${!outputLib}/${targetConfig}/lib"
-+    mkdir -p "$out/''${targetConfig}/lib"
-+    mkdir -p "''${!outputLib}/''${targetConfig}/lib"
+-eval "$oldOpts"
++    eval "$oldOpts"
++  '';
+ 
+-providedPreConfigure="$preConfigure";
+-preConfigure() {
++  preConfigure = (originalAttrs.preConfigure or "") + ''
+     if test -n "$newlibSrc"; then
+         tar xvf "$newlibSrc" -C ..
+         ln -s ../newlib-*/newlib newlib
+@@ -174,23 +173,19 @@ preConfigure() {
+         configureFlags="$configureFlags --with-build-sysroot=`pwd`/.."
+     fi
+ 
+-    # Eval the preConfigure script from nix expression.
+-    eval "$providedPreConfigure"
+-
+     # Perform the build in a different directory.
+     mkdir ../build
+     cd ../build
+     configureScript=../$sourceRoot/configure
+-}
+-
+-
+-postConfigure() {
+-    # Don't store the configure flags in the resulting executables.
+-    sed -e '/TOPLEVEL_CONFIGURE_ARGUMENTS=/d' -i Makefile
+-}
++  '';
+ 
++  postConfigure = ''
++    # Avoid store paths when embedding ./configure flags into gcc.
++    # Mangled arguments are still useful when reporting bugs upstream.
++    sed -e "/TOPLEVEL_CONFIGURE_ARGUMENTS=/ s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i Makefile
++  '';
+ 
+-preInstall() {
++  preInstall = ''
+     mkdir -p "$out/''${targetConfig}/lib"
+     mkdir -p "''${!outputLib}/''${targetConfig}/lib"
      # Make ‘lib64’ symlinks to ‘lib’.
-     if [ -n "$linkLib64toLib" ]; then
--        ln -s lib "$out/${targetConfig}/lib64"
--        ln -s lib "${!outputLib}/${targetConfig}/lib64"
-+        ln -s lib "$out/''${targetConfig}/lib64"
-+        ln -s lib "''${!outputLib}/''${targetConfig}/lib64"
+@@ -203,10 +198,9 @@ preInstall() {
+         ln -s lib "$out/''${targetConfig}/lib32"
+         ln -s lib "''${!outputLib}/''${targetConfig}/lib32"
      fi
-     # Make ‘lib32’ symlinks to ‘lib’.
-     if [ -n "$linkLib32toLib" ]; then
--        ln -s lib "$out/${targetConfig}/lib32"
--        ln -s lib "${!outputLib}/${targetConfig}/lib32"
-+        ln -s lib "$out/''${targetConfig}/lib32"
-+        ln -s lib "''${!outputLib}/''${targetConfig}/lib32"
-     fi
- }
+-}
++  '';
  
- 
- postInstall() {
+-
+-postInstall() {
++  postInstall = ''
      # Move runtime libraries to lib output.
--    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.so*" "${!outputLib}"
--    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.la"  "${!outputLib}"
--    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dylib" "${!outputLib}"
--    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dll.a" "${!outputLib}"
--    moveToOutput "share/gcc-*/python" "${!outputLib}"
-+    moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.so*" "''${!outputLib}"
-+    moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.la"  "''${!outputLib}"
-+    moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.dylib" "''${!outputLib}"
-+    moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.dll.a" "''${!outputLib}"
-+    moveToOutput "share/gcc-*/python" "''${!outputLib}"
- 
-     if [ -z "$enableShared" ]; then
--        moveToOutput "${targetConfig+$targetConfig/}lib/lib*.a" "${!outputLib}"
-+        moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.a" "''${!outputLib}"
-     fi
- 
--    for i in "${!outputLib}/${targetConfig}"/lib/*.{la,py}; do
--        substituteInPlace "$i" --replace "$out" "${!outputLib}"
-+    for i in "''${!outputLib}/''${targetConfig}"/lib/*.{la,py}; do
-+        substituteInPlace "$i" --replace "$out" "''${!outputLib}"
+     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.so*" "''${!outputLib}"
+     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.la"  "''${!outputLib}"
+@@ -284,6 +278,5 @@ postInstall() {
+             ln -sf "$man_prefix"gcc.1 "$i"
+         fi
      done
- 
-     if [ -n "$enableMultilib" ]; then
--        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.so*" "${!outputLib}"
--        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.la"  "${!outputLib}"
--        moveToOutput "${targetConfig+$targetConfig/}lib64/lib*.dylib" "${!outputLib}"
-+        moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.so*" "''${!outputLib}"
-+        moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.la"  "''${!outputLib}"
-+        moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.dylib" "''${!outputLib}"
- 
--        for i in "${!outputLib}/${targetConfig}"/lib64/*.{la,py}; do
--            substituteInPlace "$i" --replace "$out" "${!outputLib}"
-+        for i in "''${!outputLib}/''${targetConfig}"/lib64/*.{la,py}; do
-+            substituteInPlace "$i" --replace "$out" "''${!outputLib}"
-         done
-     fi
- 
-@@ -241,10 +241,10 @@ postInstall() {
-     rm -rf $out/bin/gccbug
- 
-     if type "install_name_tool"; then
--        for i in "${!outputLib}"/lib/*.*.dylib "${!outputLib}"/lib/*.so.[0-9]; do
-+        for i in "''${!outputLib}"/lib/*.*.dylib "''${!outputLib}"/lib/*.so.[0-9]; do
-             install_name_tool -id "$i" "$i" || true
-             for old_path in $(otool -L "$i" | grep "$out" | awk '{print $1}'); do
--              new_path=`echo "$old_path" | sed "s,$out,${!outputLib},"`
-+              new_path=`echo "$old_path" | sed "s,$out,''${!outputLib},"`
-               install_name_tool -change "$old_path" "$new_path" "$i" || true
-             done
-         done
-@@ -255,10 +255,10 @@ postInstall() {
-     # of $dir headers and use it later as `-isysroot`. This prevents
-     # cc-wrapper from overriding libc headers with `-idirafter`.
-     # It should be safe to drop it and rely solely on the cc-wrapper.
--    local sysinc_dir=$out/${targetConfig+$targetConfig/}sys-include
-+    local sysinc_dir=$out/''${targetConfig+$targetConfig/}sys-include
-     if [ -d "$sysinc_dir" ]; then
--        chmod -R u+w "$out/${targetConfig+$targetConfig/}sys-include"
--        rm -rfv "$out/${targetConfig+$targetConfig/}sys-include"
-+        chmod -R u+w "$out/''${targetConfig+$targetConfig/}sys-include"
-+        rm -rfv "$out/''${targetConfig+$targetConfig/}sys-include"
-     fi
- 
-     # Get rid of some "fixed" header files
+-}
+-
+-genericBuild
++  '';
++}))
