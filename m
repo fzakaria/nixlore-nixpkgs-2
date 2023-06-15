@@ -1,15 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: catppuccin-kde does not install any files
-Date: Thu, 15 Jun 2023 20:51:09 +0000
-Message-ID: <237360.c1593708266@nixpkgs.nixlore.dev>
-In-Reply-To: <237360@nixpkgs.nixlore.dev>
-References: <237360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuv: use finalAttrs instead of rec
+Date: Thu, 15 Jun 2023 20:52:16 +0000
+Message-ID: <237140.r1482368829@nixpkgs.nixlore.dev>
+In-Reply-To: <237140@nixpkgs.nixlore.dev>
+References: <237140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237360#issuecomment-1593708266
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237140#pullrequestreview-1482368829
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for bringing it to my attention. It was broken by #228274, an auto update that I missed the noti for.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
