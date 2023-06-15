@@ -1,29 +1,42 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/systemd-initrd-vconsole: fix test and improve reliability
-Date: Thu, 15 Jun 2023 10:26:01 +0000
-Message-ID: <237840.rc1230793751@nixpkgs.nixlore.dev>
-In-Reply-To: <237840.rc1230454361@nixpkgs.nixlore.dev>
-References: <237840@nixpkgs.nixlore.dev> <237840.rc1230454361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.2.20 -> 2.2.23
+Date: Thu, 15 Jun 2023 10:31:33 +0000
+Message-ID: <237903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237840#discussion_r1230793751
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237903
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-initrd-vconsole.nix b/nixos/tests/systemd-initrd-vconsole.nix
-> @@ -20,10 +20,10 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-> [...]
->      machine.send_console("\n")
-> -    machine.wait_for_console_text("Logging in with home")
-> +    machine.wait_for_console_text("sh-${pkgs.bash.version}#")
-> 
->      # Check keymap
-> -    machine.send_console("(printf '%s to receive text: \\n' Ready && read text && echo \"$text\") </dev/tty1\n")
-> +    machine.send_console("(sleep 2 && printf '%s to receive text: \\n' Ready && read text && echo \"$text\") </dev/tty1\n")
->      machine.wait_for_console_text("Ready to receive text:")
+###### Description of changes
 
-It turns out `timeout=` does not work at all with `wait_for_console_text` due to a bug. I guess I'll add a commit to fix that to this PR...
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.21
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.22
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.2.23
 
-I'm trying that though to see if it's any more robust. I think I'm gonna have to disable kernel messages too so that they aren't interleaved with the console shenanigans and cause text to be missed because it got spliced in the middle
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/237903
+base-commit: 686111b8a6a8ab96afa5c2cd50b0787dc7c9ccf6
