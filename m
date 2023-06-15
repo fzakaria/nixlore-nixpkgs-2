@@ -1,41 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rust/default-crate-overrides: add zstd-sys
-Date: Thu, 15 Jun 2023 19:46:28 +0000
-Message-ID: <237967.patch.8bec0f9f870a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rust/default-crate-overrides: set env for openssl-sys
+Date: Thu, 15 Jun 2023 19:46:29 +0000
+Message-ID: <237967.patch.b16fe159d5ff@nixpkgs.nixlore.dev>
 In-Reply-To: <237967@nixpkgs.nixlore.dev>
 References: <237967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237967/commits/8bec0f9f870a732ff9c717204ab14fcb3b904637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237967/commits/b16fe159d5ffd1fac712365904b801237063f821
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default-crate-overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/build-support/rust/default-crate-overrides.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index 4285e69ebbb1..8dd518789e8f 100644
+index 8dd518789e8f..111875b4a6f3 100644
 --- a/pkgs/build-support/rust/default-crate-overrides.nix
 +++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -41,6 +41,7 @@
- , sqlite
- , udev
- , zlib
-+, zstd
- }:
- 
- let
-@@ -307,4 +308,10 @@ in
-   xcb = attrs: {
-     buildInputs = [ python3 ];
+@@ -220,6 +220,7 @@ in
    };
-+
-+  zstd-sys = attrs: {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+    nativeBuildInputs = [ pkg-config ];
-+    buildInputs = [ zstd ];
-+  };
- }
+ 
+   openssl-sys = attrs: {
++    OPENSSL_NO_VENDOR = 1;
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ openssl ];
+   };
