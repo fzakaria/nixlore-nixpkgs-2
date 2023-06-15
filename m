@@ -1,66 +1,27 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xautoclick: rename feature flags to match dominant convention
-Date: Thu, 15 Jun 2023 22:28:27 +0000
-Message-ID: <238012.patch.9b0e1183f97b@nixpkgs.nixlore.dev>
-In-Reply-To: <238012@nixpkgs.nixlore.dev>
-References: <238012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix evaluation and build on aarch64 systems
+Date: Thu, 15 Jun 2023 22:30:11 +0000
+Message-ID: <237873.rc1231596787@nixpkgs.nixlore.dev>
+In-Reply-To: <237873.patch.d4cab20b3a76@nixpkgs.nixlore.dev>
+References: <237873@nixpkgs.nixlore.dev> <237873.patch.d4cab20b3a76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238012/commits/9b0e1183f97baf30d68e5b4c73f405f387a471e5
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237873#discussion_r1231596787
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this commint, following feature flags were used.
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -654,6 +668,21 @@ in
+> [...]
+>  
+> +      # Export kernel_neon_* symbols again.
+> +      # This change is necessary until ZFS figures out a solution
+> +      # with upstream or in their build system to fill the gap for
+> +      # this symbol.
+> +      # In the meantime, we restore what was once a working piece of code
+> +      # in the kernel.
+> +      boot.kernelPatches = lib.optional (cfgZfs.removeLinuxDRM && pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
 
-```
->> ./aux/popularity-contest.sh fltk
-support fltk -- 2
-with fltk -- 0
-enable fltk -- 0
->> ./aux/popularity-contest.sh gtk
-support gtk -- 68
-with gtk -- 187
-enable gtk -- 30
->> ./aux/popularity-contest.sh qt
-support qt -- 2
-with qt -- 112
-enable qt -- 82
-```
-
-This commit renames flags for `qt` and `gtk` to follow most popular convention;
-flag for `fltk` is renamed to be consistent within the package.
----
- pkgs/applications/misc/xautoclick/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/misc/xautoclick/default.nix b/pkgs/applications/misc/xautoclick/default.nix
-index 3429e80f0540..0b2057d75741 100644
---- a/pkgs/applications/misc/xautoclick/default.nix
-+++ b/pkgs/applications/misc/xautoclick/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, xorg, pkg-config
- , cmake, libevdev
--, gtkSupport ? true, gtk3, pcre, glib, wrapGAppsHook
--, fltkSupport ? true, fltk
--, qtSupport ? true, qt5
-+, withGtk3 ? true, gtk3, pcre, glib, wrapGAppsHook
-+, withFltk ? true, fltk
-+, withQt5 ? true, qt5
- }:
- 
- stdenv.mkDerivation rec {
-@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ libevdev xorg.libXtst ]
--    ++ lib.optionals gtkSupport [ gtk3 pcre glib wrapGAppsHook ]
--    ++ lib.optionals fltkSupport [ fltk ]
--    ++ lib.optionals qtSupport [ qt5.qtbase qt5.wrapQtAppsHook ];
-+    ++ lib.optionals withGtk3 [ gtk3 pcre glib wrapGAppsHook ]
-+    ++ lib.optionals withFltk [ fltk ]
-+    ++ lib.optionals withQt5 [ qt5.qtbase qt5.wrapQtAppsHook ];
- 
-   meta = with lib; {
-     description = "Autoclicker application, which enables you to automatically click the left mousebutton";
+I think this should only apply the patch if the kernel is at least 6.2
