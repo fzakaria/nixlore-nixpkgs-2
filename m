@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] banana-vera: init at 1.3.0
-Date: Thu, 15 Jun 2023 11:44:30 +0000
-Message-ID: <235454.rc1230886773@nixpkgs.nixlore.dev>
-In-Reply-To: <235454.rc1230773460@nixpkgs.nixlore.dev>
-References: <235454@nixpkgs.nixlore.dev> <235454.rc1230773460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
+Date: Thu, 15 Jun 2023 12:00:03 +0000
+Message-ID: <235466.c1592909048@nixpkgs.nixlore.dev>
+In-Reply-To: <235466@nixpkgs.nixlore.dev>
+References: <235466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235454#discussion_r1230886773
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#issuecomment-1592909048
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/banana-vera/default.nix b/pkgs/development/tools/analysis/banana-vera/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    repo = "banana-vera";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-1nAKhUltQS1301JNrr0PQQrrf2W9Hj5gk1nbUhN4cXw=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [
-> +    python310
-
-Yes, the python version is pinned as python3.10
+Good eye, I had forgotten about that issue unfortunately, sorry about that 🙃.
