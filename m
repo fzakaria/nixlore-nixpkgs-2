@@ -1,40 +1,52 @@
-From: "Piturnah" <Piturnah@users.noreply.github.com>
+From: "Peter Hebden" <peterhebden6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
-Date: Thu, 15 Jun 2023 04:19:58 +0000
-Message-ID: <237862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gex: 0.3.3 -> 0.3.8
+Date: Thu, 15 Jun 2023 04:19:59 +0000
+Message-ID: <237862.patch.2fc70970c5ed@nixpkgs.nixlore.dev>
+In-Reply-To: <237862@nixpkgs.nixlore.dev>
+References: <237862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862/commits/2fc70970c5ed55082efe5236e4fa8b031f9c9988
 X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/Piturnah/gex/blob/master/CHANGELOG.md#038---2023-04-23)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237862
-base-commit: cc2fb2c1e4363f0f8eeef0d68ffc61453c8a9db6
+ pkgs/applications/version-management/gex/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+index dbcc63419b75..9c56dfb3e441 100644
+--- a/pkgs/applications/version-management/gex/default.nix
++++ b/pkgs/applications/version-management/gex/default.nix
+@@ -1,21 +1,26 @@
+ { lib
+ , stdenv
++, openssl
++, pkg-config
+ , rustPlatform
+ , fetchFromGitHub
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gex";
+-  version = "0.3.3";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Piturnah";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-oUcQKpZqqb8wZDpdFfpxLpwdfQlokJE5bsoPwxh+JMM=";
++    hash = "sha256-pjyS0H25wdcexpzZ2vVzGTwDPzyvA9PDgzz81yLGTOY=";
+   };
+ 
+-  cargoHash = "sha256-ZFrIlNysjlXI8n78N2Hkff6gAplipxSQXUWG8HJq8fs=";
++  cargoHash = "sha256-+FwXm3QN9bt//dWqzkBzsGigyl1SSY4/P29QtV75V6M=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
+ 
+   meta = with lib; {
+     description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
