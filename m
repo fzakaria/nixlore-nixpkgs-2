@@ -1,87 +1,45 @@
 From: "khaser" <a-horohorin@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.lime: init at 0.2.0.1
-Date: Thu, 15 Jun 2023 20:15:56 +0000
-Message-ID: <237973.patch.fbcb6e9f44cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.lime: use scikit-learn instead of scikit-learn-extra
+Date: Thu, 15 Jun 2023 20:15:57 +0000
+Message-ID: <237973.patch.5ea101d47bf6@nixpkgs.nixlore.dev>
 In-Reply-To: <237973@nixpkgs.nixlore.dev>
 References: <237973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973/commits/fbcb6e9f44cf30be4bfd70108320e6c3ecde515a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973/commits/5ea101d47bf6aa1a3acc47362f78b7c1e3ddd22f
 X-GitHub-Login: khaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lime/default.nix           | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/lime/default.nix
+ pkgs/development/python-modules/lime/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
-new file mode 100644
-index 000000000000..439d6de3096c
---- /dev/null
+index 439d6de3096c..bb5ce2b4fcc5 100644
+--- a/pkgs/development/python-modules/lime/default.nix
 +++ b/pkgs/development/python-modules/lime/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+
-+, matplotlib, numpy, scipy, tqdm, scikit-learn-extra, scikit-image
-+
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lime";
-+  version = "0.2.0.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-dpYOTwVf61Pom1AiODuvyHtj8lusYmWYSwozPRpX94E=";
-+  };
-+
-+  propagatedBuildInputs =  [
-+    matplotlib
-+    numpy
-+    scipy
-+    tqdm
-+    scikit-learn-extra
-+    scikit-image
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # touches network
-+    "lime/tests/test_lime_text.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Local Interpretable Model-Agnostic Explanations for machine learning classifiers";
-+    homepage = "https://github.com/marcotcr/lime";
-+    changelog = "https://github.com/marcotcr/lime/releases/tag/${version}";
-+    license = licenses.bsd2;
-+    maintainers = with lib.maintainers; [ khaser ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dfd4e32504c..8eb508e51747 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5808,6 +5808,8 @@ self: super: with self; {
+@@ -2,7 +2,12 @@
+ , fetchPypi
+ , buildPythonPackage
  
-   lima = callPackage ../development/python-modules/lima { };
+-, matplotlib, numpy, scipy, tqdm, scikit-learn-extra, scikit-image
++, matplotlib
++, numpy
++, scipy
++, tqdm
++, scikit-learn
++, scikit-image
  
-+  lime = callPackage ../development/python-modules/lime { };
-+
-   limiter= callPackage ../development/python-modules/limiter { };
+ , pytestCheckHook
+ , pythonOlder
+@@ -25,7 +30,7 @@ buildPythonPackage rec {
+     numpy
+     scipy
+     tqdm
+-    scikit-learn-extra
++    scikit-learn
+     scikit-image
+   ];
  
-   limitlessled = callPackage ../development/python-modules/limitlessled { };
