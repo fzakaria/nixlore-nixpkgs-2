@@ -1,40 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [23.05] zfs: fix evaluation and build on aarch64 systems
-Date: Thu, 15 Jun 2023 06:48:23 +0000
-Message-ID: <237875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: 2.1.11 -> 2.1.12
+Date: Thu, 15 Jun 2023 06:48:24 +0000
+Message-ID: <237875.patch.a8973859e893@nixpkgs.nixlore.dev>
+In-Reply-To: <237875@nixpkgs.nixlore.dev>
+References: <237875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237875/commits/a8973859e8935fc5396d9ac85c9a608bc785935b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of https://github.com/NixOS/nixpkgs/pull/237873
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 900c093e27418bc97b50e085154bc0100bcdff23)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/237875
-base-commit: 90f8e96640c010265113da5102fc7fb75fd0a3b3
+ pkgs/os-specific/linux/zfs/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 9a46e3d66b78..fbaa55e16c70 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -17,7 +17,7 @@ callPackage ./generic.nix args {
+   latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to the latest release.
+-  version = "2.1.11";
++  version = "2.1.12";
+ 
+-  sha256 = "tJLwyqUj1l5F0WKZDeMGrEFa8fc/axKqm31xtN51a5M=";
++  sha256 = "eYUR5d4gpTrlFu6j1uL83DWL9uPGgAUDRdSEb73V5i4=";
+ }
