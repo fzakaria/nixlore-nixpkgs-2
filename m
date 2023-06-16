@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: 1.7.45 -> 1.7.46
-Date: Fri, 16 Jun 2023 15:53:37 +0000
-Message-ID: <238110.patch.a7b366295acc@nixpkgs.nixlore.dev>
-In-Reply-To: <238110@nixpkgs.nixlore.dev>
-References: <238110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium-desktop: 0.59.4 -> 0.60.3
+Date: Fri, 16 Jun 2023 15:55:25 +0000
+Message-ID: <238111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238110/commits/a7b366295acca394bfeacbfd4d5d030d029d1408
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238111
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ddddddO/gtree/compare/v1.7.45...v1.7.46
+###### Description of changes
 
-Changelog: https://github.com/ddddddO/gtree/releases/tag/v1.7.46
+Changelog: https://github.com/zadam/trilium/releases/tag/v0.60.3
+
+Also worth having a look at: https://github.com/NixOS/nixpkgs/pull/234375
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/gtree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/gtree/default.nix b/pkgs/tools/text/gtree/default.nix
-index efe337c3d462..684dbc455157 100644
---- a/pkgs/tools/text/gtree/default.nix
-+++ b/pkgs/tools/text/gtree/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gtree";
--  version = "1.7.45";
-+  version = "1.7.46";
- 
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     rev = "v${version}";
--    hash = "sha256-XQJSc2BrWDXuG5I9cMUDY2Y2sTsolNBZ1zu8ci9To7k=";
-+    hash = "sha256-oh3xYTZb3WAaX2diBjLp6IZ+KKnUhlbITV2R3Yk3ins=";
-   };
- 
--  vendorHash = "sha256-WI6li9q3AuWm6MP7Y1TL9TjcZozX6czgdXNRbLlu590=";
-+  vendorHash = "sha256-YrqJljKoYpsgVW4PPNYGMUB5uDQF0YTt9s7KxjQHkTw=";
- 
-   subPackages = [
-     "cmd/gtree"
+GitHub: https://github.com/NixOS/nixpkgs/pull/238111
+base-commit: 8624c97df79dd481691439908f27d230d9f2c14e
