@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: fix evaluation and build on aarch64 systems
-Date: Fri, 16 Jun 2023 07:37:33 +0000
-Message-ID: <237873.rc1231898436@nixpkgs.nixlore.dev>
-In-Reply-To: <237873.patch.d4cab20b3a76@nixpkgs.nixlore.dev>
-References: <237873@nixpkgs.nixlore.dev> <237873.patch.d4cab20b3a76@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 07:37:59 +0000
+Message-ID: <237873.rc1231898802@nixpkgs.nixlore.dev>
+In-Reply-To: <237873.rc1231898436@nixpkgs.nixlore.dev>
+References: <237873@nixpkgs.nixlore.dev> <237873.rc1231898436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237873#discussion_r1231898436
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237873#discussion_r1231898802
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  rev = "e25f9131d679692704c11dc0c1df6d4585b70c35";
 > +  version = "2.1.12";
 
-unstable should probably keep the staging stuff?
+Why? Than they run behind the latest release. The intention of unstable is to support newer kernel versions not for testing zfs staging.
