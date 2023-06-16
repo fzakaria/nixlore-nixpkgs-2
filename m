@@ -1,42 +1,55 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trilium-desktop: 0.59.4 -> 0.60.3
-Date: Fri, 16 Jun 2023 15:55:25 +0000
-Message-ID: <238111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilium-desktop: 0.59.4 -> 0.60.3
+Date: Fri, 16 Jun 2023 15:55:26 +0000
+Message-ID: <238111.patch.a6cad64413ff@nixpkgs.nixlore.dev>
+In-Reply-To: <238111@nixpkgs.nixlore.dev>
+References: <238111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238111/commits/a6cad64413ff37c07491a2a6997e647dce6cf282
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/zadam/trilium/releases/tag/v0.60.3
-
-Also worth having a look at: https://github.com/NixOS/nixpkgs/pull/234375
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238111
-base-commit: 8624c97df79dd481691439908f27d230d9f2c14e
+ pkgs/applications/office/trilium/desktop.nix | 6 +++---
+ pkgs/applications/office/trilium/server.nix  | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
+index c376d4151406..88ef4114b177 100644
+--- a/pkgs/applications/office/trilium/desktop.nix
++++ b/pkgs/applications/office/trilium/desktop.nix
+@@ -6,13 +6,13 @@
+ 
+ let
+   pname = "trilium-desktop";
+-  version = "0.59.4";
++  version = "0.60.3";
+ 
+   linuxSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
+-  linuxSource.sha256 = "0vv58bcwx62slrc6f7ra61m71nqh6pb2rg4h99f8krj2h56zhrij";
++  linuxSource.sha256 = "0hfrww1r4s2rga8wzwhcfk60jy4b4xwglgflbc5jbxk3jalvk73x";
+ 
+   darwinSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-mac-x64-${version}.zip";
+-  darwinSource.sha256 = "18jdz32i0blh3hrdyh558fmqncjrnv1j1g3hwjcph8hi90pqycdr";
++  darwinSource.sha256 = "0scwq4fmllhjmcj0621rlaaniib3nabfwjmsxdfc5hfnlhjzq7qs";
+ 
+   meta = metaCommon // {
+     mainProgram = "trilium";
+diff --git a/pkgs/applications/office/trilium/server.nix b/pkgs/applications/office/trilium/server.nix
+index 6db1f4e036a0..cd00b852569a 100644
+--- a/pkgs/applications/office/trilium/server.nix
++++ b/pkgs/applications/office/trilium/server.nix
+@@ -3,8 +3,8 @@
+ 
+ let
+   serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
+-  serverSource.sha256 = "1ys9vnxrxhy52accqxkmvf63kqwaf3ba6ysk3a8wfn2rwxa766g8";
+-  version = "0.59.4";
++  serverSource.sha256 = "16xlbhjsd0xqaph14wk05qri256d7jga7fz0fwl4rw0li8r9qyd7";
++  version = "0.60.3";
+ in stdenv.mkDerivation rec {
+   pname = "trilium-server";
+   inherit version;
