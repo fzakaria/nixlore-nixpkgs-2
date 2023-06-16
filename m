@@ -1,47 +1,50 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actionlint: 1.6.24 -> 1.6.25
-Date: Fri, 16 Jun 2023 05:17:53 +0000
-Message-ID: <238045.patch.9c7366445068@nixpkgs.nixlore.dev>
-In-Reply-To: <238045@nixpkgs.nixlore.dev>
-References: <238045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-servicebus: 7.10.0 -> 7.11.0
+Date: Fri, 16 Jun 2023 05:17:58 +0000
+Message-ID: <238041.c1594115946@nixpkgs.nixlore.dev>
+In-Reply-To: <238041@nixpkgs.nixlore.dev>
+References: <238041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238045/commits/9c736644506858cf69cd089144d01504ef57ea93
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238041#issuecomment-1594115946
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rhysd/actionlint/compare/v1.6.24...v1.6.25
+Result of `nixpkgs-review pr 238041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/rhysd/actionlint/raw/v1.6.25/CHANGELOG.md
----
- pkgs/development/tools/analysis/actionlint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/development/tools/analysis/actionlint/default.nix b/pkgs/development/tools/analysis/actionlint/default.nix
-index e0c6a428edcc..2516c0c59c9b 100644
---- a/pkgs/development/tools/analysis/actionlint/default.nix
-+++ b/pkgs/development/tools/analysis/actionlint/default.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "actionlint";
--  version = "1.6.24";
-+  version = "1.6.25";
- 
-   subPackages = [ "cmd/actionlint" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "rhysd";
-     repo = "actionlint";
-     rev = "v${version}";
--    hash = "sha256-aUUHXI3D55bS6RYWNoia4xp80UYR2vz5GUWAdaqjnNk=";
-+    hash = "sha256-MbMisADJg0c0idAZ3Ru1WJMzbYoyac71CIeQd3Xjsy0=";
-   };
- 
--  vendorHash = "sha256-GtnTzFL6nuUmHAFChIjI6dxzsva/3Ob96DS2iCinlKE=";
-+  vendorHash = "sha256-YkLZYL+VgO2QfkjVG3baPCn+CExRnsnxtdmL3GGNGlI=";
- 
-   nativeBuildInputs = [ makeWrapper ronn installShellFiles ];
- 
+- python311Packages.dvclive
+
+  28 packages built:
+
+- baserow
+- dvc
+- dvc-with-remotes
+- paperless-ngx
+- python310Packages.azure-servicebus
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-email
+- python310Packages.django-celery-results
+- python310Packages.django-health-check
+- python310Packages.django-raster
+- python310Packages.djmail
+- python310Packages.dvc-task
+- python310Packages.dvclive
+- python310Packages.flower
+- python310Packages.kombu
+- python311Packages.azure-servicebus
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
