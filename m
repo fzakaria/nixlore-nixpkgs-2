@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emscripten: 3.1.24 -> 3.1.41, llvmPackages_16: 16.0.1 -> 16.0.6, binaryen: 112 -> 113
-Date: Fri, 16 Jun 2023 20:34:07 +0000
-Message-ID: <235624.c1595277832@nixpkgs.nixlore.dev>
-In-Reply-To: <235624@nixpkgs.nixlore.dev>
-References: <235624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: fix name in desktop file
+Date: Fri, 16 Jun 2023 22:30:28 +0000
+Message-ID: <235679.c1595393013@nixpkgs.nixlore.dev>
+In-Reply-To: <235679@nixpkgs.nixlore.dev>
+References: <235679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235624#issuecomment-1595277832
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235679#issuecomment-1595393013
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius @vcunat Any additional questions re llvm, or does this look good?
+> Small note, all of these substitutions will need to be removed once (and if) [shiiion/dolphin#118](https://github.com/shiiion/dolphin/pull/118) is merged. Until then, approved.
+
+Good catch, didn't see that PR.
