@@ -1,15 +1,15 @@
-From: "Weathercold" <Weathercold@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode/vscodium: Random crashes
-Date: Fri, 16 Jun 2023 17:21:11 +0000
-Message-ID: <237978.c1595007620@nixpkgs.nixlore.dev>
-In-Reply-To: <237978@nixpkgs.nixlore.dev>
-References: <237978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyinvoke: install shell completions
+Date: Fri, 16 Jun 2023 17:27:00 +0000
+Message-ID: <237946.c1595013006@nixpkgs.nixlore.dev>
+In-Reply-To: <237946@nixpkgs.nixlore.dev>
+References: <237946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1595007620
-X-GitHub-Login: Weathercold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237946#issuecomment-1595013006
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only get startup crashes with the second error message. Worst of all after multiple opening attempts it will open without error.
+@Artturin done.
