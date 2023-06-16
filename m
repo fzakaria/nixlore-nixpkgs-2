@@ -1,50 +1,55 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: 23.6.4 -> 23.6.5
-Date: Fri, 16 Jun 2023 17:14:11 +0000
-Message-ID: <238120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: 23.6.4 -> 23.6.5
+Date: Fri, 16 Jun 2023 17:14:12 +0000
+Message-ID: <238120.patch.131c14aaf2f4@nixpkgs.nixlore.dev>
+In-Reply-To: <238120@nixpkgs.nixlore.dev>
+References: <238120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238120/commits/131c14aaf2f481b62fc8ca695b9b707f30c96147
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-## 23.6.5
-- **Markdown is now stripped** out of the heading text in the **navigation panel** to
-  improve readability (for [#2791](https://github.com/pbek/QOwnNotes/issues/2791))
-- there now is an action to **copy the absolute path of the current note** to the
-  clipboard in the *Edit / Extra* menu and the note list context menu
-- the [QOwnNotesAPI Nextcloud App](https://apps.nextcloud.com/apps/qownnotesapi) was updated
-  to version 23.6.0 to **support Nextcloud 27** (for [#44](https://github.com/pbek/qownnotesapi/issues/44))
-- added more Arabic, Portuguese, Korean translation (thank you noureddin, manuelarodsilva, venusgirl)
-
-Plus: The QOwnNotes UI tests were added 🥳
-(see https://github.com/NixOS/nixpkgs/pull/237933#issuecomment-1594606416)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238120
-base-commit: eaebbdf59ac1c9dd72011854d8bbad18b22e4cff
+ pkgs/applications/office/qownnotes/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index f3ce1d58e6c5..4ca0f4bdecd9 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -13,19 +13,20 @@
+ , wrapQtAppsHook
+ , botan2
+ , pkg-config
++, nixosTests
+ }:
+ 
+ let
+   pname = "qownnotes";
+   appname = "QOwnNotes";
+-  version = "23.6.4";
++  version = "23.6.5";
+ in
+ stdenv.mkDerivation {
+   inherit pname appname version;
+ 
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
+-    hash = "sha256-4uH76/zLgNcuX6nI6YtTxGB9cYj3jHla/B3w9w6CUx4=";
++    hash = "sha256-FTGptp6RWVJYdLXtDI5cymt1bNr+0yHk0wLCOuTbxlE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,6 +61,9 @@ stdenv.mkDerivation {
+     makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
+   '';
+ 
++  # Tests QOwnNotes using the NixOS module by launching xterm:
++  passthru.tests.basic-nixos-module-functionality = nixosTests.qownnotes;
++
+   meta = with lib; {
+     description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
+     homepage = "https://www.qownnotes.org/";
