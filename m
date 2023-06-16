@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clustershell: unmark as broken on aarch64-linux
-Date: Fri, 16 Jun 2023 09:03:24 +0000
-Message-ID: <238062.r1483047516@nixpkgs.nixlore.dev>
-In-Reply-To: <238062@nixpkgs.nixlore.dev>
-References: <238062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_26: fix missing package
+Date: Fri, 16 Jun 2023 09:04:05 +0000
+Message-ID: <238056.c1594362379@nixpkgs.nixlore.dev>
+In-Reply-To: <238056@nixpkgs.nixlore.dev>
+References: <238056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238062#pullrequestreview-1483047516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238056#issuecomment-1594362379
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Thank you guys.
