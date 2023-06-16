@@ -1,40 +1,23 @@
-From: "Leon Barrett" <Leon.Barrett@sony.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Use propagatedBuildInputs for Python dependencies
-Date: Fri, 16 Jun 2023 04:21:56 +0000
-Message-ID: <238032.patch.936092be1a48@nixpkgs.nixlore.dev>
-In-Reply-To: <238032@nixpkgs.nixlore.dev>
-References: <238032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-philipsjs: 3.0.1 -> 3.1.0
+Date: Fri, 16 Jun 2023 04:25:56 +0000
+Message-ID: <237997.c1594081341@nixpkgs.nixlore.dev>
+In-Reply-To: <237997@nixpkgs.nixlore.dev>
+References: <237997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238032/commits/936092be1a48e345c289baf0812bb59b752b586b
-X-GitHub-Login: leon-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237997#issuecomment-1594081341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I ran rpl, I got the error
+Result of `nixpkgs-review pr 237997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-ModuleNotFoundError: No module named 'chardet'
-```
+  5 packages built:
 
-but making this change to use propagatedBuildInputs fixed it, as
-described at
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#handling-dependencies-handling-dependencies
----
- pkgs/tools/text/rpl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-index 1677e9c3f962..9f37fd260d71 100644
---- a/pkgs/tools/text/rpl/default.nix
-+++ b/pkgs/tools/text/rpl/default.nix
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
-     ./remove-argparse-manpage.diff # quickfix for ImportError: No module named build_manpages.build_manpages
-   ];
- 
--  buildInputs = [
-+  propagatedBuildInputs = [
-     #python3Packages.argparse-manpage # TODO
-     python3Packages.chardet
-   ];
+- home-assistant-component-tests.philips_js
+- python310Packages.ha-philipsjs
+- python310Packages.ha-philipsjs.dist
+- python311Packages.ha-philipsjs
+- python311Packages.ha-philipsjs.dist
