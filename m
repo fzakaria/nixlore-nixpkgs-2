@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] npm-check: init at 6.0.1
-Date: Fri, 16 Jun 2023 07:26:39 +0000
-Message-ID: <237510.rc1231888389@nixpkgs.nixlore.dev>
-In-Reply-To: <237510.patch.3d011bcfb209@nixpkgs.nixlore.dev>
-References: <237510@nixpkgs.nixlore.dev> <237510.patch.3d011bcfb209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxmark3-rrg: support darwin + more build options
+Date: Fri, 16 Jun 2023 07:29:12 +0000
+Message-ID: <237551.c1594239747@nixpkgs.nixlore.dev>
+In-Reply-To: <237551@nixpkgs.nixlore.dev>
+References: <237551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510#discussion_r1231888389
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237551#issuecomment-1594239747
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/npm-check/default.nix b/pkgs/development/tools/npm-check/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  npmDepsHash = "sha256-KRLgLWikcCWMF8/cOxThom6DHE9ar6WO/9HtosJQnLE=";
-> +
-> +  npmFlags = [ "--legacy-peer-deps" ];
-> +
-> +  dontNpmBuild = true;
-> +
-> +  meta = with lib; {
-
-Would you please add a changelog to the meta?
+Added an assert to make it a bit safer and we're good to go! :)
