@@ -1,23 +1,33 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "BKSalman" <BKSalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lime: init at 0.2.0.1
-Date: Fri, 16 Jun 2023 02:15:21 +0000
-Message-ID: <237973.rc1231707529@nixpkgs.nixlore.dev>
-In-Reply-To: <237973.patch.e8c418cb95b7@nixpkgs.nixlore.dev>
-References: <237973@nixpkgs.nixlore.dev> <237973.patch.e8c418cb95b7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_davinci-resolve_17.4.3_=E2=86=92_18.1.4?=
+Date: Fri, 16 Jun 2023 02:15:57 +0000
+Message-ID: <238026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973#discussion_r1231707529
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238026
+X-GitHub-Login: BKSalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
-> @@ -0,0 +1,48 @@
-> +{ lib
-> +, fetchPypi
-> +, buildPythonPackage
-> +
-> +, matplotlib, numpy, scipy, tqdm, scikit-learn-extra, scikit-image
+- Package name: davinci-resolve
+- Latest released version: 18.1.4
 
-One item per line is preferred for future diff.
+- Current version on the unstable channel: 17.4.3
+- Current version on the stable/release channel: 17.4.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@jshcmpbll
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+I tried to update it myself, but I have no idea how, any help would be appreciated :)
+
+I'm guessing the package was left out of date because it breaks too much, if so, is there a better way to install it on nixos?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238026
