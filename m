@@ -1,27 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-cli: init at 1.1.19
-Date: Fri, 16 Jun 2023 22:07:30 +0000
-Message-ID: <238152.rc1232834039@nixpkgs.nixlore.dev>
-In-Reply-To: <238152.rc1232824248@nixpkgs.nixlore.dev>
-References: <238152@nixpkgs.nixlore.dev> <238152.rc1232824248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: remove historical trivia
+Date: Fri, 16 Jun 2023 22:14:42 +0000
+Message-ID: <238126.r1484489190@nixpkgs.nixlore.dev>
+In-Reply-To: <238126@nixpkgs.nixlore.dev>
+References: <238126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238152#discussion_r1232834039
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238126#pullrequestreview-1484489190
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/twitch-cli/default.nix b/pkgs/development/tools/twitch-cli/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "twitch-cli";
-> +    rev = "v${version}";
-> +    hash = "sha256-osR7+oQ0QBIk/OrMb4Txhb31zELi+eoM47GsWgF/PAg=";
-> +  };
-> +
-> +  vendorHash = "sha256-OhcRMXY8s+XciF+gV3cZ8fxtzo9+I76tBPZ0xG8ddHU=";
-> +
-> +  doCheck = false;
+Approved.
 
-Probably requires networking then, comment that.
+Reviewed-by: pennae <pennae@users.noreply.github.com>
