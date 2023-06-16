@@ -1,47 +1,40 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extra-container: 0.11 -> 0.12
-Date: Fri, 16 Jun 2023 11:50:04 +0000
-Message-ID: <238080.patch.759df8e0ce95@nixpkgs.nixlore.dev>
-In-Reply-To: <238080@nixpkgs.nixlore.dev>
-References: <238080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jazz2: 1.9.1 -> 2.0.0
+Date: Fri, 16 Jun 2023 11:52:50 +0000
+Message-ID: <238081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238080/commits/759df8e0ce95a01fa487e398166b904227bf9afb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238081
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68f4a04143a7f08ec1f5a792624e5298b62b1f30)
----
- pkgs/tools/virtualization/extra-container/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/virtualization/extra-container/default.nix b/pkgs/tools/virtualization/extra-container/default.nix
-index bb06d3f33fa7..894622d74eb0 100644
---- a/pkgs/tools/virtualization/extra-container/default.nix
-+++ b/pkgs/tools/virtualization/extra-container/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "extra-container";
--  version = "0.11";
-+  version = "0.12";
- 
-   src = fetchFromGitHub {
-     owner = "erikarvstedt";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ORe1tSWhmgIaDj3CTEovsFCq+60LQmYy8RUx9v7De30=";
-+    hash = "sha256-/5wPv962ZHvZoZMOr4nMz7qcvbzlExRYS2nrnay/PU8=";
-   };
- 
-   buildCommand = ''
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Run declarative containers without full system rebuilds";
-     homepage = "https://github.com/erikarvstedt/extra-container";
-+    changelog = "https://github.com/erikarvstedt/extra-container/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.erikarvstedt ];
+Bumped jazz2 to 2.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238081
+base-commit: b76bd65a5c97043de34e803a63f3b089b74e80d3
