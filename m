@@ -1,27 +1,19 @@
 From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Fri, 16 Jun 2023 16:37:13 +0000
-Message-ID: <222536.rc1232487581@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 16:42:01 +0000
+Message-ID: <222536.r1483794509@nixpkgs.nixlore.dev>
+In-Reply-To: <222536@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1232487581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#pullrequestreview-1483794509
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1235 @@
-> [...]
-> -          { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
-> -            Restart = "always";
-> -          };
-> +      # Create merged configuration and acl files for each radio (and their bsses) prior to starting
-> +      preStart = concatStringsSep "\n" (mapAttrsToList makeRadioRuntimeFiles cfg.radios);
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.hostapd}/bin/hostapd ${concatStringsSep " " runtimeConfigFiles}";
+Awesome! I really like how this looks (and I hope I haven't annoyed you too much asking you to change all this stuff)
 
-Is it maybe a good idea to add a services.hostapd.package option so the hostapd version can be swapped out without a nixpkgs overlay?
+Another thing I'd like to see is being able to customize config generation at runtime, like what you're doing right now for e.g. passwordFile but in an externally extensible way. This would allow NixOS configurations (or other modules) to add something such as automatically detecting ht_capab based on what the adapter says (something that OpenWrt does and I potentially wanted to try getting to work in NixOS), without having to use a nixpkgs fork.
+
+Should work by adding an option under each radio and each network that then gets put together into your makeRadioRuntimeFiles script, and then using those options to implement passwordFile and the rest of what you currently have under makeRadioRuntimeFiles.
