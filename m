@@ -1,39 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmalltalk-vm: fix error message in the throw
-Date: Fri, 16 Jun 2023 12:27:03 +0000
-Message-ID: <238082.c1594598929@nixpkgs.nixlore.dev>
-In-Reply-To: <238082@nixpkgs.nixlore.dev>
-References: <238082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tailscale: fix ipv6 nat (v6nat) support
+Date: Fri, 16 Jun 2023 12:27:46 +0000
+Message-ID: <238083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238082#issuecomment-1594598929
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238083
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ lln nix-build . --argstr system x86_64-darwin -A opensmalltalk-vm
-error:
-       … while evaluating a branch condition
+###### Description of changes
 
-         at /home/raito/dev/github.com/NixOS/nixpkgs/lib/customisation.nix:92:7:
+This change fixes [v6nat check](https://github.com/tailscale/tailscale/blob/ab797f0abd067750d474668ed615d7dc9d258cec/wgengine/router/router_linux.go#L1703) failing due to missing `modprobe` in `PATH`
 
-           91|     in
-           92|       if builtins.isAttrs result then
-             |       ^
-           93|         result // {
+###### Things done
 
-       … while calling the 'isAttrs' builtin
+pkgs.kmod added to systemd.services.tailscaled.path
 
-         at /home/raito/dev/github.com/NixOS/nixpkgs/lib/customisation.nix:92:10:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-           91|     in
-           92|       if builtins.isAttrs result then
-             |          ^
-           93|         result // {
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Unsupported platform x86_64-darwin: only the following platforms are supported: aarch64-linux, x86_64-linux
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238083
+base-commit: 3239b1ce4bc1dd990f8b20bdc43aa353a023ecef
