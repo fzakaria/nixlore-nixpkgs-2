@@ -1,20 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
-Date: Fri, 16 Jun 2023 22:21:27 +0000
-Message-ID: <238154.c1595383555@nixpkgs.nixlore.dev>
-In-Reply-To: <238154@nixpkgs.nixlore.dev>
-References: <238154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.13.0 -> 4.14.0
+Date: Fri, 16 Jun 2023 22:26:11 +0000
+Message-ID: <238153.c1595386581@nixpkgs.nixlore.dev>
+In-Reply-To: <238153@nixpkgs.nixlore.dev>
+References: <238153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1595383555
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238153#issuecomment-1595386581
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm testing builds on a pretty large matrix of target platforms and gcc versions.
+There's a slight issue with Github Copilot extension:
 
-In spite of this, I have the nagging feeling that this is going to break some obscure gcc version on an infrequently-used platform.  I've tried to keep this PR `master`-eligible (i.e. no mass-rebuilds) so that if that kind of breakage does happen,
+`[ERROR] [default] [2023-06-16T22:23:02.345Z] GitHub Copilot could not connect to server. Extension activation failed: "Unknown method $activateByEvent on actor ExtHostSearch"`
 
-1. People will be able to find the cause (this PR) without having to `git bisect` across a merge of `staging` into `master`
-2. The fix PR can go to `master` instead of `staging`.
+We need to check if the issue is still there after updating the extension.
