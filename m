@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopus: enable intrinsics only on supported platforms
-Date: Fri, 16 Jun 2023 17:23:28 +0000
-Message-ID: <237486.r1483997640@nixpkgs.nixlore.dev>
-In-Reply-To: <237486@nixpkgs.nixlore.dev>
-References: <237486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpx: 0.23.3 -> 0.24.1
+Date: Fri, 16 Jun 2023 20:03:22 +0000
+Message-ID: <237274.c1595235646@nixpkgs.nixlore.dev>
+In-Reply-To: <237274@nixpkgs.nixlore.dev>
+References: <237274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237486#pullrequestreview-1483997640
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237274#issuecomment-1595235646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Would you mind adding a commit updating [`pytest-httpx`](https://github.com/Colin-b/pytest_httpx) to v0.22.0? It seems intended to move in lockstep with `httpx`.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Please also update httpcore for the same reason
