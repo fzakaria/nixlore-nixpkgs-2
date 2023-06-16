@@ -1,16 +1,15 @@
-From: "yakimant" <yakimant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android SDK Tools broken: Cannot locate latest build tools
-Date: Fri, 16 Jun 2023 10:18:29 +0000
-Message-ID: <237721.c1594454906@nixpkgs.nixlore.dev>
-In-Reply-To: <237721@nixpkgs.nixlore.dev>
-References: <237721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-config: add cannot-use-fetchpatch comment
+Date: Fri, 16 Jun 2023 10:20:01 +0000
+Message-ID: <237966.merged.1686910801@nixpkgs.nixlore.dev>
+In-Reply-To: <237966@nixpkgs.nixlore.dev>
+References: <237966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237721#issuecomment-1594454906
-X-GitHub-Login: yakimant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237966
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No prob, I actually didn't expect this unpopular issue to be fixed.
-Let it be here as motivation to use newer tools an JDK =)
+Merged into master as afc3a71216a39e8551c8bd6e1373c977be35def0.
