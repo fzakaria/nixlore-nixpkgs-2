@@ -1,38 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.buildNpmPackage fails to build registry correctly
-Date: Fri, 16 Jun 2023 03:02:26 +0000
-Message-ID: <225586.c1594022106@nixpkgs.nixlore.dev>
-In-Reply-To: <225586@nixpkgs.nixlore.dev>
-References: <225586@nixpkgs.nixlore.dev>
+Subject: Re: upgrading 22.11 -> 23.05 removes everything from `/sys/class/backlight`
+Date: Fri, 16 Jun 2023 06:23:18 +0000
+Message-ID: <225902.c1594170121@nixpkgs.nixlore.dev>
+In-Reply-To: <225902@nixpkgs.nixlore.dev>
+References: <225902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225586#issuecomment-1594022106
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225902#issuecomment-1594170121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having the same issue with this derivation, on `nixos-unstable`:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-{ fetchFromGitHub, buildNpmPackage }:
-
-buildNpmPackage rec {
-  pname = "mushroom";
-  version = "2.7.1";
-
-  src = fetchFromGitHub {
-    owner = "piitaya";
-    repo = "lovelace-${pname}";
-    rev = "v${version}";
-    hash = "sha256-KxPB8h/8VOzltMynV/Rzg2yoRgEnnWuNCw/hyUHPnFY=";
-  };
-
-  npmDepsHash = "";
-
-  installPhase = ''
-    mkdir $out
-    cp -r dist/* $out
-  '';
-}
-```
+https://discourse.nixos.org/t/cannot-control-display-brightness-in-nixos-23-05/29157/2
