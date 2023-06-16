@@ -1,61 +1,19 @@
-From: "Hugh O'Brien" <github@hughobrien.ie>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iac: init at 0.1.7
-Date: Fri, 16 Jun 2023 18:43:23 +0000
-Message-ID: <238131.patch.507edf854314@nixpkgs.nixlore.dev>
-In-Reply-To: <238131@nixpkgs.nixlore.dev>
-References: <238131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-06-14 -> 2023-06-16
+Date: Fri, 16 Jun 2023 18:49:44 +0000
+Message-ID: <238124.c1595139928@nixpkgs.nixlore.dev>
+In-Reply-To: <238124@nixpkgs.nixlore.dev>
+References: <238124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238131/commits/507edf854314c3960f14cbb7b3efde8c86905753
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238124#issuecomment-1595139928
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/iat/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/cd-dvd/iat/default.nix
+Result of `nixpkgs-review pr 238124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/cd-dvd/iat/default.nix b/pkgs/tools/cd-dvd/iat/default.nix
-new file mode 100644
-index 000000000000..083ff35acd78
---- /dev/null
-+++ b/pkgs/tools/cd-dvd/iat/default.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttr: {
-+  pname = "iat";
-+  version = "0.1.7";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/iat.berlios/iat-${finalAttr.version}.tar.gz";
-+    hash = "sha256-sl1X/eKKArLYfNSf0UeLA5rb2DY1GHmmVP6hTCd2SyE=";
-+  };
-+
-+  meta = with lib; {
-+    description = "The Iso9660 Analyzer Tool is a tool for detecting the structure of many types of CD/DVD images. It can convert from IMG to ISO format.";
-+    homepage = "https://www.berlios.de/software/iso9660-analyzer-tool/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ hughobrien ];
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 973c3712aff6..b7c8945d3626 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6293,6 +6293,8 @@ with pkgs;
- 
-   cider = callPackage ../applications/audio/cider { };
- 
-+  iat = callPackage ../tools/cd-dvd/iat { };
-+
-   isolyzer = callPackage ../tools/cd-dvd/isolyzer { };
- 
-   isomd5sum = callPackage ../tools/cd-dvd/isomd5sum { };
+  1 package built:
+
+- exploitdb
