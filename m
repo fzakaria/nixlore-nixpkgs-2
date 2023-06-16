@@ -1,66 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.5.0 -> 2.5.1
-Date: Fri, 16 Jun 2023 05:34:53 +0000
-Message-ID: <238037.c1594130120@nixpkgs.nixlore.dev>
-In-Reply-To: <238037@nixpkgs.nixlore.dev>
-References: <238037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maturin: 1.0.1 -> 1.1.0
+Date: Fri, 16 Jun 2023 05:38:12 +0000
+Message-ID: <238048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238037#issuecomment-1594130120
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238048
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/PyO3/maturin/compare/v1.0.0...v1.1.0
 
-  2 packages marked as broken and skipped:
+Changelog: https://github.com/PyO3/maturin/blob/v1.1.0/Changelog.md
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
+###### Description of changes
 
-  2 packages failed to build:
+###### Things done
 
-- ntfy
-- ntfy.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  38 packages built:
-
-- deltachat-cursed
-- deltachat-cursed.dist
-- dinghy (python310Packages.dinghy)
-- dinghy.dist (python310Packages.dinghy.dist)
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.rainbird
-- komikku
-- octoprint
-- octoprint.dist
-- opsdroid
-- opsdroid.dist
-- python310Packages.emoji
-- python310Packages.emoji.dist
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.locationsharinglib
-- python310Packages.locationsharinglib.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python311Packages.dinghy
-- python311Packages.dinghy.dist
-- python311Packages.emoji
-- python311Packages.emoji.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.locationsharinglib
-- python311Packages.locationsharinglib.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- terraform-compliance
-- terraform-compliance.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238048
+base-commit: f76683b6c66c7cbec471620da828a55f28770330
