@@ -1,22 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: fix darwin
-Date: Fri, 16 Jun 2023 18:20:31 +0000
-Message-ID: <238129.rc1232589997@nixpkgs.nixlore.dev>
-In-Reply-To: <238129.patch.cfe665eb266e@nixpkgs.nixlore.dev>
-References: <238129@nixpkgs.nixlore.dev> <238129.patch.cfe665eb266e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: remove historical trivia
+Date: Fri, 16 Jun 2023 18:20:51 +0000
+Message-ID: <238126.r1484092900@nixpkgs.nixlore.dev>
+In-Reply-To: <238126@nixpkgs.nixlore.dev>
+References: <238126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129#discussion_r1232589997
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238126#pullrequestreview-1484092900
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
-> @@ -1,5 +1,5 @@
->  { lib, stdenv, fetchFromGitHub, fetchpatch
-> -, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses
-> +, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses, xcode
+do we even still need the section on updating release notes now? not sure whether it's not a bit on the nose to make the instructions for editing a file "edit the file".
 
-Maybe https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix would be enough, but it seems sort of hardcoded for iOS? 
-@matthewbauer
+as an aside, the PR template still links to the 23.05 version of this section. it'll need changed anyway, maybe this is a good place to do that if the anchor would change anyway?
