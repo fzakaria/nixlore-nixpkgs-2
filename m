@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Fri, 16 Jun 2023 09:56:03 +0000
-Message-ID: <237824.rc1232043024@nixpkgs.nixlore.dev>
-In-Reply-To: <237824.rc1231476475@nixpkgs.nixlore.dev>
-References: <237824@nixpkgs.nixlore.dev> <237824.rc1231476475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.25.0 -> 1.25.1
+Date: Fri, 16 Jun 2023 09:58:30 +0000
+Message-ID: <238017.c1594430338@nixpkgs.nixlore.dev>
+In-Reply-To: <238017@nixpkgs.nixlore.dev>
+References: <238017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1232043024
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238017#issuecomment-1594430338
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +        default = [ ];
-> +        example = [ "ENVIRONMENT=production" ];
-> +        description = lib.mdDoc "Environment Variables to pass to guacd";
-> +      };
-> +
-> +      baseDir = lib.mkOption {
-> +        type = lib.types.path;
-> +        default = "/etc/guacamole";
-
-Cool stuff, done!
+Indeed.  I took the earlier commit in 78cac6fbf4c
