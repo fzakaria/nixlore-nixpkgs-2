@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: add tests
-Date: Fri, 16 Jun 2023 02:00:18 +0000
-Message-ID: <237933.r1482611452@nixpkgs.nixlore.dev>
-In-Reply-To: <237933@nixpkgs.nixlore.dev>
-References: <237933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
+Date: Fri, 16 Jun 2023 02:03:52 +0000
+Message-ID: <238002.rc1231702693@nixpkgs.nixlore.dev>
+In-Reply-To: <238002.patch.50fe7ed8d635@nixpkgs.nixlore.dev>
+References: <238002@nixpkgs.nixlore.dev> <238002.patch.50fe7ed8d635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#pullrequestreview-1482611452
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#discussion_r1231702693
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
+> @@ -46,7 +47,8 @@ python3Packages.buildPythonApplication rec {
+>      netifaces
+>      requests
+>      pyqt5
+> -  ] ++ lib.optionals enableSonos [ soco ]);
+> +  ] ++ lib.optionals enableSonos [ soco ])
+> +  ++ [ qt5.qtwayland ];
+
+I think `qtwayland` should go to `buildInputs` and is only needed by Linux.
