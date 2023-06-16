@@ -1,19 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-filter: init at 1.4.6
-Date: Fri, 16 Jun 2023 07:34:32 +0000
-Message-ID: <236667.c1594247251@nixpkgs.nixlore.dev>
-In-Reply-To: <236667@nixpkgs.nixlore.dev>
-References: <236667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: 1.9.1 -> 1.9.2
+Date: Fri, 16 Jun 2023 09:06:36 +0000
+Message-ID: <236915.rc1231990703@nixpkgs.nixlore.dev>
+In-Reply-To: <236915.rc1231605190@nixpkgs.nixlore.dev>
+References: <236915@nixpkgs.nixlore.dev> <236915.rc1231605190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236667#issuecomment-1594247251
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236915#discussion_r1231990703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 236667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+> @@ -25,7 +25,7 @@ let
+>      pname = "${pname}-adapter";
+>      inherit version src;
+>  
+> -    cargoSha256 = "sha256-+hfNkr9cZbOcWdWKUWUqDj9a0PKjKeApFXYZzS1XokE=";
+> +    cargoSha256 = "sha256-Qq2igtH1XIB+NAEES6hdNZcMbEmaFN69qIJ+gTYupvQ=";
 
-  1 package built:
-
-- mermaid-filter
+really!? sigh
