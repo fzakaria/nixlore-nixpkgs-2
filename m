@@ -1,43 +1,57 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "a-h" <a-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gcc: convert `if staticCompiler` conditional from bash to Nix
-Date: Fri, 16 Jun 2023 09:34:22 +0000
-Message-ID: <238069.patch.4bea3fb0ec8b@nixpkgs.nixlore.dev>
-In-Reply-To: <238069@nixpkgs.nixlore.dev>
-References: <238069@nixpkgs.nixlore.dev>
+Subject: buildah: newgidmap not found - missing dependency on uidmap?
+Date: Fri, 16 Jun 2023 09:36:37 +0000
+Message-ID: <238070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238069/commits/4bea3fb0ec8b2da21333fb7dc6d8ae378d2ca807
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238070
+X-GitHub-Login: a-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/common/builder.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 613a0acd4f86..7150cb47b5a6 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , enableMultilib
-+, staticCompiler
- }:
- 
- originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs //
-@@ -16,11 +17,7 @@ in {
-     export NIX_FIXINC_DUMMY="$NIX_BUILD_TOP/dummy"
-     mkdir "$NIX_FIXINC_DUMMY"
- 
--    if test "$staticCompiler" = "1"; then
--        EXTRA_LDFLAGS="-static"
--    else
--        EXTRA_LDFLAGS="-Wl,-rpath,${builtins.placeholder "lib"}/lib"
--    fi
-+    EXTRA_LDFLAGS="${if staticCompiler then "-static" else "-Wl,-rpath,${builtins.placeholder "lib"}/lib"}"
- 
-     # GCC interprets empty paths as ".", which we don't want.
-     if test -z "''${CPATH-}"; then unset CPATH; fi
+I'm using Ubuntu 22.04.2 LTS with home-manager, configured with nixpkgs 23.05.
+
+When I run `nix shell nixpkgs#buildah` and then run `buildah`, I get the following error.
+
+```
+Error during setresgid(0): Invalid argument                                                               
+ERRO[0000] finding newgidmap: exec: "newgidmap": executable file not found in $PATH                       
+ERRO[0000] (Unable to determine exit status)         
+```
+
+It's possible to workaround this by installing the `uidmap` in Ubuntu using `sudo apt-get install uidmap`.
+
+### Steps To Reproduce
+
+As above.
+
+### Expected behavior
+
+I wouldn't expect to have to install the `uidmap` package on my base Ubuntu operating system, I'd expect it to be supported via the distribution.
+
+### Notify maintainers
+
+@Profpatsch
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/szznid54xdgn4idxym2dsg166swah5dc-nix-info
+copying path '/nix/store/szznid54xdgn4idxym2dsg166swah5dc-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.0-43-generic, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - channels(adrian-hesketh): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238070
