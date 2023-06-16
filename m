@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ctranslate2: add withOneDNN, withOpenblas, withRuy
-Date: Fri, 16 Jun 2023 11:18:28 +0000
-Message-ID: <237788.merged.1686914308@nixpkgs.nixlore.dev>
-In-Reply-To: <237788@nixpkgs.nixlore.dev>
-References: <237788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: fix failing build in qtPreHook phase
+Date: Fri, 16 Jun 2023 11:18:57 +0000
+Message-ID: <238018.merged.1686914337@nixpkgs.nixlore.dev>
+In-Reply-To: <238018@nixpkgs.nixlore.dev>
+References: <238018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237788
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238018
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9972d355ed5052060bf8d52c18a069d8d15a2d4e.
+Merged into master as 73768b43bc26b08cee81c824f1d63508e58e27b0.
