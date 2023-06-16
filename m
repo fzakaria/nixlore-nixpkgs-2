@@ -1,21 +1,38 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: allow not overriding ca bundle
-Date: Fri, 16 Jun 2023 14:50:14 +0000
-Message-ID: <238091.c1594820450@nixpkgs.nixlore.dev>
-In-Reply-To: <238091@nixpkgs.nixlore.dev>
-References: <238091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] go_1_21: init at 1.21rc3
+Date: Fri, 16 Jun 2023 15:00:00 +0000
+Message-ID: <238100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238091#issuecomment-1594820450
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, https://github.com/Syncplay/syncplay/blob/master/syncplay/client.py#L850-L851
+###### Description of changes
 
-They load the file with pem, which is fine, but then pass things into twisted.internet.ssl.Certificate, which will blow up if its an OpenSSLTrustedCertificate since the format is different.
+###### Things done
 
-In any case, doing this directly without teaching the underlying thing what the trust bits _mean_ is dangerous, since we include the `TRUSTED CERTIFICATE` bits (but no normal `CERTIFICATE`) for certificates we're *un*trusting: https://github.com/lukegb/buildcatrust/blob/main/buildcatrust/certstore_output.py
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I think we could tweak syncplay in this case not to do this (and only try to parse pem.Certificate into a twisted Certificate), but we should probably also provide an escape hatch to make this less annoying.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238100
+base-commit: 82235cc6e6024316dbc83134ff7c273d99823bfb
