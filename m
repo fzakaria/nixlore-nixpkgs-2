@@ -1,40 +1,31 @@
-From: "Brawl345" <Brawl345@users.noreply.github.com>
+From: "Andreas Bielawski" <brawl@nyanya.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: Fix shell-completions
-Date: Fri, 16 Jun 2023 15:22:30 +0000
-Message-ID: <238104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: Fix shell-completions
+Date: Fri, 16 Jun 2023 15:22:31 +0000
+Message-ID: <238104.patch.f30c131a9e50@nixpkgs.nixlore.dev>
+In-Reply-To: <238104@nixpkgs.nixlore.dev>
+References: <238104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238104/commits/f30c131a9e50b10ba7d31a42c355f30645c3a2d1
 X-GitHub-Login: Brawl345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This fixes the shell-completions for caddy. I think this was just a copy-paste bug ;)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238104
-base-commit: 98682da098b63b340ca037694ea2624b1e5f582e
+ pkgs/servers/caddy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index c4d15b8214c3..4bd159f2c7e4 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
+@@ -46,7 +46,7 @@ buildGoModule {
+     $out/bin/caddy manpage --directory manpages
+     installManPage manpages/*
+ 
+-    installShellCompletion --cmd metal \
++    installShellCompletion --cmd caddy \
+       --bash <($out/bin/caddy completion bash) \
+       --fish <($out/bin/caddy completion fish) \
+       --zsh <($out/bin/caddy completion zsh)
