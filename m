@@ -1,19 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Fri, 16 Jun 2023 16:42:01 +0000
-Message-ID: <222536.r1483794509@nixpkgs.nixlore.dev>
-In-Reply-To: <222536@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 20:19:20 +0000
+Message-ID: <222536.rc1232738121@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1232419465@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1232419465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#pullrequestreview-1483794509
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1232738121
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! I really like how this looks (and I hope I haven't annoyed you too much asking you to change all this stuff)
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1,222 +1,1235 @@
+> [...]
+> +                  utf8Ssid = mkOption {
+> +                    default = true;
+> +                    type = types.bool;
+> +                    description = mdDoc "Whether the SSID is to be interpreted using UTF-8 encoding.";
+> +                  };
+> +
+> +                  ssid = mkOption {
+> +                    default = config.system.nixos.distroId;
 
-Another thing I'd like to see is being able to customize config generation at runtime, like what you're doing right now for e.g. passwordFile but in an externally extensible way. This would allow NixOS configurations (or other modules) to add something such as automatically detecting ht_capab based on what the adapter says (something that OpenWrt does and I potentially wanted to try getting to work in NixOS), without having to use a nixpkgs fork.
-
-Should work by adding an option under each radio and each network that then gets put together into your makeRadioRuntimeFiles script, and then using those options to implement passwordFile and the rest of what you currently have under makeRadioRuntimeFiles.
+Good point. And since the `ssid` is usually the first thing that users will change, I'd opt for removing the default all together.
