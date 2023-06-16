@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enochecker-test: init at 0.9.0
-Date: Fri, 16 Jun 2023 08:10:09 +0000
-Message-ID: <237770.rc1231930654@nixpkgs.nixlore.dev>
-In-Reply-To: <237770@nixpkgs.nixlore.dev>
-References: <237770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add ncurses to game specific libraries
+Date: Fri, 16 Jun 2023 08:11:41 +0000
+Message-ID: <237898.merged.1686903101@nixpkgs.nixlore.dev>
+In-Reply-To: <237898@nixpkgs.nixlore.dev>
+References: <237898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237770#discussion_r1231930654
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237898
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/enochecker_core/default.nix b/pkgs/development/python-modules/enochecker_core/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pythonOlder
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "enochecker_core";
-
-```suggestion
-  pname = "enochecker-core";
-```
+Merged into master as a516d1481f9c3cc1c57d22e0fae3aed4f20b2c71.
