@@ -1,123 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add vimPlugins.restore-view-vim
-Date: Fri, 16 Jun 2023 01:52:06 +0000
-Message-ID: <237949.c1593968874@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 01:52:07 +0000
+Message-ID: <237949.r1482607868@nixpkgs.nixlore.dev>
 In-Reply-To: <237949@nixpkgs.nixlore.dev>
 References: <237949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237949#issuecomment-1593968874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237949#pullrequestreview-1482607868
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  105 packages built:
-
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.aerial-nvim
-- vimPlugins.auto-session
-- vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.bigfile-nvim
-- vimPlugins.bufdelete-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.completion-treesitter
-- vimPlugins.context-vim
-- vimPlugins.dashboard-nvim
-- vimPlugins.deol-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dracula-vim
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.gentoo-syntax
-- vimPlugins.gitsigns-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.luasnip
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.material-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.monokai-pro-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neoformat
-- vimPlugins.neotest
-- vimPlugins.neotest-haskell
-- vimPlugins.nix-develop-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-config-local
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-parsers.astro
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.c_sharp
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.cuda
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.haskell
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.ruby
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.vhs
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.nvim-ts-rainbow2
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.restore-view-vim
-- vimPlugins.ssr
-- vimPlugins.statuscol-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.typst-vim
-- vimPlugins.unison
-- vimPlugins.vim-cool
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-go
-- vimPlugins.vim-nickel
-- vimPlugins.vim-qml
-- vimPlugins.vim-which-key
-- vimPlugins.vim-zettel
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vimwiki
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
