@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Fri, 16 Jun 2023 13:51:54 +0000
-Message-ID: <237824.rc1232283400@nixpkgs.nixlore.dev>
-In-Reply-To: <237824.rc1231479725@nixpkgs.nixlore.dev>
-References: <237824@nixpkgs.nixlore.dev> <237824.rc1231479725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: 0.13.1 -> 0.14.1
+Date: Fri, 16 Jun 2023 13:52:26 +0000
+Message-ID: <237900.r1483563232@nixpkgs.nixlore.dev>
+In-Reply-To: <237900@nixpkgs.nixlore.dev>
+References: <237900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1232283400
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237900#pullrequestreview-1483563232
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +          subdirectories and symlinks. If this option is enabled, these items
-> +          are first removed. This prevents interference from remainders of an
-> +          old configuration, so it's recommended to enable this option.
-> +        '';
-> +      };
-> +
-> +      guacamoleProperties = lib.mkOption {
-> +        type = lib.types.lines;
+Approved.
 
-I think I implemented it correctly, please give a review when you can
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
