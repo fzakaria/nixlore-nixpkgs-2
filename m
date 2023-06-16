@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: updateAutotoolsGnuConfigScriptsHook unconditionally
-Date: Fri, 16 Jun 2023 08:21:41 +0000
-Message-ID: <237968.merged.1686903701@nixpkgs.nixlore.dev>
-In-Reply-To: <237968@nixpkgs.nixlore.dev>
-References: <237968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vbam: fix build with openal 1.23.1
+Date: Fri, 16 Jun 2023 08:26:12 +0000
+Message-ID: <238054.c1594309054@nixpkgs.nixlore.dev>
+In-Reply-To: <238054@nixpkgs.nixlore.dev>
+References: <238054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237968
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238054#issuecomment-1594309054
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8e334a988dfb742ba6b48ab314fccf4d7f8214e9.
+Result of `nixpkgs-review pr 238054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vbam
