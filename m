@@ -1,42 +1,57 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glibc: allow users of glibc/common.nix to override makeFlags
-Date: Fri, 16 Jun 2023 03:25:15 +0000
-Message-ID: <238029.patch.9b782d6ac130@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mtrace: use makeFlags and standard buildPhase
+Date: Fri, 16 Jun 2023 03:25:16 +0000
+Message-ID: <238029.patch.8e6e286a3084@nixpkgs.nixlore.dev>
 In-Reply-To: <238029@nixpkgs.nixlore.dev>
 References: <238029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238029/commits/9b782d6ac130c57fbb47a56b801655dcd4cf8b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238029/commits/8e6e286a3084b90c5a814c5a57c7aa2c191579a1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit allows to include `makeFlags` in a glibc derivation
-without clobbering the flags from `common.nix`
+This commit causes `glibc/mtrace.nix` to use `makeFlags` and the
+standard `buildPhase` in order to be more overrideAttrs-friendly.
 ---
- pkgs/development/libraries/glibc/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glibc/mtrace.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index de9867f41d0d..f98c0eb1c348 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -161,7 +161,7 @@ stdenv.mkDerivation ({
-     ++ lib.optional withGd "--with-gd"
-     ++ lib.optional (!withLibcrypt) "--disable-crypt";
+diff --git a/pkgs/development/libraries/glibc/mtrace.nix b/pkgs/development/libraries/glibc/mtrace.nix
+index 4dbcb19af2a4..381f54392c4d 100644
+--- a/pkgs/development/libraries/glibc/mtrace.nix
++++ b/pkgs/development/libraries/glibc/mtrace.nix
+@@ -11,18 +11,26 @@
+ glibc.overrideAttrs (oldAttrs: {
+   pname = "glibc-mtrace";
  
--  makeFlags = [
-+  makeFlags = (args.makeFlags or []) ++ [
-     "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
-   ];
+-  buildPhase = ''
+-    runHook preBuild
+-
++  preBuild = (oldAttrs.preBuild or "") + ''
+     mkdir malloc
+-    make -C ../glibc-${glibc.minorRelease}/malloc objdir=`pwd` `pwd`/malloc/mtrace;
+-
+-    runHook postBuild
+   '';
  
-@@ -196,7 +196,7 @@ stdenv.mkDerivation ({
-   passthru = { inherit version; minorRelease = version; };
- }
++  makeFlags = (oldAttrs.makeFlags or []) ++ [
++    "-C" "../glibc-${glibc.minorRelease}/malloc"
++    "objdir=$$NIX_BUILD_TOP/build"
++    "$NIX_BUILD_TOP/build/malloc/mtrace"
++  ];
++
++  # deliberately do not run glibc's preInstall/postInstall, but run
++  # any which might be appended by overlays
++  preInstall = "";
++  postInstall = "";
++
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     mv malloc/mtrace $out/bin/
++    runHook postInstall
+   '';
  
--// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" ]) //
-+// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" "makeFlags" ]) //
- 
- {
-   src = fetchurl {
+   # Perl checked during configure
