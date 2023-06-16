@@ -1,41 +1,40 @@
-From: "netali" <me@netali.de>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vbam: fix build with openal 1.23.1
-Date: Fri, 16 Jun 2023 06:41:29 +0000
-Message-ID: <238054.patch.a5f81ddc2fec@nixpkgs.nixlore.dev>
-In-Reply-To: <238054@nixpkgs.nixlore.dev>
-References: <238054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add vimPlugins.vim-lexical
+Date: Fri, 16 Jun 2023 06:45:12 +0000
+Message-ID: <238055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238054/commits/a5f81ddc2feced17319db073399af0a6d11084c8
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238055
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes the build of vbam with openal 1.23.1 by applying a
-patch from the master branch of the vbam repo which isn't released in a
-new version yet.
+###### Description of changes
 
-Fixes #237969
+Adds the [`vim-lexical`](https://github.com/preservim/vim-lexical) Vim plugin.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/emulators/vbam/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/applications/emulators/vbam/default.nix b/pkgs/applications/emulators/vbam/default.nix
-index 932f8a59e7d9..acf7b26d9478 100644
---- a/pkgs/applications/emulators/vbam/default.nix
-+++ b/pkgs/applications/emulators/vbam/default.nix
-@@ -43,6 +43,13 @@ stdenv.mkDerivation rec {
-     gtk3
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/visualboyadvance-m/visualboyadvance-m/commit/1d7e8ae4edc53a3380dfea88329b8b8337db1c52.patch";
-+      sha256 = "sha256-SV1waz2JSKiM6itwkqwlE3aOZCcOl8iyBr06tyYlefo=";
-+    })
-+  ];
-+
-   cmakeFlags = [
-     "-DCMAKE_BUILD_TYPE='Release'"
-     "-DENABLE_FFMPEG='true'"
+GitHub: https://github.com/NixOS/nixpkgs/pull/238055
+base-commit: 610f62011e631d12869784058ea95f99fdf393d2
