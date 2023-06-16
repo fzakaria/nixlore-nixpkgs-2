@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gcc: use standard builder instead of custom builder.sh
-Date: Fri, 16 Jun 2023 11:06:27 +0000
-Message-ID: <237856.r1483230120@nixpkgs.nixlore.dev>
-In-Reply-To: <237856@nixpkgs.nixlore.dev>
-References: <237856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-servicebus: 7.10.0 -> 7.11.0
+Date: Fri, 16 Jun 2023 11:06:37 +0000
+Message-ID: <238041.merged.1686913597@nixpkgs.nixlore.dev>
+In-Reply-To: <238041@nixpkgs.nixlore.dev>
+References: <238041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856#pullrequestreview-1483230120
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238041
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
-
-`diffoscope` does not show any material changes `before`/`after` at least for `gcc.cc`.
+Merged into master as ca099bf3a8713ee9200b7b54255431bd1157a8c8.
