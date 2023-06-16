@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.13.0 -> 4.14.0
-Date: Fri, 16 Jun 2023 22:04:36 +0000
-Message-ID: <238153.merged.1686953076@nixpkgs.nixlore.dev>
-In-Reply-To: <238153@nixpkgs.nixlore.dev>
-References: <238153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-cli: init at 1.1.19
+Date: Fri, 16 Jun 2023 22:05:16 +0000
+Message-ID: <238152.rc1232832570@nixpkgs.nixlore.dev>
+In-Reply-To: <238152.rc1232823551@nixpkgs.nixlore.dev>
+References: <238152@nixpkgs.nixlore.dev> <238152.rc1232823551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238153
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238152#discussion_r1232832570
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a199713f336d12f8bbc37cdf72a46e08b5cb4797.
+> diff --git a/pkgs/development/tools/twitch-cli/default.nix b/pkgs/development/tools/twitch-cli/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "twitch";
+
+When you type twitch -h you get the help/documentation: `Use "twitch [command] --help" for more information about a command.`. So i named it twitch on purpose.
