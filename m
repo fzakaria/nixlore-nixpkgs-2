@@ -1,15 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: Fix shell-completions
-Date: Fri, 16 Jun 2023 20:38:57 +0000
-Message-ID: <238104.merged.1686947937@nixpkgs.nixlore.dev>
-In-Reply-To: <238104@nixpkgs.nixlore.dev>
-References: <238104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mkdocs-material_9.1.13_=E2=86=92_9.1.16?=
+Date: Fri, 16 Jun 2023 20:43:18 +0000
+Message-ID: <238140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238104
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238140
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da533f59f65d2a02c216323631ed81f6f0d6a8f.
+- Package name: python311Packages.mkdocs-material, python310Packages.mkdocs-material
+- Latest released version: 9.1.16
+
+- Current version on the unstable channel: 9.1.13
+- Current version on the stable/release channel: 9.1.8
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@dali99
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238140
