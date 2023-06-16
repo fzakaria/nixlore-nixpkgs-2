@@ -1,35 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Fri, 16 Jun 2023 08:40:39 +0000
-Message-ID: <237824.rc1231963027@nixpkgs.nixlore.dev>
-In-Reply-To: <237824.rc1231558420@nixpkgs.nixlore.dev>
-References: <237824@nixpkgs.nixlore.dev> <237824.rc1231558420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stratovirt: init at 2.2.0
+Date: Fri, 16 Jun 2023 08:40:42 +0000
+Message-ID: <238022.rc1231963072@nixpkgs.nixlore.dev>
+In-Reply-To: <238022.patch.74da3d736ca7@nixpkgs.nixlore.dev>
+References: <238022@nixpkgs.nixlore.dev> <238022.patch.74da3d736ca7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231963027
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022#discussion_r1231963072
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/webapps
-> +    cp $src $out/webapps/guacamole.war
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -759,6 +759,12 @@ in mkLicense lset) ({
+>      fullName = "Microsoft Public License";
+>    };
+>  
+> +  mulan-psl2 = {
+> +    spdxId = "MulanPSL-2.0";
+> +    fullName = "Mulan Permissive Software License, Version 2";
+> +    url = "http://license.coscl.org.cn/MulanPSL2";
 
-Yes,
-
-So we can do:
-
-```nix
-      webapps = [
-        cfg.clientPackage
-      ];
+```suggestion
+    url = "https://license.coscl.org.cn/MulanPSL2";
 ```
