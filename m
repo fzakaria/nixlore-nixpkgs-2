@@ -1,17 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] prismlauncher: 7.0 -> 7.1
-Date: Fri, 16 Jun 2023 21:29:20 +0000
-Message-ID: <238146.r1484436059@nixpkgs.nixlore.dev>
-In-Reply-To: <238146@nixpkgs.nixlore.dev>
-References: <238146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_xorg.libX11:_1.8.4_=E2=86=92_1.8.6?=
+Date: Fri, 16 Jun 2023 21:31:15 +0000
+Message-ID: <238116.merged.1686951075@nixpkgs.nixlore.dev>
+In-Reply-To: <238116@nixpkgs.nixlore.dev>
+References: <238116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238146#pullrequestreview-1484436059
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238116
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Minion3665 <Minion3665@users.noreply.github.com>
+Merged into staging as c8fcd02fd54119f5415e8d5eff66b3d2a29396fc.
