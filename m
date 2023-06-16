@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "khaser" <khaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.1.0 -> 10.2.0
-Date: Fri, 16 Jun 2023 11:10:13 +0000
-Message-ID: <237996.c1594510605@nixpkgs.nixlore.dev>
-In-Reply-To: <237996@nixpkgs.nixlore.dev>
-References: <237996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lime: init at 0.2.0.1
+Date: Fri, 16 Jun 2023 11:11:32 +0000
+Message-ID: <237973.rc1232111414@nixpkgs.nixlore.dev>
+In-Reply-To: <237973.rc1231708945@nixpkgs.nixlore.dev>
+References: <237973@nixpkgs.nixlore.dev> <237973.rc1231708945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237996#issuecomment-1594510605
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973#discussion_r1232111414
+X-GitHub-Login: khaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #238078
+> diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs =  [
+> +    matplotlib
+> +    numpy
+> +    scipy
+> +    tqdm
+> +    scikit-learn-extra
+
+You are right, we don't need `scikit-learn-extra`. Fixed
