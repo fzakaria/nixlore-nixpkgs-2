@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libe-book: build with latest icu version
-Date: Fri, 16 Jun 2023 05:59:24 +0000
-Message-ID: <237846.merged.1686895164@nixpkgs.nixlore.dev>
-In-Reply-To: <237846@nixpkgs.nixlore.dev>
-References: <237846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain: 0.0.195 -> 0.0.201
+Date: Fri, 16 Jun 2023 06:01:39 +0000
+Message-ID: <238023.merged.1686895299@nixpkgs.nixlore.dev>
+In-Reply-To: <238023@nixpkgs.nixlore.dev>
+References: <238023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237846
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238023
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbd1772d6ff6c699e551c1cd367200784aaa8a9.
+Merged into master as ba436506cd8b9dd6e7982bde212fc1f1a563d518.
