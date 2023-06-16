@@ -1,27 +1,127 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stratovirt: init at 2.2.0
-Date: Fri, 16 Jun 2023 09:21:24 +0000
-Message-ID: <238022.rc1232006864@nixpkgs.nixlore.dev>
-In-Reply-To: <238022.patch.f16591bda457@nixpkgs.nixlore.dev>
-References: <238022@nixpkgs.nixlore.dev> <238022.patch.f16591bda457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.loguru: unstable-2023-01-20 -> 0.7.0
+Date: Fri, 16 Jun 2023 09:21:36 +0000
+Message-ID: <238052.c1594385293@nixpkgs.nixlore.dev>
+In-Reply-To: <238052@nixpkgs.nixlore.dev>
+References: <238052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022#discussion_r1232006864
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238052#issuecomment-1594385293
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/stratovirt/default.nix b/pkgs/applications/virtualization/stratovirt/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    pixman
-> +    libcap_ng
-> +    cyrus_sasl
-> +    libpulseaudio
-> +    gtk3
-> +    libusbgx
-> +    alsa-lib
-> +    libclang.lib
+Result of `nixpkgs-review pr 238052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Same question here
+  109 packages built:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- cura
+- deltachat-cursed
+- deltachat-cursed.dist
+- flexget
+- flexget.dist
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.hive
+- mpdevil
+- napalm
+- napalm.dist
+- patray
+- patray.dist
+- peering-manager
+- portmod
+- portmod.dist
+- python310Packages.angr
+- python310Packages.angr.dist
+- python310Packages.angrcli
+- python310Packages.angrcli.dist
+- python310Packages.angrop
+- python310Packages.angrop.dist
+- python310Packages.aria2p
+- python310Packages.aria2p.dist
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python310Packages.baselines
+- python310Packages.baselines.dist
+- python310Packages.ciscoconfparse
+- python310Packages.ciscoconfparse.dist
+- python310Packages.gradient
+- python310Packages.gradient.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.loguru
+- python310Packages.loguru.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.notify-py
+- python310Packages.notify-py.dist
+- python310Packages.numpy-stl
+- python310Packages.numpy-stl.dist
+- python310Packages.pinecone-client
+- python310Packages.pinecone-client.dist
+- python310Packages.progressbar2
+- python310Packages.progressbar2.dist
+- python310Packages.pyaussiebb
+- python310Packages.pyaussiebb.dist
+- python310Packages.pyhiveapi
+- python310Packages.pyhiveapi.dist
+- python310Packages.python-fx
+- python310Packages.python-fx.dist
+- python310Packages.python-utils
+- python310Packages.python-utils.dist
+- python310Packages.qiling
+- python310Packages.qiling.dist
+- python310Packages.toggl-cli
+- python310Packages.toggl-cli.dist
+- python310Packages.xnatpy
+- python310Packages.xnatpy.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.aria2p
+- python311Packages.aria2p.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.ciscoconfparse
+- python311Packages.ciscoconfparse.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.loguru
+- python311Packages.loguru.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.notify-py
+- python311Packages.notify-py.dist
+- python311Packages.numpy-stl
+- python311Packages.numpy-stl.dist
+- python311Packages.pinecone-client
+- python311Packages.pinecone-client.dist
+- python311Packages.progressbar2
+- python311Packages.progressbar2.dist
+- python311Packages.pyaussiebb
+- python311Packages.pyaussiebb.dist
+- python311Packages.pyhiveapi
+- python311Packages.pyhiveapi.dist
+- python311Packages.python-fx
+- python311Packages.python-fx.dist
+- python311Packages.python-utils
+- python311Packages.python-utils.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.xnatpy
+- python311Packages.xnatpy.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
+- wapiti
+- wapiti.dist
