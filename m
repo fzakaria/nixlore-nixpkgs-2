@@ -1,38 +1,60 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems: add znver4 architecture
-Date: Fri, 16 Jun 2023 19:48:25 +0000
-Message-ID: <238133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems: add znver4 architecture
+Date: Fri, 16 Jun 2023 19:48:26 +0000
+Message-ID: <238133.patch.1b7776a3fb89@nixpkgs.nixlore.dev>
+In-Reply-To: <238133@nixpkgs.nixlore.dev>
+References: <238133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238133/commits/1b7776a3fb8962b6ea985ec8bf9d95d0403e373a
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238133
-base-commit: 1f5b5df0d309144d10d409d161b50adc94157ef6
+ lib/systems/architectures.nix             | 2 ++
+ pkgs/build-support/cc-wrapper/default.nix | 3 +++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index 57b9184ca60c..f8cf0e2b933f 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -28,6 +28,7 @@ rec {
+     znver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver3         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
++    znver4         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2" "avx512" "fma"        ];
+     # other
+     armv5te        = [ ];
+     armv6          = [ ];
+@@ -86,6 +87,7 @@ rec {
+     znver1         = [ "skylake" ] ++ inferiors.skylake;
+     znver2         = [ "znver1"  ] ++ inferiors.znver1;
+     znver3         = [ "znver2"  ] ++ inferiors.znver2;
++    znver4         = [ "znver3"  ] ++ inferiors.znver3;
+ 
+     # other
+     armv5te        = [ ];
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index e4dcb8134669..84c5a78b877b 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -120,6 +120,7 @@ let
+         znver1         = versionAtLeast ccVersion "6.0";
+         znver2         = versionAtLeast ccVersion "9.0";
+         znver3         = versionAtLeast ccVersion "11.0";
++        znver4         = versionAtLeast ccVersion "13.0";
+       }.${arch} or true
+     else if isClang then
+       { # Intel
+@@ -130,6 +131,8 @@ let
+         # AMD
+         znver1         = versionAtLeast ccVersion "4.0";
+         znver2         = versionAtLeast ccVersion "9.0";
++        znver3         = versionAtLeast ccVersion "12.0";
++        znver4         = versionAtLeast ccVersion "16.0";
+       }.${arch} or true
+     else
+       false;
