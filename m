@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reckon: 0.8.0 -> 0.9.2
-Date: Fri, 16 Jun 2023 23:32:48 +0000
-Message-ID: <237906.c1595481670@nixpkgs.nixlore.dev>
-In-Reply-To: <237906@nixpkgs.nixlore.dev>
-References: <237906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_102: 102.8.0 -> 102.12.0
+Date: Fri, 16 Jun 2023 23:34:06 +0000
+Message-ID: <237787.merged.1686958446@nixpkgs.nixlore.dev>
+In-Reply-To: <237787@nixpkgs.nixlore.dev>
+References: <237787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237906#issuecomment-1595481670
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237787
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #238167
+Merged into master as 75336077311a456773252d99d6e7a70cbdf0b025.
