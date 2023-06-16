@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-template: Move contributor instructions to CONTRIBUTING.md
-Date: Fri, 16 Jun 2023 12:34:36 +0000
-Message-ID: <238019.c1594607547@nixpkgs.nixlore.dev>
-In-Reply-To: <238019@nixpkgs.nixlore.dev>
-References: <238019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: add tests
+Date: Fri, 16 Jun 2023 12:43:34 +0000
+Message-ID: <237933.c1594618712@nixpkgs.nixlore.dev>
+In-Reply-To: <237933@nixpkgs.nixlore.dev>
+References: <237933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238019#issuecomment-1594607547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237933#issuecomment-1594618712
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change seems very opinionated and does not provide any motivation for why we should adopt it.
+@wineee, thank you! I'll add that with the `qownnotes: 23.6.4 -> 23.6.5` update. 😉
