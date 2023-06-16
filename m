@@ -1,40 +1,70 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ispc: fix darwin
-Date: Fri, 16 Jun 2023 18:15:46 +0000
-Message-ID: <238129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ispc: fix darwin
+Date: Fri, 16 Jun 2023 18:15:47 +0000
+Message-ID: <238129.patch.cfe665eb266e@nixpkgs.nixlore.dev>
+In-Reply-To: <238129@nixpkgs.nixlore.dev>
+References: <238129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129/commits/cfe665eb266ee4728a70d4e13a540ecebd5948de
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-On my macos, `ispc --support-matrix` is completely empty before this change.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238129
-base-commit: 2f9c0ffde850e882e651f5f5d1eb0041528ea9f6
+ pkgs/development/compilers/ispc/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix             | 1 +
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 004bf4bb10de..b06282495c0e 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+-, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses
++, cmake, which, m4, python3, bison, flex, llvmPackages, ncurses, xcode
+ 
+   # the default test target is sse4, but that is not supported by all Hydra agents
+ , testedTargets ? if stdenv.isAarch64 || stdenv.isAarch32 then [ "neon-i32x4" ] else [ "sse2-i32x4" ]
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-WBAVgjQjW4x9JGx6xotPoTVOePsPjBJEyBYA7TCTBvc=";
+   };
+ 
+-  nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev ];
++  nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev ] ++ lib.lists.optionals stdenv.isDarwin [ xcode ];
+   buildInputs = with llvmPackages; [
+     libllvm libclang openmp ncurses
+   ];
+@@ -30,8 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   inherit testedTargets;
+ 
+-  # needs 'transcendentals' executable, which is only on linux
+-  doCheck = stdenv.isLinux;
++  doCheck = true;
+ 
+   # the compiler enforces -Werror, and -fno-strict-overflow makes it mad.
+   # hilariously this is something of a double negative: 'disable' the
+@@ -60,6 +59,8 @@ stdenv.mkDerivation rec {
+     "-DISPC_INCLUDE_UTILS=OFF"
+     ("-DARM_ENABLED=" + (if stdenv.isAarch64 || stdenv.isAarch32 then "TRUE" else "FALSE"))
+     ("-DX86_ENABLED=" + (if stdenv.isx86_64 || stdenv.isx86_32 then "TRUE" else "FALSE"))
++  ] ++ lib.lists.optionals stdenv.isDarwin [
++    "-DISPC_MACOS_SDK_PATH=${xcode}/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25c408635a47..e4a4789ccdbf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21426,6 +21426,7 @@ with pkgs;
+ 
+   ispc = callPackage ../development/compilers/ispc {
+     inherit (llvmPackages) stdenv;
++    xcode = darwin.xcode_14;
+   };
+ 
+   isso = callPackage ../servers/isso {
