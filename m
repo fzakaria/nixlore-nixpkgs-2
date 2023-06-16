@@ -1,22 +1,20 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: fix darwin
-Date: Fri, 16 Jun 2023 20:01:48 +0000
-Message-ID: <238129.rc1232702533@nixpkgs.nixlore.dev>
-In-Reply-To: <238129.rc1232590686@nixpkgs.nixlore.dev>
-References: <238129@nixpkgs.nixlore.dev> <238129.rc1232590686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.292 -> 2.3.294
+Date: Fri, 16 Jun 2023 20:03:48 +0000
+Message-ID: <238065.c1595236900@nixpkgs.nixlore.dev>
+In-Reply-To: <238065@nixpkgs.nixlore.dev>
+References: <238065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129#discussion_r1232702533
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238065#issuecomment-1595236900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21426,6 +21426,7 @@ with pkgs;
->  
->    ispc = callPackage ../development/compilers/ispc {
->      inherit (llvmPackages) stdenv;
-> +    xcode = darwin.xcode_14;
+Result of `nixpkgs-review pr 238065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Given the inconvenience of xcode having to be manually added to the store, I wonder if we should (try to) go with the default `darwin.xcode` to minimize annoyance as that one's more likely to be used/cached
+  2 packages built:
+
+- checkov
+- checkov.dist
