@@ -1,34 +1,15 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glibcInfo: use makeFlags instead of buildPhase
-Date: Fri, 16 Jun 2023 03:07:08 +0000
-Message-ID: <238028.patch.7306386eb35c@nixpkgs.nixlore.dev>
-In-Reply-To: <238028@nixpkgs.nixlore.dev>
-References: <238028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zfs: assert that pool names are not empty
+Date: Fri, 16 Jun 2023 03:21:08 +0000
+Message-ID: <238021.merged.1686885668@nixpkgs.nixlore.dev>
+In-Reply-To: <238021@nixpkgs.nixlore.dev>
+References: <238021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238028/commits/7306386eb35c9fbeb288d91b855e1267606ece27
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238021
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit causes glibc/info.nix to use the standard builder's
-`buildPhase` so things like `preBuild`, `postBuild`,
-`enableParallelBuilding`, etc work correctly.
----
- pkgs/development/libraries/glibc/info.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/glibc/info.nix b/pkgs/development/libraries/glibc/info.nix
-index 04b0dc00a894..d643d8a6ba09 100644
---- a/pkgs/development/libraries/glibc/info.nix
-+++ b/pkgs/development/libraries/glibc/info.nix
-@@ -9,7 +9,7 @@ callPackage ./common.nix {} {
- 
-   extraNativeBuildInputs = [ texinfo perl ];
- 
--  buildPhase = "make info";
-+  makeFlags = [ "info" ];
- 
-   # I don't know why the info is not generated in 'build'
-   # Somehow building the info still does not work, because the final
+Merged into master as e57b65abbbf7a2d5786acc86fdf56cde060ed026.
