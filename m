@@ -1,40 +1,109 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twitch-cli: init at 1.1.19
-Date: Fri, 16 Jun 2023 21:51:38 +0000
-Message-ID: <238152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twitch-cli: init at 1.1.19
+Date: Fri, 16 Jun 2023 21:51:39 +0000
+Message-ID: <238152.patch.ac7c37a5d60f@nixpkgs.nixlore.dev>
+In-Reply-To: <238152@nixpkgs.nixlore.dev>
+References: <238152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238152/commits/ac7c37a5d60f2328064a8f6730afb633024eb98a
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Initial commit for [twitch cli](https://dev.twitch.tv/docs/cli/).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238152
-base-commit: c09e70261bf7eb4e05e0273b7ba92489bc3000c0
+ .../tools/twitch-cli/application-name.patch   | 13 +++++
+ pkgs/development/tools/twitch-cli/default.nix | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/tools/twitch-cli/application-name.patch
+ create mode 100644 pkgs/development/tools/twitch-cli/default.nix
+
+diff --git a/pkgs/development/tools/twitch-cli/application-name.patch b/pkgs/development/tools/twitch-cli/application-name.patch
+new file mode 100644
+index 000000000000..0d80e7252c88
+--- /dev/null
++++ b/pkgs/development/tools/twitch-cli/application-name.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmd/root.go b/cmd/root.go
++index 3d85c19..cbbe40c 100644
++--- a/cmd/root.go
+++++ b/cmd/root.go
++@@ -16,7 +16,7 @@ import (
++ var cfgFile string
++ 
++ var rootCmd = &cobra.Command{
++-	Use:   "twitch",
+++	Use:   "twitch-cli",
++ 	Short: "A simple CLI tool for the New Twitch API and Webhook products.",
++ }
++ 
+diff --git a/pkgs/development/tools/twitch-cli/default.nix b/pkgs/development/tools/twitch-cli/default.nix
+new file mode 100644
+index 000000000000..f9f74eec6b56
+--- /dev/null
++++ b/pkgs/development/tools/twitch-cli/default.nix
+@@ -0,0 +1,49 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, testers
++, twitch-cli
++}:
++
++buildGoModule rec {
++  pname = "twitch-cli";
++  version = "1.1.19";
++
++  src = fetchFromGitHub {
++    owner = "twitchdev";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-osR7+oQ0QBIk/OrMb4Txhb31zELi+eoM47GsWgF/PAg=";
++  };
++
++  patches = [
++    ./application-name.patch
++  ];
++
++  vendorHash = "sha256-OhcRMXY8s+XciF+gV3cZ8fxtzo9+I76tBPZ0xG8ddHU=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.buildVersion=${version}"
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  passthru.tests.version = testers.testVersion {
++    package = twitch-cli;
++    command = "HOME=$(mktemp -d) ${pname} version";
++    version = "${pname}/${version}";
++  };
++
++  meta = with lib; {
++    description = "The official Twitch CLI to make developing on Twitch easier";
++    homepage = "https://github.com/twitchdev/twitch-cli";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ benediktbroich ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 173dd01288bd..00d5fa3ea305 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37412,6 +37412,8 @@ with pkgs;
+ 
+   tvheadend = callPackage ../servers/tvheadend { };
+ 
++  twitch-cli = callPackage ../development/tools/twitch-cli { };
++
+   twiggy = callPackage ../development/tools/twiggy { };
+ 
+   uacme = callPackage ../tools/admin/uacme { };
