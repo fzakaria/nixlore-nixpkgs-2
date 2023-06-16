@@ -1,33 +1,38 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.pg: use pkg-config instead of pg_config
-Date: Fri, 16 Jun 2023 00:55:07 +0000
-Message-ID: <237858.c1593895661@nixpkgs.nixlore.dev>
-In-Reply-To: <237858@nixpkgs.nixlore.dev>
-References: <237858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stratovirt: init at 2.2.0
+Date: Fri, 16 Jun 2023 00:59:59 +0000
+Message-ID: <238022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237858#issuecomment-1593895661
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237858` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- rubyPackages_2_7.pg
-- rubyPackages_2_7.sequel_pg
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  10 packages built:
-
-- metasploit
-- msfpc
-- pgsync
-- rubyPackages.pg (rubyPackages_3_1.pg)
-- rubyPackages.sequel_pg (rubyPackages_3_1.sequel_pg)
-- rubyPackages_3_0.pg
-- rubyPackages_3_0.sequel_pg
-- rubyPackages_3_2.pg
-- rubyPackages_3_2.sequel_pg
-- social-engineer-toolkit
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238022
+base-commit: 882f4293ed2994b3f36421d096d19d823fb8aa3c
