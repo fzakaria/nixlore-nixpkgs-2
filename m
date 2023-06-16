@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Weathercold" <Weathercold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.100.0 -> 0.101.0
-Date: Fri, 16 Jun 2023 17:19:57 +0000
-Message-ID: <238035.c1595006449@nixpkgs.nixlore.dev>
-In-Reply-To: <238035@nixpkgs.nixlore.dev>
-References: <238035@nixpkgs.nixlore.dev>
+Subject: Re: vscode/vscodium: Random crashes
+Date: Fri, 16 Jun 2023 17:21:11 +0000
+Message-ID: <237978.c1595007620@nixpkgs.nixlore.dev>
+In-Reply-To: <237978@nixpkgs.nixlore.dev>
+References: <237978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238035#issuecomment-1595006449
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1595007620
+X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks <3
+I only get startup crashes with the second error message. Worst of all after multiple opening attempts it will open without error.
