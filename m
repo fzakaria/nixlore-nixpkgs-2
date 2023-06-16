@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rns: 0.5.4 -> 0.5.5
-Date: Fri, 16 Jun 2023 01:29:43 +0000
-Message-ID: <238007.merged.1686878983@nixpkgs.nixlore.dev>
-In-Reply-To: <238007@nixpkgs.nixlore.dev>
-References: <238007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.twilio: 8.2.2 -> 8.3.0
+Date: Fri, 16 Jun 2023 01:30:21 +0000
+Message-ID: <238009.r1482590408@nixpkgs.nixlore.dev>
+In-Reply-To: <238009@nixpkgs.nixlore.dev>
+References: <238009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238009#pullrequestreview-1482590408
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa3689d9051564b615f608cbd4cb1517dcc59a16.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
