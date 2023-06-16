@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 9.0.3 -> 9.0.4
-Date: Fri, 16 Jun 2023 01:28:16 +0000
-Message-ID: <237999.merged.1686878896@nixpkgs.nixlore.dev>
-In-Reply-To: <237999@nixpkgs.nixlore.dev>
-References: <237999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wasmtime: 9.0.3 -> 9.0.4
+Date: Fri, 16 Jun 2023 01:28:57 +0000
+Message-ID: <238024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237999
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238024
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b8ea66b4b7a8fefeffd242c8e4f1c8a15112d2.
+Bot-based backport to `release-23.05`, triggered by a label in #237999.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238024
+base-commit: 92168f4ab22e45ec3323bee9213b49d2a1fdc8d3
