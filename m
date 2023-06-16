@@ -1,41 +1,57 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_3_3: init at 3.3.0.preview1
-Date: Fri, 16 Jun 2023 07:17:19 +0000
-Message-ID: <238057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_3_3: init at 3.3.0.preview1
+Date: Fri, 16 Jun 2023 07:17:20 +0000
+Message-ID: <238057.patch.f633f5965a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <238057@nixpkgs.nixlore.dev>
+References: <238057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238057/commits/f633f5965a6dba7c2fe2c4e0b4b46b9a3b68cfac
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.ruby-lang.org/en/news/2023/05/12/ruby-3-3-0-preview1-released/
-tested on production rails app, everything seems to work
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238057
-base-commit: e2022dbe6f691e98396ea5fdbacd6ad3be130ba5
+ pkgs/development/interpreters/ruby/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 4091fc7dc8d8..73c3a9b8bfb6 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -349,4 +349,11 @@ in {
+     sha256 = "sha256-lsV1WIcaZ0jeW8nydOk/S1qtBs2PN776Do2U57ikI7w=";
+     cargoSha256 = "sha256-6du7RJo0DH+eYMOoh3L31F3aqfR5+iG1iKauSV1uNcQ=";
+   };
++
++  ruby_3_3 = generic {
++    version = rubyVersion "3" "3" "0" "preview1";
++    sha256 = "sha256-w0VKkRd5uNdHqw6ocEEDDQAtUz7ayySF/lWLcITaJe0=";
++    cargoSha256 = "sha256-6du7RJo0DH+eYMOoh3L31F3aqfR5+iG1iKauSV1uNcQ=";
++  };
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index faec8b71c97f..3466bbe8f419 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17852,7 +17852,8 @@ with pkgs;
+     ruby_2_7
+     ruby_3_0
+     ruby_3_1
+-    ruby_3_2;
++    ruby_3_2
++    ruby_3_3;
+ 
+   ruby = ruby_3_1;
+   rubyPackages = rubyPackages_3_1;
+@@ -17861,6 +17862,7 @@ with pkgs;
+   rubyPackages_3_0 = recurseIntoAttrs ruby_3_0.gems;
+   rubyPackages_3_1 = recurseIntoAttrs ruby_3_1.gems;
+   rubyPackages_3_2 = recurseIntoAttrs ruby_3_2.gems;
++  rubyPackages_3_3 = recurseIntoAttrs ruby_3_3.gems;
+ 
+   mruby = callPackage ../development/compilers/mruby { };
+ 
