@@ -1,27 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-tuna: init at 1.9.6
-Date: Fri, 16 Jun 2023 21:44:17 +0000
-Message-ID: <237813.rc1232813432@nixpkgs.nixlore.dev>
-In-Reply-To: <237813.rc1232755990@nixpkgs.nixlore.dev>
-References: <237813@nixpkgs.nixlore.dev> <237813.rc1232755990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrcodegen: fix on darwin
+Date: Fri, 16 Jun 2023 22:26:00 +0000
+Message-ID: <237795.rc1232842277@nixpkgs.nixlore.dev>
+In-Reply-To: <237795.rc1230180704@nixpkgs.nixlore.dev>
+References: <237795@nixpkgs.nixlore.dev> <237795.rc1230180704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237813#discussion_r1232813432
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237795#discussion_r1232842277
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-tuna/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-tuna/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "obs-tuna";
-> +  version = "1.9.6";
-> +
-> +  nativeBuildInputs = [ cmake qtbase ];
-> +  buildInputs = [ obs-studio zlib curl taglib dbus pkg-config wrapQtAppsHook ];
+> diff --git a/pkgs/development/libraries/qrcodegen/default.nix b/pkgs/development/libraries/qrcodegen/default.nix
+> @@ -14,9 +14,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-aci5SFBRNRrSub4XVJ2luHNZ2pAUegjgQ6pD9kpkaTY=";
+>    };
+>  
+> -  preBuild = ''
+> -    cd c/
+> -  '';
+> +  sourceRoot = "source/c";
 
-I'm not sure yet, I'll ask to a mentor.
+AFAIK it's the "proper" way to say "I am not building from the root of the repo" :shrug:
