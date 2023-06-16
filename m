@@ -1,45 +1,24 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.0.1 -> 1.1.0
-Date: Fri, 16 Jun 2023 05:38:13 +0000
-Message-ID: <238048.patch.e4770e34b20c@nixpkgs.nixlore.dev>
-In-Reply-To: <238048@nixpkgs.nixlore.dev>
-References: <238048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.langchain: 0.0.195 -> 0.0.201
+Date: Fri, 16 Jun 2023 05:38:22 +0000
+Message-ID: <238023.c1594133726@nixpkgs.nixlore.dev>
+In-Reply-To: <238023@nixpkgs.nixlore.dev>
+References: <238023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238048/commits/e4770e34b20cb75e262e80651e43ba67b3478c71
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238023#issuecomment-1594133726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: PyO3/maturin@v1.0.1...v1.1.0
+Result of `nixpkgs-review pr 238023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/PyO3/maturin/blob/v1.1.0/Changelog.md
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  6 packages built:
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 27691c748a9a..eb2bf54f299b 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-iVN6LpikU+TP4P9ZJUVQR/ZNkRHjYLgdDA0aQeWMZfA=";
-+    hash = "sha256-UH+qOKKQdWXQZZMtrihbWmKaUoSy1NciGh9UTtS/W5E=";
-   };
- 
--  cargoHash = "sha256-iX4cbZ0PV0/o42f1QKNlAkwHEif2fu+RvhdzH7tWOZE=";
-+  cargoHash = "sha256-EGgVPRaofia+AwXSr6X4Aa8jbk5qDkXg1XvMoEp0qMQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.langchainplus-sdk
+- python310Packages.langchainplus-sdk.dist
+- python311Packages.langchainplus-sdk
+- python311Packages.langchainplus-sdk.dist
