@@ -1,13 +1,13 @@
-From: "kayhide" <kayhide@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
-Date: Fri, 16 Jun 2023 07:55:20 +0000
-Message-ID: <218239.rc1231915945@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 08:32:59 +0000
+Message-ID: <218239.rc1231955055@nixpkgs.nixlore.dev>
 In-Reply-To: <218239.rc1230842942@nixpkgs.nixlore.dev>
 References: <218239@nixpkgs.nixlore.dev> <218239.rc1230842942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#discussion_r1231915945
-X-GitHub-Login: kayhide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#discussion_r1231955055
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    libXmu
 > +  ];
 
-I am not pretty sure...
-How can I chack it?
+If the derivation is a library, there's a lot of chance it should go in `nativeBuildInputs`. If it's a binary, then in `buildInputs`.
