@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ufoLib2: 0.14.0 -> 0.16.0
-Date: Fri, 16 Jun 2023 20:11:10 +0000
-Message-ID: <238135.patch.9a4a3b1cc515@nixpkgs.nixlore.dev>
-In-Reply-To: <238135@nixpkgs.nixlore.dev>
-References: <238135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: auto-update
+Date: Fri, 16 Jun 2023 20:11:58 +0000
+Message-ID: <238134.c1595255001@nixpkgs.nixlore.dev>
+In-Reply-To: <238134@nixpkgs.nixlore.dev>
+References: <238134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238135/commits/9a4a3b1cc51599fe4d3c1aa4bd0ac82d2c2d275a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238134#issuecomment-1595255001
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ufoLib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@piegamesde you asked about extensions being removed, here is an example:
 
-diff --git a/pkgs/development/python-modules/ufoLib2/default.nix b/pkgs/development/python-modules/ufoLib2/default.nix
-index eba49e474aaf..c2fef2e4656a 100644
---- a/pkgs/development/python-modules/ufoLib2/default.nix
-+++ b/pkgs/development/python-modules/ufoLib2/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "ufoLib2";
--  version = "0.14.0";
-+  version = "0.16.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OdUJfNe3nOQyCf3nT9/5y/C8vZXnSAWiLHvZ8GXMViw=";
-+    hash = "sha256-SfDcf3LMrP5/rv4NU9N5cdRWZNiwVj7zaVb6e/pVor0=";
-   };
- 
-   nativeBuildInputs = [
+```console
+> nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+...
+1 package removed:
+gnome-shell-extension-sur-clock (†4)
+...
+```
