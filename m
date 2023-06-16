@@ -1,83 +1,42 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stratovirt: init at 2.2.0
-Date: Fri, 16 Jun 2023 01:00:01 +0000
-Message-ID: <238022.patch.f16591bda457@nixpkgs.nixlore.dev>
-In-Reply-To: <238022@nixpkgs.nixlore.dev>
-References: <238022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.langchain: 0.0.195 -> 0.0.201
+Date: Fri, 16 Jun 2023 01:22:25 +0000
+Message-ID: <238023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022/commits/f16591bda457cf2ed9b860354f00d3a78a773658
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238023
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/stratovirt/default.nix     | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/virtualization/stratovirt/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/virtualization/stratovirt/default.nix b/pkgs/applications/virtualization/stratovirt/default.nix
-new file mode 100644
-index 000000000000..2c27b2f3cf46
---- /dev/null
-+++ b/pkgs/applications/virtualization/stratovirt/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, rustPlatform, fetchgit
-+, pkg-config, pixman, libcap_ng, cyrus_sasl
-+, libpulseaudio, libclang, gtk3, libusbgx, alsa-lib
-+, linuxHeaders, libseccomp
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "stratovirt";
-+  version = "2.2.0";
-+
-+  src = fetchgit {
-+    url = "https://gitee.com/openeuler/stratovirt.git";
-+    rev = "v${version}";
-+    sha256 = "sha256-K99CmaBrJu30/12FxnsNsDKsTyX4f2uQSO7cwHsPuDw=";
-+  };
-+
-+  cargoSha256 = "sha256-SFIOGGRzGkVWHIXkviVWuhDN29pa0uD3GqKh+G421xI=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    pixman
-+    libcap_ng
-+    cyrus_sasl
-+    libpulseaudio
-+    gtk3
-+    libusbgx
-+    alsa-lib
-+    libclang
-+    linuxHeaders
-+    libseccomp
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitee.com/openeuler/stratovirt";
-+    description = "Virtual Machine Manager from Huawei";
-+    license = licenses.mulan-psl2;
-+    maintainers = with maintainers; [ astro ];
-+    platforms = [ "aarch64-linux" "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 119a086fc789..3c517e0b4e29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30906,6 +30906,8 @@ with pkgs;
- 
-   sherlock = callPackage ../tools/security/sherlock { };
- 
-+  stratovirt = callPackage ../applications/virtualization/stratovirt { };
-+
-   rhythmbox = callPackage ../applications/audio/rhythmbox { };
- 
-   puddletag = libsForQt5.callPackage ../applications/audio/puddletag { };
+bump:
+- python3Packages.langchain: 0.0.195 -> 0.0.201
+- python3Packages.langchainplus-sdk: 0.0.6 -> 0.0.10
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238023
+base-commit: 7c67f006ea0e7d0265f16d7df07cc076fdffd91f
