@@ -1,53 +1,47 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/nixpkgs: Don't check when _module.args.pkgs is set
-Date: Fri, 16 Jun 2023 20:13:26 +0000
-Message-ID: <238136.patch.8f31bff7940e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib/modules.nix: Clean up mergeAttrDefinitionsWithPrio impl
+Date: Fri, 16 Jun 2023 20:13:27 +0000
+Message-ID: <238136.patch.895ac1763416@nixpkgs.nixlore.dev>
 In-Reply-To: <238136@nixpkgs.nixlore.dev>
 References: <238136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238136/commits/8f31bff7940ed8d8d3e250e6ab7e7bc5b6160f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238136/commits/895ac176341606688b864bc84312140c065db741
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ lib/modules.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 8a20e31d5137..f9d8bccea284 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -55,11 +55,6 @@ let
-     description = "An evaluation of Nixpkgs; the top level attribute set of packages";
-   };
- 
--  # Whether `pkgs` was constructed by this module - not if nixpkgs.pkgs or
--  # _module.args.pkgs is set. However, determining whether _module.args.pkgs
--  # is defined elsewhere does not seem feasible.
--  constructedByMe = !opt.pkgs.isDefined;
--
-   hasBuildPlatform = opt.buildPlatform.highestPrio < (mkOptionDefault {}).priority;
-   hasHostPlatform = opt.hostPlatform.isDefined;
-   hasPlatform = hasHostPlatform || hasBuildPlatform;
-@@ -348,7 +343,17 @@ in
-           finalPkgs.__splicedPackages;
-     };
- 
--    assertions = [
-+    assertions = let
-+      # Whether `pkgs` was constructed by this module. This is false when any of
-+      # nixpkgs.pkgs or _module.args.pkgs is set.
-+      constructedByMe =
-+        # We set it with default priority and it can not be merged, so if the
-+        # pkgs module argument has that priority, it's from us.
-+        (lib.modules.mergeAttrDefinitionsWithPrio options._module.args).pkgs.highestPrio
-+          == lib.modules.defaultOverridePriority
-+        # Although, if nixpkgs.pkgs is set, we did forward it, but we did not construct it.
-+          && !opt.pkgs.isDefined;
-+    in [
-       (
-         let
-           nixosExpectedSystem =
+diff --git a/lib/modules.nix b/lib/modules.nix
+index c7dcccd7a1dc..381675f611df 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -920,14 +920,7 @@ let
+       option -> attrsOf { highestPrio, value }
+   */
+   mergeAttrDefinitionsWithPrio = opt:
+-        let subAttrDefs =
+-              lib.concatMap
+-                ({ value, ... }@def:
+-                  map
+-                    (value: def // { inherit value; })
+-                    (lib.pushDownProperties value)
+-                )
+-                opt.definitionsWithLocations;
++        let
+             defsByAttr =
+               lib.zipAttrs (
+                 lib.concatLists (
+@@ -935,7 +928,7 @@ let
+                     ({ value, ... }@def:
+                       map
+                         (lib.mapAttrsToList (k: value: { ${k} = def // { inherit value; }; }))
+-                        (lib.pushDownProperties value)
++                        (pushDownProperties value)
+                     )
+                     opt.definitionsWithLocations
+                 )
