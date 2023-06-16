@@ -1,86 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.25.0 -> 1.25.1
-Date: Fri, 16 Jun 2023 08:30:16 +0000
-Message-ID: <237299.c1594314668@nixpkgs.nixlore.dev>
-In-Reply-To: <237299@nixpkgs.nixlore.dev>
-References: <237299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] npm-check: init at 6.0.1
+Date: Fri, 16 Jun 2023 08:43:03 +0000
+Message-ID: <237510.rc1231965555@nixpkgs.nixlore.dev>
+In-Reply-To: <237510.rc1231888389@nixpkgs.nixlore.dev>
+References: <237510@nixpkgs.nixlore.dev> <237510.rc1231888389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237299#issuecomment-1594314668
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510#discussion_r1231965555
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/npm-check/default.nix b/pkgs/development/tools/npm-check/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-KRLgLWikcCWMF8/cOxThom6DHE9ar6WO/9HtosJQnLE=";
+> +
+> +  npmFlags = [ "--legacy-peer-deps" ];
+> +
+> +  dontNpmBuild = true;
+> +
+> +  meta = with lib; {
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-
-  63 packages built:
-
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox
-- notus-scanner (python310Packages.notus-scanner)
-- notus-scanner.dist (python310Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.notus-scanner
-- python311Packages.notus-scanner.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- skytemple
-- skytemple.dist
-- tribler
-- tts
-- tts.dist
+Done
