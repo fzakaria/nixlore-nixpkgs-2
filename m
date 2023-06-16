@@ -1,55 +1,17 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: 0.59.4 -> 0.60.3
-Date: Fri, 16 Jun 2023 15:55:26 +0000
-Message-ID: <238111.patch.a6cad64413ff@nixpkgs.nixlore.dev>
-In-Reply-To: <238111@nixpkgs.nixlore.dev>
-References: <238111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add cue
+Date: Fri, 16 Jun 2023 15:56:30 +0000
+Message-ID: <238097.r1483813538@nixpkgs.nixlore.dev>
+In-Reply-To: <238097@nixpkgs.nixlore.dev>
+References: <238097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238111/commits/a6cad64413ff37c07491a2a6997e647dce6cf282
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238097#pullrequestreview-1483813538
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/desktop.nix | 6 +++---
- pkgs/applications/office/trilium/server.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
-index c376d4151406..88ef4114b177 100644
---- a/pkgs/applications/office/trilium/desktop.nix
-+++ b/pkgs/applications/office/trilium/desktop.nix
-@@ -6,13 +6,13 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.59.4";
-+  version = "0.60.3";
- 
-   linuxSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--  linuxSource.sha256 = "0vv58bcwx62slrc6f7ra61m71nqh6pb2rg4h99f8krj2h56zhrij";
-+  linuxSource.sha256 = "0hfrww1r4s2rga8wzwhcfk60jy4b4xwglgflbc5jbxk3jalvk73x";
- 
-   darwinSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-mac-x64-${version}.zip";
--  darwinSource.sha256 = "18jdz32i0blh3hrdyh558fmqncjrnv1j1g3hwjcph8hi90pqycdr";
-+  darwinSource.sha256 = "0scwq4fmllhjmcj0621rlaaniib3nabfwjmsxdfc5hfnlhjzq7qs";
- 
-   meta = metaCommon // {
-     mainProgram = "trilium";
-diff --git a/pkgs/applications/office/trilium/server.nix b/pkgs/applications/office/trilium/server.nix
-index 6db1f4e036a0..cd00b852569a 100644
---- a/pkgs/applications/office/trilium/server.nix
-+++ b/pkgs/applications/office/trilium/server.nix
-@@ -3,8 +3,8 @@
- 
- let
-   serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--  serverSource.sha256 = "1ys9vnxrxhy52accqxkmvf63kqwaf3ba6ysk3a8wfn2rwxa766g8";
--  version = "0.59.4";
-+  serverSource.sha256 = "16xlbhjsd0xqaph14wk05qri256d7jga7fz0fwl4rw0li8r9qyd7";
-+  version = "0.60.3";
- in stdenv.mkDerivation rec {
-   pname = "trilium-server";
-   inherit version;
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
