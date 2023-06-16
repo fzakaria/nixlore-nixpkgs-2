@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions: auto-update
-Date: Fri, 16 Jun 2023 22:04:18 +0000
-Message-ID: <238134.merged.1686953058@nixpkgs.nixlore.dev>
-In-Reply-To: <238134@nixpkgs.nixlore.dev>
-References: <238134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.13.0 -> 4.14.0
+Date: Fri, 16 Jun 2023 22:04:36 +0000
+Message-ID: <238153.merged.1686953076@nixpkgs.nixlore.dev>
+In-Reply-To: <238153@nixpkgs.nixlore.dev>
+References: <238153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238134
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238153
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12a8c8d2c648b4c815cf43f2437cd92c5feb0e5a.
+Merged into master as a199713f336d12f8bbc37cdf72a46e08b5cb4797.
