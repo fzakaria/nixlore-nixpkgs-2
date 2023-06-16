@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tanidvr: init at 1.4.1
-Date: Thu, 15 Jun 2023 10:45:58 +0000
-Message-ID: <221087.r1481266127@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 09:10:12 +0000
+Message-ID: <221087.merged.1686906612@nixpkgs.nixlore.dev>
 In-Reply-To: <221087@nixpkgs.nixlore.dev>
 References: <221087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221087#pullrequestreview-1481266127
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 25ff0a739d7bc78ad33661eed17aeb7dde0abdbf.
