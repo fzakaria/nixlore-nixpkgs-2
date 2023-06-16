@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-nuke: 0.31.1 -> 0.31.2
-Date: Fri, 16 Jun 2023 06:11:09 +0000
-Message-ID: <238049.c1594159250@nixpkgs.nixlore.dev>
-In-Reply-To: <238049@nixpkgs.nixlore.dev>
-References: <238049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.79.1 -> 1.79.2
+Date: Fri, 16 Jun 2023 06:11:15 +0000
+Message-ID: <238020.merged.1686895875@nixpkgs.nixlore.dev>
+In-Reply-To: <238020@nixpkgs.nixlore.dev>
+References: <238020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238049#issuecomment-1594159250
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238020
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cloud-nuke
+Merged into master as dde4f2bf0db739c527f64036105de5c390af8abd.
