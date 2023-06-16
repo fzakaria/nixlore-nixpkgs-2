@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
-Date: Fri, 16 Jun 2023 08:50:24 +0000
-Message-ID: <237824.rc1231973516@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 08:52:16 +0000
+Message-ID: <237824.rc1231975605@nixpkgs.nixlore.dev>
 In-Reply-To: <237824.rc1231475499@nixpkgs.nixlore.dev>
 References: <237824@nixpkgs.nixlore.dev> <237824.rc1231475499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231973516
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1231975605
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      host = lib.mkOption {
 > +        default = "127.0.0.1";
 
-nothing actionable for you if you don't already know that it supports ipv6 properly (in which cases `host = "localhost"` usually *should* listen on both ipv4 and ipv6). feel free to ignore this, we're mostly just frustrated that ipv4 is *still* the only thing most people care about.
+Since it can support both, I don't see the problem indicating an IPV4 address. IPV6 is definitely great but as long as it won't be widely spread, I don't think it would be a good idea to advertise it by default.
