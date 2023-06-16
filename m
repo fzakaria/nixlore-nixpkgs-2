@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jicofo: 1.0-987 -> 1.0-1038
-Date: Fri, 16 Jun 2023 21:10:22 +0000
-Message-ID: <238148.patch.16ea55a7fc9f@nixpkgs.nixlore.dev>
-In-Reply-To: <238148@nixpkgs.nixlore.dev>
-References: <238148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] librewolf: 113.0-3 -> 114.0.1-2
+Date: Fri, 16 Jun 2023 21:12:53 +0000
+Message-ID: <238145.merged.1686949973@nixpkgs.nixlore.dev>
+In-Reply-To: <238145@nixpkgs.nixlore.dev>
+References: <238145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238148/commits/16ea55a7fc9fab0a77c8e2f34ed0c2bca28ec10f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238145
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jicofo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-index b8bcda29de06..4bee944a712f 100644
---- a/pkgs/servers/jicofo/default.nix
-+++ b/pkgs/servers/jicofo/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "jicofo";
--  version = "1.0-987";
-+  version = "1.0-1038";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "VK4Ck+OU6xv/Lma4YpXduPThej2wopbs+OkBC2SOkJU=";
-+    sha256 = "9VO3bKOoHtl/q6gEmwi8Lc4GXgJSyFJ7jxKfaKQ549c=";
-   };
- in
- stdenv.mkDerivation {
+Merged into release-23.05 as e59a313d21e0bcd1a1786d2d673ccc4082e1c186.
