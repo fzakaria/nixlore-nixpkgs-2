@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-lsp: 0.5.1 -> 0.6.2
-Date: Fri, 16 Jun 2023 06:07:04 +0000
-Message-ID: <237851.r1482777100@nixpkgs.nixlore.dev>
-In-Reply-To: <237851@nixpkgs.nixlore.dev>
-References: <237851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.31.1 -> 0.31.2
+Date: Fri, 16 Jun 2023 06:11:09 +0000
+Message-ID: <238049.c1594159250@nixpkgs.nixlore.dev>
+In-Reply-To: <238049@nixpkgs.nixlore.dev>
+References: <238049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237851#pullrequestreview-1482777100
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238049#issuecomment-1594159250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 238049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+  1 package built:
+
+- cloud-nuke
