@@ -1,59 +1,62 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildGoModule: refactor GO111MODULE
-Date: Fri, 16 Jun 2023 15:00:02 +0000
-Message-ID: <238100.patch.817fb405e442@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] buildGo{Module,Package}: set GOTOOLCHAIN to local
+Date: Fri, 16 Jun 2023 15:00:03 +0000
+Message-ID: <238100.patch.b25bcf7c6c53@nixpkgs.nixlore.dev>
 In-Reply-To: <238100@nixpkgs.nixlore.dev>
 References: <238100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100/commits/817fb405e442177f7a8d01d5220048c69bc926da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100/commits/b25bcf7c6c5307001e0570feccb03a612c015ede
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+prevent go from downloading another toolchain
 ---
- pkgs/build-support/go/module.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/go/module.nix  | 5 +++--
+ pkgs/build-support/go/package.nix | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index ced7873e6a2b..0e43d8467627 100644
+index 0e43d8467627..7978a8e7c3ba 100644
 --- a/pkgs/build-support/go/module.nix
 +++ b/pkgs/build-support/go/module.nix
-@@ -52,6 +52,8 @@ assert (args' ? vendorHash && args' ? vendorSha256) -> throw "both `vendorHash`
- let
+@@ -53,6 +53,7 @@ let
    args = removeAttrs args' [ "overrideModAttrs" "vendorSha256" "vendorHash" ];
  
-+  GO111MODULE = "on";
-+
+   GO111MODULE = "on";
++  GOTOOLCHAIN = "local";
+ 
    goModules = if (vendorHash == null) then "" else
    (stdenv.mkDerivation {
-     name = "${name}-goModules";
-@@ -60,6 +62,7 @@ let
+@@ -62,7 +63,7 @@ let
  
      inherit (args) src;
      inherit (go) GOOS GOARCH;
-+    inherit GO111MODULE;
+-    inherit GO111MODULE;
++    inherit GO111MODULE GOTOOLCHAIN;
  
      # The following inheritence behavior is not trivial to expect, and some may
      # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
-@@ -73,8 +76,6 @@ let
-     postBuild = args.modPostBuild or "";
-     sourceRoot = args.sourceRoot or "";
- 
--    GO111MODULE = "on";
--
-     impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-       "GIT_PROXY_COMMAND"
-       "SOCKS_SERVER"
-@@ -149,9 +150,8 @@ let
- 
+@@ -151,7 +152,7 @@ let
      inherit (go) GOOS GOARCH;
  
--    GO111MODULE = "on";
      GOFLAGS = lib.optionals (!proxyVendor) [ "-mod=vendor" ] ++ lib.optionals (!allowGoReference) [ "-trimpath" ];
--    inherit CGO_ENABLED enableParallelBuilding;
-+    inherit CGO_ENABLED enableParallelBuilding GO111MODULE;
+-    inherit CGO_ENABLED enableParallelBuilding GO111MODULE;
++    inherit CGO_ENABLED enableParallelBuilding GO111MODULE GOTOOLCHAIN;
  
      configurePhase = args.configurePhase or (''
        runHook preConfigure
+diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
+index b4cb264d9f24..7e099b76f0b7 100644
+--- a/pkgs/build-support/go/package.nix
++++ b/pkgs/build-support/go/package.nix
+@@ -86,6 +86,7 @@ let
+     inherit CGO_ENABLED enableParallelBuilding;
+ 
+     GO111MODULE = "off";
++    GOTOOLCHAIN = "local";
+     GOFLAGS = lib.optionals (!allowGoReference) [ "-trimpath" ];
+ 
+     GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
