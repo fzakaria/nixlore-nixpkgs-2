@@ -1,39 +1,124 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/nixpkgs: Make default Nixpkgs lazy when overridden
-Date: Fri, 16 Jun 2023 20:13:24 +0000
-Message-ID: <238136.patch.a742767bafec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib.modules: Add mergeAttrDefinitionsWithPrio
+Date: Fri, 16 Jun 2023 20:13:25 +0000
+Message-ID: <238136.patch.36ea2bbfe81c@nixpkgs.nixlore.dev>
 In-Reply-To: <238136@nixpkgs.nixlore.dev>
 References: <238136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238136/commits/a742767bafecf0644585309b744e24f90cdff207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238136/commits/36ea2bbfe81ccf1118fd0ef66b13868fa3cc27e4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This will let us make assertions involving _module.args.pkgs, which
+is not an option but a value attribute, and therefore doesn't have
+its own highestPrio to inspect. The new function gives us that info.
 ---
- nixos/modules/misc/nixpkgs.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ lib/modules.nix                               | 42 +++++++++++++++++++
+ lib/tests/modules.sh                          |  2 +
+ .../test-mergeAttrDefinitionsWithPrio.nix     | 21 ++++++++++
+ 3 files changed, 65 insertions(+)
+ create mode 100644 lib/tests/modules/test-mergeAttrDefinitionsWithPrio.nix
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 55ec08acf445..8a20e31d5137 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -337,7 +337,15 @@ in
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 4dc8c663b2fe..c7dcccd7a1dc 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -910,6 +910,47 @@ let
+     else opt // { type = opt.type.substSubModules opt.options; options = []; };
  
-   config = {
-     _module.args = {
--      pkgs = finalPkgs.__splicedPackages;
-+      pkgs =
-+        # We explicitly set the default override priority, so that we do not need
-+        # to evaluate finalPkgs in case an override is placed on `_module.args.pkgs`.
-+        # After all, to determine a definition priority, we need to evaluate `._type`,
-+        # which is somewhat costly for Nixpkgs. With an explicit priority, we only
-+        # evaluate the wrapper to find out that the priority is lower, and then we
-+        # don't need to evaluate `finalPkgs`.
-+        lib.mkOverride lib.modules.defaultOverridePriority
-+          finalPkgs.__splicedPackages;
-     };
  
-     assertions = [
++  /*
++    Merge an option's definitions in a way that preserves the priority of the
++    individual attributes in the option value.
++
++    This does not account for all option semantics, such as readOnly.
++
++    Type:
++      option -> attrsOf { highestPrio, value }
++  */
++  mergeAttrDefinitionsWithPrio = opt:
++        let subAttrDefs =
++              lib.concatMap
++                ({ value, ... }@def:
++                  map
++                    (value: def // { inherit value; })
++                    (lib.pushDownProperties value)
++                )
++                opt.definitionsWithLocations;
++            defsByAttr =
++              lib.zipAttrs (
++                lib.concatLists (
++                  lib.concatMap
++                    ({ value, ... }@def:
++                      map
++                        (lib.mapAttrsToList (k: value: { ${k} = def // { inherit value; }; }))
++                        (lib.pushDownProperties value)
++                    )
++                    opt.definitionsWithLocations
++                )
++              );
++        in
++          assert opt.type.name == "attrsOf" || opt.type.name == "lazyAttrsOf";
++          lib.mapAttrs
++                (k: v:
++                  let merging = lib.mergeDefinitions (opt.loc ++ [k]) opt.type.nestedTypes.elemType v;
++                  in {
++                    value = merging.mergedValue;
++                    inherit (merging.defsFinal') highestPrio;
++                  })
++                defsByAttr;
++
+   /* Properties. */
+ 
+   mkIf = condition: content:
+@@ -1256,6 +1297,7 @@ private //
+     importJSON
+     importTOML
+     mergeDefinitions
++    mergeAttrDefinitionsWithPrio
+     mergeOptionDecls  # should be private?
+     mkAfter
+     mkAliasAndWrapDefinitions
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 7aebba6b589e..a60228198fd7 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -61,6 +61,8 @@ checkConfigError() {
+ # Shorthand meta attribute does not duplicate the config
+ checkConfigOutput '^"one two"$' config.result ./shorthand-meta.nix
+ 
++checkConfigOutput '^true$' config.result ./test-mergeAttrDefinitionsWithPrio.nix
++
+ # Check boolean option.
+ checkConfigOutput '^false$' config.enable ./declare-enable.nix
+ checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
+diff --git a/lib/tests/modules/test-mergeAttrDefinitionsWithPrio.nix b/lib/tests/modules/test-mergeAttrDefinitionsWithPrio.nix
+new file mode 100644
+index 000000000000..3233f4151368
+--- /dev/null
++++ b/lib/tests/modules/test-mergeAttrDefinitionsWithPrio.nix
+@@ -0,0 +1,21 @@
++{ lib, options, ... }:
++
++let
++  defs = lib.modules.mergeAttrDefinitionsWithPrio options._module.args;
++  assertLazy = pos: throw "${pos.file}:${toString pos.line}:${toString pos.column}: The test must not evaluate this the assertLazy thunk, but it did. Unexpected strictness leads to unexpected errors and performance problems.";
++in
++
++{
++  options.result = lib.mkOption { };
++  config._module.args = {
++    default = lib.mkDefault (assertLazy __curPos);
++    regular = null;
++    force = lib.mkForce (assertLazy __curPos);
++    unused = assertLazy __curPos;
++  };
++  config.result =
++    assert defs.default.highestPrio == (lib.mkDefault (assertLazy __curPos)).priority;
++    assert defs.regular.highestPrio == lib.modules.defaultOverridePriority;
++    assert defs.force.highestPrio == (lib.mkForce (assertLazy __curPos)).priority;
++    true;
++}
