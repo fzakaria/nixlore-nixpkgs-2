@@ -1,17 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_5: init
-Date: Wed, 14 Jun 2023 02:44:22 +0000
-Message-ID: <226429.c1590360402@nixpkgs.nixlore.dev>
-In-Reply-To: <226429@nixpkgs.nixlore.dev>
-References: <226429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] master_me: init at 1.2.0
+Date: Fri, 16 Jun 2023 08:59:57 +0000
+Message-ID: <226373.rc1231983856@nixpkgs.nixlore.dev>
+In-Reply-To: <226373.rc1208615992@nixpkgs.nixlore.dev>
+References: <226373@nixpkgs.nixlore.dev> <226373.rc1208615992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226429#issuecomment-1590360402
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373#discussion_r1231983856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ketzacoatl Any committer can merge.  So I'm able to merge if @MagicRB is okay with it.
+> diff --git a/pkgs/applications/audio/master_me/default.nix b/pkgs/applications/audio/master_me/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  buildInputs = [ libGL libX11 libXext libXrandr ]
+> +                ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+> +
+> +  postPatch = ''
+> +    patchShebangs ./dpf/utils/
+> +    substituteInPlace ./dpf/utils/res2c.py \
+> +      --replace '/usr/bin/env python3' ${python3.interpreter}
 
-In https://github.com/NixOS/nixpkgs/pull/226429#pullrequestreview-1450118084 I was trying to ask @MagicRB if there are any objections from their side to going ahead and merging, but I didn't get a response yet.  Although I guess I wasn't clear that I was directing that question at @MagicRB!
+this is still open and not good practise
