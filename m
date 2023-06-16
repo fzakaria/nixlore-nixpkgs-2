@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-manager: init at 2.1.2
-Date: Fri, 16 Jun 2023 21:23:50 +0000
-Message-ID: <238105.rc1232793382@nixpkgs.nixlore.dev>
-In-Reply-To: <238105.patch.d0a3765cd40d@nixpkgs.nixlore.dev>
-References: <238105@nixpkgs.nixlore.dev> <238105.patch.d0a3765cd40d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_xorg.libX11:_1.8.4_=E2=86=92_1.8.6?=
+Date: Fri, 16 Jun 2023 21:29:13 +0000
+Message-ID: <238116.r1484435860@nixpkgs.nixlore.dev>
+In-Reply-To: <238116@nixpkgs.nixlore.dev>
+References: <238116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238105#discussion_r1232793382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238116#pullrequestreview-1484435860
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    mkdir -p "$out/bin"
-> +    cp -R "usr/local/share" "$out/share"
-> +    chmod -R g-w "$out"
-> +
-> +    makeWrapper $out/share/gcm-core/git-credential-manager $out/bin/git-credential-manager \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs}
-> +    makeWrapper $out/share/gcm-core/git-credential-manager $out/bin/git-credential-manager-core \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs}
+Approved.
 
-Can we patchelf?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
