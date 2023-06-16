@@ -1,17 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] vscode-extensions.davidanson.vscode-markdownlint: 0.50.0 -> 0.51.0
-Date: Fri, 16 Jun 2023 05:56:59 +0000
-Message-ID: <237979.r1482767560@nixpkgs.nixlore.dev>
-In-Reply-To: <237979@nixpkgs.nixlore.dev>
-References: <237979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] terraform-providers: update 2023-06-16
+Date: Fri, 16 Jun 2023 05:57:48 +0000
+Message-ID: <238030.merged.1686895068@nixpkgs.nixlore.dev>
+In-Reply-To: <238030@nixpkgs.nixlore.dev>
+References: <238030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237979#pullrequestreview-1482767560
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238030
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+Merged into master as 13ab0007cacee0001fd05aa946e7ab77d9c88e2e.
