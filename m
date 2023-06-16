@@ -1,24 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Fri, 16 Jun 2023 08:53:25 +0000
-Message-ID: <231951.rc1231976769@nixpkgs.nixlore.dev>
-In-Reply-To: <231951.rc1228373292@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev> <231951.rc1228373292@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 15:48:29 +0000
+Message-ID: <231951.rc1232422656@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.r1483800805@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.r1483800805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1231976769
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1232422656
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -238,10 +262,46 @@ in {
->        '';
->      };
->  
-> +    secureBoot = mkOption {
-> +      default = {};
-> +      type = types.submodule ({ config, ... }: {
+> diff --git a/pkgs/tools/system/lanzaboote/stub.nix b/pkgs/tools/system/lanzaboote/stub.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-Fb5TeRTdvUlo/5Yi2d+FC8a6KoRLk2h1VE0/peMhWPs=";
+> +  };
+> +
+> +  sourceRoot = "source/rust/stub";
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo-stub.lock;
+> +  };
 
-No good reason indeed
+The lock file does not seem to contain any git dependencies and so does `Cargo-tool.lock`. Could we leave them out of tree? Not a fan of unnecessary bloating in-tree lock files.
