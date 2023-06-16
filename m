@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
-Date: Fri, 16 Jun 2023 14:16:17 +0000
-Message-ID: <224927.c1594756873@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 16:07:02 +0000
+Message-ID: <224927.c1594921980@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1594756873
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1594921980
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, I finally replaced the machine and can pick this up again. Is 11.8 still that target version?
+Yes, I think so. 11.8 is the latest 11.x version afaik. And the jump to 12.x will prob require some more work
