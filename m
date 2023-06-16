@@ -1,21 +1,26 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gnupg: add systemd configuration
-Date: Fri, 16 Jun 2023 11:27:55 +0000
-Message-ID: <231108.c1594529336@nixpkgs.nixlore.dev>
-In-Reply-To: <231108@nixpkgs.nixlore.dev>
-References: <231108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.schema-salad: 8.4.20230213094415 -> 8.4.20230606143604
+Date: Fri, 16 Jun 2023 12:07:37 +0000
+Message-ID: <231423.c1594575763@nixpkgs.nixlore.dev>
+In-Reply-To: <231423@nixpkgs.nixlore.dev>
+References: <231423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231108#issuecomment-1594529336
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231423#issuecomment-1594575763
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj Good catch, now we can leave:
+Result of `nixpkgs-review pr 231423` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/231108/commits/4bc7ddc9ca84a4e8c8fec9b07118b95de435e12f
+  8 packages built:
 
-until we upgrade gpg again, which will reduce the number of rebuilds here drastically.
-
-Updated with that change.
+- cwltool
+- cwltool.dist
+- python310Packages.cwl-upgrader
+- python310Packages.cwl-upgrader.dist
+- python310Packages.cwl-utils
+- python310Packages.cwl-utils.dist
+- python310Packages.schema-salad
+- python310Packages.schema-salad.dist
