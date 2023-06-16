@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
-Date: Fri, 16 Jun 2023 17:19:06 +0000
-Message-ID: <237427.c1595005702@nixpkgs.nixlore.dev>
-In-Reply-To: <237427@nixpkgs.nixlore.dev>
-References: <237427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopus: enable intrinsics only on supported platforms
+Date: Fri, 16 Jun 2023 17:23:28 +0000
+Message-ID: <237486.r1483997640@nixpkgs.nixlore.dev>
+In-Reply-To: <237486@nixpkgs.nixlore.dev>
+References: <237486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#issuecomment-1595005702
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237486#pullrequestreview-1483997640
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: cached failure of attribute 'nixosConfigurations.intrepid.config'
+Approved.
 
-Which nix version, and which command is that?
-That error should only ever be visible in commands that deal with large quantities of attributes, so this particular error seems like a Nix bug.
-Related:
- - https://github.com/NixOS/nix/issues/3872
+Reviewed-by: ghost <ghost@users.noreply.github.com>
