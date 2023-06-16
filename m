@@ -1,27 +1,15 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] npm-check: init at 6.0.1
-Date: Fri, 16 Jun 2023 08:43:03 +0000
-Message-ID: <237510.rc1231965555@nixpkgs.nixlore.dev>
-In-Reply-To: <237510.rc1231888389@nixpkgs.nixlore.dev>
-References: <237510@nixpkgs.nixlore.dev> <237510.rc1231888389@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2023 08:44:08 +0000
+Message-ID: <237510.c1594336515@nixpkgs.nixlore.dev>
+In-Reply-To: <237510@nixpkgs.nixlore.dev>
+References: <237510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510#discussion_r1231965555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237510#issuecomment-1594336515
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/npm-check/default.nix b/pkgs/development/tools/npm-check/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  npmDepsHash = "sha256-KRLgLWikcCWMF8/cOxThom6DHE9ar6WO/9HtosJQnLE=";
-> +
-> +  npmFlags = [ "--legacy-peer-deps" ];
-> +
-> +  dontNpmBuild = true;
-> +
-> +  meta = with lib; {
-
-Done
+Thanks for the review @natsukium , ready for another look!
