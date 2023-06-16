@@ -1,12 +1,12 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] gcc: move two comments from bash code to Nix code
-Date: Fri, 16 Jun 2023 09:34:18 +0000
-Message-ID: <238069.patch.6340043e0d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] gcc: convert bash `-z "$enableShared"` to Nix `!finalAttrs.enableShared`
+Date: Fri, 16 Jun 2023 09:34:19 +0000
+Message-ID: <238069.patch.1bdb79382e92@nixpkgs.nixlore.dev>
 In-Reply-To: <238069@nixpkgs.nixlore.dev>
 References: <238069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238069/commits/6340043e0d7c4cea93bb83d250565253301e50e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238069/commits/1bdb79382e92c0a5a67dba70af186af7e5aac5be
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index e1ac36b2b3fb..59ce51061fe4 100644
+index 59ce51061fe4..57d5d4e7671e 100644
 --- a/pkgs/development/compilers/gcc/common/builder.nix
 +++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -179,9 +179,9 @@ in {
-     configureScript=../$sourceRoot/configure
-   '';
+@@ -214,9 +214,9 @@ in {
+     moveToOutput "${targetConfigSlash}lib/lib*.dll.a" "${builtins.placeholder "lib"}"
+     moveToOutput "share/gcc-*/python" "${builtins.placeholder "lib"}"
  
-+  # Avoid store paths when embedding ./configure flags into gcc.
-+  # Mangled arguments are still useful when reporting bugs upstream.
-   postConfigure = ''
--    # Avoid store paths when embedding ./configure flags into gcc.
--    # Mangled arguments are still useful when reporting bugs upstream.
-     sed -e "/TOPLEVEL_CONFIGURE_ARGUMENTS=/ s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i Makefile
-   '';
+-    if [ -z "$enableShared" ]; then
+-        moveToOutput "${targetConfigSlash}lib/lib*.a" "${builtins.placeholder "lib"}"
+-    fi
++  '' + lib.optionalString (!finalAttrs.enableShared) ''
++    moveToOutput "${targetConfigSlash}lib/lib*.a" "${builtins.placeholder "lib"}"
++  '' + ''
  
-@@ -206,8 +206,8 @@ in {
-     ln -s lib "${builtins.placeholder "lib"}/${ifNullThen targetConfig ""}/lib32"
-   '';
- 
-+  # Move runtime libraries to lib output.
-   postInstall = ''
--    # Move runtime libraries to lib output.
-     moveToOutput "${targetConfigSlash}lib/lib*.so*" "${builtins.placeholder "lib"}"
-     moveToOutput "${targetConfigSlash}lib/lib*.la"  "${builtins.placeholder "lib"}"
-     moveToOutput "${targetConfigSlash}lib/lib*.dylib" "${builtins.placeholder "lib"}"
+     for i in "${builtins.placeholder "lib"}/${ifNullThen targetConfig ""}"/lib/*.{la,py}; do
+         substituteInPlace "$i" --replace "$out" "${builtins.placeholder "lib"}"
