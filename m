@@ -1,64 +1,41 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwnat: 2014-09-08 -> 2023-03-31
-Date: Fri, 16 Jun 2023 08:31:48 +0000
-Message-ID: <238060.patch.6d4cafca6806@nixpkgs.nixlore.dev>
-In-Reply-To: <238060@nixpkgs.nixlore.dev>
-References: <238060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 21.3.7 -> 21.4.0
+Date: Fri, 16 Jun 2023 08:47:44 +0000
+Message-ID: <238061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238060/commits/6d4cafca680687c239fadf9bfef2905a2edecd24
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238061
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pwnat/default.nix | 28 ++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/pwnat/default.nix b/pkgs/tools/networking/pwnat/default.nix
-index 780477af2fcb..ab123973c0a1 100644
---- a/pkgs/tools/networking/pwnat/default.nix
-+++ b/pkgs/tools/networking/pwnat/default.nix
-@@ -1,21 +1,33 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
- 
- stdenv.mkDerivation rec {
--  name  = "${pname}-${date}";
-   pname = "pwnat";
--  date  = "2014-09-08";
-+  # Latest release has an annoying segmentation fault bug, see:
-+  # https://github.com/samyk/pwnat/pull/25 . Merging only #25 is impossible due
-+  # to major code refactoring.
-+  version = "2023-03-31";
- 
-   src = fetchFromGitHub {
-     owner  = "samyk";
-     repo   = pname;
--    rev    = "1d07c2eb53171733831c0cd01e4e96a3204ec446";
--    sha256 = "056xhlnf1axa6k90i018xwijkwc9zc7fms35hrkzwgs40g9ybrx5";
-+    rev    = "8ec62cdae53a2d573c9f9c906133ca45bbd3360a";
-+    sha256 = "sha256-QodNw3ab8/TurKamg6AgMfQ08aalp4j6q663B+sWmRM=";
-   };
- 
-+  # See https://github.com/samyk/pwnat/issues/28
-+  preBuild = ''
-+    mkdir obj
-+  '';
-+
-   installPhase = ''
--    mkdir -p $out/bin $out/share/pwnat
--    cp pwnat $out/bin
--    cp README* COPYING* $out/share/pwnat
-+    runHook preInstall
-+
-+    install -D pwnat $out/bin/pwnat
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+Update drawio to [the latest version](https://github.com/jgraph/drawio-desktop/releases).
+This update [includes a security fix](https://huntr.dev/bounties/ce75aa04-e4d6-4e0a-9db0-ae84c46ae9e2/) (not yet public at the time I'm submitting the PR).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238061
+base-commit: ddc411a5c4dc76806eebd7c0a6b5b3ae677960fb
