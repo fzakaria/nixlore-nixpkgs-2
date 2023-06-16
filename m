@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ha-philipsjs: 3.0.1 -> 3.1.0
-Date: Fri, 16 Jun 2023 01:49:37 +0000
-Message-ID: <237997.merged.1686880177@nixpkgs.nixlore.dev>
-In-Reply-To: <237997@nixpkgs.nixlore.dev>
-References: <237997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-rust-{crate,package}: cleanups
+Date: Fri, 16 Jun 2023 01:50:35 +0000
+Message-ID: <237848.r1482607012@nixpkgs.nixlore.dev>
+In-Reply-To: <237848@nixpkgs.nixlore.dev>
+References: <237848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237997
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237848#pullrequestreview-1482607012
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd5187c6e4df06c26e6a04bb13459f64485238aa.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
