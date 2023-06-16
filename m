@@ -1,17 +1,27 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stratovirt: init at 2.2.0
-Date: Fri, 16 Jun 2023 18:08:10 +0000
-Message-ID: <238022.c1595071793@nixpkgs.nixlore.dev>
-In-Reply-To: <238022@nixpkgs.nixlore.dev>
-References: <238022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
+Date: Fri, 16 Jun 2023 18:35:27 +0000
+Message-ID: <237824.rc1232603098@nixpkgs.nixlore.dev>
+In-Reply-To: <237824.rc1232550137@nixpkgs.nixlore.dev>
+References: <237824@nixpkgs.nixlore.dev> <237824.rc1232550137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022#issuecomment-1595071793
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1232603098
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind rebasing, so you pick up #238093 and OfBorg fixes itself?
+> diff --git a/nixos/modules/services/web-apps/guacamole-server.nix b/nixos/modules/services/web-apps/guacamole-server.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    # Setup configuration files.
+> +    environment.etc."${cfg.baseDir}/guacamole.properties".source = lib.optionalString
 
-:heavy_check_mark:
+Done, thanks for the help
