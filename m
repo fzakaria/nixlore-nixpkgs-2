@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: update
-Date: Fri, 16 Jun 2023 06:52:35 +0000
-Message-ID: <237977.merged.1686898355@nixpkgs.nixlore.dev>
-In-Reply-To: <237977@nixpkgs.nixlore.dev>
-References: <237977@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages:_fixes_for_OCaml_=E2=89=A5_5.0?=
+Date: Fri, 16 Jun 2023 06:55:04 +0000
+Message-ID: <237711.c1594198076@nixpkgs.nixlore.dev>
+In-Reply-To: <237711@nixpkgs.nixlore.dev>
+References: <237711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237977
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237711#issuecomment-1594198076
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60ac106c34e00fdd2e0c81754675b206e54f1a54.
+The changes to `cohttp` might no longer be needed (recently fixed in nixpkgs).
