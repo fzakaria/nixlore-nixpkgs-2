@@ -1,74 +1,42 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tart: init at 1.5.0
-Date: Fri, 16 Jun 2023 05:16:01 +0000
-Message-ID: <238044.patch.ce5528bc1b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <238044@nixpkgs.nixlore.dev>
-References: <238044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actionlint: 1.6.24 -> 1.6.25
+Date: Fri, 16 Jun 2023 05:17:52 +0000
+Message-ID: <238045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238044/commits/ce5528bc1b1b3efb42f2f227844f266a614c012e
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238045
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/tart/default.nix | 35 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/tart/default.nix
+Diff: https://github.com/rhysd/actionlint/compare/v1.6.24...v1.6.25
 
-diff --git a/pkgs/os-specific/darwin/tart/default.nix b/pkgs/os-specific/darwin/tart/default.nix
-new file mode 100644
-index 000000000000..52418ca33818
---- /dev/null
-+++ b/pkgs/os-specific/darwin/tart/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenvNoCC
-+, fetchzip
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "tart";
-+  version = "1.5.0";
-+
-+  src = fetchzip {
-+    url = "https://github.com/cirruslabs/${pname}/releases/download/${version}/${pname}.tar.gz";
-+    sha256 = "sha256-TdpCeCTpVNoCGSJVvQ+cH+HBhS3dagofKKPj/wn3VlM=";
-+    stripRoot = false;
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications $out/bin
-+    cp -r tart.app $out/Applications
-+    ln -s ../Applications/tart.app/Contents/MacOS/tart $out/bin/tart
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "macOS VMs on Apple Silicon to use in CI and other automations";
-+    homepage = "https://github.com/cirruslabs/tart";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ dhess Enzime ];
-+    platforms = [ "aarch64-darwin" ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80f2008f8163..164b8e4e1440 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27873,6 +27873,8 @@ with pkgs;
-     withoutInitTools = true;
-   };
- 
-+  tart = callPackage ../os-specific/darwin/tart { };
-+
-   # FIXME: `tcp-wrapper' is actually not OS-specific.
-   tcp_wrappers = callPackage ../os-specific/linux/tcp-wrappers { };
- 
+Changelog: https://github.com/rhysd/actionlint/raw/v1.6.25/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238045
+base-commit: 01d3f6f7a8d84a91cc1ab821a3b21e8c0ec5b8b7
