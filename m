@@ -1,31 +1,33 @@
-From: "Daniel Carosone" <dan@geek.com.au>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] typo
-Date: Fri, 16 Jun 2023 00:48:42 +0000
-Message-ID: <238021.patch.86ecee627a82@nixpkgs.nixlore.dev>
-In-Reply-To: <238021@nixpkgs.nixlore.dev>
-References: <238021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.pg: use pkg-config instead of pg_config
+Date: Fri, 16 Jun 2023 00:55:07 +0000
+Message-ID: <237858.c1593895661@nixpkgs.nixlore.dev>
+In-Reply-To: <237858@nixpkgs.nixlore.dev>
+References: <237858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238021/commits/86ecee627a82a9893a41af45db06431c716d13ab
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237858#issuecomment-1593895661
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/zfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 237858` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index c214e277db4b..f18ab10bafd7 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -529,7 +529,7 @@ in
-             Automatic pool detection found an empty pool name, which can't be used.
-             Hint: for `fileSystems` entries with `fsType = zfs`, the `device` attribute
-             should be a zfs dataset name, like `device = "pool/data/set"`.
--            This error can be triggered by using an absolute path, such as `"/dev/disks/..."`.
-+            This error can be triggered by using an absolute path, such as `"/dev/disk/..."`.
-           '';
-         }
-       ];
+  2 packages marked as broken and skipped:
+
+- rubyPackages_2_7.pg
+- rubyPackages_2_7.sequel_pg
+
+  10 packages built:
+
+- metasploit
+- msfpc
+- pgsync
+- rubyPackages.pg (rubyPackages_3_1.pg)
+- rubyPackages.sequel_pg (rubyPackages_3_1.sequel_pg)
+- rubyPackages_3_0.pg
+- rubyPackages_3_0.sequel_pg
+- rubyPackages_3_2.pg
+- rubyPackages_3_2.sequel_pg
+- social-engineer-toolkit
