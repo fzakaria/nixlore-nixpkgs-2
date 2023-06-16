@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpl: use propagatedBuildInputs to fix import
-Date: Fri, 16 Jun 2023 13:44:57 +0000
-Message-ID: <238032.merged.1686923097@nixpkgs.nixlore.dev>
-In-Reply-To: <238032@nixpkgs.nixlore.dev>
-References: <238032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
+Date: Fri, 16 Jun 2023 13:51:54 +0000
+Message-ID: <237824.rc1232283400@nixpkgs.nixlore.dev>
+In-Reply-To: <237824.rc1231479725@nixpkgs.nixlore.dev>
+References: <237824@nixpkgs.nixlore.dev> <237824.rc1231479725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238032
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1232283400
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1d63c331da149e354313b609202231444ae5e35.
+> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +          subdirectories and symlinks. If this option is enabled, these items
+> +          are first removed. This prevents interference from remainders of an
+> +          old configuration, so it's recommended to enable this option.
+> +        '';
+> +      };
+> +
+> +      guacamoleProperties = lib.mkOption {
+> +        type = lib.types.lines;
+
+I think I implemented it correctly, please give a review when you can
