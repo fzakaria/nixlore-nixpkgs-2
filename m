@@ -1,43 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] creds: init at 0.5
-Date: Fri, 16 Jun 2023 17:21:44 +0000
-Message-ID: <238122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] creds: init at 0.5
+Date: Fri, 16 Jun 2023 17:21:45 +0000
+Message-ID: <238122.patch.9ccbe2828af0@nixpkgs.nixlore.dev>
+In-Reply-To: <238122@nixpkgs.nixlore.dev>
+References: <238122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238122/commits/9ccbe2828af07d2b0b5b4c56defe5e0b46dc56ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to search a collection of default credentials
-
-https://github.com/ihebski/DefaultCreds-cheat-sheet
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238122
-base-commit: eaebbdf59ac1c9dd72011854d8bbad18b22e4cff
+ pkgs/tools/security/creds/default.nix | 43 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/tools/security/creds/default.nix
+
+diff --git a/pkgs/tools/security/creds/default.nix b/pkgs/tools/security/creds/default.nix
+new file mode 100644
+index 000000000000..9f218f89bdd9
+--- /dev/null
++++ b/pkgs/tools/security/creds/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "creds";
++  version = "0.5";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "ihebski";
++    repo = "DefaultCreds-cheat-sheet";
++    rev = "refs/tags/creds-${version}";
++    hash = "sha256-s9ja2geFTnul7vUlGI4Am+IG3C0igICf0whnyd3SHdQ=";
++  };
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "tinydb==4.3" "tinydb" \
++      --replace "pathlib" ""
++    substituteInPlace creds \
++      --replace "pathlib.Path(__file__).parent" "pathlib.Path.home()"
++  '';
++
++  propagatedBuildInputs = with python3.pkgs; [
++    fire
++    prettytable
++    requests
++    tinydb
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool to search a collection of default credentials";
++    homepage = "https://github.com/ihebski/DefaultCreds-cheat-sheet";
++    changelog = "https://github.com/ihebski/DefaultCreds-cheat-sheet/releases/tag/creds-${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25c408635a47..9b53bb570dce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -712,6 +712,8 @@ with pkgs;
+ 
+   credential-detector = callPackage ../tools/security/credential-detector { };
+ 
++  creds = callPackage ../tools/security/creds { };
++
+   credslayer = callPackage ../tools/security/credslayer { };
+ 
+   device-tree_rpi = callPackage ../os-specific/linux/device-tree/raspberrypi.nix { };
