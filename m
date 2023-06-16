@@ -1,29 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.altair: 4.2.2 -> 5.0.1
-Date: Fri, 16 Jun 2023 02:47:42 +0000
-Message-ID: <237915.rc1231722525@nixpkgs.nixlore.dev>
-In-Reply-To: <237915.patch.a04b5cf56e0f@nixpkgs.nixlore.dev>
-References: <237915@nixpkgs.nixlore.dev> <237915.patch.a04b5cf56e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibcLocales: use more than one core to build
+Date: Fri, 16 Jun 2023 02:48:15 +0000
+Message-ID: <238027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237915#discussion_r1231722525
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238027
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-> @@ -1,62 +1,77 @@
-> [...]
->  
->    meta = with lib; {
->      description = "A declarative statistical visualization library for Python.";
-> -    homepage = "https://github.com/altair-viz/altair";
-> +    homepage = "https://altair-viz.github.io";
->      license = licenses.bsd3;
-> -    maintainers = with maintainers; [ teh ];
-> +    maintainers = with maintainers; [ teh vinetos ];
+###### Description of changes
 
-Adding the maintainer and the version bump should be separate commits.
+This commit massively reduces the build latency for glibcLocales by allowing it to build in parallel.  This requires passing `-j$NIX_BUILD_CORES` via the glibc-specific make variable `PARALLELMFLAGS`.
 
-Then please don't forget to add yourself to the maintainer list.
+This commit also fixes a preexisting bug where the glibcLocales package would ignore `preBuild` and `postBuild`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238027
+base-commit: 0d726f08b652eb225c1da0b2085704d44096ac26
