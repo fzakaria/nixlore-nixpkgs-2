@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmm: init at 0.6.0
-Date: Fri, 16 Jun 2023 15:57:28 +0000
-Message-ID: <237646.merged.1686931048@nixpkgs.nixlore.dev>
-In-Reply-To: <237646@nixpkgs.nixlore.dev>
-References: <237646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {AdoptOpenJDK, OpenJDK, JetBrainsRuntime}: updates
+Date: Fri, 16 Jun 2023 16:33:37 +0000
+Message-ID: <237667.r1483920346@nixpkgs.nixlore.dev>
+In-Reply-To: <237667@nixpkgs.nixlore.dev>
+References: <237667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237646
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237667#pullrequestreview-1483920346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce384a605a8e1a8f198acf791439efb019b8e28c.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
