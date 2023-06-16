@@ -1,38 +1,50 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.nvim-treesitter: update grammars
-Date: Fri, 16 Jun 2023 17:12:32 +0000
-Message-ID: <238119.patch.da7be531659d@nixpkgs.nixlore.dev>
-In-Reply-To: <238119@nixpkgs.nixlore.dev>
-References: <238119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 23.6.4 -> 23.6.5
+Date: Fri, 16 Jun 2023 17:14:11 +0000
+Message-ID: <238120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238119/commits/da7be531659d263e71c9b4763dde36f6643dca88
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238120
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/nvim-treesitter/generated.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-index 792c6a1bd3ff..9a35ba9bfa5c 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-@@ -1608,12 +1608,12 @@
-   };
-   scala = buildGrammar {
-     language = "scala";
--    version = "0.0.0+rev=e0d5372";
-+    version = "0.0.0+rev=a5c4c29";
-     src = fetchFromGitHub {
-       owner = "tree-sitter";
-       repo = "tree-sitter-scala";
--      rev = "e0d5372a203b7c2e95cb34e43124a3a819940bae";
--      hash = "sha256-Jwij4RUiF78dASKoioescxGoc/RXih10K7c1sAkKu8g=";
-+      rev = "a5c4c29b95aca29dea71f34bf046ad0b36499045";
-+      hash = "sha256-R7503gLEWdktp/OKBc2hCAf6YzS4RInzYU99ohLJZ+g=";
-     };
-     meta.homepage = "https://github.com/tree-sitter/tree-sitter-scala";
-   };
+## 23.6.5
+- **Markdown is now stripped** out of the heading text in the **navigation panel** to
+  improve readability (for [#2791](https://github.com/pbek/QOwnNotes/issues/2791))
+- there now is an action to **copy the absolute path of the current note** to the
+  clipboard in the *Edit / Extra* menu and the note list context menu
+- the [QOwnNotesAPI Nextcloud App](https://apps.nextcloud.com/apps/qownnotesapi) was updated
+  to version 23.6.0 to **support Nextcloud 27** (for [#44](https://github.com/pbek/qownnotesapi/issues/44))
+- added more Arabic, Portuguese, Korean translation (thank you noureddin, manuelarodsilva, venusgirl)
+
+Plus: The QOwnNotes UI tests were added 🥳
+(see https://github.com/NixOS/nixpkgs/pull/237933#issuecomment-1594606416)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238120
+base-commit: eaebbdf59ac1c9dd72011854d8bbad18b22e4cff
