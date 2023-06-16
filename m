@@ -1,38 +1,43 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.304.0 -> 2.305.0
-Date: Fri, 16 Jun 2023 20:20:39 +0000
-Message-ID: <238138.patch.03673ea20154@nixpkgs.nixlore.dev>
-In-Reply-To: <238138@nixpkgs.nixlore.dev>
-References: <238138@nixpkgs.nixlore.dev>
+Subject: feroxbuster does not work, looks for files in /usr/share
+Date: Fri, 16 Jun 2023 20:23:01 +0000
+Message-ID: <238139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238138/commits/03673ea20154ad210bf504eec61966000975d546
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238139
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 7e0fefb70b8e..6d7f12d3ef3e 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -17,13 +17,13 @@
- }:
- buildDotnetModule rec {
-   pname = "github-runner";
--  version = "2.304.0";
-+  version = "2.305.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-5amc0oVcFCPFrUcX5iITjnN9Mtpzi4wWsJe7Kdm9YxA=";
-+    hash = "sha256-sI29B4VlSc4DQW7mrBZmtWPKgO3q8B5Dt5JSVCY1nCQ=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+`feroxbuster` fails with the "Could not open /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt" error message.
+
+### Steps To Reproduce
+
+1. Run `feroxbuster -u https://www.bbc.com/`.
+2. See the error message.
+
+### Expected behavior
+
+`feroxbuster` working properly.
+
+### Notify maintainers
+
+@fabaff
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 22.11 (Raccoon), 22.11.4501.124e028a0c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238139
