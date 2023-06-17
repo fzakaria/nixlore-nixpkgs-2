@@ -1,45 +1,43 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] hdf5: 1.14.0 -> 1.14.1-2
-Date: Sat, 17 Jun 2023 13:27:41 +0000
-Message-ID: <238266.patch.936c555a83e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] build(deps): bump korthout/backport-action from 1.2.0 to 1.3.1
+Date: Sat, 17 Jun 2023 13:27:42 +0000
+Message-ID: <238266.patch.4cabdb0dbcb0@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/936c555a83e05b715e2ea02a9ad53f2bd4bcfd35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4cabdb0dbcb0f9cd3cb0a3a911ecff78cffefa06
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf5/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 1.2.0 to 1.3.1.
+- [Release notes](https://github.com/korthout/backport-action/releases)
+- [Commits](https://github.com/korthout/backport-action/compare/v1.2.0...v1.3.1)
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 66c20078afb0..1dc0eda83f67 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -26,7 +26,7 @@ assert !cppSupport || !mpiSupport;
- let inherit (lib) optional optionals; in
- 
- stdenv.mkDerivation rec {
--  version = "1.14.0";
-+  version = "1.14.1-2";
-   pname = "hdf5"
-     + lib.optionalString cppSupport "-cpp"
-     + lib.optionalString fortranSupport "-fortran"
-@@ -34,8 +34,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString threadsafe "-threadsafe";
- 
-   src = fetchurl {
--    url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${lib.versions.majorMinor version}/hdf5-${version}/src/hdf5-${version}.tar.bz2";
--    sha256 = "sha256-5OeUM0UO2uKGWkxjKBiLtFORsp10+MU47mmfCxFsK6A=";
-+    url = let
-+        majorMinor = lib.versions.majorMinor version;
-+        majorMinorPatch = with lib.versions; "${major version}.${minor version}.${patch version}";
-+      in "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
-+    sha256 = "sha256-BsoUHRo8MStdfMSCahJzcpOuExAxdIhhaJ9qLsghnb0=";
-   };
- 
-   passthru = {
+---
+updated-dependencies:
+- dependency-name: korthout/backport-action
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/backport.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 60ceb304ee8a..81fc5306fea1 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -24,7 +24,7 @@ jobs:
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+       - name: Create backport PRs
+-        uses: korthout/backport-action@v1.2.0
++        uses: korthout/backport-action@v1.3.1
+         with:
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           copy_labels_pattern: 'severity:\ssecurity'
