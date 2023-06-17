@@ -1,27 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
-Date: Sat, 17 Jun 2023 15:42:57 +0000
-Message-ID: <237862.rc1233082536@nixpkgs.nixlore.dev>
-In-Reply-To: <237862.patch.101f5e503277@nixpkgs.nixlore.dev>
-References: <237862@nixpkgs.nixlore.dev> <237862.patch.101f5e503277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfetch-rs: init at 2.7.0
+Date: Sat, 17 Jun 2023 16:23:21 +0000
+Message-ID: <237819.rc1233087666@nixpkgs.nixlore.dev>
+In-Reply-To: <237819.patch.4424f3c9a03d@nixpkgs.nixlore.dev>
+References: <237819@nixpkgs.nixlore.dev> <237819.patch.4424f3c9a03d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862#discussion_r1233082536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819#discussion_r1233087666
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
-> @@ -1,21 +1,26 @@
+> diff --git a/pkgs/tools/misc/pfetch-rs/default.nix b/pkgs/tools/misc/pfetch-rs/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    hash = "sha256-pjyS0H25wdcexpzZ2vVzGTwDPzyvA9PDgzz81yLGTOY=";
->    };
->  
-> -  cargoHash = "sha256-ZFrIlNysjlXI8n78N2Hkff6gAplipxSQXUWG8HJq8fs=";
-> +  cargoHash = "sha256-+FwXm3QN9bt//dWqzkBzsGigyl1SSY4/P29QtV75V6M=";
+> +  pname = "pfetch-rs";
+> +  version = "2.7.0";
 > +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ];
+> +  src = fetchFromGitHub {
+> +    owner = "Gobidev";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0b5300g7q9f07pcr5vy42v6wgb8sk6glai3kb5pj7f9ilq87mmr8";
 
-Shouldn't it be in `nativeBuildInputs` as well ?
+Use `hash` in place of `sha256` please.
