@@ -1,47 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 0.83.0 -> 0.83.1
-Date: Sat, 17 Jun 2023 05:21:29 +0000
-Message-ID: <238196.patch.cbd91e895658@nixpkgs.nixlore.dev>
-In-Reply-To: <238196@nixpkgs.nixlore.dev>
-References: <238196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-utils: 3.5.2 -> 3.6.0
+Date: Sat, 17 Jun 2023 05:25:03 +0000
+Message-ID: <238180.c1595629035@nixpkgs.nixlore.dev>
+In-Reply-To: <238180@nixpkgs.nixlore.dev>
+References: <238180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238196/commits/cbd91e8956585f62900bc3bebaed4458bb8c7b4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238180#issuecomment-1595629035
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/syft/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 238180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-index f9de69127446..5efc654337ff 100644
---- a/pkgs/tools/admin/syft/default.nix
-+++ b/pkgs/tools/admin/syft/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "0.83.0";
-+  version = "0.83.1";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-H0DBz6HsEML4JXY601pssNtq1q3Z0t00JpVAo1izijM=";
-+    hash = "sha256-GZLkz2aadUiSD+v69vLq5BDgn0MSnHVkeGeAFLNDWgM=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   };
-   # hash mismatch with darwin
-   proxyVendor = true;
--  vendorHash = "sha256-7nTbXq6HgD1oBxyQbuAxbiLP8IuXsDQLIoJ1l55ACwA=";
-+  vendorHash = "sha256-hv+0qLzGd31CTDGd3STszSUO2BOMRfppyewbJKzGDTg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  43 packages built:
+
+- cura
+- portmod
+- portmod.dist
+- python310Packages.angr
+- python310Packages.angr.dist
+- python310Packages.angrcli
+- python310Packages.angrcli.dist
+- python310Packages.angrop
+- python310Packages.angrop.dist
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python310Packages.baselines
+- python310Packages.baselines.dist
+- python310Packages.gradient
+- python310Packages.gradient.dist
+- python310Packages.numpy-stl
+- python310Packages.numpy-stl.dist
+- python310Packages.progressbar2
+- python310Packages.progressbar2.dist
+- python310Packages.python-utils
+- python310Packages.python-utils.dist
+- python310Packages.xnatpy
+- python310Packages.xnatpy.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.numpy-stl
+- python311Packages.numpy-stl.dist
+- python311Packages.progressbar2
+- python311Packages.progressbar2.dist
+- python311Packages.python-utils
+- python311Packages.python-utils.dist
+- python311Packages.xnatpy
+- python311Packages.xnatpy.dist
+- twitch-chat-downloader
+- twitch-chat-downloader.dist
