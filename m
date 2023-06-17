@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python310Packages.nunavut: 2.1.0 -> 2.1.1
-Date: Sat, 17 Jun 2023 13:28:20 +0000
-Message-ID: <238266.patch.89d3dd73039c@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python310Packages.dataclasses-json: 0.5.7 -> 0.5.9
+Date: Sat, 17 Jun 2023 13:28:21 +0000
+Message-ID: <238266.patch.61f346b883b3@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/89d3dd73039cae8583c1a3288d17a01531aa79a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/61f346b883b35ebf336623cbcde47844040359a3
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nunavut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/dataclasses-json/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-index d3e05097fb02..d2b341f5e3bc 100644
---- a/pkgs/development/python-modules/nunavut/default.nix
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/dataclasses-json/default.nix b/pkgs/development/python-modules/dataclasses-json/default.nix
+index 12dfea0650a8..fea33d9d9ba0 100644
+--- a/pkgs/development/python-modules/dataclasses-json/default.nix
++++ b/pkgs/development/python-modules/dataclasses-json/default.nix
+@@ -10,13 +10,13 @@
  
-  buildPythonPackage rec {
-   pname = "nunavut";
--  version = "2.1.0";
-+  version = "2.1.1";
-   format = "setuptools";
+ buildPythonPackage rec {
+   pname = "dataclasses-json";
+-  version = "0.5.7";
++  version = "0.5.9";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-L4FbPhhhmgjkL1c3qnSJDK+4NBO2DUqeW6WGt9MBTbg=";
-+    hash = "sha256-ENP1uhzQwFEk990b1RX2wNVpInaSSH80KNihX6XpQtU=";
+   src = fetchFromGitHub {
+     owner = "lidatong";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1xv9br6mm5pcwfy10ykbc1c0n83fqyj1pa81z272kqww7wpkkp6j";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-2/J+d7SQvUs7nXw1n+qwy0DQCplK28eUrbP7+yQPB7g=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
