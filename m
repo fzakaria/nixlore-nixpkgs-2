@@ -1,42 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] buildkite-agent: 3.47.0 -> 3.48.0
-Date: Sat, 17 Jun 2023 13:29:04 +0000
-Message-ID: <238266.patch.2f83b9406db1@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] nixos/tests/nextcloud: fix more issues related to redis tests
+Date: Sat, 17 Jun 2023 13:29:05 +0000
+Message-ID: <238266.patch.4a6067b5e8d0@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/2f83b9406db16ec1095294f3fe9335e9a9c9954f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4a6067b5e8d0cb4a35dc90a74abdfc8df2ec15be
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Ensure that the redis cache is actually used in the "trivial" case
+  (`with-postgresql-and-redis`)
+* Test against all Nextcloud versions we've packaged
+* Actually set a secret to make sure that the provided secret is
+  properly read by Nextcloud.
+* Add myself as maintainer to the secret-test to make sure that I don't
+  miss any more changes like this that could break the functionality of
+  that feature.
 ---
- .../continuous-integration/buildkite-agent/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../with-declarative-redis-and-secrets.nix        | 15 ++++++++++-----
+ .../tests/nextcloud/with-postgresql-and-redis.nix |  3 +++
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-index 20fb023d15db..6074ab77255d 100644
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -3,16 +3,16 @@
-   nixosTests }:
- buildGoModule rec {
-   pname = "buildkite-agent";
--  version = "3.47.0";
-+  version = "3.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    sha256 = "sha256-Hj1KaRgH4LOacLwHKoJfIKJ5ueNEgqWVEZrIvMl+bf4=";
-+    sha256 = "sha256-Bg5g/0J3A1Snh1KV+dMFAvFXFo1oOljUhDQ4nomAzKM=";
+diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+index 80151947800c..915fa58ab145 100644
+--- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
++++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+@@ -1,4 +1,5 @@
+-import ../make-test-python.nix ({ pkgs, ...}: let
++args@{ nextcloudVersion ? 27, ... }:
++(import ../make-test-python.nix ({ pkgs, ...}: let
+   username = "custom_admin_username";
+   # This will be used both for redis and postgresql
+   pass = "hunter2";
+@@ -9,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...}: let
+ in {
+   name = "nextcloud-with-declarative-redis";
+   meta = with pkgs.lib.maintainers; {
+-    maintainers = [ eqyiel ];
++    maintainers = [ eqyiel ma27 ];
    };
  
--  vendorHash = "sha256-2yVykKfjNAlo4jUpcsUnpVaQoBLZF7xbzYQxOZqNiTQ=";
-+  vendorHash = "sha256-bPfEl6wzYSDcAaVcKyKRfTbDV15xo5Au2xKrJfccweo=";
+   nodes = {
+@@ -22,6 +23,7 @@ in {
+       services.nextcloud = {
+         enable = true;
+         hostName = "nextcloud";
++        package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
+         caching = {
+           apcu = false;
+           redis = true;
+@@ -47,8 +49,11 @@ in {
+         configureRedis = true;
+       };
  
-   postPatch = ''
-     substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
+-      services.redis.servers."nextcloud".enable = true;
+-      services.redis.servers."nextcloud".port = 6379;
++      services.redis.servers."nextcloud" = {
++        enable = true;
++        port = 6379;
++        requirePass = "secret";
++      };
+ 
+       systemd.services.nextcloud-setup= {
+         requires = ["postgresql.service"];
+@@ -114,4 +119,4 @@ in {
+     # redis cache should not be empty
+     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
+   '';
+-})
++})) args
+diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+index 1cbb13104287..a91208e6cdc4 100644
+--- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
++++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+@@ -89,5 +89,8 @@ in {
+         "${withRcloneEnv} ${diffSharedFile}"
+     )
+     nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${adminuser}\"")
++
++    # redis cache should not be empty
++    nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
+   '';
+ })) args
