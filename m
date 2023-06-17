@@ -1,80 +1,39 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python310Packages.summarytools: init at 0.2.3
-Date: Sat, 17 Jun 2023 13:28:54 +0000
-Message-ID: <238266.patch.4eb0f87407c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] prometheus-postgres-exporter: 0.12.0 -> 0.12.1
+Date: Sat, 17 Jun 2023 13:28:55 +0000
+Message-ID: <238266.patch.1aea39843e76@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4eb0f87407c2d8ba7b9b0ad73815876b5eadbd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/1aea39843e76f9924a505c1be6a550bd2dd3bff8
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ChangeLog: https://github.com/prometheus-community/postgres_exporter/releases/tag/v0.12.1
 ---
- .../python-modules/summarytools/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/summarytools/default.nix
+ pkgs/servers/monitoring/prometheus/postgres-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
-new file mode 100644
-index 000000000000..a46cf5080c7c
---- /dev/null
-+++ b/pkgs/development/python-modules/summarytools/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, ipython
-+, matplotlib
-+, numpy
-+, pandas
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "summarytools";
-+  version = "0.2.3";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  # no version tags in GitHub repo
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-wsDf9IXCMQe0cVfQQuRVwMhxkhhUxbPu06yWZPLvgw4=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    ipython
-+    matplotlib
-+    numpy
-+    pandas
-+  ];
-+
-+  nativeCheckImports = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "summarytools" ];
-+
-+  meta = with lib; {
-+    description = "Python port of the R summarytools package for summarizing dataframes";
-+    homepage = "https://github.com/6chaoran/jupyter-summarytools";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58e559d297e1..9a088e1c6346 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11841,6 +11841,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+index 528bd65e9161..4663fdf4c6c8 100644
+--- a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
+@@ -2,13 +2,13 @@
  
-   sumtypes = callPackage ../development/python-modules/sumtypes { };
+ buildGoModule rec {
+   pname = "postgres_exporter";
+-  version = "0.12.0";
++  version = "0.12.1";
  
-+  summarytools = callPackage ../development/python-modules/summarytools { };
-+
-   sunpy = callPackage ../development/python-modules/sunpy { };
+   src = fetchFromGitHub {
+     owner = "prometheus-community";
+     repo = "postgres_exporter";
+     rev = "v${version}";
+-    sha256 = "sha256-eY9/a+uFJJ8lT+0ZGa+ExjKf0V6JOqI3l1sZbfQEXOc=";
++    sha256 = "sha256-/IIMtLjOKmkqsNVgqrMo8D8r/NDmg4NRWCEMJTNgLbk=";
+   };
  
-   sunwatcher = callPackage ../development/python-modules/sunwatcher { };
+   vendorSha256 = "sha256-sMWprCRUvF6voLM3GjTq9tId1GoCPac/RE6hXL+LBEE=";
