@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pico-sdk: 1.5.0 -> 1.5.1
-Date: Sat, 17 Jun 2023 13:28:07 +0000
-Message-ID: <238266.patch.4192aa3e45ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] tun2socks: 2.5.0 -> 2.5.1
+Date: Sat, 17 Jun 2023 13:28:08 +0000
+Message-ID: <238266.patch.f56ece35aca1@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4192aa3e45ec2d11f18c6a28b2740ea8222fe940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/f56ece35aca1808f2d01117cb0ed0e661a923157
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pico-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/tun2socks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/pico-sdk/default.nix b/pkgs/development/libraries/pico-sdk/default.nix
-index 8b5f33599cd2..e04b79c16ddb 100644
---- a/pkgs/development/libraries/pico-sdk/default.nix
-+++ b/pkgs/development/libraries/pico-sdk/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/networking/tun2socks/default.nix b/pkgs/tools/networking/tun2socks/default.nix
+index 2dfbba299dee..a1336a257fcb 100644
+--- a/pkgs/tools/networking/tun2socks/default.nix
++++ b/pkgs/tools/networking/tun2socks/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "pico-sdk";
--  version = "1.5.0";
-+  version = "1.5.1";
+ buildGoModule rec {
+   pname = "tun2socks";
+-  version = "2.5.0";
++  version = "2.5.1";
  
    src = fetchFromGitHub {
-     owner = "raspberrypi";
+     owner = "xjasonlyu";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-p69go8KXQR21szPb+R1xuonyFj+ZJDunNeoU7M3zIsE=";
-+    sha256 = "sha256-JNcxd86XNNiPkvipVFR3X255boMmq+YcuJXUP4JwInU=";
+     rev = "v${version}";
+-    sha256 = "sha256-uu0FBhckZ06eXEEuKwN3MopGMDbMjjcABYa/lgM48n4=";
++    sha256 = "sha256-qRjVZF15CjFohv9PQO0bLAjS8ip//S7yncXOn9oS2XM=";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  vendorHash = "sha256-QIXgRoxmJaeYGx77EB53zIb94InlQbUSOXE+cUdBttI=";
++  vendorHash = "sha256-zeiOcn33PnyoseYb0wynkn7MfGp3rHEYBStY98C6aR8=";
+ 
+   ldflags = [
+     "-w" "-s" "-buildid="
