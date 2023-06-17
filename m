@@ -1,52 +1,23 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsonpath: 0.4.0 -> 0.5.0
-Date: Sat, 17 Jun 2023 17:04:32 +0000
-Message-ID: <238302.patch.e331a4f8fc56@nixpkgs.nixlore.dev>
-In-Reply-To: <238302@nixpkgs.nixlore.dev>
-References: <238302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntopng: fix missing static assets
+Date: Sat, 17 Jun 2023 17:04:38 +0000
+Message-ID: <238162.c1595808085@nixpkgs.nixlore.dev>
+In-Reply-To: <238162@nixpkgs.nixlore.dev>
+References: <238162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238302/commits/e331a4f8fc56ecb52c1ab983094a950e0e97c73a
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238162#issuecomment-1595808085
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v0ldek/rsonpath/compare/v0.4.0...v0.5.0
+> I've updated the commit message to match the PR
 
-Changelog: https://github.com/v0ldek/rsonpath/blob/v0.5.0/CHANGELOG.md
----
- pkgs/development/tools/misc/rsonpath/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Thanks!
 
-diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-index 3601356f172a..4eca879eebd3 100644
---- a/pkgs/development/tools/misc/rsonpath/default.nix
-+++ b/pkgs/development/tools/misc/rsonpath/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsonpath";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "v0ldek";
-     repo = "rsonpath";
-     rev = "v${version}";
--    hash = "sha256-F52IUTfQ2h5z0+WeLNCCmX8vre58ayncW4/lxIwo/T8=";
-+    hash = "sha256-J/KdnPvGZb1Y1IgcjtU2ZxzurjoUjo3oKVnxGeNwHHc=";
-   };
- 
--  cargoHash = "sha256-WY6wXnPh0rgjSkNMWOeOCl//kHlDk0z6Gvnjax33nvE=";
-+  cargoHash = "sha256-npnTXnRz2ktTc5c7p8vINdFwGJcbsRQ21D6lmtddl7Y=";
- 
-   buildNoDefaultFeatures = true;
-   buildFeatures = [
-@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "rq";
-   };
- }
+> > Looks like the patch is missing some bits?
+> 
+> Unsure what the missing bits are unless this was referring to the commit message also. Fetching sub-modules and then updating the source hash to match was really the only change needed.
+
+Ok, thanks for clearing that up. (Note to self: it's a bad idea to look at PRs on phone.)
