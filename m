@@ -1,86 +1,38 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: jenkins-job-builder
-Date: Sat, 17 Jun 2023 10:15:41 +0000
-Message-ID: <238226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230614 -> 0.10.0.20230617
+Date: Sat, 17 Jun 2023 10:15:52 +0000
+Message-ID: <238227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238226
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238227
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. `nix-build -A jenkins-job-builder`
+###### Things done
 
-### Build log
-
-```
-[...]
-tests.test_plugins.PluginsTestScenarios.test_plugin_version_object_comparison(base_url2,s13)
---------------------------------------------------------------------------------------------
-
-Captured traceback:
-~~~~~~~~~~~~~~~~~~~
-    Traceback (most recent call last):
-
-      File "/build/python-jenkins-1.7.0/tests/test_plugins.py", line 311, in test_plugin_version_object_comparison
-    plugin_info = j.get_plugins()[plugin_name]
-
-      File "/build/python-jenkins-1.7.0/jenkins/__init__.py", line 939, in get_plugins
-    plugins_data[keys] = plugins.Plugin(**plugin_data)
-
-      File "/build/python-jenkins-1.7.0/jenkins/plugins.py", line 59, in __init__
-    self['version'] = version
-
-      File "/build/python-jenkins-1.7.0/jenkins/plugins.py", line 66, in __setitem__
-    value = PluginVersion(value)
-
-      File "/build/python-jenkins-1.7.0/jenkins/plugins.py", line 79, in __init__
-    self.parsed_version = pkg_resources.parse_version(
-
-      File "/nix/store/basb8wsyinlwbcawx0v9lklvv06qpph6-python3.10-setuptools-67.4.0/lib/python3.10/site-packages/pkg_resources/_vendor/packaging/version.py", line 197, in __init__
-    raise InvalidVersion(f"Invalid version: '{version}'")
-
-    pkg_resources.extern.packaging.version.InvalidVersion: Invalid version: '1.0a.preview'
-[...]
-======                                                                                                                 
-Totals                                                                                                                 
-======                                                                                                                 
-Ran: 600 tests in 4.0974 sec.                                                                                          
- - Passed: 592                                                                                                         
- - Skipped: 0                                                                                                          
- - Expected Fail: 0                                                                                                    
- - Unexpected Success: 0                                                                                               
- - Failed: 8                                                                                                           
-[...]
-error: builder for '/nix/store/6p6xqf08cd3fj5lnz2yhlhhp74q10j6f-python3.10-python-jenkins-1.7.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > ==============
-       > Worker Balance
-       > ==============
-       >  - Worker 0 (94 tests) => 0:00:04.199205
-       >  - Worker 1 (139 tests) => 0:00:04.257260
-       >  - Worker 2 (91 tests) => 0:00:00.617901
-       >  - Worker 3 (92 tests) => 0:00:04.147683
-       >  - Worker 4 (92 tests) => 0:00:04.156221
-       >  - Worker 5 (92 tests) => 0:00:04.181178
-       For full logs, run 'nix log /nix/store/6p6xqf08cd3fj5lnz2yhlhhp74q10j6f-python3.10-python-jenkins-1.7.0.drv'.
-error: 1 dependencies of derivation '/nix/store/17m131aya6dd610k58fa056nakfidnzm-python3.10-jenkins-job-builder-4.3.0.drv' failed to build
-```
-
-### Additional context
-
-It's 8 tests blocking it from completing the build. It's a regression since release-22.11 -- now it's broken in both master and release-23.05 branches.
-
-I think it's caused by 451c63214766d3bb8d078620cff4dc74463c5bc8 ("python310Packages.setuptools: 65.0.3 -> 67.4.0") and upstream did https://opendev.org/jjb/jenkins-job-builder/commit/571df29fd752cf80570f9648e1502d4571f9aaa6 to fix it (downgrading setuptools).
-
-### Notify maintainers
-
-There are no maintainers listed for jenkins-job-builder, but since it's technically python-jenkins that fails to build: CC @gador.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238226
+GitHub: https://github.com/NixOS/nixpkgs/pull/238227
+base-commit: 02d94f6a4da1b3299a6e26b969818f963cd40f81
