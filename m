@@ -1,40 +1,290 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rustus: module init
-Date: Sat, 17 Jun 2023 16:42:49 +0000
-Message-ID: <238296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rustus: inital module
+Date: Sat, 17 Jun 2023 16:42:50 +0000
+Message-ID: <238296.patch.1fcd25bdbccc@nixpkgs.nixlore.dev>
+In-Reply-To: <238296@nixpkgs.nixlore.dev>
+References: <238296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238296/commits/1fcd25bdbccc07aa56aa2e1260b5931fa442ccab
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-add a nixos module for rustus. After several weeks of usage, it seems stable.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238296
-base-commit: 34038fa36a74ad98f1531e4136d6d9981e6fe6b0
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-servers/rustus.nix | 252 ++++++++++++++++++
+ 2 files changed, 253 insertions(+)
+ create mode 100644 nixos/modules/services/web-servers/rustus.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7eb8b9b71e91..b4eabbaf17f6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1275,6 +1275,7 @@
+   ./services/web-servers/nginx/gitweb.nix
+   ./services/web-servers/phpfpm/default.nix
+   ./services/web-servers/pomerium.nix
++  ./services/web-servers/rustus.nix
+   ./services/web-servers/stargazer.nix
+   ./services/web-servers/tomcat.nix
+   ./services/web-servers/traefik.nix
+diff --git a/nixos/modules/services/web-servers/rustus.nix b/nixos/modules/services/web-servers/rustus.nix
+new file mode 100644
+index 000000000000..95c9a6455579
+--- /dev/null
++++ b/nixos/modules/services/web-servers/rustus.nix
+@@ -0,0 +1,252 @@
++{ lib, pkgs, config, ... }:
++with lib;
++let
++  cfg = config.services.rustus;
++in
++{
++  meta.maintainers = with maintainers; [ happysalada ];
++
++  options.services.rustus = {
++
++    enable = mkEnableOption (lib.mdDoc "TUS protocol implementation in Rust.");
++
++    host = mkOption {
++      type = types.str;
++      description = lib.mdDoc ''
++        The host that rustus will connect to.
++      '';
++      default = "127.0.0.1";
++      example = "127.0.0.1";
++    };
++
++    port = mkOption {
++      type = types.port;
++      description = lib.mdDoc ''
++        The port that rustus will connect to.
++      '';
++      default = 1081;
++      example = 1081;
++    };
++
++    log_level = mkOption {
++      type = types.enum [ "DEBUG" "INFO" "ERROR" ];
++      description = lib.mdDoc ''
++        Desired log level
++      '';
++      default = "INFO";
++      example = "ERROR";
++    };
++
++    max_body_size = mkOption {
++      type = types.str;
++      description = lib.mdDoc ''
++        Maximum body size in bytes
++      '';
++      default = "10000000"; # 10 mb
++      example = "100000000";
++    };
++
++    url = mkOption {
++      type = types.str;
++      description = lib.mdDoc ''
++        url path for uploads
++      '';
++      default = "/files";
++    };
++
++    disable_health_access_logs = mkOption {
++      type = types.bool;
++      description = lib.mdDoc ''
++        disable access log for /health endpoint
++      '';
++      default = false;
++    };
++
++    cors = mkOption {
++      type = types.listOf types.str;
++      description = lib.mdDoc ''
++        list of origins allowed to upload
++      '';
++      default = ["*"];
++      example = ["*.staging.domain" "*.prod.domain"];
++    };
++
++    tus_extensions = mkOption {
++      type = types.listOf (types.enum [
++        "getting"
++        "creation"
++        "termination"
++        "creation-with-upload"
++        "creation-defer-length"
++        "concatenation"
++        "checksum"
++      ]);
++      description = lib.mdDoc ''
++        Since TUS protocol offers extensibility you can turn off some protocol extensions.
++      '';
++      default = [
++        "getting"
++        "creation"
++        "termination"
++        "creation-with-upload"
++        "creation-defer-length"
++        "concatenation"
++        "checksum"
++      ];
++    };
++
++    remove_parts = mkOption {
++      type = types.bool;
++      description = lib.mdDoc ''
++        remove parts files after successful concatenation
++      '';
++      default = true;
++      example = false;
++    };
++
++    storage = lib.mkOption {
++      description = lib.mdDoc ''
++        Storages are used to actually store your files. You can configure where you want to store files.
++      '';
++      default = {};
++      example = lib.literalExpression ''
++        {
++          type = "hybrid-s3"
++          s3_access_key_file = konfig.age.secrets.R2_ACCESS_KEY.path;
++          s3_secret_key_file = konfig.age.secrets.R2_SECRET_KEY.path;
++          s3_bucket = "my_bucket";
++          s3_url = "https://s3.example.com";
++        }
++      '';
++      type = lib.types.submodule {
++        options = {
++          type = lib.mkOption {
++            type = lib.types.enum ["file-storage" "hybrid-s3"];
++            description = lib.mdDoc "Type of storage to use";
++          };
++          s3_access_key_file = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "File path that contains the S3 access key.";
++          };
++          s3_secret_key_file = lib.mkOption {
++            type = lib.types.path;
++            description = lib.mdDoc "File path that contains the S3 secret key.";
++          };
++          s3_region = lib.mkOption {
++            type = lib.types.str;
++            default = "us-east-1";
++            description = lib.mdDoc "S3 region name.";
++          };
++          s3_bucket = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "S3 bucket.";
++          };
++          s3_url = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "S3 url.";
++          };
++
++          force_sync = lib.mkOption {
++            type = lib.types.bool;
++            description = lib.mdDoc "calls fsync system call after every write to disk in local storage";
++            default = true;
++          };
++          data_dir = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "path to the local directory where all files are stored";
++            default = "/var/lib/rustus";
++          };
++          dir_structure = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "pattern of a directory structure locally and on s3";
++            default = "{year}/{month}/{day}";
++          };
++        };
++      };
++    };
++
++    info_storage = lib.mkOption {
++      description = lib.mdDoc ''
++        Info storages are used to store information about file uploads. These storages must be persistent, because every time chunk is uploaded rustus updates information about upload. And when someone wants to download file, information about it requested from storage to get actual path of an upload.
++      '';
++      default = {};
++      type = lib.types.submodule {
++        options = {
++          type = lib.mkOption {
++            type = lib.types.enum ["file-info-storage"];
++            description = lib.mdDoc "Type of info storage to use";
++            default = "file-info-storage";
++          };
++          dir = lib.mkOption {
++            type = lib.types.str;
++            description = lib.mdDoc "directory to store info about uploads";
++            default = "/var/lib/rustus";
++          };
++        };
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++
++    systemd.services.rustus =
++      let
++        isHybridS3 = cfg.storage.type == "hybrid-s3";
++      in
++    {
++      description = "Rustus server";
++      documentation = [ "https://s3rius.github.io/rustus/" ];
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      environment = {
++        RUSTUS_SERVER_HOST = cfg.host;
++        RUSTUS_SERVER_PORT = toString cfg.port;
++        RUSTUS_LOG_LEVEL = cfg.log_level;
++        RUSTUS_MAX_BODY_SIZE = cfg.max_body_size;
++        RUSTUS_URL = cfg.url;
++        RUSTUS_DISABLE_HEALTH_ACCESS_LOG = lib.mkIf cfg.disable_health_access_logs "true";
++        RUSTUS_CORS = lib.concatStringsSep "," cfg.cors;
++        RUSTUS_TUS_EXTENSIONS = lib.concatStringsSep "," cfg.tus_extensions;
++        RUSTUS_REMOVE_PARTS= if cfg.remove_parts then "true" else "false";
++        RUSTUS_STORAGE = cfg.storage.type;
++        RUSTUS_DATA_DIR = cfg.storage.data_dir;
++        RUSTUS_DIR_STRUCTURE = cfg.storage.dir_structure;
++        RUSTUS_FORCE_FSYNC = if cfg.storage.force_sync then "true" else "false";
++        RUSTUS_S3_URL = mkIf isHybridS3 cfg.storage.s3_url;
++        RUSTUS_S3_BUCKET = mkIf isHybridS3 cfg.storage.s3_bucket;
++        RUSTUS_S3_REGION = mkIf isHybridS3 cfg.storage.s3_region;
++        RUSTUS_S3_ACCESS_KEY_PATH = mkIf isHybridS3 "%d/S3_ACCESS_KEY_PATH";
++        RUSTUS_S3_SECRET_KEY_PATH = mkIf isHybridS3 "%d/S3_SECRET_KEY_PATH";
++        RUSTUS_INFO_STORAGE = cfg.info_storage.type;
++        RUSTUS_INFO_DIR = cfg.info_storage.dir;
++      };
++
++      serviceConfig = {
++        ExecStart = "${pkgs.rustus}/bin/rustus";
++        StateDirectory = "rustus";
++        DynamicUser = true;
++        LoadCredential = lib.optionals isHybridS3 [
++          "S3_ACCESS_KEY_PATH:${cfg.storage.s3_access_key_file}"
++          "S3_SECRET_KEY_PATH:${cfg.storage.s3_secret_key_file}"
++        ];
++        # hardening
++        RestrictRealtime=true;
++        RestrictNamespaces=true;
++        LockPersonality=true;
++        ProtectKernelModules=true;
++        ProtectKernelTunables=true;
++        ProtectKernelLogs=true;
++        ProtectControlGroups=true;
++        ProtectHostUserNamespaces=true;
++        ProtectClock=true;
++        RestrictSUIDSGID=true;
++        SystemCallArchitectures="native";
++        CapabilityBoundingSet="";
++        ProtectProc = "invisible";
++        # TODO consider SystemCallFilter LimitAS ProcSubset
++      };
++    };
++  };
++}
