@@ -1,31 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-s3: 1.26.127 -> 1.26.155
-Date: Sat, 17 Jun 2023 11:20:31 +0000
-Message-ID: <238230.c1595712408@nixpkgs.nixlore.dev>
-In-Reply-To: <238230@nixpkgs.nixlore.dev>
-References: <238230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysigma-backend-insightidr: 0.1.9 -> 0.2.1
+Date: Sat, 17 Jun 2023 11:20:57 +0000
+Message-ID: <238237.c1595712487@nixpkgs.nixlore.dev>
+In-Reply-To: <238237@nixpkgs.nixlore.dev>
+References: <238237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238230#issuecomment-1595712408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238237#issuecomment-1595712487
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 238237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  6 packages built:
 
-- toil
-- toil.dist
-
-  8 packages built:
-
-- python310Packages.dependency-injector
-- python310Packages.dependency-injector.dist
-- python310Packages.mypy-boto3-s3
-- python310Packages.mypy-boto3-s3.dist
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-insightidr.dist
+- python311Packages.pysigma-backend-insightidr
+- python311Packages.pysigma-backend-insightidr.dist
+- sigma-cli
+- sigma-cli.dist
