@@ -1,50 +1,54 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsm-client: 8.1.17.2 -> 8.1.19.0
-Date: Sat, 17 Jun 2023 09:16:17 +0000
-Message-ID: <238217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsm-client: 8.1.17.2 -> 8.1.19.0
+Date: Sat, 17 Jun 2023 09:16:18 +0000
+Message-ID: <238217.patch.5ff5b2ae4cea@nixpkgs.nixlore.dev>
+In-Reply-To: <238217@nixpkgs.nixlore.dev>
+References: <238217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238217/commits/5ff5b2ae4cea8fa54fe14ad38e3bad1c7a226d63
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+"Update History" (release notes):
+https://www.ibm.com/support/pages/node/6998343
 
-Update to newest release, published yesterday.
-Given by the ["Update History"](https://www.ibm.com/support/pages/node/6998343), this is merely a bugfix release, without security implications.  So a backport is not needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Both tests derivations (cli and gui) build/pass. Also successfully tested with a real tsm-server (uploaded some files for backup without errors/problems).
-
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tsm-client
-- tsm-client-withGui
-
+With this release, IBM renamed the product from
+"IBM Spectrum Protect" to "IBM Storage Protect":
+https://www.ibm.com/support/pages/node/6964770
+However, URLs apparently haven't been changed (yet).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238217
-base-commit: 7096fc814bc533148bbf4e6df970c7470850d8de
+ pkgs/tools/backup/tsm-client/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+index 80097ade0902..66829d3ab048 100644
+--- a/pkgs/tools/backup/tsm-client/default.nix
++++ b/pkgs/tools/backup/tsm-client/default.nix
+@@ -72,9 +72,9 @@ let
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+     maintainers = [ lib.maintainers.yarny ];
+-    description = "IBM Spectrum Protect (Tivoli Storage Manager) CLI and API";
++    description = "IBM Storage Protect (Tivoli Storage Manager) CLI and API";
+     longDescription = ''
+-      IBM Spectrum Protect (Tivoli Storage Manager) provides
++      IBM Storage Protect (Tivoli Storage Manager) provides
+       a single point of control for backup and recovery.
+       This package contains the client software, that is,
+       a command line client and linkable libraries.
+@@ -104,10 +104,10 @@ let
+ 
+   unwrapped = stdenv.mkDerivation rec {
+     name = "tsm-client-${version}-unwrapped";
+-    version = "8.1.17.2";
++    version = "8.1.19.0";
+     src = fetchurl {
+       url = mkSrcUrl version;
+-      hash = "sha512-DZCXb3fZO2VYJJJUdjGt9TSdrYNhf8w7QMgEERzX8xb74jjA+UPNI2dbNCeja/vrgRYLYipWZPyjTQJmkxlM/g==";
++      hash = "sha512-HF4w8R6R+7gfIFsYlO3R6mkDxMo4TvL/KeK7IuuspGLiajGnBU2B7yg9/oUiT11YUBHjklaINyceQWWJoFSQJw==";
+     };
+     inherit meta passthru;
+ 
