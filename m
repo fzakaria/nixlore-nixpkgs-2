@@ -1,17 +1,30 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.78.2.23132 -> 1.79.2.23166
-Date: Sat, 17 Jun 2023 03:26:28 +0000
-Message-ID: <238103.c1595599859@nixpkgs.nixlore.dev>
-In-Reply-To: <238103@nixpkgs.nixlore.dev>
-References: <238103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-utils: 3.5.2 -> 3.6.0
+Date: Sat, 17 Jun 2023 03:27:03 +0000
+Message-ID: <238180.rc1232945722@nixpkgs.nixlore.dev>
+In-Reply-To: <238180.patch.5850ef20c32e@nixpkgs.nixlore.dev>
+References: <238180@nixpkgs.nixlore.dev> <238180.patch.5850ef20c32e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238103#issuecomment-1595599859
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238180#discussion_r1232945722
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a look at https://github.com/NixOS/nixpkgs/commit/60d31a2a463af919bffb603bf7f4058753e22c05 and I imagine that should not affect how we update vscodium.
+> diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
+> @@ -7,20 +7,22 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "python-utils";
+> -  version = "3.5.2";
+> -  format = "setuptools";
+> +  version = "3.6.0";
+> +  format = "pyproject";
 
-The aarch64 wayland test is not regression.
+```suggestion
+  format = "setuptools";
+```
+The upstream `pyproject.toml` does not define `[build-system]`, so the format is still `setuptools`.
