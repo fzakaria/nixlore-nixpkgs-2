@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fermyon-spin: 1.2.1 -> 2.0.1
-Date: Sat, 17 Jun 2023 11:37:54 +0000
-Message-ID: <238245.patch.d114f9116018@nixpkgs.nixlore.dev>
-In-Reply-To: <238245@nixpkgs.nixlore.dev>
-References: <238245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dacite: 1.8.0 -> 1.8.1
+Date: Sat, 17 Jun 2023 11:40:17 +0000
+Message-ID: <238244.c1595719865@nixpkgs.nixlore.dev>
+In-Reply-To: <238244@nixpkgs.nixlore.dev>
+References: <238244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238245/commits/d114f9116018f8b7f6896b881e4543216b947b72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238244#issuecomment-1595719865
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fermyon-spin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 238244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/fermyon-spin/default.nix b/pkgs/development/tools/fermyon-spin/default.nix
-index a0ba21d60674..30b8fea91b4e 100644
---- a/pkgs/development/tools/fermyon-spin/default.nix
-+++ b/pkgs/development/tools/fermyon-spin/default.nix
-@@ -17,7 +17,7 @@ let
-   }.${system} or (throw "Unsupported system: ${system}");
- 
-   packageHash = {
--    x86_64-linux = "sha256-Fp1h1X5UFOHLqgaAcXXl3oSioCMVLJLaOURHd3uu8sA=";
-+    x86_64-linux = "sha256-mZwTbSbKGtQa7NJcOlBpALdr3yzv0gr8ZfckGwb4jvc=";
-     aarch64-linux = "sha256-F6/h98qZvzImuxPOMYr1cGWBjr1qWGvoYztvZzw2GRg=";
-     x86_64-darwin = "sha256-WegiHPHi9Qw4PPTEB2a9AdIgMlyOzzSpTRdJH43IEjM=";
-     aarch64-darwin = "sha256-BJER3Fp4AItqtLNYh6pH/tNB98H3iTARr3fKyTXGcP8=";
-@@ -25,7 +25,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "fermyon-spin";
--  version = "1.2.1";
-+  version = "2.0.1";
- 
-   src = fetchzip {
-     url = "https://github.com/fermyon/spin/releases/download/v${version}/spin-v${version}-${platform}.tar.gz";
+  46 packages built:
+
+- home-assistant-component-tests.brother
+- home-assistant-component-tests.gios
+- home-assistant-component-tests.nam
+- home-assistant-component-tests.roborock
+- python310Packages.brother
+- python310Packages.brother.dist
+- python310Packages.dacite
+- python310Packages.dacite.dist
+- python310Packages.gios
+- python310Packages.gios.dist
+- python310Packages.home-assistant-chip-clusters
+- python310Packages.home-assistant-chip-clusters.dist
+- python310Packages.nettigo-air-monitor
+- python310Packages.nettigo-air-monitor.dist
+- python310Packages.python-fx
+- python310Packages.python-fx.dist
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python310Packages.qiling
+- python310Packages.qiling.dist
+- python310Packages.soundcloud-v2
+- python310Packages.soundcloud-v2.dist
+- python310Packages.zadnegoale
+- python310Packages.zadnegoale.dist
+- python311Packages.brother
+- python311Packages.brother.dist
+- python311Packages.dacite
+- python311Packages.dacite.dist
+- python311Packages.gios
+- python311Packages.gios.dist
+- python311Packages.home-assistant-chip-clusters
+- python311Packages.home-assistant-chip-clusters.dist
+- python311Packages.nettigo-air-monitor
+- python311Packages.nettigo-air-monitor.dist
+- python311Packages.python-fx
+- python311Packages.python-fx.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
+- python311Packages.qiling
+- python311Packages.qiling.dist
+- python311Packages.soundcloud-v2
+- python311Packages.soundcloud-v2.dist
+- python311Packages.zadnegoale
+- python311Packages.zadnegoale.dist
+- scdl
+- scdl.dist
