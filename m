@@ -1,55 +1,56 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] phpactor: 2023.01.21 -> 2023.06.17
-Date: Sat, 17 Jun 2023 13:28:44 +0000
-Message-ID: <238266.patch.e58f35394265@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] code-server: add vscode-with-extensions compatibility
+Date: Sat, 17 Jun 2023 13:28:45 +0000
+Message-ID: <238266.patch.436b48540d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/e58f35394265d0fd7aa5fc232ed3a0d76c618ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/436b48540d2cbe0fa5d38bb5279836aa33d6dceb
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/phpactor/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/code-server.nix | 12 +++++++++++-
+ pkgs/servers/code-server/default.nix            |  3 +++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-index b657b9d8a494..9ef68c5d5cd0 100644
---- a/pkgs/development/tools/phpactor/default.nix
-+++ b/pkgs/development/tools/phpactor/default.nix
-@@ -1,20 +1,19 @@
- { lib, stdenvNoCC, fetchFromGitHub, php, phpPackages }:
+diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+index fa7d4a348c23..11601f6c3044 100644
+--- a/nixos/modules/services/web-apps/code-server.nix
++++ b/nixos/modules/services/web-apps/code-server.nix
+@@ -9,7 +9,17 @@ in {
+     services.code-server = {
+       enable = lib.mkEnableOption (lib.mdDoc "code-server");
  
- let
--  version = "2023.01.21";
-+  version = "2023.06.17";
+-      package = lib.mkPackageOptionMD pkgs "code-server" { };
++      package = lib.mkPackageOptionMD pkgs "code-server" {
++        example = ''
++          pkgs.vscode-with-extensions.override {
++            vscode = pkgs.code-server;
++            vscodeExtensions = with pkgs.vscode-extensions; [
++              bbenoist.nix
++              dracula-theme.theme-dracula
++            ];
++          }
++        '';
++      };
  
-   src = fetchFromGitHub {
-     owner = "phpactor";
-     repo = "phpactor";
-     rev = version;
--    hash = "sha256-jWZgBEaffjQ5wCStSEe+eIi7BJt6XAQFEjmq5wvW5V8=";
-+    hash = "sha256-NI+CLXlflQ8zQ+0AbjhJFdV6Y2+JGy7XDj0RBJ4YRRg=";
+       extraPackages = lib.mkOption {
+         default = [ ];
+diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+index ac93ada2f2e5..1dca87d86439 100644
+--- a/pkgs/servers/code-server/default.nix
++++ b/pkgs/servers/code-server/default.nix
+@@ -287,6 +287,9 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       inherit (nixosTests) code-server;
+     };
++    # vscode-with-extensions compatibility
++    executableName = "code-server";
++    longName = "Visual Studio Code Server";
    };
  
--  vendor = stdenvNoCC.mkDerivation rec {
-+  vendor = stdenvNoCC.mkDerivation {
-     pname = "phpactor-vendor";
-     inherit src version;
- 
--
-     # See https://github.com/NixOS/nix/issues/6660
-     dontPatchShebangs = true;
- 
-@@ -45,7 +44,7 @@ let
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-7R6nadWFv7A5Hv14D9egsTD/zcKK5uK9LQlHmwtbKdE=";
-+    outputHash = "sha256-fjcfdNzQsVgRpksxybSIpdHz1BOLTlY49Cjeaw0Evl8=";
-   };
- in
- stdenvNoCC.mkDerivation {
+   meta = {
