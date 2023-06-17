@@ -1,22 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lime: init at 0.2.0.1
-Date: Sat, 17 Jun 2023 02:13:06 +0000
-Message-ID: <237973.c1595580616@nixpkgs.nixlore.dev>
-In-Reply-To: <237973@nixpkgs.nixlore.dev>
-References: <237973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rstudio-server_2022.07.1+554_=E2=86=92_2023?= =?utf-8?q?.06.0+421?=
+Date: Sat, 17 Jun 2023 02:26:25 +0000
+Message-ID: <237878.c1595583914@nixpkgs.nixlore.dev>
+In-Reply-To: <237878@nixpkgs.nixlore.dev>
+References: <237878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973#issuecomment-1595580616
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237878#issuecomment-1595583914
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 237973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.lime
-- python310Packages.lime.dist
-- python311Packages.lime
-- python311Packages.lime.dist
+Yes, I also need the latest versions of R, rstudio and quarto. There is a bug in the visual preview [#8989](https://github.com/NixOS/nixpkgs/issues/210826) that bothers me.
