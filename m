@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] spidermonkey_102: 102.8.0 -> 102.12.0
-Date: Fri, 16 Jun 2023 23:53:10 +0000
-Message-ID: <238168.merged.1686959590@nixpkgs.nixlore.dev>
-In-Reply-To: <238168@nixpkgs.nixlore.dev>
-References: <238168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libguestfs, guestfs-tools: 1.48.(4/2) -> 1.50.1
+Date: Sat, 17 Jun 2023 00:06:33 +0000
+Message-ID: <238165.c1595501287@nixpkgs.nixlore.dev>
+In-Reply-To: <238165@nixpkgs.nixlore.dev>
+References: <238165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238168
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238165#issuecomment-1595501287
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 148b509dd271897b4f3956fe79cc67a5939d28db.
+Result of `nixpkgs-review pr 238165` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- guestfs-tools
+- libguestfs
+- python310Packages.guestfs
+- python310Packages.guestfs.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- vagrant
