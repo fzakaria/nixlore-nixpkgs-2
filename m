@@ -1,38 +1,69 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mruby: refactor and adopt
-Date: Sat, 17 Jun 2023 14:43:29 +0000
-Message-ID: <238276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mruby: refactor
+Date: Sat, 17 Jun 2023 14:43:30 +0000
+Message-ID: <238276.patch.42bbff542420@nixpkgs.nixlore.dev>
+In-Reply-To: <238276@nixpkgs.nixlore.dev>
+References: <238276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238276/commits/42bbff54242095d30ceed6cef23f53a66bf769d8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- Remove bison from nativeBuildInputs, since it's only required to build
+  parse.y
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Move ruby to nativeCheckInputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238276
-base-commit: ac42cbe9cbfc3252ab6ba2e4da742f51b9d8b345
+ pkgs/development/compilers/mruby/default.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
+index 6cebeed7378e..f268fe2f1e6c 100644
+--- a/pkgs/development/compilers/mruby/default.nix
++++ b/pkgs/development/compilers/mruby/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, ruby, bison, rake, fetchFromGitHub }:
++{ lib, stdenv, ruby, rake, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mruby";
+@@ -11,10 +11,12 @@ stdenv.mkDerivation rec {
+     sha256  = "sha256-MmrbWeg/G29YBvVrOtceTOZChrQ2kx9+apl7u7BiGjA=";
+   };
+ 
+-  nativeBuildInputs = [ ruby bison rake ];
++  nativeBuildInputs = [ rake ];
++
++  nativeCheckInputs = [ ruby ];
+ 
+   # Necessary so it uses `gcc` instead of `ld` for linking.
+-  # https://github.com/mruby/mruby/blob/35be8b252495d92ca811d76996f03c470ee33380/tasks/toolchains/gcc.rake#L25
++  # https://github.com/mruby/mruby/blob/e502fd88b988b0a8d9f31b928eb322eae269c45a/tasks/toolchains/gcc.rake#L30
+   preBuild = "unset LD";
+ 
+   installPhase = ''
+@@ -24,19 +26,13 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    rake test
+-
+-    runHook postCheck
+-  '';
++  checkTarget = "test";
+ 
+   meta = with lib; {
+     description = "An embeddable implementation of the Ruby language";
+     homepage = "https://mruby.org";
+     maintainers = [ maintainers.nicknovitski ];
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.all;
+   };
+ }
