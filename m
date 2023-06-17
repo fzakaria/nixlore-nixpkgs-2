@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.howdoi: 2.0.19 -> 2.0.20 enable more tests, unmark broken on aarch64-linux
-Date: Sat, 17 Jun 2023 07:32:03 +0000
-Message-ID: <238203.c1595658014@nixpkgs.nixlore.dev>
-In-Reply-To: <238203@nixpkgs.nixlore.dev>
-References: <238203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntopng: fix missing static assets
+Date: Sat, 17 Jun 2023 07:40:41 +0000
+Message-ID: <238162.r1484713809@nixpkgs.nixlore.dev>
+In-Reply-To: <238162@nixpkgs.nixlore.dev>
+References: <238162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238203#issuecomment-1595658014
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238162#pullrequestreview-1484713809
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238203` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.howdoi
-- python310Packages.howdoi.dist
-- python311Packages.howdoi
-- python311Packages.howdoi.dist
+Looks like the patch is missing some bits? And please capitalize first word in commit message body: "instead" -> "Instead".
