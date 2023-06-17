@@ -1,39 +1,58 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.16.3_=E2=86=92_1.16.4?=
-Date: Sat, 17 Jun 2023 16:44:28 +0000
-Message-ID: <238298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.16.3_=E2=86=92_1.16.4?=
+Date: Sat, 17 Jun 2023 16:44:29 +0000
+Message-ID: <238298.patch.6d573a1b62e3@nixpkgs.nixlore.dev>
+In-Reply-To: <238298@nixpkgs.nixlore.dev>
+References: <238298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238298/commits/6d573a1b62e37f262b7ca11b6f2c9644c143f172
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/skyjake/lagrange/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238298
-base-commit: 928384a5942435d9849c45ed264830caaf3b9a4c
+ .../networking/browsers/lagrange/default.nix      | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index a4e277c0ff53..36948b0cd4e9 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , cmake
+ , pkg-config
+@@ -18,25 +17,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lagrange";
+-  version = "1.16.3";
++  version = "1.16.4";
+ 
+   src = fetchFromGitHub {
+     owner = "skyjake";
+     repo = "lagrange";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DpgCxnwkNP2mZNYygxFLMufEijYoLr4qor0DYCmbps8=";
++    hash = "sha256-crOUuCQwqB1Eaesx7jXUd3/ti1LGMOjjESiOJjg/iZo=";
+   };
+ 
+-  patches = [
+-    # fixes `lagrange-tui`
+-    # remove when 1.64.4 comes out
+-    (fetchpatch {
+-      name = "tui-fixed-build-after-changes-to-text-init.patch";
+-      url = "https://github.com/skyjake/lagrange/commit/1c811221acc5b8eb47210fba90dc3a789a093e9b.patch";
+-      hash = "sha256-K0njCcEOOYAwo3FI8eBg53Qo8J/iNBqCn3WCKQb0cgk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config zip ];
+ 
+   buildInputs = [ the-foundation ]
