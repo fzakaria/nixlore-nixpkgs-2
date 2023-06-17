@@ -1,55 +1,54 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] qownnotes: 23.6.4 -> 23.6.5
-Date: Sat, 17 Jun 2023 13:28:25 +0000
-Message-ID: <238266.patch.2bdbba83c9b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] tsm-client: 8.1.17.2 -> 8.1.19.0
+Date: Sat, 17 Jun 2023 13:28:26 +0000
+Message-ID: <238266.patch.f4b248f8bad1@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/2bdbba83c9b15a8ed2183d8be8db961eb4c18c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/f4b248f8bad160f5ca365de2aab2f75e2291affc
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+"Update History" (release notes):
+https://www.ibm.com/support/pages/node/6998343
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index f3ce1d58e6c5..4ca0f4bdecd9 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -13,19 +13,20 @@
- , wrapQtAppsHook
- , botan2
- , pkg-config
-+, nixosTests
- }:
+With this release, IBM renamed the product from
+"IBM Spectrum Protect" to "IBM Storage Protect":
+https://www.ibm.com/support/pages/node/6964770
+However, URLs apparently haven't been changed (yet).
+---
+ pkgs/tools/backup/tsm-client/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+index 80097ade0902..66829d3ab048 100644
+--- a/pkgs/tools/backup/tsm-client/default.nix
++++ b/pkgs/tools/backup/tsm-client/default.nix
+@@ -72,9 +72,9 @@ let
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+     maintainers = [ lib.maintainers.yarny ];
+-    description = "IBM Spectrum Protect (Tivoli Storage Manager) CLI and API";
++    description = "IBM Storage Protect (Tivoli Storage Manager) CLI and API";
+     longDescription = ''
+-      IBM Spectrum Protect (Tivoli Storage Manager) provides
++      IBM Storage Protect (Tivoli Storage Manager) provides
+       a single point of control for backup and recovery.
+       This package contains the client software, that is,
+       a command line client and linkable libraries.
+@@ -104,10 +104,10 @@ let
  
- let
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "23.6.4";
-+  version = "23.6.5";
- in
- stdenv.mkDerivation {
-   inherit pname appname version;
+   unwrapped = stdenv.mkDerivation rec {
+     name = "tsm-client-${version}-unwrapped";
+-    version = "8.1.17.2";
++    version = "8.1.19.0";
+     src = fetchurl {
+       url = mkSrcUrl version;
+-      hash = "sha512-DZCXb3fZO2VYJJJUdjGt9TSdrYNhf8w7QMgEERzX8xb74jjA+UPNI2dbNCeja/vrgRYLYipWZPyjTQJmkxlM/g==";
++      hash = "sha512-HF4w8R6R+7gfIFsYlO3R6mkDxMo4TvL/KeK7IuuspGLiajGnBU2B7yg9/oUiT11YUBHjklaINyceQWWJoFSQJw==";
+     };
+     inherit meta passthru;
  
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
--    hash = "sha256-4uH76/zLgNcuX6nI6YtTxGB9cYj3jHla/B3w9w6CUx4=";
-+    hash = "sha256-FTGptp6RWVJYdLXtDI5cymt1bNr+0yHk0wLCOuTbxlE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,6 +61,9 @@ stdenv.mkDerivation {
-     makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
-   '';
- 
-+  # Tests QOwnNotes using the NixOS module by launching xterm:
-+  passthru.tests.basic-nixos-module-functionality = nixosTests.qownnotes;
-+
-   meta = with lib; {
-     description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
-     homepage = "https://www.qownnotes.org/";
