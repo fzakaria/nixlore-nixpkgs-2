@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-kms-plugin: 0.8.3 -> 0.9.0
-Date: Sat, 17 Jun 2023 22:53:11 +0000
-Message-ID: <238290.merged.1687042391@nixpkgs.nixlore.dev>
-In-Reply-To: <238290@nixpkgs.nixlore.dev>
-References: <238290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: 0.0.3 -> 0.0.4
+Date: Sat, 17 Jun 2023 22:53:42 +0000
+Message-ID: <238299.c1595881929@nixpkgs.nixlore.dev>
+In-Reply-To: <238299@nixpkgs.nixlore.dev>
+References: <238299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238299#issuecomment-1595881929
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e1cb2323e9a5188a40ad0c0d7361551b0d6265.
+Result of `nixpkgs-review pr 238299` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helm-ls
