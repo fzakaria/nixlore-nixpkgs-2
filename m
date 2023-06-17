@@ -1,48 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "TeamLinux01" <TeamLinux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcsvc-proto: 1.4.3 -> 1.4.4
-Date: Sat, 17 Jun 2023 17:11:16 +0000
-Message-ID: <238304.patch.7bab4a9310cb@nixpkgs.nixlore.dev>
-In-Reply-To: <238304@nixpkgs.nixlore.dev>
-References: <238304@nixpkgs.nixlore.dev>
+Subject: Programs.steam missing Network Transfer firewall port option.
+Date: Sat, 17 Jun 2023 17:21:55 +0000
+Message-ID: <238305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238304/commits/7bab4a9310cbb07f1088ab6fbd1791056ef0d4a0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238305
+X-GitHub-Login: TeamLinux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/thkukuk/rpcsvc-proto/releases/tag/v1.4.4
----
- pkgs/tools/misc/rpcsvc-proto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Valve has added the ability to send game installs from one machine to another on the same network. This newer functionality requires port 24070/TCP to be open on the host machine.
 
-diff --git a/pkgs/tools/misc/rpcsvc-proto/default.nix b/pkgs/tools/misc/rpcsvc-proto/default.nix
-index 3e8f62ff8954..b84bbb7d9d51 100644
---- a/pkgs/tools/misc/rpcsvc-proto/default.nix
-+++ b/pkgs/tools/misc/rpcsvc-proto/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rpcsvc-proto";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "thkukuk";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DXRLEpOanWcxCSTC8OxEw5SWKpgFz7oTPukzfnPrAOk=";
-+    sha256 = "sha256-DEXzSSmjMeMsr1PoU/ljaY+6b4COUU2Z8MJkGImsgzk=";
-   };
- 
-   patches = [
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  outputs = [ "out" "man" ];
-+  outputs = [ "out" "man" "dev" ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
+https://help.steampowered.com/en/faqs/view/46BD-6BA8-B012-CE43 describes the feature and mentions the port.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Requires two computers running Steam.
+2. The host Steam on NixOS needs to have the game fully downloaded.
+3. The client Steam needs to be on the same network as the host.
+4. The network transfer feature has to be enabled on both machines.
+5. Start downloading the game on the client that is downloaded on the host.
+6. It tries to establish the transfer but never sends data.
+
+### Expected behavior
+Either enabling Steam via programs.steam.enable should open this new port automatically or a new setting of programs.steam.networkTransfer.openFirewall = true; should be created 
+to open the port.
+
+### Notify maintainers
+
+@nrdxp @ilian
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238305
