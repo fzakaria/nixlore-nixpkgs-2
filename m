@@ -1,85 +1,46 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libtracefs: switch to meson build system
-Date: Sat, 17 Jun 2023 09:48:54 +0000
-Message-ID: <238223.patch.9e9dac32f7b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] trace-cmd: 3.1.6 -> 3.2
+Date: Sat, 17 Jun 2023 09:48:55 +0000
+Message-ID: <238223.patch.fca0859538f2@nixpkgs.nixlore.dev>
 In-Reply-To: <238223@nixpkgs.nixlore.dev>
 References: <238223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238223/commits/9e9dac32f7b17997d3a3f53f7a3375ef965c271f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238223/commits/fca0859538f28373ec0ab26ccfd52a57447c1680
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes/benefits:
-
-- Simpler to package
-- sqlhist tool is built
-- Test are run during package build
 ---
- pkgs/os-specific/linux/libtracefs/default.nix | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+ pkgs/os-specific/linux/trace-cmd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libtracefs/default.nix b/pkgs/os-specific/linux/libtracefs/default.nix
-index 8c6eb2ad14c6..3e9c9115645d 100644
---- a/pkgs/os-specific/linux/libtracefs/default.nix
-+++ b/pkgs/os-specific/linux/libtracefs/default.nix
-@@ -8,9 +8,13 @@
- , docbook_xml_dtd_45
- , docbook_xsl
- , coreutils
--, which
- , valgrind
- , sourceHighlight
-+, meson
-+, flex
-+, bison
-+, ninja
-+, cunit
- }:
- 
+diff --git a/pkgs/os-specific/linux/trace-cmd/default.nix b/pkgs/os-specific/linux/trace-cmd/default.nix
+index 6b349e70656f..f561fbba929c 100644
+--- a/pkgs/os-specific/linux/trace-cmd/default.nix
++++ b/pkgs/os-specific/linux/trace-cmd/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchgit, pkg-config, asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libtraceevent, libtracefs, zstd, sourceHighlight }:
  stdenv.mkDerivation rec {
-@@ -24,22 +28,30 @@ stdenv.mkDerivation rec {
+   pname = "trace-cmd";
+-  version = "3.1.6";
++  version = "3.2";
+ 
+   src = fetchgit {
+     url    = "https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/";
+     rev    = "trace-cmd-v${version}";
+-    sha256 = "sha256-qjfeomeExjsx/6XrUaGm5szbL7XVlekGd4Hsuncv8NY=";
++    sha256 = "sha256-KlykIYF4uy1phgWRG5j76FJqgO7XhNnyrTDVTs8YOXY=";
    };
  
-   postPatch = ''
--    substituteInPlace scripts/utils.mk --replace /bin/pwd ${coreutils}/bin/pwd
--    patchShebangs --build check-manpages.sh
-+    chmod +x samples/extract-example.sh
-+    patchShebangs --build check-manpages.sh samples/extract-example.sh Documentation/install-docs.sh.in
-   '';
+   # Don't build and install html documentation
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" "devman" "doc" ];
--  enableParallelBuilding = true;
--  nativeBuildInputs = [ pkg-config asciidoc xmlto docbook_xml_dtd_45 docbook_xsl which valgrind sourceHighlight ];
--  buildInputs = [ libtraceevent ];
--  makeFlags = [
--    "prefix=${placeholder "out"}"
--    "doc"                       # build docs
--  ];
--  installFlags = [
--    "pkgconfig_dir=${placeholder "out"}/lib/pkgconfig"
--    "install_doc"
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    asciidoc
-+    xmlto
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    valgrind
-+    sourceHighlight
-+    flex
-+    bison
-   ];
-+  buildInputs = [ libtraceevent ];
-+
-+  ninjaFlags = [ "all" "docs" ];
-+
-+  doCheck = true;
-+  checkInputs = [ cunit ];
+   buildInputs = [ libtraceevent libtracefs zstd ];
  
-   meta = with lib; {
-     description = "Linux kernel trace file system library";
+-  outputs = [ "out" "lib" "dev" "man" ];
++  outputs = [ "out" "lib" "dev" "man" "devman" ];
+ 
+   MANPAGE_DOCBOOK_XSL="${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
+ 
