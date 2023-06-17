@@ -1,39 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xfce.tumbler: enable EPUB thumbnailer support
-Date: Sat, 17 Jun 2023 13:04:09 +0000
-Message-ID: <238258.patch.d08d66c21604@nixpkgs.nixlore.dev>
-In-Reply-To: <238258@nixpkgs.nixlore.dev>
-References: <238258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.nvchecker: 2.11 -> 2.12
+Date: Sat, 17 Jun 2023 13:04:28 +0000
+Message-ID: <238259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238258/commits/d08d66c21604a315d5d96fff7d75bad1c5384275
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238259
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in https://gitlab.xfce.org/xfce/tumbler/-/merge_requests/6
----
- pkgs/desktops/xfce/core/tumbler/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/lilydjwg/nvchecker/compare/v2.11...v2.12
 
-diff --git a/pkgs/desktops/xfce/core/tumbler/default.nix b/pkgs/desktops/xfce/core/tumbler/default.nix
-index 609c8f17d6ee..7427e8d74182 100644
---- a/pkgs/desktops/xfce/core/tumbler/default.nix
-+++ b/pkgs/desktops/xfce/core/tumbler/default.nix
-@@ -4,6 +4,7 @@
- , gdk-pixbuf
- , glib
- , freetype
-+, libgepub
- , libgsf
- , poppler
- , gst_all_1
-@@ -26,6 +27,7 @@ mkXfceDerivation {
-     gdk-pixbuf
-     glib
-     gst_all_1.gst-plugins-base
-+    libgepub # optional EPUB thumbnailer support
-     libgsf
-     poppler # technically the glib binding
-   ];
+Changelog: https://github.com/lilydjwg/nvchecker/releases/tag/v2.12
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238259
+base-commit: 1648090548f71f4c02b97963b29c0f2dcd0b5268
