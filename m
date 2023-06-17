@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benthos: 4.16.0 -> 4.17.0
-Date: Sat, 17 Jun 2023 10:18:32 +0000
-Message-ID: <238231.patch.e0df78ad4cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <238231@nixpkgs.nixlore.dev>
-References: <238231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Sat, 17 Jun 2023 10:19:51 +0000
+Message-ID: <238177.rc1233017013@nixpkgs.nixlore.dev>
+In-Reply-To: <238177.rc1232991181@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev> <238177.rc1232991181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238231/commits/e0df78ad4cbf8f040a27b306d53496bf76a2648a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1233017013
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/benthos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -32,30 +44,75 @@
+> [...]
+> +                    includedEngineArtifacts.platform.${os}.${architecture}))
+> +                [ ]
+> +                (builtins.attrNames includedEngineArtifacts.platform.${os})))
+> +            [ ]
+> +            (builtins.attrNames (includedEngineArtifacts.platform or { }))))
+> +      );
+> +
+> +  cacheDir = symlinkJoin {
 
-diff --git a/pkgs/development/tools/benthos/default.nix b/pkgs/development/tools/benthos/default.nix
-index 7d99238c1978..6018d2d8e359 100644
---- a/pkgs/development/tools/benthos/default.nix
-+++ b/pkgs/development/tools/benthos/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "benthos";
--  version = "4.16.0";
-+  version = "4.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "benthosdev";
-     repo = "benthos";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3cT+UBbjqCwglcGpAGpyxwD7MW5e/0w/BkSlS8E91vQ=";
-+    hash = "sha256-d7HxPfHCNTVTOB4I/9lbiqYAO2srLp7v8v97zXXLKBw=";
-   };
- 
-   vendorHash = "sha256-1G1KxD+9aEnkaNsqPAVo+M+jslQcX4zZMQiKpN2PLRY=";
+I don't really understand, could you clarify what you mean? 
+
+The issue is that flutter always looks into it's bin/cache where the `bin` directory is where the flutter executable itself is located. So without copying the executable and everything around it, it cannot be changed.
+
+I think symlinking the artifacts and other cache files together shouldn't cause any issues as long as we make flutter consider the derivation its cache.
