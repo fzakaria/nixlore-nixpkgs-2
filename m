@@ -1,45 +1,46 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] crosvm: 113.0 -> 114.1
-Date: Sat, 17 Jun 2023 13:28:48 +0000
-Message-ID: <238266.patch.667b8eb486d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pulumi: 3.69.0 -> 3.71.0
+Date: Sat, 17 Jun 2023 13:28:49 +0000
+Message-ID: <238266.patch.8d5a1f40fc37@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/667b8eb486d7c8bcecd11d73b97bb1a9b37e58c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/8d5a1f40fc37f27a0d4e661ecea7e5544ed853d3
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/crosvm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/pulumi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index 8cca1e5a7c08..613703b3185b 100644
---- a/pkgs/applications/virtualization/crosvm/default.nix
-+++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -4,18 +4,18 @@
+diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+index 393fc0d3df20..13a6ad432b12 100644
+--- a/pkgs/tools/admin/pulumi/default.nix
++++ b/pkgs/tools/admin/pulumi/default.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "crosvm";
--  version = "113.0";
-+  version = "114.1";
+ buildGoModule rec {
+   pname = "pulumi";
+-  version = "3.69.0";
++  version = "3.71.0";
  
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
--    rev = "f2871094c45bc3a8a2604cbba5b34da27d676af7";
--    sha256 = "seeqr453Qjk1MoYq2ZlPsgUOMaV7PbK4MKze2cl2NvI=";
-+    rev = "a8b48953a7d209b32d34fe64e2324cb1113b4336";
-+    sha256 = "PdP+Jx2oIAy+gxHjJDU5YlAlSYFtoX7ey3r5ELD9QPM=";
-     fetchSubmodules = true;
+   # Used in pulumi-language packages, which inherit this prop
+   sdkVendorHash = "sha256-S8eb2V7ZHhQ0xas+88lwxjL50+22dbyJ0aM60dAtb5k=";
+@@ -23,12 +23,12 @@ buildGoModule rec {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-tjYACGfUqWFAgOvcdPfGyZNxi0qhV6RaNgUgKivteZU=";
++    hash = "sha256-7R44W/AFHddgTGm2FYi0sH4IsFlJkBGeQ7Vu60UjW5U=";
+     # Some tests rely on checkout directory name
+     name = "pulumi";
    };
  
-   separateDebugInfo = true;
+-  vendorHash = "sha256-VVgawsRSjMIYu/+f9MmVQNgL90o8vrj9kzZpKbg8/98=";
++  vendorHash = "sha256-wDg9XObNGIVuMWNG95vq0tjd2cRHauB+QkJ2CjM5E3w=";
  
--  cargoSha256 = "hGhYzynNvsaSQO2lSEh/OGWkeE8bEinwb0QxX87TQU0=";
-+  cargoSha256 = "EhxrtCGrwCcODCjPUONjY1glPGEXbjvk6No/g2kJzI8=";
+   sourceRoot = "${src.name}/pkg";
  
-   nativeBuildInputs = [
-     pkg-config protobuf python3 rustPlatform.bindgenHook wayland-scanner
