@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] librewolf: 113.0-1 -> 114.0.1-2
-Date: Sat, 17 Jun 2023 16:21:21 +0000
-Message-ID: <238291.merged.1687018881@nixpkgs.nixlore.dev>
-In-Reply-To: <238291@nixpkgs.nixlore.dev>
-References: <238291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libgepub:_0.7.0_=E2=86=92_0.7.1?=
+Date: Sat, 17 Jun 2023 16:22:20 +0000
+Message-ID: <238258.merged.1687018940@nixpkgs.nixlore.dev>
+In-Reply-To: <238258@nixpkgs.nixlore.dev>
+References: <238258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238258
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 4300623778d2641fa63a15fd3b6cd963beaea095.
+Merged into master as 928384a5942435d9849c45ed264830caaf3b9a4c.
