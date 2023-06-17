@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <priyanshutr@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] codec2: 1.1.0 -> 1.1.1
-Date: Sat, 17 Jun 2023 13:27:47 +0000
-Message-ID: <238266.patch.4a99c27f9a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] maintainers: add getpsyched
+Date: Sat, 17 Jun 2023 13:27:48 +0000
+Message-ID: <238266.patch.a94bf8cc01c2@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4a99c27f9a2dfc60e2ae0f8b09208f59e6fa4657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/a94bf8cc01c2cef9e74dcb3e175a059ea1abe28f
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/codec2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/codec2/default.nix b/pkgs/development/libraries/codec2/default.nix
-index 6a532a78f2d4..7b1a226de812 100644
---- a/pkgs/development/libraries/codec2/default.nix
-+++ b/pkgs/development/libraries/codec2/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codec2";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "drowe67";
-     repo = "codec2";
-     rev = "v${version}";
--    hash = "sha256-7E/Iqan3DVFl9pwsY6pwWM64ug1cjN6DH+u7XzraA78=";
-+    hash = "sha256-p1WMp17PCnr50bXDSd6A4Je7AfKVHuLmyEue9221zPs=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 76a8fcfcb18d..5af852c6eff4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5795,6 +5795,13 @@
+     githubId = 48872998;
+     name = "Seth";
    };
- 
-   nativeBuildInputs = [ cmake ];
++  getpsyched = {
++    name = "Priyanshu Tripathi";
++    email = "priyanshutr@proton.me";
++    matrix = "@getpsyched:matrix.org";
++    github = "getpsyched";
++    githubId = 43472218;
++  };
+   gfrascadorio = {
+     email = "gfrascadorio@tutanota.com";
+     github = "gfrascadorio";
