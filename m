@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-lsp: 0.5.1 -> 0.6.2
-Date: Sat, 17 Jun 2023 19:56:43 +0000
-Message-ID: <237851.r1484888577@nixpkgs.nixlore.dev>
-In-Reply-To: <237851@nixpkgs.nixlore.dev>
-References: <237851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfetch-rs: init at 2.7.0
+Date: Sat, 17 Jun 2023 20:44:39 +0000
+Message-ID: <237819.r1484897030@nixpkgs.nixlore.dev>
+In-Reply-To: <237819@nixpkgs.nixlore.dev>
+References: <237819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237851#pullrequestreview-1484888577
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819#pullrequestreview-1484897030
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
