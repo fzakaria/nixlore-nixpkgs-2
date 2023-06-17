@@ -1,21 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.2.20 -> 2.2.23
-Date: Sat, 17 Jun 2023 03:05:02 +0000
-Message-ID: <237903.r1484652493@nixpkgs.nixlore.dev>
-In-Reply-To: <237903@nixpkgs.nixlore.dev>
-References: <237903@nixpkgs.nixlore.dev>
+Subject: Re: firefox gets wrong timezone on NixOS
+Date: Sat, 17 Jun 2023 04:28:34 +0000
+Message-ID: <238025.c1595614801@nixpkgs.nixlore.dev>
+In-Reply-To: <238025@nixpkgs.nixlore.dev>
+References: <238025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237903#pullrequestreview-1484652493
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1595614801
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Had the same issue, I noticed it from discord and facebook showing times in UTC. Setting `TZ=:/etc/localtime` also fixed this.
 
-The diff looks fine.
-
-I think the license should be changed from gpl3 to gpl3Plus at some point.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+I suspect this is a recent (last few weeks) issue, since I feel like it was fine before. I might try bisect it later tonight.
