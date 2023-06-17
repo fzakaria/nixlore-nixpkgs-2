@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Remove openssl_1_1 from fhsenv
-Date: Mon, 12 Jun 2023 06:55:42 +0000
-Message-ID: <231533.c1586694622@nixpkgs.nixlore.dev>
-In-Reply-To: <231533@nixpkgs.nixlore.dev>
-References: <231533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
+Date: Sat, 17 Jun 2023 12:09:09 +0000
+Message-ID: <231483.c1595725531@nixpkgs.nixlore.dev>
+In-Reply-To: <231483@nixpkgs.nixlore.dev>
+References: <231483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231533#issuecomment-1586694622
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#issuecomment-1595725531
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/steam-run-doesnt-find-libssl/29010/2
+Rebased on master.
