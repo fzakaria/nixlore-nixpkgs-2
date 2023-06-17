@@ -1,19 +1,50 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emacs on macOS 13.4 (aarch64-darwin)
-Date: Sat, 17 Jun 2023 09:13:36 +0000
-Message-ID: <238087.c1595685242@nixpkgs.nixlore.dev>
-In-Reply-To: <238087@nixpkgs.nixlore.dev>
-References: <238087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsm-client: 8.1.17.2 -> 8.1.19.0
+Date: Sat, 17 Jun 2023 09:16:17 +0000
+Message-ID: <238217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238087#issuecomment-1595685242
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238217
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps try the regular Nix installer.
+###### Description of changes
 
-\*Discourse. Though there is an unofficial Discord too I believe. I don't like Discord very much though.
+Update to newest release, published yesterday.
+Given by the ["Update History"](https://www.ibm.com/support/pages/node/6998343), this is merely a bugfix release, without security implications.  So a backport is not needed.
 
-I just tried to reproduce the error but couldn't. eaebbdf59ac1c9dd72011854d8bbad18b22e4cff builds emacs fine on my aarch64-darwin machine on 13.4.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Both tests derivations (cli and gui) build/pass. Also successfully tested with a real tsm-server (uploaded some files for backup without errors/problems).
+
+###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tsm-client
+- tsm-client-withGui
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238217
+base-commit: 7096fc814bc533148bbf4e6df970c7470850d8de
