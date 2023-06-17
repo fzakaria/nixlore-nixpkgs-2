@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] openssl_1_1: 1.1.1t -> 1.1.1u
-Date: Sat, 17 Jun 2023 16:37:43 +0000
-Message-ID: <235017.c1595800630@nixpkgs.nixlore.dev>
-In-Reply-To: <235017@nixpkgs.nixlore.dev>
-References: <235017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add cctv-viewer application
+Date: Sat, 17 Jun 2023 16:44:14 +0000
+Message-ID: <235013.r1484789786@nixpkgs.nixlore.dev>
+In-Reply-To: <235013@nixpkgs.nixlore.dev>
+References: <235013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235017#issuecomment-1595800630
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235013#pullrequestreview-1484789786
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/timely-updates-for-nixos/29231/1
+The application fails to start on NixOS x86_64:
+```
+$ cctv-viewer 
+QQmlApplicationEngine failed to load component
+qrc:/src/RootWindow.qml:5:1: plugin cannot be loaded for module "QtQuick.Controls": Cannot protect module QtQuick.Controls 2 as it was never registered
+```
+
+Also squash the commits to two commits and use the commit messages as documented in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md:
+ - additios of you to the maintainers file
+ - init of this application
