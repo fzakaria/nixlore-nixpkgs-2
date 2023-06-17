@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: mark working on aarch64-darwin
-Date: Sat, 17 Jun 2023 00:03:56 +0000
-Message-ID: <235835.merged.1686960236@nixpkgs.nixlore.dev>
-In-Reply-To: <235835@nixpkgs.nixlore.dev>
-References: <235835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
+Date: Sat, 17 Jun 2023 02:06:28 +0000
+Message-ID: <235802.c1595578012@nixpkgs.nixlore.dev>
+In-Reply-To: <235802@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235835
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#issuecomment-1595578012
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04af42f3b31dba0ef742d254456dc4c14eedac86.
+> So propagatedBuildInputs is a python-packaging specific way to both specify a buildInput and also provide those packages along for any package which references the provider?
+
+`propagatedBuildInputs` is not specific to python, but this is how it works.
+You may also be interested in this [Nix Pill](https://nixos.org/guides/nix-pills/basic-dependencies-and-hooks.html#idm140737319449296).
+
+> IE referencing async-tkinter-loop would then make available both async-tkinter-loop and tkinter in the referencing python context?
+
+Yes.
+
+>  And my test package did not reveal this lack because it itself was already also specifying tkinter as a dependency?
+
+Yes. That's why we need `pythonImportsCheck`.
