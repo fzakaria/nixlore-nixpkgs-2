@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop: 0.59.4 -> 0.60.3
-Date: Sat, 17 Jun 2023 14:18:51 +0000
-Message-ID: <238111.merged.1687011531@nixpkgs.nixlore.dev>
-In-Reply-To: <238111@nixpkgs.nixlore.dev>
-References: <238111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denaro: 2023.5.0 -> 2023.6.0
+Date: Sat, 17 Jun 2023 14:19:27 +0000
+Message-ID: <238108.r1484832259@nixpkgs.nixlore.dev>
+In-Reply-To: <238108@nixpkgs.nixlore.dev>
+References: <238108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238108#pullrequestreview-1484832259
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f734d222a2c59381976abd9294934f0170b8f117.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
