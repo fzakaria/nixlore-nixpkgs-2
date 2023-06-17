@@ -1,15 +1,15 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.aiohttp` build failure on x86_64-linux as of `b9e05544`
-Date: Sat, 17 Jun 2023 17:02:32 +0000
-Message-ID: <236552.c1595807571@nixpkgs.nixlore.dev>
-In-Reply-To: <236552@nixpkgs.nixlore.dev>
-References: <236552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 1.2.0 to 1.3.0
+Date: Sat, 17 Jun 2023 18:04:09 +0000
+Message-ID: <236078.closed.1687025049@nixpkgs.nixlore.dev>
+In-Reply-To: <236078@nixpkgs.nixlore.dev>
+References: <236078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236552#issuecomment-1595807571
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236078
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce this since upgrading to 23.05. On all my build machine the behavior seems to be consistent: it fails when there are other active build jobs, but the test can pass when `aiohttp` is the only active build job at the time.
+Closed without merging.
