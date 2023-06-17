@@ -1,15 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghishadow" <ghishadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.tlpdb.nix: better sed technique, missing texlive.infra dependency
-Date: Sat, 17 Jun 2023 18:30:03 +0000
-Message-ID: <238251.merged.1687026603@nixpkgs.nixlore.dev>
-In-Reply-To: <238251@nixpkgs.nixlore.dev>
-References: <238251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_edgedb_2.31_=E2=86=92_3.2.0?=
+Date: Sat, 17 Jun 2023 18:45:14 +0000
+Message-ID: <238315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238251
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238315
+X-GitHub-Login: ghishadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbce166d72307eda55c9a62b9d70e1f42d887ec8.
+- Package name: edgedb
+- Latest released version: 3.2.0
+- Current version on the unstable channel: 2.3.1
+- Current version on the stable/release channel: 2.3.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@ranfdev 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238315
