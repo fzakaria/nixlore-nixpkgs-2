@@ -1,63 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.5.0 -> 2.5.1
-Date: Sat, 17 Jun 2023 11:00:38 +0000
-Message-ID: <238037.c1595708961@nixpkgs.nixlore.dev>
-In-Reply-To: <238037@nixpkgs.nixlore.dev>
-References: <238037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mtrace: use makeFlags and standard buildPhase
+Date: Sat, 17 Jun 2023 11:52:10 +0000
+Message-ID: <238029.r1484777617@nixpkgs.nixlore.dev>
+In-Reply-To: <238029@nixpkgs.nixlore.dev>
+References: <238029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238037#issuecomment-1595708961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238029#pullrequestreview-1484777617
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages marked as broken and skipped:
+This breaks `mtrace` for me with `exec format error` because of an empty shebang in `./result/bin/mtrace`.
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-
-  40 packages built:
-
-- deltachat-cursed
-- deltachat-cursed.dist
-- dinghy (python310Packages.dinghy)
-- dinghy.dist (python310Packages.dinghy.dist)
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.rainbird
-- komikku
-- ntfy
-- ntfy.dist
-- octoprint
-- octoprint.dist
-- opsdroid
-- opsdroid.dist
-- python310Packages.emoji
-- python310Packages.emoji.dist
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.locationsharinglib
-- python310Packages.locationsharinglib.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python311Packages.dinghy
-- python311Packages.dinghy.dist
-- python311Packages.emoji
-- python311Packages.emoji.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.locationsharinglib
-- python311Packages.locationsharinglib.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- terraform-compliance
-- terraform-compliance.dist
+Also, this can be targeted against master directly.
