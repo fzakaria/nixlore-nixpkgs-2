@@ -1,17 +1,15 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-credential-manager: init at 2.1.2
-Date: Sat, 17 Jun 2023 04:42:30 +0000
-Message-ID: <236850.r1484676018@nixpkgs.nixlore.dev>
-In-Reply-To: <236850@nixpkgs.nixlore.dev>
-References: <236850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: add darwin
+Date: Sat, 17 Jun 2023 08:08:51 +0000
+Message-ID: <236936.c1595664706@nixpkgs.nixlore.dev>
+In-Reply-To: <236936@nixpkgs.nixlore.dev>
+References: <236936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236850#pullrequestreview-1484676018
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236936#issuecomment-1595664706
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Will resolve the conflicts after review.
