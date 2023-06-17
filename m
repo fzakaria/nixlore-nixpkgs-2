@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.8.1 -> 0.8.2
-Date: Sat, 17 Jun 2023 12:11:59 +0000
-Message-ID: <237913.c1595726329@nixpkgs.nixlore.dev>
-In-Reply-To: <237913@nixpkgs.nixlore.dev>
-References: <237913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibcLocales: use more than one core to build
+Date: Sat, 17 Jun 2023 12:55:32 +0000
+Message-ID: <238027.r1484792965@nixpkgs.nixlore.dev>
+In-Reply-To: <238027@nixpkgs.nixlore.dev>
+References: <238027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237913#issuecomment-1595726329
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238027#pullrequestreview-1484792965
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes CVE-2023-35790
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
