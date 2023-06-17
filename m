@@ -1,45 +1,55 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Tillerino" <tillmann.gaida@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] erdtree: 3.0.1 -> 3.0.2
-Date: Sat, 17 Jun 2023 13:27:55 +0000
-Message-ID: <238266.patch.fd407727f9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] dbeaver: use JDK17 for Maven build
+Date: Sat, 17 Jun 2023 13:27:56 +0000
+Message-ID: <238266.patch.c1b2504d1a50@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/fd407727f9f569e006fd97909a9d10d0cc99b874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/c1b2504d1a50c692a69e865c36bcfedb67936fc1
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/solidiquis/erdtree/compare/v3.0.1...v3.0.2
-
-Changelog: https://github.com/solidiquis/erdtree/releases/tag/v3.0.2
+JDK17 was already used to run DBeaver, but the Maven build started
+failing recently when the JDK used implicitly by Maven was upgraded.
 ---
- pkgs/tools/system/erdtree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/dbeaver/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/erdtree/default.nix b/pkgs/tools/system/erdtree/default.nix
-index df573c6a307b..be04991641ae 100644
---- a/pkgs/tools/system/erdtree/default.nix
-+++ b/pkgs/tools/system/erdtree/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 07d0534f0734..82d8a0f54216 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -19,8 +19,12 @@
+ , javaPackages
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "erdtree";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "solidiquis";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vaxfW5LuXN/Q8cjJY2V0xTahEtZKYJf+8y2z9Df4WFs=";
-+    hash = "sha256-fxGAvWECTQZXHIZRiMY9NGBwzsKdjbIGrzYQfj+vzww=";
+-(javaPackages.mavenfod.override {
+-  inherit maven; # use overridden maven version (see dbeaver's entry in all-packages.nix)
++let mavenJdk17 = maven.override {
++  jdk = jdk17;
++};
++
++in (javaPackages.mavenfod.override {
++  maven = mavenJdk17; # use overridden maven version (see dbeaver's entry in all-packages.nix)
+ }) rec {
+   pname = "dbeaver";
+   version = "22.2.2"; # When updating also update mvnSha256
+@@ -32,13 +36,13 @@
+     sha256 = "sha256-TUdtrhQ1JzqZx+QNauNA1P/+WDSSeOGIgGX3SdS0JTI=";
    };
  
--  cargoHash = "sha256-BB25p9Zy3Z7oztt/AZRNc7mmrSYfVFyUr/t5t2azoYg=";
-+  cargoHash = "sha256-zdSLiTmuOnomJe9hkV9qeud7SSjJZAI7SfW9acQaH+Q=";
+-  mvnSha256 = "uu7UNRIuAx2GOh4+YxxoGRcV5QO8C72q32e0ynJdgFo=";
++  mvnSha256 = "87pf7XRXCuZlAbL54pX+a5Lo/874DmUr/W37/V+5YpQ=";
+   mvnParameters = "-P desktop,all-platforms";
  
-   meta = with lib; {
-     description = "File-tree visualizer and disk usage analyzer";
+   nativeBuildInputs = [
+     copyDesktopItems
+     makeWrapper
+-    maven
++    mavenJdk17
+   ];
+ 
+   buildInputs = [
