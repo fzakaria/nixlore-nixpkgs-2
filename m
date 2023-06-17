@@ -1,53 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] prometheus-redis-exporter: 1.50.0 -> 1.51.0
-Date: Sat, 17 Jun 2023 13:28:56 +0000
-Message-ID: <238266.patch.a486aa594195@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] ghorg: 1.9.5 -> 1.9.6
+Date: Sat, 17 Jun 2023 13:28:57 +0000
+Message-ID: <238266.patch.06de16baaff5@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/a486aa5941953a389f243eaf450ad3f36e22ffa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/06de16baaff5c21a6535674c5fb5387ccb84e1ce
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/oliver006/redis_exporter/releases/tag/v1.51.0
 ---
- .../monitoring/prometheus/redis-exporter.nix     | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/ghorg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index c744aaee92a8..b6641914ad35 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -1,17 +1,25 @@
--{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch }:
+diff --git a/pkgs/applications/version-management/ghorg/default.nix b/pkgs/applications/version-management/ghorg/default.nix
+index 122564451d77..d96981e612a4 100644
+--- a/pkgs/applications/version-management/ghorg/default.nix
++++ b/pkgs/applications/version-management/ghorg/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.50.0";
-+  version = "1.51.0";
+   pname = "ghorg";
+-  version = "1.9.5";
++  version = "1.9.6";
  
    src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
+     owner = "gabrie30";
+     repo = "ghorg";
      rev = "v${version}";
--    sha256 = "sha256-FP5X+2OFEFUJWtMKbVgcCkNSV3BtQyMVsXGD6dn3mjY=";
-+    sha256 = "sha256-NvkAwUrygjys25lcTxtRnrex4+XIK2yzqKkk26f4cmE=";
+-    sha256 = "sha256-beFZRH5FG6aEvMhjsheeBHxqHRH0jkRt5FDYkeyrc2E=";
++    sha256 = "sha256-++jUs/V4luOWNjCrZpJAT/08aEr00kvl4vDxKTqA5fc=";
    };
  
--  vendorHash = "sha256-Owfxy7WkucQ6BM8yjnZg9/8CgopGTtbQTTUuxoT3RRE=";
-+  patches = [
-+    # https://github.com/oliver006/redis_exporter/pull/812
-+    (fetchpatch {
-+      url = "https://github.com/Ma27/redis_exporter/commit/250b2e9febbadef326ca9ae68c372dfaabd53ca9.patch";
-+      sha256 = "sha256-G1OIUwlFZ06UWudWvc6v1YFcRz05ji1326nUcd9zYDc=";
-+    })
-+  ];
-+
-+  vendorHash = "sha256-S7cEaFBgyvDmsNq+NvqtC8I2SRL/ngXUuNdx6TN/riI=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+   doCheck = false;
