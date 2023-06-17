@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-23.05]_[staging]_xorg.libX11:?= =?utf-8?q?_1.8.4_=E2=86=92_1.8.6?=
-Date: Sat, 17 Jun 2023 13:31:27 +0000
-Message-ID: <238150.merged.1687008687@nixpkgs.nixlore.dev>
-In-Reply-To: <238150@nixpkgs.nixlore.dev>
-References: <238150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tablib: 3.4.0 -> 3.5.0
+Date: Sat, 17 Jun 2023 13:31:59 +0000
+Message-ID: <238256.merged.1687008719@nixpkgs.nixlore.dev>
+In-Reply-To: <238256@nixpkgs.nixlore.dev>
+References: <238256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238150
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238256
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 27f17e030c88ff93112da156c57b211e3cfbb988.
+Merged into master as ce1ac30903119a92dfd5d138fd1ea9f278741b8e.
