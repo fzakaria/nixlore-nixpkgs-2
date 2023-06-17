@@ -1,20 +1,15 @@
-From: "cherusk" <cherusk@users.noreply.github.com>
+From: "Skarlett" <Skarlett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: wrong node directory
-Date: Thu, 08 Jun 2023 19:58:52 +0000
-Message-ID: <189104.c1583259881@nixpkgs.nixlore.dev>
-In-Reply-To: <189104@nixpkgs.nixlore.dev>
-References: <189104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd journal remote and related
+Date: Sat, 17 Jun 2023 12:07:24 +0000
+Message-ID: <189277.c1595725193@nixpkgs.nixlore.dev>
+In-Reply-To: <189277@nixpkgs.nixlore.dev>
+References: <189277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189104#issuecomment-1583259881
-X-GitHub-Login: cherusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277#issuecomment-1595725193
+X-GitHub-Login: Skarlett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't get it, what was the solution to this?
-Happend to me on 23.05, runner version '2.304.0'.
-So that's on latest ...
-
-Factually, node16 is there in code for 23.05
-https://github.com/NixOS/nixpkgs/blob/23.05/pkgs/development/tools/continuous-integration/github-runner/default.nix#L228
+added on my fork & synced occasionally
