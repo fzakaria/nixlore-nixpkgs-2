@@ -1,39 +1,27 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muchsync: 6 -> 7
-Date: Sat, 17 Jun 2023 10:51:24 +0000
-Message-ID: <238235.patch.1c8aae9b280a@nixpkgs.nixlore.dev>
-In-Reply-To: <238235@nixpkgs.nixlore.dev>
-References: <238235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Sat, 17 Jun 2023 10:56:43 +0000
+Message-ID: <238177.rc1233021604@nixpkgs.nixlore.dev>
+In-Reply-To: <238177.rc1232991181@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev> <238177.rc1232991181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238235/commits/1c8aae9b280a5793fde48c3b5b43f3e5ecbfa9a9
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1233021604
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/notmuch/muchsync.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -32,30 +44,75 @@
+> [...]
+> +                    includedEngineArtifacts.platform.${os}.${architecture}))
+> +                [ ]
+> +                (builtins.attrNames includedEngineArtifacts.platform.${os})))
+> +            [ ]
+> +            (builtins.attrNames (includedEngineArtifacts.platform or { }))))
+> +      );
+> +
+> +  cacheDir = symlinkJoin {
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
-index 81946353670c..3c21b64933f5 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
-@@ -2,14 +2,14 @@
- , notmuch, openssl, pkg-config, sqlite, xapian, zlib
- }:
- stdenv.mkDerivation rec {
--  version = "6";
-+  version = "7";
-   pname = "muchsync";
-   passthru = {
-     inherit version;
-   };
-   src = fetchurl {
-     url = "http://www.muchsync.org/src/${pname}-${version}.tar.gz";
--    sha256 = "Cz3jtNiF7bn4h6B9y8i1luf+8gOMYeaCz6VaE/pM6eg=";
-+    hash = "sha256-+D4vb80O9IE0df3cjTkoVoZlTaX0FWWh6ams14Gjvqw=";
-   };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ notmuch openssl sqlite xapian zlib ];
+Ah, my bad. I got confused.
