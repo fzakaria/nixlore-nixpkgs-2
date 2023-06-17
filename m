@@ -1,38 +1,39 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muchsync: 6 -> 7
-Date: Sat, 17 Jun 2023 10:51:23 +0000
-Message-ID: <238235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muchsync: 6 -> 7
+Date: Sat, 17 Jun 2023 10:51:24 +0000
+Message-ID: <238235.patch.1c8aae9b280a@nixpkgs.nixlore.dev>
+In-Reply-To: <238235@nixpkgs.nixlore.dev>
+References: <238235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238235/commits/1c8aae9b280a5793fde48c3b5b43f3e5ecbfa9a9
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238235
-base-commit: 9fce0f6550d841237917fec0e566f9bbeabb385a
+ pkgs/applications/networking/mailreaders/notmuch/muchsync.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+index 81946353670c..3c21b64933f5 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/muchsync.nix
+@@ -2,14 +2,14 @@
+ , notmuch, openssl, pkg-config, sqlite, xapian, zlib
+ }:
+ stdenv.mkDerivation rec {
+-  version = "6";
++  version = "7";
+   pname = "muchsync";
+   passthru = {
+     inherit version;
+   };
+   src = fetchurl {
+     url = "http://www.muchsync.org/src/${pname}-${version}.tar.gz";
+-    sha256 = "Cz3jtNiF7bn4h6B9y8i1luf+8gOMYeaCz6VaE/pM6eg=";
++    hash = "sha256-+D4vb80O9IE0df3cjTkoVoZlTaX0FWWh6ams14Gjvqw=";
+   };
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ notmuch openssl sqlite xapian zlib ];
