@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vscode-extensions.github.codespaces: 1.14.7 -> 1.14.8
-Date: Sat, 17 Jun 2023 13:14:04 +0000
-Message-ID: <238262.patch.0c31ae96c4ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode-extensions.github.copilot: 1.86.82 -> 1.89.156
+Date: Sat, 17 Jun 2023 13:14:05 +0000
+Message-ID: <238262.patch.61f443c95e09@nixpkgs.nixlore.dev>
 In-Reply-To: <238262@nixpkgs.nixlore.dev>
 References: <238262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238262/commits/0c31ae96c4aeb1f1d96d7ca35d306af5bc6b4511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238262/commits/61f443c95e09acf47dae717224ca3eba0bf5512a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 426ae88e976f..43f7fca74bff 100644
+index 43f7fca74bff..ab472df43364 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1463,8 +1463,8 @@ let
+@@ -1473,8 +1473,8 @@ let
          mktplcRef = {
            publisher = "github";
-           name = "codespaces";
--          version = "1.14.7";
--          sha256 = "pcZGMxTVnMeD6rnNV0d9Wysk6MrYiYcJ+byuH9VR0ds=";
-+          version = "1.14.8";
-+          sha256 = "sha256-kCgnOODT1KDi9PMWs3CATXESWoHnDRhCIZhEUSkm14o=";
+           name = "copilot";
+-          version = "1.86.82";
+-          sha256 = "isaqjrAmu/08gnNKQPeMV4Xc8u0Hx8gB2c78WE54kYQ=";
++          version = "1.89.156";
++          sha256 = "sha256-BJnYd9D3bWrZI8UETnAua8ngVjZJ7EXB1UrZAjVnx1E=";
          };
-         meta = { license = lib.licenses.unfree; };
-       };
+         meta = {
+           description = "GitHub Copilot uses OpenAI Codex to suggest code and entire functions in real-time right from your editor.";
