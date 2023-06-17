@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] caddy: Fix shell-completions
-Date: Sat, 17 Jun 2023 19:57:57 +0000
-Message-ID: <238314.merged.1687031877@nixpkgs.nixlore.dev>
-In-Reply-To: <238314@nixpkgs.nixlore.dev>
-References: <238314@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_simplotask:_1.7.0_=E2=86=92_1.8.1?=
+Date: Sat, 17 Jun 2023 20:01:10 +0000
+Message-ID: <238313.c1595847348@nixpkgs.nixlore.dev>
+In-Reply-To: <238313@nixpkgs.nixlore.dev>
+References: <238313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238314
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238313#issuecomment-1595847348
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as e2e2059d19668dab1744301b8b0e821e3aae9c99.
+Result of `nixpkgs-review pr 238313` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- simplotask
