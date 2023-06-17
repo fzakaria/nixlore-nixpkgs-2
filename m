@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] steampipe: 0.20.5 -> 0.20.6
-Date: Sat, 17 Jun 2023 13:28:04 +0000
-Message-ID: <238266.patch.8c1f7e21f0ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] step-kms-plugin: 0.8.3 -> 0.9.0
+Date: Sat, 17 Jun 2023 13:28:05 +0000
+Message-ID: <238266.patch.dfb4881df5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/8c1f7e21f0ecd1314429c77e298182547398b23c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/dfb4881df5d1830cd5d7b925497b7f1655879e13
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/steampipe/default.nix | 6 +++---
+ pkgs/tools/security/step-kms-plugin/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-index 0b4bfb48091c..5faf48123140 100644
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ b/pkgs/tools/misc/steampipe/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/security/step-kms-plugin/default.nix b/pkgs/tools/security/step-kms-plugin/default.nix
+index ce6af9bc45b0..28d59054f205 100644
+--- a/pkgs/tools/security/step-kms-plugin/default.nix
++++ b/pkgs/tools/security/step-kms-plugin/default.nix
+@@ -11,16 +11,16 @@
  
  buildGoModule rec {
-   pname = "steampipe";
--  version = "0.20.5";
-+  version = "0.20.6";
+   pname = "step-kms-plugin";
+-  version = "0.8.3";
++  version = "0.9.0";
  
    src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
+     owner = "smallstep";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-hpI667LNXwLhA/MgnlfLc/jk88ec94faV8hLnlAJ6ew=";
-+    sha256 = "sha256-tCuW3iiRb8ptYYz0NiIs5NjEEO+ajejfc7kZj6M31os=";
+-    hash = "sha256-Twi2Kixx1lIesVwxUkvAlvq0w+P7bdpwTuxNwRsNYQ8=";
++    hash = "sha256-b8YYLsEmbr/XP04aB5u2DMPc0hpgaYYspyWzSGuYccQ=";
    };
  
--  vendorHash = "sha256-FWLEuSdhXSQJMd4PiiPTFC8aXkIlQ9LhL6/Dq7LkPPc=";
-+  vendorHash = "sha256-VuUzo+afUazXH7jaR4Qm5Kfr6qiyHqdGLJWS3MX8oOA=";
+-  vendorHash = "sha256-GjhpdcdRpxQczpkohBXTodwDcW9THSDJ9uQDDQY0hv0=";
++  vendorHash = "sha256-Zv70C1JkOjOrncNuox8yh2LB31gVcXxr01l+o7HRXm0=";
+ 
    proxyVendor = true;
  
-   patchPhase = ''
