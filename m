@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blst: init at 0.3.10
-Date: Sat, 17 Jun 2023 15:52:50 +0000
-Message-ID: <220486.rc1233084143@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jun 2023 15:53:08 +0000
+Message-ID: <220486.rc1233084165@nixpkgs.nixlore.dev>
 In-Reply-To: <220486.patch.5bbd857794eb@nixpkgs.nixlore.dev>
 References: <220486@nixpkgs.nixlore.dev> <220486.patch.5bbd857794eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#discussion_r1233084143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#discussion_r1233084165
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/blst/default.nix b/pkgs/development/libraries/blst/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  name = "blst-0.3.10";
-> +
 > +  src = fetchFromGitHub {
 > +    owner = "supranational";
 > +    repo = "blst";
 > +    rev = "03b5124029979755c752eec45f3c29674b558446";
 > +    sha256 = "01m28xxmm1x7riwyax7v9rycwl5isi06h2b2hl4gxnnylkayisn5";
+> +  };
+> +
+> +  buildPhase = "./build.sh";
 
-Use `hash` instead of `sha256`
+Missing hooks.
