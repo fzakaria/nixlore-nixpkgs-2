@@ -1,24 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/public-inbox: use DynamicUser for readers
-Date: Sat, 17 Jun 2023 08:25:32 +0000
-Message-ID: <234641.rc1232992634@nixpkgs.nixlore.dev>
-In-Reply-To: <234641.rc1232790837@nixpkgs.nixlore.dev>
-References: <234641@nixpkgs.nixlore.dev> <234641.rc1232790837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add cctv-viewer application
+Date: Sat, 17 Jun 2023 12:51:29 +0000
+Message-ID: <235013.rc1233040879@nixpkgs.nixlore.dev>
+In-Reply-To: <235013.patch.6d1cd33daacf@nixpkgs.nixlore.dev>
+References: <235013@nixpkgs.nixlore.dev> <235013.patch.6d1cd33daacf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234641#discussion_r1232992634
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235013#discussion_r1233040879
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
-> @@ -562,15 +571,22 @@ in
->                ls -1 "$inbox" | grep -q '^xap' ||
->                ${cfg.package}/bin/public-inbox-index "$inbox"
->              done
+> diff --git a/pkgs/applications/video/cctv-viewer/default.nix b/pkgs/applications/video/cctv-viewer/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    ffmpeg_4
+> +    qtbase
+> +    qtmultimedia
+> +    qttools
+> +  ];
 > +
-> +            # Older versions of the module did not make inboxes group-readable.
-> +            # chmod -R g+r ${stateDir}/inboxes
+> +  desktopItems = [
+> +    (makeDesktopItem {
 
-Oops, that must have been from when I was testing if it was necessary.
+Maybe use https://github.com/iEvgeny/cctv-viewer/blob/master/cctv-viewer.desktop
