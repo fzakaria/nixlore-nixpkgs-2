@@ -1,83 +1,90 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/nextcloud: fix declarative cache configuration
-Date: Sat, 17 Jun 2023 10:41:06 +0000
-Message-ID: <238234.patch.e1f24121ab3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/nextcloud: fix more issues related to redis tests
+Date: Sat, 17 Jun 2023 10:41:07 +0000
+Message-ID: <238234.patch.72ac27e2bb8f@nixpkgs.nixlore.dev>
 In-Reply-To: <238234@nixpkgs.nixlore.dev>
 References: <238234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238234/commits/e1f24121ab3a7e3f51effa417e454c3a42c507e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238234/commits/72ac27e2bb8f4ab28ef5e3be94c191c492f2f90a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's supposed to be `memcache.distributed`, not an associative PHP array
-named `memcache` with a key `distributed`.
+* Ensure that the redis cache is actually used in the "trivial" case
+  (`with-postgresql-and-redis`)
+* Test against all Nextcloud versions we've packaged
+* Actually set a secret to make sure that the provided secret is
+  properly read by Nextcloud.
+* Add myself as maintainer to the secret-test to make sure that I don't
+  miss any more changes like this that could break the functionality of
+  that feature.
 
-This was probably never caught because the initial `grep -q` check in
-the test was invalid: `redis-cli` prints nothing if no keys can be found
-when not writing to a tty apparently.
-
-(cherry picked from commit 3df3a8989227c3635d0e695267644907bb53d470)
+(cherry picked from commit cac7282c17494c669d7e42cdad70da428e1f045a)
 ---
- nixos/modules/services/web-apps/nextcloud.nix         |  6 ++----
- .../nextcloud/with-declarative-redis-and-secrets.nix  | 11 +++--------
- 2 files changed, 5 insertions(+), 12 deletions(-)
+ .../with-declarative-redis-and-secrets.nix        | 15 ++++++++++-----
+ .../tests/nextcloud/with-postgresql-and-redis.nix |  3 +++
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index e2f335fa3397..88052e749302 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1064,10 +1064,8 @@ in {
-       services.nextcloud = lib.mkIf cfg.configureRedis {
-         caching.redis = true;
-         extraOptions = {
--          memcache = {
--            distributed = ''\OC\Memcache\Redis'';
--            locking = ''\OC\Memcache\Redis'';
--          };
-+          "memcache.distributed" = ''\OC\Memcache\Redis'';
-+          "memcache.locking" = ''\OC\Memcache\Redis'';
-           redis = {
-             host = config.services.redis.servers.nextcloud.unixSocket;
-             port = 0;
 diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-index ce0019e9da4a..80151947800c 100644
+index 80151947800c..915fa58ab145 100644
 --- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
 +++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-@@ -40,16 +40,11 @@ in {
-         secretFile = "/etc/nextcloud-secrets.json";
+@@ -1,4 +1,5 @@
+-import ../make-test-python.nix ({ pkgs, ...}: let
++args@{ nextcloudVersion ? 27, ... }:
++(import ../make-test-python.nix ({ pkgs, ...}: let
+   username = "custom_admin_username";
+   # This will be used both for redis and postgresql
+   pass = "hunter2";
+@@ -9,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...}: let
+ in {
+   name = "nextcloud-with-declarative-redis";
+   meta = with pkgs.lib.maintainers; {
+-    maintainers = [ eqyiel ];
++    maintainers = [ eqyiel ma27 ];
+   };
  
-         extraOptions.redis = {
--          host = "/run/redis/redis.sock";
--          port = 0;
-           dbindex = 0;
-           timeout = 1.5;
-           # password handled via secretfile below
-         };
--        extraOptions.memcache = {
--          local = "\OC\Memcache\Redis";
--          locking = "\OC\Memcache\Redis";
--        };
-+        configureRedis = true;
+   nodes = {
+@@ -22,6 +23,7 @@ in {
+       services.nextcloud = {
+         enable = true;
+         hostName = "nextcloud";
++        package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
+         caching = {
+           apcu = false;
+           redis = true;
+@@ -47,8 +49,11 @@ in {
+         configureRedis = true;
        };
  
-       services.redis.servers."nextcloud".enable = true;
-@@ -74,7 +69,7 @@ in {
+-      services.redis.servers."nextcloud".enable = true;
+-      services.redis.servers."nextcloud".port = 6379;
++      services.redis.servers."nextcloud" = {
++        enable = true;
++        port = 6379;
++        requirePass = "secret";
++      };
  
-       # This file is meant to contain secret options which should
-       # not go into the nix store. Here it is just used to set the
--      # databyse type to postgres.
-+      # redis password.
-       environment.etc."nextcloud-secrets.json".text = ''
-         {
-           "redis": {
-@@ -117,6 +112,6 @@ in {
-     )
- 
+       systemd.services.nextcloud-setup= {
+         requires = ["postgresql.service"];
+@@ -114,4 +119,4 @@ in {
      # redis cache should not be empty
--    nextcloud.fail("redis-cli KEYS * | grep -q 'empty array'")
+     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
+   '';
+-})
++})) args
+diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+index 1cbb13104287..a91208e6cdc4 100644
+--- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
++++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
+@@ -89,5 +89,8 @@ in {
+         "${withRcloneEnv} ${diffSharedFile}"
+     )
+     nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${adminuser}\"")
++
++    # redis cache should not be empty
 +    nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
    '';
- })
+ })) args
