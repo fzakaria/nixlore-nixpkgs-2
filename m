@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.8.1 -> 0.8.2
-Date: Sat, 17 Jun 2023 14:28:35 +0000
-Message-ID: <237913.c1595774735@nixpkgs.nixlore.dev>
-In-Reply-To: <237913@nixpkgs.nixlore.dev>
-References: <237913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
+Date: Sat, 17 Jun 2023 15:36:31 +0000
+Message-ID: <237824.rc1233081248@nixpkgs.nixlore.dev>
+In-Reply-To: <237824.rc1231485494@nixpkgs.nixlore.dev>
+References: <237824@nixpkgs.nixlore.dev> <237824.rc1231485494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237913#issuecomment-1595774735
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1233081248
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #238274
+> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +          Configuration written to $GUACAMOLE_HOME/user-mapping.xml
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.services.guacamole = {
+
+Done, now the service runs with its own user.
