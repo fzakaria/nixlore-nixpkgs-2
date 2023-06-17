@@ -1,41 +1,40 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] librewolf: 113.0-1 -> 114.0.1-2
-Date: Sat, 17 Jun 2023 16:20:10 +0000
-Message-ID: <238291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf: 113.0-1 -> 114.0.1-2
+Date: Sat, 17 Jun 2023 16:20:11 +0000
+Message-ID: <238291.patch.dddae60c4b65@nixpkgs.nixlore.dev>
+In-Reply-To: <238291@nixpkgs.nixlore.dev>
+References: <238291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238291/commits/dddae60c4b656de7945a5bb541519c25b2bc0e74
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-Backport of https://github.com/NixOS/nixpkgs/pull/237072
 (cherry picked from commit a8fc5424ad2299c59ca8b1de1f662872c343acc0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238291
-base-commit: 46d280d4be05178429cddf32bca20f005c064e35
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index fe4ad087cf08..4cf598d49f3e 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "113.0-1",
++  "packageVersion": "114.0.1-2",
+   "source": {
+-    "rev": "113.0-1",
+-    "sha256": "0cqb9lphaqvmf443ha6fhd8q7qyy09bsg923rq8jy8cjmhkq2n6i"
++    "rev": "114.0.1-2",
++    "sha256": "1di8kfzc27wz89cfq8xgs17lyayikpmqwn5npdzllzppp0dx0894"
+   },
+   "firefox": {
+-    "version": "113.0",
+-    "sha512": "96b0f0774083270f4fcce06085b177ced25ba05da7291d777f1da1d5bbad30721bc6363b76e06ccb64fc092778c8326a426a8bfdfa3cbaafd4f1169b924744a5"
++    "version": "114.0.1",
++    "sha512": "d422982e0271a68aa8064977b3a6b6f9412a30e7261ba06385c416e00e8ba0eb488d81a8929355fc92d35469d3308ec928f00e4de7248ed6390d5d900d7bce8f"
+   }
+ }
