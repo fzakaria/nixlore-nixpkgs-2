@@ -1,13 +1,13 @@
-From: "Piturnah" <Piturnah@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
-Date: Sat, 17 Jun 2023 16:33:17 +0000
-Message-ID: <237862.rc1233089789@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jun 2023 16:40:04 +0000
+Message-ID: <237862.rc1233091145@nixpkgs.nixlore.dev>
 In-Reply-To: <237862.rc1233082536@nixpkgs.nixlore.dev>
 References: <237862@nixpkgs.nixlore.dev> <237862.rc1233082536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862#discussion_r1233089789
-X-GitHub-Login: Piturnah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862#discussion_r1233091145
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ pkg-config ];
 > +  buildInputs = [ openssl ];
 
-I'm very new to NixOS so I'm not sure, having trouble even understanding the purpose of `nativeBuildInputs` vs `buildInputs`.
+A quick search on Google : https://discourse.nixos.org/t/use-buildinputs-or-nativebuildinputs-for-nix-shell/8464
 
-I based this on the inputs for [gitoxide](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/applications/version-management/gitoxide/default.nix) which also takes a dependency on openssl, and it allowed the derivation to build fine on my system.
-
-How can I test if it needs to be also in `nativeBuildInputs` for other systems?
+Try to move openssl in nativebuildinputs and test your derivation to see if it works.
