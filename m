@@ -1,20 +1,17 @@
-From: "joaojacome" <joaojacome@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-destkop-wayland: Failed to load GLES library: libGLESv2.so.2
-Date: Wed, 14 Jun 2023 13:40:53 +0000
-Message-ID: <158947.c1591233276@nixpkgs.nixlore.dev>
-In-Reply-To: <158947@nixpkgs.nixlore.dev>
-References: <158947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust: init at 0.7.8
+Date: Sat, 17 Jun 2023 13:36:48 +0000
+Message-ID: <158980.c1595762833@nixpkgs.nixlore.dev>
+In-Reply-To: <158980@nixpkgs.nixlore.dev>
+References: <158980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158947#issuecomment-1591233276
-X-GitHub-Login: joaojacome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158980#issuecomment-1595762833
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Recently `vscode` has been pretty unstable on `wayland` for me, often crashing on startup with the same error (but not always?!). (Later there are also some related warnings (e.g. `wayland_surface.cc(149)] Server doesn't support zcr_alpha_compositing_v1.`), but I think these are not supposed to be fatal... )
+Closing this issue since I get no feedback from the author and the extension is now deprecated.
 
-Same happening here. I've no idea why vscode sometimes fails to find that lib.
-
---- UPDATE
-on vscode, it doesn't look like not finding that lib is causing it to crash. When I run `code --verbose` the error is still there, but it doesn't crash.
+https://marketplace.visualstudio.com/items?itemName=rust-lang.rust
