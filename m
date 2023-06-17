@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lombok: 1.18.26 -> 1.18.28
-Date: Sat, 17 Jun 2023 09:27:33 +0000
-Message-ID: <238220.patch.6c504b7a3378@nixpkgs.nixlore.dev>
-In-Reply-To: <238220@nixpkgs.nixlore.dev>
-References: <238220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
+Date: Sat, 17 Jun 2023 09:27:55 +0000
+Message-ID: <238117.rc1233009235@nixpkgs.nixlore.dev>
+In-Reply-To: <238117.rc1232873289@nixpkgs.nixlore.dev>
+References: <238117@nixpkgs.nixlore.dev> <238117.rc1232873289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238220/commits/6c504b7a337864067b5f5fa469215244ae313d95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1233009235
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/lombok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16678,7 +16678,8 @@ with pkgs;
+>  
+>    ograc = callPackage ../development/tools/rust/ograc { };
+>  
+> -  opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
+> +  inherit (callPackages ../development/compilers/opensmalltalk-vm { })
+> +    squeak-cog-spur squeak-stack-spur newspeak-cog-spur;
 
-diff --git a/pkgs/development/libraries/java/lombok/default.nix b/pkgs/development/libraries/java/lombok/default.nix
-index 45f030270152..ed1d4af35fbd 100644
---- a/pkgs/development/libraries/java/lombok/default.nix
-+++ b/pkgs/development/libraries/java/lombok/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lombok";
--  version = "1.18.26";
-+  version = "1.18.28";
- 
-   src = fetchurl {
-     url = "https://projectlombok.org/downloads/lombok-${version}.jar";
--    sha256 = "sha256-KvH6g2hIdhtuUUQOxii0ncOAgOmHG7NScB+4yDWAh88=";
-+    sha256 = "sha256-t3TcT8pUMiXYtejBY360E8Q2Oy5hPpUiJ3b3kqjOwOA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Flattening makes the VMs discoverable by `callPackage`. If a package has the argument `opensmalltalk-vm` then the VM that the package uses can't be adjusted later with `override`. Unless  packages that depend on a VM in the attrset have their VM selected for them at `all-packages.nix` with a `callPackge … { inherit (opensmalltalk-vm) …; }` expression.
