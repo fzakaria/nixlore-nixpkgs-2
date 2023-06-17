@@ -1,48 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] gallery-dl: 1.25.5 -> 1.25.6
-Date: Sat, 17 Jun 2023 13:28:28 +0000
-Message-ID: <238266.patch.2cb794f5089a@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python311Packages.pysigma-backend-insightidr: 0.1.9 -> 0.2.1
+Date: Sat, 17 Jun 2023 13:28:29 +0000
+Message-ID: <238266.patch.0a51cfe16056@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/2cb794f5089a8571599fd3880b440b96decce5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/0a51cfe160561c5332ecf20785f092a78e07c091
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mikf/gallery-dl/blob/v1.25.6/CHANGELOG.md
+Diff: https://github.com/SigmaHQ/pySigma-backend-insightidr/compare/refs/tags/v0.1.9...v0.2.1
 ---
- pkgs/applications/misc/gallery-dl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pysigma-backend-insightidr/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index f0e5994a23c7..d7450d59d99d 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+index 18b85d41939a..87612e80eb52 100644
+--- a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
+@@ -10,7 +10,7 @@
  
- buildPythonApplication rec {
-   pname = "gallery-dl";
--  version = "1.25.5";
-+  version = "1.25.6";
-   format = "setuptools";
+ buildPythonPackage rec {
+   pname = "pysigma-backend-insightidr";
+-  version = "0.1.9";
++  version = "0.2.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "gallery_dl";
--    sha256 = "sha256-IFzKVHIuZZ2WLk23ZqyxvwxXF45f2O/VAqQ/j98x4ag=";
-+    sha256 = "sha256-CCTO/1t6lIK2nQKtqgWq0HAm760t5tOhg8v99zUkY/U=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "SigmaHQ";
+     repo = "pySigma-backend-insightidr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/oHwWe8EcE1CS/hOmzJm9smfRLS/wShfbSGqOuvp8rU=";
++    hash = "sha256-0VBnbThEkGhpxkGNBop0rPYn0NujyrK+ei/2+2f3Wno=";
    };
  
-   propagatedBuildInputs = [
-@@ -36,7 +36,7 @@ buildPythonApplication rec {
-   meta = with lib; {
-     description = "Command-line program to download image-galleries and -collections from several image hosting sites";
-     homepage = "https://github.com/mikf/gallery-dl";
--    changelog = "https://github.com/mikf/gallery-dl/raw/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/mikf/gallery-dl/blob/v${version}/CHANGELOG.md";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ dawidsowa marsam ];
-   };
+   nativeBuildInputs = [
