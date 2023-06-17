@@ -1,95 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] dbeaver: cleanup
-Date: Sat, 17 Jun 2023 13:28:03 +0000
-Message-ID: <238266.patch.c6d2f2a85f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] steampipe: 0.20.5 -> 0.20.6
+Date: Sat, 17 Jun 2023 13:28:04 +0000
+Message-ID: <238266.patch.8c1f7e21f0ec@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/c6d2f2a85f797f4d79c92559f5b0704f76594c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/8c1f7e21f0ecd1314429c77e298182547398b23c
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dbeaver/default.nix  | 23 +++++++++++----------
- pkgs/development/java-modules/maven-fod.nix |  4 ++--
- 2 files changed, 14 insertions(+), 13 deletions(-)
+ pkgs/tools/misc/steampipe/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 82d8a0f54216..a42fb298df01 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -19,24 +19,25 @@
- , javaPackages
- }:
+diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
+index 0b4bfb48091c..5faf48123140 100644
+--- a/pkgs/tools/misc/steampipe/default.nix
++++ b/pkgs/tools/misc/steampipe/default.nix
+@@ -2,16 +2,16 @@
  
--let mavenJdk17 = maven.override {
--  jdk = jdk17;
--};
--
--in (javaPackages.mavenfod.override {
--  maven = mavenJdk17; # use overridden maven version (see dbeaver's entry in all-packages.nix)
-+let
-+  mavenJdk17 = maven.override {
-+    jdk = jdk17;
-+  };
-+in
-+(javaPackages.mavenfod.override {
-+  maven = mavenJdk17;
- }) rec {
-   pname = "dbeaver";
--  version = "22.2.2"; # When updating also update mvnSha256
-+  version = "22.2.2"; # When updating also update mvnHash
+ buildGoModule rec {
+   pname = "steampipe";
+-  version = "0.20.5";
++  version = "0.20.6";
  
    src = fetchFromGitHub {
-     owner = "dbeaver";
-     repo = "dbeaver";
-     rev = version;
--    sha256 = "sha256-TUdtrhQ1JzqZx+QNauNA1P/+WDSSeOGIgGX3SdS0JTI=";
-+    hash = "sha256-TUdtrhQ1JzqZx+QNauNA1P/+WDSSeOGIgGX3SdS0JTI=";
+     owner = "turbot";
+     repo = "steampipe";
+     rev = "v${version}";
+-    sha256 = "sha256-hpI667LNXwLhA/MgnlfLc/jk88ec94faV8hLnlAJ6ew=";
++    sha256 = "sha256-tCuW3iiRb8ptYYz0NiIs5NjEEO+ajejfc7kZj6M31os=";
    };
  
--  mvnSha256 = "87pf7XRXCuZlAbL54pX+a5Lo/874DmUr/W37/V+5YpQ=";
-+  mvnHash = "sha256-87pf7XRXCuZlAbL54pX+a5Lo/874DmUr/W37/V+5YpQ=";
-   mvnParameters = "-P desktop,all-platforms";
+-  vendorHash = "sha256-FWLEuSdhXSQJMd4PiiPTFC8aXkIlQ9LhL6/Dq7LkPPc=";
++  vendorHash = "sha256-VuUzo+afUazXH7jaR4Qm5Kfr6qiyHqdGLJWS3MX8oOA=";
+   proxyVendor = true;
  
-   nativeBuildInputs = [
-@@ -80,7 +81,7 @@ in (javaPackages.mavenfod.override {
-         aarch64-darwin = "aarch64";
-         aarch64-linux = "aarch64";
-         x86_64-darwin = "x86_64";
--        x86_64-linux  = "x86_64";
-+        x86_64-linux = "x86_64";
-       };
- 
-       systemPlatform = platformMap.${stdenv.hostPlatform.system} or (throw "dbeaver not supported on ${stdenv.hostPlatform.system}");
-@@ -133,7 +134,7 @@ in (javaPackages.mavenfod.override {
-     '';
-     sourceProvenance = with sourceTypes; [
-       fromSource
--      binaryBytecode  # dependencies from maven
-+      binaryBytecode # dependencies from maven
-     ];
-     license = licenses.asl20;
-     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
-diff --git a/pkgs/development/java-modules/maven-fod.nix b/pkgs/development/java-modules/maven-fod.nix
-index ba6ec8ae9e0e..8f56c4aa9b32 100644
---- a/pkgs/development/java-modules/maven-fod.nix
-+++ b/pkgs/development/java-modules/maven-fod.nix
-@@ -4,12 +4,12 @@
- }:
- 
- { src
--, patches ? []
-+, patches ? [ ]
- , pname
- , version
- , mvnSha256 ? "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
- , mvnHash ? "sha256-${mvnSha256}"
--, mvnFetchExtraArgs ? {}
-+, mvnFetchExtraArgs ? { }
- , mvnParameters ? ""
- , ...
- } @args:
+   patchPhase = ''
