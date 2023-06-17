@@ -1,88 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/nextcloud: fix more issues related to redis tests
-Date: Sat, 17 Jun 2023 12:07:00 +0000
-Message-ID: <238250.patch.cac7282c1749@nixpkgs.nixlore.dev>
-In-Reply-To: <238250@nixpkgs.nixlore.dev>
-References: <238250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texlive.tlpdb.nix: better sed technique, missing texlive.infra dependency
+Date: Sat, 17 Jun 2023 12:08:40 +0000
+Message-ID: <238251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238250/commits/cac7282c17494c669d7e42cdad70da428e1f045a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238251
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Ensure that the redis cache is actually used in the "trivial" case
-  (`with-postgresql-and-redis`)
-* Test against all Nextcloud versions we've packaged
-* Actually set a secret to make sure that the provided secret is
-  properly read by Nextcloud.
-* Add myself as maintainer to the secret-test to make sure that I don't
-  miss any more changes like this that could break the functionality of
-  that feature.
----
- .../with-declarative-redis-and-secrets.nix        | 15 ++++++++++-----
- .../tests/nextcloud/with-postgresql-and-redis.nix |  3 +++
- 2 files changed, 13 insertions(+), 5 deletions(-)
+###### Description of changes
+Some ground work for #225503, which requires extracting more info from texlive.tlpdb.xz, so the sed script needs to be understandable.
 
-diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-index 80151947800c..915fa58ab145 100644
---- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-+++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-@@ -1,4 +1,5 @@
--import ../make-test-python.nix ({ pkgs, ...}: let
-+args@{ nextcloudVersion ? 27, ... }:
-+(import ../make-test-python.nix ({ pkgs, ...}: let
-   username = "custom_admin_username";
-   # This will be used both for redis and postgresql
-   pass = "hunter2";
-@@ -9,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...}: let
- in {
-   name = "nextcloud-with-declarative-redis";
-   meta = with pkgs.lib.maintainers; {
--    maintainers = [ eqyiel ];
-+    maintainers = [ eqyiel ma27 ];
-   };
- 
-   nodes = {
-@@ -22,6 +23,7 @@ in {
-       services.nextcloud = {
-         enable = true;
-         hostName = "nextcloud";
-+        package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
-         caching = {
-           apcu = false;
-           redis = true;
-@@ -47,8 +49,11 @@ in {
-         configureRedis = true;
-       };
- 
--      services.redis.servers."nextcloud".enable = true;
--      services.redis.servers."nextcloud".port = 6379;
-+      services.redis.servers."nextcloud" = {
-+        enable = true;
-+        port = 6379;
-+        requirePass = "secret";
-+      };
- 
-       systemd.services.nextcloud-setup= {
-         requires = ["postgresql.service"];
-@@ -114,4 +119,4 @@ in {
-     # redis cache should not be empty
-     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-   '';
--})
-+})) args
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 1cbb13104287..a91208e6cdc4 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -89,5 +89,8 @@ in {
-         "${withRcloneEnv} ${diffSharedFile}"
-     )
-     nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${adminuser}\"")
-+
-+    # redis cache should not be empty
-+    nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-   '';
- })) args
+I meant for this PR to be a sanity check that the new sed script produced the same evaluation, but now it's become a bugfix for texlive-script, which depends on texlive.infra and the previous sed script somehow missed that.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238251
+base-commit: c7d2bb3d0011b45e502435e3f2fa37cb5db2ae82
