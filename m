@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2023.8 -> 1.2023.9
-Date: Sat, 17 Jun 2023 16:23:35 +0000
-Message-ID: <238293.patch.b87dce7345ea@nixpkgs.nixlore.dev>
-In-Reply-To: <238293@nixpkgs.nixlore.dev>
-References: <238293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [22.11] nextcloud27: init 27.0.0, fix cache configuration, app updates
+Date: Sat, 17 Jun 2023 16:24:36 +0000
+Message-ID: <238252.merged.1687019076@nixpkgs.nixlore.dev>
+In-Reply-To: <238252@nixpkgs.nixlore.dev>
+References: <238252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238293/commits/b87dce7345ea08a9af8646586ae6f9cb3f8e2234
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238252
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index a598b89b4811..df5ef187e730 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2023.8";
-+  version = "1.2023.9";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml/releases/download/v${version}/plantuml-pdf-${version}.jar";
--    sha256 = "sha256-Di0YqVFfvPtwog33RIxhzcb8QSChIPrkXvMl5jrYS6c=";
-+    sha256 = "sha256-/X3eKLl+nXkWIjMB3w9oKBMfEJvdIdrleaYQMFJoXK0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into release-22.11 as 50d2e0780758fcb41cf5e494a51624cbf6c40b20.
