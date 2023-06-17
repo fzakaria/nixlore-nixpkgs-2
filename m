@@ -1,54 +1,27 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsm-client: 8.1.17.2 -> 8.1.19.0
-Date: Sat, 17 Jun 2023 09:16:18 +0000
-Message-ID: <238217.patch.5ff5b2ae4cea@nixpkgs.nixlore.dev>
-In-Reply-To: <238217@nixpkgs.nixlore.dev>
-References: <238217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
+Date: Sat, 17 Jun 2023 09:18:09 +0000
+Message-ID: <238117.rc1233007982@nixpkgs.nixlore.dev>
+In-Reply-To: <238117.rc1232873272@nixpkgs.nixlore.dev>
+References: <238117@nixpkgs.nixlore.dev> <238117.rc1232873272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238217/commits/5ff5b2ae4cea8fa54fe14ad38e3bad1c7a226d63
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1233007982
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Update History" (release notes):
-https://www.ibm.com/support/pages/node/6998343
+> diff --git a/pkgs/development/compilers/opensmalltalk-vm/default.nix b/pkgs/development/compilers/opensmalltalk-vm/default.nix
+> @@ -103,84 +92,102 @@ let
+> [...]
+> -      "newspeak-cog-spur" = buildVM {
+> -        platformDir = "linux64x64";
+> -        vmName = "newspeak.cog.spur";
+> +  newspeak-cog-spur = buildVM {
+> +    vmName = "newspeak.cog.spur";
+> +    platforms = {
+> +      x86_64-linux = (final: prev: {
+>          scriptName = "newspeak";
 
-With this release, IBM renamed the product from
-"IBM Spectrum Protect" to "IBM Storage Protect":
-https://www.ibm.com/support/pages/node/6964770
-However, URLs apparently haven't been changed (yet).
----
- pkgs/tools/backup/tsm-client/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
-index 80097ade0902..66829d3ab048 100644
---- a/pkgs/tools/backup/tsm-client/default.nix
-+++ b/pkgs/tools/backup/tsm-client/default.nix
-@@ -72,9 +72,9 @@ let
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     maintainers = [ lib.maintainers.yarny ];
--    description = "IBM Spectrum Protect (Tivoli Storage Manager) CLI and API";
-+    description = "IBM Storage Protect (Tivoli Storage Manager) CLI and API";
-     longDescription = ''
--      IBM Spectrum Protect (Tivoli Storage Manager) provides
-+      IBM Storage Protect (Tivoli Storage Manager) provides
-       a single point of control for backup and recovery.
-       This package contains the client software, that is,
-       a command line client and linkable libraries.
-@@ -104,10 +104,10 @@ let
- 
-   unwrapped = stdenv.mkDerivation rec {
-     name = "tsm-client-${version}-unwrapped";
--    version = "8.1.17.2";
-+    version = "8.1.19.0";
-     src = fetchurl {
-       url = mkSrcUrl version;
--      hash = "sha512-DZCXb3fZO2VYJJJUdjGt9TSdrYNhf8w7QMgEERzX8xb74jjA+UPNI2dbNCeja/vrgRYLYipWZPyjTQJmkxlM/g==";
-+      hash = "sha512-HF4w8R6R+7gfIFsYlO3R6mkDxMo4TvL/KeK7IuuspGLiajGnBU2B7yg9/oUiT11YUBHjklaINyceQWWJoFSQJw==";
-     };
-     inherit meta passthru;
- 
+This way of doing it is quite convoluted and it could done using `overrideAttrs` on a `mkDerivation` result for each VM and platform combination to produce the same `.drv`. The reason I did it like this was to use a per-VM attrset of platforms to set `meta.platforms` for each VM package, which makes all VMs available on all platforms except broken where not supported. I also did it this way so that `mkDerivation` is called as late as possible, rather than call it for a broken VM configuration and use `overrideAttrs` later in the same file.
