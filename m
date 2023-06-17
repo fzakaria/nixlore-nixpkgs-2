@@ -1,26 +1,84 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
-Date: Sat, 17 Jun 2023 02:06:28 +0000
-Message-ID: <235802.c1595578012@nixpkgs.nixlore.dev>
-In-Reply-To: <235802@nixpkgs.nixlore.dev>
-References: <235802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-api-python-client: 2.84.0 -> 2.88.0
+Date: Sat, 17 Jun 2023 05:47:21 +0000
+Message-ID: <235793.c1595634273@nixpkgs.nixlore.dev>
+In-Reply-To: <235793@nixpkgs.nixlore.dev>
+References: <235793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#issuecomment-1595578012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235793#issuecomment-1595634273
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So propagatedBuildInputs is a python-packaging specific way to both specify a buildInput and also provide those packages along for any package which references the provider?
+Result of `nixpkgs-review pr 235793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`propagatedBuildInputs` is not specific to python, but this is how it works.
-You may also be interested in this [Nix Pill](https://nixos.org/guides/nix-pills/basic-dependencies-and-hooks.html#idm140737319449296).
+  4 packages marked as broken and skipped:
 
-> IE referencing async-tkinter-loop would then make available both async-tkinter-loop and tkinter in the referencing python context?
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
 
-Yes.
+  59 packages built:
 
->  And my test package did not reveal this lack because it itself was already also specifying tkinter as a dependency?
-
-Yes. That's why we need `pythonImportsCheck`.
+- beancount (python310Packages.beancount)
+- beancount.dist (python310Packages.beancount.dist)
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- fava
+- fava.dist
+- gam
+- gcalcli
+- gcalcli.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- goobook (python310Packages.goobook)
+- goobook.dist (python310Packages.goobook.dist)
+- gyb
+- home-assistant-component-tests.google_mail
+- lbdb
+- ledger2beancount
+- lieer
+- lieer.dist
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.beancount_docverif
+- python310Packages.beancount_docverif.dist
+- python310Packages.certbot-dns-google
+- python310Packages.certbot-dns-google.dist
+- python310Packages.drivelib
+- python310Packages.drivelib.dist
+- python310Packages.google-api-python-client
+- python310Packages.google-api-python-client.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.pydrive2
+- python310Packages.pydrive2.dist
+- python310Packages.weboob
+- python310Packages.weboob.dist
+- python311Packages.beancount
+- python311Packages.beancount.dist
+- python311Packages.beancount_docverif
+- python311Packages.beancount_docverif.dist
+- python311Packages.certbot-dns-google
+- python311Packages.certbot-dns-google.dist
+- python311Packages.drivelib
+- python311Packages.drivelib.dist
+- python311Packages.goobook
+- python311Packages.goobook.dist
+- python311Packages.google-api-python-client
+- python311Packages.google-api-python-client.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python311Packages.pydrive2
+- python311Packages.pydrive2.dist
+- python311Packages.weboob
+- python311Packages.weboob.dist
