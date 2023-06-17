@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asdf-vm: 0.11.3 -> 0.12.0
-Date: Sat, 17 Jun 2023 08:12:19 +0000
-Message-ID: <238209.patch.843dc7844732@nixpkgs.nixlore.dev>
-In-Reply-To: <238209@nixpkgs.nixlore.dev>
-References: <238209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Sat, 17 Jun 2023 08:17:54 +0000
+Message-ID: <238177.rc1232991181@nixpkgs.nixlore.dev>
+In-Reply-To: <238177.r1484717513@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev> <238177.r1484717513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238209/commits/843dc78447327ffc234b18e58c9caa4ade6509e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1232991181
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/asdf-vm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -32,30 +44,75 @@
+> [...]
+> +                    includedEngineArtifacts.platform.${os}.${architecture}))
+> +                [ ]
+> +                (builtins.attrNames includedEngineArtifacts.platform.${os})))
+> +            [ ]
+> +            (builtins.attrNames (includedEngineArtifacts.platform or { }))))
+> +      );
+> +
+> +  cacheDir = symlinkJoin {
 
-diff --git a/pkgs/tools/misc/asdf-vm/default.nix b/pkgs/tools/misc/asdf-vm/default.nix
-index 736cab2c1cb4..1341207a83bc 100644
---- a/pkgs/tools/misc/asdf-vm/default.nix
-+++ b/pkgs/tools/misc/asdf-vm/default.nix
-@@ -37,13 +37,13 @@ ${asdfReshimFile}
-   '';
- in stdenv.mkDerivation rec {
-   pname = "asdf-vm";
--  version = "0.11.3";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "asdf-vm";
-     repo = "asdf";
-     rev = "v${version}";
--    sha256 = "sha256-4y0XamKIZ7kftrsSb87qLizTBO6b2fdAyPauslwzo8c=";
-+    sha256 = "sha256-9U8B6KRn27RrMqWXAUTTy+hrOgMv5Ii4YGsOZeX5Bl0=";
-   };
- 
-   nativeBuildInputs = [
+We know that engine artifacts cannot be symlinked. Are we sure that other files in `bin/cache` can?
