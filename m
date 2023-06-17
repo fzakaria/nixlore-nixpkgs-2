@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enochecker-test: init at 0.9.0
-Date: Sat, 17 Jun 2023 01:52:24 +0000
-Message-ID: <237770.c1595573371@nixpkgs.nixlore.dev>
-In-Reply-To: <237770@nixpkgs.nixlore.dev>
-References: <237770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lime: init at 0.2.0.1
+Date: Sat, 17 Jun 2023 02:12:02 +0000
+Message-ID: <237973.c1595580428@nixpkgs.nixlore.dev>
+In-Reply-To: <237973@nixpkgs.nixlore.dev>
+References: <237973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237770#issuecomment-1595573371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237973#issuecomment-1595580428
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2336
+@ofborg build python310Packages.lime
+@ofborg build python311Packages.lime
