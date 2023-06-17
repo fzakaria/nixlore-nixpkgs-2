@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mesa: 23.0.3 -> 23.1.1
-Date: Sat, 17 Jun 2023 13:44:37 +0000
-Message-ID: <233220.c1595764213@nixpkgs.nixlore.dev>
-In-Reply-To: <233220@nixpkgs.nixlore.dev>
-References: <233220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.15 -> 1.9.2
+Date: Sat, 17 Jun 2023 13:51:11 +0000
+Message-ID: <233324.c1595765351@nixpkgs.nixlore.dev>
+In-Reply-To: <233324@nixpkgs.nixlore.dev>
+References: <233324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233220#issuecomment-1595764213
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233324#issuecomment-1595765351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in staging-next.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/989
