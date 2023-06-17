@@ -1,39 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] writers.makePythonWriter: fix interpreter executable
-Date: Sat, 17 Jun 2023 19:50:09 +0000
-Message-ID: <238317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] writers.makePythonWriter: fix interpreter executable
+Date: Sat, 17 Jun 2023 19:50:10 +0000
+Message-ID: <238317.patch.3ea5e8337304@nixpkgs.nixlore.dev>
+In-Reply-To: <238317@nixpkgs.nixlore.dev>
+References: <238317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238317/commits/3ea5e8337304e65b77f0d56ca872ddac6516b970
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238317
-base-commit: 835cf967865765fc31a5d15425c2a503068655fd
+ pkgs/build-support/writers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+index 2c26f350fbd7..3016a45b8a0f 100644
+--- a/pkgs/build-support/writers/default.nix
++++ b/pkgs/build-support/writers/default.nix
+@@ -264,8 +264,8 @@ let
+   makeScriptWriter {
+     interpreter =
+       if libraries == []
+-      then "${python}/bin/python"
+-      else "${python.withPackages (ps: libraries)}/bin/python"
++      then python.interpreter
++      else (python.withPackages (ps: libraries)).interpreter
+     ;
+     check = optionalString python.isPy3k (writeDash "pythoncheck.sh" ''
+       exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
