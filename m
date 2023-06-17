@@ -1,15 +1,15 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: discord-screenaudio
-Date: Sat, 17 Jun 2023 00:11:47 +0000
-Message-ID: <226504.c1595505382@nixpkgs.nixlore.dev>
-In-Reply-To: <226504@nixpkgs.nixlore.dev>
-References: <226504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] udisks: backport patch for crash on exit
+Date: Sat, 17 Jun 2023 18:03:31 +0000
+Message-ID: <226186.closed.1687025011@nixpkgs.nixlore.dev>
+In-Reply-To: <226186@nixpkgs.nixlore.dev>
+References: <226186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226504#issuecomment-1595505382
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226186
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can this issue be reopened pls
+Closed without merging.
