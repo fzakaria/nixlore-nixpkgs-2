@@ -1,38 +1,19 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-latexdiff: 1.3.0 -> 1.6.0
-Date: Sat, 17 Jun 2023 13:26:13 +0000
-Message-ID: <238265.patch.ad669fed5f16@nixpkgs.nixlore.dev>
-In-Reply-To: <238265@nixpkgs.nixlore.dev>
-References: <238265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benthos: 4.16.0 -> 4.17.0
+Date: Sat, 17 Jun 2023 13:26:18 +0000
+Message-ID: <238231.c1595760652@nixpkgs.nixlore.dev>
+In-Reply-To: <238231@nixpkgs.nixlore.dev>
+References: <238231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238265/commits/ad669fed5f160a2ceaa0265d340b232a7c0e24f9
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238231#issuecomment-1595760652
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/git-latexdiff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 238231` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/typesetting/git-latexdiff/default.nix b/pkgs/tools/typesetting/git-latexdiff/default.nix
-index 0bc8b7e073ec..154781d1ef18 100644
---- a/pkgs/tools/typesetting/git-latexdiff/default.nix
-+++ b/pkgs/tools/typesetting/git-latexdiff/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchFromGitLab, git, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "1.3.0";
-+  version = "1.6.0";
-   pname = "git-latexdiff";
- 
-   src = fetchFromGitLab {
--    sha256 = "05fnhr1pqvj8l25vi9hdccwfk4mv2f0pfhn05whbdvf66gyl4fs9";
--    rev = "v${version}";
-+    hash = "sha256-DMoGEbCBuqUGjbna3yDpD4WNTikPudYRD4Wy1pPG2mw=";
-+    rev = version;
-     repo = "git-latexdiff";
-     owner = "git-latexdiff";
-   };
+  1 package built:
+
+- benthos
