@@ -1,50 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python310Packages.django-mysql: 4.9.0 -> 4.10.0
-Date: Sat, 17 Jun 2023 13:28:34 +0000
-Message-ID: <238266.patch.446316d0d50f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] kube-router: unpin go1.19
+Date: Sat, 17 Jun 2023 13:28:35 +0000
+Message-ID: <238266.patch.4e94aa662d11@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/446316d0d50f0b851dfc7a3554e744d5ccab2449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4e94aa662d1135ea09896497fd7c1931245d21ae
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adamchainz/django-mysql/blob/4.10.0/docs/changelog.rst
-https://github.com/adamchainz/django-mysql/compare/refs/tags/4.9.0...4.10.0
 ---
- pkgs/development/python-modules/django-mysql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/kube-router/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                              | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-mysql/default.nix b/pkgs/development/python-modules/django-mysql/default.nix
-index 0a53c6489fe0..e05e59f2dab6 100644
---- a/pkgs/development/python-modules/django-mysql/default.nix
-+++ b/pkgs/development/python-modules/django-mysql/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-mysql";
--  version = "4.9.0";
-+  version = "4.10.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "adamchainz";
-     repo = "django-mysql";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mXAdwNqSIrWMh+YcCjksiqmkLSXGAd+ofyzJmiG+gNo=";
-+    hash = "sha256-5RmNYOY0m6BRD/3cENQLWPJ+dElR53oZaqk616kfQTA=";
+diff --git a/pkgs/applications/networking/cluster/kube-router/default.nix b/pkgs/applications/networking/cluster/kube-router/default.nix
+index 192ea2d4c970..a953a8b82be7 100644
+--- a/pkgs/applications/networking/cluster/kube-router/default.nix
++++ b/pkgs/applications/networking/cluster/kube-router/default.nix
+@@ -8,7 +8,7 @@ buildGoModule rec {
+     owner = "cloudnativelabs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-/ruSSq+iHmJDFHH+mLoqtdljAGlc15lXjTqq+luJIU8=";
++    hash = "sha256-/ruSSq+iHmJDFHH+mLoqtdljAGlc15lXjTqq+luJIU8=";
    };
  
-   nativeBuildInputs = [
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-   ];
+   vendorHash = "sha256-U2TvH4TPBI6verEcyv0Z+ZFAKbADgzncJhW1IAJw4Ms=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d72fbc6d63f..607d824f4faa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9250,9 +9250,7 @@ with pkgs;
  
-   meta = with lib; {
--    changelog = "https://django-mysql.readthedocs.io/en/latest/changelog.html";
-+    changelog = "https://github.com/adamchainz/django-mysql/blob/${version}/docs/changelog.rst";
-     description = "Extensions to Django for use with MySQL/MariaD";
-     homepage = "https://github.com/adamchainz/django-mysql";
-     license = licenses.mit;
+   kdiff3 = libsForQt5.callPackage ../tools/text/kdiff3 { };
+ 
+-  kube-router = callPackage ../applications/networking/cluster/kube-router {
+-    buildGoModule = buildGo119Module; # go 1.20 build failure
+-  };
++  kube-router = callPackage ../applications/networking/cluster/kube-router { };
+ 
+   kubepug = callPackage ../development/tools/kubepug { };
+ 
