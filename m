@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions: bump
-Date: Sat, 17 Jun 2023 14:01:00 +0000
-Message-ID: <238262.merged.1687010460@nixpkgs.nixlore.dev>
-In-Reply-To: <238262@nixpkgs.nixlore.dev>
-References: <238262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add zstd support for llvm 16
+Date: Sat, 17 Jun 2023 14:07:29 +0000
+Message-ID: <238266.c1595769379@nixpkgs.nixlore.dev>
+In-Reply-To: <238266@nixpkgs.nixlore.dev>
+References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238262
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266#issuecomment-1595769379
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a7242db844fdb9e64ee2d7cf345febaebb07b24.
+Can you detail more what is meant by zstd support and what does it bring concretely?
