@@ -1,52 +1,43 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] rsonpath: 0.4.0 -> 0.5.0
-Date: Sat, 17 Jun 2023 13:28:18 +0000
-Message-ID: <238266.patch.26e874456786@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] bfc: 1.10.0 -> 1.11.0
+Date: Sat, 17 Jun 2023 13:28:19 +0000
+Message-ID: <238266.patch.37f5963e8435@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/26e874456786f2ed8779a49741bee8650dfc244f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/37f5963e8435a58a9cea23d659296d38c9c0be0c
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v0ldek/rsonpath/compare/v0.4.0...v0.5.0
-
-Changelog: https://github.com/v0ldek/rsonpath/blob/v0.5.0/CHANGELOG.md
+Diff: https://github.com/Wilfred/bfc/compare/1.10.0...1.11.0
 ---
- pkgs/development/tools/misc/rsonpath/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/bfc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-index 3601356f172a..4eca879eebd3 100644
---- a/pkgs/development/tools/misc/rsonpath/default.nix
-+++ b/pkgs/development/tools/misc/rsonpath/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/compilers/bfc/default.nix b/pkgs/development/compilers/bfc/default.nix
+index 5c2c6d8ff42a..2dbc5e97a557 100644
+--- a/pkgs/development/compilers/bfc/default.nix
++++ b/pkgs/development/compilers/bfc/default.nix
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "rsonpath";
--  version = "0.4.0";
-+  version = "0.5.0";
+   pname = "bfc";
+-  version = "1.10.0";
++  version = "1.11.0";
  
    src = fetchFromGitHub {
-     owner = "v0ldek";
-     repo = "rsonpath";
-     rev = "v${version}";
--    hash = "sha256-F52IUTfQ2h5z0+WeLNCCmX8vre58ayncW4/lxIwo/T8=";
-+    hash = "sha256-J/KdnPvGZb1Y1IgcjtU2ZxzurjoUjo3oKVnxGeNwHHc=";
+     owner = "Wilfred";
+     repo = "bfc";
+     rev = version;
+-    hash = "sha256-pPx9S7EnrL6aIvLlrCjGDKNYLhzd6ud1RvN+qCiZGXk=";
++    hash = "sha256-uRQP3LS7cpG85BilkSaI+2WbEp/6zZcFrryMNO+n6EA=";
    };
  
--  cargoHash = "sha256-WY6wXnPh0rgjSkNMWOeOCl//kHlDk0z6Gvnjax33nvE=";
-+  cargoHash = "sha256-npnTXnRz2ktTc5c7p8vINdFwGJcbsRQ21D6lmtddl7Y=";
+-  cargoHash = "sha256-2m21FdSSFC6MsOeofHk6P4yGR3wZ3siLQTAtl4UbDBQ=";
++  cargoHash = "sha256-aQLUZzHBy5CBbp5SpsS5dFQYpD7Bc+4zTfLjA/nmMnE=";
  
-   buildNoDefaultFeatures = true;
-   buildFeatures = [
-@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "rq";
-   };
- }
+   buildInputs = [
+     libxml2
