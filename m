@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmc-utils: unstable-2023-04-17 -> unstable-2023-06-12
-Date: Sat, 17 Jun 2023 04:41:40 +0000
-Message-ID: <238195.patch.9c5fcd586427@nixpkgs.nixlore.dev>
-In-Reply-To: <238195@nixpkgs.nixlore.dev>
-References: <238195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-utils: 3.5.2 -> 3.6.0
+Date: Sat, 17 Jun 2023 05:12:52 +0000
+Message-ID: <238180.rc1232963668@nixpkgs.nixlore.dev>
+In-Reply-To: <238180.rc1232945722@nixpkgs.nixlore.dev>
+References: <238180@nixpkgs.nixlore.dev> <238180.rc1232945722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238195/commits/9c5fcd586427053012aae1ba94f89473b05b63c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238180#discussion_r1232963668
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mmc-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
+> @@ -7,20 +7,22 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "python-utils";
+> -  version = "3.5.2";
+> -  format = "setuptools";
+> +  version = "3.6.0";
+> +  format = "pyproject";
 
-diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
-index ee172f81f6df..fb1763a735de 100644
---- a/pkgs/os-specific/linux/mmc-utils/default.nix
-+++ b/pkgs/os-specific/linux/mmc-utils/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   pname = "mmc-utils";
--  version = "unstable-2023-04-17";
-+  version = "unstable-2023-06-12";
- 
-   src = fetchzip rec {
-     url = "https://git.kernel.org/pub/scm/utils/mmc/mmc-utils.git/snapshot/mmc-utils-${passthru.rev}.tar.gz";
--    passthru.rev = "145c74ab6f2e13a9a8ccdbbf1758afedb8a3965c";
--    sha256 = "cYLIO83uZHDe1COKtSN0SyFOoC3qrqMP0RNsOO9cQ70=";
-+    passthru.rev = "6d593efc3cd00e4debd0ffc5806246390dc66242";
-+    sha256 = "QOrU47cTPnvJHM40Bjq51VSSinmRnXCimk1h5mt4vNw=";
-   };
- 
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "prefix=$(out)" ];
+Good catch! I reverted it to setuptools. Thanks!
