@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-pdf: 0.1.6 -> 0.1.7
-Date: Sat, 17 Jun 2023 19:16:54 +0000
-Message-ID: <238308.merged.1687029414@nixpkgs.nixlore.dev>
-In-Reply-To: <238308@nixpkgs.nixlore.dev>
-References: <238308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codec2: 1.1.0 -> 1.1.1
+Date: Sat, 17 Jun 2023 19:26:57 +0000
+Message-ID: <238282.c1595840516@nixpkgs.nixlore.dev>
+In-Reply-To: <238282@nixpkgs.nixlore.dev>
+References: <238282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238308
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238282#issuecomment-1595840516
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 835cf967865765fc31a5d15425c2a503068655fd.
+@GrahamcOfBorg build freedv openwebrx sdrpp
+@GrahamcOfBorg build qradiolink
