@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.6.0 -> 0.7.0
-Date: Sat, 17 Jun 2023 14:26:27 +0000
-Message-ID: <238228.merged.1687011987@nixpkgs.nixlore.dev>
-In-Reply-To: <238228@nixpkgs.nixlore.dev>
-References: <238228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] libjxl: 0.8.1 -> 0.8.2
+Date: Sat, 17 Jun 2023 14:28:33 +0000
+Message-ID: <238274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238228
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238274
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c09e8eb8717e240ef9c5727c1cc9186db9fb309.
+Bot-based backport to `staging-23.05`, triggered by a label in #237913.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238274
+base-commit: aad2b70d38ec4f50c4a592293c5529699f753a9f
