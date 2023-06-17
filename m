@@ -1,106 +1,70 @@
 From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blueprint-compiler: 0.6.0 -> 0.8.1
-Date: Sat, 17 Jun 2023 17:05:36 +0000
-Message-ID: <238303.patch.74d8cf6138d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] textpieces: mark broken
+Date: Sat, 17 Jun 2023 17:05:37 +0000
+Message-ID: <238303.patch.4ba8610783e0@nixpkgs.nixlore.dev>
 In-Reply-To: <238303@nixpkgs.nixlore.dev>
 References: <238303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303/commits/74d8cf6138d485edb7e7b71cecb96c58c0b1b222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303/commits/4ba8610783e0b750fef7d49d36e5fa545f37b8a2
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/blueprint/default.nix           | 39 ++++++++++++++++---
- 1 file changed, 33 insertions(+), 6 deletions(-)
+ pkgs/tools/text/textpieces/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-index 0016c8a2c7d9..d75d4eeeef16 100644
---- a/pkgs/development/compilers/blueprint/default.nix
-+++ b/pkgs/development/compilers/blueprint/default.nix
-@@ -1,23 +1,27 @@
--{ fetchFromGitLab
-+{ dbus
-+, fetchFromGitLab
- , gobject-introspection
+diff --git a/pkgs/tools/text/textpieces/default.nix b/pkgs/tools/text/textpieces/default.nix
+index 7b20083a80bf..d9bd7a07b828 100644
+--- a/pkgs/tools/text/textpieces/default.nix
++++ b/pkgs/tools/text/textpieces/default.nix
+@@ -10,6 +10,7 @@
  , gtk4
- , lib
-+, libadwaita
-+, makeFontsConf
- , meson
- , ninja
- , python3
- , stdenv
- , testers
-+, xvfb-run
+ , libgee
+ , libadwaita
++, libportal-gtk4
+ , json-glib
+ , blueprint-compiler
+ , gtksourceview5
+@@ -20,17 +21,17 @@
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blueprint-compiler";
--  version = "0.6.0";
-+  version = "0.8.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jwestman";
-     repo = "blueprint-compiler";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-L6EGterkZ8EB6xSnJDZ3IMuOumpTpEGnU74X3UgC7k0=";
-+    hash = "sha256-3lj9BMN5aNujbhhZjObdTOCQfH5ERQCgGqIAw5eZIQc=";
+ let
+-  pythonEnv = python3.withPackages ( ps: with ps; [ pyyaml ] );
++  pythonEnv = python3.withPackages (ps: with ps; [ pyyaml ]);
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "textpieces";
+-  version = "3.4.0";
++  version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "liferooter";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-LQq6pjue72a4kIHhWtoxJi/eKxPa4du5sBQY97SG1gY=";
++    repo = "textpieces";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-3ZUHzt3oXYgsnJVDf83JUDhcF+0DLgFfOMtpKI/FTcE=";
    };
  
    nativeBuildInputs = [
-@@ -26,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libadwaita
-     (python3.withPackages (ps: with ps; [
-       pygobject3
-     ]))
-@@ -36,12 +41,34 @@ stdenv.mkDerivation (finalAttrs: {
-     gobject-introspection
-   ];
- 
--  doCheck = true;
--
-   nativeCheckInputs = [
-+    xvfb-run
-+    dbus
+@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+     glib
      gtk4
-   ];
- 
-+  env = {
-+    # Fontconfig error: Cannot load default config file: No such file: (null)
-+    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+  };
-+
-+  doCheck = true;
-+
-+  preBuild = ''
-+    # Fontconfig error: No writable cache directories
-+    export XDG_CACHE_HOME="$(mktemp -d)"
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    xvfb-run dbus-run-session \
-+      --config-file=${dbus}/share/dbus-1/session.conf \
-+      meson test --no-rebuild --print-errorlogs
-+
-+    runHook postCheck
-+  '';
-+
-   passthru.tests.version = testers.testVersion {
-     package = finalAttrs.finalPackage;
+     libadwaita
++    libportal-gtk4
+     libgee
+     json-glib
+     gtksourceview5
+@@ -72,5 +74,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ zendo ];
++    broken = true; # https://github.com/liferooter/textpieces/issues/130
    };
-@@ -51,6 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ benediktbroich ranfdev ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- })
+-}
++})
