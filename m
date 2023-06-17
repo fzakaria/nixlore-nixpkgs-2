@@ -1,45 +1,52 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] halp: 0.1.6 -> 0.1.7
-Date: Sat, 17 Jun 2023 13:28:17 +0000
-Message-ID: <238266.patch.f478287174ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] rsonpath: 0.4.0 -> 0.5.0
+Date: Sat, 17 Jun 2023 13:28:18 +0000
+Message-ID: <238266.patch.26e874456786@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/f478287174ff63a1a150e5862aec40b17d409e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/26e874456786f2ed8779a49741bee8650dfc244f
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/orhun/halp/compare/v0.1.6...v0.1.7
+Diff: https://github.com/v0ldek/rsonpath/compare/v0.4.0...v0.5.0
 
-Changelog: https://github.com/orhun/halp/blob/v0.1.7/CHANGELOG.md
+Changelog: https://github.com/v0ldek/rsonpath/blob/v0.5.0/CHANGELOG.md
 ---
- pkgs/tools/misc/halp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/rsonpath/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/halp/default.nix b/pkgs/tools/misc/halp/default.nix
-index 90b51e9b50d0..d9028a8392a8 100644
---- a/pkgs/tools/misc/halp/default.nix
-+++ b/pkgs/tools/misc/halp/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+index 3601356f172a..4eca879eebd3 100644
+--- a/pkgs/development/tools/misc/rsonpath/default.nix
++++ b/pkgs/development/tools/misc/rsonpath/default.nix
+@@ -7,16 +7,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "halp";
--  version = "0.1.6";
-+  version = "0.1.7";
+   pname = "rsonpath";
+-  version = "0.4.0";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "halp";
+     owner = "v0ldek";
+     repo = "rsonpath";
      rev = "v${version}";
--    hash = "sha256-VGfZwXB2MM8dfjc89LjHBalNFTvp6B6KI0lPOlkHDOQ=";
-+    hash = "sha256-SeBponGeQWKjbiS4GL8YA7y92BqLL+ja6ZSKAI3CeRM=";
+-    hash = "sha256-F52IUTfQ2h5z0+WeLNCCmX8vre58ayncW4/lxIwo/T8=";
++    hash = "sha256-J/KdnPvGZb1Y1IgcjtU2ZxzurjoUjo3oKVnxGeNwHHc=";
    };
  
--  cargoHash = "sha256-beYDb8+UKPLkkzey95Da8Ft2NwH2JZZsBLNvoW8FJN4=";
-+  cargoHash = "sha256-/mzbLsIc0PW5yx/m9eq3IWYM6i1MKvmOY+17/Bwjguk=";
+-  cargoHash = "sha256-WY6wXnPh0rgjSkNMWOeOCl//kHlDk0z6Gvnjax33nvE=";
++  cargoHash = "sha256-npnTXnRz2ktTc5c7p8vINdFwGJcbsRQ21D6lmtddl7Y=";
  
-   patches = [
-     # patch tests to point to the correct target directory
+   buildNoDefaultFeatures = true;
+   buildFeatures = [
+@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
++    mainProgram = "rq";
+   };
+ }
