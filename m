@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] meshcentral: 1.1.5 -> 1.1.6
-Date: Sat, 17 Jun 2023 13:22:02 +0000
-Message-ID: <238253.merged.1687008122@nixpkgs.nixlore.dev>
-In-Reply-To: <238253@nixpkgs.nixlore.dev>
-References: <238253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vscode-extensions.streetsidesoftware.code-spell-checker: 2.20.4 -> 2.20.5
+Date: Sat, 17 Jun 2023 13:23:22 +0000
+Message-ID: <238263.merged.1687008202@nixpkgs.nixlore.dev>
+In-Reply-To: <238263@nixpkgs.nixlore.dev>
+References: <238263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238253
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238263
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fbf939798bbce7dc3132ecba99782f0b1a8126c4.
+Merged into release-23.05 as a44bf9484215c9dbd5acbf937e5c1be582b30fc6.
