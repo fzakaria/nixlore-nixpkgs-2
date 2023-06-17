@@ -1,62 +1,31 @@
-From: "Joshua Trees" <me@jtrees.io>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phpExtensions.uv: init at 0.3.0
-Date: Sat, 17 Jun 2023 21:19:41 +0000
-Message-ID: <238329.patch.6b3d77b511c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/php-packages/uv/default.nix
+Date: Sat, 17 Jun 2023 21:19:42 +0000
+Message-ID: <238329.patch.29c09a204b62@nixpkgs.nixlore.dev>
 In-Reply-To: <238329@nixpkgs.nixlore.dev>
 References: <238329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238329/commits/6b3d77b511c1dea8f7a1f129364b5a74d5b236d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238329/commits/29c09a204b6296f3e8f7f8be095fcd999da3bb8f
 X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/uv/default.nix | 23 ++++++++++++++++++++
- pkgs/top-level/php-packages.nix              |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/php-packages/uv/default.nix
+ pkgs/development/php-packages/uv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/php-packages/uv/default.nix b/pkgs/development/php-packages/uv/default.nix
-new file mode 100644
-index 000000000000..83d4b8e3a076
---- /dev/null
+index 83d4b8e3a076..d681113ec6bc 100644
+--- a/pkgs/development/php-packages/uv/default.nix
 +++ b/pkgs/development/php-packages/uv/default.nix
-@@ -0,0 +1,23 @@
-+{ buildPecl, lib, fetchFromGitHub, libuv }:
-+
-+buildPecl rec {
-+  pname = "uv";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "amphp";
-+    repo = "ext-uv";
-+    rev = "v${version}";
-+    sha256 = "sha256-RYb7rszHbdTLfBi66o9hVkFwX+7RlcxH5PAw5frjpFg=";
-+  };
-+
-+  buildInputs = [ libuv ];
-+
-+  meta = with lib; {
-+    description = "Interface to libuv for php";
-+    license = licenses.php301;
-+    homepage = "https://github.com/amphp/ext-uv";
-+    maintainers = teams.php.members;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index c351b5a3f3d9..c796693168f2 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -294,6 +294,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -8,7 +8,7 @@ buildPecl rec {
+     owner = "amphp";
+     repo = "ext-uv";
+     rev = "v${version}";
+-    sha256 = "sha256-RYb7rszHbdTLfBi66o9hVkFwX+7RlcxH5PAw5frjpFg=";
++    hash = "sha256-RYb7rszHbdTLfBi66o9hVkFwX+7RlcxH5PAw5frjpFg=";
+   };
  
-     swoole = callPackage ../development/php-packages/swoole { };
- 
-+    uv = callPackage ../development/php-packages/uv { };
-+
-     xdebug = callPackage ../development/php-packages/xdebug { };
- 
-     yaml = callPackage ../development/php-packages/yaml { };
+   buildInputs = [ libuv ];
