@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python310Packages.somajo: 2.2.3 -> 2.2.4
-Date: Sat, 17 Jun 2023 13:28:31 +0000
-Message-ID: <238266.patch.f505c066c523@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] hydroxide: 0.2.26 -> 0.2.27
+Date: Sat, 17 Jun 2023 13:28:32 +0000
+Message-ID: <238266.patch.d9faa3063007@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/f505c066c523fad9a4c892c03b6ce6d2bae02ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/d9faa306300710e5c3546e4ac4f13bc4124b7839
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/somajo/default.nix | 4 ++--
+ pkgs/applications/networking/hydroxide/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/somajo/default.nix b/pkgs/development/python-modules/somajo/default.nix
-index 543f075b281c..98f98741a986 100644
---- a/pkgs/development/python-modules/somajo/default.nix
-+++ b/pkgs/development/python-modules/somajo/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
+index 73b4da770809..994e17c750c8 100644
+--- a/pkgs/applications/networking/hydroxide/default.nix
++++ b/pkgs/applications/networking/hydroxide/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "somajo";
--  version = "2.2.3";
-+  version = "2.2.4";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "hydroxide";
+-  version = "0.2.26";
++  version = "0.2.27";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "tsproisl";
-     repo = "SoMaJo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EnYw8TSZLXgB4pZaZBgxaO13PpTDx4lGsdGJ+51A6wE=";
-+    hash = "sha256-vO3wEM3WkPQqq+ureJY+cpRHQ4cOLPV6DukA5LOscEM=";
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-UCS49P83dGTD/Wx95Mslstm2C6hKgJB/1tJTZmmwLDg=";
++    sha256 = "sha256-APRa+wZhls7O2q3zVPEB9Kegd1YspcfC8PSJy6KFlR8=";
    };
  
-   propagatedBuildInputs = [
+   vendorHash = "sha256-OLsJc/AMtD03KA8SN5rsnaq57/cB7bMB/f7FfEjErEU=";
