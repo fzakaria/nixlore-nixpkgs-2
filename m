@@ -1,24 +1,22 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
-Date: Sat, 17 Jun 2023 09:27:55 +0000
-Message-ID: <238117.rc1233009235@nixpkgs.nixlore.dev>
-In-Reply-To: <238117.rc1232873289@nixpkgs.nixlore.dev>
-References: <238117@nixpkgs.nixlore.dev> <238117.rc1232873289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iac: init at 0.1.7
+Date: Sat, 17 Jun 2023 09:34:31 +0000
+Message-ID: <238131.rc1233010324@nixpkgs.nixlore.dev>
+In-Reply-To: <238131.patch.507edf854314@nixpkgs.nixlore.dev>
+References: <238131@nixpkgs.nixlore.dev> <238131.patch.507edf854314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1233009235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238131#discussion_r1233010324
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16678,7 +16678,8 @@ with pkgs;
+> @@ -889,6 +889,8 @@ with pkgs;
 >  
->    ograc = callPackage ../development/tools/rust/ograc { };
+>    graph-easy = callPackage ../tools/graphics/graph-easy { };
 >  
-> -  opensmalltalk-vm = callPackage ../development/compilers/opensmalltalk-vm { };
-> +  inherit (callPackages ../development/compilers/opensmalltalk-vm { })
-> +    squeak-cog-spur squeak-stack-spur newspeak-cog-spur;
+> +  iat = callPackage ../development/tools/iat { };
 
-Flattening makes the VMs discoverable by `callPackage`. If a package has the argument `opensmalltalk-vm` then the VM that the package uses can't be adjusted later with `override`. Unless  packages that depend on a VM in the attrset have their VM selected for them at `all-packages.nix` with a `callPackge … { inherit (opensmalltalk-vm) …; }` expression.
+Please find a more appropriate category. We will reorganize this hierarchy at some point but we still try to keep it sorted.
