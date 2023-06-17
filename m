@@ -1,19 +1,20 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.16.0 -> 2023.20.0
-Date: Sat, 17 Jun 2023 13:36:37 +0000
-Message-ID: <238269.c1595762814@nixpkgs.nixlore.dev>
-In-Reply-To: <238269@nixpkgs.nixlore.dev>
-References: <238269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] openexr_2: fix CVE-2021-3933
+Date: Sat, 17 Jun 2023 13:38:40 +0000
+Message-ID: <238270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238269#issuecomment-1595762814
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238270
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238269` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-22.11`, triggered by a label in #236043.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- vscode-extensions.charliermarsh.ruff
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238270
+base-commit: 35b558153d2e81a77091b8fddd60c7684c33deb7
