@@ -1,15 +1,25 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: init at 1.3.8.6
-Date: Sat, 17 Jun 2023 14:41:59 +0000
-Message-ID: <237197.c1595777137@nixpkgs.nixlore.dev>
-In-Reply-To: <237197@nixpkgs.nixlore.dev>
-References: <237197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/gitea: requires database"
+Date: Sat, 17 Jun 2023 15:00:09 +0000
+Message-ID: <237544.c1595780167@nixpkgs.nixlore.dev>
+In-Reply-To: <237544@nixpkgs.nixlore.dev>
+References: <237544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237197#issuecomment-1595777137
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237544#issuecomment-1595780167
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Applied all your suggestions, thanks.
+After reading the doc one more time, you are right I believe.
+The requires here doesn't solve the original problem. If it happened while `After` was there, then the error should happen with `Requires` as well.
+
+While semantically correct (gitea will not work without a functioning postgres), it can add some complexity for people doing manual stops.
+(the systemd docs, mention that restart should be covered
+| Besides, with or without specifying After=, this unit will be stopped (or restarted) if one of the other units is explicitly stopped (or restarted).
+)
+
+I'm happy with removing this.
+
+Thanks again for taking the time to discuss this issue!
