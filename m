@@ -1,25 +1,15 @@
-From: "srb623" <srb623@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Codelite
-Date: Sat, 17 Jun 2023 22:59:06 +0000
-Message-ID: <238337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.63.1 -> 0.64.0
+Date: Sat, 17 Jun 2023 23:00:20 +0000
+Message-ID: <238297.merged.1687042820@nixpkgs.nixlore.dev>
+In-Reply-To: <238297@nixpkgs.nixlore.dev>
+References: <238297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238337
-X-GitHub-Login: srb623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238297
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Codelite IDE
-
-Codelite IDE is a cross platform IDE for C, C++, Node.js, PHP and Rust.  Source code resides in a GitHub repository and it is built using cmake and make.
-
-**Metadata**
-
-* [Codelite] (https://codelite.org/)
-* [Codelite GIT source] (https://github.com/eranif/codelite.git)
-* license: gpl2+
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/238337
+Merged into master as 982be2e6572b1693a13aaff6eb32e39ffde8a827.
