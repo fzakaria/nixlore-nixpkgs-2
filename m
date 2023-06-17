@@ -1,21 +1,31 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: init at 3.4.28.1
-Date: Sat, 17 Jun 2023 18:43:54 +0000
-Message-ID: <237183.rc1233108438@nixpkgs.nixlore.dev>
-In-Reply-To: <237183.rc1233083200@nixpkgs.nixlore.dev>
-References: <237183@nixpkgs.nixlore.dev> <237183.rc1233083200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: fix crossSystem localSystem comparison
+Date: Sat, 17 Jun 2023 19:06:45 +0000
+Message-ID: <237427.rc1233111357@nixpkgs.nixlore.dev>
+In-Reply-To: <237427.patch.87c34c6f266c@nixpkgs.nixlore.dev>
+References: <237427@nixpkgs.nixlore.dev> <237427.patch.87c34c6f266c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237183#discussion_r1233108438
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237427#discussion_r1233111357
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
-> @@ -0,0 +1,57 @@
-> +{ copyDesktopItems, fetchurl, jre, lib, makeDesktopItem, makeWrapper, stdenv, steam-run, withSteamRun ? true, writeShellScript }:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+> @@ -60,11 +60,24 @@ in let
+> [...]
+> +  # Condition preserves sharing which in turn improves equality within this Nixpkgs.
+> +  #
+> +  # Use `lib.systems.equals` to compare systems.
+>    crossSystem =
+> -    if crossSystem0 == null || crossSystem0 == args.localSystem
+> -    then localSystem
+> -    else lib.systems.elaborate crossSystem0;
+> +    if crossSystem0 == null || lib.systems.equals crossSystem0 args.localSystem
 
-Thanks for the links! I've reflected this with the bare-bones understanding I've gotten. Hopefully, it follows the convention.
+https://gist.github.com/GrahamcOfBorg/1e800ef80702f76206b24b79c9f0dc1d
+
+`error: value is a string while a set was expected`
+
+crossSystem0 and args.localSystem haven't been elaborated so they're possibly just strings
