@@ -1,42 +1,86 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patcher9x: init at 0.8.50
-Date: Sat, 17 Jun 2023 08:51:00 +0000
-Message-ID: <238214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patcher9x: init at 0.8.50
+Date: Sat, 17 Jun 2023 08:51:01 +0000
+Message-ID: <238214.patch.17ecbea5ff67@nixpkgs.nixlore.dev>
+In-Reply-To: <238214@nixpkgs.nixlore.dev>
+References: <238214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238214/commits/17ecbea5ff67f8c7ccf169ce2f75d2c2c6a971e8
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introduce [patcher9x](https://github.com/JHRobotics/patcher9x/tree/main#patch-for-windows-959898-seme-to-fix-cpu-issues), a tool to unpack Windows9x installation media, apply patches necessary for modern clock speeds, and repack them.
-
-Might also be worth putting under `applications/virtualisation`, it's not strictly for VMs but I doubt we have many bare-metal 9x machines on modern chips.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238214
-base-commit: 453da3c28f7a95374b73d1f3fd665dd40e6049e9
+ pkgs/development/tools/patcher9x/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/tools/patcher9x/default.nix
+
+diff --git a/pkgs/development/tools/patcher9x/default.nix b/pkgs/development/tools/patcher9x/default.nix
+new file mode 100644
+index 000000000000..33dad487b3f6
+--- /dev/null
++++ b/pkgs/development/tools/patcher9x/default.nix
+@@ -0,0 +1,47 @@
++{ fasm, lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation (finalAttr: {
++  name = "patcher9x";
++  version = "0.8.50";
++
++  srcs = [
++    (fetchFromGitHub {
++      owner = "JHRobotics";
++      repo = "patcher9x";
++      rev = "v${finalAttr.version}";
++      hash = "sha256-TZw2+R7Dzojzxzal1Wp8jhe5gwU4CfZDROITi5Z+auo=";
++      name = "src";
++    })
++
++    (fetchFromGitHub {
++      owner = "JHRobotics";
++      repo = "nocrt";
++      rev = "f65cc7ef2a3cccd6264b2eb265d7fffbecb06ba4";
++      hash = "sha256-oeHcK9zYMDWk5sWfzYqLtC3MAJVtcaDJy4PvUGrxiPE=";
++      name = "nocrt";
++    })
++  ];
++
++  buildInputs = [ fasm ];
++  sourceRoot = "src";
++  hardeningDisable = [ "fortify" ];
++
++  preBuild = ''
++    rmdir nocrt
++    ln -s ../nocrt .
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -D patcher9x $out/bin/patcher9x
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Patch for Windows 95/98/98 SE/Me to fix CPU issues";
++    homepage = "https://github.com/JHRobotics/patcher9x";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hughobrien ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8113bdf45046..bd0bf746406c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -935,6 +935,8 @@ with pkgs;
+ 
+   pacup = python3Packages.callPackage ../tools/package-management/pacup { };
+ 
++  patcher9x = callPackage ../development/tools/patcher9x { };
++
+   perseus-cli = callPackage ../development/tools/perseus-cli {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
