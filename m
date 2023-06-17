@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mypy-boto3-s3: 1.26.127 -> 1.26.155
-Date: Sat, 17 Jun 2023 10:16:18 +0000
-Message-ID: <238230.patch.3e0b171db968@nixpkgs.nixlore.dev>
-In-Reply-To: <238230@nixpkgs.nixlore.dev>
-References: <238230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Sat, 17 Jun 2023 10:18:22 +0000
+Message-ID: <238177.c1595700927@nixpkgs.nixlore.dev>
+In-Reply-To: <238177@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238230/commits/3e0b171db9683d1d73e2d32a7f1b101b7054756b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#issuecomment-1595700927
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm not a fan of this method (see my other comments), but I can live with it.
+> 
+> Have we considered the alternative option of keeping Flutter and the artifact directory as separate derivations, and then copying it all into the one directory with `runCommand` instead of using symlinks?
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index ca37e05ee6a1..3b692d98c0ea 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.26.127";
-+  version = "1.26.155";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-DlSLl8aiWJ97/10mocoQFiJ0l3E3kibjrQgiYp0GE8U=";
-+    hash = "sha256-Kjmau6jEW3uz82I7r4aFhiXXsOWpAu3+fZ+hj8vrL3s=";
-   };
- 
-   propagatedBuildInputs = [
+I've considered this but I don't like this. We'd have to copy 630 mb(flutter's files, not including `bin/cache/dart-sdk` and `bin/cache/artifacts/engine`) for every combination and then rely on nix store optimizations to hard link to save space.
+
+I'd say with the patch separating the cache is a cleaner method and considering the modified lines haven't been changed in 2 years, i doubt it will break often..
+
+But if you're really against adding a patch I can drop this and make it copy instead.
+
+> please make the "Note" in the pr description a comment in the code to help people reading it later.
+
+done
