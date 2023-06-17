@@ -1,38 +1,20 @@
-From: "pongo1231" <pongo1999712@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distrobox: 1.4.2.1 -> 1.5.0
-Date: Sat, 17 Jun 2023 18:09:05 +0000
-Message-ID: <238310.patch.e189abd8b392@nixpkgs.nixlore.dev>
-In-Reply-To: <238310@nixpkgs.nixlore.dev>
-References: <238310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] gnu-efi: fix musl build
+Date: Sat, 17 Jun 2023 18:10:11 +0000
+Message-ID: <238311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238310/commits/e189abd8b392763f50745a325b8abb1d29ea2b5b
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/distrobox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.05`, triggered by a label in #236720.
 
-diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
-index fda676ca0043..b3174cbe54ff 100644
---- a/pkgs/applications/virtualization/distrobox/default.nix
-+++ b/pkgs/applications/virtualization/distrobox/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "distrobox";
--  version = "1.4.2.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "89luca89";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-s3lq1Xr2y29cmyT1nY5/amiDA9dNfyGaMtjTvUINSD8=";
-+    sha256 = "sha256-6VsQLouK9gwBwbTdprtOgcBKJ0VD8pC/h49AcjS4F3U=";
-   };
- 
-   dontConfigure = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238311
+base-commit: aad2b70d38ec4f50c4a592293c5529699f753a9f
