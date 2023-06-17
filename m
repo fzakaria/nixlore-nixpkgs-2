@@ -1,43 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] bfc: 1.10.0 -> 1.11.0
-Date: Sat, 17 Jun 2023 13:28:19 +0000
-Message-ID: <238266.patch.37f5963e8435@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python310Packages.nunavut: 2.1.0 -> 2.1.1
+Date: Sat, 17 Jun 2023 13:28:20 +0000
+Message-ID: <238266.patch.89d3dd73039c@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/37f5963e8435a58a9cea23d659296d38c9c0be0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/89d3dd73039cae8583c1a3288d17a01531aa79a5
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Wilfred/bfc/compare/1.10.0...1.11.0
 ---
- pkgs/development/compilers/bfc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nunavut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/bfc/default.nix b/pkgs/development/compilers/bfc/default.nix
-index 5c2c6d8ff42a..2dbc5e97a557 100644
---- a/pkgs/development/compilers/bfc/default.nix
-+++ b/pkgs/development/compilers/bfc/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
+index d3e05097fb02..d2b341f5e3bc 100644
+--- a/pkgs/development/python-modules/nunavut/default.nix
++++ b/pkgs/development/python-modules/nunavut/default.nix
+@@ -9,14 +9,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "bfc";
--  version = "1.10.0";
-+  version = "1.11.0";
+  buildPythonPackage rec {
+   pname = "nunavut";
+-  version = "2.1.0";
++  version = "2.1.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "Wilfred";
-     repo = "bfc";
-     rev = version;
--    hash = "sha256-pPx9S7EnrL6aIvLlrCjGDKNYLhzd6ud1RvN+qCiZGXk=";
-+    hash = "sha256-uRQP3LS7cpG85BilkSaI+2WbEp/6zZcFrryMNO+n6EA=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-L4FbPhhhmgjkL1c3qnSJDK+4NBO2DUqeW6WGt9MBTbg=";
++    hash = "sha256-ENP1uhzQwFEk990b1RX2wNVpInaSSH80KNihX6XpQtU=";
    };
  
--  cargoHash = "sha256-2m21FdSSFC6MsOeofHk6P4yGR3wZ3siLQTAtl4UbDBQ=";
-+  cargoHash = "sha256-aQLUZzHBy5CBbp5SpsS5dFQYpD7Bc+4zTfLjA/nmMnE=";
- 
-   buildInputs = [
-     libxml2
+   postPatch = ''
