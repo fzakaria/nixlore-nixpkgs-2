@@ -1,37 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] firefox-devedition-unwrapped: 114.0b7 -> 115.0b7
-Date: Sat, 17 Jun 2023 17:58:52 +0000
-Message-ID: <238309.patch.468b8de1d669@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildMozilaMach: use latest icu from 115.0
+Date: Sat, 17 Jun 2023 17:58:53 +0000
+Message-ID: <238309.patch.e13e01a80af9@nixpkgs.nixlore.dev>
 In-Reply-To: <238309@nixpkgs.nixlore.dev>
 References: <238309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238309/commits/468b8de1d6693e7555599ec5afc7c5d66dc32a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238309/commits/e13e01a80af97cf4ee05b31e1e716a2ee3db427d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The beta and devedition browsers already require icu73, so we need to
+relax this pin again.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index e35b5a22fd65..5ef29b15e7be 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -56,12 +56,12 @@
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "114.0b7";
-+    version = "115.0b7";
-     applicationName = "Mozilla Firefox Developer Edition";
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2aa9ec2eb57b6debe3a15ac43f4410a4d649c8373725be8ed2540effa758d970e29c9ca675d9ac27a4b58935fc428aaf8b84ecd769b88f3607e911178492ebf1";
-+      sha512 = "f360ca7c5eb69d16a54b37a95195f4981c19e7e081cf7d494dafc1838ec69f2beabae5eaed23b0b551e71b32e3d0213383bc43e63416d390aa453bfa8b0f1993";
-     };
- 
-     meta = {
+firefox-beta-unwrapped> 0:24.92 ERROR: Requested 'icu-i18n >= 73.1' but version of icu-i18n is 72.1
+---
+ pkgs/applications/networking/browsers/firefox/common.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 933740bef768..883c04a5a676 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -54,6 +54,7 @@
+ , glib
+ , gnum4
+ , gtk3
++, icu
+ , icu72
+ , libGL
+ , libGLU
+@@ -440,9 +441,6 @@ buildStdenv.mkDerivation ({
+     freetype
+     glib
+     gtk3
+-    # icu73 changed how it follows symlinks which breaks in the firefox sandbox
+-    # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
+-    icu72
+     libffi
+     libGL
+     libGLU
+@@ -470,6 +468,9 @@ buildStdenv.mkDerivation ({
+     zip
+     zlib
+   ]
++  # icu73 changed how it follows symlinks which breaks in the firefox sandbox
++  # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
++  ++ [ (if (lib.versionAtLeast version "115") then icu else icu72) ]
+   ++ [ (if (lib.versionAtLeast version "103") then nss_latest else nss_esr) ]
+   ++ lib.optional  alsaSupport alsa-lib
+   ++ lib.optional  jackSupport libjack2
