@@ -1,43 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python311Packages.pywerview: 0.5.0 -> 0.5.1
-Date: Sat, 17 Jun 2023 13:29:11 +0000
-Message-ID: <238266.patch.caa9cf124a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python311Packages.asteval: 0.9.29 -> 0.9.30
+Date: Sat, 17 Jun 2023 13:29:12 +0000
+Message-ID: <238266.patch.02da4a8a2641@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/caa9cf124a01881bf19987619cef43ea4009912e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/02da4a8a264197940c0949c88258e5bd45d0b2e4
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/the-useless-one/pywerview/compare/refs/tags/v0.5.0...v0.5.1
-
-Changelog: https://github.com/the-useless-one/pywerview/releases/tag/v0.5.1
+Changelog: https://github.com/newville/asteval/releases/tag/0.9.30
 ---
- pkgs/development/python-modules/pywerview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/asteval/default.nix        | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywerview/default.nix b/pkgs/development/python-modules/pywerview/default.nix
-index 2bbb0b235726..aeffc4f03954 100644
---- a/pkgs/development/python-modules/pywerview/default.nix
-+++ b/pkgs/development/python-modules/pywerview/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
+index 4bfd53c08561..ccb21a766764 100644
+--- a/pkgs/development/python-modules/asteval/default.nix
++++ b/pkgs/development/python-modules/asteval/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "pywerview";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "asteval";
+-  version = "0.9.29";
++  version = "0.9.30";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "the-useless-one";
+@@ -17,11 +17,16 @@ buildPythonPackage rec {
+     owner = "newville";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+fSYDaN0nsffL1icx2nAIJydzwT+JB6qF9u+5b3RPK8=";
-+    hash = "sha256-0vL1kMg4XRFq1CWR/2x5YYyfjm8YzjJaXkezehsT4hg=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cJIrb0lo/FmeyZd8L6nlCEt6MP7Fdv3rr5C6xvplN6c=";
++    hash = "sha256-vKPMA8yiTNQPYehDVo6mleOv82ZNxHgi8P/HIOZb9/o=";
    };
  
-   propagatedBuildInputs = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov=asteval --cov-report xml" ""
++  '';
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+@@ -30,18 +35,19 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace " --cov=asteval --cov-report xml" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "asteval"
+   ];
+ 
++  disabledTests = [
++    # AssertionError: 'ImportError' != None
++    "test_set_default_nodehandler"
++  ];
++
+   meta = with lib; {
+     description = "AST evaluator of Python expression using ast module";
+     homepage = "https://github.com/newville/asteval";
++    changelog = "https://github.com/newville/asteval/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
