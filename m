@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helm-ls: 0.0.3 -> 0.0.4
-Date: Sat, 17 Jun 2023 16:52:27 +0000
-Message-ID: <238299.patch.32161d359e6d@nixpkgs.nixlore.dev>
-In-Reply-To: <238299@nixpkgs.nixlore.dev>
-References: <238299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] Backport patches to make old Mozilla stuff build
+Date: Sat, 17 Jun 2023 16:52:43 +0000
+Message-ID: <238247.merged.1687020763@nixpkgs.nixlore.dev>
+In-Reply-To: <238247@nixpkgs.nixlore.dev>
+References: <238247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238299/commits/32161d359e6d4346bb3d4c4f16ca66272bbe7fec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238247
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/helm-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/language-servers/helm-ls/default.nix b/pkgs/development/tools/language-servers/helm-ls/default.nix
-index 1fb0c77d9e3a..9adf18204eef 100644
---- a/pkgs/development/tools/language-servers/helm-ls/default.nix
-+++ b/pkgs/development/tools/language-servers/helm-ls/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "helm-ls";
--  version = "0.0.3";
-+  version = "0.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "mrjosh";
-     repo = "helm-ls";
-     rev = "v${version}";
--    hash = "sha256-MiDbV+mfr1wcc0e0iwFPL8WniWKbPnr4zb79qniT2Kc=";
-+    hash = "sha256-1hzAfmeHLjgvySrEVONnFG/UAEFVAYbUAYEgzOF29b0=";
-   };
- 
--  vendorHash = "sha256-EqZlmOoQtC3Iuf0LG2PL0K2pluGqbyA6132lzgF4+ic=";
-+  vendorHash = "sha256-hYEQUaE1njzs1Miv/ux7Yw6npLEUfcb/wKyL+j5Zrwg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Merged into staging-next as 05647e964fe63c733eaf04c1b68218ee71b5cf3f.
