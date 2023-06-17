@@ -1,15 +1,22 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: cleanup
-Date: Sat, 17 Jun 2023 22:29:44 +0000
-Message-ID: <238335.c1595875900@nixpkgs.nixlore.dev>
-In-Reply-To: <238335@nixpkgs.nixlore.dev>
-References: <238335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xml2rfc: 3.17.2 -> 3.17.3
+Date: Sat, 17 Jun 2023 22:39:00 +0000
+Message-ID: <238275.c1595877314@nixpkgs.nixlore.dev>
+In-Reply-To: <238275@nixpkgs.nixlore.dev>
+References: <238275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238335#issuecomment-1595875900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238275#issuecomment-1595877314
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build dbeaver dbeaver.passthru.tests
+Result of `nixpkgs-review pr 238275` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- xml2rfc (python310Packages.xml2rfc)
+- xml2rfc.dist (python310Packages.xml2rfc.dist)
+- python311Packages.xml2rfc
+- python311Packages.xml2rfc.dist
