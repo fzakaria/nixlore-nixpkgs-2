@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.django-leaflet: add changelog to meta
-Date: Sat, 17 Jun 2023 13:28:51 +0000
-Message-ID: <238266.patch.e27b2a77320a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] krapslog: 0.5.1 -> 0.5.2
+Date: Sat, 17 Jun 2023 13:28:52 +0000
+Message-ID: <238266.patch.fd2b1f8ca39d@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/e27b2a77320a87affea40a9f0446acea616fca32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/fd2b1f8ca39d725c2f14098da1754dc205e5a081
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-leaflet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/krapslog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-leaflet/default.nix b/pkgs/development/python-modules/django-leaflet/default.nix
-index 59c56b2b0a50..7ea1ba4a58d9 100644
---- a/pkgs/development/python-modules/django-leaflet/default.nix
-+++ b/pkgs/development/python-modules/django-leaflet/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/misc/krapslog/default.nix b/pkgs/tools/misc/krapslog/default.nix
+index caa08e2bf953..e09b1ad9aff4 100644
+--- a/pkgs/tools/misc/krapslog/default.nix
++++ b/pkgs/tools/misc/krapslog/default.nix
+@@ -2,16 +2,16 @@
  
-   # The tests seem to be impure.
-   # They are throwing a error about unset configs:
--  # > django.core.exceptions.ImproperlyConfigured: Requested setting LEAFLET_CONFIG, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
-+  # > django.core.exceptions.ImproperlyConfigured: Requested setting LEAFLET_CONFIG, but settings are not configured.
-   doCheck = false;
+ rustPlatform.buildRustPackage rec {
+   pname = "krapslog";
+-  version = "0.5.1";
++  version = "0.5.2";
  
-   # This dosn't work either because of the same exception as above
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-   meta = with pkgs.lib; {
-     description = "Allows you to use Leaflet in your Django projects";
-     homepage = "https://github.com/makinacorpus/django-leaflet";
-+    changelog = "https://github.com/makinacorpus/django-leaflet/blob/${version}/CHANGES";
-     license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ janik ];
+   src = fetchFromGitHub {
+     owner = "acj";
+     repo = "krapslog-rs";
+     rev = version;
+-    sha256 = "sha256-zBtoKU9OHo1hyCgyQVAb3fsEW/IHwISht8VAss7LLq4=";
++    sha256 = "sha256-MjFTdEtsgF4URN/gPMEieChWeKQYpJ1c9i4Zh7Bb+ps=";
    };
+ 
+-  cargoHash = "sha256-gZr79VmvZrGglF6aC6j2c45ueJytgUslzBT5fyM3/V8=";
++  cargoHash = "sha256-nxjdwp99KVJo7PME27QG66x+CAC91s26ccL0nyXE3Ac=";
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
