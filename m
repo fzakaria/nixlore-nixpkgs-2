@@ -1,41 +1,38 @@
-From: "Hollow Man" <hollowman@opensuse.org>
+From: "Sam Hug" <s@m-h.ug>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] mdbook-pdf: 0.1.6 -> 0.1.7
-Date: Sat, 17 Jun 2023 13:27:45 +0000
-Message-ID: <238266.patch.9838656a7cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] ntopng: fix missing static assets
+Date: Sat, 17 Jun 2023 13:27:46 +0000
+Message-ID: <238266.patch.72fd1791f93a@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/9838656a7cd62a6ac11165609710ab3185511f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/72fd1791f93a76aa14495a7dfa0e24e563b771ac
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Hollow Man <hollowman@opensuse.org>
----
- pkgs/tools/text/mdbook-pdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Instead of building the `dist` make target in the derivation (requires npm and
+all that), we're using the upstream pre-built static assets. Upstream refers to
+these using a sub-module so we need to fetch that.
 
-diff --git a/pkgs/tools/text/mdbook-pdf/default.nix b/pkgs/tools/text/mdbook-pdf/default.nix
-index 5f3a1915b7b1..9ff9a80214f3 100644
---- a/pkgs/tools/text/mdbook-pdf/default.nix
-+++ b/pkgs/tools/text/mdbook-pdf/default.nix
-@@ -10,14 +10,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-pdf";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-eaZ4LlswbVgC/pOZH3cevxGzlgKXFJnvcNMovqCEBOc=";
-+    hash = "sha256-3hyvLLBcS7MLAL707tkvW8LGue/x9DudOYhJDDqAdRg=";
+Without this patch the web UI loads the html, but 404s on all CSS and JS assets
+because the `$out/share/ntopng/httpdocs/dist` directory is empty
+---
+ pkgs/tools/networking/ntopng/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/ntopng/default.nix b/pkgs/tools/networking/ntopng/default.nix
+index c1feb3126d7d..1e968ead9121 100644
+--- a/pkgs/tools/networking/ntopng/default.nix
++++ b/pkgs/tools/networking/ntopng/default.nix
+@@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
+     owner = "ntop";
+     repo = "ntopng";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iGqrS0AneKYwGMEpbKy9if8bnaEu6aEV+QaH+JrF9xs=";
++    hash = "sha256-pIm0C1+4JLVDdXxSaQtd6ON8R2l6KG8ZXuDDuRd6dQI=";
++    fetchSubmodules = true;
    };
  
--  cargoHash = "sha256-mj1heP231CWad6Uy4g9TCcDVj8f86Pf689kuePbzfBg=";
-+  cargoHash = "sha256-ecIaKSrkqUsQWchkm9uCTXLuQabzGmEz1UqDR13vX8Y=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   preConfigure = ''
