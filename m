@@ -1,88 +1,85 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nyanotech" <nyanotechnology@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos/tests/nextcloud: fix more issues related to redis tests
-Date: Sat, 17 Jun 2023 13:29:05 +0000
-Message-ID: <238266.patch.4a6067b5e8d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.pem: Init at 21.2.0
+Date: Sat, 17 Jun 2023 13:29:06 +0000
+Message-ID: <238266.patch.72d6f96d62f1@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4a6067b5e8d0cb4a35dc90a74abdfc8df2ec15be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/72d6f96d62f13b20a8aa4e8a2fc661aa2dd3ba1e
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Ensure that the redis cache is actually used in the "trivial" case
-  (`with-postgresql-and-redis`)
-* Test against all Nextcloud versions we've packaged
-* Actually set a secret to make sure that the provided secret is
-  properly read by Nextcloud.
-* Add myself as maintainer to the secret-test to make sure that I don't
-  miss any more changes like this that could break the functionality of
-  that feature.
 ---
- .../with-declarative-redis-and-secrets.nix        | 15 ++++++++++-----
- .../tests/nextcloud/with-postgresql-and-redis.nix |  3 +++
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/pem/default.nix            | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pem/default.nix
 
-diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-index 80151947800c..915fa58ab145 100644
---- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-+++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
-@@ -1,4 +1,5 @@
--import ../make-test-python.nix ({ pkgs, ...}: let
-+args@{ nextcloudVersion ? 27, ... }:
-+(import ../make-test-python.nix ({ pkgs, ...}: let
-   username = "custom_admin_username";
-   # This will be used both for redis and postgresql
-   pass = "hunter2";
-@@ -9,7 +10,7 @@ import ../make-test-python.nix ({ pkgs, ...}: let
- in {
-   name = "nextcloud-with-declarative-redis";
-   meta = with pkgs.lib.maintainers; {
--    maintainers = [ eqyiel ];
-+    maintainers = [ eqyiel ma27 ];
+diff --git a/pkgs/development/python-modules/pem/default.nix b/pkgs/development/python-modules/pem/default.nix
+new file mode 100644
+index 000000000000..3ef5b7ffc75c
+--- /dev/null
++++ b/pkgs/development/python-modules/pem/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pytestCheckHook
++, certifi
++, cryptography
++, pretend
++, pyopenssl
++, twisted
++}:
++
++buildPythonPackage rec {
++  pname = "pem";
++  version = "21.2.0";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "hynek";
++    repo = pname;
++    rev = version;
++    hash = "sha256-mftLdgtgb5J4zwsb1F/4v4K7XTy4VSZBMy3zPV2f1uA=";
++  };
++
++  nativeCheckInputs = [
++    certifi
++    cryptography
++    pretend
++    pyopenssl
++    pytestCheckHook
++    twisted
++    twisted.optional-dependencies.tls
++  ];
++
++  pythonImportsCheck = [
++    "pem"
++  ];
++
++  meta = with lib; {
++    homepage = "https://pem.readthedocs.io/";
++    description = "Easy PEM file parsing in Python.";
++    license = licenses.mit;
++    maintainers = with maintainers; [ nyanotech ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a088e1c6346..84bff18cfbfd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7478,6 +7478,8 @@ self: super: with self; {
+     inherit (pkgs) glibcLocales git;
    };
  
-   nodes = {
-@@ -22,6 +23,7 @@ in {
-       services.nextcloud = {
-         enable = true;
-         hostName = "nextcloud";
-+        package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
-         caching = {
-           apcu = false;
-           redis = true;
-@@ -47,8 +49,11 @@ in {
-         configureRedis = true;
-       };
- 
--      services.redis.servers."nextcloud".enable = true;
--      services.redis.servers."nextcloud".port = 6379;
-+      services.redis.servers."nextcloud" = {
-+        enable = true;
-+        port = 6379;
-+        requirePass = "secret";
-+      };
- 
-       systemd.services.nextcloud-setup= {
-         requires = ["postgresql.service"];
-@@ -114,4 +119,4 @@ in {
-     # redis cache should not be empty
-     nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-   '';
--})
-+})) args
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 1cbb13104287..a91208e6cdc4 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -89,5 +89,8 @@ in {
-         "${withRcloneEnv} ${diffSharedFile}"
-     )
-     nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${adminuser}\"")
++  pem = callPackage ../development/python-modules/pem { };
 +
-+    # redis cache should not be empty
-+    nextcloud.fail('test "[]" = "$(redis-cli --json KEYS "*")"')
-   '';
- })) args
+   pendulum = callPackage ../development/python-modules/pendulum { };
+ 
+   pep440 = callPackage ../development/python-modules/pep440 { };
