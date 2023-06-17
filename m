@@ -1,41 +1,109 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] texlive.tlpdb.nix: better sed technique, missing texlive.infra dependency
-Date: Sat, 17 Jun 2023 12:08:40 +0000
-Message-ID: <238251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] texlive.tlpdb.nix: better sed looping technique
+Date: Sat, 17 Jun 2023 12:08:41 +0000
+Message-ID: <238251.patch.5a44eb936490@nixpkgs.nixlore.dev>
+In-Reply-To: <238251@nixpkgs.nixlore.dev>
+References: <238251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238251/commits/5a44eb936490f2d13b264dca4148021457d6fe21
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Some ground work for #225503, which requires extracting more info from texlive.tlpdb.xz, so the sed script needs to be understandable.
-
-I meant for this PR to be a sanity check that the new sed script produced the same evaluation, but now it's become a bugfix for texlive-script, which depends on texlive.infra and the previous sed script somehow missed that.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238251
-base-commit: c7d2bb3d0011b45e502435e3f2fa37cb5db2ae82
+ pkgs/tools/typesetting/tex/texlive/tl2nix.sed | 43 +++++++++----------
+ pkgs/tools/typesetting/tex/texlive/tlpdb.nix  |  3 ++
+ 2 files changed, 23 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
+index 94b10ba6f776..e4d9ffa3fea2 100644
+--- a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
++++ b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
+@@ -14,8 +14,7 @@ $a}
+ }
+ 
+ # form an attrmap per package
+-# ignore packages whose name contains "." (such as binaries)
+-:next-package
++# ignore packages whose name contains "." (such as binaries) except for texlive.infra
+ /^name ([^.]+|texlive\.infra)$/,/^$/{
+   # quote package names, as some start with a number :-/
+   s/^name (.*)$/"\1" = {/p
+@@ -37,33 +36,34 @@ $a}
+   s/^catalogue-version_(.*)/  version = "\1";/p
+ 
+   # extract deps
+-  /^depend [^.]+$/{
+-    s/^depend (.+)$/  deps = [\n    "\1"/
++  /^depend ([^.]+|texlive\.infra)$/{
++    # open a list
++    i\  deps = [
+ 
+     # loop through following depend lines
+-    :next
+-      h ; N     # save & read next line
+-      s/\ndepend ([^.]+|texlive\.infra)$/\n    "\1"/
+-      s/\ndepend (.+)$//
+-      t next    # loop if the previous lines matched
+-
+-    x; s/$/\n  ];/p ; x     # print saved deps
+-    s/^.*\n//   # remove deps, resume processing
++    :next-dep
++      s/^\n?depend ([^.]+|texlive\.infra)$/    "\1"/p # print dep
++      s/^.*$//                                        # clear pattern space
++      N; /^\ndepend /b next-dep
++
++    # close the list
++    i\  ];
++    D # restart cycle from the current line
+   }
+ 
+   # detect presence of notable files
+   /^runfiles /{
+-    s/^runfiles .*$//  # ignore the first line
++    s/^.*$//  # ignore the first line
++
++    # read all files
+     :next-file
+-      h ; N            # save to hold space & read next line
+-      s!\n (.+)$! \1!  # save file name
+-      t next-file      # loop if the previous lines matched
++      N
++      s/\n / /    # remove newline
++      t next-file # loop if previous line matched
+ 
+-    x                  # work on saved lines in hold space
+     / (RELOC|texmf-dist)\//i\  hasRunfiles = true;
+     / tlpkg\//i\  hasTlpkg = true;
+-    x                  # restore pattern space
+-    s/^.*\n//          # remove saved lines, resume processing
++    D # restart cycle from the current line
+   }
+ 
+   # extract postaction scripts (right now, at most one per package, so a string suffices)
+@@ -75,8 +75,5 @@ $a}
+   /^execute\sAddFormat/i\  hasFormats = true;
+ 
+   # close attrmap
+-  /^$/{
+-    i};
+-    b next-package
+-  }
++  /^$/i};
+ }
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
+index 2d932c76d1b2..5813d1b3b62d 100644
+--- a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
++++ b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
+@@ -36186,6 +36186,9 @@
+ };
+ "texlive-scripts" = {
+   revision = 66570;
++  deps = [
++    "texlive.infra"
++  ];
+   sha512.run = "3dbb2007ae7b80862265d6196f77a9d796f02f6914871f4dad094f8419040fe7064daf6ecf5dd611b5764dd4148d034a97d82aa22671199e8a3dc79373859c67";
+   sha512.doc = "6976ba00c8ee50664aaa1f762231f297f01548a94d6a632b386845e7fa43b20b63342d58874e87869a73a9c23bba358f762f5cc3814690f870c6216679471a89";
+   hasRunfiles = true;
