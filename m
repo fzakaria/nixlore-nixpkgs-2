@@ -1,44 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] lefthook: 1.4.1 -> 1.4.2
-Date: Sat, 17 Jun 2023 13:29:03 +0000
-Message-ID: <238266.patch.7d32b0f82884@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] buildkite-agent: 3.47.0 -> 3.48.0
+Date: Sat, 17 Jun 2023 13:29:04 +0000
+Message-ID: <238266.patch.2f83b9406db1@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/7d32b0f82884f29e91fa27d13ef4c082c03b0142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/2f83b9406db16ec1095294f3fe9335e9a9c9954f
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/lefthook/default.nix | 6 +++---
+ .../continuous-integration/buildkite-agent/default.nix      | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/lefthook/default.nix b/pkgs/applications/version-management/lefthook/default.nix
-index 91cf55b59086..ac5c6fb42bf3 100644
---- a/pkgs/applications/version-management/lefthook/default.nix
-+++ b/pkgs/applications/version-management/lefthook/default.nix
-@@ -6,7 +6,7 @@
- 
- let
-   pname = "lefthook";
--  version = "1.4.1";
-+  version = "1.4.2";
- in
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+index 20fb023d15db..6074ab77255d 100644
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
++++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+@@ -3,16 +3,16 @@
+   nixosTests }:
  buildGoModule rec {
-   inherit pname version;
-@@ -15,10 +15,10 @@ buildGoModule rec {
-     owner = "evilmartians";
-     repo = "lefthook";
+   pname = "buildkite-agent";
+-  version = "3.47.0";
++  version = "3.48.0";
+ 
+   src = fetchFromGitHub {
+     owner = "buildkite";
+     repo = "agent";
      rev = "v${version}";
--    hash = "sha256-odcgO7n39sPUdLaAEQqxx2dZrgmvH3fpqmUYB41GZAE=";
-+    hash = "sha256-rghjOfQXs7udTjBdsCG6Rx7gI/6WGkRPXE/fsGCTCxA=";
+-    sha256 = "sha256-Hj1KaRgH4LOacLwHKoJfIKJ5ueNEgqWVEZrIvMl+bf4=";
++    sha256 = "sha256-Bg5g/0J3A1Snh1KV+dMFAvFXFo1oOljUhDQ4nomAzKM=";
    };
  
--  vendorHash = "sha256-V94g7Ua8GWUOWM8Z4ENXmZlHXRUMHb8cKuoTztjHtnc=";
-+  vendorHash = "sha256-xeOWbfKy+LeInxcRM9evE/kmqlWlKy0mcHopWpc/DO0=";
+-  vendorHash = "sha256-2yVykKfjNAlo4jUpcsUnpVaQoBLZF7xbzYQxOZqNiTQ=";
++  vendorHash = "sha256-bPfEl6wzYSDcAaVcKyKRfTbDV15xo5Au2xKrJfccweo=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   postPatch = ''
+     substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
