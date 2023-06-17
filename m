@@ -1,41 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "meppu" <meppu@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python311Packages.pysigma-backend-insightidr: 0.1.9 -> 0.2.1
-Date: Sat, 17 Jun 2023 13:28:29 +0000
-Message-ID: <238266.patch.0a51cfe16056@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] gigalixir: 1.3.0 -> 1.6.0
+Date: Sat, 17 Jun 2023 13:28:30 +0000
+Message-ID: <238266.patch.c95b8bae7fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/0a51cfe160561c5332ecf20785f092a78e07c091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/c95b8bae7fa330bc150e70c178b52a5e41d8dacc
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma-backend-insightidr/compare/refs/tags/v0.1.9...v0.2.1
 ---
- .../python-modules/pysigma-backend-insightidr/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/gigalixir/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
-index 18b85d41939a..87612e80eb52 100644
---- a/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-insightidr/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/tools/misc/gigalixir/default.nix b/pkgs/tools/misc/gigalixir/default.nix
+index ba52fae855f2..916193f61ec0 100644
+--- a/pkgs/tools/misc/gigalixir/default.nix
++++ b/pkgs/tools/misc/gigalixir/default.nix
+@@ -7,12 +7,12 @@
  
- buildPythonPackage rec {
-   pname = "pysigma-backend-insightidr";
--  version = "0.1.9";
-+  version = "0.2.1";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gigalixir";
+-  version = "1.3.0";
++  version = "1.6.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-insightidr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/oHwWe8EcE1CS/hOmzJm9smfRLS/wShfbSGqOuvp8rU=";
-+    hash = "sha256-0VBnbThEkGhpxkGNBop0rPYn0NujyrK+ei/2+2f3Wno=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-kNtybgv8j7t1tl6R5ZuC4vj5fnEcEenuNt0twA1kAh0=";
++    hash = "sha256-01CoCT++mGiwZ40vAjU3OFE74WGWlBuhaTwsNFIR1a0=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -42,6 +42,12 @@ python3.pkgs.buildPythonApplication rec {
+   disabledTests = [
+     # Test requires network access
+     "test_rollback_without_version"
++    # These following test's are now depraced and removed, check out these commits:
++    # https://github.com/gigalixir/gigalixir-cli/commit/00b758ed462ad8eff6ff0b16cd37fa71f75b2d7d
++    # https://github.com/gigalixir/gigalixir-cli/commit/76fa25f96e71fd75cc22e5439b4a8f9e9ec4e3e5
++    "test_create_config"
++    "test_delete_free_database"
++    "test_get_free_databases"
+   ];
+ 
+   pythonImportsCheck = [
