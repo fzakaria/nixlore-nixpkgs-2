@@ -1,45 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halp: 0.1.6 -> 0.1.7
-Date: Sat, 17 Jun 2023 17:25:38 +0000
-Message-ID: <238306.patch.7aac62c2482c@nixpkgs.nixlore.dev>
-In-Reply-To: <238306@nixpkgs.nixlore.dev>
-References: <238306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pixelfed: 0.11.5 -> 0.11.8
+Date: Sat, 17 Jun 2023 17:26:20 +0000
+Message-ID: <238307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238306/commits/7aac62c2482c002883083e6de384da438dbb6440
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238307
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/orhun/halp/compare/v0.1.6...v0.1.7
+- nixos/pixelfed: cleanup package cache at the very start
+- pixelfed: add update script
+- pixelfed: fix hash format in update script
+- pixelfed: 0.11.5 -> 0.11.8
 
-Changelog: https://github.com/orhun/halp/blob/v0.1.7/CHANGELOG.md
 ---
- pkgs/tools/misc/halp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/halp/default.nix b/pkgs/tools/misc/halp/default.nix
-index 90b51e9b50d0..d9028a8392a8 100644
---- a/pkgs/tools/misc/halp/default.nix
-+++ b/pkgs/tools/misc/halp/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "halp";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "halp";
-     rev = "v${version}";
--    hash = "sha256-VGfZwXB2MM8dfjc89LjHBalNFTvp6B6KI0lPOlkHDOQ=";
-+    hash = "sha256-SeBponGeQWKjbiS4GL8YA7y92BqLL+ja6ZSKAI3CeRM=";
-   };
- 
--  cargoHash = "sha256-beYDb8+UKPLkkzey95Da8Ft2NwH2JZZsBLNvoW8FJN4=";
-+  cargoHash = "sha256-/mzbLsIc0PW5yx/m9eq3IWYM6i1MKvmOY+17/Bwjguk=";
- 
-   patches = [
-     # patch tests to point to the correct target directory
+GitHub: https://github.com/NixOS/nixpkgs/pull/238307
+base-commit: 1ad5661ab394e6ee03c6488b644d75dc4b44c5bc
