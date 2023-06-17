@@ -1,39 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: 23.02 -> 23.06
-Date: Sat, 17 Jun 2023 20:40:28 +0000
-Message-ID: <238321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmolcas: 23.02 -> 23.06
+Date: Sat, 17 Jun 2023 20:40:29 +0000
+Message-ID: <238321.patch.cb5504b21c33@nixpkgs.nixlore.dev>
+In-Reply-To: <238321@nixpkgs.nixlore.dev>
+References: <238321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238321/commits/cb5504b21c33277418f15753982392bec64e010c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to new release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238321
-base-commit: 7062e5519bdeae9f3535787f5f8a225ccc231b11
+ pkgs/applications/science/chemistry/openmolcas/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index 9acb2019d1f2..77264dde1faf 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -15,14 +15,14 @@ let
+ 
+ in stdenv.mkDerivation {
+   pname = "openmolcas";
+-  version = "23.02";
++  version = "23.06";
+ 
+   src = fetchFromGitLab {
+     owner = "Molcas";
+     repo = "OpenMolcas";
+     # The tag keeps moving, fix a hash instead
+-    rev = "03265f62cd98b985712b063aea88313f984a8857"; # 2023-02-11
+-    sha256 = "sha256-Kj2RDJq8PEvKclLrSYIOdl6g6lcRsTNZCjwxGOs3joY=";
++    rev = "1cda3772686cbf99a4af695929a12d563c795ca2"; # 2023-06-12
++    sha256 = "sha256-6AAagMWRwxdoxAMpwH6efVHaq8501U2bkQank4tdsA8=";
+   };
+ 
+   patches = [
