@@ -1,42 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] kubefirst: 2.1.0 -> 2.1.4
-Date: Sat, 17 Jun 2023 13:28:53 +0000
-Message-ID: <238266.patch.698d1bcb1a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python310Packages.summarytools: init at 0.2.3
+Date: Sat, 17 Jun 2023 13:28:54 +0000
+Message-ID: <238266.patch.4eb0f87407c2@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/698d1bcb1a6f3f0c3e268bc36324deee6ffb3b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/4eb0f87407c2d8ba7b9b0ad73815876b5eadbd6a
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubefirst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/summarytools/default.nix   | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/summarytools/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/kubefirst/default.nix b/pkgs/applications/networking/cluster/kubefirst/default.nix
-index 87aeb15141ab..cba4d6462229 100644
---- a/pkgs/applications/networking/cluster/kubefirst/default.nix
-+++ b/pkgs/applications/networking/cluster/kubefirst/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
+new file mode 100644
+index 000000000000..a46cf5080c7c
+--- /dev/null
++++ b/pkgs/development/python-modules/summarytools/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, ipython
++, matplotlib
++, numpy
++, pandas
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "summarytools";
++  version = "0.2.3";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  # no version tags in GitHub repo
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-wsDf9IXCMQe0cVfQQuRVwMhxkhhUxbPu06yWZPLvgw4=";
++  };
++
++  propagatedBuildInputs = [
++    ipython
++    matplotlib
++    numpy
++    pandas
++  ];
++
++  nativeCheckImports = [ pytestCheckHook ];
++  pythonImportsCheck = [ "summarytools" ];
++
++  meta = with lib; {
++    description = "Python port of the R summarytools package for summarizing dataframes";
++    homepage = "https://github.com/6chaoran/jupyter-summarytools";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 58e559d297e1..9a088e1c6346 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11841,6 +11841,8 @@ self: super: with self; {
  
- buildGoModule rec {
-   pname = "kubefirst";
--  version = "2.1.0";
-+  version = "2.1.4";
+   sumtypes = callPackage ../development/python-modules/sumtypes { };
  
-   src = fetchFromGitHub {
-     owner = "kubefirst";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-t5tbgLXpJX2yWUdEW7zKb4A7B7budAOitOkL5I2CWpk=";
-+    hash = "sha256-puqMekP2NkcbW4zD6abwW61CJcqjkALWpCpctaN7+lA=";
-   };
++  summarytools = callPackage ../development/python-modules/summarytools { };
++
+   sunpy = callPackage ../development/python-modules/sunpy { };
  
--  vendorHash = "sha256-D2Gi90seLPTM0ttlz7V6FW1ZMiVN22YLWKeTquXvagY=";
-+  vendorHash = "sha256-BZ/GopEm3hIqtCxiB+eiXiL/Vk2fUhP1Ixx18brM7Ow=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/kubefirst/runtime/configs.K1Version=v${version}"];
- 
+   sunwatcher = callPackage ../development/python-modules/sunwatcher { };
