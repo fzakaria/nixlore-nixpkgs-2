@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsonpath: 0.4.0 -> 0.5.0
-Date: Sat, 17 Jun 2023 17:04:31 +0000
-Message-ID: <238302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsonpath: 0.4.0 -> 0.5.0
+Date: Sat, 17 Jun 2023 17:04:32 +0000
+Message-ID: <238302.patch.e331a4f8fc56@nixpkgs.nixlore.dev>
+In-Reply-To: <238302@nixpkgs.nixlore.dev>
+References: <238302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238302/commits/e331a4f8fc56ecb52c1ab983094a950e0e97c73a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/v0ldek/rsonpath/compare/v0.4.0...v0.5.0
 
 Changelog: https://github.com/v0ldek/rsonpath/blob/v0.5.0/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238302
-base-commit: 6d80b598efe37834e4f86de9a6df3df8295edecf
+ pkgs/development/tools/misc/rsonpath/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+index 3601356f172a..4eca879eebd3 100644
+--- a/pkgs/development/tools/misc/rsonpath/default.nix
++++ b/pkgs/development/tools/misc/rsonpath/default.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rsonpath";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "v0ldek";
+     repo = "rsonpath";
+     rev = "v${version}";
+-    hash = "sha256-F52IUTfQ2h5z0+WeLNCCmX8vre58ayncW4/lxIwo/T8=";
++    hash = "sha256-J/KdnPvGZb1Y1IgcjtU2ZxzurjoUjo3oKVnxGeNwHHc=";
+   };
+ 
+-  cargoHash = "sha256-WY6wXnPh0rgjSkNMWOeOCl//kHlDk0z6Gvnjax33nvE=";
++  cargoHash = "sha256-npnTXnRz2ktTc5c7p8vINdFwGJcbsRQ21D6lmtddl7Y=";
+ 
+   buildNoDefaultFeatures = true;
+   buildFeatures = [
+@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
++    mainProgram = "rq";
+   };
+ }
