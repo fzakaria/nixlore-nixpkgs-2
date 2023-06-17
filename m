@@ -1,33 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] writers.makePythonWriter: fix interpreter executable
-Date: Sat, 17 Jun 2023 19:50:10 +0000
-Message-ID: <238317.patch.3ea5e8337304@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.stdenv.hooks.reproducible-builds: fix mistake
+Date: Sat, 17 Jun 2023 19:50:11 +0000
+Message-ID: <238317.patch.287960743168@nixpkgs.nixlore.dev>
 In-Reply-To: <238317@nixpkgs.nixlore.dev>
 References: <238317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238317/commits/3ea5e8337304e65b77f0d56ca872ddac6516b970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238317/commits/287960743168ac2984d524cc8ae9986950130154
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/writers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/test/stdenv/hooks.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-index 2c26f350fbd7..3016a45b8a0f 100644
---- a/pkgs/build-support/writers/default.nix
-+++ b/pkgs/build-support/writers/default.nix
-@@ -264,8 +264,8 @@ let
-   makeScriptWriter {
-     interpreter =
-       if libraries == []
--      then "${python}/bin/python"
--      else "${python.withPackages (ps: libraries)}/bin/python"
-+      then python.interpreter
-+      else (python.withPackages (ps: libraries)).interpreter
-     ;
-     check = optionalString python.isPy3k (writeDash "pythoncheck.sh" ''
-       exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
+diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
+index ba5da511c6fe..eb1b3f61bda6 100644
+--- a/pkgs/test/stdenv/hooks.nix
++++ b/pkgs/test/stdenv/hooks.nix
+@@ -115,7 +115,7 @@
+     name = "test-reproducible-builds";
+     buildCommand = ''
+       # can't be tested more precisely because the value of random-seed changes depending on the output
+-      [[ $env.NIX_CFLAGS_COMPILE =~ "-frandom-seed=" ]]
++      [[ $NIX_CFLAGS_COMPILE =~ "-frandom-seed=" ]]
+       touch $out
+     '';
+   };
