@@ -1,96 +1,61 @@
-From: "GetPsyched" <priyanshutr@proton.me>
+From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] atlauncher: init at 3.4.28.1
-Date: Sat, 17 Jun 2023 13:27:49 +0000
-Message-ID: <238266.patch.f3a24af46cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] iac: init at 0.1.7
+Date: Sat, 17 Jun 2023 13:27:50 +0000
+Message-ID: <238266.patch.94e3c9257b01@nixpkgs.nixlore.dev>
 In-Reply-To: <238266@nixpkgs.nixlore.dev>
 References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/f3a24af46cb67d9c29d5184d070835bc2f7c94a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266/commits/94e3c9257b010840b82881aa37ca67664015eaed
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/atlauncher/default.nix | 57 +++++++++++++++++++++++++++++++
+ pkgs/tools/cd-dvd/iat/default.nix | 22 ++++++++++++++++++++++
  pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/games/atlauncher/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/cd-dvd/iat/default.nix
 
-diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
+diff --git a/pkgs/tools/cd-dvd/iat/default.nix b/pkgs/tools/cd-dvd/iat/default.nix
 new file mode 100644
-index 000000000000..913b4faffb8f
+index 000000000000..083ff35acd78
 --- /dev/null
-+++ b/pkgs/games/atlauncher/default.nix
-@@ -0,0 +1,57 @@
-+{ copyDesktopItems, fetchurl, jre, lib, makeDesktopItem, makeWrapper, stdenv, steam-run, withSteamRun ? true, writeShellScript }:
++++ b/pkgs/tools/cd-dvd/iat/default.nix
+@@ -0,0 +1,22 @@
++{ lib
++, stdenv
++, fetchurl
++}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "atlauncher";
-+  version = "3.4.28.1";
++stdenv.mkDerivation (finalAttr: {
++  pname = "iat";
++  version = "0.1.7";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ATLauncher/ATLauncher/releases/download/v${finalAttrs.version}/ATLauncher-${finalAttrs.version}.jar";
-+    hash = "sha256-IIwDMazxUMQ7nGQk/4VEZicgCmCR4oR8UYtO36pCEq4=";
++    url = "mirror://sourceforge/iat.berlios/iat-${finalAttr.version}.tar.gz";
++    hash = "sha256-sl1X/eKKArLYfNSf0UeLA5rb2DY1GHmmVP6hTCd2SyE=";
 +  };
 +
-+  dontUnpack = true;
-+
-+  buildInputs = [ ];
-+  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-+
-+  installPhase =
-+    let
-+      # hack to use steam-run along with the exec
-+      steamrun = writeShellScript "steamrun" ''
-+        shift
-+        exec ${steam-run}/bin/steam-run "''$@"
-+      '';
-+    in
-+    ''
-+      runHook preInstall
-+      mkdir -p $out/bin
-+      makeWrapper ${jre}/bin/java $out/bin/atlauncher \
-+        --add-flags "-jar $src --working-dir=\$HOME/.atlauncher" \
-+        --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" ${
-+            lib.strings.optionalString withSteamRun ''--run "${steamrun} \\"''
-+          }
-+      runHook postInstall
-+    '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      exec = finalAttrs.pname;
-+      icon = fetchurl {
-+        url = "https://avatars.githubusercontent.com/u/7068667";
-+        hash = "sha256-YmEkxf4rZxN3jhiib0UtdUDDcn9lw7IMbiEucBL7b9o=";
-+      };
-+      desktopName = "ATLauncher";
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
 +  meta = with lib; {
-+    description = "A simple and easy to use Minecraft launcher which contains many different modpacks for you to choose from and play";
-+    downloadPage = "https://atlauncher.com/downloads";
-+    homepage = "https://atlauncher.com/";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.getpsyched ];
-+    platforms = platforms.all;
++    description = "The Iso9660 Analyzer Tool is a tool for detecting the structure of many types of CD/DVD images. It can convert from IMG to ISO format.";
++    homepage = "https://www.berlios.de/software/iso9660-analyzer-tool/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ hughobrien ];
++    platforms = platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26e76899a0df..d76f5d9831e9 100644
+index d76f5d9831e9..a5fb3bd21c77 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36303,6 +36303,8 @@ with pkgs;
+@@ -6299,6 +6299,8 @@ with pkgs;
  
-   antsimulator = callPackage ../games/antsimulator { };
+   cider = callPackage ../applications/audio/cider { };
  
-+  atlauncher = callPackage ../games/atlauncher { };
++  iat = callPackage ../tools/cd-dvd/iat { };
 +
-   augustus = callPackage ../games/augustus { };
+   isolyzer = callPackage ../tools/cd-dvd/isolyzer { };
  
-   ballerburg = callPackage ../games/ballerburg { } ;
+   isomd5sum = callPackage ../tools/cd-dvd/isomd5sum { };
