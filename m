@@ -1,17 +1,15 @@
-From: "dariof4" <dariof4@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/lisp: Add clarification about arguments to buildASDFSystem
-Date: Thu, 15 Jun 2023 23:52:03 +0000
-Message-ID: <233672.r1482527388@nixpkgs.nixlore.dev>
-In-Reply-To: <233672@nixpkgs.nixlore.dev>
-References: <233672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.quarto.quarto: init at 1.85.0
+Date: Sat, 17 Jun 2023 13:49:58 +0000
+Message-ID: <234009.c1595765124@nixpkgs.nixlore.dev>
+In-Reply-To: <234009@nixpkgs.nixlore.dev>
+References: <234009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233672#pullrequestreview-1482527388
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234009#issuecomment-1595765124
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dariof4 <dariof4@users.noreply.github.com>
+@hervyqa What's the status of this PR? Do you plan to fix the broken eval?
