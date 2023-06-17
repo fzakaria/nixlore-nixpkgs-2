@@ -1,161 +1,139 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.systems: expunge functions from platforms
-Date: Sat, 17 Jun 2023 21:35:02 +0000
-Message-ID: <238331.patch.3d1be88b0c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.systems.elaborate: make placeholder functions always identical
+Date: Sat, 17 Jun 2023 21:35:03 +0000
+Message-ID: <238331.patch.042d95341c25@nixpkgs.nixlore.dev>
 In-Reply-To: <238331@nixpkgs.nixlore.dev>
 References: <238331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331/commits/3d1be88b0c2b6418adb24d11b8b9463da58fd923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331/commits/042d95341c2525a1bb17be5e7328ce77c8143c7f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit moves `canExecute`, `emulator`, and `emulatorAvailable`
-out of `{host,build,target}Platform` and lifts them into
-`lib.systems`.  Stubs have been left behind to assist with migration
-of out-of-tree code.
+Comparing platform sets using `==` works for most cases since the in the
+native case, the platform sets would not only be equal, but the same
+identical value (in terms of memory location). This is, however,
+technically not always the case, e.g. when specifying crossSystem
+explicitly, cases can arise when we should use a native stdenv, but
+don't since the functions wouldn't compare as equal due to them being
+constructed in separate invocations of `lib.system.elaborate`. This
+problem is described in #237427 and motivated #237512 as an equality
+predicate that ignors the functions.
 
-Nix's function equality is unpredictable and error-prone; we should
-not rely on it.  Since we need to be able to test
-`{host,build,target}Platform` attrsets for equality, the most
-sustainable long-term solution is to forbid functions from these
-attrsets, much like we do for the `meta` attrset.
+Since the functions in the platform attribute set no longer relate to
+the platform set at all, we can use the same function value for every
+placeholder deprecation error function in the attribute set—consequently
+they will all compare as equal even for independently constructed
+platform sets.
 
-The stubs which have been left behind are a narrowly-defined case
-where Nix's function equality *does* behave predictably.
+This is achieved by floating the funtions into a let binding in
+`lib/systems/default.nix`, ensuring that they are only constructed once
+per nixpkgs instance, i.e. when that file is imported. (Consequently,
+comparison of platform sets should be reliable as long as they come from
+the same instance of nixpkgs.)
+
+    let
+      inherit (
+        import <nixpkgs> {
+          localSystem = "x86_64-linux";
+          crossSystem.system = "x86_64-linux";
+        }
+      ) buildPlatform
+        hostPlatform
+        ;
+    in
+
+    buildPlatform == hostPlatform
+    # => true
+
+This property is also verified with new test cases.
 ---
- lib/systems/default.nix | 101 +++++++++++++++++++++-------------------
- 1 file changed, 53 insertions(+), 48 deletions(-)
+ lib/systems/default.nix | 30 +++++++++++++++++++++++++-----
+ lib/tests/systems.nix   | 24 ++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+), 5 deletions(-)
 
 diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index ada8c66e3618..251c3857becc 100644
+index 251c3857becc..879aef222b4a 100644
 --- a/lib/systems/default.nix
 +++ b/lib/systems/default.nix
-@@ -1,7 +1,40 @@
--{ lib }:
--  let inherit (lib.attrsets) mapAttrs; in
--
--rec {
-+{ lib
-+}:
-+let
-+ inherit (lib.attrsets) mapAttrs;
+@@ -34,6 +34,26 @@ let
+      then "${pkgs.mmixware}/bin/mmix"
+      else null;
+ 
++ # These definitions have to be floated out into a `let … in` binding to ensure
++ # that they are the same exact value struct in the evaluating Nix
++ # implementation. Due to a quirk in how equality is implemented, values including
++ # functions are considered equal if they have the same memory location as long as
++ # they are inside a container value and not compared directly. Thus any attribute
++ # set will compare equal to itself even if it contains functions.
++ # By floating the functions out of the attribute set construction we'll ensure
++ # that the functions have the same memory location regardless of what call to
++ # lib.systems.elaborate produced them. This ensures that platform sets will be
++ # equal even if they have been constructed by different calls to lib.systems.elaborate
++ # —as long as their other contents are the same.
++ #
++ # For details see:
++ # - https://github.com/NixOS/nix/issues/3371
++ # - https://code.tvl.fyi/about/tvix/docs/value-pointer-equality.md
++ isCompatiblePlaceholder      = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
++ canExecutePlaceholder        = _: throw "2023-06-17: `platform.canExecute` has been removed in favor of `lib.systems.canExecute platform`";
++ emulatorAvailablePlaceholder = _: throw "2023-06-17: `platform.emulatorAvailable` has been removed in favor of `lib.systems.emulatorAvailable platform`";
++ emulatorPlaceholder          = _: throw "2023-06-17: `platform.emulator` has been removed in favor of `lib.systems.emulator platform`";
 +
-+ selectEmulator = platform: pkgs:
-+   let
-+     qemu-user = pkgs.qemu.override {
-+       smartcardSupport = false;
-+       spiceSupport = false;
-+       openGLSupport = false;
-+       virglSupport = false;
-+       vncSupport = false;
-+       gtkSupport = false;
-+       sdlSupport = false;
-+       pulseSupport = false;
-+       pipewireSupport = false;
-+       smbdSupport = false;
-+       seccompSupport = false;
-+       enableDocs = false;
-+       hostCpuTargets = [ "${platform.qemuArch}-linux-user" ];
-+     };
-+     wine = (pkgs.winePackagesFor "wine${toString platform.parsed.cpu.bits}").minimal;
-+   in
-+     if lib.systems.canExecute pkgs.stdenv.hostPlatform platform
-+     then "${pkgs.runtimeShell} -c '\"$@\"' --"
-+     else if platform.isWindows
-+     then "${wine}/bin/wine${lib.optionalString (platform.parsed.cpu.bits == 64) "64"}"
-+     else if platform.isLinux && pkgs.stdenv.hostPlatform.isLinux && platform.qemuArch != null
-+     then "${qemu-user}/bin/qemu-${platform.qemuArch}"
-+     else if platform.isWasi
-+     then "${pkgs.wasmtime}/bin/wasmtime"
-+     else if platform.isMmix
-+     then "${pkgs.mmixware}/bin/mmix"
-+     else null;
-+
-+in rec {
+ in rec {
    doubles = import ./doubles.nix { inherit lib; };
    parse = import ./parse.nix { inherit lib; };
-   inspect = import ./inspect.nix { inherit lib; };
-@@ -34,6 +67,18 @@ rec {
-   */
-   flakeExposed = import ./flake-systems.nix { };
- 
-+  canExecute = machinePlatform: binaryPlatform:
-+    machinePlatform.isAndroid == binaryPlatform.isAndroid &&
-+    parse.isCompatible machinePlatform.parsed.cpu binaryPlatform.parsed.cpu
-+    && machinePlatform.parsed.kernel == binaryPlatform.parsed.kernel;
-+
-+  emulatorAvailable = platform: pkgs: (selectEmulator platform pkgs) != null;
-+
-+  emulator = platform: pkgs:
-+    if (emulatorAvailable platform pkgs)
-+    then selectEmulator platform pkgs
-+    else throw "Don't know how to run ${platform.config} executables.";
-+
-   # Elaborate a `localSystem` or `crossSystem` so that it contains everything
-   # necessary.
-   #
-@@ -54,11 +99,10 @@ rec {
+@@ -98,11 +118,11 @@ in rec {
+       # Either of these can be losslessly-extracted from `parsed` iff parsing succeeds.
        system = parse.doubleFromSystem final.parsed;
        config = parse.tripleFromSystem final.parsed;
-       # Determine whether we can execute binaries built for the provided platform.
--      canExecute = platform:
--        final.isAndroid == platform.isAndroid &&
--        parse.isCompatible final.parsed.cpu platform.parsed.cpu
--        && final.parsed.kernel == platform.parsed.kernel;
--      isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-+      isCompatible      = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-+      canExecute        = _: throw "2022-06-17: `platform.canExecute` has been removed in favor of `lib.systems.canExecute platform`";
-+      emulatorAvailable = _: throw "2022-06-17: `platform.emulatorAvailable` has been removed in favor of `lib.systems.emulatorAvailable platform`";
-+      emulator          = _: throw "2022-06-17: `platform.emulator` has been removed in favor of `lib.systems.emulator platform`";
+-      # Determine whether we can execute binaries built for the provided platform.
+-      isCompatible      = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+-      canExecute        = _: throw "2022-06-17: `platform.canExecute` has been removed in favor of `lib.systems.canExecute platform`";
+-      emulatorAvailable = _: throw "2022-06-17: `platform.emulatorAvailable` has been removed in favor of `lib.systems.emulatorAvailable platform`";
+-      emulator          = _: throw "2022-06-17: `platform.emulator` has been removed in favor of `lib.systems.emulator platform`";
++      # Placeholders for removed functions that inform the user about their replacements
++      isCompatible      = isCompatiblePlaceholder;
++      canExecute        = canExecutePlaceholder;
++      emulatorAvailable = emulatorAvailablePlaceholder;
++      emulator          = emulatorPlaceholder;
        # Derived meta-data
        libc =
          /**/ if final.isDarwin              then "libSystem"
-@@ -314,45 +358,6 @@ rec {
-         if final.isMacOS then "MACOSX_DEPLOYMENT_TARGET"
-         else if final.isiOS then "IPHONEOS_DEPLOYMENT_TARGET"
-         else null;
--    } // (
--      let
--        selectEmulator = pkgs:
--          let
--            qemu-user = pkgs.qemu.override {
--              smartcardSupport = false;
--              spiceSupport = false;
--              openGLSupport = false;
--              virglSupport = false;
--              vncSupport = false;
--              gtkSupport = false;
--              sdlSupport = false;
--              pulseSupport = false;
--              pipewireSupport = false;
--              smbdSupport = false;
--              seccompSupport = false;
--              enableDocs = false;
--              hostCpuTargets = [ "${final.qemuArch}-linux-user" ];
--            };
--            wine = (pkgs.winePackagesFor "wine${toString final.parsed.cpu.bits}").minimal;
--          in
--          if pkgs.stdenv.hostPlatform.canExecute final
--          then "${pkgs.runtimeShell} -c '\"$@\"' --"
--          else if final.isWindows
--          then "${wine}/bin/wine${lib.optionalString (final.parsed.cpu.bits == 64) "64"}"
--          else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null
--          then "${qemu-user}/bin/qemu-${final.qemuArch}"
--          else if final.isWasi
--          then "${pkgs.wasmtime}/bin/wasmtime"
--          else if final.isMmix
--          then "${pkgs.mmixware}/bin/mmix"
--          else null;
--      in {
--        emulatorAvailable = pkgs: (selectEmulator pkgs) != null;
--
--        emulator = pkgs:
--          if (final.emulatorAvailable pkgs)
--          then selectEmulator pkgs
--          else throw "Don't know how to run ${final.config} executables.";
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index e142ff307fbd..8a8c7baece3f 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -64,6 +64,30 @@ lib.runTests (
+   testunix = mseteq unix (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ cygwin ++ redox);
+ })
  
-     }) // mapAttrs (n: v: v final.parsed) inspect.predicates
-       // mapAttrs (n: v: v final.gcc.arch or "default") architectures.predicates
++# Verify that pointer equality doesn't influence the result of comparing two
++# platform sets that are the same, but have been constructed by independent calls
++# to `lib.systems.elaborate`.
++// builtins.listToAttrs (builtins.map (input: {
++  name = "test_equality_same_argument_${input}";
++  value = {
++    expr = lib.systems.elaborate input == lib.systems.elaborate input;
++    expected = true;
++  };
++}) [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" "x86_64-unknown-linux-musl" "powerpc64le-unknown-linux-gnu" "riscv64-linux" ])
++
++# Verify that pointer equality doesn't influence the result of comparing two
++# platform sets that are the same, but have been constructed by two different,
++# but effectively equivalent arguments to `lib.systems.elaborate` (in one case
++# we pass the `system` as a string, the other time it is placed in a skeleton
++# platform attribute set).
++// builtins.listToAttrs (builtins.map (system: {
++  name = "test_equality_equivalent_argument_${system}";
++  value = {
++    expr = lib.systems.elaborate system == lib.systems.elaborate { inherit system; };
++    expected = true;
++  };
++}) [ "x86_64-linux" "riscv64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-netbsd" ])
++
+ // {
+   test_equals_example_x86_64-linux = {
+     expr = lib.systems.equals (lib.systems.elaborate "x86_64-linux") (lib.systems.elaborate "x86_64-linux");
