@@ -1,27 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
-Date: Sat, 17 Jun 2023 09:22:28 +0000
-Message-ID: <238117.rc1233008620@nixpkgs.nixlore.dev>
-In-Reply-To: <238117.patch.db5c7e86fd0e@nixpkgs.nixlore.dev>
-References: <238117@nixpkgs.nixlore.dev> <238117.patch.db5c7e86fd0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meshcentral: 1.1.5 -> 1.1.6
+Date: Sat, 17 Jun 2023 09:25:54 +0000
+Message-ID: <238219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#discussion_r1233008620
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238219
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/opensmalltalk-vm/default.nix b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-> @@ -103,84 +92,102 @@ let
-> [...]
-> +    stdenv.mkDerivation (final:
-> +      let
-> +        pkgFunc = platforms.${stdenv.targetPlatform.system} or (_: _: { });
-> +        prev = baseFunc {
-> +          inherit vmName;
-> +          platforms = builtins.attrNames platforms;
-> +        } final;
-> +      in prev // pkgFunc final prev);
 
-Here `mkDerivation` is being called with a composed function rather than use `overrideAttrs` later. Using `overrideAttrs` still works, but works better than before because things like `vmName`, `scriptName`, and `platformDir` can be overriden later.
+###### Description of changes
+ChangeLog: https://github.com/Ylianst/MeshCentral/releases/tag/1.1.6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238219
+base-commit: 7096fc814bc533148bbf4e6df970c7470850d8de
