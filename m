@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.trezor: 0.13.6 -> 0.13.7
-Date: Sun, 18 Jun 2023 17:59:31 +0000
-Message-ID: <238458.patch.e67eb5d4efac@nixpkgs.nixlore.dev>
-In-Reply-To: <238458@nixpkgs.nixlore.dev>
-References: <238458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] miru: init at 3.11.6
+Date: Sun, 18 Jun 2023 18:03:59 +0000
+Message-ID: <238429.rc1233352986@nixpkgs.nixlore.dev>
+In-Reply-To: <238429.patch.8fa58b165281@nixpkgs.nixlore.dev>
+References: <238429@nixpkgs.nixlore.dev> <238429.patch.8fa58b165281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238458/commits/e67eb5d4efac7018c8be6edf8101f38ef53b2ff8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1233352986
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trezor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9662,6 +9662,12 @@
+>      githubId = 39707188;
+>      name = "Lynn Dong";
+>    };
+> +  lyonsyonii = {
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 31b99ebf3e15..109f48d1f71b 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -24,13 +24,13 @@
- 
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.13.6";
-+  version = "0.13.7";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/DWcB1Yv8ViuBP0j9lY6wV3ARlhvOmw3lTbd7w95C0g=";
-+    hash = "sha256-dodeWIYBfclPUbu0Efkn8QO9nj7L8HVNXkSjU4mBSeA=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Please, add yourself to maintainer-list.nix as separate commit.
