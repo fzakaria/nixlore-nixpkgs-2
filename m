@@ -1,33 +1,27 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst_all_1.gst-plugins-rs: drop a test on aarch64-*
-Date: Sun, 18 Jun 2023 12:34:29 +0000
-Message-ID: <238411.patch.45384eefc0f9@nixpkgs.nixlore.dev>
-In-Reply-To: <238411@nixpkgs.nixlore.dev>
-References: <238411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesign_allocate: use absolute path
+Date: Sun, 18 Jun 2023 12:37:00 +0000
+Message-ID: <238323.rc1233274022@nixpkgs.nixlore.dev>
+In-Reply-To: <238323.rc1233131835@nixpkgs.nixlore.dev>
+References: <238323@nixpkgs.nixlore.dev> <238323.rc1233131835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238411/commits/45384eefc0f9a1e60ce0b1ea2709a7147207f482
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238323#discussion_r1233274022
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/rs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -76,12 +76,7 @@ let
+> [...]
+>        contentPath = content;
+> -    }) // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) {
+> -      # post-link-hook expects codesign_allocate to be in PATH
+> -      # https://github.com/NixOS/nixpkgs/issues/154203
+> -      # https://github.com/NixOS/nixpkgs/issues/148189
+> -      nativeBuildInputs = [ stdenv.cc.bintools ];
+> -    }) ''
+> +    })) ''
 
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 77dd9ce7a122..d41852835e70 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -138,6 +138,10 @@ stdenv.mkDerivation rec {
-     '';
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+    rm net/raptorq/tests/raptorq.rs
-+  '';
-+
-   cargoDeps = rustPlatform.importCargoLock {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
+Nice! The workaround currently applied stopped working at some point anyways: https://hydra.nixos.org/job/nixpkgs/haskell-updates/tests.haskell.writers.aarch64-darwin
