@@ -1,33 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pantheon: allow excluding pantheon-agent-geoclue2
-Date: Sun, 18 Jun 2023 11:23:48 +0000
-Message-ID: <238400.patch.4366a375ee71@nixpkgs.nixlore.dev>
-In-Reply-To: <238400@nixpkgs.nixlore.dev>
-References: <238400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deqp-runner: init at 0.16.1
+Date: Sun, 18 Jun 2023 11:25:59 +0000
+Message-ID: <238325.rc1233258226@nixpkgs.nixlore.dev>
+In-Reply-To: <238325.patch.02379010eec6@nixpkgs.nixlore.dev>
+References: <238325@nixpkgs.nixlore.dev> <238325.patch.02379010eec6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238400/commits/4366a375ee7124aec0f4ded3447eed69be444e10
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238325#discussion_r1233258226
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bash will raise syntax error for sessionCommands if sessionPath is empty.
+> diff --git a/pkgs/tools/graphics/deqp-runner/default.nix b/pkgs/tools/graphics/deqp-runner/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  pname = "deqp-runner";
+> +  version = "0.16.1";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    owner = "anholt";
+> +    repo = "deqp-runner";
+> +    rev = "31f01a5e47593531d8b437375f0e0d343c2efdee";
 
-(cherry picked from commit 013bb477b46eb7c8e45c86d4d433e885274bd8a2)
----
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index ab4d75b10134..f5078c76088b 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -113,6 +113,7 @@ in
- 
-       services.xserver.displayManager.sessionCommands = ''
-         if test "$XDG_CURRENT_DESKTOP" = "Pantheon"; then
-+            true
-             ${concatMapStrings (p: ''
-               if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
-                 export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
+```suggestion
+    rev = "v${version}";
+```
