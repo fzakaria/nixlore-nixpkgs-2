@@ -1,12 +1,12 @@
 From: "Liam Garriga" <liam@garriga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] Update pkgs/applications/video/miru/default.nix
-Date: Sun, 18 Jun 2023 14:27:18 +0000
-Message-ID: <238429.patch.6a2ab66a397d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] Update pkgs/applications/video/miru/default.nix
+Date: Sun, 18 Jun 2023 14:27:19 +0000
+Message-ID: <238429.patch.96946f4b458c@nixpkgs.nixlore.dev>
 In-Reply-To: <238429@nixpkgs.nixlore.dev>
 References: <238429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429/commits/6a2ab66a397de082c3f62e7570c06fa47e288f15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429/commits/96946f4b458ce1e112897a637771c2eaa9cdeb8a
 X-GitHub-Login: LyonSyonII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Janik <80165193+Janik-Haag@users.noreply.github.com>
 ---
- pkgs/applications/video/miru/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/miru/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/miru/default.nix b/pkgs/applications/video/miru/default.nix
-index 3336415f87f2..a3318f56c586 100644
+index a3318f56c586..30e8acda7f61 100644
 --- a/pkgs/applications/video/miru/default.nix
 +++ b/pkgs/applications/video/miru/default.nix
-@@ -15,7 +15,7 @@ appimageTools.wrapType2 rec {
+@@ -32,9 +32,9 @@ appimageTools.wrapType2 rec {
+     '';
  
-   src = fetchurl {
-     url = "${homepage}/releases/download/v${version}/${filename}";
--    inherit sha256;
-+    hash = "0abc03c5a8cf9557309d054d2281b4267951f5d929c8ee11d4f015ed335ef2f2";
+   meta = with lib; {
+-    inherit description;
+-    inherit homepage;
+-    inherit license;
++    description = "Bittorrent streaming software for cats. Stream anime torrents, real-time with no waiting for downloads (If xdg-open isn't working on login, try using ungoogled-chromium)";
++    homepage = "https://github.com/ThaUnknown/miru/";
++    license = lib.licenses.gpl3Only;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ lyonsyonii ];
    };
- 
-   extraInstallCommands =
