@@ -1,24 +1,15 @@
-From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] miru: init at 3.11.6
-Date: Sun, 18 Jun 2023 21:56:10 +0000
-Message-ID: <238429.rc1233388916@nixpkgs.nixlore.dev>
-In-Reply-To: <238429.rc1233352986@nixpkgs.nixlore.dev>
-References: <238429@nixpkgs.nixlore.dev> <238429.rc1233352986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Sun, 18 Jun 2023 21:56:42 +0000
+Message-ID: <238459.c1596280214@nixpkgs.nixlore.dev>
+In-Reply-To: <238459@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1233388916
-X-GitHub-Login: LyonSyonII
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#issuecomment-1596280214
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9662,6 +9662,12 @@
->      githubId = 39707188;
->      name = "Lynn Dong";
->    };
-> +  lyonsyonii = {
-
-Sorry, do you mean a different PR?
-
-I've renamed the commit if this is what you mean.
+I would prefer if the application workarounds (lxd, firefox-musl) would not be touched for now, since for example someone could be running a nixos-unstable container or firefox-musl build on a 23.05 stable host :)
