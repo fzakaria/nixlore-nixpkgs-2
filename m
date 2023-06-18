@@ -1,57 +1,41 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: use adb from android-tools
-Date: Sun, 18 Jun 2023 17:13:46 +0000
-Message-ID: <238451.patch.3e51c9a04c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <238451@nixpkgs.nixlore.dev>
-References: <238451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: add retry
+Date: Sun, 18 Jun 2023 17:17:01 +0000
+Message-ID: <238452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238451/commits/3e51c9a04c3c2f810ed925691418f77af8ef0c42
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238452
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-android-tools is built from source and available on aarch64-linux, while platform tools isn't
----
- pkgs/misc/scrcpy/default.nix    | 4 ++--
- pkgs/top-level/all-packages.nix | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-index 277a53e253a2..eadd3d892393 100644
---- a/pkgs/misc/scrcpy/default.nix
-+++ b/pkgs/misc/scrcpy/default.nix
-@@ -10,7 +10,7 @@
- , runtimeShell
- , installShellFiles
- 
--, platform-tools
-+, android-tools
- , ffmpeg
- , libusb1
- , SDL2
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-     ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server"
- 
-     # runtime dep on `adb` to push the server
--    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${platform-tools}/bin"
-+    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${android-tools}/bin"
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace $out/share/applications/scrcpy-console.desktop \
-       --replace "/bin/bash" "${runtimeShell}"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index debd2a6ae5e6..8cb9e8e44839 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12285,9 +12285,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.libs) utmp;
-   };
- 
--  scrcpy = callPackage ../misc/scrcpy {
--    inherit (androidenv.androidPkgs_9_0) platform-tools;
--  };
-+  scrcpy = callPackage ../misc/scrcpy { };
- 
-   screen-message = callPackage ../tools/X11/screen-message { };
- 
+Add retry to `prefetch-npm-deps`. Avoid `buildNpmPackage` always failing in an unstable network environment
+https://github.com/NixOS/nixpkgs/assets/20698483/09f259d2-e038-4f26-a82d-a6513075c8df
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238452
+base-commit: 33909da50d21dca4784ba189d5ed3863c318fa8c
