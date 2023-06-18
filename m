@@ -1,67 +1,100 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nikitawootten" <nikitawootten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin: unusable
-Date: Sun, 18 Jun 2023 18:53:10 +0000
-Message-ID: <238204.c1596236423@nixpkgs.nixlore.dev>
-In-Reply-To: <238204@nixpkgs.nixlore.dev>
-References: <238204@nixpkgs.nixlore.dev>
+Subject: `allowUnfreePredicate` is not respected with the `burpsuite` package
+Date: Sun, 18 Jun 2023 18:53:32 +0000
+Message-ID: <238466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238204#issuecomment-1596236423
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238466
+X-GitHub-Login: nikitawootten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* What is `nix-shell-unstable`? I don't have that command.
-* The error complains about a `nix-shell-master` command. I don't know that command. Where does it come from?
-* You're on NixOS 22.11. There was a new release 23.05 two weeks ago, which you may (or may not) consider updating to.
+### Describe the bug
+When attempting to add `burpsuite` to my home-manager configuration I noticed that the unfree license check was tripping even when `burpsuite` was explicitly added to `nixpkgs.config.allowUnfreePredicate`.
+This issue happens **both in `nixos` and `home-manager` flake modules**.
 
-Assuming `nix-shell-unstable` is an alias for a `nix-shell -I nixpkgs=channel:nixpkgs-unstable`, I created a VM with NixOS 22.11 and ran this nix-shell there. TBB ran fine.
+The unfree license check will not run even if the `nixpkgs.config.allowUnfreePredicate = (pkg: true);` workaround is used.
 
-configuration.nix for VM
-```nix
-{ config, pkgs, ... }:
-
-{
-  imports = [
-    <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix>
-  ];
-
-  virtualisation.memorySize = 3072;
-  virtualisation.diskSize = 6000;
-  virtualisation.writableStore = true;
-  virtualisation.writableStoreUseTmpfs = false;
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  services.xserver.enable = true;
-
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-
-  users.users.alice = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-    packages = with pkgs; [
-      firefox
-      tree
-    ];
-    initialPassword = "testpw";
-  };
-
-  system.stateVersion = "22.11";
-}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add burpsuite to a nixos or home-manager 
 ```
-Build and start the VM:
+...
+environment.systemPackages = with pkgs; [ burpsuite ];
+...
+```
+2. Observe the expected output:
+
+```
+       error: Package ‘burpsuite-2023.5.3’ in /nix/store/3mxad6ak2lm8iajjjlk58pfq2fzzzzag-source/pkgs/tools/networking/burpsuite/default.nix:64 has an unfree license (‘unfree’), refusing to evaluate.
+
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "burpsuite"
+           ];
+         }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+```
+3. Amend the module with the suggested `allowUnfreePredicate` setting:
+```
+...
+environment.systemPackages = with pkgs; [ burpsuite ];
+# Also add the package name for good measure:
+nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+  "burpsuite"
+   "burpsuite-2023.5.3"
+];
+# This has also been tried:
+#  nixpkgs.config.allowUnfreePredicate = (pkg: true);
+...
+```
+4. Observe the same error as above.
+
+### Expected behavior
+When `burpsuite` is added to the `allowUnfreePredicate` using the method suggested by the license check, the module should evaluate without errors.
+
+### Screenshots
+N/A
+
+### Additional context
+* Setting the `allowUnfreePredicate` to always return true (`nixpkgs.config.allowUnfreePredicate = (pkg: true);`) does not fix the issue
+* Skipping the license check entirely with `nixpkgs.config.allowUnfree = true;` does fix the issue
+* I am using the nixpkgs unstable branch ("github:NixOS/nixpkgs/nixos-unstable") which is currently pointing at 3ad64d9e2d5bf80c877286102355b1625891ae9a
+
+### Notify maintainers
+
+@stepech 
+@bennofs 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
-$ nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=channel:nixos-22.11 -I nixos-config=./configuration.nix
-$ ./result/bin/run-nixos-vm
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.32, NixOS, 23.11 (Tapir), 23.11.20230615.7c67f00`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-In the VM login as `alice`/`testpw` and open a console, then run:
-```console
-[alice@nixos:~]$ nix-shell -I nixpkgs=channel:nixpkgs-unstable -p tor-browser-bundle-bin
-[nix-shell:~]$ tor-browser
-```
-TBB started fine, connected to Tor and opened a webpage.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238466
