@@ -1,40 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-postgres-exporter: 0.12.0 -> 0.12.1
-Date: Sun, 18 Jun 2023 08:44:18 +0000
-Message-ID: <238381.patch.b43fdefc092c@nixpkgs.nixlore.dev>
-In-Reply-To: <238381@nixpkgs.nixlore.dev>
-References: <238381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Sun, 18 Jun 2023 08:47:37 +0000
+Message-ID: <238331.rc1233231015@nixpkgs.nixlore.dev>
+In-Reply-To: <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev> <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238381/commits/b43fdefc092c32f3623300cd25d8ebc17f899a31
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233231015
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/prometheus-community/postgres_exporter/releases/tag/v0.12.1
-(cherry picked from commit f9ff72ac207d51a07c932b70bf7b10085007b04f)
----
- pkgs/servers/monitoring/prometheus/postgres-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -65,11 +110,10 @@ rec {
+> [...]
+> -        final.isAndroid == platform.isAndroid &&
+> -        parse.isCompatible final.parsed.cpu platform.parsed.cpu
+> -        && final.parsed.kernel == platform.parsed.kernel;
+> -      isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+> +      isCompatible      = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+> +      canExecute        = _: throw "2022-06-17: `platform.canExecute` has been removed in favor of `lib.systems.canExecute platform`";
+> +      emulatorAvailable = _: throw "2022-06-17: `platform.emulatorAvailable` has been removed in favor of `lib.systems.emulatorAvailable platform`";
+> +      emulator          = _: throw "2022-06-17: `platform.emulator` has been removed in favor of `lib.systems.emulator platform`";
 
-diff --git a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
-index 528bd65e9161..4663fdf4c6c8 100644
---- a/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/postgres-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "postgres_exporter";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = "postgres_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-eY9/a+uFJJ8lT+0ZGa+ExjKf0V6JOqI3l1sZbfQEXOc=";
-+    sha256 = "sha256-/IIMtLjOKmkqsNVgqrMo8D8r/NDmg4NRWCEMJTNgLbk=";
-   };
- 
-   vendorSha256 = "sha256-sMWprCRUvF6voLM3GjTq9tId1GoCPac/RE6hXL+LBEE=";
+it's 2023 :)
