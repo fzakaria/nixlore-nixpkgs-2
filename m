@@ -1,48 +1,89 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nodejs: set strictDeps and patch bash shebangs
-Date: Sun, 18 Jun 2023 07:59:39 +0000
-Message-ID: <238377.patch.65ff987f8020@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] nodejs_20: remove upstreamed patch
+Date: Sun, 18 Jun 2023 07:59:40 +0000
+Message-ID: <238377.patch.2c88411556d0@nixpkgs.nixlore.dev>
 In-Reply-To: <238377@nixpkgs.nixlore.dev>
 References: <238377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377/commits/65ff987f802042659f9a3a1f8000182a5a9cd7ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377/commits/2c88411556d0cc612b31e2d12cd30c82bd5a996e
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/nodejs.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/web/nodejs/cross-patches.nix | 10 ----------
+ pkgs/development/web/nodejs/v18.nix           | 13 +++++++++----
+ pkgs/development/web/nodejs/v20.nix           |  4 +---
+ 3 files changed, 10 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/web/nodejs/cross-patches.nix
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index e392b62c87df..8b615a55dd3a 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser, runtimeShellPackage
-+{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser, bash
- , pkg-config, which, buildPackages
- # for `.pkgs` attribute
- , callPackage
-@@ -50,13 +50,17 @@ let
-       inherit sha256;
-     };
+diff --git a/pkgs/development/web/nodejs/cross-patches.nix b/pkgs/development/web/nodejs/cross-patches.nix
+deleted file mode 100644
+index f6169db6f549..000000000000
+--- a/pkgs/development/web/nodejs/cross-patches.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ fetchpatch }:
+-[
+-  # Fixes target toolchain arguments being passed to the host toolchain when
+-  # cross-compiling. For example, -m64 is not available on aarch64.
+-  (fetchpatch {
+-    name = "common-gypi-cross.patch";
+-    url = "https://github.com/nodejs/node/pull/48597.patch";
+-    hash = "sha256-FmHmwlTxPw5mTW6t4zuy9vr4FxopjU4Kx+F1aqabG1s=";
+-  })
+-]
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 9af08413fcaf..0eb1ab4ce3f6 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -1,12 +1,10 @@
+-{ callPackage, openssl, python3, enableNpm ? true }:
++{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
  
-+    strictDeps = true;
-+
-     CC_host = "cc";
-     CXX_host = "c++";
-     depsBuildBuild = [ buildPackages.stdenv.cc openssl libuv zlib icu ];
- 
-+    # NB: technically, we do not need bash in build inputs since all scripts are
-+    # wrappers over the corresponding JS scripts. There are some packages though
-+    # that use bash wrappers, e.g. polaris-web.
-     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
--      ++ lib.optional isCross runtimeShellPackage # for patchShebangs
--      ++ [ zlib libuv openssl http-parser icu ];
-+      ++ [ zlib libuv openssl http-parser icu bash ];
- 
-     nativeBuildInputs = [ which pkg-config python ]
-       ++ lib.optionals stdenv.isDarwin [ xcbuild ];
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+     inherit openssl;
+     python = python3;
+   };
+-
+-  crossPatches = callPackage ./cross-patches.nix { };
+ in
+ buildNodejs {
+   inherit enableNpm;
+@@ -18,5 +16,12 @@ buildNodejs {
+     ./revert-arm64-pointer-auth.patch
+     ./node-npm-build-npm-package-logic.patch
+     ./trap-handler-backport.patch
+-  ] ++ crossPatches;
++    # Fixes target toolchain arguments being passed to the host toolchain when
++    # cross-compiling. For example, -m64 is not available on aarch64.
++    (fetchpatch {
++      name = "common-gypi-cross.patch";
++      url = "https://github.com/nodejs/node/pull/48597.patch";
++      hash = "sha256-FmHmwlTxPw5mTW6t4zuy9vr4FxopjU4Kx+F1aqabG1s=";
++    })
++  ];
+ }
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 83113140a8f3..658240e4f1c2 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -5,8 +5,6 @@ let
+     inherit openssl;
+     python = python3;
+   };
+-
+-  crossPatches = callPackage ./cross-patches.nix { };
+ in
+ buildNodejs {
+   inherit enableNpm;
+@@ -17,5 +15,5 @@ buildNodejs {
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
+-  ] ++ crossPatches;
++  ];
+ }
