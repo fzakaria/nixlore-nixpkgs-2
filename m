@@ -1,32 +1,38 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.stdenv.hooks.reproducible-builds: fix mistake
-Date: Sun, 18 Jun 2023 01:09:06 +0000
-Message-ID: <238343.patch.753445f8f97d@nixpkgs.nixlore.dev>
-In-Reply-To: <238343@nixpkgs.nixlore.dev>
-References: <238343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube-router: unpin go1.19
+Date: Sun, 18 Jun 2023 01:15:05 +0000
+Message-ID: <238344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238343/commits/753445f8f97dc8aa56434c44fe77c53eaec043be
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238344
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 287960743168ac2984d524cc8ae9986950130154)
----
- pkgs/test/stdenv/hooks.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
-index ba5da511c6fe..eb1b3f61bda6 100644
---- a/pkgs/test/stdenv/hooks.nix
-+++ b/pkgs/test/stdenv/hooks.nix
-@@ -115,7 +115,7 @@
-     name = "test-reproducible-builds";
-     buildCommand = ''
-       # can't be tested more precisely because the value of random-seed changes depending on the output
--      [[ $env.NIX_CFLAGS_COMPILE =~ "-frandom-seed=" ]]
-+      [[ $NIX_CFLAGS_COMPILE =~ "-frandom-seed=" ]]
-       touch $out
-     '';
-   };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238344
+base-commit: a05cb80bf904f891cfc9c6071f3550be8163c41c
