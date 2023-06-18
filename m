@@ -1,33 +1,38 @@
-From: "Dessix" <Dessix@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_1.cudatoolkit: Fix build failure over missing QT dependencies
-Date: Sun, 18 Jun 2023 00:51:19 +0000
-Message-ID: <238341.c1595912007@nixpkgs.nixlore.dev>
-In-Reply-To: <238341@nixpkgs.nixlore.dev>
-References: <238341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-session-manager-plugin: refactor
+Date: Sun, 18 Jun 2023 00:59:03 +0000
+Message-ID: <238342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238341#issuecomment-1595912007
-X-GitHub-Login: Dessix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238342
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses the following build failure for `cudaPackages_12_1.cudatoolkit` on `nixpkgs-23.05` and `nixpkgs-unstable-2023-06-17`:
-```
-error: auto-patchelf could not satisfy dependency libcurl.so.4 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/target-linux-x64/CollectX/clx
-error: auto-patchelf could not satisfy dependency libcurl.so.4 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/target-linux-x64/CollectX/libclx_api.so
-error: auto-patchelf could not satisfy dependency libgstaudio-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstvideo-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstpbutils-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstallocators-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstapp-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstbase-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-error: auto-patchelf could not satisfy dependency libgstreamer-1.0.so.0 wanted by /nix/store/l99hfvpf0ll98j5bvmygkzs3wyadf54m-cudatoolkit-12.1.1/host-linux-x64/libQt6Multimedia.so.6
-auto-patchelf failed to find all the required dependencies.
-```
-The change introduces a dependency on three packages, if and only if the requested version is at least 12.1:
-- `curlMinimal`
-- `gst_all_1.gstreamer`
-- `gst_all_1.gst-plugins-base`
+###### Description of changes
 
-I've verified that 11.8 and 12.0 succeed in realization without this change.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238342
+base-commit: b621273236ab985db5ff7e91171624f2e07e82a1
