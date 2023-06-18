@@ -1,15 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.survey: 3.4.3 -> 4.4.0
-Date: Sun, 18 Jun 2023 21:05:51 +0000
-Message-ID: <238427.r1485195797@nixpkgs.nixlore.dev>
-In-Reply-To: <238427@nixpkgs.nixlore.dev>
-References: <238427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Sun, 18 Jun 2023 21:17:04 +0000
+Message-ID: <238459.rc1233383256@nixpkgs.nixlore.dev>
+In-Reply-To: <238459.rc1233366892@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev> <238459.rc1233366892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238427#pullrequestreview-1485195797
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233383256
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 4.x versions of `survey` are not yet accepted by the only package in nixpkgs that uses it (`maestral`), so I would prefer to hold this back until https://github.com/samschott/maestral/pull/927 or similar is accepted and released upstream.
+> diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+> @@ -97,7 +97,6 @@ in
+>    };
+>  
+>    config = mkIf (cfg.provider != "libc") {
+> -    boot.kernel.sysctl."vm.max_map_count" = mkIf (cfg.provider == "graphene-hardened") (mkDefault 1048576);
+
+This is not the point: this value could change without having this commit being reverted.
