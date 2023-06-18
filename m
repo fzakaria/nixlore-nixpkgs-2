@@ -1,40 +1,94 @@
-From: "devpikachu" <devpikachu@users.noreply.github.com>
+From: "Andrei Hava" <andrei.hava@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muon-ssh: init at 2.2.0
-Date: Sun, 18 Jun 2023 16:14:21 +0000
-Message-ID: <238446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muon-ssh: init at 2.2.0
+Date: Sun, 18 Jun 2023 16:14:22 +0000
+Message-ID: <238446.patch.cb16de050514@nixpkgs.nixlore.dev>
+In-Reply-To: <238446@nixpkgs.nixlore.dev>
+References: <238446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238446/commits/cb16de050514d9bec6834a4731db3f35fefff22d
 X-GitHub-Login: devpikachu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a new package, `muon-ssh`, init'ed at 2.2.0. See: https://github.com/devlinx9/muon-ssh
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238446
-base-commit: 91430887645a0953568da2f3e9a3a3bb0a0378ac
+ pkgs/tools/networking/muon-ssh/default.nix | 55 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/networking/muon-ssh/default.nix
+
+diff --git a/pkgs/tools/networking/muon-ssh/default.nix b/pkgs/tools/networking/muon-ssh/default.nix
+new file mode 100644
+index 000000000000..2e4ebdde7d1e
+--- /dev/null
++++ b/pkgs/tools/networking/muon-ssh/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv
++, lib
++, fetchurl
++, dpkg
++, autoPatchelfHook
++, copyDesktopItems
++, makeDesktopItem
++, jdk11
++}:
++
++stdenv.mkDerivation rec {
++  pname = "muon-ssh";
++  version = "2.2.0";
++
++  src = fetchurl {
++    url = "https://github.com/devlinx9/muon-ssh/releases/download/v2.2.0/muonssh_2.2.0.deb";
++    sha256 = "cd7bbbb27f75f5538cef2ab599435251493023222086e165086b57f3ed6fac3a";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++    copyDesktopItems
++    jdk11
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++  ];
++
++  unpackPhase = ''
++    dpkg-deb -x ${src} ./
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mv usr $out
++    mv opt $out
++
++    sed -i -e "s|/opt/muonssh/muonssh.jar.*$|$out/opt/muonssh/muonssh.jar|" $out/bin/muonssh
++    sed -i -e "s|Exec=/usr/bin/muonssh.*$|Exec=$out/bin/muonssh|" $out/share/applications/muonssh.desktop
++  '';
++
++  meta = with lib; {
++    description = "Easy and fun way to work with remote servers over SSH.";
++    homepage = "https://github.com/devlinx9/muon-ssh";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [
++      devpikachu
++    ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index debd2a6ae5e6..2d9422b67729 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19039,6 +19039,8 @@ with pkgs;
+ 
+   msitools = callPackage ../development/tools/misc/msitools { };
+ 
++  muon-ssh = callPackage ../tools/networking/muon-ssh { };
++
+   haskell-ci = haskell.lib.compose.justStaticExecutables haskellPackages.haskell-ci;
+ 
+   neoload = callPackage ../development/tools/neoload {
