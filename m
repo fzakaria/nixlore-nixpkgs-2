@@ -1,30 +1,40 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nfs-ganesha: fix rpath issue
-Date: Sun, 18 Jun 2023 08:28:32 +0000
-Message-ID: <238379.patch.d500f40c4f24@nixpkgs.nixlore.dev>
-In-Reply-To: <238379@nixpkgs.nixlore.dev>
-References: <238379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.22.0 -> 2023.24.0
+Date: Sun, 18 Jun 2023 08:32:05 +0000
+Message-ID: <238380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238379/commits/d500f40c4f24dcfac88bd6701250507b8e6bb135
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238380
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nfs-ganesha/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+- update project urls https://astral.sh/blog/announcing-astral-the-company-behind-ruff
 
-diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-index 59a019e84cd1..440471a86a9e 100644
---- a/pkgs/servers/nfs-ganesha/default.nix
-+++ b/pkgs/servers/nfs-ganesha/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     "-DSYSSTATEDIR=/var"
-     "-DENABLE_VFS_POSIX_ACL=ON"
-     "-DUSE_ACL_MAPPING=ON"
-+    "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"
-   ];
- 
-   nativeBuildInputs = [
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238380
+base-commit: 3e141532faa1e3d8c7cef0e4eb68e928da83fd19
