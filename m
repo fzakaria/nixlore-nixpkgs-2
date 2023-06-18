@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.9.17 -> 2.9.18
-Date: Sun, 18 Jun 2023 06:19:58 +0000
-Message-ID: <238368.patch.88dae91db6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <238368@nixpkgs.nixlore.dev>
-References: <238368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: init at 15.4.4
+Date: Sun, 18 Jun 2023 06:23:42 +0000
+Message-ID: <238367.r1484980856@nixpkgs.nixlore.dev>
+In-Reply-To: <238367@nixpkgs.nixlore.dev>
+References: <238367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238368/commits/88dae91db6fc32c05ff0d6d923246255b0a5f679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238367#pullrequestreview-1484980856
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nats-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 4b59a16fd2e1..693662be34ff 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.9.17";
-+  version = "2.9.18";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tWCZq6OwcjVaeaL4CrxSPwGaCKNZ2eN5s3vOoU9oT1I=";
-+    hash = "sha256-Eda6i4kJbvX1Wzkwd9YSd3fes3kdkekKKhIt7xH8Yi8=";
-   };
- 
--  vendorHash = "sha256-Qn1FkZLo3EC7KX7ZsQLDu26fbMFiwvy7cjlsFlgMtmo=";
-+  vendorHash = "sha256-m/15F0BHCAEcNlRf71jJP5bjrrqRgX/CQm8SddpTkYw=";
- 
-   doCheck = false;
- 
+Reviewed-by: drupol <drupol@users.noreply.github.com>
