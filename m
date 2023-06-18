@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.systems: add znver4 architecture
-Date: Sun, 18 Jun 2023 18:54:30 +0000
-Message-ID: <238133.c1596236625@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 19:02:50 +0000
+Message-ID: <238133.r1485175132@nixpkgs.nixlore.dev>
 In-Reply-To: <238133@nixpkgs.nixlore.dev>
 References: <238133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238133#issuecomment-1596236625
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238133#pullrequestreview-1485175132
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2340
+Reviewed-by: trofi <trofi@users.noreply.github.com>
