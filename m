@@ -1,25 +1,22 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tremotesf2
-Date: Sun, 18 Jun 2023 22:05:19 +0000
-Message-ID: <238483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] miru: init at 3.11.6
+Date: Sun, 18 Jun 2023 22:06:21 +0000
+Message-ID: <238429.rc1233392640@nixpkgs.nixlore.dev>
+In-Reply-To: <238429.rc1233352986@nixpkgs.nixlore.dev>
+References: <238429@nixpkgs.nixlore.dev> <238429.rc1233352986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238483
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1233392640
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9662,6 +9662,12 @@
+>      githubId = 39707188;
+>      name = "Lynn Dong";
+>    };
+> +  lyonsyonii = {
 
-Remote GUI for transmission-daemon
-
-**Metadata**
-
-* homepage URL: https://github.com/equeim/tremotesf2
-* source URL: https://github.com/equeim/tremotesf2
-* license: GPLv3
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/238483
+I see, you renamed it. That's OK now. And squash other commits into single one.
