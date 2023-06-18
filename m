@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: increase default value of vm.max_map_count
-Date: Sun, 18 Jun 2023 21:59:22 +0000
-Message-ID: <238412.c1596280741@nixpkgs.nixlore.dev>
-In-Reply-To: <238412@nixpkgs.nixlore.dev>
-References: <238412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Sun, 18 Jun 2023 22:00:12 +0000
+Message-ID: <238331.c1596280865@nixpkgs.nixlore.dev>
+In-Reply-To: <238331@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238412#issuecomment-1596280741
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#issuecomment-1596280865
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the policy discussion: I'm all in favor of doing this soon(m). It is not really dangerous and as people have explained to me the previous default has been there for historical reasons and 32 bit systems.
+> * With [5d8e668](https://github.com/NixOS/nixpkgs/commit/5d8e668d16f7ce7c32399007d3a49a27322ac3ed), the issue described
+
+Wow nice catch.  That is a great example of how unintuitive Nix's function equality is.  It depends on equality of the entire scope, including variables that aren't mentioned in the expressions being compared.  Which means a lot of basic optimizations will change how it behaves.  Bleh.
