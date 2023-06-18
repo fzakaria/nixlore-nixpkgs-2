@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 44 problems with Qt-applications
-Date: Sat, 17 Jun 2023 22:42:09 +0000
-Message-ID: <230097.c1595877711@nixpkgs.nixlore.dev>
-In-Reply-To: <230097@nixpkgs.nixlore.dev>
-References: <230097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Fix lvm2 sd stage 1 tests
+Date: Sun, 18 Jun 2023 14:16:56 +0000
+Message-ID: <230366.c1596165349@nixpkgs.nixlore.dev>
+In-Reply-To: <230366@nixpkgs.nixlore.dev>
+References: <230366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230097#issuecomment-1595877711
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230366#issuecomment-1596165349
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already happened https://github.com/NixOS/nixpkgs/pull/237226
+Closed by #234030
