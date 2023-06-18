@@ -1,49 +1,19 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/release: cache openssl-1.1.1u instead of openssl-1.1.1t
-Date: Sun, 18 Jun 2023 15:51:52 +0000
-Message-ID: <238443.patch.69a2b23a01f7@nixpkgs.nixlore.dev>
-In-Reply-To: <238443@nixpkgs.nixlore.dev>
-References: <238443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phlare: 0.5.1 -> 0.6.1
+Date: Sun, 18 Jun 2023 15:53:28 +0000
+Message-ID: <238401.c1596189598@nixpkgs.nixlore.dev>
+In-Reply-To: <238401@nixpkgs.nixlore.dev>
+References: <238401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238443/commits/69a2b23a01f7aeec80e3ab5c37440bbf5329c7a5
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238401#issuecomment-1596189598
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were caching this insecure package as part of a decision during 23.05, we will now cache
-openssl-1.1.1u too as this is now the de-facto OpenSSL package on 23.05, which is EOL.
----
- pkgs/development/libraries/openssl/default.nix | 4 +++-
- pkgs/top-level/release.nix                     | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 238401` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0449651090fe..548b5ee1f2c6 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -220,7 +220,9 @@ let
- 
- in {
- 
--
-+  # If you do upgrade here, please update in pkgs/top-level/release.nix
-+  # the permitted insecure version to ensure it gets cached for our users
-+  # and backport this to stable release (23.05).
-   openssl_1_1 = common {
-     version = "1.1.1u";
-     sha256 = "sha256-4vjYS1I+7NBse+diaDA3AwD7zBU4a/UULXJ1j2lj68Y=";
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 12a340446a5a..6d1070dfa5ef 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -26,7 +26,7 @@
-       # for no real reason.
-       # Remove them for 23.11.
-       "nodejs-16.20.0"
--      "openssl-1.1.1t"
-+      "openssl-1.1.1u"
-     ];
-   }; }
- }:
+  1 package built:
+
+- phlare
