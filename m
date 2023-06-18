@@ -1,27 +1,15 @@
-From: "sekunho" <sekunho@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: plrust
-Date: Sun, 18 Jun 2023 04:36:59 +0000
-Message-ID: <238360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] writers.makePythonWriter: fix interpreter executable
+Date: Sun, 18 Jun 2023 04:49:11 +0000
+Message-ID: <238343.merged.1687063751@nixpkgs.nixlore.dev>
+In-Reply-To: <238343@nixpkgs.nixlore.dev>
+References: <238343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238360
-X-GitHub-Login: sekunho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238343
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-PL/Rust is a loadable procedural language that enables writing PostgreSQL functions in the Rust programming language. These functions are compiled to native machine code. Unlike other procedural languages, PL/Rust functions are not interpreted.
-
-The top advantages of PL/Rust include writing natively-compiled functions to achieve the absolute best performance, access to Rust's large development ecosystem, and Rust's compile-time safety guarantees.
-
-**Metadata**
-
-* homepage URL: https://tcdi.github.io/plrust/
-* source URL: https://github.com/tcdi/plrust
-* license: PostgreSQL
-* platforms: `x86_64-linux`, `x86_64-darwin`, `aarch64-linux`, `aarch64-darwin`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/238360
+Merged into release-23.05 as 194e4cf077a9e07ccded00124f1335d158b5074a.
