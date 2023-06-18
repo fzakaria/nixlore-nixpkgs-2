@@ -1,46 +1,39 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.4.3 -> 6.4.4
-Date: Sun, 18 Jun 2023 09:42:02 +0000
-Message-ID: <238387.patch.7e7c1ff8ff5a@nixpkgs.nixlore.dev>
-In-Reply-To: <238387@nixpkgs.nixlore.dev>
-References: <238387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apcupsd: properly set configureFlags, fix cross compilation
+Date: Sun, 18 Jun 2023 09:48:19 +0000
+Message-ID: <238388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238387/commits/7e7c1ff8ff5a900d959b059dc8e469ae1059057e
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238388
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://wiki.mercurial-scm.org/Release6.4
----
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index b9f77d83ddef..44dd8d4a2645 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -21,11 +21,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.4.3";
-+    version = "6.4.4";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-p3+2LTJZNKg6ALL8bbEJ9ExnuGdo/EBJA2b1E2QMf2Q=";
-+      sha256 = "sha256-u5hTl8t0cO4BWL7iNwl+L93/rTJ+ZFpJSXozRx54qRA=";
-     };
- 
-     format = "other";
-@@ -35,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-nm9RZZHtmPfeJ7StHZmfxcFqKeJHACQQeA/Evv3wYD8=";
-+      sha256 = "sha256-oxyRu00G3pFaDW+dU54AmwpV3TLqvGw1z0a9XTutJjA=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238388
+base-commit: 30c0a2f73819cc71ff5ff270f6ae4aaafaf954ea
