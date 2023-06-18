@@ -1,21 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckdb: 0.8.0 -> 0.8.1
-Date: Sun, 18 Jun 2023 12:04:52 +0000
-Message-ID: <238395.c1596121715@nixpkgs.nixlore.dev>
-In-Reply-To: <238395@nixpkgs.nixlore.dev>
-References: <238395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.angrcli: enable passing tests
+Date: Sun, 18 Jun 2023 12:05:15 +0000
+Message-ID: <238404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395#issuecomment-1596121715
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238404
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this a new criteria? I don't remember this requirement from previous PRs. Happy to add it though. Is there anything needed beyond "The motivation for this change is to update the version of `$package`?"
+###### Description of changes
 
-I only consider this a clarification, of what a motivation can be, but that happend in 2022/04. https://github.com/NixOS/nixpkgs/commit/cd00cafaaddb06e4b7075e0ca1562dd8610a9e7a
+###### Things done
 
-> @mweinelt Are you looking for release notes, or something more specific?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Yes, I am. Release notes are more or less a good way to understand what changed between two versions, if one does not intend to trawl through the diff. So my thinking is they are crucial to evaluate a package bump, because of dependency changes that could be missed etc..
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238404
+base-commit: 4a9e97d808ec8dc6fd97013df6fc2925f61a10c1
