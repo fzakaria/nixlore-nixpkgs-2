@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fuc: init at 1.1.6
-Date: Sat, 17 Jun 2023 10:42:47 +0000
-Message-ID: <223251.merged.1686998567@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 07:26:28 +0000
+Message-ID: <223251.c1596004608@nixpkgs.nixlore.dev>
 In-Reply-To: <223251@nixpkgs.nixlore.dev>
 References: <223251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223251
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223251#issuecomment-1596004608
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fce0f6550d841237917fec0e566f9bbeabb385a.
+FYI, it doesn't build now.  Possibly due to rustc update which got to master around the same time (and broke many rust package builds, as usual).
