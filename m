@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-mysql: 4.9.0 -> 4.10.0
-Date: Sun, 18 Jun 2023 01:42:34 +0000
-Message-ID: <238281.merged.1687052554@nixpkgs.nixlore.dev>
-In-Reply-To: <238281@nixpkgs.nixlore.dev>
-References: <238281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fakeroute: 0.2 -> 0.3
+Date: Sun, 18 Jun 2023 01:42:42 +0000
+Message-ID: <238347.rc1233171848@nixpkgs.nixlore.dev>
+In-Reply-To: <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
+References: <238347@nixpkgs.nixlore.dev> <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238281
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347#discussion_r1233171848
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12cd418c220d0a3ec5da2324bfbc01a30ab00bb6.
+> diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
+> @@ -1,25 +1,22 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "museoa";
+> -    repo = "fakeroute";
+> -    rev = "f8cb9c0ae3abb4c0662d9e1fcac67eefeeac3963";
+> -    sha256 = "12dhahwlpjzv79wpdpryjihamfbh4d8cfzfw4wi1jkl0dv2d41jg";
+> +  src = fetchurl {
+> +    url = "https://maxwell.ydns.eu/git/rnhmjoj/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+
+Do not parameterize pname.
