@@ -1,43 +1,28 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] texlive.combine: expose licensing information of combined packages
-Date: Sun, 18 Jun 2023 17:46:30 +0000
-Message-ID: <238456.patch.fa7428470abd@nixpkgs.nixlore.dev>
-In-Reply-To: <238456@nixpkgs.nixlore.dev>
-References: <238456@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: increase default value of vm.max_map_count
+Date: Sun, 18 Jun 2023 17:47:17 +0000
+Message-ID: <238412.c1596220999@nixpkgs.nixlore.dev>
+In-Reply-To: <238412@nixpkgs.nixlore.dev>
+References: <238412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238456/commits/fa7428470abdfea7a4e1e1ac5d3e9ebac452f2a2
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238412#issuecomment-1596220999
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> The line to add is:
+> 
+> ```
+> boot.kernel.sysctl."vm.max_map_count" = mkDefault n;
+> ```
+> 
+> The questions are:
+> 
+> * How big should n be? 2147483642? 1048576?
+> * In which file should I add it? At the bottom of nixos/modules/config/sysctl.nix?
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 008b519cd830..906ccb4eedfe 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -17,6 +17,12 @@ let
-   pkgList = rec {
-     combined = combinePkgs (lib.attrValues pkgSet);
-     all = lib.filter pkgFilter combined;
-+    licenses = let
-+        concatLicenses = lib.foldl (acc: el: if builtins.elem el acc then acc else acc ++ [ el ]);
-+      in lib.foldl
-+        (acc: pkg:
-+          concatLicenses acc (lib.toList (pkg.meta.license or [])))
-+        [] all;
-     splitBin = builtins.partition (p: p.tlType == "bin") all;
-     bin = splitBin.right
-       ++ lib.optional
-@@ -84,6 +90,7 @@ let
- in (buildEnv {
- 
-   inherit name;
-+  meta.license = pkgList.licenses;
- 
-   ignoreCollisions = false;
- 
+You mentioned other distros were thinking about bumping it, let's follow Fedora lead
+
+In the relevant file, a quick grep shows indeed that sysctl is one of the best candidate. :)
