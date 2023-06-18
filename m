@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pcscd: suggest yubikey-personalization, fix restartTriggers
-Date: Sun, 18 Jun 2023 21:03:41 +0000
-Message-ID: <238474.c1596269440@nixpkgs.nixlore.dev>
-In-Reply-To: <238474@nixpkgs.nixlore.dev>
-References: <238474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.survey: 3.4.3 -> 4.4.0
+Date: Sun, 18 Jun 2023 21:05:51 +0000
+Message-ID: <238427.r1485195797@nixpkgs.nixlore.dev>
+In-Reply-To: <238427@nixpkgs.nixlore.dev>
+References: <238427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238474#issuecomment-1596269440
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238427#pullrequestreview-1485195797
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if I'm missing something obvious, what is `libykneomgr` and why is it helpful/needed here?
+The 4.x versions of `survey` are not yet accepted by the only package in nixpkgs that uses it (`maestral`), so I would prefer to hold this back until https://github.com/samschott/maestral/pull/927 or similar is accepted and released upstream.
