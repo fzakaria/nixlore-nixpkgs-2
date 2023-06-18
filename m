@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: backport patch to fix e2fsprogs 1.47 incompatibility
-Date: Sat, 17 Jun 2023 15:52:26 +0000
-Message-ID: <235222.c1595792757@nixpkgs.nixlore.dev>
-In-Reply-To: <235222@nixpkgs.nixlore.dev>
-References: <235222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: virt-v2v: init at 2.3.4
+Date: Sun, 18 Jun 2023 13:01:27 +0000
+Message-ID: <235432.c1596135643@nixpkgs.nixlore.dev>
+In-Reply-To: <235432@nixpkgs.nixlore.dev>
+References: <235432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235222#issuecomment-1595792757
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235432#issuecomment-1596135643
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #238288
+Pinging @R-VdP and @thiagokokada for awareness (due to https://github.com/NixOS/nixpkgs/pull/238165).
