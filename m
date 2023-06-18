@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.json-rpc: 1.14.0 -> 1.15.0
-Date: Sun, 18 Jun 2023 09:00:23 +0000
-Message-ID: <238382.patch.b008e9230637@nixpkgs.nixlore.dev>
-In-Reply-To: <238382@nixpkgs.nixlore.dev>
-References: <238382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.9.17 -> 2.9.18
+Date: Sun, 18 Jun 2023 09:03:05 +0000
+Message-ID: <238368.c1596045334@nixpkgs.nixlore.dev>
+In-Reply-To: <238368@nixpkgs.nixlore.dev>
+References: <238368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238382/commits/b008e923063736bc71bd006f41478dd1dcd417d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238368#issuecomment-1596045334
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/json-rpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 238368` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/json-rpc/default.nix b/pkgs/development/python-modules/json-rpc/default.nix
-index 6c36533f8c6f..a1037f573dbd 100644
---- a/pkgs/development/python-modules/json-rpc/default.nix
-+++ b/pkgs/development/python-modules/json-rpc/default.nix
-@@ -4,11 +4,11 @@ let
-   pythonEnv = lib.optional isPy27 mock;
- in buildPythonPackage rec {
-   pname = "json-rpc";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/13xx/2G4dvQJZ8GWZdRzpGnx5DykEFHk6Vlq1ht3FI=";
-+    hash = "sha256-5kQdVsHc1UJByTfQotzRk73wvcU5tTFlJHE/VUt/hbk=";
-   };
- 
-   nativeCheckInputs = pythonEnv ++ [ pytestCheckHook ];
+  5 packages built:
+
+- nats-server
+- python310Packages.nats-py
+- python310Packages.nats-py.dist
+- python311Packages.nats-py
+- python311Packages.nats-py.dist
