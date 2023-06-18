@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud: add licensing information for plugins
-Date: Sun, 18 Jun 2023 13:14:04 +0000
-Message-ID: <238407.rc1233282967@nixpkgs.nixlore.dev>
-In-Reply-To: <238407.rc1233270386@nixpkgs.nixlore.dev>
-References: <238407@nixpkgs.nixlore.dev> <238407.rc1233270386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kmscon: disable reload-systemd-vconsole-setup service
+Date: Sun, 18 Jun 2023 13:18:43 +0000
+Message-ID: <238193.merged.1687094323@nixpkgs.nixlore.dev>
+In-Reply-To: <238193@nixpkgs.nixlore.dev>
+References: <238193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238407#discussion_r1233282967
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238193
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
-> @@ -1,10 +1,20 @@
-> [...]
->  , name ? null
->  , version ? null
-> +, description ? null
-> +, homepage ? null
->  }:
-> +let
-> +  # TODO: do something better
-> +  licenseMap = {
-
-https://github.com/nextcloud/bookmarks/blob/master/package.json#L50
+Merged into master as c8afc7dd83c74a3517944f34c61839dc0a564239.
