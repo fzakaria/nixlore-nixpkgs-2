@@ -1,80 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/fakeroute: init
-Date: Sun, 18 Jun 2023 01:33:01 +0000
-Message-ID: <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
-In-Reply-To: <238347@nixpkgs.nixlore.dev>
-References: <238347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] libjxl: 0.8.1 -> 0.8.2
+Date: Sun, 18 Jun 2023 01:33:08 +0000
+Message-ID: <238274.merged.1687051988@nixpkgs.nixlore.dev>
+In-Reply-To: <238274@nixpkgs.nixlore.dev>
+References: <238274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347/commits/1761cbc88b503427486c8cd128f8c37adf753353
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238274
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                   |  1 +
- nixos/tests/fakeroute.nix                   | 22 +++++++++++++++++++++
- pkgs/tools/networking/fakeroute/default.nix |  4 +++-
- 3 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/fakeroute.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a4e4679a2ccd..3e7635a4f1f9 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -251,6 +251,7 @@ in {
-   etebase-server = handleTest ./etebase-server.nix {};
-   etesync-dav = handleTest ./etesync-dav.nix {};
-   evcc = handleTest ./evcc.nix {};
-+  fakeroute = handleTest ./fakeroute.nix {};
-   fancontrol = handleTest ./fancontrol.nix {};
-   fcitx5 = handleTest ./fcitx5 {};
-   fenics = handleTest ./fenics.nix {};
-diff --git a/nixos/tests/fakeroute.nix b/nixos/tests/fakeroute.nix
-new file mode 100644
-index 000000000000..37b174524ab8
---- /dev/null
-+++ b/nixos/tests/fakeroute.nix
-@@ -0,0 +1,22 @@
-+import ./make-test-python.nix ({ lib, pkgs, ...} : {
-+  name = "fakeroute";
-+  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
-+
-+  nodes.machine = { ... }: {
-+    imports = [ ../modules/profiles/minimal.nix ];
-+    services.fakeroute.enable = true;
-+    services.fakeroute.route =
-+      [ "216.102.187.130" "4.0.1.122"
-+        "198.116.142.34" "63.199.8.242"
-+      ];
-+    environment.systemPackages = [ pkgs.traceroute ];
-+  };
-+
-+  testScript =
-+    ''
-+      start_all()
-+      machine.wait_for_unit("fakeroute.service")
-+      machine.succeed("traceroute 127.0.0.1 | grep -q 216.102.187.130")
-+    '';
-+})
-+
-diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
-index 80753112a31e..fc07b1d9f66c 100644
---- a/pkgs/tools/networking/fakeroute/default.nix
-+++ b/pkgs/tools/networking/fakeroute/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, nixosTests }:
- 
- stdenv.mkDerivation rec {
-   pname = "fakeroute";
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DoXGJm8vOlAD6ZuvVAt6bkgfahc8WgyYIXCrgqzfiWg=";
-   };
- 
-+  passthru.tests.fakeroute = nixosTests.fakeroute;
-+
-   meta = with lib; {
-     description = ''
-       Make your machine appears to be anywhere on the internet in a traceroute
+Merged into staging-23.05 as e64815702acb373cacaff78f7313b578274b0bc9.
