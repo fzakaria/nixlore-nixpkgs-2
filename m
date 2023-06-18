@@ -1,19 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] syncplay: fix client tls support
-Date: Sun, 18 Jun 2023 04:16:10 +0000
-Message-ID: <238076.r1484962327@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 04:18:36 +0000
+Message-ID: <238076.c1595948360@nixpkgs.nixlore.dev>
 In-Reply-To: <238076@nixpkgs.nixlore.dev>
 References: <238076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238076#pullrequestreview-1484962327
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238076#issuecomment-1595948360
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, TLS works on `x86_64-linux` and `aarch64-darwin`
-
-Reviewed-by: Enzime <Enzime@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/990
