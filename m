@@ -1,46 +1,34 @@
-From: "Jeff Huffman" <tejing@tejing.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vieb: 9.7.1 -> 10.0.0
-Date: Sun, 18 Jun 2023 00:14:17 +0000
-Message-ID: <238340.patch.07aade0a83a1@nixpkgs.nixlore.dev>
-In-Reply-To: <238340@nixpkgs.nixlore.dev>
-References: <238340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Sun, 18 Jun 2023 00:35:19 +0000
+Message-ID: <238177.c1595909864@nixpkgs.nixlore.dev>
+In-Reply-To: <238177@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238340/commits/07aade0a83a1acba9db9d07f5124c5edab657f51
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#issuecomment-1595909864
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vieb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 238177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index b44407a1c9cd..48b8a36adef5 100644
---- a/pkgs/applications/networking/browsers/vieb/default.nix
-+++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -2,20 +2,20 @@
- 
- buildNpmPackage rec {
-   pname = "vieb";
--  version = "9.7.1";
-+  version = "10.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Jelmerro";
-     repo = pname;
-     rev = version;
--    hash = "sha256-1G3hhqWMClxdwt3aOmnAbEV+n2ui5X6Cgf30391OVi0=";
-+    hash = "sha256-twTP/EvUUySG9RRHoljVZFIfFK5mjPA4KcQUvOXg2xI=";
-   };
- 
-   postPatch = ''
-     sed -i '/"electron"/d' package.json
-   '';
- 
--  npmDepsHash = "sha256-t8fKbh9M63CCkxwlXj3zGvP8y5uLMqbyNd8BimBhIBc=";
-+  npmDepsHash = "sha256-RbkZ3lK4t5HcFDeaM6rXnGXZpsJxj4JPObZtHn0TVcU=";
-   dontNpmBuild = true;
- 
-   nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.isAarch64 python3;
+  16 packages built:
+
+- firmware-updater
+- firmware-updater.debug
+- fluffychat
+- fluffychat.debug
+- flutter
+- flutter-unwrapped (flutterPackages.stable)
+- flutter-unwrapped.cache (flutterPackages.stable.cache)
+- flutter2
+- flutter2-unwrapped (flutterPackages.v2)
+- flutter2-unwrapped.cache (flutterPackages.v2.cache)
+- flutter37
+- flutter37-unwrapped (flutterPackages.v37)
+- flutter37-unwrapped.cache (flutterPackages.v37.cache)
+- hover
+- yubioath-flutter
+- yubioath-flutter.debug
