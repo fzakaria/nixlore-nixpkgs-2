@@ -1,25 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
-Date: Sun, 18 Jun 2023 19:39:07 +0000
-Message-ID: <238459.rc1233366919@nixpkgs.nixlore.dev>
-In-Reply-To: <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
-References: <238459@nixpkgs.nixlore.dev> <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] texlive: add licensing information
+Date: Sun, 18 Jun 2023 19:40:00 +0000
+Message-ID: <238456.rc1233367031@nixpkgs.nixlore.dev>
+In-Reply-To: <238456.patch.8a22ed472e93@nixpkgs.nixlore.dev>
+References: <238456@nixpkgs.nixlore.dev> <238456.patch.8a22ed472e93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233366919
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238456#discussion_r1233367031
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -72,5 +72,9 @@ in
->      # Disable YAMA by default to allow easy debugging.
->      boot.kernel.sysctl."kernel.yama.ptrace_scope" = mkDefault 0;
->  
-> +    # Improve compatibility with applications that allocate
-> +    # a lot of memory, like modern games
-> +    boot.kernel.sysctl."vm.max_map_count" = mkDefault 1048576;
-> +
+> diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
+> @@ -36,6 +36,35 @@ $a}
+> [...]
+> +        s/"apache2"/"asl20"/g
+> +        s/"artistic"/"artistic1"/g
+> +        s/"bsd"/"bsd3"/g          # license text does not match exactly, but is pretty close
+> +        s/"bsd4"/"bsdOriginal"/g
+> +        s/"collection"//g         # used for the empty collection metapackages
+> +        s/"fdl"/"fdl13Only"/g
+> +        s/"gfl"/"lppl13c"/g       # https://www.ctan.org/license/gfl
+> +        s/"gfsl"/"lppl13a"/g      # https://www.ctan.org/license/gfsl
 
-extra line
+You should probably create two new licenses, since they both have additional clauses.
