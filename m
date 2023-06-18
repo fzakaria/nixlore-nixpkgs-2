@@ -1,41 +1,63 @@
-From: "Dessix" <Dessix@users.noreply.github.com>
+From: "Dessix" <dessix@dessix.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages_12_1.cudatoolkit: Fix build failure over missing QT dependencies
-Date: Sun, 18 Jun 2023 00:48:49 +0000
-Message-ID: <238341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages_12_1.cudatoolkit: fix missing build dependencies
+Date: Sun, 18 Jun 2023 00:48:50 +0000
+Message-ID: <238341.patch.2ef48c49a534@nixpkgs.nixlore.dev>
+In-Reply-To: <238341@nixpkgs.nixlore.dev>
+References: <238341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238341/commits/2ef48c49a534cf0c7445e3385f000fa72cff5abf
 X-GitHub-Login: Dessix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Dependencies on `libgstreamer` and `libcurl` were added starting in cudatoolkit 12.1.
-This PR compensates for the resulting autoPatchelf failures.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Dependencies on gstreamer and curl were added starting in cudatoolkit 12.1; this compensates for the resulting autoPatchelf failures.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238341
-base-commit: 535373e25226170c7d84f9ce16cb8d20d5f14faa
+ .../compilers/cudatoolkit/common.nix          | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+index 55d7e2fb64cd..f16eb7f982f2 100644
+--- a/pkgs/development/compilers/cudatoolkit/common.nix
++++ b/pkgs/development/compilers/cudatoolkit/common.nix
+@@ -9,6 +9,7 @@ args@
+ , autoAddOpenGLRunpathHook
+ , addOpenGLRunpath
+ , alsa-lib
++, curlMinimal
+ , expat
+ , fetchurl
+ , fontconfig
+@@ -16,6 +17,7 @@ args@
+ , gdk-pixbuf
+ , glib
+ , glibc
++, gst_all_1
+ , gtk2
+ , lib
+ , libxkbcommon
+@@ -129,7 +131,22 @@ backendStdenv.mkDerivation rec {
+     ucx
+     xorg.libxshmfence
+     xorg.libxkbfile
+-  ];
++  ] ++ lib.optionals (lib.versionAtLeast version "12.1") (map lib.getLib [
++    # Used by `/target-linux-x64/CollectX/clx` and `/target-linux-x64/CollectX/libclx_api.so` for:
++    # - `libcurl.so.4`
++    curlMinimal
++
++    # Used by `/target-linux-x64/libQt6Multimedia.so.6` for:
++    # - `libgstaudio-1.0.so.0`
++    # - `libgstvideo-1.0.so.0`
++    # - `libgstpbutils-1.0.so.0`
++    # - `libgstallocators-1.0.so.0`
++    # - `libgstapp-1.0.so.0`
++    # - `libgstbase-1.0.so.0`
++    # - `libgstreamer-1.0.so.0`
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++  ]);
+ 
+   # Prepended to runpaths by autoPatchelf.
+   # The order inherited from older rpath preFixup code
