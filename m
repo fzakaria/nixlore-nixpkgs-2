@@ -1,15 +1,26 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.dagger-io: init at 0.6.1
-Date: Sun, 18 Jun 2023 14:16:11 +0000
-Message-ID: <236916.r1485122720@nixpkgs.nixlore.dev>
-In-Reply-To: <236916@nixpkgs.nixlore.dev>
-References: <236916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.0.270 -> 0.0.272; python310Packages.ruff-lsp: 0.0.27 -> 0.0.31
+Date: Sun, 18 Jun 2023 15:11:36 +0000
+Message-ID: <236860.rc1233323661@nixpkgs.nixlore.dev>
+In-Reply-To: <236860.rc1233234231@nixpkgs.nixlore.dev>
+References: <236860@nixpkgs.nixlore.dev> <236860.rc1233234231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916#pullrequestreview-1485122720
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236860#discussion_r1233323661
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please merge your two commits in to one called `python3Packages.dagger-io: init at 0.6.1` and if you add youself to the maintainers list call that commit: `maintainers: add your_nick_name`
+> diff --git a/pkgs/development/python-modules/ruff-lsp/default.nix b/pkgs/development/python-modules/ruff-lsp/default.nix
+> @@ -42,21 +43,21 @@ buildPythonPackage rec {
+>    doCheck = stdenv.isDarwin;
+>  
+>    nativeCheckInputs = [
+> -    unittestCheckHook
+> +    pytestCheckHook
+>      python-lsp-jsonrpc
+>      ruff
+> +    unittestCheckHook
+
+good point, I removed it
