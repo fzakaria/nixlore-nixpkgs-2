@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enrich PostgreSQL ensure users and databases support
-Date: Sun, 18 Jun 2023 08:46:53 +0000
-Message-ID: <203474.c1596037978@nixpkgs.nixlore.dev>
-In-Reply-To: <203474@nixpkgs.nixlore.dev>
-References: <203474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butt: init at 0.1.36
+Date: Sun, 18 Jun 2023 23:56:27 +0000
+Message-ID: <203543.c1596311691@nixpkgs.nixlore.dev>
+In-Reply-To: <203543@nixpkgs.nixlore.dev>
+References: <203543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203474#issuecomment-1596037978
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203543#issuecomment-1596311691
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@exzombie I will not work more on this PR. I would be happy for you to take it over if you are interested.
+Closing as `butt` is already available since https://github.com/NixOS/nixpkgs/pull/229856 .
