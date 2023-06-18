@@ -1,23 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
-Date: Sun, 18 Jun 2023 15:35:15 +0000
-Message-ID: <238303.rc1233326930@nixpkgs.nixlore.dev>
-In-Reply-To: <238303.patch.74d8cf6138d4@nixpkgs.nixlore.dev>
-References: <238303@nixpkgs.nixlore.dev> <238303.patch.74d8cf6138d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] rubyPackages.pg: use pkg-config instead of pg_config
+Date: Sun, 18 Jun 2023 15:51:19 +0000
+Message-ID: <238442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#discussion_r1233326930
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238442
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -36,14 +46,37 @@ stdenv.mkDerivation (finalAttrs: {
->      gobject-introspection
->    ];
->  
-> +  # Fontconfig error: Cannot load default config file: No such file: (null)
-> +  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+Bot-based backport to `release-23.05`, triggered by a label in #237858.
 
-Put it under `env` attribute in preparation for `__structuredAttrs`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238442
+base-commit: 572d26930456132e7f2035340e3d88b36a5e9b6e
