@@ -1,36 +1,24 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.angrcli: enable passing tests
-Date: Sun, 18 Jun 2023 12:05:16 +0000
-Message-ID: <238404.patch.c11a0100eebd@nixpkgs.nixlore.dev>
-In-Reply-To: <238404@nixpkgs.nixlore.dev>
-References: <238404@nixpkgs.nixlore.dev>
+Subject: `nc4nix` was not supposed to be used and packaged
+Date: Sun, 18 Jun 2023 12:05:52 +0000
+Message-ID: <238405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238404/commits/c11a0100eebd6e5ca6a87eb6701524f642427f3f
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238405
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angrcli/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+After discussing with @ajs124 in the news issue, which lead to #238402.
 
-diff --git a/pkgs/development/python-modules/angrcli/default.nix b/pkgs/development/python-modules/angrcli/default.nix
-index a43b39a4e9eb..157e1e91341d 100644
---- a/pkgs/development/python-modules/angrcli/default.nix
-+++ b/pkgs/development/python-modules/angrcli/default.nix
-@@ -40,13 +40,6 @@ buildPythonPackage rec {
-       --replace "/bin/ls" "${coreutils}/bin/ls"
-   '';
- 
--  disabledTests = [
--    "test_sims"
--    "test_proper_termination"
--    "test_branching"
--    "test_morph"
--  ];
--
-   pythonImportsCheck = [
-     "angrcli"
-   ];
+We learned that `nc4nix` had no license information when it was introduced in https://github.com/NixOS/nixpkgs/pull/197373 and was rehosted on your Git @onny in violation of their copyright.
+
+Furthermore, the author has no plan to support `nc4nix` in nixpkgs, therefore, it has become a liability more than anything else at this point.
+
+@onny please remove `nc4nix` from nixpkgs and let's start looking for another solution for auto-updates, one which can also be compatible with the licensing information problem.
+
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238405
