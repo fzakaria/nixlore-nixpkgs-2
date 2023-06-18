@@ -1,27 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
-Date: Sun, 18 Jun 2023 13:40:26 +0000
-Message-ID: <232210.rc1233298797@nixpkgs.nixlore.dev>
-In-Reply-To: <232210.rc1233288616@nixpkgs.nixlore.dev>
-References: <232210@nixpkgs.nixlore.dev> <232210.rc1233288616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylogPlugins.smseagle: init at 1.0.1
+Date: Sun, 18 Jun 2023 15:41:31 +0000
+Message-ID: <232273.merged.1687102891@nixpkgs.nixlore.dev>
+In-Reply-To: <232273@nixpkgs.nixlore.dev>
+References: <232273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#discussion_r1233298797
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232273
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tika-client/default.nix b/pkgs/development/python-modules/tika-client/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "stumpylog";
-> +    repo = "tika-client";
-> +    rev = version;
-> +    hash = "sha256-c/4zoXxxrKA5uIz0esdNBmX1DYOiXrkCH1ePGUpEXRY=";
-> +  };
-> +
-> +  propagatedBuildInputs = with pythonPackages; [
-
-Thanks, fixed it.
+Merged into master as 6e2cbe165c6a12a5ade6b580677c0ffb013a81a5.
