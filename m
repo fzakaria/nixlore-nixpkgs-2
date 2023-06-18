@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: init at 0.0.6.1+2023-06-18
-Date: Sun, 18 Jun 2023 08:36:28 +0000
-Message-ID: <237664.rc1233229133@nixpkgs.nixlore.dev>
-In-Reply-To: <237664.patch.0998d4e4e26e@nixpkgs.nixlore.dev>
-References: <237664@nixpkgs.nixlore.dev> <237664.patch.0998d4e4e26e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackbox-terminal: 0.13.1 -> 0.13.2
+Date: Sun, 18 Jun 2023 11:14:46 +0000
+Message-ID: <237641.merged.1687086886@nixpkgs.nixlore.dev>
+In-Reply-To: <237641@nixpkgs.nixlore.dev>
+References: <237641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237664#discussion_r1233229133
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237641
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    autoPatchelfHook
-> +    cmake
-> +    pkg-config
-> +    python3
-> +  ];
-> +
-> +  autoPatchelfIgnoreMissingDeps = [
-> +    "libgcc_s.so.1"
-
-Why you're ignoring this?
+Merged into master as 09011d341e31bbe3b44e4e523a51dbd15a708142.
