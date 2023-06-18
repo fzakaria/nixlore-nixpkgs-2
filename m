@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: System asks for password for the encrypted SWAP partition that is not configured to mount
-Date: Sun, 18 Jun 2023 15:14:19 +0000
-Message-ID: <235984.c1596180875@nixpkgs.nixlore.dev>
-In-Reply-To: <235984@nixpkgs.nixlore.dev>
-References: <235984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: Disable the XOAUTH2 support by default as it caused regressions
+Date: Sun, 18 Jun 2023 16:42:57 +0000
+Message-ID: <235959.c1596204105@nixpkgs.nixlore.dev>
+In-Reply-To: <235959@nixpkgs.nixlore.dev>
+References: <235959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235984#issuecomment-1596180875
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235959#issuecomment-1596204105
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to hack it around and forcible turn it off by setting `systemd.services."systemd-cryptsetup@swap".wantedBy = lib.mkForce [];` but in this case system boot hangs infinitely with a message like “Starting ... /dev/mapper/swap (Ns / unlimited)”.
+I don't think the issue you mention is caused by XOAUTH2-related changes. After this PR, `mbsync` works exactly as it worked before #235148. *Connection reset by peer* means that the server decided to close the connection. Either because it crashed or because it just closed the socket. In the latter case, you might find the reason in server's log (if you have access to it).
