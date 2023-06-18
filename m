@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Sun, 18 Jun 2023 15:59:27 +0000
-Message-ID: <234615.rc1233330996@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.patch.da614d98e954@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.patch.da614d98e954@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 16:10:44 +0000
+Message-ID: <234615.rc1233332454@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.patch.038d78d4ce9f@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.patch.038d78d4ce9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233330996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233332454
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/gvariant.nix b/lib/gvariant.nix
-> @@ -0,0 +1,256 @@
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -1,55 +1,58 @@
 > [...]
-> +    };
-> +
-> +  /* Returns the GVariant dictionary entry from the given Nix list.
-> +
-> +     Type:
-> +       isGVariant :: [Any] -> AttrSet
-> +  */
-> +  mkDictionaryEntry = elems:
+> -    environment.etc.dconf = mkIf (cfg.profiles != {} || cfg.packages != []) {
+> -      source = cfgDir;
+> +    environment.etc.dconf = lib.mkIf (cfg.packages != [ ]) {
+> +      source = pkgs.symlinkJoin {
+> +        name = "dconf-system-config";
+> +        paths = map (x: "${x}/etc/dconf") cfg.packages;
+> +        nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
+> +        postBuild = "dconf update $out/db";
 
-Maybe we should make this take `{ name :: Any; value :: Any }` rather than a list to forbid constructing invalid entries with different number of elements. It will also more closely match to Nix attrset attributes.
+Should not this be `$out/etc/dconf/db`?
