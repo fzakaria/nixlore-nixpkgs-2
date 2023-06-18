@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Sun, 18 Jun 2023 16:59:50 +0000
-Message-ID: <234615.rc1233339717@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.patch.038d78d4ce9f@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.patch.038d78d4ce9f@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 17:01:25 +0000
+Message-ID: <234615.rc1233339917@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.patch.0e6827ed9c09@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.patch.0e6827ed9c09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233339717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233339917
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/dconf.nix b/nixos/tests/dconf.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
+> @@ -151,13 +159,7 @@ stdenv.mkDerivation rec {
 > [...]
-> +        ];
-> +      };
-> +    };
-> +
-> +    testScript = ''
-> +      machine.succeed("test $(dconf read -d /test/not/locked) == 1")
-> +      machine.succeed("test $(dconf read -d /test/is/locked) == 'locked'")
-> +      machine.fail("dconf write /test/is/locked \"@s 'unlocked'\"")
+>  
+> -  # HACK: We want to install configuration files to $out/etc
+> -  # but GDM should read them from /etc on a NixOS system.
+> -  # With autotools, it was possible to override Make variables
+> -  # at install time but Meson does not support this
+> -  # so we need to convince it to install all files to a temporary
+> -  # location using DESTDIR and then move it to proper one in postInstall.
+> -  DESTDIR = "${placeholder "out"}/dest";
 
-Also try writing to an unlocked value?
+Why move this?
