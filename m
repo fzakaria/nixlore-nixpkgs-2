@@ -1,41 +1,77 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmlgui: unstable-2023-03-19 -> unstable-2023-06-12, fix cross
-Date: Sun, 18 Jun 2023 21:26:18 +0000
-Message-ID: <238476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmlgui: unstable-2023-03-19 -> unstable-2023-06-12, fix cross
+Date: Sun, 18 Jun 2023 21:26:19 +0000
+Message-ID: <238476.patch.f68295e52ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <238476@nixpkgs.nixlore.dev>
+References: <238476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238476/commits/f68295e52ef3af4e2cab1a92ce32e6644271d96d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Bumped to latest commit
-- Fixed cross-compilation (tested i686-linux, aarch64-linux)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238476
-base-commit: 53041749b6b8b1f4da35c5f70faac487c418b0f0
+ pkgs/applications/audio/mmlgui/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
+index 23f592703763..deafd47a8374 100644
+--- a/pkgs/applications/audio/mmlgui/default.nix
++++ b/pkgs/applications/audio/mmlgui/default.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mmlgui";
+-  version = "unstable-2023-03-19";
++  version = "unstable-2023-06-12";
+ 
+   src = fetchFromGitHub {
+     owner = "superctr";
+     repo = "mmlgui";
+-    rev = "59ac28c0008e227c03799cce85b77f96241159b1";
++    rev = "d680f576aba769b0d63300fbed57a0e9e54dfa4b";
+     fetchSubmodules = true;
+-    sha256 = "0CHRUizhg/WOWhDOsFqRiGu/m/U7xt5du8Uvnl7kxpU=";
++    hash = "sha256-BqwayGQBIa0ru22Xci8vHNYPFr9scZSdrUOlDtGBnno=";
+   };
+ 
+   postPatch = ''
+@@ -31,10 +31,18 @@ stdenv.mkDerivation rec {
+     # Removing a pkgconf-specific option makes it work with pkg-config
+     substituteInPlace libvgm.mak \
+       --replace '--with-path=/usr/local/lib/pkgconfig' ""
++
++    # Use correct pkg-config
++    substituteInPlace {imgui,libvgm}.mak \
++      --replace 'pkg-config' "\''$(PKG_CONFIG)"
++
++    # Don't force building tests
+     substituteInPlace Makefile \
+       --replace 'all: $(MMLGUI_BIN) test' 'all: $(MMLGUI_BIN)'
+   '';
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+@@ -51,7 +59,7 @@ stdenv.mkDerivation rec {
+     Cocoa
+   ];
+ 
+-  nativeCheckInputs = [
++  checkInputs = [
+     cppunit
+   ];
+ 
+@@ -61,7 +69,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   installPhase = ''
+     runHook preInstall
