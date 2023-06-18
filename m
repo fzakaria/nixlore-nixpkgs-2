@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] natural-pong: init at 0.1.0
-Date: Sun, 18 Jun 2023 14:26:53 +0000
-Message-ID: <234019.r1485123028@nixpkgs.nixlore.dev>
-In-Reply-To: <234019@nixpkgs.nixlore.dev>
-References: <234019@nixpkgs.nixlore.dev>
+Subject: Re: PGP is broken for yubikey
+Date: Sun, 18 Jun 2023 20:59:08 +0000
+Message-ID: <233638.c1596268320@nixpkgs.nixlore.dev>
+In-Reply-To: <233638@nixpkgs.nixlore.dev>
+References: <233638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234019#pullrequestreview-1485123028
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233638#issuecomment-1596268320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your contribution :heart:
+see #238474
