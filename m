@@ -1,41 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.42.1 -> 0.43.1
-Date: Sun, 18 Jun 2023 12:31:34 +0000
-Message-ID: <238410.patch.ad3a1d4e4680@nixpkgs.nixlore.dev>
-In-Reply-To: <238410@nixpkgs.nixlore.dev>
-References: <238410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gst_all_1.gst-plugins-rs: drop a test on aarch64-*
+Date: Sun, 18 Jun 2023 12:34:27 +0000
+Message-ID: <238411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238410/commits/ad3a1d4e46808530ed5f02d2c3e039dbe1918e8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238411
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Dropping the regressed test was suggested by nixpkgs maintainer in
+https://github.com/NixOS/nixpkgs/pull/237233#issuecomment-1595862255
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 759f0f027e36..306fca4684e9 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.42.1";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-G17ehJlWLiFgH7g4KBzr/MJfP27/F2ESPOEMsHdVh7s=";
-+    hash = "sha256-5eMl6dvEW5CCSIgz/o3T7iwk1EuKMuGMifX8ECHf9Oc=";
-   };
--  vendorHash = "sha256-v+OElsOgA5yzs9zOEntpCHIzekmANWTyYjIbsfjzkwo=";
-+  vendorHash = "sha256-pP9Rv23ra3Cv5ZzL8E4/B/T2FQd2vRqIjKmWrINwUjc=";
- 
-   ldflags = [
-     "-s"
+I included the update from PR #237394; I see no interaction of it with the test regression.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] _not affected_ x86_64-linux
+  - [x] aarch64-linux
+  - [ ] _not affected_ x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238411
+base-commit: 7beaf651c847cd311c9fbd7991c52611db2a4eaa
