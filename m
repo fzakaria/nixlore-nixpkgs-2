@@ -1,113 +1,32 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] nodejs_18: backport v8 trap handler conditional compilation
-Date: Sun, 18 Jun 2023 07:59:28 +0000
-Message-ID: <238377.patch.b0312f6dafdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nodejs: do not pass --without-snapshot
+Date: Sun, 18 Jun 2023 07:59:29 +0000
+Message-ID: <238377.patch.deb5cc6dc8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <238377@nixpkgs.nixlore.dev>
 References: <238377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377/commits/b0312f6dafdd4dd357d93ec07b3e34698dde956d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377/commits/deb5cc6dc8a300ef9d64252445329f288869440e
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Building --without-snapshot is no longer possible since v14. See
+https://github.com/nodejs/node/commit/0822bfaa9f52aea289abd0e15a90b0df2e12f7e1
 ---
- .../web/nodejs/trap-handler-backport.patch    | 76 +++++++++++++++++++
- pkgs/development/web/nodejs/v18.nix           |  1 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/trap-handler-backport.patch
+ pkgs/development/web/nodejs/nodejs.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/web/nodejs/trap-handler-backport.patch b/pkgs/development/web/nodejs/trap-handler-backport.patch
-new file mode 100644
-index 000000000000..c562aea3a6e2
---- /dev/null
-+++ b/pkgs/development/web/nodejs/trap-handler-backport.patch
-@@ -0,0 +1,76 @@
-+Backport V8_TRAP_HANDLER_SUPPORTED conditional compilation for trap
-+handler implementation.
-+
-+See https://github.com/v8/v8/commit/e7bef8d4cc4f38cc3d5a532fbcc445dc62adc08f
-+
-+E.g. when cross-compiling from aarch64-linux for x86_64-linux target,
-+handler-inside-posix.cc is built on aarch64-linux even though it is not
-+supported; see src/trap-handler/trap-handler.h in v8 for (host, target)
-+combinations where trap handler is supported.
-+
-+Note that handler-inside-posix.cc fails to build in the case above.
-+
-+diff --git a/deps/v8/src/trap-handler/handler-inside-posix.cc b/deps/v8/src/trap-handler/handler-inside-posix.cc
-+index e4454c378f..17af3d75dc 100644
-+--- a/deps/v8/src/trap-handler/handler-inside-posix.cc
-++++ b/deps/v8/src/trap-handler/handler-inside-posix.cc
-+@@ -47,6 +47,8 @@ namespace v8 {
-+ namespace internal {
-+ namespace trap_handler {
-+ 
-++#if V8_TRAP_HANDLER_SUPPORTED
-++
-+ #if V8_OS_LINUX
-+ #define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
-+ #elif V8_OS_DARWIN
-+@@ -181,6 +183,8 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
-+   // TryHandleSignal modifies context to change where we return to.
-+ }
-+ 
-++#endif
-++
-+ }  // namespace trap_handler
-+ }  // namespace internal
-+ }  // namespace v8
-+diff --git a/deps/v8/src/trap-handler/handler-inside-win.cc b/deps/v8/src/trap-handler/handler-inside-win.cc
-+index fcccc78ee5..3d7a2c416a 100644
-+--- a/deps/v8/src/trap-handler/handler-inside-win.cc
-++++ b/deps/v8/src/trap-handler/handler-inside-win.cc
-+@@ -38,6 +38,8 @@ namespace v8 {
-+ namespace internal {
-+ namespace trap_handler {
-+ 
-++#if V8_TRAP_HANDLER_SUPPORTED
-++
-+ // The below struct needed to access the offset in the Thread Environment Block
-+ // to see if the thread local storage for the thread has been allocated yet.
-+ //
-+@@ -129,6 +131,8 @@ LONG HandleWasmTrap(EXCEPTION_POINTERS* exception) {
-+   return EXCEPTION_CONTINUE_SEARCH;
-+ }
-+ 
-++#endif
-++
-+ }  // namespace trap_handler
-+ }  // namespace internal
-+ }  // namespace v8
-+diff --git a/deps/v8/src/trap-handler/handler-outside-simulator.cc b/deps/v8/src/trap-handler/handler-outside-simulator.cc
-+index 179eab0659..5e58719e7f 100644
-+--- a/deps/v8/src/trap-handler/handler-outside-simulator.cc
-++++ b/deps/v8/src/trap-handler/handler-outside-simulator.cc
-+@@ -4,6 +4,9 @@
-+ 
-+ #include "include/v8config.h"
-+ #include "src/trap-handler/trap-handler-simulator.h"
-++#include "src/trap-handler/trap-handler.h"
-++
-++#if V8_TRAP_HANDLER_SUPPORTED
-+ 
-+ #if V8_OS_DARWIN
-+ #define SYMBOL(name) "_" #name
-+@@ -35,3 +38,5 @@ asm(
-+     SYMBOL(v8_probe_memory_continuation) ":         \n"
-+     // If the trap handler continues here, it wrote the landing pad in %rax.
-+     "  ret                                          \n");
-++
-++#endif
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 213f42718188..82117b1a6467 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -16,5 +16,6 @@ buildNodejs {
-     ./bypass-darwin-xcrun-node16.patch
-     ./revert-arm64-pointer-auth.patch
-     ./node-npm-build-npm-package-logic.patch
-+    ./trap-handler-backport.patch
-   ];
- }
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index bd90641c16f2..e9872948e47c 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -70,7 +70,6 @@ let
+     ] ++ (lib.optionals isCross [
+       "--cross-compiling"
+       "--without-intl"
+-      "--without-snapshot"
+       "--dest-cpu=${let platform = stdenv.hostPlatform; in
+                     if      platform.isAarch32 then "arm"
+                     else if platform.isAarch64 then "arm64"
