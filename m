@@ -1,31 +1,40 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/snapper/test: fix, make compliant with new config scheme
-Date: Sun, 18 Jun 2023 14:27:05 +0000
-Message-ID: <238428.patch.42a6b41e33ca@nixpkgs.nixlore.dev>
-In-Reply-To: <238428@nixpkgs.nixlore.dev>
-References: <238428@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] miru: init at 3.11.6
+Date: Sun, 18 Jun 2023 14:27:13 +0000
+Message-ID: <238429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238428/commits/42a6b41e33ca888149dc65708722a7e3d93194e3
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429
+X-GitHub-Login: LyonSyonII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/snapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- miru: init at 3.11.6
 
-diff --git a/nixos/tests/snapper.nix b/nixos/tests/snapper.nix
-index 651adc8934d3..674523584fda 100644
---- a/nixos/tests/snapper.nix
-+++ b/nixos/tests/snapper.nix
-@@ -15,7 +15,7 @@ import ./make-test-python.nix ({ ... }:
-         fsType = "btrfs";
-       };
-     };
--    services.snapper.configs.home.subvolume = "/home";
-+    services.snapper.configs.home.SUBVOLUME = "/home";
-     services.snapper.filters = "/nix";
-   };
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238429
+base-commit: c1bca7fe84c646cfd4ebf3482c0e6317a0b13f22
