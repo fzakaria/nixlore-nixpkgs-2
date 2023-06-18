@@ -1,22 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox: 1.4.2.1 -> 1.5.0
-Date: Sun, 18 Jun 2023 07:11:24 +0000
-Message-ID: <238310.c1596001592@nixpkgs.nixlore.dev>
-In-Reply-To: <238310@nixpkgs.nixlore.dev>
-References: <238310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra_2019: fix build
+Date: Sun, 18 Jun 2023 07:16:16 +0000
+Message-ID: <238099.c1596002583@nixpkgs.nixlore.dev>
+In-Reply-To: <238099@nixpkgs.nixlore.dev>
+References: <238099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238310#issuecomment-1596001592
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238099#issuecomment-1596002583
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- apx
-- distrobox
-
-I tested and it seems to be working fine.
+@GrahamcOfBorg build openra_2019
