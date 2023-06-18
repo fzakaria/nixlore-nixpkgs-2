@@ -1,38 +1,42 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckdb: 0.8.0 -> 0.8.1
-Date: Sun, 18 Jun 2023 11:19:56 +0000
-Message-ID: <238395.c1596108456@nixpkgs.nixlore.dev>
-In-Reply-To: <238395@nixpkgs.nixlore.dev>
-References: <238395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.46.1 -> 0.47.0
+Date: Sun, 18 Jun 2023 11:21:05 +0000
+Message-ID: <238398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395#issuecomment-1596108456
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238398
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/terraform-linters/tflint/compare/v0.46.1...v0.47.0
 
-  20 packages built:
+Changelog: https://github.com/terraform-linters/tflint/blob/v0.47.0/CHANGELOG.md
 
-- duckdb
-- mycli
-- mycli.dist
-- python310Packages.duckdb
-- python310Packages.duckdb-engine
-- python310Packages.duckdb-engine.dist
-- python310Packages.duckdb.dist
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python310Packages.sqlglot
-- python310Packages.sqlglot.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- sbclPackages.duckdb
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238398
+base-commit: 09011d341e31bbe3b44e4e523a51dbd15a708142
