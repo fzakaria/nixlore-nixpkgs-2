@@ -1,36 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
-Date: Sun, 18 Jun 2023 07:57:06 +0000
-Message-ID: <235990.rc1233221588@nixpkgs.nixlore.dev>
-In-Reply-To: <235990.rc1232991498@nixpkgs.nixlore.dev>
-References: <235990@nixpkgs.nixlore.dev> <235990.rc1232991498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zwave-js-server-python: 0.48.1 -> 0.49.0
+Date: Sun, 18 Jun 2023 08:24:05 +0000
+Message-ID: <236037.c1596029429@nixpkgs.nixlore.dev>
+In-Reply-To: <236037@nixpkgs.nixlore.dev>
+References: <236037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990#discussion_r1233221588
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236037#issuecomment-1596029429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -259,6 +259,11 @@ let
->        overlays = [ (self': super': {
->          pkgsStatic = super';
->        })] ++ overlays;
-> +    } // {
-> +      crossSystem = {
-> +        isStatic = true;
-> +        parsed = stdenv.hostPlatform.parsed;
-> +      };
+Result of `nixpkgs-review pr 236037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, I meant more like this:
+  6 packages built:
 
-```nix
-parsed = if stdenv.isLinux then makeMuslParsedPlatform stdenv.hostPlatform.parsed else stdenv.hostPlatform.parsed;
-```
-
-or
-
-```nix
-parsed = (if stdenv.isLinux then makeMuslParsedPlatform else lib.id) stdenv.hostPlatform.parsed;
-```
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.zwave_js
+- python310Packages.zwave-js-server-python
+- python310Packages.zwave-js-server-python.dist
+- python311Packages.zwave-js-server-python
+- python311Packages.zwave-js-server-python.dist
