@@ -1,40 +1,44 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Tim Kleinschmidt" <tim.kleinschmidt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.22.0 -> 2023.24.0
-Date: Sun, 18 Jun 2023 08:32:05 +0000
-Message-ID: <238380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.charliermarsh.ruff: 2023.22.0 -> 2023.24.0
+Date: Sun, 18 Jun 2023 08:32:06 +0000
+Message-ID: <238380.patch.d9dd89d3681f@nixpkgs.nixlore.dev>
+In-Reply-To: <238380@nixpkgs.nixlore.dev>
+References: <238380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238380/commits/d9dd89d3681f7ea298dc5cf7bdc87a99372e5f23
 X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update project urls https://astral.sh/blog/announcing-astral-the-company-behind-ruff
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- update project urls
+https://astral.sh/blog/announcing-astral-the-company-behind-ruff
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238380
-base-commit: 3e141532faa1e3d8c7cef0e4eb68e928da83fd19
+ pkgs/applications/editors/vscode/extensions/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 319169b08c95..f84f17c35fb5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -651,15 +651,15 @@ let
+         mktplcRef = {
+           name = "ruff";
+           publisher = "charliermarsh";
+-          version = "2023.22.0";
+-          sha256 = "sha256-RhEDf/EbUD5YdHDyoZwr68OfOgKfkSXJFsKcLHC5bcc=";
++          version = "2023.24.0";
++          sha256 = "sha256-wwunbseX/VxoU8mRDankDim6PQy8uwEhLXR4RUVo7Xw=";
+         };
+         meta = {
+           license = lib.licenses.mit;
+-          changelog = "https://github.com/charliermarsh/ruff-vscode/releases";
++          changelog = "https://github.com/astral-sh/ruff-vscode/releases";
+           description = "Ruff extension for Visual Studio Code";
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff";
+-          homepage = "https://github.com/charliermarsh/ruff-vscode/";
++          homepage = "https://github.com/astral-sh/ruff-vscode/";
+           maintainers = [ lib.maintainers.azd325 ];
+         };
+       };
