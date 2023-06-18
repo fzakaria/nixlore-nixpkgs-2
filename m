@@ -1,27 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codesign_allocate: use absolute path
-Date: Sun, 18 Jun 2023 12:37:00 +0000
-Message-ID: <238323.rc1233274022@nixpkgs.nixlore.dev>
-In-Reply-To: <238323.rc1233131835@nixpkgs.nixlore.dev>
-References: <238323@nixpkgs.nixlore.dev> <238323.rc1233131835@nixpkgs.nixlore.dev>
+Subject: NixOS: increase default value of vm.max_map_count
+Date: Sun, 18 Jun 2023 12:38:50 +0000
+Message-ID: <238412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238323#discussion_r1233274022
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238412
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-> @@ -76,12 +76,7 @@ let
-> [...]
->        contentPath = content;
-> -    }) // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) {
-> -      # post-link-hook expects codesign_allocate to be in PATH
-> -      # https://github.com/NixOS/nixpkgs/issues/154203
-> -      # https://github.com/NixOS/nixpkgs/issues/148189
-> -      nativeBuildInputs = [ stdenv.cc.bintools ];
-> -    }) ''
-> +    })) ''
+### Describe the bug
+Applications are starting to allocate more times than allowed by the default value of vm.max_map_count, 65530.
 
-Nice! The workaround currently applied stopped working at some point anyways: https://hydra.nixos.org/job/nixpkgs/haskell-updates/tests.haskell.writers.aarch64-darwin
+For instance, this situation arises in applications such as Ryujinx (https://github.com/Ryujinx/Ryujinx/pull/4702) and newer Windows games like Hogwarts Legacy (https://github.com/HansKristian-Work/vkd3d-proton/issues/1420).
+
+SteamOS has already addressed this matter by augmenting the aforementioned value, while Fedora intends to implement the same modification in Fedora 39 (https://www.phoronix.com/news/Fedora-39-Max-Map-Count-Approve, https://fedoraproject.org/wiki/Changes/IncreaseVmMaxMapCount).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238412
