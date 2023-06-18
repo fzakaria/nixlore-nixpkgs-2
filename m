@@ -1,17 +1,27 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-langservers-extracted: repackage with buildNpmPackage
-Date: Sun, 18 Jun 2023 19:40:25 +0000
-Message-ID: <234888.c1596246923@nixpkgs.nixlore.dev>
-In-Reply-To: <234888@nixpkgs.nixlore.dev>
-References: <234888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Sun, 18 Jun 2023 19:49:15 +0000
+Message-ID: <234615.rc1233368038@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1233339917@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1233339917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234888#issuecomment-1596246923
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233368038
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unless vscodium exposes the servers (it might, but that's a deviation from what this package is upstream), vscode is necessary.
+> diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
+> @@ -151,13 +159,7 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  # HACK: We want to install configuration files to $out/etc
+> -  # but GDM should read them from /etc on a NixOS system.
+> -  # With autotools, it was possible to override Make variables
+> -  # at install time but Meson does not support this
+> -  # so we need to convince it to install all files to a temporary
+> -  # location using DESTDIR and then move it to proper one in postInstall.
+> -  DESTDIR = "${placeholder "out"}/dest";
 
-I overrided this package with `prev.vscode-langservers-extracted.override {vscode = final.vscodium;}` and looks like it is the same. json-language-server works fine. I'm not sure about others. When I run them, I get a really big dump of javascript code to console. I get the same behavior with either vscode or vscodium. Only json-language-server doesn't print it (except an error that I shouldn't just run it `Error: Connection input stream is not set. Use arguments of createConnection or set command line parameters: '--node-ip c', '--stdio' or '--socket={number}'`).
+I thought it's easier to put this into let in instead of write finalAttrs everywhere.
