@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.826 -> 1.1.897
-Date: Sun, 18 Jun 2023 14:07:38 +0000
-Message-ID: <238414.r1485121460@nixpkgs.nixlore.dev>
-In-Reply-To: <238414@nixpkgs.nixlore.dev>
-References: <238414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Make the fsck unit depend only on FS packages.
+Date: Sun, 18 Jun 2023 14:15:17 +0000
+Message-ID: <238396.r1485122595@nixpkgs.nixlore.dev>
+In-Reply-To: <238396@nixpkgs.nixlore.dev>
+References: <238396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238414#pullrequestreview-1485121460
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238396#pullrequestreview-1485122595
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Not tested but change looks good
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
