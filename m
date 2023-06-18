@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PGP is broken for yubikey
-Date: Sun, 18 Jun 2023 20:59:08 +0000
-Message-ID: <233638.c1596268320@nixpkgs.nixlore.dev>
-In-Reply-To: <233638@nixpkgs.nixlore.dev>
-References: <233638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nym: 0.11.0 -> 1.1.21
+Date: Sun, 18 Jun 2023 22:56:42 +0000
+Message-ID: <233608.c1596296330@nixpkgs.nixlore.dev>
+In-Reply-To: <233608@nixpkgs.nixlore.dev>
+References: <233608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233638#issuecomment-1596268320
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233608#issuecomment-1596296330
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #238474
+Result of `nixpkgs-review pr 233608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nym
