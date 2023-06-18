@@ -1,27 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Sun, 18 Jun 2023 21:51:38 +0000
-Message-ID: <238331.rc1233387701@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.rc1233277119@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.rc1233277119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
+Date: Sun, 18 Jun 2023 21:51:39 +0000
+Message-ID: <238481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233387701
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238481
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -1,7 +1,40 @@
-> [...]
-> +       smbdSupport = false;
-> +       seccompSupport = false;
-> +       enableDocs = false;
-> +       hostCpuTargets = [ "${platform.qemuArch}-linux-user" ];
-> +     };
-> +     wine = (pkgs.winePackagesFor "wine${toString platform.parsed.cpu.bits}").minimal;
-> +   in
-> +     if platform.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+Bot-based backport to `release-23.05`, triggered by a label in #232210.
 
-https://github.com/NixOS/nixpkgs/pull/238480
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238481
+base-commit: 572d26930456132e7f2035340e3d88b36a5e9b6e
