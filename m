@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libopus_1.3.1_=E2=86=92_1.4?=
-Date: Sun, 18 Jun 2023 21:55:53 +0000
-Message-ID: <231613.closed.1687125353@nixpkgs.nixlore.dev>
-In-Reply-To: <231613@nixpkgs.nixlore.dev>
-References: <231613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: allow passing --log-format
+Date: Sun, 18 Jun 2023 23:23:45 +0000
+Message-ID: <231683.c1596304421@nixpkgs.nixlore.dev>
+In-Reply-To: <231683@nixpkgs.nixlore.dev>
+References: <231683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231613
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231683#issuecomment-1596304421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval
+@ofborg test nixos-rebuild
