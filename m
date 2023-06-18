@@ -1,15 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] lairucrem: init at 5.4.0
-Date: Sun, 18 Jun 2023 09:49:15 +0000
-Message-ID: <150089.closed.1687081755@nixpkgs.nixlore.dev>
-In-Reply-To: <150089@nixpkgs.nixlore.dev>
-References: <150089@nixpkgs.nixlore.dev>
+Subject: Re: Update ly to 0.5.0
+Date: Sun, 18 Jun 2023 13:14:07 +0000
+Message-ID: <150515.c1596143242@nixpkgs.nixlore.dev>
+In-Reply-To: <150515@nixpkgs.nixlore.dev>
+References: <150515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150089
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150515#issuecomment-1596143242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-anything-aside-from-sddm-or-gdm-as-the-default-display-manager/29276/2
