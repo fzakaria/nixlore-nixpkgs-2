@@ -1,39 +1,41 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duckdb: 0.8.0 -> 0.8.1
-Date: Sun, 18 Jun 2023 10:40:49 +0000
-Message-ID: <238395.patch.130b79cbaf7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sqlglot: 15.0.0 -> 16.3.1
+Date: Sun, 18 Jun 2023 10:40:50 +0000
+Message-ID: <238395.patch.367403c873d0@nixpkgs.nixlore.dev>
 In-Reply-To: <238395@nixpkgs.nixlore.dev>
 References: <238395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395/commits/130b79cbaf7ddaba59c8c8e775ed5cc0db22c378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395/commits/367403c873d0317322eca6e712f3ddfb6eca0999
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/duckdb/duckdb/releases/tag/v0.8.1
+Release notes: https://github.com/tobymao/sqlglot/blob/v16.3.1/CHANGELOG.md
 ---
- pkgs/development/libraries/duckdb/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlglot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index d9e9a1b51c2b..f02dacb95034 100644
---- a/pkgs/development/libraries/duckdb/default.nix
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -15,13 +15,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "duckdb";
--  version = "0.8.0";
-+  version = "0.8.1";
+diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
+index 2d4323456fed..ec85ffdc3db2 100644
+--- a/pkgs/development/python-modules/sqlglot/default.nix
++++ b/pkgs/development/python-modules/sqlglot/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "sqlglot";
+-  version = "15.0.0";
++  version = "16.3.1";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+   disabled = pythonOlder "3.8";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     repo = "sqlglot";
+     owner = "tobymao";
      rev = "v${version}";
--    hash = "sha256-w01QB3mufeKdo4d0BBm6xiidnnyo9CLpmntT6690leM=";
-+    hash = "sha256-LEv9yURkYvONObTbIA4CS+umwCRMH8gRQaDtzbCzID4=";
+-    hash = "sha256-F95JUYUgimWMyfPAV55e+bOcvWy5A95djKcJuSQ8RRs=";
++    hash = "sha256-EN5ocyXCZaWE1BaC2eDg41+o5BoHAog1372b9rc2IDM=";
    };
  
-   patches = [ ./version.patch ];
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
