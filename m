@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: digimend drivers failing to compile with kernel 6.3.x
-Date: Sat, 17 Jun 2023 08:26:57 +0000
-Message-ID: <231042.closed.1686990417@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 08:42:02 +0000
+Message-ID: <231042.c1596037142@nixpkgs.nixlore.dev>
 In-Reply-To: <231042@nixpkgs.nixlore.dev>
 References: <231042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231042
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231042#issuecomment-1596037142
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for fixing this, @dywedir
