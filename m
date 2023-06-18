@@ -1,15 +1,19 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: batctl for riscv64
-Date: Sat, 17 Jun 2023 22:40:35 +0000
-Message-ID: <237690.c1595877524@nixpkgs.nixlore.dev>
-In-Reply-To: <237690@nixpkgs.nixlore.dev>
-References: <237690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: init at 0.0.6.1+2023-06-18
+Date: Sun, 18 Jun 2023 02:20:33 +0000
+Message-ID: <237664.c1595927913@nixpkgs.nixlore.dev>
+In-Reply-To: <237664@nixpkgs.nixlore.dev>
+References: <237664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237690#issuecomment-1595877524
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237664#issuecomment-1595927913
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out I couldn't reproduce it because my machine has riscv emulation enabled, the makefile is calling a riscv version of pkg-config. I'm testing a fix to the problem at the moment
+Result of `nixpkgs-review pr 237664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rio
