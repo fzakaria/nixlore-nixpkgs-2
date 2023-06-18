@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.116.0 -> 1.117.0
-Date: Sun, 18 Jun 2023 21:39:47 +0000
-Message-ID: <238264.merged.1687124387@nixpkgs.nixlore.dev>
-In-Reply-To: <238264@nixpkgs.nixlore.dev>
-References: <238264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Sun, 18 Jun 2023 21:40:30 +0000
+Message-ID: <238331.rc1233386143@nixpkgs.nixlore.dev>
+In-Reply-To: <238331.rc1233301161@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev> <238331.rc1233301161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238264
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233386143
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc4d2e88a7e5244aed993ae692e1657b67389a07.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -73,3 +73,5 @@
+>    ./common/auto-format-root-device.nix ];` When you use the systemd initrd, you
+>    can automatically format the root device by setting
+>    `virtualisation.fileSystems."/".autoFormat = true;`.
+> +
+> +- All functions have been removed from `{build,host,target}Platform` attrsets in order to ensure that equality behaves predictably on them.  If you were using `.canExecute`, `.emulatorAvailable`, or `.emulator` you will need to update your code to use `lib.systems.{canExecute,emulator,emulatorAvailable}` instead.
+
+b972c68905c1
