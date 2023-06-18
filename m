@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: 73.1 -> 73.2
-Date: Sun, 18 Jun 2023 11:48:51 +0000
-Message-ID: <238356.merged.1687088931@nixpkgs.nixlore.dev>
-In-Reply-To: <238356@nixpkgs.nixlore.dev>
-References: <238356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: 0.8.0 -> 0.8.1
+Date: Sun, 18 Jun 2023 11:56:22 +0000
+Message-ID: <238395.c1596116959@nixpkgs.nixlore.dev>
+In-Reply-To: <238395@nixpkgs.nixlore.dev>
+References: <238395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238356
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395#issuecomment-1596116959
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca8eb824d126c95da235cf85f35c48f95c7e510d.
+Is this a new criteria? I don't remember this requirement from previous PRs. Happy to add it though. Is there anything needed beyond "The motivation for this change is to update the version of `$package`?"
