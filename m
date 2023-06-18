@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.1.0 -> 2.1.4
-Date: Sun, 18 Jun 2023 08:32:20 +0000
-Message-ID: <238353.merged.1687077140@nixpkgs.nixlore.dev>
-In-Reply-To: <238353@nixpkgs.nixlore.dev>
-References: <238353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.22.0 -> 2023.24.0
+Date: Sun, 18 Jun 2023 08:35:37 +0000
+Message-ID: <238380.c1596034747@nixpkgs.nixlore.dev>
+In-Reply-To: <238380@nixpkgs.nixlore.dev>
+References: <238380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238353
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238380#issuecomment-1596034747
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eef4706e6db8ea6741643a9fa22e9cb004ef8220.
+Result of `nixpkgs-review pr 238380` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.charliermarsh.ruff
