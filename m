@@ -1,27 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Sun, 18 Jun 2023 12:55:31 +0000
-Message-ID: <238378.rc1233276846@nixpkgs.nixlore.dev>
-In-Reply-To: <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev> <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: fix default plugin search paths
+Date: Sun, 18 Jun 2023 12:55:46 +0000
+Message-ID: <238268.rc1233276883@nixpkgs.nixlore.dev>
+In-Reply-To: <238268.patch.3b849a57f2c8@nixpkgs.nixlore.dev>
+References: <238268@nixpkgs.nixlore.dev> <238268.patch.3b849a57f2c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1233276846
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238268#discussion_r1233276883
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -40805,4 +40805,16 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/ardour/default-plugin-search-paths.patch b/pkgs/applications/audio/ardour/default-plugin-search-paths.patch
+> @@ -0,0 +1,55 @@
 > [...]
-> +
-> +  hfst-python = python3Packages.callPackage ../applications/misc/omorfi/hfst-python.nix { };
-> +
-> +  omorfi = callPackage ../applications/misc/omorfi/omorfi.nix { };
-> +
-> +  omorfi-python = python3Packages.callPackage ../applications/misc/omorfi/omorfi-python.nix { };
-> +
-> +  libvoikko = callPackage ../applications/misc/omorfi/libvoikko.nix { };
+> ++++ b/libs/ardour/plugin_manager.cc
+> +@@ -305,7 +305,8 @@ PluginManager::PluginManager ()
+> + 	if (lxvst_path.length() == 0) {
+> + 		lxvst_path = "/usr/local/lib64/lxvst:/usr/local/lib/lxvst:/usr/lib64/lxvst:/usr/lib/lxvst:"
+> + 			"/usr/local/lib64/linux_vst:/usr/local/lib/linux_vst:/usr/lib64/linux_vst:/usr/lib/linux_vst:"
+> +-			"/usr/lib/vst:/usr/local/lib/vst";
+> ++			"/usr/lib/vst:/usr/local/lib/vst:"
+> ++			"$HOME/.lxvst:$HOME/.nix-profile/lib/lxvst:/run/current-system/sw/lib/lxvst:/etc/profiles/per-user/$USER/lib/lxvst";
 
-The same here, move to `development/libraries/libvoikko`.
+Instead of hardcoding these paths, use $NIX_PROFILES?
