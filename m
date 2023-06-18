@@ -1,25 +1,19 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pixelfed: 0.11.5 -> 0.11.8
-Date: Sun, 18 Jun 2023 15:55:33 +0000
-Message-ID: <238307.rc1233330188@nixpkgs.nixlore.dev>
-In-Reply-To: <238307.rc1233326360@nixpkgs.nixlore.dev>
-References: <238307@nixpkgs.nixlore.dev> <238307.rc1233326360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add zstd support for llvm 16
+Date: Sun, 18 Jun 2023 16:03:32 +0000
+Message-ID: <238266.c1596192451@nixpkgs.nixlore.dev>
+In-Reply-To: <238266@nixpkgs.nixlore.dev>
+References: <238266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238307#discussion_r1233330188
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266#issuecomment-1596192451
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/pixelfed/default.nix b/pkgs/servers/web-apps/pixelfed/default.nix
-> @@ -28,17 +28,20 @@ let
->    });
->  in package.override rec {
->    pname = "pixelfed";
-> -  version = "0.11.5";
-> +  version = "0.11.8";
->  
->    # GitHub distribution does not include vendored files
+> backporting this to llvm15 seems cause lots of rebuild
+> 
+> should we open a separate pr for that?
 
-Removed 👍
+Sure! If/when you open that PR, be sure to target `staging`.
