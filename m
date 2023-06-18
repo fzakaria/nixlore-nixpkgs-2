@@ -1,73 +1,80 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/fakeroute: run as unprivileged user
-Date: Sun, 18 Jun 2023 01:33:00 +0000
-Message-ID: <238347.patch.c57d5168fe84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/fakeroute: init
+Date: Sun, 18 Jun 2023 01:33:01 +0000
+Message-ID: <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
 In-Reply-To: <238347@nixpkgs.nixlore.dev>
 References: <238347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347/commits/c57d5168fe84676284f285fc4699e93c5b446258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347/commits/1761cbc88b503427486c8cd128f8c37adf753353
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/fakeroute.nix | 22 +++++++------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/fakeroute.nix                   | 22 +++++++++++++++++++++
+ pkgs/tools/networking/fakeroute/default.nix |  4 +++-
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/fakeroute.nix
 
-diff --git a/nixos/modules/services/networking/fakeroute.nix b/nixos/modules/services/networking/fakeroute.nix
-index ed6b1a3c4d26..faf5879a6ed3 100644
---- a/nixos/modules/services/networking/fakeroute.nix
-+++ b/nixos/modules/services/networking/fakeroute.nix
-@@ -1,10 +1,8 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a4e4679a2ccd..3e7635a4f1f9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -251,6 +251,7 @@ in {
+   etebase-server = handleTest ./etebase-server.nix {};
+   etesync-dav = handleTest ./etesync-dav.nix {};
+   evcc = handleTest ./evcc.nix {};
++  fakeroute = handleTest ./fakeroute.nix {};
+   fancontrol = handleTest ./fancontrol.nix {};
+   fcitx5 = handleTest ./fcitx5 {};
+   fenics = handleTest ./fenics.nix {};
+diff --git a/nixos/tests/fakeroute.nix b/nixos/tests/fakeroute.nix
+new file mode 100644
+index 000000000000..37b174524ab8
+--- /dev/null
++++ b/nixos/tests/fakeroute.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix ({ lib, pkgs, ...} : {
++  name = "fakeroute";
++  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
++
++  nodes.machine = { ... }: {
++    imports = [ ../modules/profiles/minimal.nix ];
++    services.fakeroute.enable = true;
++    services.fakeroute.route =
++      [ "216.102.187.130" "4.0.1.122"
++        "198.116.142.34" "63.199.8.242"
++      ];
++    environment.systemPackages = [ pkgs.traceroute ];
++  };
++
++  testScript =
++    ''
++      start_all()
++      machine.wait_for_unit("fakeroute.service")
++      machine.succeed("traceroute 127.0.0.1 | grep -q 216.102.187.130")
++    '';
++})
++
+diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
+index 80753112a31e..fc07b1d9f66c 100644
+--- a/pkgs/tools/networking/fakeroute/default.nix
++++ b/pkgs/tools/networking/fakeroute/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, nixosTests }:
  
--with lib;
--
- let
-   cfg = config.services.fakeroute;
--  routeConf = pkgs.writeText "route.conf" (concatStringsSep "\n" cfg.route);
-+  routeConf = pkgs.writeText "route.conf" (lib.concatStringsSep "\n" cfg.route);
+ stdenv.mkDerivation rec {
+   pname = "fakeroute";
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-DoXGJm8vOlAD6ZuvVAt6bkgfahc8WgyYIXCrgqzfiWg=";
+   };
  
- in
- 
-@@ -16,16 +14,10 @@ in
- 
-     services.fakeroute = {
- 
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = lib.mdDoc ''
--          Whether to enable the fakeroute service.
--        '';
--      };
-+      enable = lib.mkEnableOption (lib.mdDoc "the fakeroute service");
- 
--      route = mkOption {
--        type = types.listOf types.str;
-+      route = lib.mkOption {
-+        type = with lib.types; listOf str;
-         default = [];
-         example = [
-           "216.102.187.130"
-@@ -46,14 +38,16 @@ in
- 
-   ###### implementation
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.fakeroute = {
-       description = "Fakeroute Daemon";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
-         Type = "forking";
--        User = "root";
-+        User = "fakeroute";
-+        DynamicUser = true;
-+        AmbientCapabilities = [ "CAP_NET_RAW" ];
-         ExecStart = "${pkgs.fakeroute}/bin/fakeroute -f ${routeConf}";
-       };
-     };
++  passthru.tests.fakeroute = nixosTests.fakeroute;
++
+   meta = with lib; {
+     description = ''
+       Make your machine appears to be anywhere on the internet in a traceroute
