@@ -1,42 +1,58 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.6.0?=
-Date: Sun, 18 Jun 2023 13:54:26 +0000
-Message-ID: <238422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_soupault:_4.4.0_=E2=86=92_4.6.0?=
+Date: Sun, 18 Jun 2023 13:54:27 +0000
+Message-ID: <238422.patch.cf68bb58a4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <238422@nixpkgs.nixlore.dev>
+References: <238422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238422/commits/cf68bb58a4c422eb6e7e8fbab1211a09df245d6a
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://codeberg.org/PataphysicalSociety/soupault/src/branch/main/CHANGELOG.md
-
-###### Description of changes
-
-The maintainer graciously made a patch for Soupault to work with Camomile 1.x to work with Nixpkgs until a version that satisfies the maintainers is pull in.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238422
-base-commit: 50f3cc9407e594e296923b6dd8e698564f1a0891
+ pkgs/tools/typesetting/soupault/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+index 3c3b736bf2c6..f3fa8b67ba7c 100644
+--- a/pkgs/tools/typesetting/soupault/default.nix
++++ b/pkgs/tools/typesetting/soupault/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitea
++, fetchpatch
+ , ocamlPackages
+ , soupault
+ , testers
+@@ -8,7 +9,7 @@
+ let
+   pname = "soupault";
+ 
+-  version = "4.4.0";
++  version = "4.6.0";
+ in
+ ocamlPackages.buildDunePackage {
+   inherit pname version;
+@@ -22,9 +23,17 @@ ocamlPackages.buildDunePackage {
+     owner = "PataphysicalSociety";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-M4gaPxBxQ1Bk2C3BwvobYHyaWKIZgQ6buZ6S5wBlvPg=";
++    sha256 = "MblwVacfK9CfoO0TEND+bqdi7iQayBOJKKOhzE7oiVk=";
+   };
+ 
++  patches = lib.lists.optional
++    (lib.strings.versionAtLeast "2.0.0" ocamlPackages.camomile.version)
++    (fetchpatch {
++      name = "camomile-1_x";
++      url = "https://files.baturin.org/software/soupault/soupault-4.6.0-camomile-1.x.patch";
++      sha256 = "J5RGyLDDVRzf6MLLI+73lqClxoovcPD2ZFawk+f6cE4=";
++    });
++
+   buildInputs = with ocamlPackages; [
+     base64
+     camomile
