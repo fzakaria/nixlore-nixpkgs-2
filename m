@@ -1,44 +1,161 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scaphandre: init at 0.5.0
-Date: Sun, 18 Jun 2023 18:32:24 +0000
-Message-ID: <238462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scaphandre: init at 0.5.0
+Date: Sun, 18 Jun 2023 18:32:25 +0000
+Message-ID: <238462.patch.354e63fe72f3@nixpkgs.nixlore.dev>
+In-Reply-To: <238462@nixpkgs.nixlore.dev>
+References: <238462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238462/commits/354e63fe72f3bb379f8192dec4234ca4f59ece1f
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Scaphandre is an energy consumption metrology agent that supports various time series databases such as prometheus.
-
-I deployed this package on three hosts to expose metrics to prometheus and it works fine, the only requirement is to have `intel_rapl_common` kernel module enable.
-
-As it is a new package, it could be backported to 23.05.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238462
-base-commit: b82265108172c9de5a897202c6b18eca626f2d3b
+ maintainers/maintainer-list.nix     | 10 +++++
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/scaphandre.nix          | 18 +++++++++
+ pkgs/servers/scaphandre/default.nix | 61 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 +
+ 5 files changed, 92 insertions(+)
+ create mode 100644 nixos/tests/scaphandre.nix
+ create mode 100644 pkgs/servers/scaphandre/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 776e2b38c867..a9a275ea7f22 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5685,6 +5685,16 @@
+       fingerprint = "0200 3EF8 8D2B CF2D 8F00  FFDC BBB3 E40E 5379 7FD9";
+     }];
+   };
++  gaelreyrol = {
++    email = "me@gaelreyrol.dev";
++    matrix = "@Zevran:matrix.org";
++    name = "Gaël Reyrol";
++    github = "gaelreyrol";
++    githubId = 498465;
++    keys = [{
++      fingerprint = "3492 D8FA ACFF 4C5F A56E  50B7 DFB9 B69A 2C42 7F61";
++    }];
++  };
+   GaetanLepage = {
+     email = "gaetan@glepage.com";
+     github = "GaetanLepage";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index bfc6e11025d8..a7179a028e98 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -670,6 +670,7 @@ in {
+   samba = handleTest ./samba.nix {};
+   samba-wsdd = handleTest ./samba-wsdd.nix {};
+   sanoid = handleTest ./sanoid.nix {};
++  scaphandre = handleTest ./scaphandre.nix {};
+   schleuder = handleTest ./schleuder.nix {};
+   sddm = handleTest ./sddm.nix {};
+   seafile = handleTest ./seafile.nix {};
+diff --git a/nixos/tests/scaphandre.nix b/nixos/tests/scaphandre.nix
+new file mode 100644
+index 000000000000..f0a411748503
+--- /dev/null
++++ b/nixos/tests/scaphandre.nix
+@@ -0,0 +1,18 @@
++import ./make-test-python.nix {
++  name = "scaphandre";
++
++  nodes = {
++    scaphandre = { pkgs, ... } : {
++      boot.kernelModules = [ "intel_rapl_common" ];
++
++      environment.systemPackages = [ pkgs.scaphandre ];
++    };
++  };
++
++  testScript = { nodes, ... } : ''
++    scaphandre.start()
++    scaphandre.wait_until_succeeds(
++        "scaphandre stdout -t 4",
++    )
++  '';
++}
+diff --git a/pkgs/servers/scaphandre/default.nix b/pkgs/servers/scaphandre/default.nix
+new file mode 100644
+index 000000000000..5696ecda274e
+--- /dev/null
++++ b/pkgs/servers/scaphandre/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, powercap
++, runCommand
++, dieHook
++, nixosTests
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "scaphandre";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "hubblo-org";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-cXwgPYTgom4KrL/PH53Fk6ChtALuMYyJ/oTrUKHCrzE=";
++  };
++
++  cargoSha256 = "sha256-Vdkq9ShbHWepvIgHPjhKY+LmhjS+Pl84QelgEpen7Qs=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    # Work around to pass test due to non existing path
++    # https://github.com/hubblo-org/scaphandre/blob/v0.5.0/src/sensors/powercap_rapl.rs#L29
++    export SCAPHANDRE_POWERCAP_PATH="$(mktemp -d)/scaphandre"
++
++    mkdir -p "$SCAPHANDRE_POWERCAP_PATH"
++
++    runHook postCheck
++  '';
++
++  passthru.tests = {
++    stdout = self: runCommand "${pname}-test" {
++      buildInputs = [
++        self
++        dieHook
++      ];
++    } ''
++      ${self}/bin/scaphandre stdout -t 4 > $out  || die "Scaphandre failed to measure consumption"
++      [ -s $out ]
++    '';
++    vm = nixosTests.scaphandre;
++  };
++
++  meta = with lib; {
++    description = "Electrical power consumption metrology agent";
++    homepage = "https://github.com/hubblo-org/scaphandre";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gaelreyrol ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cbb58db000e4..53357f4cf91a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26539,6 +26539,8 @@ with pkgs;
+ 
+   scalr-cli = callPackage ../tools/admin/scalr-cli { };
+ 
++  scaphandre = callPackage ../servers/scaphandre { };
++
+   shairplay = callPackage ../servers/shairplay { avahi = avahi-compat; };
+ 
+   shairport-sync = callPackage ../servers/shairport-sync { };
