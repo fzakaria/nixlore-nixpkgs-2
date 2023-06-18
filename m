@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Sun, 18 Jun 2023 12:57:00 +0000
-Message-ID: <238331.rc1233277119@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.patch.e9423565388e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud: add licensing information for plugins
+Date: Sun, 18 Jun 2023 13:08:31 +0000
+Message-ID: <238407.rc1233278933@nixpkgs.nixlore.dev>
+In-Reply-To: <238407.rc1233270386@nixpkgs.nixlore.dev>
+References: <238407@nixpkgs.nixlore.dev> <238407.rc1233270386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233277119
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238407#discussion_r1233278933
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -1,7 +1,40 @@
+> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> @@ -1,10 +1,20 @@
 > [...]
-> +       smbdSupport = false;
-> +       seccompSupport = false;
-> +       enableDocs = false;
-> +       hostCpuTargets = [ "${platform.qemuArch}-linux-user" ];
-> +     };
-> +     wine = (pkgs.winePackagesFor "wine${toString platform.parsed.cpu.bits}").minimal;
-> +   in
-> +     if platform.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+>  , name ? null
+>  , version ? null
+> +, description ? null
+> +, homepage ? null
+>  }:
+> +let
+> +  # TODO: do something better
+> +  licenseMap = {
 
-Unerlated to this PR, but seems this line has become redundant.
+I see https://github.com/nextcloud/bookmarks/blob/master/COPYING so I think this is a nc4nix improvement maybe? It should get SPDX IDs as much as possible.
