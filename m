@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherance: 1.7.0 -> 1.8.0
-Date: Sun, 18 Jun 2023 15:53:58 +0000
-Message-ID: <236384.merged.1687103638@nixpkgs.nixlore.dev>
-In-Reply-To: <236384@nixpkgs.nixlore.dev>
-References: <236384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] abseil-cpp: unpin used version
+Date: Sun, 18 Jun 2023 21:21:23 +0000
+Message-ID: <236328.c1596273072@nixpkgs.nixlore.dev>
+In-Reply-To: <236328@nixpkgs.nixlore.dev>
+References: <236328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236384
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236328#issuecomment-1596273072
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91430887645a0953568da2f3e9a3a3bb0a0378ac.
+The changes generally look good to me.
+Redpanda is unfortunately broken at the moment and need an update (which is pending). So removing the need for pinning for redpanda should be fine.
+Let me know if you are looking for more feedback or a merge .
