@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/88] Merge branch 'release-22.11' into staging-next-22.11
-Date: Sun, 18 Jun 2023 16:12:27 +0000
-Message-ID: <238445.patch.5aa1cddc08b6@nixpkgs.nixlore.dev>
-In-Reply-To: <238445@nixpkgs.nixlore.dev>
-References: <238445@nixpkgs.nixlore.dev>
+Subject: Re: Cargo vendor for two crates from different commit of a workspace
+Date: Sun, 18 Jun 2023 16:13:09 +0000
+Message-ID: <238417.c1596194380@nixpkgs.nixlore.dev>
+In-Reply-To: <238417@nixpkgs.nixlore.dev>
+References: <238417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445/commits/5aa1cddc08b69e8fd60468d7dede00e7af702502
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238417#issuecomment-1596194380
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5aa1cddc08b69e8fd60468d7dede00e7af702502 is a merge and has no patch of its own.]
+this issue also exists if you do `cargo vendor` without nix
