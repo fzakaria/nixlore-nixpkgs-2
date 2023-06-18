@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thc-hydra: 9.4 -> 9.5
-Date: Sun, 18 Jun 2023 06:30:59 +0000
-Message-ID: <238369.patch.ddf2563ebfa0@nixpkgs.nixlore.dev>
-In-Reply-To: <238369@nixpkgs.nixlore.dev>
-References: <238369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2023.01.21 -> 2023.06.17
+Date: Sun, 18 Jun 2023 06:31:05 +0000
+Message-ID: <238328.merged.1687069865@nixpkgs.nixlore.dev>
+In-Reply-To: <238328@nixpkgs.nixlore.dev>
+References: <238328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238369/commits/ddf2563ebfa0ba48f75351b8d3dbcb1bcd47a8c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238328
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/thc-hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index 63df6a144bc1..a7b6a96261f0 100644
---- a/pkgs/tools/security/thc-hydra/default.nix
-+++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "thc-hydra";
--  version = "9.4";
-+  version = "9.5";
- 
-   src = fetchFromGitHub {
-     owner = "vanhauser-thc";
-     repo = "thc-hydra";
-     rev = "v${version}";
--    sha256 = "sha256-+UkMJmIUIt/yTGY07Q4nu1zbWQq5chTvMNQSh5U/fTU=";
-+    sha256 = "sha256-gdMxdFrBGVHA1ZBNFW89PBXwACnXTGJ/e/Z5+xVV5F0=";
-   };
- 
-   postPatch = let
-@@ -45,6 +45,6 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ offline ];
-     platforms = platforms.unix;
--    badPlatforms = platforms.darwin; # fails to build since v9.4
-+    badPlatforms = platforms.darwin; # fails to build since v9.5
-   };
- }
+Merged into master as 5630d719e9e90f66f9eaa4a2d00b303dbee9f4c3.
