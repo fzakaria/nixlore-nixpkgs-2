@@ -1,40 +1,42 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] urdfdom: 3.1.0 -> 3.1.1
-Date: Sun, 18 Jun 2023 18:37:07 +0000
-Message-ID: <238463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] urdfdom: cleanup dependencies
+Date: Sun, 18 Jun 2023 18:37:08 +0000
+Message-ID: <238463.patch.9bbc24e26698@nixpkgs.nixlore.dev>
+In-Reply-To: <238463@nixpkgs.nixlore.dev>
+References: <238463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238463/commits/9bbc24e2669869121f66ca10808f2bbd1c92d0c4
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update urdfdom and cleanup its dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* urdfdom no longer depends on boost
+* urdfdom includes tinyxml.h in its public headers, therefore tinyxml must be
+  propagated
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238463
-base-commit: 8bcef0a5fe11140aa4c29fcffd6eb35c601f8ca4
+ pkgs/development/libraries/urdfdom/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/urdfdom/default.nix b/pkgs/development/libraries/urdfdom/default.nix
+index 91424d7d6d95..a6661a729655 100644
+--- a/pkgs/development/libraries/urdfdom/default.nix
++++ b/pkgs/development/libraries/urdfdom/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, validatePkgConfig
+-, tinyxml, boost, urdfdom-headers, console-bridge }:
++, urdfdom-headers, console-bridge, tinyxml }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "urdfdom";
+@@ -21,8 +21,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config validatePkgConfig ];
+-  buildInputs = [ tinyxml boost ];
+-  propagatedBuildInputs = [ urdfdom-headers console-bridge ];
++  propagatedBuildInputs = [ urdfdom-headers console-bridge tinyxml ];
+ 
+   meta = with lib; {
+     description = "Provides core data structures and a simple XML parser for populating the class data structures from an URDF file";
