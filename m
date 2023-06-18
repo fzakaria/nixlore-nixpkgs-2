@@ -1,15 +1,24 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin: unusable
-Date: Sun, 18 Jun 2023 19:14:15 +0000
-Message-ID: <238204.closed.1687115655@nixpkgs.nixlore.dev>
-In-Reply-To: <238204@nixpkgs.nixlore.dev>
-References: <238204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
+Date: Sun, 18 Jun 2023 19:16:31 +0000
+Message-ID: <238303.rc1233362598@nixpkgs.nixlore.dev>
+In-Reply-To: <238303.patch.74d8cf6138d4@nixpkgs.nixlore.dev>
+References: <238303@nixpkgs.nixlore.dev> <238303.patch.74d8cf6138d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238204
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#discussion_r1233362598
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+> @@ -1,23 +1,30 @@
+> -{ fetchFromGitLab
+> +{ dbus
+> +, diffutils
+> +, fetchFromGitLab
+> +, gcc
+> +, gnat
+
+Why these?
