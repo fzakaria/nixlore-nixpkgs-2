@@ -1,34 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.argilla: init at 1.8.0
-Date: Sun, 18 Jun 2023 00:39:08 +0000
-Message-ID: <235951.c1595910297@nixpkgs.nixlore.dev>
-In-Reply-To: <235951@nixpkgs.nixlore.dev>
-References: <235951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
+Date: Sun, 18 Jun 2023 07:22:23 +0000
+Message-ID: <235990.rc1233215288@nixpkgs.nixlore.dev>
+In-Reply-To: <235990.rc1232991498@nixpkgs.nixlore.dev>
+References: <235990@nixpkgs.nixlore.dev> <235990.rc1232991498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235951#issuecomment-1595910297
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990#discussion_r1233215288
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -259,6 +259,11 @@ let
+>        overlays = [ (self': super': {
+>          pkgsStatic = super';
+>        })] ++ overlays;
+> +    } // {
+> +      crossSystem = {
+> +        isStatic = true;
+> +        parsed = stdenv.hostPlatform.parsed;
+> +      };
 
-  16 packages built:
-
-- python310Packages.argilla
-- python310Packages.argilla.dist
-- python310Packages.cleanlab
-- python310Packages.cleanlab.dist
-- python310Packages.luqum
-- python310Packages.luqum.dist
-- python310Packages.msg-parser
-- python310Packages.msg-parser.dist
-- python310Packages.snorkel
-- python310Packages.snorkel.dist
-- python311Packages.argilla
-- python311Packages.argilla.dist
-- python311Packages.luqum
-- python311Packages.luqum.dist
-- python311Packages.msg-parser
-- python311Packages.msg-parser.dist
+Done, although now generic `parsed` is defined, and then immediately overridden on Linux. Did you have something different in mind?
