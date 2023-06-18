@@ -1,21 +1,17 @@
 From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-langservers-extracted: repackage with buildNpmPackage
-Date: Sun, 18 Jun 2023 19:32:05 +0000
-Message-ID: <234888.c1596244406@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 19:40:25 +0000
+Message-ID: <234888.c1596246923@nixpkgs.nixlore.dev>
 In-Reply-To: <234888@nixpkgs.nixlore.dev>
 References: <234888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234888#issuecomment-1596244406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234888#issuecomment-1596246923
 X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you thought you were using `vscode-langservers-extended` prior to this, you were mistaken because the binaries were never _actually_ built
+> Unless vscodium exposes the servers (it might, but that's a deviation from what this package is upstream), vscode is necessary.
 
-I personally use only json-language-server. It was working fine. I'm sure that I was using nodePackages.vscode-langservers-extended.
-
-> In fact, we already have all but the markdown server [packaged](https://search.nixos.org/packages?channel=23.05&from=0&size=50&buckets=%7B%22package_attr_set%22%3A%5B%22nodePackages_latest%22%5D%2C%22package_license_set%22%3A%5B%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=vscode+langserver)
-
-Those are very old versions.
+I overrided this package with `prev.vscode-langservers-extracted.override {vscode = final.vscodium;}` and looks like it is the same. json-language-server works fine. I'm not sure about others. When I run them, I get a really big dump of javascript code to console. I get the same behavior with either vscode or vscodium. Only json-language-server doesn't print it (except an error that I shouldn't just run it `Error: Connection input stream is not set. Use arguments of createConnection or set command line parameters: '--node-ip c', '--stdio' or '--socket={number}'`).
