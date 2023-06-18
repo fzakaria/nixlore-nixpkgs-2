@@ -1,39 +1,84 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apcupsd: properly set configureFlags, fix cross compilation
-Date: Sun, 18 Jun 2023 09:48:19 +0000
-Message-ID: <238388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apcupsd: properly set configureFlags, fix cross compilation
+Date: Sun, 18 Jun 2023 09:48:20 +0000
+Message-ID: <238388.patch.c27ea747fd4d@nixpkgs.nixlore.dev>
+In-Reply-To: <238388@nixpkgs.nixlore.dev>
+References: <238388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238388/commits/c27ea747fd4d23e7621e8643472e632e954e3abb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238388
-base-commit: 30c0a2f73819cc71ff5ff270f6ae4aaafaf954ea
+ pkgs/servers/apcupsd/default.nix | 45 +++++++++++++++++---------------
+ 1 file changed, 24 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/servers/apcupsd/default.nix b/pkgs/servers/apcupsd/default.nix
+index aff8bba91a7f..c5db5289c5a4 100644
+--- a/pkgs/servers/apcupsd/default.nix
++++ b/pkgs/servers/apcupsd/default.nix
+@@ -14,37 +14,40 @@ stdenv.mkDerivation rec {
+     sha256 = "0rwqiyzlg9p0szf3x6q1ppvrw6f6dbpn2rc5z623fk3bkdalhxyv";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ util-linux man ] ++ lib.optional enableCgiScripts gd;
++  nativeBuildInputs = [ pkg-config man util-linux ];
++  buildInputs = lib.optional enableCgiScripts gd;
+ 
+   prePatch = ''
+     sed -e "s,\$(INSTALL_PROGRAM) \$(STRIP),\$(INSTALL_PROGRAM)," \
+         -i ./src/apcagent/Makefile ./autoconf/targets.mak
+   '';
+ 
+-  # ./configure ignores --prefix, so we must specify some paths manually
+-  # There is no real reason for a bin/sbin split, so just use bin.
+   preConfigure = ''
+-    export ac_cv_path_SHUTDOWN=${systemd}/sbin/shutdown
+-    export ac_cv_path_WALL=${wall}/bin/wall
+     sed -i 's|/bin/cat|${coreutils}/bin/cat|' configure
+-    export configureFlags="\
+-        --bindir=$out/bin \
+-        --sbindir=$out/bin \
+-        --sysconfdir=$out/etc/apcupsd \
+-        --mandir=$out/share/man \
+-        --with-halpolicydir=$out/share/halpolicy \
+-        --localstatedir=/var/ \
+-        --with-nologin=/run \
+-        --with-log-dir=/var/log/apcupsd \
+-        --with-pwrfail-dir=/run/apcupsd \
+-        --with-lock-dir=/run/lock \
+-        --with-pid-dir=/run \
+-        --enable-usb \
+-        ${lib.optionalString enableCgiScripts "--enable-cgi --with-cgi-bin=$out/libexec/cgi-bin"}
+-        "
+   '';
+ 
++  # ./configure ignores --prefix, so we must specify some paths manually
++  # There is no real reason for a bin/sbin split, so just use bin.
++  configureFlags = [
++    "--bindir=${placeholder "out"}/bin"
++    "--sbindir=${placeholder "out"}/bin"
++    "--sysconfdir=${placeholder "out"}/etc/apcupsd"
++    "--mandir=${placeholder "out"}/share/man"
++    "--with-halpolicydir=${placeholder "out"}/share/halpolicy"
++    "--localstatedir=/var"
++    "--with-nologin=/run"
++    "--with-log-dir=/var/log/apcupsd"
++    "--with-pwrfail-dir=/run/apcupsd"
++    "--with-lock-dir=/run/lock"
++    "--with-pid-dir=/run"
++    "--enable-usb"
++    "ac_cv_path_SHUTDOWN=${systemd}/sbin/shutdown"
++    "ac_cv_path_WALL=${wall}/bin/wall"
++  ] ++ lib.optionals enableCgiScripts [
++    "--enable-cgi"
++    "--with-cgi-bin=${placeholder "out"}/libexec/cgi-bin"
++  ];
++
+   postInstall = ''
+     for file in "$out"/etc/apcupsd/*; do
+         sed -i -e 's|^WALL=.*|WALL="${wall}/bin/wall"|g' \
