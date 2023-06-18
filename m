@@ -1,53 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/88] opencv: add patches for CVE-2023-2617 & CVE-2023-2618
-Date: Sun, 18 Jun 2023 16:11:39 +0000
-Message-ID: <238445.patch.f23ff09e7f21@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/88] Merge release-22.11 into staging-next-22.11
+Date: Sun, 18 Jun 2023 16:11:40 +0000
+Message-ID: <238445.patch.43e4f699467e@nixpkgs.nixlore.dev>
 In-Reply-To: <238445@nixpkgs.nixlore.dev>
 References: <238445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445/commits/f23ff09e7f21421b8e29c61b1f0b6f05be93bd7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445/commits/43e4f699467eec79ba1b5bf6ffb45353549b5ea0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c813b23401e2472028e23e8c0111512e6396882)
----
- pkgs/development/libraries/opencv/4.x.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 664f39c0c6cd..03d04414cda9 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkg-config
- , unzip
-@@ -221,6 +222,21 @@ stdenv.mkDerivation {
-   # Ensures that we use the system OpenEXR rather than the vendored copy of the source included with OpenCV.
-   patches = [
-     ./cmake-don-t-use-OpenCVFindOpenEXR.patch
-+  ] ++ lib.optionals enableContrib [
-+    (fetchpatch {
-+      name = "CVE-2023-2617.patch";
-+      url = "https://github.com/opencv/opencv_contrib/commit/ccc277247ac1a7aef0a90353edcdec35fbc5903c.patch";
-+      stripLen = 2;
-+      extraPrefix = [ "opencv_contrib/" ];
-+      sha256 = "sha256-drZ+DVn+Pk4zAZJ+LgX5u3Tz7MU0AEI/73EVvxDP3AU=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-2618.patch";
-+      url = "https://github.com/opencv/opencv_contrib/commit/ec406fa4748fb4b0630c1b986469e7918d5e8953.patch";
-+      stripLen = 2;
-+      extraPrefix = [ "opencv_contrib/" ];
-+      sha256 = "sha256-cB5Tsh2fDOsc0BNtSzd6U/QoCjkd9yMW1QutUU69JJ0=";
-+    })
-   ] ++ lib.optional enableCuda ./cuda_opt_flow.patch;
- 
-   # This prevents cmake from using libraries in impure paths (which
+[nixlore: commit 43e4f699467eec79ba1b5bf6ffb45353549b5ea0 is a merge and has no patch of its own.]
