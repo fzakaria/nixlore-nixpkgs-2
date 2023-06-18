@@ -1,15 +1,17 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Sun, 18 Jun 2023 17:08:55 +0000
-Message-ID: <238416.c1596210638@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-clip-persist: init at 0.3.1
+Date: Sun, 18 Jun 2023 17:10:52 +0000
+Message-ID: <238426.r1485153644@nixpkgs.nixlore.dev>
+In-Reply-To: <238426@nixpkgs.nixlore.dev>
+References: <238426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1596210638
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238426#pullrequestreview-1485153644
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also had the same issue.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
