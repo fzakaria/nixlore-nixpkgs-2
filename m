@@ -1,42 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems: remove redundant test from selectEmulator
-Date: Sun, 18 Jun 2023 21:51:31 +0000
-Message-ID: <238480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems: remove redundant test from selectEmulator
+Date: Sun, 18 Jun 2023 21:51:32 +0000
+Message-ID: <238480.patch.6c9be0bf7a00@nixpkgs.nixlore.dev>
+In-Reply-To: <238480@nixpkgs.nixlore.dev>
+References: <238480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238480/commits/6c9be0bf7a004a8c5da4b404bb68c3c0f3a92baf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Commit eef4bbd82f4c2 changed the conditional in selectEmulator from `isCompatible` (which examines only the CPU, rather than the entire platform) to `canExecute`.  This made the first conjunct redundant. Let's drop the redundant part.
+Commit eef4bbd82f4c2 changed the conditional in selectEmulator from
+`isCompatible` (which examines only the CPU, rather than the entire
+platform) to `canExecute`.  This made the first conjunct redundant.
+Let's drop the redundant part.
 
 https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233277119
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238480
-base-commit: f4b5cda2db49540179fa4e66eb2a1c2171c900f3
+ lib/systems/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 3558ce32fc8c..eaf070ca7111 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -226,8 +226,7 @@ rec {
+             };
+             wine = (pkgs.winePackagesFor "wine${toString final.parsed.cpu.bits}").minimal;
+           in
+-          if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+-            pkgs.stdenv.hostPlatform.canExecute final
++          if pkgs.stdenv.hostPlatform.canExecute final
+           then "${pkgs.runtimeShell} -c '\"$@\"' --"
+           else if final.isWindows
+           then "${wine}/bin/wine${lib.optionalString (final.parsed.cpu.bits == 64) "64"}"
