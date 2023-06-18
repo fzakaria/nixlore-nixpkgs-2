@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghorg: 1.9.5 -> 1.9.6
-Date: Sun, 18 Jun 2023 05:10:25 +0000
-Message-ID: <238362.patch.d74bf2bd2946@nixpkgs.nixlore.dev>
-In-Reply-To: <238362@nixpkgs.nixlore.dev>
-References: <238362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zincsearch: 0.4.5 -> 0.4.6
+Date: Sun, 18 Jun 2023 05:15:55 +0000
+Message-ID: <238355.r1484968448@nixpkgs.nixlore.dev>
+In-Reply-To: <238355@nixpkgs.nixlore.dev>
+References: <238355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238362/commits/d74bf2bd294602af1a73a3b84c697a6925beb8ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238355#pullrequestreview-1484968448
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/ghorg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/ghorg/default.nix b/pkgs/applications/version-management/ghorg/default.nix
-index 122564451d77..d96981e612a4 100644
---- a/pkgs/applications/version-management/ghorg/default.nix
-+++ b/pkgs/applications/version-management/ghorg/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ghorg";
--  version = "1.9.5";
-+  version = "1.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "gabrie30";
-     repo = "ghorg";
-     rev = "v${version}";
--    sha256 = "sha256-beFZRH5FG6aEvMhjsheeBHxqHRH0jkRt5FDYkeyrc2E=";
-+    sha256 = "sha256-++jUs/V4luOWNjCrZpJAT/08aEr00kvl4vDxKTqA5fc=";
-   };
- 
-   doCheck = false;
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
