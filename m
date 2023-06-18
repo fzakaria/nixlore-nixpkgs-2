@@ -1,24 +1,26 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add zstd support for llvm 16
-Date: Sun, 18 Jun 2023 01:46:00 +0000
-Message-ID: <238266.rc1233172865@nixpkgs.nixlore.dev>
-In-Reply-To: <238266.rc1233083521@nixpkgs.nixlore.dev>
-References: <238266@nixpkgs.nixlore.dev> <238266.rc1233083521@nixpkgs.nixlore.dev>
+Subject: Re: `pre-commit` can't find modules
+Date: Sun, 18 Jun 2023 01:47:54 +0000
+Message-ID: <238345.c1595921979@nixpkgs.nixlore.dev>
+In-Reply-To: <238345@nixpkgs.nixlore.dev>
+References: <238345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266#discussion_r1233172865
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238345#issuecomment-1595921979
+X-GitHub-Login: MatrixManAtYrService
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/16/lldb/default.nix b/pkgs/development/compilers/llvm/16/lldb/default.nix
-> @@ -4,6 +4,7 @@
->  , cmake
->  , ninja
->  , zlib
-> +, zstd
+I was able to replicate this by using the flake.nix above and adding the following `.pre-commit-config.yaml`.
 
-> Is there some functionality in `lldb` that requires `zstd` as a dep here?
+```yaml
+repos:
+    - repo: meta
+      hooks:
+        - id: check-hooks-apply
+```
 
-Actually I don't know. I just search where `zlib` appears, and add `zstd`. LOL
+It was probably caused by this: https://github.com/NixOS/nixpkgs/pull/235123. I'm surprised because I thought that pre-commit did its magic in virtualenvs built for the job.  Perhaps this is not the case for the "meta" repo.  
+
+I'd love it if there were a smart fix which both kept pre-commit from cluttering up the PYTHONPATH (that's what the above PR fixes) and *also* didn't break pre-commit in this way.  If such a fix doesn't show up soon, I won't complain about just reverting that PR.  It's probably now brokener than it was 😞 .
