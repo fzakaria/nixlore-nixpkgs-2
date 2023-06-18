@@ -1,42 +1,113 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nodejs: fix cross-compilation from aarch64-linux to x86_64-linux
-Date: Sun, 18 Jun 2023 07:59:27 +0000
-Message-ID: <238377@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nodejs_18: backport v8 trap handler conditional compilation
+Date: Sun, 18 Jun 2023 07:59:28 +0000
+Message-ID: <238377.patch.b0312f6dafdd@nixpkgs.nixlore.dev>
+In-Reply-To: <238377@nixpkgs.nixlore.dev>
+References: <238377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238377/commits/b0312f6dafdd4dd357d93ec07b3e34698dde956d
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds patches for Node.js that fix cross-compilation for v18 and v20. It also enables checkPhase for a subset of test suite that does not require dependencies not bundled with the tarball.
-
-See also https://github.com/NixOS/nixpkgs/pull/234124#issuecomment-1594211731
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238377
-base-commit: b17d6431b00f4e002a0599e3f780bcfc525ebc3e
+ .../web/nodejs/trap-handler-backport.patch    | 76 +++++++++++++++++++
+ pkgs/development/web/nodejs/v18.nix           |  1 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/web/nodejs/trap-handler-backport.patch
+
+diff --git a/pkgs/development/web/nodejs/trap-handler-backport.patch b/pkgs/development/web/nodejs/trap-handler-backport.patch
+new file mode 100644
+index 000000000000..c562aea3a6e2
+--- /dev/null
++++ b/pkgs/development/web/nodejs/trap-handler-backport.patch
+@@ -0,0 +1,76 @@
++Backport V8_TRAP_HANDLER_SUPPORTED conditional compilation for trap
++handler implementation.
++
++See https://github.com/v8/v8/commit/e7bef8d4cc4f38cc3d5a532fbcc445dc62adc08f
++
++E.g. when cross-compiling from aarch64-linux for x86_64-linux target,
++handler-inside-posix.cc is built on aarch64-linux even though it is not
++supported; see src/trap-handler/trap-handler.h in v8 for (host, target)
++combinations where trap handler is supported.
++
++Note that handler-inside-posix.cc fails to build in the case above.
++
++diff --git a/deps/v8/src/trap-handler/handler-inside-posix.cc b/deps/v8/src/trap-handler/handler-inside-posix.cc
++index e4454c378f..17af3d75dc 100644
++--- a/deps/v8/src/trap-handler/handler-inside-posix.cc
+++++ b/deps/v8/src/trap-handler/handler-inside-posix.cc
++@@ -47,6 +47,8 @@ namespace v8 {
++ namespace internal {
++ namespace trap_handler {
++ 
+++#if V8_TRAP_HANDLER_SUPPORTED
+++
++ #if V8_OS_LINUX
++ #define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
++ #elif V8_OS_DARWIN
++@@ -181,6 +183,8 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
++   // TryHandleSignal modifies context to change where we return to.
++ }
++ 
+++#endif
+++
++ }  // namespace trap_handler
++ }  // namespace internal
++ }  // namespace v8
++diff --git a/deps/v8/src/trap-handler/handler-inside-win.cc b/deps/v8/src/trap-handler/handler-inside-win.cc
++index fcccc78ee5..3d7a2c416a 100644
++--- a/deps/v8/src/trap-handler/handler-inside-win.cc
+++++ b/deps/v8/src/trap-handler/handler-inside-win.cc
++@@ -38,6 +38,8 @@ namespace v8 {
++ namespace internal {
++ namespace trap_handler {
++ 
+++#if V8_TRAP_HANDLER_SUPPORTED
+++
++ // The below struct needed to access the offset in the Thread Environment Block
++ // to see if the thread local storage for the thread has been allocated yet.
++ //
++@@ -129,6 +131,8 @@ LONG HandleWasmTrap(EXCEPTION_POINTERS* exception) {
++   return EXCEPTION_CONTINUE_SEARCH;
++ }
++ 
+++#endif
+++
++ }  // namespace trap_handler
++ }  // namespace internal
++ }  // namespace v8
++diff --git a/deps/v8/src/trap-handler/handler-outside-simulator.cc b/deps/v8/src/trap-handler/handler-outside-simulator.cc
++index 179eab0659..5e58719e7f 100644
++--- a/deps/v8/src/trap-handler/handler-outside-simulator.cc
+++++ b/deps/v8/src/trap-handler/handler-outside-simulator.cc
++@@ -4,6 +4,9 @@
++ 
++ #include "include/v8config.h"
++ #include "src/trap-handler/trap-handler-simulator.h"
+++#include "src/trap-handler/trap-handler.h"
+++
+++#if V8_TRAP_HANDLER_SUPPORTED
++ 
++ #if V8_OS_DARWIN
++ #define SYMBOL(name) "_" #name
++@@ -35,3 +38,5 @@ asm(
++     SYMBOL(v8_probe_memory_continuation) ":         \n"
++     // If the trap handler continues here, it wrote the landing pad in %rax.
++     "  ret                                          \n");
+++
+++#endif
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 213f42718188..82117b1a6467 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -16,5 +16,6 @@ buildNodejs {
+     ./bypass-darwin-xcrun-node16.patch
+     ./revert-arm64-pointer-auth.patch
+     ./node-npm-build-npm-package-logic.patch
++    ./trap-handler-backport.patch
+   ];
+ }
