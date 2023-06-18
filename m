@@ -1,13 +1,13 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Piturnah" <Piturnah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
-Date: Sun, 18 Jun 2023 10:16:03 +0000
-Message-ID: <225549.rc1233245682@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 17:16:22 +0000
+Message-ID: <225549.rc1233343798@nixpkgs.nixlore.dev>
 In-Reply-To: <225549.rc1233237568@nixpkgs.nixlore.dev>
 References: <225549@nixpkgs.nixlore.dev> <225549.rc1233237568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225549#discussion_r1233245682
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225549#discussion_r1233343798
+X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ pkg-config ];
 > +  buildInputs = [ openssl libgit2_1_5 ];
 
-How I understand it  relies on FFI, so we have to go this route.
+I believe git is needed in nativeBuildInputs as it is shelled out to in the [build script](https://github.com/Piturnah/gex/blob/70d59626ae41e6cebb3eeb8b949d2e8ac8823f77/build.rs#LL8C21-L8C21)
 
-https://discourse.nixos.org/t/failed-to-compile-openssl-sys-with-rust-on-macos/20785/2
-
-https://johns.codes/blog/rust-enviorment-and-docker-build-with-nix-flakes
+**Edit**: Shouldn't be necessary as it's only for dev versions. My bad.
