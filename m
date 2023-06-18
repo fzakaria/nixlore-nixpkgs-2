@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] udisks: backport patch for crash on exit
-Date: Sat, 17 Jun 2023 18:03:31 +0000
-Message-ID: <226186.closed.1687025011@nixpkgs.nixlore.dev>
-In-Reply-To: <226186@nixpkgs.nixlore.dev>
-References: <226186@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: duckdb
+Date: Sun, 18 Jun 2023 13:56:08 +0000
+Message-ID: <226132.c1596156452@nixpkgs.nixlore.dev>
+In-Reply-To: <226132@nixpkgs.nixlore.dev>
+References: <226132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226186
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226132#issuecomment-1596156452
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As noted above, this is fixed, and duckdb has been building successfully on nixpkgs trunk for a while (https://hydra.nixos.org/build/224545846). Feel free to reopen if you think this is a mistake.
