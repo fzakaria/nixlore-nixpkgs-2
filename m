@@ -1,22 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
-Date: Sun, 18 Jun 2023 20:04:31 +0000
-Message-ID: <238303.rc1233369774@nixpkgs.nixlore.dev>
-In-Reply-To: <238303.rc1233362685@nixpkgs.nixlore.dev>
-References: <238303@nixpkgs.nixlore.dev> <238303.rc1233362685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] texlive: add licensing information
+Date: Sun, 18 Jun 2023 20:05:04 +0000
+Message-ID: <238456.rc1233369856@nixpkgs.nixlore.dev>
+In-Reply-To: <238456.patch.fa7428470abd@nixpkgs.nixlore.dev>
+References: <238456@nixpkgs.nixlore.dev> <238456.patch.fa7428470abd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#discussion_r1233369774
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238456#discussion_r1233369856
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -51,6 +81,5 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
->      license = licenses.lgpl3Plus;
->      maintainers = with maintainers; [ benediktbroich ranfdev ];
-> -    platforms = platforms.unix;
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -17,6 +17,14 @@ let
+>    pkgList = rec {
+>      combined = combinePkgs (lib.attrValues pkgSet);
+>      all = lib.filter pkgFilter combined;
+> +    licenses = lib.foldl (acc: pkg:
 
-Omitting it does not mean `platforms.all`, though. And that is really impossible to test anyway.
+Maybe `mergeLicenses`, or `concatLicenses`? I find the double fold hard to read, but as long as the performance is reasonable, it seems ok.
