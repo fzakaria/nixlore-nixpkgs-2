@@ -1,15 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syncplay: fix client tls support
-Date: Sun, 18 Jun 2023 09:53:06 +0000
-Message-ID: <238076.merged.1687081986@nixpkgs.nixlore.dev>
-In-Reply-To: <238076@nixpkgs.nixlore.dev>
-References: <238076@nixpkgs.nixlore.dev>
+Subject: Package request: TickTick
+Date: Sun, 18 Jun 2023 09:56:07 +0000
+Message-ID: <238389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238076
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238389
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b8dd2fec05a69eacd8e1cac68bca4b126a6232.
+**TickTick** is one of the very first to-do list apps to creatively integrate features such as Calendar, Pomodoro Timer, Habit, into one functional app. 
+
+**Metadata**
+
+* homepage URL: https://www.ticktick.com/
+* source URL: https://www.ticktick.com/about/download
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238389
