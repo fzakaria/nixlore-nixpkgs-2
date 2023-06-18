@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: fix cross
-Date: Sun, 18 Jun 2023 19:40:20 +0000
-Message-ID: <237241.rc1233367065@nixpkgs.nixlore.dev>
-In-Reply-To: <237241.rc1233363969@nixpkgs.nixlore.dev>
-References: <237241@nixpkgs.nixlore.dev> <237241.rc1233363969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix gi-graphene
+Date: Sun, 18 Jun 2023 22:47:12 +0000
+Message-ID: <237195.c1596294230@nixpkgs.nixlore.dev>
+In-Reply-To: <237195@nixpkgs.nixlore.dev>
+References: <237195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237241#discussion_r1233367065
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237195#issuecomment-1596294230
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
-> @@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
->    mesonAutoFeatures = "auto";
->    mesonFlags = [
->      (lib.mesonBool "static-build" stdenv.hostPlatform.isStatic)
-> -    (lib.mesonBool "tests" finalAttrs.doCheck)
-> +    (lib.mesonBool "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform && finalAttrs.doCheck))
-
-Oh amazing! Thanks for the tip.
+It might be more appropriate to do something like https://github.com/MaxHearnden/nixpkgs/blob/4e7c4abe33e50b2c529cc54b19876192d78f3620/pkgs/development/haskell-modules/configuration-common.nix#L2624 to add the dependency for gi-graphene
