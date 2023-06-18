@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-rust-{crate,package}: cleanups
-Date: Sun, 18 Jun 2023 09:31:20 +0000
-Message-ID: <237848.c1596060331@nixpkgs.nixlore.dev>
-In-Reply-To: <237848@nixpkgs.nixlore.dev>
-References: <237848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meeko: init at 0.4.0
+Date: Sun, 18 Jun 2023 10:03:14 +0000
+Message-ID: <238034.merged.1687082594@nixpkgs.nixlore.dev>
+In-Reply-To: <238034@nixpkgs.nixlore.dev>
+References: <238034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237848#issuecomment-1596060331
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238034
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR breaks crate2nix and presumably others, please review the revert https://github.com/NixOS/nixpkgs/pull/238385
+Merged into master as 16c9ac6d416ae95ef40eca886e9bf02adb0e9153.
