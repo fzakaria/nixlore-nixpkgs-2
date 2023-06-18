@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.summarytools: init at 0.2.3
-Date: Sun, 18 Jun 2023 08:42:30 +0000
-Message-ID: <237773.merged.1687077750@nixpkgs.nixlore.dev>
-In-Reply-To: <237773@nixpkgs.nixlore.dev>
-References: <237773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
+Date: Sun, 18 Jun 2023 09:08:19 +0000
+Message-ID: <237862.c1596048326@nixpkgs.nixlore.dev>
+In-Reply-To: <237862@nixpkgs.nixlore.dev>
+References: <237862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237773
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237862#issuecomment-1596048326
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb530d0972d57af9d583d4723f644188fcc066c.
+Duplicates https://github.com/NixOS/nixpkgs/pull/225549
