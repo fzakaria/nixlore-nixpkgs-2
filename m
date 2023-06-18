@@ -1,19 +1,17 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syncplay: fix client tls support
-Date: Sun, 18 Jun 2023 03:22:43 +0000
-Message-ID: <238076.rc1233182005@nixpkgs.nixlore.dev>
-In-Reply-To: <238076.rc1233168531@nixpkgs.nixlore.dev>
-References: <238076@nixpkgs.nixlore.dev> <238076.rc1233168531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapp: 0.57.0 -> 0.57.1
+Date: Sun, 18 Jun 2023 03:23:37 +0000
+Message-ID: <238350.r1484956789@nixpkgs.nixlore.dev>
+In-Reply-To: <238350@nixpkgs.nixlore.dev>
+References: <238350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238076#discussion_r1233182005
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238350#pullrequestreview-1484956789
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/syncplay/trusted_certificates.patch b/pkgs/applications/networking/syncplay/trusted_certificates.patch
-> @@ -0,0 +1,12 @@
-> +diff --git a/syncplay/client.py b/syncplay/client.py
+Approved.
 
-possibly? but if I were upstream, I probably wouldn't accept it; it's only needed because of a patch we have to certifi in nixpkgs (see https://github.com/NixOS/nixpkgs/pull/238091)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
