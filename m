@@ -1,22 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] texlive: add licensing information
-Date: Sun, 18 Jun 2023 20:05:04 +0000
-Message-ID: <238456.rc1233369856@nixpkgs.nixlore.dev>
-In-Reply-To: <238456.patch.fa7428470abd@nixpkgs.nixlore.dev>
-References: <238456@nixpkgs.nixlore.dev> <238456.patch.fa7428470abd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.drf-nested-routers: 0.93.3 -> 0.93.4
+Date: Sun, 18 Jun 2023 20:07:03 +0000
+Message-ID: <238077.c1596252794@nixpkgs.nixlore.dev>
+In-Reply-To: <238077@nixpkgs.nixlore.dev>
+References: <238077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238456#discussion_r1233369856
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238077#issuecomment-1596252794
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -17,6 +17,14 @@ let
->    pkgList = rec {
->      combined = combinePkgs (lib.attrValues pkgSet);
->      all = lib.filter pkgFilter combined;
-> +    licenses = lib.foldl (acc: pkg:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe `mergeLicenses`, or `concatLicenses`? I find the double fold hard to read, but as long as the performance is reasonable, it seems ok.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2341
