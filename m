@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtc: fix cross
-Date: Sun, 18 Jun 2023 19:28:51 +0000
-Message-ID: <237241.rc1233363969@nixpkgs.nixlore.dev>
-In-Reply-To: <237241.patch.b949778bed83@nixpkgs.nixlore.dev>
-References: <237241@nixpkgs.nixlore.dev> <237241.patch.b949778bed83@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 19:40:20 +0000
+Message-ID: <237241.rc1233367065@nixpkgs.nixlore.dev>
+In-Reply-To: <237241.rc1233363969@nixpkgs.nixlore.dev>
+References: <237241@nixpkgs.nixlore.dev> <237241.rc1233363969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237241#discussion_r1233363969
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237241#discussion_r1233367065
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    (lib.mesonBool "tests" finalAttrs.doCheck)
 > +    (lib.mesonBool "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform && finalAttrs.doCheck))
 
-```suggestion
-    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-```
-
-includes the result of canExecute in make-derivation
+Oh amazing! Thanks for the tip.
