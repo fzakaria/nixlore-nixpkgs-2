@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
-Date: Sun, 18 Jun 2023 13:23:36 +0000
-Message-ID: <232210.rc1233288616@nixpkgs.nixlore.dev>
-In-Reply-To: <232210.patch.4d67d1615be6@nixpkgs.nixlore.dev>
-References: <232210@nixpkgs.nixlore.dev> <232210.patch.4d67d1615be6@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 13:40:26 +0000
+Message-ID: <232210.rc1233298797@nixpkgs.nixlore.dev>
+In-Reply-To: <232210.rc1233288616@nixpkgs.nixlore.dev>
+References: <232210@nixpkgs.nixlore.dev> <232210.rc1233288616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#discussion_r1233288616
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#discussion_r1233298797
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = with pythonPackages; [
 
-No `pythonPackages` usage within `python-modules`, please. Please list all dependencies as function arguments.
-
-```suggestion
-  propagatedBuildInputs = [
-```
+Thanks, fixed it.
