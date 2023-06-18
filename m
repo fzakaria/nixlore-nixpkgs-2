@@ -1,37 +1,26 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: System asks for password for the encrypted SWAP partition that is not configured to mount
-Date: Sun, 18 Jun 2023 18:30:41 +0000
-Message-ID: <235984.c1596231904@nixpkgs.nixlore.dev>
-In-Reply-To: <235984@nixpkgs.nixlore.dev>
-References: <235984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
+Date: Sun, 18 Jun 2023 23:32:53 +0000
+Message-ID: <235990.rc1233406368@nixpkgs.nixlore.dev>
+In-Reply-To: <235990.rc1232991498@nixpkgs.nixlore.dev>
+References: <235990@nixpkgs.nixlore.dev> <235990.rc1232991498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235984#issuecomment-1596231904
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990#discussion_r1233406368
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve also tried to use this overlay for nixpkgs:
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -259,6 +259,11 @@ let
+>        overlays = [ (self': super': {
+>          pkgsStatic = super';
+>        })] ++ overlays;
+> +    } // {
+> +      crossSystem = {
+> +        isStatic = true;
+> +        parsed = stdenv.hostPlatform.parsed;
+> +      };
 
-``` nix
-(self: super: {
-  systemd = super.systemd.override {
-    withCryptsetup = false;
-    withHomed = false; # If this is not turned off it makes “withCryptsetup” required
-  };
-})
-```
-
-It feels like it causes the whole system to rebuild from scratch. After couple of hours of compiling it failed with:
-
-```
-error: builder for '/nix/store/7agkpgybs6swx0nxf415d2spl8fz4p9c-umockdev-0.17.17.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/6fxhqis0rr3apgpmqm5pma65i7shwkni-fwupd-1.8.15.drv' failed to build
-error (ignored): error: cannot unlink '/tmp/nix-build-openjdk-19.0.2+7.drv-0/source/build/linux-x86_64-server-release/buildtools': Directory not empty
-error: 1 dependencies of derivation '/nix/store/d745r96jvpql7zv20xqc7i2yk3d2xzzm-upower-1.90.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/d154h2hdxvhwwv5i5avzxm0d3m6kzdgd-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/kdmipymfkvjv5bf875hg1j00fdlhgc8j-system-path.drv' failed to build
-```
-
-So no success here.
+Done, you're right much better now, thank you!
