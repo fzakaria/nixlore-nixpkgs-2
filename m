@@ -1,27 +1,22 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] texlive: add licensing information
-Date: Sun, 18 Jun 2023 19:40:00 +0000
-Message-ID: <238456.rc1233367031@nixpkgs.nixlore.dev>
-In-Reply-To: <238456.patch.8a22ed472e93@nixpkgs.nixlore.dev>
-References: <238456@nixpkgs.nixlore.dev> <238456.patch.8a22ed472e93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Sun, 18 Jun 2023 19:40:47 +0000
+Message-ID: <238459.rc1233367137@nixpkgs.nixlore.dev>
+In-Reply-To: <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev> <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238456#discussion_r1233367031
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233367137
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-> @@ -36,6 +36,35 @@ $a}
-> [...]
-> +        s/"apache2"/"asl20"/g
-> +        s/"artistic"/"artistic1"/g
-> +        s/"bsd"/"bsd3"/g          # license text does not match exactly, but is pretty close
-> +        s/"bsd4"/"bsdOriginal"/g
-> +        s/"collection"//g         # used for the empty collection metapackages
-> +        s/"fdl"/"fdl13Only"/g
-> +        s/"gfl"/"lppl13c"/g       # https://www.ctan.org/license/gfl
-> +        s/"gfsl"/"lppl13a"/g      # https://www.ctan.org/license/gfsl
+> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+> @@ -177,7 +177,6 @@ in {
+>        "fs.inotify.max_queued_events" = 1048576;
+>        "fs.inotify.max_user_instances" = 1048576;
+>        "fs.inotify.max_user_watches" = 1048576;
+> -      "vm.max_map_count" = 262144;
 
-You should probably create two new licenses, since they both have additional clauses.
+turn this into an assert to test for ≥ 262144
