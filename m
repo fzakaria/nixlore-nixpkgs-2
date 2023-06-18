@@ -1,15 +1,19 @@
-From: "devpikachu" <devpikachu@users.noreply.github.com>
+From: "SebRut" <SebRut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
-Date: Sun, 18 Jun 2023 13:50:26 +0000
-Message-ID: <238421.c1596153795@nixpkgs.nixlore.dev>
-In-Reply-To: <238421@nixpkgs.nixlore.dev>
-References: <238421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pot: 1.1.0 -> 1.6.1
+Date: Sun, 18 Jun 2023 13:51:01 +0000
+Message-ID: <238064.c1596153942@nixpkgs.nixlore.dev>
+In-Reply-To: <238064@nixpkgs.nixlore.dev>
+References: <238064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#issuecomment-1596153795
-X-GitHub-Login: devpikachu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238064#issuecomment-1596153942
+X-GitHub-Login: SebRut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a note, perhaps this is a candidate for backporting to 23.05, given that the current cloudflare-warp package fails to install?
+Result of `nixpkgs-review pr 238064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pot
