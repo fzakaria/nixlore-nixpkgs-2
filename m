@@ -1,15 +1,27 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-langservers-extracted: repackage with buildNpmPackage
-Date: Sun, 18 Jun 2023 19:19:53 +0000
-Message-ID: <234888.c1596241649@nixpkgs.nixlore.dev>
-In-Reply-To: <234888@nixpkgs.nixlore.dev>
-References: <234888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
+Date: Sun, 18 Jun 2023 19:20:49 +0000
+Message-ID: <234615.rc1233363057@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1233332454@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1233332454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234888#issuecomment-1596241649
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233363057
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, we already have all but the markdown server [packaged](https://search.nixos.org/packages?channel=23.05&from=0&size=50&buckets=%7B%22package_attr_set%22%3A%5B%22nodePackages_latest%22%5D%2C%22package_license_set%22%3A%5B%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=relevance&type=packages&query=vscode+langserver). This all serves to highlight something of which I was already aware: this package was silly from the start :sweat_smile:.
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -1,55 +1,58 @@
+> [...]
+> -    environment.etc.dconf = mkIf (cfg.profiles != {} || cfg.packages != []) {
+> -      source = cfgDir;
+> +    environment.etc.dconf = lib.mkIf (cfg.packages != [ ]) {
+> +      source = pkgs.symlinkJoin {
+> +        name = "dconf-system-config";
+> +        paths = map (x: "${x}/etc/dconf") cfg.packages;
+> +        nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
+> +        postBuild = "dconf update $out/db";
+
+It's $out/db since it's the source of etc.dconf.
