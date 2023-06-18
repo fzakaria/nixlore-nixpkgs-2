@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Sun, 18 Jun 2023 21:37:23 +0000
-Message-ID: <238331.rc1233385604@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.rc1233231015@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.rc1233231015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: fix default plugin search paths
+Date: Sun, 18 Jun 2023 21:38:39 +0000
+Message-ID: <238268.rc1233385791@nixpkgs.nixlore.dev>
+In-Reply-To: <238268.rc1233276883@nixpkgs.nixlore.dev>
+References: <238268@nixpkgs.nixlore.dev> <238268.rc1233276883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1233385604
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238268#discussion_r1233385791
+X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -65,11 +110,10 @@ rec {
+> diff --git a/pkgs/applications/audio/ardour/default-plugin-search-paths.patch b/pkgs/applications/audio/ardour/default-plugin-search-paths.patch
+> @@ -0,0 +1,55 @@
 > [...]
-> -        final.isAndroid == platform.isAndroid &&
-> -        parse.isCompatible final.parsed.cpu platform.parsed.cpu
-> -        && final.parsed.kernel == platform.parsed.kernel;
-> -      isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-> +      isCompatible      = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-> +      canExecute        = _: throw "2022-06-17: `platform.canExecute` has been removed in favor of `lib.systems.canExecute platform`";
-> +      emulatorAvailable = _: throw "2022-06-17: `platform.emulatorAvailable` has been removed in favor of `lib.systems.emulatorAvailable platform`";
-> +      emulator          = _: throw "2022-06-17: `platform.emulator` has been removed in favor of `lib.systems.emulator platform`";
+> ++++ b/libs/ardour/plugin_manager.cc
+> +@@ -305,7 +305,8 @@ PluginManager::PluginManager ()
+> + 	if (lxvst_path.length() == 0) {
+> + 		lxvst_path = "/usr/local/lib64/lxvst:/usr/local/lib/lxvst:/usr/lib64/lxvst:/usr/lib/lxvst:"
+> + 			"/usr/local/lib64/linux_vst:/usr/local/lib/linux_vst:/usr/lib64/linux_vst:/usr/lib/linux_vst:"
+> +-			"/usr/lib/vst:/usr/local/lib/vst";
+> ++			"/usr/lib/vst:/usr/local/lib/vst:"
+> ++			"$HOME/.lxvst:$HOME/.nix-profile/lib/lxvst:/run/current-system/sw/lib/lxvst:/etc/profiles/per-user/$USER/lib/lxvst";
 
-ed5a899d3e9f
+Do you mean replace `$HOME/.nix-profile/lib/lxvst` with `$NIX_PROFILES/lib/lxvst`
