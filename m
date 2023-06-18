@@ -1,40 +1,80 @@
-From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
+From: "lyonsyonii" <liam@garriga.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] miru: init at 3.11.6
-Date: Sun, 18 Jun 2023 14:27:13 +0000
-Message-ID: <238429@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] miru: init at 3.11.6
+Date: Sun, 18 Jun 2023 14:27:14 +0000
+Message-ID: <238429.patch.9082d9220469@nixpkgs.nixlore.dev>
+In-Reply-To: <238429@nixpkgs.nixlore.dev>
+References: <238429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429/commits/9082d92204698a97a0a330d8489aa1a18a0ddb8b
 X-GitHub-Login: LyonSyonII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- miru: init at 3.11.6
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238429
-base-commit: c1bca7fe84c646cfd4ebf3482c0e6317a0b13f22
+ pkgs/applications/video/miru/default.nix | 41 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/video/miru/default.nix
+
+diff --git a/pkgs/applications/video/miru/default.nix b/pkgs/applications/video/miru/default.nix
+new file mode 100644
+index 000000000000..c89e635dae56
+--- /dev/null
++++ b/pkgs/applications/video/miru/default.nix
+@@ -0,0 +1,41 @@
++{ appimageTools, lib, fetchurl }:
++let
++  pname = "miru";
++  version = "3.11.6";
++  sha256 = "0abc03c5a8cf9557309d054d2281b4267951f5d929c8ee11d4f015ed335ef2f2";
++  description = "Bittorrent streaming software for cats. Stream anime torrents, real-time with no waiting for downloads (If xdg-open isn't working on login, try using ungoogled-chromium)";
++  homepage = "https://github.com/ThaUnknown/miru/";
++  license = lib.licenses.gpl3Only;
++  filename = "linux-Miru-${version}.AppImage";
++in
++appimageTools.wrapType2 rec {
++  name = pname;
++  inherit pname;
++  inherit version;
++
++  src = fetchurl {
++    url = "${homepage}/releases/download/v${version}/${filename}";
++    inherit sha256;
++  };
++
++  extraInstallCommands =
++    let
++      contents = appimageTools.extractType2 { name = filename; inherit src; };
++    in
++    ''
++      mkdir -p "$out/share/applications"
++      mkdir -p "$out/share/lib/miru"
++      cp -r ${contents}/{locales,resources} "$out/share/lib/miru"
++      cp -r ${contents}/usr/* "$out"
++      cp "${contents}/${pname}.desktop" "$out/share/applications/"
++      substituteInPlace $out/share/applications/${pname}.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
++    '';
++
++  meta = with lib; {
++    inherit description;
++    inherit homepage;
++    inherit license;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ lyonsyonii ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index debd2a6ae5e6..f20138c7fd76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10233,6 +10233,8 @@ with pkgs;
+ 
+   mirakurun = callPackage ../applications/video/mirakurun { };
+ 
++  miru = callPackage ../applications/video/miru { };
++
+   miredo = callPackage ../tools/networking/miredo { };
+ 
+   mirrorbits = callPackage ../servers/mirrorbits { };
