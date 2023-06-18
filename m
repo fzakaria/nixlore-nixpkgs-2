@@ -1,44 +1,22 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suricata: 6.0.12 -> 6.0.13
-Date: Sun, 18 Jun 2023 19:48:38 +0000
-Message-ID: <238468.patch.144ded54abc9@nixpkgs.nixlore.dev>
-In-Reply-To: <238468@nixpkgs.nixlore.dev>
-References: <238468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Sun, 18 Jun 2023 19:49:32 +0000
+Message-ID: <238459.rc1233368068@nixpkgs.nixlore.dev>
+In-Reply-To: <238459.rc1233366892@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev> <238459.rc1233366892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238468/commits/144ded54abc95d9e8824ea3706d7440ab11a7e61
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233368068
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ids/suricata/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+> @@ -97,7 +97,6 @@ in
+>    };
+>  
+>    config = mkIf (cfg.provider != "libc") {
+> -    boot.kernel.sysctl."vm.max_map_count" = mkIf (cfg.provider == "graphene-hardened") (mkDefault 1048576);
 
-diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-index b19d2033f144..b5427384e928 100644
---- a/pkgs/applications/networking/ids/suricata/default.nix
-+++ b/pkgs/applications/networking/ids/suricata/default.nix
-@@ -34,11 +34,11 @@
- in
- stdenv.mkDerivation rec {
-   pname = "suricata";
--  version = "6.0.12";
-+  version = "6.0.13";
- 
-   src = fetchurl {
-     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
--    sha256 = "sha256-BLIxYJNbAxl7CFwszJ2Ah1oz8RVYMFTRRgqw+2bYNLM=";
-+    hash = "sha256-4J8vgA0ODNL5fyHFBZUMzD27nOXP6AjflWe22EmjEFU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -127,6 +127,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "stackprotector" ];
- 
-   installFlags = [
-+    "e_datadir=\${TMPDIR}"
-     "e_localstatedir=\${TMPDIR}"
-     "e_logdir=\${TMPDIR}"
-     "e_logcertsdir=\${TMPDIR}"
+If after this PR `vm.max_map_count` is already set to 1048576 by default, there is no point to a "in certain conditions, set `vm.max_map_count` 1048576".
