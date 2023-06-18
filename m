@@ -1,25 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fakeroute: 0.2 -> 0.3
-Date: Sun, 18 Jun 2023 01:40:53 +0000
-Message-ID: <238347.rc1233171740@nixpkgs.nixlore.dev>
-In-Reply-To: <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
-References: <238347@nixpkgs.nixlore.dev> <238347.patch.1761cbc88b50@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_simplotask:_1.7.0_=E2=86=92_1.8.1?=
+Date: Sun, 18 Jun 2023 01:41:00 +0000
+Message-ID: <238313.r1484946514@nixpkgs.nixlore.dev>
+In-Reply-To: <238313@nixpkgs.nixlore.dev>
+References: <238313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347#discussion_r1233171740
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238313#pullrequestreview-1484946514
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fakeroute.nix b/nixos/tests/fakeroute.nix
-> @@ -0,0 +1,24 @@
-> +import ./make-test-python.nix ({ pkgs, ...} : {
-> +  name = "fakeroute";
-> +  meta = with pkgs.lib.maintainers; {
-> +    maintainers = [ rnhmjoj ];
-> +  };
+Approved.
 
-```suggestion
-  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
