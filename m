@@ -1,25 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: init at 4.0.0
-Date: Mon, 05 Jun 2023 20:07:22 +0000
-Message-ID: <194187.r1463315281@nixpkgs.nixlore.dev>
-In-Reply-To: <194187@nixpkgs.nixlore.dev>
-References: <194187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libnut: init at unstable-2020-11-06
+Date: Sun, 18 Jun 2023 23:48:54 +0000
+Message-ID: <194104.rc1233408802@nixpkgs.nixlore.dev>
+In-Reply-To: <194104.patch.e01226be9ebb@nixpkgs.nixlore.dev>
+References: <194104@nixpkgs.nixlore.dev> <194104.patch.e01226be9ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194187#pullrequestreview-1463315281
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104#discussion_r1233408802
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/libnut/default.nix b/pkgs/development/libraries/libnut/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, lib, fetchgit }:
 
-What's the status of this PR?
+Usually people put a space here, or even better:
 
-The initial comments are not yet addressed. Do you plan to dedicate a little bit of your time to update it ?
-
-Also, make sure to update to the latest version of `src-cli`.
-
-If you don't plan to do it, please close the PR.
-
-Thanks in advance.
+```suggestion
+{ stdenv
+, lib
+, fetchgit
+}:
+```
