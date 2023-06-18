@@ -1,45 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/88] libheif: add patch for CVE-2023-29659
-Date: Sun, 18 Jun 2023 16:11:20 +0000
-Message-ID: <238445.patch.0a1e1f737075@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/88] lz4: fix cross compilation to linux
+Date: Sun, 18 Jun 2023 16:11:21 +0000
+Message-ID: <238445.patch.682b406a545c@nixpkgs.nixlore.dev>
 In-Reply-To: <238445@nixpkgs.nixlore.dev>
 References: <238445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445/commits/0a1e1f73707557be215c73afb2581bb01b92c75a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445/commits/682b406a545caca1ffa1839b063064bf23b6c02b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit f3cca25ce54b1ad460c3037cc4c0f8d18aecf0a9)
 ---
- pkgs/development/libraries/libheif/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/compression/lz4/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index 45c04b857f76..e86309d23485 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , autoreconfHook
- , pkg-config
- , dav1d
-@@ -32,6 +33,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-MvCiVAHM9C/rxeh6f9Bd13GECc2ladEP7Av7y3eWDcY=";
-   };
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 584b000a3e29..f745f4f091ab 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+   ]
+     # TODO make full dictionary
+     ++ lib.optional stdenv.hostPlatform.isMinGW "TARGET_OS=MINGW"
++    ++ lib.optional stdenv.hostPlatform.isLinux "TARGET_OS=Linux"
+     ;
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-29659.patch";
-+      url = "https://github.com/strukturag/libheif/commit/e05e15b57a38ec411cb9acb38512a1c36ff62991.patch";
-+      sha256 = "sha256-CobaQnSiNboQAlBTpsNS3TYIqnjTQLShZYCd3ZcGDo0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ dav1d rav1e libde265 x265 libpng libjpeg libaom ];
- 
+   doCheck = false; # tests take a very long time
