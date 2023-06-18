@@ -1,52 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrs: set CC, fix cross compilation
-Date: Sun, 18 Jun 2023 10:40:32 +0000
-Message-ID: <238394.patch.44acd64171d4@nixpkgs.nixlore.dev>
-In-Reply-To: <238394@nixpkgs.nixlore.dev>
-References: <238394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] duckdb: 0.8.0 -> 0.8.1
+Date: Sun, 18 Jun 2023 10:40:48 +0000
+Message-ID: <238395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238394/commits/44acd64171d440c3d91709a194bf35d6461e16c4
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238395
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/lrs/default.nix        | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/science/math/lrs/default.nix b/pkgs/development/libraries/science/math/lrs/default.nix
-index ae5beb0f09e6..6fa8567355a9 100644
---- a/pkgs/development/libraries/science/math/lrs/default.nix
-+++ b/pkgs/development/libraries/science/math/lrs/default.nix
-@@ -1,6 +1,6 @@
--{lib, stdenv, fetchurl, gmp}:
-+{ lib, stdenv, fetchurl, gmp }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "lrs";
-   version = "7.2";
- 
-@@ -11,14 +11,15 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ gmp ];
- 
--  preBuild = ''
--    export makeFlags="$makeFlags prefix=$out";
--  '';
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "CC:=$(CC)"
-+  ];
- 
-   meta = {
-     description = "Implementation of the reverse search algorithm for vertex enumeration/convex hull problems";
--    license = lib.licenses.gpl2 ;
--    maintainers = [lib.maintainers.raskin];
-+    license = lib.licenses.gpl2;
-+    maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.linux;
-     homepage = "http://cgm.cs.mcgill.ca/~avis/C/lrs.html";
-   };
+Bump duckdb: 0.8.0 -> 0.8.1
+Bump python3Packages.sqlglot: 15.0.0 -> 16.3.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238395
+base-commit: 63e4a839280e095ef11aa605233c533cbe73e685
