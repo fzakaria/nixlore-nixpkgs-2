@@ -1,34 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.torchtext: init at 0.11.2
-Date: Sun, 18 Jun 2023 13:33:11 +0000
-Message-ID: <160207.rc1233294751@nixpkgs.nixlore.dev>
-In-Reply-To: <160207.patch.c96132b4a0df@nixpkgs.nixlore.dev>
-References: <160207@nixpkgs.nixlore.dev> <160207.patch.c96132b4a0df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.torchdata: init at 0.3.0a1-e86cedc
+Date: Sun, 18 Jun 2023 13:34:36 +0000
+Message-ID: <160213.rc1233295485@nixpkgs.nixlore.dev>
+In-Reply-To: <160213.patch.0d35c273cb14@nixpkgs.nixlore.dev>
+References: <160213@nixpkgs.nixlore.dev> <160213.patch.0d35c273cb14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160207#discussion_r1233294751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160213#discussion_r1233295485
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchtext/default.nix b/pkgs/development/python-modules/torchtext/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/development/python-modules/torchdata/default.nix b/pkgs/development/python-modules/torchdata/default.nix
+> @@ -0,0 +1,70 @@
 > [...]
-> +# Build inputs
-> +, pybind11
 > +
-> +# Propogated build inputs
-> +, pytorch
-> +, requests
-> +, tqdm
+> +  pythonImportsCheck = [ "torchdata" ];
 > +
+> +  meta = with lib; {
+> +    description = "A PyTorch repo for data loading and utilities to be shared by the PyTorch domain libraries.";
+> +    homepage = "github.com/pytorch/data";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [  ];
 
-```suggestion
-, cmake
-, which
-, pybind11
-, pytorch
-, requests
-, tqdm
-```
+This must be set
