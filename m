@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-efi: 3.0.15 -> 3.0.18
-Date: Sun, 18 Jun 2023 23:46:47 +0000
-Message-ID: <238494.patch.e0b63e94e2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <238494@nixpkgs.nixlore.dev>
-References: <238494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-kde: fix install script
+Date: Sun, 18 Jun 2023 23:54:06 +0000
+Message-ID: <238473.c1596310870@nixpkgs.nixlore.dev>
+In-Reply-To: <238473@nixpkgs.nixlore.dev>
+References: <238473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238494/commits/e0b63e94e2fc05d2d96852c079f883685afe2c7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238473#issuecomment-1596310870
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnu-efi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index e9746271ea27..e5c5044a02ba 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-efi";
--  version = "3.0.15";
-+  version = "3.0.18";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-kxole5xcG6Zf9Rnxg3PEOKJoJfLbeGaxY+ltGxaPIOo=";
-+    sha256 = "sha256-fyEslu5mVH7u+1MSZ7ZB5Uc9fYUp8L2Mze/TPPdBP1w=";
-   };
- 
-   buildInputs = [ pciutils ];
+Fixes #237360
