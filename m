@@ -1,43 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glooctl: 1.14.7 -> 1.14.8
-Date: Sun, 18 Jun 2023 22:52:04 +0000
-Message-ID: <238486.patch.d97c592db5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <238486@nixpkgs.nixlore.dev>
-References: <238486@nixpkgs.nixlore.dev>
+Subject: services.lidarr utilises magic number
+Date: Sun, 18 Jun 2023 23:11:02 +0000
+Message-ID: <238487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238486/commits/d97c592db5f4cfe2add1eca40a73a539daade195
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238487
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/glooctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+The `services.lidarr` option currently utilises a [magic number](https://github.com/NixOS/nixpkgs/blob/04af42f3b31dba0ef742d254456dc4c14eedac86/nixos/modules/services/misc/lidarr.nix#L72) - this could be added as an option to the service
 
-diff --git a/pkgs/applications/networking/cluster/glooctl/default.nix b/pkgs/applications/networking/cluster/glooctl/default.nix
-index 37fa51d251c6..04bc5ee75e2f 100644
---- a/pkgs/applications/networking/cluster/glooctl/default.nix
-+++ b/pkgs/applications/networking/cluster/glooctl/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "glooctl";
--  version = "1.14.7";
-+  version = "1.14.8";
- 
-   src = fetchFromGitHub {
-     owner = "solo-io";
-     repo = "gloo";
-     rev = "v${version}";
--    hash = "sha256-nd7/B3GQzcnOn8rWQi8ZzxYa0CBFfacBFtctgpJYKLs=";
-+    hash = "sha256-OnoOZw85RffGiAPiAM8WLg2TjW1REgirvfAjFYt8/yY=";
-   };
- 
-   subPackages = [ "projects/gloo/cli/cmd" ];
--  vendorHash = "sha256-hzfnxtOzSJ1K5UYFPbPJCwrw819KsXK5vTfOS2wdpxg=";
-+  vendorHash = "sha256-2DKRF68dNkFgSeGqI68j2knnGVfVxo0UvGD7YvPwx4M=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+### Steps To Reproduce
+Read source code linked above
+
+### Expected behavior
+The service has a `port` option that can be utilised
+
+### Notify maintainers
+@etu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238487
