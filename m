@@ -1,22 +1,21 @@
-From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] miru: init at 3.11.6
-Date: Sun, 18 Jun 2023 22:16:46 +0000
-Message-ID: <238429.rc1233394815@nixpkgs.nixlore.dev>
-In-Reply-To: <238429.rc1233352986@nixpkgs.nixlore.dev>
-References: <238429@nixpkgs.nixlore.dev> <238429.rc1233352986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Sun, 18 Jun 2023 22:16:48 +0000
+Message-ID: <238331.c1596288541@nixpkgs.nixlore.dev>
+In-Reply-To: <238331@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1233394815
-X-GitHub-Login: LyonSyonII
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#issuecomment-1596288541
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9662,6 +9662,12 @@
->      githubId = 39707188;
->      name = "Lynn Dong";
->    };
-> +  lyonsyonii = {
+> Maybe it'd be better to hoist the placeholder functions outside of the top-level function in their own `let` to ensure they're in a consistent empty scope?
 
-Done
+I guess that'd make the import cache ensure that it'd work even if `lib/systems/default.nix` is imported multiple times, but that doesn't happen in normal circumstances anyways afaik.
+
+>  It depends on equality of the entire scope, including variables that aren't mentioned in the expressions being compared.
+
+Construction is more accurate, it's not like it compares anything except pointers…
