@@ -1,22 +1,23 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
-Date: Sun, 18 Jun 2023 19:40:47 +0000
-Message-ID: <238459.rc1233367137@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2023 19:41:14 +0000
+Message-ID: <238459.rc1233367198@nixpkgs.nixlore.dev>
 In-Reply-To: <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
 References: <238459@nixpkgs.nixlore.dev> <238459.patch.e1a6c85c2ba5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233367137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#discussion_r1233367198
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-> @@ -177,7 +177,6 @@ in {
->        "fs.inotify.max_queued_events" = 1048576;
->        "fs.inotify.max_user_instances" = 1048576;
->        "fs.inotify.max_user_watches" = 1048576;
-> -      "vm.max_map_count" = 262144;
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -355,9 +355,6 @@ buildStdenv.mkDerivation ({
+>      configureFlagsArray+=("--with-mozilla-api-keyfile=$TMPDIR/mls-api-key")
+>    '' + lib.optionalString (enableOfficialBranding && !stdenv.is32bit) ''
+>      export MOZILLA_OFFICIAL=1
+> -  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+> -    # linking firefox hits the vm.max_map_count kernel limit with the default musl allocator
 
-turn this into an assert to test for ≥ 262144
+have you tested firefox with musl now?
