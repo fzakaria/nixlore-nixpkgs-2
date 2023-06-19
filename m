@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.8.15 -> 1.9.2
-Date: Sat, 17 Jun 2023 20:55:59 +0000
-Message-ID: <233324.merged.1687035359@nixpkgs.nixlore.dev>
-In-Reply-To: <233324@nixpkgs.nixlore.dev>
-References: <233324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyload-ng: init at 0.5.0b3.dev72
+Date: Mon, 19 Jun 2023 16:25:30 +0000
+Message-ID: <233100.c1597460708@nixpkgs.nixlore.dev>
+In-Reply-To: <233100@nixpkgs.nixlore.dev>
+References: <233100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233324
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233100#issuecomment-1597460708
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 187729fe5d60eab3a15ec450a517664e4a40e603.
+should be ready now :)
