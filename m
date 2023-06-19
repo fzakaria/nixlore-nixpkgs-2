@@ -1,19 +1,19 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rdkit: 2023.03.1 -> 2023.03.2
-Date: Mon, 19 Jun 2023 20:15:27 +0000
-Message-ID: <238620.r1486878636@nixpkgs.nixlore.dev>
-In-Reply-To: <238620@nixpkgs.nixlore.dev>
-References: <238620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.3.0 -> 1.4.0
+Date: Mon, 19 Jun 2023 20:15:59 +0000
+Message-ID: <238641.r1486879062@nixpkgs.nixlore.dev>
+In-Reply-To: <238641@nixpkgs.nixlore.dev>
+References: <238641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238620#pullrequestreview-1486878636
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238641#pullrequestreview-1486879062
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed changelog :+1:
+LGTM
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
