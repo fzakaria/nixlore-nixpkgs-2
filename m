@@ -1,27 +1,28 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Mon, 19 Jun 2023 03:48:46 +0000
-Message-ID: <234615.rc1233491037@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1233339917@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1233339917@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 04:41:38 +0000
+Message-ID: <234615.rc1233512554@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1233339571@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1233339571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233491037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1233512554
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
-> @@ -151,13 +159,7 @@ stdenv.mkDerivation rec {
-> [...]
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -3,12 +3,94 @@
+>  let
+>    cfg = config.programs.dconf;
 >  
-> -  # HACK: We want to install configuration files to $out/etc
-> -  # but GDM should read them from /etc on a NixOS system.
-> -  # With autotools, it was possible to override Make variables
-> -  # at install time but Meson does not support this
-> -  # so we need to convince it to install all files to a temporary
-> -  # location using DESTDIR and then move it to proper one in postInstall.
-> -  DESTDIR = "${placeholder "out"}/dest";
+> +  # Compile keyfiles to dconf DB
+> +  compileDconfDb = dir: pkgs.runCommand "dconf-db"
+> +    {
+> +      nativeBuildInputs = [ (lib.getBin pkgs.dconf) ];
+> +    } "dconf compile $out ${dir}";
 
-I need to use `${finalAttrs.DESTDIR}`. Should I use `$DESTDIR` instead?
+The `dconf update` is used for packages with profiles and dconf keyfiles. The database is generated into the same directory in `/etc/dconf` as system-db.
+
+The `dconf compile` is used to generated a database ad add it to a profile as a file-db. Only the profile is added to `/etc/dconf`.
