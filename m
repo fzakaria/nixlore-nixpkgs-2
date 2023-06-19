@@ -1,51 +1,100 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "StepBroBD" <Hi@StepBroBD.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.metawear: init at 1.0.8
-Date: Mon, 19 Jun 2023 18:23:51 +0000
-Message-ID: <238630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.metawear: init at 1.0.8
+Date: Mon, 19 Jun 2023 18:23:52 +0000
+Message-ID: <238630.patch.532b6a241764@nixpkgs.nixlore.dev>
+In-Reply-To: <238630@nixpkgs.nixlore.dev>
+References: <238630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238630/commits/532b6a241764c7f6382c9e4cfc6b6ae397d53859
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-python3Packages.metawear: init at 1.0.8
-
-metawear
-- https://pypi.org/project/metawear/
-- https://github.com/mbientlab/metawear-sdk-python
-
-dependency [warble](https://github.com/NixOS/nixpkgs/pull/238628)
-- https://github.com/NixOS/nixpkgs/pull/238628
-```shell
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-2 packages built:
-python310Packages.metawear python311Packages.metawear
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238630
-base-commit: 7016b8bf7ada30e7574d56f0dabafdc921f00e75
+ .../python-modules/metawear/default.nix       | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/metawear/default.nix
+
+diff --git a/pkgs/development/python-modules/metawear/default.nix b/pkgs/development/python-modules/metawear/default.nix
+new file mode 100644
+index 000000000000..96f8c9434500
+--- /dev/null
++++ b/pkgs/development/python-modules/metawear/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, gcc
++, cython
++, boost
++, bluez
++, nlohmann_json
++, pyserial
++, requests
++, warble
++}:
++
++buildPythonPackage rec {
++  pname = "metawear";
++  version = "1.0.8";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-gNEI6P6GslNd1DzFwCFndVIfUvSTPYollGdqkZhQ4Y8=";
++  };
++
++  nativeBuildInputs = [
++    cython
++  ];
++
++  buildInputs = [
++    boost
++    bluez
++    nlohmann_json
++  ];
++
++  postPatch = ''
++    # remove vendored nlohmann_json
++    rm MetaWear-SDK-Cpp/src/metawear/dfu/cpp/json.hpp
++    substituteInPlace MetaWear-SDK-Cpp/src/metawear/dfu/cpp/file_operations.cpp \
++        --replace '#include "json.hpp"' '#include <nlohmann/json.hpp>'
++  '';
++
++  propagatedBuildInputs = [
++    pyserial
++    requests
++    warble
++  ];
++
++  enableParallelBuilding = true;
++
++  pythonImportsCheck = [ "mbientlab" "mbientlab.metawear" ];
++
++  meta = with lib; {
++    description = "Python bindings for the MetaWear C++ SDK by MbientLab";
++    homepage = "https://github.com/mbientlab/metawear-sdk-python";
++    license = with licenses; [ unfree ];
++    maintainers = with maintainers; [ stepbrobd ];
++    platforms = platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98f340025331..251dddac2073 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6327,6 +6327,8 @@ self: super: with self; {
+ 
+   metar = callPackage ../development/python-modules/metar { };
+ 
++  metawear = callPackage ../development/python-modules/metawear { };
++
+   meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
+ 
+   meteocalc = callPackage ../development/python-modules/meteocalc { };
