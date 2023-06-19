@@ -1,83 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-coverage: init at 2023-05-26
-Date: Mon, 19 Jun 2023 09:30:46 +0000
-Message-ID: <238544.c1596839622@nixpkgs.nixlore.dev>
-In-Reply-To: <238544@nixpkgs.nixlore.dev>
-References: <238544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuic: init at 1.0.0
+Date: Mon, 19 Jun 2023 09:31:03 +0000
+Message-ID: <238489.rc1233784731@nixpkgs.nixlore.dev>
+In-Reply-To: <238489.patch.88497d066bfd@nixpkgs.nixlore.dev>
+References: <238489@nixpkgs.nixlore.dev> <238489.patch.88497d066bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238544#issuecomment-1596839622
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238489#discussion_r1233784731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/tuic/default.nix b/pkgs/tools/networking/tuic/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      mainProgram = name;
+> +      maintainers = with maintainers; [ oluceps ];
+> +    };
+> +  };
+> +in
+> +{
+> +  server = buildTUIC "tuic-server";
+> +  client = buildTUIC "tuic-client";
 
-  65 packages built:
-
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.barbecue-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.completion-treesitter
-- vimPlugins.fzf-lua
-- vimPlugins.godbolt-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.ltex_extra-nvim
-- vimPlugins.luasnip
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.material-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neotest-haskell
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-rainbow2
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.ssr
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.vim-dirvish
-- vimPlugins.vim-flog
+Maybe there is little benefit in splitting them into two packages?
