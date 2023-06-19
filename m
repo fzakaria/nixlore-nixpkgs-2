@@ -1,13 +1,13 @@
-From: "quag" <quag@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libnut: init at unstable-2020-11-06
-Date: Mon, 19 Jun 2023 04:58:09 +0000
-Message-ID: <194104.rc1233526512@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 06:25:05 +0000
+Message-ID: <194104.rc1233578232@nixpkgs.nixlore.dev>
 In-Reply-To: <194104.rc1233409824@nixpkgs.nixlore.dev>
 References: <194104@nixpkgs.nixlore.dev> <194104.rc1233409824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104#discussion_r1233526512
-X-GitHub-Login: quag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104#discussion_r1233578232
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [ ./prefix.patch ];
 > +  dontConfigure = true;
 
-You are right. I have removed the patch and the dontConfigure = true. The sourceRoot still seems to be required. Do you know a way it can also be removed?
+> The sourceRoot still seems to be required. Do you know a way it can also be removed?
+
+I don't think you can avoid it. It's not that bad.
