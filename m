@@ -1,29 +1,15 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox `VBoxManage unattended` broken on missing template file (Packaging problem)
-Date: Sun, 09 Apr 2023 17:01:38 +0000
-Message-ID: <112036.c1501170783@nixpkgs.nixlore.dev>
-In-Reply-To: <112036@nixpkgs.nixlore.dev>
-References: <112036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-spicified: init
+Date: Mon, 19 Jun 2023 17:13:38 +0000
+Message-ID: <111946.r1486601376@nixpkgs.nixlore.dev>
+In-Reply-To: <111946@nixpkgs.nixlore.dev>
+References: <111946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112036#issuecomment-1501170783
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111946#pullrequestreview-1486601376
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still a problem as of `2e4c842b4f9a9e3b9ed75f97e052829f4e29ca13`.
-
-The following overlay works around it btw:
-```
-  nixpkgs.overlays = [
-    (self: super:
-    {
-      virtualbox = pkgs.virtualbox.overrideDerivation (oldAttrs: {
-        postFixup = ''
-          ln -s ../../libexec/virtualbox/UnattendedTemplates $out/share/virtualbox/UnattendedTemplates
-        '';
-      });
-    })
-  ];
-```
+@pietdevries94 are you still interested in getting this done? I will close it in a few weeks if you aren't and no one else steps up to get this done.
