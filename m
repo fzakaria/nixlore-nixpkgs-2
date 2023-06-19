@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.14.7 -> 1.14.8
-Date: Mon, 19 Jun 2023 03:58:24 +0000
-Message-ID: <238486.merged.1687147104@nixpkgs.nixlore.dev>
-In-Reply-To: <238486@nixpkgs.nixlore.dev>
-References: <238486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmtools: unstable-2023-04-17 -> unstable-2023-05-04
+Date: Mon, 19 Jun 2023 03:58:57 +0000
+Message-ID: <238479.r1485359855@nixpkgs.nixlore.dev>
+In-Reply-To: <238479@nixpkgs.nixlore.dev>
+References: <238479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238486
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238479#pullrequestreview-1485359855
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51e2c2e663c877229ba0ab860d4ce9f9d720af22.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
