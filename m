@@ -1,40 +1,152 @@
-From: "jacksmithinsulander" <jacksmithinsulander@users.noreply.github.com>
+From: "jacksmithinsulander" <666.jack.smith@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] I have added zenroom
-Date: Mon, 19 Jun 2023 12:10:27 +0000
-Message-ID: <238568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] I have added zenroom
+Date: Mon, 19 Jun 2023 12:10:28 +0000
+Message-ID: <238568.patch.a031e7e90319@nixpkgs.nixlore.dev>
+In-Reply-To: <238568@nixpkgs.nixlore.dev>
+References: <238568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238568/commits/a031e7e903193aae55116fd2b0321dac35f9c47e
 X-GitHub-Login: jacksmithinsulander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I have added the zenroom interpreter / execution environment for zencode, as a nix derivation. Zenroom is a neat smart contract execution plattform.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238568
-base-commit: 8d5c9d3462142ef5bcea31012d1e94e59f9bd831
+ CMake                                         |  0
+ Ignoring                                      |  0
+ Specify                                       |  0
+ cmake                                         |  0
+ fixing                                        |  0
+ .../interpreters/zenroom/default.nix          | 39 ++++++++++++++++++
+ .../interpreters/zenroom/default.nix.bak      | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 8 files changed, 82 insertions(+)
+ create mode 100644 CMake
+ create mode 100644 Ignoring
+ create mode 100644 Specify
+ create mode 100644 cmake
+ create mode 100644 fixing
+ create mode 100644 pkgs/development/interpreters/zenroom/default.nix
+ create mode 100644 pkgs/development/interpreters/zenroom/default.nix.bak
+
+diff --git a/CMake b/CMake
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/Ignoring b/Ignoring
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/Specify b/Specify
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/cmake b/cmake
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/fixing b/fixing
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/interpreters/zenroom/default.nix b/pkgs/development/interpreters/zenroom/default.nix
+new file mode 100644
+index 000000000000..1a8ab59ed2c7
+--- /dev/null
++++ b/pkgs/development/interpreters/zenroom/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zenroom";
++  version = "3.5.0";
++
++  src = fetchurl {
++    url = "https://files.dyne.org/zenroom/nightly/zenroom-linux-amd64";
++    hash = "sha256-9xhQPrez4pk1zCzCyBqmNF/mkfChcA38p/s8//AwpZ8=";
++  };
++  dontUnpack = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install -m 550 $src $out/bin/zenroom
++  '';
++
++  
++
++  meta = with lib; {
++    homepage = "https://zenroom.org/";
++    description = "Crypto smart-contract executor.";
++    longDescription = ''
++      Zenroom is a tiny secure execution environment that integrates in any
++      platform and application, even on a chip or a web page.
++      It can authenticate, authorize access and execute human-readable
++      smart contracts for blockchains, databases and much more.
++      It helps to develop cryptography keeping it simple, understandable and
++      maintainable.
++    '';
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [jacksmithinsulander];
++    mainProgram = finalAttrs.pname;
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/development/interpreters/zenroom/default.nix.bak b/pkgs/development/interpreters/zenroom/default.nix.bak
+new file mode 100644
+index 000000000000..2a86b19c6b45
+--- /dev/null
++++ b/pkgs/development/interpreters/zenroom/default.nix.bak
+@@ -0,0 +1,41 @@
++{ 
++  lib, 
++  stdenv, 
++  fetchFromGitHub, 
++  cmake, 
++  zsh,
++  vim,
++  makeWrapper
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zenroom";
++  version = "3.5.0";
++
++  src = fetchFromGitHub {
++    owner = "dyne";
++    repo = "Zenroom";
++    rev = "af36d717a611445eb88a2234be267802afe7cd88";
++    sha256 = "m+E65xPERBkBtPjNyzEx1J4WSwysa9LVRd4bnhYvT8c=";
++  };
++
++  nativeBuildInputs = [ cmake makeWrapper ];
++  buildInputs = [ zsh vim ];
++
++  meta = with lib; {
++    homepage = "https://zenroom.org/";
++    description = "Crypto smart-contract executor.";
++    longDescription = ''
++       Zenroom is a tiny secure execution environment that integrates in any 
++       platform and application, even on a chip or a web page. 
++       It can authenticate, authorize access and execute human-readable 
++       smart contracts for blockchains, databases and much more. 
++       It helps to develop cryptography keeping it simple, understandable and 
++       maintainable.	
++    '';
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ jacksmithinsulander ];
++    mainProgram = finalAttrs.pname;
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6bbdb9270d92..bc75a0dbd3be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2505,6 +2505,8 @@ with pkgs;
+ 
+   zesarux = callPackage ../applications/emulators/zesarux { };
+ 
++  zenroom = callPackage ../development/interpreters/zenroom { }; 
++
+   zsnes = pkgsi686Linux.callPackage ../applications/emulators/zsnes { };
+   zsnes2 = pkgsi686Linux.callPackage ../applications/emulators/zsnes/2.x.nix { };
+ 
