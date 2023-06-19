@@ -1,15 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon-ssh: init at 2.2.0
-Date: Mon, 19 Jun 2023 21:07:56 +0000
-Message-ID: <238448.c1597767745@nixpkgs.nixlore.dev>
-In-Reply-To: <238448@nixpkgs.nixlore.dev>
-References: <238448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.uv: init at 0.3.0
+Date: Mon, 19 Jun 2023 21:09:26 +0000
+Message-ID: <238329.rc1234479235@nixpkgs.nixlore.dev>
+In-Reply-To: <238329.patch.29c09a204b62@nixpkgs.nixlore.dev>
+References: <238329@nixpkgs.nixlore.dev> <238329.patch.29c09a204b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238448#issuecomment-1597767745
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238329#discussion_r1234479235
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be built from source instead? :)
+> diff --git a/pkgs/development/php-packages/uv/default.nix b/pkgs/development/php-packages/uv/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  pname = "uv";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "amphp";
+> +    repo = "ext-uv";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-RYb7rszHbdTLfBi66o9hVkFwX+7RlcxH5PAw5frjpFg=";
+
+```suggestion
+    hash = "sha256-RYb7rszHbdTLfBi66o9hVkFwX+7RlcxH5PAw5frjpFg=";
+```
