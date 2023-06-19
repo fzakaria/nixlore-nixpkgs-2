@@ -1,12 +1,12 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] emacs: add back support in wrapper for using passthru.nativeComp
-Date: Mon, 19 Jun 2023 14:06:09 +0000
-Message-ID: <238586.patch.3ef5accbff27@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] emacs: add back support in wrapper for using passthru.treeSitter
+Date: Mon, 19 Jun 2023 14:06:10 +0000
+Message-ID: <238586.patch.5f253d2521e3@nixpkgs.nixlore.dev>
 In-Reply-To: <238586@nixpkgs.nixlore.dev>
 References: <238586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238586/commits/3ef5accbff272bb3b223ab89c21a9db69a43719d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238586/commits/5f253d2521e371b7e5cb6ee72ba885ada985118b
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ The API was changed in https://github.com/NixOS/nixpkgs/pull/235859.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index 4c30a0657122..5aaf04d8b312 100644
+index 5aaf04d8b312..a3842dec6997 100644
 --- a/pkgs/build-support/emacs/wrapper.nix
 +++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -36,7 +36,7 @@ in customEmacsPackages.withPackages (epkgs: [ epkgs.evil epkgs.magit ])
- self:
+@@ -37,7 +37,7 @@ self:
  let
    inherit (self) emacs;
--  withNativeCompilation = emacs.withNativeCompilation or false;
-+  withNativeCompilation = emacs.withNativeCompilation or emacs.nativeComp or false;
-   withTreeSitter = emacs.withTreeSitter or false;
+   withNativeCompilation = emacs.withNativeCompilation or emacs.nativeComp or false;
+-  withTreeSitter = emacs.withTreeSitter or false;
++  withTreeSitter = emacs.withTreeSitter or emacs.treeSitter or false;
  in
  packagesFun: # packages explicitly requested by the user
+ let
