@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] github-runner: 2.303.0 -> 2.304.0
-Date: Sat, 17 Jun 2023 18:03:33 +0000
-Message-ID: <229169.closed.1687025013@nixpkgs.nixlore.dev>
-In-Reply-To: <229169@nixpkgs.nixlore.dev>
-References: <229169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 1.6.53 -> 1.6.56
+Date: Mon, 19 Jun 2023 17:25:55 +0000
+Message-ID: <229457.c1597522208@nixpkgs.nixlore.dev>
+In-Reply-To: <229457@nixpkgs.nixlore.dev>
+References: <229457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229169
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229457#issuecomment-1597522208
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 229457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- forge-mtg
