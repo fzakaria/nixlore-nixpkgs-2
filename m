@@ -1,40 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armadillo: 12.4.0 -> 12.4.1
-Date: Mon, 19 Jun 2023 09:29:06 +0000
-Message-ID: <238545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armadillo: 12.4.0 -> 12.4.1
+Date: Mon, 19 Jun 2023 09:29:07 +0000
+Message-ID: <238545.patch.1a3c2c360e25@nixpkgs.nixlore.dev>
+In-Reply-To: <238545@nixpkgs.nixlore.dev>
+References: <238545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238545/commits/1a3c2c360e250387a2608f31f771141a91229c57
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://sourceforge.net/p/arma/news/2023/06/armadillo-c-linear-algebra-library-version-1241-bugfix-release/
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238545
-base-commit: 9c9b348b75a8559245812446328f55bea4eb0b77
+ pkgs/development/libraries/armadillo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index d085dbc31ced..f4a910b42701 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "armadillo";
+-  version = "12.4.0";
++  version = "12.4.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "sha256-mQUoJ4HO0/mXabDkWnBey1AZLKFiIwBwezMC6hZ9yIM=";
++    hash = "sha256-gSdjXSffuZb6tJXeb/nOhL2bXgTePAA3/CrG3pbc85c=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
