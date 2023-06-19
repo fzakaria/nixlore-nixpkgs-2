@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Mon, 19 Jun 2023 21:20:57 +0000
-Message-ID: <237439.rc1234484347@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 21:34:16 +0000
+Message-ID: <237439.rc1234492009@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1229732651@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1229732651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1234484347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1234492009
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  #   /\       O(2m + m)     = O(3m)
 > +  #  /\ m      O(m + m)      = O(2m)
 
-However, I believe it is the case that
-```math
-\sum_{k=1}^{n} \mathcal{O}(k) \subseteq \mathcal{O(n^2)}
-```
-which is used here. Though I admit that originally I did it with the triangle formula before simplifying :)
+Although, since the argument here is that the linear algorithm is slower, I'd have to prove that it's worse than the binary merge algorithm, so I believe to be fully correct I should figure out $\Omega$ (a lower bound) for the linear algorithm and $\mathcal{O}$ (an upper bound) for the binary merge algorithm.
+
+At which point just counting the operations like @RaitoBezarius suggested seems much easier!
