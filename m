@@ -1,15 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bytecode: 0.14.1 -> 0.14.2
-Date: Mon, 19 Jun 2023 09:19:55 +0000
-Message-ID: <238536.merged.1687166395@nixpkgs.nixlore.dev>
-In-Reply-To: <238536@nixpkgs.nixlore.dev>
-References: <238536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tang: 13 -> 14
+Date: Mon, 19 Jun 2023 09:28:52 +0000
+Message-ID: <238540.c1596836854@nixpkgs.nixlore.dev>
+In-Reply-To: <238540@nixpkgs.nixlore.dev>
+References: <238540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238536
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238540#issuecomment-1596836854
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619d9c7bb70aea398bb3f7b820932ce849ca9e10.
+Result of `nixpkgs-review pr 238540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tang
+- tang.man
