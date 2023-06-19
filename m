@@ -1,8 +1,8 @@
 From: "RusticCraftsman" <RusticCraftsman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
-Date: Mon, 19 Jun 2023 22:52:30 +0000
-Message-ID: <234801.closed.1687215150@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 22:54:06 +0000
+Message-ID: <234801.reopened.1687215246@nixpkgs.nixlore.dev>
 In-Reply-To: <234801@nixpkgs.nixlore.dev>
 References: <234801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
