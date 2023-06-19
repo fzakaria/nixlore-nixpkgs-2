@@ -1,15 +1,15 @@
-From: "twink0r" <twink0r@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmalert: init
-Date: Mon, 19 Jun 2023 10:01:44 +0000
-Message-ID: <129526.closed.1687168904@nixpkgs.nixlore.dev>
-In-Reply-To: <129526@nixpkgs.nixlore.dev>
-References: <129526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cupsd: Allow major upgrades of gutenprint with cups-genppdupdate.
+Date: Mon, 19 Jun 2023 20:50:49 +0000
+Message-ID: <129337.c1597741287@nixpkgs.nixlore.dev>
+In-Reply-To: <129337@nixpkgs.nixlore.dev>
+References: <129337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129526
-X-GitHub-Login: twink0r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129337#issuecomment-1597741287
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+friendly ping @matthewbauer
