@@ -1,25 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: 0.21.1 -> 0.22
-Date: Mon, 19 Jun 2023 06:22:25 +0000
-Message-ID: <238522.c1596580304@nixpkgs.nixlore.dev>
-In-Reply-To: <238522@nixpkgs.nixlore.dev>
-References: <238522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debian-devscripts: 2.22.2 -> 2.23.5
+Date: Mon, 19 Jun 2023 06:23:11 +0000
+Message-ID: <238517.merged.1687155791@nixpkgs.nixlore.dev>
+In-Reply-To: <238517@nixpkgs.nixlore.dev>
+References: <238517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238522#issuecomment-1596580304
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238517
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks xgcc:
-```
-make[4]: Entering directory '/build/build/x86_64-unknown-linux-gnu/libstdc++-v3/po'
-msgfmt -o de.mo ../../../../gcc-12.3.0/libstdc++-v3/po/de.po
-msgfmt -o fr.mo ../../../../gcc-12.3.0/libstdc++-v3/po/fr.po
-msgfmt: Cannot convert from "ISO-8859-1" to "UTF-8". msgfmt relies on iconv(). This version was built without iconv().
-msgfmt: Cannot convert from "ISO-8859-1" to "UTF-8". msgfmt relies on iconv(). This version was built without iconv().
-make[4]: *** [Makefile:564: de.mo] Error 1
-```
-
-Does anyone have an idea? The build of gettext finds libiconv…
+Merged into master as da7c2c1affdb043121abdb243abc7ce749caf8cd.
