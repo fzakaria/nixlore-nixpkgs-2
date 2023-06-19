@@ -1,42 +1,137 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonnet: 2.5.2 -> 3.0.1
-Date: Mon, 19 Jun 2023 15:21:25 +0000
-Message-ID: <238601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.clr-loader: init at 0.2.5
+Date: Mon, 19 Jun 2023 15:21:26 +0000
+Message-ID: <238601.patch.355a2731b821@nixpkgs.nixlore.dev>
+In-Reply-To: <238601@nixpkgs.nixlore.dev>
+References: <238601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238601/commits/355a2731b821f4694784137fc2fdd465aeba4c18
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates that also fixes broken build. Also add `clr-loader` package since it's a new dependency.
-
-Helps with https://github.com/NixOS/nixpkgs/issues/234775, since it switches building to .NET Core.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238601
-base-commit: f127904a2b36cbcff8da2adefe07c59c4e99a2be
+ .../python-modules/clr-loader/default.nix     | 79 +++++++++++++++++++
+ .../python-modules/clr-loader/deps.nix        | 11 +++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clr-loader/default.nix
+ create mode 100644 pkgs/development/python-modules/clr-loader/deps.nix
+
+diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
+new file mode 100644
+index 000000000000..2c74dc30d1c5
+--- /dev/null
++++ b/pkgs/development/python-modules/clr-loader/default.nix
+@@ -0,0 +1,79 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pytestCheckHook
++, dotnetCorePackages
++, setuptools
++, buildDotnetModule
++, cffi
++}:
++
++let
++  pname = "clr_loader";
++  version = "0.2.5";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-gu1ftlRynRT9iCludLtrhOss+5dv9LfUnU5En9eKIms=";
++  };
++
++  # This buildDotnetModule is used only to get nuget sources, the actual
++  # build is done in `buildPythonPackage` below.
++  dotnet-build = buildDotnetModule {
++    inherit pname version src;
++    projectFile = [ "netfx_loader/ClrLoader.csproj" "example/example.csproj" ];
++    nugetDeps = ./deps.nix;
++  };
++in
++buildPythonPackage {
++  inherit pname version src;
++
++  format = "pyproject";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'dynamic = ["version"]' 'version = "${version}"'
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    dotnetCorePackages.sdk_6_0
++  ];
++
++  propagatedBuildInputs = [
++    cffi
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # TODO: mono does not work due to https://github.com/NixOS/nixpkgs/issues/7307
++    "test_mono"
++    "test_mono_debug"
++    "test_mono_signal_chaining"
++    "test_mono_set_dir"
++  ];
++
++  # Perform dotnet restore based on the nuget-source
++  preConfigure = ''
++    dotnet restore "netfx_loader/ClrLoader.csproj" \
++      -p:ContinuousIntegrationBuild=true \
++      -p:Deterministic=true \
++      --source "${dotnet-build.nuget-source}"
++
++    dotnet restore "example/example.csproj" \
++      -p:ContinuousIntegrationBuild=true \
++      -p:Deterministic=true \
++      --source "${dotnet-build.nuget-source}"
++  '';
++
++  passthru.fetch-deps = dotnet-build.fetch-deps;
++
++  meta = with lib; {
++    description = "Generic pure Python loader for .NET runtimes";
++    homepage = "https://pythonnet.github.io/clr-loader/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mdarocha ];
++  };
++}
+diff --git a/pkgs/development/python-modules/clr-loader/deps.nix b/pkgs/development/python-modules/clr-loader/deps.nix
+new file mode 100644
+index 000000000000..df303afaa791
+--- /dev/null
++++ b/pkgs/development/python-modules/clr-loader/deps.nix
+@@ -0,0 +1,11 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
++  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies"; version = "1.0.0"; sha256 = "0na724xhvqm63vq9y18fl9jw9q2v99bdwr353378s5fsi11qzxp9"; })
++  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies.net461"; version = "1.0.0"; sha256 = "00vkn4c6i0rn1l9pv912y0wgb9h6ks76qah8hvk441nari8fqbm1"; })
++  (fetchNuGet { pname = "Microsoft.NETFramework.ReferenceAssemblies.net47"; version = "1.0.0"; sha256 = "00v56phfn01ahf4fq7zanz6hjyzpp00hkkk4a190l0dywrv387i6"; })
++  (fetchNuGet { pname = "NETStandard.Library"; version = "2.0.3"; sha256 = "1fn9fxppfcg4jgypp2pmrpr6awl3qz1xmnri0cygpkwvyx27df1y"; })
++  (fetchNuGet { pname = "NXPorts"; version = "1.0.0"; sha256 = "02zva596c3vsnlhi1b1391vbfl8a6142dvm61r8j1c70b07916lj"; })
++]
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 64a42bb61cce..a484ff895335 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1871,6 +1871,8 @@ self: super: with self; {
+ 
+   clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
+ 
++  clr-loader = callPackage ../development/python-modules/clr-loader { };
++
+   cock = callPackage ../development/python-modules/cock { };
+ 
+   class-doc = callPackage ../development/python-modules/class-doc { };
