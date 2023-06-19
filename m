@@ -1,30 +1,32 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] emacs: add back treeSitter passthru
-Date: Mon, 19 Jun 2023 14:06:08 +0000
-Message-ID: <238586.patch.8ce789347789@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] emacs: add back support in wrapper for using passthru.nativeComp
+Date: Mon, 19 Jun 2023 14:06:09 +0000
+Message-ID: <238586.patch.3ef5accbff27@nixpkgs.nixlore.dev>
 In-Reply-To: <238586@nixpkgs.nixlore.dev>
 References: <238586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238586/commits/8ce789347789e66ab213978cd341c19dab463eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238586/commits/3ef5accbff272bb3b223ab89c21a9db69a43719d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The API was changed in https://github.com/NixOS/nixpkgs/pull/235859.
 ---
- pkgs/applications/editors/emacs/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/emacs/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 2275cacea8bd..3d3b88e14c3d 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -388,6 +388,7 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
-     tests = { inherit (nixosTests) emacs-daemon; };
-     # Backwards compatibility aliases. Remove this at some point before 23.11 release cut-off.
-     nativeComp = builtins.trace "emacs.passthru: nativeComp was renamed to withNativeCompilation and will be removed in 23.11" withNativeCompilation;
-+    treeSitter = builtins.trace "emacs.passthru: treeSitter was renamed to withTreeSitter and will be removed in 23.11" withTreeSitter;
-   };
- 
-   meta = {
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index 4c30a0657122..5aaf04d8b312 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -36,7 +36,7 @@ in customEmacsPackages.withPackages (epkgs: [ epkgs.evil epkgs.magit ])
+ self:
+ let
+   inherit (self) emacs;
+-  withNativeCompilation = emacs.withNativeCompilation or false;
++  withNativeCompilation = emacs.withNativeCompilation or emacs.nativeComp or false;
+   withTreeSitter = emacs.withTreeSitter or false;
+ in
+ packagesFun: # packages explicitly requested by the user
