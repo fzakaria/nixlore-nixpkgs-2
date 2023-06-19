@@ -1,17 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marker: 2020.04.04.2 -> 2023.05.02
-Date: Mon, 19 Jun 2023 02:46:10 +0000
-Message-ID: <238319.c1596410569@nixpkgs.nixlore.dev>
-In-Reply-To: <238319@nixpkgs.nixlore.dev>
-References: <238319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.drf-nested-routers: 0.93.3 -> 0.93.4
+Date: Mon, 19 Jun 2023 02:51:21 +0000
+Message-ID: <238490.c1596412828@nixpkgs.nixlore.dev>
+In-Reply-To: <238490@nixpkgs.nixlore.dev>
+References: <238490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238319#issuecomment-1596410569
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238490#issuecomment-1596412828
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow I don't know about the [meson file rewriter](https://mesonbuild.com/Rewriter.html) before, LGTM.
+Result of `nixpkgs-review pr 238490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We can probably drop `pandoc` from `buildInputs` if it is only [used as commandline tool](https://github.com/fabiocolacio/Marker/blob/2023.05.02/src/marker-exporter.c#L86), optionally we pass it to `gappsWrapperArgs` instead, but this is not related to this bump so :man_shrugging:
+  2 packages failed to build:
+
+- baserow
+- baserow.dist
+
+  9 packages built:
+
+- peering-manager
+- python310Packages.drf-nested-routers
+- python310Packages.drf-nested-routers.dist
+- python310Packages.drf-spectacular
+- python310Packages.drf-spectacular.dist
+- python39Packages.drf-nested-routers
+- python39Packages.drf-nested-routers.dist
+- python39Packages.drf-spectacular
+- python39Packages.drf-spectacular.dist
