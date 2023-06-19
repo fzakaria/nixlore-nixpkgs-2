@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.14.4 -> 1.16.1, python3Packages.python-ipware: init at 0.9.0, python3Packages.tika-client: init at 0.1.0
-Date: Sun, 18 Jun 2023 21:51:41 +0000
-Message-ID: <232210.c1596279229@nixpkgs.nixlore.dev>
-In-Reply-To: <232210@nixpkgs.nixlore.dev>
-References: <232210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonup-qt: switch to source build
+Date: Mon, 19 Jun 2023 13:50:22 +0000
+Message-ID: <232065.c1597229888@nixpkgs.nixlore.dev>
+In-Reply-To: <232065@nixpkgs.nixlore.dev>
+References: <232065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232210#issuecomment-1596279229
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232065#issuecomment-1597229888
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #238481
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trouble-using-pyside6-as-dependency/28788/1
