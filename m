@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fs2-knossos: init at 0.14.3
-Date: Mon, 19 Jun 2023 18:07:13 +0000
-Message-ID: <236650.c1597564689@nixpkgs.nixlore.dev>
-In-Reply-To: <236650@nixpkgs.nixlore.dev>
-References: <236650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: po4a on Darwin
+Date: Mon, 19 Jun 2023 21:28:19 +0000
+Message-ID: <236560.c1597785396@nixpkgs.nixlore.dev>
+In-Reply-To: <236560@nixpkgs.nixlore.dev>
+References: <236560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236650#issuecomment-1597564689
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236560#issuecomment-1597785396
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out we didn't need to set ``QT_QPA_PLATFORM``, this is a problem with GNOME, not the package.
+Oh good, I was worried this was something I was doing wrong. Any word yet on a workaround or resolution from upstream?
