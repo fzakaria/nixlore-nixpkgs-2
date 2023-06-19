@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: init at 0.0.6.1+2023-06-18
-Date: Mon, 19 Jun 2023 14:03:16 +0000
-Message-ID: <237664.merged.1687183396@nixpkgs.nixlore.dev>
-In-Reply-To: <237664@nixpkgs.nixlore.dev>
-References: <237664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
+Date: Mon, 19 Jun 2023 16:14:50 +0000
+Message-ID: <237557.c1597449587@nixpkgs.nixlore.dev>
+In-Reply-To: <237557@nixpkgs.nixlore.dev>
+References: <237557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237664
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#issuecomment-1597449587
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58c54767a105f1ed92e45e8db56560ecf5678422.
+on latest nixpkgs master, I'm getting
+```
+error: function 'anonymous lambda' called with unexpected argument 'withManOptDedupPatch'
+
+       at /nix/store/n221pwcnlhibmy6wkdih0nfv9bsf97k6-source/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix:1:1:
+
+            1| { lib, stdenv, substituteAll, fetchurl, fetchpatch, findXMLCatalogs, writeScriptBin, ruby, bash }:
+             | ^
+            2|
+```
+could this be related ?
