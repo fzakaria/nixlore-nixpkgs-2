@@ -1,17 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] python3Packages.ev3dev2: fix build failure
-Date: Mon, 19 Jun 2023 07:09:28 +0000
-Message-ID: <238513.r1485547048@nixpkgs.nixlore.dev>
-In-Reply-To: <238513@nixpkgs.nixlore.dev>
-References: <238513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Mon, 19 Jun 2023 07:23:09 +0000
+Message-ID: <238331.c1596649455@nixpkgs.nixlore.dev>
+In-Reply-To: <238331@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238513#pullrequestreview-1485547048
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#issuecomment-1596649455
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Making Nixpkgs rely on the broken function equality sounds like a terrible idea.. what's the intended migration plan away from that?
 
-Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>
+Edit: Never mind, I see that the functions still throw, that seems okay for now!
