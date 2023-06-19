@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-filter: init at 1.4.6
-Date: Sun, 18 Jun 2023 23:24:30 +0000
-Message-ID: <236667.merged.1687130670@nixpkgs.nixlore.dev>
-In-Reply-To: <236667@nixpkgs.nixlore.dev>
-References: <236667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
+Date: Mon, 19 Jun 2023 10:15:12 +0000
+Message-ID: <236656.c1596913212@nixpkgs.nixlore.dev>
+In-Reply-To: <236656@nixpkgs.nixlore.dev>
+References: <236656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1596913212
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1bca7fe84c646cfd4ebf3482c0e6317a0b13f22.
+This broke `darwin.builder`; `mkfs.ext4` cannot be run on Darwin hosts. I don't see any way to make it work with this approach off the top of my head (other than maybe making it not depend on disk images at all?).
+
+cc @Gabriella439
