@@ -1,34 +1,42 @@
-From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird-lg: add e1mo as maintainer
-Date: Mon, 19 Jun 2023 15:41:59 +0000
-Message-ID: <238607.patch.16f96cf4eef1@nixpkgs.nixlore.dev>
-In-Reply-To: <238607@nixpkgs.nixlore.dev>
-References: <238607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyezviz: 0.2.0.17 -> 0.2.1.2
+Date: Mon, 19 Jun 2023 15:42:59 +0000
+Message-ID: <238608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238607/commits/16f96cf4eef17925b326454589790beaf4cecc8a
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/bird-lg/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/baqs/pyEzviz/compare/refs/tags/0.2.0.17...0.2.1.2
 
-diff --git a/pkgs/servers/bird-lg/default.nix b/pkgs/servers/bird-lg/default.nix
-index 5b572b1aeb08..3be96f80cd8f 100644
---- a/pkgs/servers/bird-lg/default.nix
-+++ b/pkgs/servers/bird-lg/default.nix
-@@ -26,7 +26,10 @@ let
-         homepage = "https://github.com/xddxdd/bird-lg-go";
-         changelog = "https://github.com/xddxdd/bird-lg-go/releases/tag/v${version}";
-         license = licenses.gpl3Plus;
--        maintainers = with maintainers; [ tchekda ];
-+        maintainers = with maintainers; [
-+          tchekda
-+          e1mo
-+        ];
-       };
-     };
- 
+Changelog: https://github.com/BaQs/pyEzviz/releases/tag/0.2.1.2
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238608
+base-commit: dfa022d8797275a43874fa271e4e669bedec9a2f
