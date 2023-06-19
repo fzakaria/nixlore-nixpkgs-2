@@ -1,42 +1,29 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.32.3.7192-7aa441827 -> 1.32.4.7195-7c8f9d3b6
-Date: Mon, 19 Jun 2023 22:06:39 +0000
-Message-ID: <238653.patch.692f285ae856@nixpkgs.nixlore.dev>
-In-Reply-To: <238653@nixpkgs.nixlore.dev>
-References: <238653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.4.0 -> 9.5.1
+Date: Mon, 19 Jun 2023 22:08:08 +0000
+Message-ID: <238640.c1597822366@nixpkgs.nixlore.dev>
+In-Reply-To: <238640@nixpkgs.nixlore.dev>
+References: <238640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238653/commits/692f285ae8567990c3320eb26412cd31b9e582e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238640#issuecomment-1597822366
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> That output dosn't look correct:
+> 
+> ```
+> ./result/bin/gitkraken
+> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
+> failed to bind extensions
+> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
+> failed to bind extensions
+> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
+> failed to bind extensions
+> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
+> failed to bind extensions
+> ```
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 259e7f5b3140..558da4176b51 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -12,16 +12,16 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.32.3.7192-7aa441827";
-+  version = "1.32.4.7195-7c8f9d3b6";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--    sha256 = "sha256-sqlvJIMlyrRfvtQB+IpbmWwdQBA2lEGNPEc3zTfwr4s=";
-+    sha256 = "sha256-Qb684Mm080QudeLG111cLCSRh1CAJ31IjNOO62XkFTs=";
-   } else fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--    sha256 = "sha256-F3djGd03yD64TtjnB/S8HWDNmY1kA3OgctpamGNxPZ0=";
-+    sha256 = "sha256-lnkhjzBW9DENCVJNP+4h8fVVUh4LhnJ1XjrCjF3ngKE=";
-   };
- 
-   outputs = [ "out" "basedb" ];
+When are you getting this error? Since I'm currently using this as an overlay and don't see that issue.
