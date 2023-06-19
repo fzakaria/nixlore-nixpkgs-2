@@ -1,20 +1,29 @@
-From: "tinybeachthor" <tinybeachthor@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrangler is broken
-Date: Mon, 19 Jun 2023 02:57:20 +0000
-Message-ID: <235329.c1596416461@nixpkgs.nixlore.dev>
-In-Reply-To: <235329@nixpkgs.nixlore.dev>
-References: <235329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
+Date: Mon, 19 Jun 2023 03:36:32 +0000
+Message-ID: <235226.c1596442614@nixpkgs.nixlore.dev>
+In-Reply-To: <235226@nixpkgs.nixlore.dev>
+References: <235226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235329#issuecomment-1596416461
-X-GitHub-Login: tinybeachthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#issuecomment-1596442614
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken on `3.1.0`. 
+Result of `nixpkgs-review pr 235226 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The issue is with `workerd`, included binary which is not fixed for nixos.
-```
-zsh: no such file or directory: /nix/store/0bd0rqri60r80yq5r5icq5lc191xi55k-wrangler-3.1.0/lib/node_modules/wrangler/node_modules/@cloudflare/workerd-linux-64/bin/workerd
-```
+  2 packages marked as broken and skipped:
+
+- python310Packages.shap
+- python310Packages.shap.dist
+
+  6 packages built:
+
+- catboost
+- catboost.dev
+- python310Packages.catboost
+- python310Packages.catboost.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
