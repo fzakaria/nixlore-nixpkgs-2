@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] [staging] tzdata: 2023a -> 2023c
-Date: Sat, 17 Jun 2023 18:03:29 +0000
-Message-ID: <224603.closed.1687025009@nixpkgs.nixlore.dev>
-In-Reply-To: <224603@nixpkgs.nixlore.dev>
-References: <224603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Mon, 19 Jun 2023 03:22:19 +0000
+Message-ID: <224927.rc1233482369@nixpkgs.nixlore.dev>
+In-Reply-To: <224927@nixpkgs.nixlore.dev>
+References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224603
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#discussion_r1233482369
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4991,12 +4991,18 @@ self: super: with self; {
+>  
+>    jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix {
+>      cudaSupport = pkgs.config.cudaSupport or false;
+> +    # 2023-05-11: fails on the error below with cudaPackages_11_8, drop asap
+> +    # cp: cannot stat '/nix/store/...-cudatoolkit-11.8.0-merged/include/./include': No such file or directory
+> +    cudaPackages = pkgs.cudaPackages_11_7;
+
+```suggestion
+```
+
+Should have been fixed in https://github.com/NixOS/nixpkgs/pull/234053; 11.8 should work.
