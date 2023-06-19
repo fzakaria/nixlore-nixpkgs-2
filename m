@@ -1,44 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-guppy: unstable-2023-04-15 -> unstable-2023-06-19
-Date: Mon, 19 Jun 2023 19:13:29 +0000
-Message-ID: <238633.patch.273f433a8ada@nixpkgs.nixlore.dev>
-In-Reply-To: <238633@nixpkgs.nixlore.dev>
-References: <238633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.sqlalchemy-migrate: fix build
+Date: Mon, 19 Jun 2023 19:16:50 +0000
+Message-ID: <238634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238633/commits/273f433a8ada7a18a75b6c23a20e2a5d86631ad6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/guppy-rs/guppy/compare/e93f51ca56dc9cc310004931a906b6b486b93058...23b1c804cb4a6d9d38d093ca3400e90805d4c36c
----
- pkgs/development/tools/rust/cargo-guppy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-guppy/default.nix b/pkgs/development/tools/rust/cargo-guppy/default.nix
-index 0a75839a89ad..a79f03c2859f 100644
---- a/pkgs/development/tools/rust/cargo-guppy/default.nix
-+++ b/pkgs/development/tools/rust/cargo-guppy/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-guppy";
--  version = "unstable-2023-04-15";
-+  version = "unstable-2023-06-19";
- 
-   src = fetchFromGitHub {
-     owner = "guppy-rs";
-     repo = "guppy";
--    rev = "e93f51ca56dc9cc310004931a906b6b486b93058";
--    sha256 = "sha256-kg1iWku+zAXG9cCYCD4rqKzKNtDt0hMCnE5QyhJpLq8=";
-+    rev = "23b1c804cb4a6d9d38d093ca3400e90805d4c36c";
-+    sha256 = "sha256-cKnu28L8tjndjtHuClLIpiwTzf6YoN37vw1sE7xrNzQ=";
-   };
- 
--  cargoSha256 = "sha256-XKAre9L2mk31CgXbP53zR8mr92Jh9qVSx+sMkhqq/M4=";
-+  cargoSha256 = "sha256-fCIBv8FOUBPzf7I7CdVBDvbHVyuNQRURxNQ7B7cgoKE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238634
+base-commit: d889fef0cdf34ac6396c30d1527cdfb3b5d76c53
