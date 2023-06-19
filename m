@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.17.1 -> 6.21.0, signal-desktop-beta: 6.18.0-beta.2 -> 6.22.0-beta.3
-Date: Mon, 19 Jun 2023 20:57:59 +0000
-Message-ID: <238639.c1597746728@nixpkgs.nixlore.dev>
-In-Reply-To: <238639@nixpkgs.nixlore.dev>
-References: <238639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.3.0 -> 1.4.0
+Date: Mon, 19 Jun 2023 20:59:50 +0000
+Message-ID: <238641.merged.1687208390@nixpkgs.nixlore.dev>
+In-Reply-To: <238641@nixpkgs.nixlore.dev>
+References: <238641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238639#issuecomment-1597746728
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238641
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can post a strace tomorrow
+Merged into master as f982d017f6658674bf80f15cfc5d15c22252c5c8.
