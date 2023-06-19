@@ -1,22 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Mon, 19 Jun 2023 21:58:53 +0000
-Message-ID: <238378.rc1234511103@nixpkgs.nixlore.dev>
-In-Reply-To: <238378@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: fetchSubmodules in parallel
+Date: Mon, 19 Jun 2023 21:59:01 +0000
+Message-ID: <238467.c1597810680@nixpkgs.nixlore.dev>
+In-Reply-To: <238467@nixpkgs.nixlore.dev>
+References: <238467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1234511103
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238467#issuecomment-1597810680
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/omorfi/omorfi.nix b/pkgs/applications/misc/omorfi/omorfi.nix
-> @@ -0,0 +1,72 @@
-> +{ lib
-> +, stdenv
-> +, pkgs
-
-```suggestion
-```
+Why did you close this?
