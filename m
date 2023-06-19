@@ -1,42 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.rdkit: 2023.03.1 -> 2023.03.2
-Date: Mon, 19 Jun 2023 16:45:01 +0000
-Message-ID: <238620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rdkit: add meta.changelog
+Date: Mon, 19 Jun 2023 16:45:02 +0000
+Message-ID: <238620.patch.6e29224f076c@nixpkgs.nixlore.dev>
+In-Reply-To: <238620@nixpkgs.nixlore.dev>
+References: <238620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238620/commits/6e29224f076c750a89f66247070957332c625258
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/rdkit/rdkit/compare/Release_2023_03_1...Release_2023_03_2
-
-Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_03_2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238620
-base-commit: b1ecaa93014092d9cc8048dfe4ed0709978398fe
+ pkgs/development/python-modules/rdkit/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index 470cc1e22e8c..3cc092535c97 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -156,5 +156,6 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ rmcgibbo natsukium ];
+     license = licenses.bsd3;
+     homepage = "https://www.rdkit.org";
++    changelog = "https://github.com/rdkit/rdkit/releases/tag/${src.rev}";
+   };
+ }
