@@ -1,48 +1,42 @@
-From: "yvt" <i@yvt.jp>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: apply extrawurst/gitui#1646
-Date: Mon, 19 Jun 2023 14:49:14 +0000
-Message-ID: <238595.patch.3d3c875a2146@nixpkgs.nixlore.dev>
-In-Reply-To: <238595@nixpkgs.nixlore.dev>
-References: <238595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: use cfg.host.pkgs
+Date: Mon, 19 Jun 2023 14:52:33 +0000
+Message-ID: <238596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238595/commits/3d3c875a2146657c8b01e242c4a8187954cb3a75
-X-GitHub-Login: yvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes test failure in `test_visualize_newline` by backporting the patch
-from <https://github.com/extrawurst/gitui/pull/1646>.
----
- pkgs/applications/version-management/gitui/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/gitui/default.nix b/pkgs/applications/version-management/gitui/default.nix
-index a161fb2c6b1b..74586e996e2a 100644
---- a/pkgs/applications/version-management/gitui/default.nix
-+++ b/pkgs/applications/version-management/gitui/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , libiconv
- , openssl
- , pkg-config
-@@ -23,6 +24,15 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-MZrx72poA6uOIulWIQkfOr9gy5qr5f61UtLITfES/rk=";
- 
-+  patches = [
-+    # Fix errors in test `test_visualize_newline` on Rust 1.70
-+    # <https://github.com/extrawurst/gitui/pull/1646>
-+    (fetchpatch {
-+      url = "https://github.com/extrawurst/gitui/commit/c1e3e978a225d57bf365f61e0d35394ad1e85950.patch";
-+      hash = "sha256-N1dkEbjsUpBnAbXhk0qyywbjZoMkTVGNM6EDAKdwNi0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ]
+Hopefully fixes at least part of the issue described here: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1596913212
+
+I'm not sure if all these instances need to be exchanged for `cfg.host.pkgs` but it seems right to me.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238596
+base-commit: ecc86467d1ac770d8a69b83b0310a975b489fa8b
