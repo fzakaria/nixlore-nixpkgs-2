@@ -1,16 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rustus: module init
-Date: Mon, 19 Jun 2023 21:59:08 +0000
-Message-ID: <238296.c1597811009@nixpkgs.nixlore.dev>
-In-Reply-To: <238296@nixpkgs.nixlore.dev>
-References: <238296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
+Date: Mon, 19 Jun 2023 21:59:43 +0000
+Message-ID: <238378.rc1234511428@nixpkgs.nixlore.dev>
+In-Reply-To: <238378@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238296#issuecomment-1597811009
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1234511428
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was tested and is running as intended.
-I'm going to leave this open for a while more in case someone wants to have a look at it.
+> diff --git a/pkgs/development/libraries/hfst/hfst-python.nix b/pkgs/development/libraries/hfst/hfst-python.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, icu
+> +, swig
+> +, pkgs
+> +}:
+> +
+> +pkgs.python3Packages.buildPythonPackage {
+> +  inherit (hfst) src;
+> +  inherit (hfst) version;
+
+```suggestion
+  inherit (hfst) src version;
+```
