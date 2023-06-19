@@ -1,17 +1,27 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add zstd support for llvm 16
-Date: Mon, 19 Jun 2023 04:35:50 +0000
-Message-ID: <238266.c1596480546@nixpkgs.nixlore.dev>
-In-Reply-To: <238266@nixpkgs.nixlore.dev>
-References: <238266@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.6.0?=
+Date: Mon, 19 Jun 2023 04:37:51 +0000
+Message-ID: <238422.rc1233510836@nixpkgs.nixlore.dev>
+In-Reply-To: <238422.rc1233324525@nixpkgs.nixlore.dev>
+References: <238422@nixpkgs.nixlore.dev> <238422.rc1233324525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238266#issuecomment-1596480546
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238422#discussion_r1233510836
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #236420 has reached `master` I think we'll need to retarget this PR to `staging`; there are too many LLVM 16 rdeps (via Rust 1.70).
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -22,9 +23,17 @@ ocamlPackages.buildDunePackage {
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-M4gaPxBxQ1Bk2C3BwvobYHyaWKIZgQ6buZ6S5wBlvPg=";
+> +    sha256 = "MblwVacfK9CfoO0TEND+bqdi7iQayBOJKKOhzE7oiVk=";
+>    };
+>  
+> +  patches = lib.lists.optional
+> +    (lib.strings.versionAtLeast ocamlPackages.camomile.version "2.0.0")
+> +    (fetchpatch {
 
-@SaltyKitkat would you mind adding back in the LLVM 15 changes and retargeting this PR? (instructions for retargeting to `staging` are [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging))
+Or just replace it with `versionOlder`.
