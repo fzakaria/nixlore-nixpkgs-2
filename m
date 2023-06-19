@@ -1,79 +1,30 @@
-From: "Yaya" <mak@nyantec.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-container-registry: Disable a flaky test
-Date: Mon, 19 Jun 2023 10:12:36 +0000
-Message-ID: <238555.patch.d1cd3b1dcffb@nixpkgs.nixlore.dev>
-In-Reply-To: <238555@nixpkgs.nixlore.dev>
-References: <238555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
+Date: Mon, 19 Jun 2023 10:17:10 +0000
+Message-ID: <238421.rc1233849357@nixpkgs.nixlore.dev>
+In-Reply-To: <238421.patch.d7de5f258075@nixpkgs.nixlore.dev>
+References: <238421@nixpkgs.nixlore.dev> <238421.patch.d7de5f258075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238555/commits/d1cd3b1dcffbcf20fceedf7578a1ff1c86e2dd41
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#discussion_r1233849357
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...Disable-inmemory-storage-driver-test.patch | 38 +++++++++++++++++++
- .../gitlab-container-registry/default.nix     |  4 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
+> diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
+> @@ -12,11 +12,11 @@
+> [...]
+> -  version = "2023.3.398";
+> +  version = "2023.3.470";
+>  
+>    src = fetchurl {
+> -    url = "https://pkg.cloudflareclient.com/uploads/cloudflare_warp_2023_3_398_1_amd64_002e48d521.deb";
+> -    hash = "sha256-1var+/G3WwICRLXsMHke277tmPYRPFW8Yf9b1Ex9OmU=";
+> +    url = "https://pkg.cloudflareclient.com/pool/jammy/main/c/cloudflare-warp/cloudflare-warp_2023.3.470-1_amd64.deb";
+> +    sha256 = "0189e68ac1102858840768912627c4a916ddcc0c8171fad4d084de52890a2da8";
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch b/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
-new file mode 100644
-index 000000000000..16f47fb3ae18
---- /dev/null
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
-@@ -0,0 +1,38 @@
-+From bc359e8f51a17ba759121339e87e90eed16e98fe Mon Sep 17 00:00:00 2001
-+From: Yaya <mak@nyantec.com>
-+Date: Tue, 20 Jun 2023 10:01:23 +0000
-+Subject: [PATCH] Disable inmemory storage driver test
-+
-+---
-+ .../storage/driver/inmemory/driver_test.go    | 19 -------------------
-+ 1 file changed, 19 deletions(-)
-+ delete mode 100644 registry/storage/driver/inmemory/driver_test.go
-+
-+diff --git a/registry/storage/driver/inmemory/driver_test.go b/registry/storage/driver/inmemory/driver_test.go
-+deleted file mode 100644
-+index dbc1916f..00000000
-+--- a/registry/storage/driver/inmemory/driver_test.go
-++++ /dev/null
-+@@ -1,19 +0,0 @@
-+-package inmemory
-+-
-+-import (
-+-	"testing"
-+-
-+-	storagedriver "github.com/docker/distribution/registry/storage/driver"
-+-	"github.com/docker/distribution/registry/storage/driver/testsuites"
-+-	"gopkg.in/check.v1"
-+-)
-+-
-+-// Hook up gocheck into the "go test" runner.
-+-func Test(t *testing.T) { check.TestingT(t) }
-+-
-+-func init() {
-+-	inmemoryDriverConstructor := func() (storagedriver.StorageDriver, error) {
-+-		return New(), nil
-+-	}
-+-	testsuites.RegisterSuite(inmemoryDriverConstructor, testsuites.NeverSkip)
-+-}
-+-- 
-+2.40.1
-+
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index d2db2c820ea3..17a186ef25e4 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -14,6 +14,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-/ITZBh0vRYHb6fDUZQNRwW2pmQulJlDZ8EbObUBtsz4=";
- 
-+  patches = [
-+    ./Disable-inmemory-storage-driver-test.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace health/checks/checks_test.go \
-       --replace \
+Please use the SRI hash. This came from `nix hash to-sri --type sha256 0189e68ac1102858840768912627c4a916ddcc0c8171fad4d084de52890a2da8`
+```suggestion
+    hash = "sha256-AYnmisEQKFiEB2iRJifEqRbdzAyBcfrU0ITeUokKLag=";
+```
