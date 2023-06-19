@@ -1,17 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flameshot: Include patch to fix wayland/sway scale-issue
-Date: Mon, 19 Jun 2023 09:43:01 +0000
-Message-ID: <237987.c1596857194@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 09:44:11 +0000
+Message-ID: <237987.c1596859484@nixpkgs.nixlore.dev>
 In-Reply-To: <237987@nixpkgs.nixlore.dev>
 References: <237987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237987#issuecomment-1596857194
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237987#issuecomment-1596859484
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why? The [flameshot PR](https://github.com/flameshot-org/flameshot/pull/3166) seems not merged yet.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I assumed as there is an issue and a fix that it might get up-streamed soon.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/993
