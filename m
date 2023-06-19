@@ -1,46 +1,77 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "Shane Sveller" <shanesveller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elixir_1_15: init at 1.15.0
-Date: Mon, 19 Jun 2023 13:33:08 +0000
-Message-ID: <238583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elixir_1_15: init at 1.15.0
+Date: Mon, 19 Jun 2023 13:33:09 +0000
+Message-ID: <238583.patch.066f8e795274@nixpkgs.nixlore.dev>
+In-Reply-To: <238583@nixpkgs.nixlore.dev>
+References: <238583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238583/commits/066f8e795274ea81e119ec9f6ab2d557ef76f14d
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://elixir-lang.org/blog/2023/06/19/elixir-v1-15-0-released/
-https://github.com/elixir-lang/elixir/releases/tag/v1.15.0
-
-Changing the default version of `elixir` to 1.15 produces build failures in the following downstream packages:
-- `plausible`
-- `pleroma`
-- `sonic-pi`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238583
-base-commit: 5938a095a9cdc31bcce6bbce5ad7def4b07bb046
+ pkgs/development/beam-modules/default.nix     | 5 +++++
+ pkgs/development/interpreters/elixir/1.15.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix               | 2 +-
+ pkgs/top-level/beam-packages.nix              | 2 +-
+ 4 files changed, 14 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/interpreters/elixir/1.15.nix
+
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 98d9de9e70b2..421d5f7ffbc0 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -45,6 +45,11 @@ let
+       # BEAM-based languages.
+       elixir = elixir_1_14;
+ 
++      elixir_1_15 = lib'.callElixir ../interpreters/elixir/1.15.nix {
++        inherit erlang;
++        debugInfo = true;
++      };
++
+       elixir_1_14 = lib'.callElixir ../interpreters/elixir/1.14.nix {
+         inherit erlang;
+         debugInfo = true;
+diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
+new file mode 100644
+index 000000000000..0285616f7ea3
+--- /dev/null
++++ b/pkgs/development/interpreters/elixir/1.15.nix
+@@ -0,0 +1,7 @@
++{ mkDerivation }:
++mkDerivation {
++  version = "1.15.0";
++  sha256 = "sha256-o5MfA0UG8vpnPCH1EYspzcN62yKZQcz5uVUY47hOL9w=";
++  # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
++  minimumOTPVersion = "24";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12d4c77f754b..ff4bdb8d6172 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17110,7 +17110,7 @@ with pkgs;
+   inherit (beam.interpreters)
+     erlang erlang_26 erlang_25 erlang_24 erlang_23
+     erlang_odbc erlang_javac erlang_odbc_javac
+-    elixir elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
++    elixir elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
+     elixir-ls;
+ 
+   erlang_nox = beam_nox.interpreters.erlang;
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index 3210dddfac96..e64a06cc3eaa 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -101,7 +101,7 @@ in
+     # access for example elixir built with different version of Erlang, use
+     # `beam.packages.erlang_24.elixir`.
+     inherit (self.packages.erlang)
+-      elixir elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
++      elixir elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
+   } // interpretersAliases;
+ 
+   # Helper function to generate package set with a specific Erlang version.
