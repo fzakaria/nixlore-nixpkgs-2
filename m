@@ -1,38 +1,71 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upnp-router-control: 0.3.1 -> 0.3.2
-Date: Mon, 19 Jun 2023 14:48:06 +0000
-Message-ID: <238594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upnp-router-control: 0.3.1 -> 0.3.2
+Date: Mon, 19 Jun 2023 14:48:07 +0000
+Message-ID: <238594.patch.ee7cdc123d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <238594@nixpkgs.nixlore.dev>
+References: <238594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238594/commits/ee7cdc123d7f6f591c1a5cee60c544d1bdbd8d0a
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238594
-base-commit: 2664b87957b95a989eca0b8295ddda27066b72ce
+ .../upnp-router-control/default.nix           | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/upnp-router-control/default.nix b/pkgs/applications/networking/upnp-router-control/default.nix
+index 793dca750655..326f31c1d2dc 100644
+--- a/pkgs/applications/networking/upnp-router-control/default.nix
++++ b/pkgs/applications/networking/upnp-router-control/default.nix
+@@ -1,33 +1,39 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchzip
++, desktop-file-utils
+ , intltool
++, meson
++, ninja
+ , pkg-config
+ , wrapGAppsHook
+-, gssdp
++, gssdp_1_6
+ , gtk3
+-, gupnp
++, gupnp_1_6
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "upnp-router-control";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+-  src = fetchurl {
+-    url = "https://launchpad.net/upnp-router-control/trunk/${version}/+download/upnp-router-control-${version}.tar.gz";
+-    hash = "sha256-bYbw4Z5hDlFTSGk5XE2gnnXRPYMl4IzV+kzlwfR98yg=";
++  src = fetchzip {
++    url = "https://launchpad.net/upnp-router-control/trunk/${version}/+download/upnp-router-control-${version}.tar.xz";
++    hash = "sha256-724xcIYNufmSgrHwmIk3awEAVlta9huNa0o6Z0hdBwQ=";
+   };
+ 
+   nativeBuildInputs = [
++    desktop-file-utils
+     intltool
++    meson
++    ninja
+     pkg-config
+     wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    gssdp
++    gssdp_1_6
+     gtk3
+-    gupnp
++    gupnp_1_6
+   ];
+ 
+   meta = with lib; {
