@@ -1,32 +1,40 @@
-From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: fix default plugin search paths
-Date: Mon, 19 Jun 2023 10:10:17 +0000
-Message-ID: <238268.rc1233837935@nixpkgs.nixlore.dev>
-In-Reply-To: <238268.rc1233276883@nixpkgs.nixlore.dev>
-References: <238268@nixpkgs.nixlore.dev> <238268.rc1233276883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: 0.36.10 -> 0.36.11
+Date: Mon, 19 Jun 2023 10:12:08 +0000
+Message-ID: <238553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238268#discussion_r1233837935
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238553
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default-plugin-search-paths.patch b/pkgs/applications/audio/ardour/default-plugin-search-paths.patch
-> @@ -0,0 +1,55 @@
-> [...]
-> ++++ b/libs/ardour/plugin_manager.cc
-> +@@ -305,7 +305,8 @@ PluginManager::PluginManager ()
-> + 	if (lxvst_path.length() == 0) {
-> + 		lxvst_path = "/usr/local/lib64/lxvst:/usr/local/lib/lxvst:/usr/lib64/lxvst:/usr/lib/lxvst:"
-> + 			"/usr/local/lib64/linux_vst:/usr/local/lib/linux_vst:/usr/lib64/linux_vst:/usr/lib/linux_vst:"
-> +-			"/usr/lib/vst:/usr/local/lib/vst";
-> ++			"/usr/lib/vst:/usr/local/lib/vst:"
-> ++			"$HOME/.lxvst:$HOME/.nix-profile/lib/lxvst:/run/current-system/sw/lib/lxvst:/etc/profiles/per-user/$USER/lib/lxvst";
+Diff: https://diff.rs/cargo-make/0.36.10/0.36.11
 
-That means a bigger patch that:
-- grabs $NIX_PROFILES
-- iterates over it using a space as a separator
-- appends each path to the search path structure
+###### Description of changes
 
-If you think this is fine, I can do it. But beware that the bigger the patch, the more work it's gonna be to adopt the patch to future breaking upstream changes.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238553
+base-commit: 1272a034f0cacb376108488e46d1bf87288d9617
