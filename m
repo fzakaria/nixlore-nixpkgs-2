@@ -1,66 +1,40 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: spark2014
-Date: Mon, 19 Jun 2023 20:30:54 +0000
-Message-ID: <238644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] prismlauncher: add some missing dependencies
+Date: Mon, 19 Jun 2023 20:31:03 +0000
+Message-ID: <238645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238644
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238645
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
+Adding some missing dependencies, both for the launcher and the game itself. Also add a parameter to conveniently add more programs to PATH.
 
-1. build spark2014
+###### Things done
 
-### Build log
-
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/vjdz2f0j9lzy652y0qa18mfbzwwjyhj2-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-tar: gcc-12.2.0/gcc/ada: Not found in archive
-tar: Exiting with failure status due to previous errors
-/nix/store/74l4x6m97bvry7ccxv51h952ayvg2j46-stdenv-linux/setup: line 144: pop_var_context: head of shell_variables not a function context
-```
-
-### Notify maintainers
-
-@jiegec
-
-### Metadata
-
-```console
-> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1, NixOS, 23.05 (Stoat), 23.05.20230510.d957972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/nix/store/gaw9s5ynkvshgijgqy67j2rrlq7cbnv9-source`
-```
-
-I ran `nix develop` against the following flake:
-
-```nix
-{
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/04af42f3b31dba0ef742d254456dc4c14eedac86";
-
-  outputs = { self, nixpkgs }: let
-    pkgs = nixpkgs.legacyPackages.x86_64-linux;
-  in {
-    devShell.x86_64-linux = pkgs.mkShell {
-      packages = [ pkgs.spark2014 ];
-    };
-  };
-}
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238644
+GitHub: https://github.com/NixOS/nixpkgs/pull/238645
+base-commit: 89370cc2b55666b47c5cce1f23d3bfa5124b39de
