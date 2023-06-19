@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skawarePackages.buildManPages: default to new sr.ht upstream, updates
-Date: Mon, 19 Jun 2023 12:30:59 +0000
-Message-ID: <235745.merged.1687177859@nixpkgs.nixlore.dev>
-In-Reply-To: <235745@nixpkgs.nixlore.dev>
-References: <235745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Emacs refactor - Round II
+Date: Mon, 19 Jun 2023 14:08:10 +0000
+Message-ID: <235859.c1597259079@nixpkgs.nixlore.dev>
+In-Reply-To: <235859@nixpkgs.nixlore.dev>
+References: <235859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235745
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235859#issuecomment-1597259079
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86388ba6881aae014fb945ede340083fef0fd637.
+@terlar I added a fix with a deprecation notice in https://github.com/NixOS/nixpkgs/pull/238586.
