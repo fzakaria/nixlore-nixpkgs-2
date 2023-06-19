@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debian-devscripts: 2.22.2 -> 2.23.5
-Date: Mon, 19 Jun 2023 05:24:54 +0000
-Message-ID: <238517.patch.cc4fdf09992b@nixpkgs.nixlore.dev>
-In-Reply-To: <238517@nixpkgs.nixlore.dev>
-References: <238517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdfdom: 3.1.0 -> 3.1.1
+Date: Mon, 19 Jun 2023 05:32:56 +0000
+Message-ID: <238463.c1596532475@nixpkgs.nixlore.dev>
+In-Reply-To: <238463@nixpkgs.nixlore.dev>
+References: <238463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238517/commits/cc4fdf09992b2432da13b67f23fdce7749200ec8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238463#issuecomment-1596532475
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/debian-devscripts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 238463` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/debian-devscripts/default.nix b/pkgs/tools/misc/debian-devscripts/default.nix
-index c2b0f3fd2aef..6109ef3b0c08 100644
---- a/pkgs/tools/misc/debian-devscripts/default.nix
-+++ b/pkgs/tools/misc/debian-devscripts/default.nix
-@@ -11,12 +11,12 @@ let
-     exec ''${EDITOR-${nano}/bin/nano} "$@"
-   '';
- in stdenv.mkDerivation rec {
--  version = "2.22.2";
-+  version = "2.23.5";
-   pname = "debian-devscripts";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/d/devscripts/devscripts_${version}.tar.xz";
--    hash = "sha256-Fflalt2JxqLS0gq0wy88pXCqiNvHj7sfP7fLwdSmUCs=";
-+    hash = "sha256-j0fUVTS/lPKFdgeMhksiJz2+E5koB07IK2uEj55EWG0=";
-   };
- 
-   postPatch = ''
+  9 packages built:
+
+- crocoddyl
+- pinocchio
+- python310Packages.crocoddyl
+- python310Packages.example-robot-data
+- python310Packages.pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- urdfdom
