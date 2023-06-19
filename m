@@ -1,29 +1,25 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "chivay" <chivay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 9.4.0 -> 9.5.1
-Date: Mon, 19 Jun 2023 22:08:08 +0000
-Message-ID: <238640.c1597822366@nixpkgs.nixlore.dev>
-In-Reply-To: <238640@nixpkgs.nixlore.dev>
-References: <238640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra{,-bin}: 10.3 -> 10.3.1
+Date: Mon, 19 Jun 2023 22:12:47 +0000
+Message-ID: <238650.c1597826654@nixpkgs.nixlore.dev>
+In-Reply-To: <238650@nixpkgs.nixlore.dev>
+References: <238650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238640#issuecomment-1597822366
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238650#issuecomment-1597826654
+X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That output dosn't look correct:
-> 
-> ```
-> ./result/bin/gitkraken
-> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> failed to bind extensions
-> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> failed to bind extensions
-> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> failed to bind extensions
-> DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> failed to bind extensions
-> ```
+Seems like it needs some additional patching, the build fails on my machine while `Running init scripts` with `Connection error! java.net.UnknownHostException: raw.githubusercontent.com`
 
-When are you getting this error? Since I'm currently using this as an overlay and don't see that issue.
+Result of `nixpkgs-review pr 238650` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- ghidra
+
+  1 package built:
+
+- ghidra-bin
