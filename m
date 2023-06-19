@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
-Date: Mon, 19 Jun 2023 18:04:47 +0000
-Message-ID: <238625.c1597561508@nixpkgs.nixlore.dev>
-In-Reply-To: <238625@nixpkgs.nixlore.dev>
-References: <238625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: fix nixos-rebuild
+Date: Mon, 19 Jun 2023 18:05:12 +0000
+Message-ID: <238618.c1597562244@nixpkgs.nixlore.dev>
+In-Reply-To: <238618@nixpkgs.nixlore.dev>
+References: <238618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#issuecomment-1597561508
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238618#issuecomment-1597562244
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf yes please !
+it probably is for now, but we should reevaluate that in a couple months or so. going to prepare a PR that restores the patch in a bit.
