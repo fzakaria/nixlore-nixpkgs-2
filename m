@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waypoint: 0.11.1 -> 0.11.2
-Date: Mon, 19 Jun 2023 05:49:09 +0000
-Message-ID: <238519.patch.bcd1d4c93613@nixpkgs.nixlore.dev>
-In-Reply-To: <238519@nixpkgs.nixlore.dev>
-References: <238519@nixpkgs.nixlore.dev>
+Subject: Add git to phpactor neovim plugin
+Date: Mon, 19 Jun 2023 05:50:32 +0000
+Message-ID: <238520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238519/commits/bcd1d4c93613c0d6f269d00cc69bd2f54f4402e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238520
+X-GitHub-Login: DanielSiepmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/waypoint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+`:checkhealth` reports git is missing:
+```
+- WARNING Git not detected. Some operations which would have been better scoped to your project repository will now include vendor paths.
+```
 
-diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
-index 99f05adfeb1c..b2668c4b4cdf 100644
---- a/pkgs/applications/networking/cluster/waypoint/default.nix
-+++ b/pkgs/applications/networking/cluster/waypoint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "waypoint";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8fMhwJWINazLQou/i6/BZiPtsBJLmEEX9J1EZ0rsTh8=";
-+    sha256 = "sha256-mYds46+35sdo9aF5XETwZuvYKW5vExEgm/hAwv2g3do=";
-   };
- 
--  vendorHash = "sha256-er1Qvnda8pTpWuvkiFhugZ6li82ljg9mk/HrtH22laA=";
-+  vendorHash = "sha256-z0qe8zSQ9PopGeyvMDhRpU+3jUgHoh+8jTsYGLPk3i4=";
- 
-   nativeBuildInputs = [ go-bindata installShellFiles ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install phpactor as neovim plugin
+2. Execute `:checkhealth` within neovim
+
+### Expected behavior
+I'd expect "Diagnostics" only shows "OK" no "Warning"
+
+### Additional context
+I guess adding `git` to `buildInputs` should work?
+
+### Notify maintainers
+
+@ryantm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/a4q5glbxrskhibmhn59yqjfcid1i0h1y-nix-info
+copying path '/nix/store/a4q5glbxrskhibmhn59yqjfcid1i0h1y-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-150-generic, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(daniels): `"home-manager, nixpkgs, phps"`
+ - nixpkgs: `/home/daniels/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238520
