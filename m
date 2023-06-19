@@ -1,40 +1,74 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.mpv-webm: init at unstable-2023-02-23
-Date: Mon, 19 Jun 2023 23:57:02 +0000
-Message-ID: <238659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.mpv-webm: init at unstable-2023-02-23
+Date: Mon, 19 Jun 2023 23:57:03 +0000
+Message-ID: <238659.patch.5809b0bbe679@nixpkgs.nixlore.dev>
+In-Reply-To: <238659@nixpkgs.nixlore.dev>
+References: <238659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238659/commits/5809b0bbe679d2f8e822f4c33eb8c918d7c1c60a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I wanted to share a funny scene on Discord.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238659
-base-commit: 18036c0be90f4e308ae3ebcab0e14aae0336fe42
+ .../video/mpv/scripts/default.nix             |  1 +
+ .../video/mpv/scripts/mpv-webm.nix            | 36 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/mpv-webm.nix
+
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index 1a2bb9260840..586e99fe0695 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -13,6 +13,7 @@ lib.recurseIntoAttrs
+     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
+     mpris = callPackage ./mpris.nix { };
+     mpv-playlistmanager = callPackage ./mpv-playlistmanager.nix { };
++    mpv-webm = callPackage ./mpv-webm.nix { };
+     mpvacious = callPackage ./mpvacious.nix { };
+     quality-menu = callPackage ./quality-menu.nix { };
+     simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-webm.nix b/pkgs/applications/video/mpv/scripts/mpv-webm.nix
+new file mode 100644
+index 000000000000..983003d79d71
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/mpv-webm.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, luaPackages
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "mpv-webm";
++  version = "unstable-2023-02-23";
++
++  src = fetchFromGitHub {
++    owner = "ekisu";
++    repo = "mpv-webm";
++    rev = "a18375932e39e9b2a40d9c7ab52ea367b41e2558";
++    hash = "sha256-aetkQ1gU/6Yys5FJS/N06ED9tCSvL6BAgUGdNmNmpbU=";
++  };
++
++  nativeBuildInputs = [ luaPackages.moonscript ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/mpv/scripts
++    install -m 644 build/webm.lua $out/share/mpv/scripts/
++    runHook postInstall
++  '';
++
++  passthru.scriptName = "webm.lua";
++
++  meta = with lib; {
++    description = "Simple WebM maker for mpv, with no external dependencies";
++    homepage = "https://github.com/ekisu/mpv-webm";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ pbsds ];
++  };
++}
