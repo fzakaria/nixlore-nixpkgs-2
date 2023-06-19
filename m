@@ -1,41 +1,55 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] prismlauncher: add mesa-demos to PATH
-Date: Mon, 19 Jun 2023 20:31:06 +0000
-Message-ID: <238645.patch.4b124263f4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] prismlauncher: rename to programs/libs runtimePrograms/runtimeLibs
+Date: Mon, 19 Jun 2023 20:31:07 +0000
+Message-ID: <238645.patch.dc958682e934@nixpkgs.nixlore.dev>
 In-Reply-To: <238645@nixpkgs.nixlore.dev>
 References: <238645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238645/commits/4b124263f4f858eb319747b37169f42a703d2def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238645/commits/dc958682e9342d32d8f587977f8a33a6747fdb2a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prism Launcher uses glxinfo to query GPU information.
-
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/games/prismlauncher/wrapper.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/games/prismlauncher/wrapper.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-index f54630e8c054..7a56be534307 100644
+index 7a56be534307..240deec4e2fe 100644
 --- a/pkgs/games/prismlauncher/wrapper.nix
 +++ b/pkgs/games/prismlauncher/wrapper.nix
-@@ -15,6 +15,7 @@
- , jdk17
- , gamemode
- , flite
-+, mesa-demos
+@@ -50,7 +50,7 @@ symlinkJoin {
  
- , msaClientID ? null
- , gamemodeSupport ? stdenv.isLinux
-@@ -69,6 +70,7 @@ symlinkJoin {
+   qtWrapperArgs =
+     let
+-      libs = (with xorg; [
++      runtimeLibs = (with xorg; [
+         libX11
+         libXext
+         libXcursor
+@@ -68,18 +68,18 @@ symlinkJoin {
+       ++ lib.optional textToSpeechSupport flite
+       ++ additionalLibs;
  
-       programs = [
+-      programs = [
++      runtimePrograms = [
          xorg.xrandr
-+        mesa-demos  # need glxinfo
+-        mesa-demos  # need glxinfo
++        mesa-demos # need glxinfo
        ]
        ++ additionalPrograms;
  
+     in
+     [ "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}" ]
+     ++ lib.optionals stdenv.isLinux [
+-      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${lib.makeLibraryPath libs}"
++      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}"
+       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+-      "--prefix PATH : ${lib.makeBinPath programs}"
++      "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
+     ];
+ 
+   inherit (prismlauncherFinal) meta;
