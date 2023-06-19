@@ -1,113 +1,40 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "jacksmithinsulander" <jacksmithinsulander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump cachix/install-nix-action from 21 to 22
-Date: Mon, 19 Jun 2023 12:00:29 +0000
-Message-ID: <238564.patch.a8972d191031@nixpkgs.nixlore.dev>
-In-Reply-To: <238564@nixpkgs.nixlore.dev>
-References: <238564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] I have added zenroom
+Date: Mon, 19 Jun 2023 12:03:55 +0000
+Message-ID: <238565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238564/commits/a8972d1910313bb070cc074dc46151e82c472fb2
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238565
+X-GitHub-Login: jacksmithinsulander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 21 to 22.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Commits](https://github.com/cachix/install-nix-action/compare/v21...v22)
+###### Description of changes
+
+I have added the zenroom interpreter / execution environment for zencode, as a nix derivation. Zenroom is a neat smart contract execution plattform.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/basic-eval.yml                 | 2 +-
- .github/workflows/check-maintainers-sorted.yaml  | 2 +-
- .github/workflows/editorconfig.yml               | 2 +-
- .github/workflows/manual-nixos.yml               | 2 +-
- .github/workflows/manual-nixpkgs.yml             | 2 +-
- .github/workflows/update-terraform-providers.yml | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
-index 3af716e88976..272447ecee87 100644
---- a/.github/workflows/basic-eval.yml
-+++ b/.github/workflows/basic-eval.yml
-@@ -19,7 +19,7 @@ jobs:
-     # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
-     steps:
-     - uses: actions/checkout@v3
--    - uses: cachix/install-nix-action@v21
-+    - uses: cachix/install-nix-action@v22
-     - uses: cachix/cachix-action@v12
-       with:
-         # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
-index c72679af4a9e..652ddd07496a 100644
---- a/.github/workflows/check-maintainers-sorted.yaml
-+++ b/.github/workflows/check-maintainers-sorted.yaml
-@@ -16,7 +16,7 @@ jobs:
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
--      - uses: cachix/install-nix-action@v21
-+      - uses: cachix/install-nix-action@v22
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index f62ab05da452..e72f706deff1 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -28,7 +28,7 @@ jobs:
-       with:
-         # pull_request_target checks out the base branch by default
-         ref: refs/pull/${{ github.event.pull_request.number }}/merge
--    - uses: cachix/install-nix-action@v21
-+    - uses: cachix/install-nix-action@v22
-       with:
-         # nixpkgs commit is pinned so that it doesn't break
-         # editorconfig-checker 2.4.0
-diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-index 2ada5832a7de..9862d8d72434 100644
---- a/.github/workflows/manual-nixos.yml
-+++ b/.github/workflows/manual-nixos.yml
-@@ -18,7 +18,7 @@ jobs:
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
--      - uses: cachix/install-nix-action@v21
-+      - uses: cachix/install-nix-action@v22
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
-diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
-index 43ee63af127d..812907ab84e2 100644
---- a/.github/workflows/manual-nixpkgs.yml
-+++ b/.github/workflows/manual-nixpkgs.yml
-@@ -19,7 +19,7 @@ jobs:
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
--      - uses: cachix/install-nix-action@v21
-+      - uses: cachix/install-nix-action@v22
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index 1276a0867aac..e7767dbffa65 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -17,7 +17,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v3
--      - uses: cachix/install-nix-action@v21
-+      - uses: cachix/install-nix-action@v22
-         with:
-           nix_path: nixpkgs=channel:nixpkgs-unstable
-       - name: setup
+GitHub: https://github.com/NixOS/nixpkgs/pull/238565
+base-commit: f2eabf314bf77dfc44a225cdacbf8edb5a411fbc
