@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.17.1 -> 6.21.0, signal-desktop-beta: 6.18.0-beta.2 -> 6.22.0-beta.3
-Date: Mon, 19 Jun 2023 20:33:37 +0000
-Message-ID: <238639.r1486896403@nixpkgs.nixlore.dev>
-In-Reply-To: <238639@nixpkgs.nixlore.dev>
-References: <238639@nixpkgs.nixlore.dev>
+Subject: Re: sway test flaky, blocks channel updates
+Date: Mon, 19 Jun 2023 20:36:22 +0000
+Message-ID: <238642.c1597731016@nixpkgs.nixlore.dev>
+In-Reply-To: <238642@nixpkgs.nixlore.dev>
+References: <238642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238639#pullrequestreview-1486896403
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238642#issuecomment-1597731016
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-signal-desktop works fine for me but the beta quits with this error:
-![image](https://github.com/NixOS/nixpkgs/assets/80165193/e1abc06b-3a1d-4c29-832b-b9bd2c990cf0)
-couldn't coppy the output sorry :/
+I found it failing quite reliably, exactly since merging the [last staging-next](https://github.com/NixOS/nixpkgs/pull/237233#issuecomment-1596003123).
