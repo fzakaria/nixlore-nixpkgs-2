@@ -1,25 +1,19 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: make sources a non-tarballs.nixos.org FOD
-Date: Mon, 19 Jun 2023 03:07:00 +0000
-Message-ID: <238357.rc1233477060@nixpkgs.nixlore.dev>
-In-Reply-To: <238357.patch.c8080b06a945@nixpkgs.nixlore.dev>
-References: <238357@nixpkgs.nixlore.dev> <238357.patch.c8080b06a945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grafana: Update and add config options
+Date: Mon, 19 Jun 2023 03:07:37 +0000
+Message-ID: <238472.r1485334207@nixpkgs.nixlore.dev>
+In-Reply-To: <238472@nixpkgs.nixlore.dev>
+References: <238472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238357#discussion_r1233477060
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238472#pullrequestreview-1485334207
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-> @@ -4,6 +4,7 @@
->  , hostPlatform
->  , fetchurl
->  , checkMeta
-> +, make-minimal-bootstrap-sources
->  }:
->  
->  lib.makeScope
+Approved.
 
-Add `make-minimal-bootstrap-sources` to the scope inputs here so it doesn't need to be manually passed through?
+Massive and much needed changes!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
