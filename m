@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Mon, 19 Jun 2023 21:34:16 +0000
-Message-ID: <237439.rc1234492009@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 23:37:05 +0000
+Message-ID: <237439.rc1234554907@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1229732651@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1229732651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1234492009
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1234554907
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +  #   /\       O(2m + m)     = O(3m)
 > +  #  /\ m      O(m + m)      = O(2m)
 
-Although, since the argument here is that the linear algorithm is slower, I'd have to prove that it's worse than the binary merge algorithm, so I believe to be fully correct I should figure out $\Omega$ (a lower bound) for the linear algorithm and $\mathcal{O}$ (an upper bound) for the binary merge algorithm.
+No, consider the almost finite sequence u_n^k = kn if n <= k else 0.
+All u_n^k are O(kn) where k is a fixed constant.
+But sum of u_n^k is not an O(n^2) because you cannot bound uniformly the constant for all k
 
-At which point just counting the operations like @RaitoBezarius suggested seems much easier!
+(Example written quickly, I am not totally sure it works but it sure feels a counterexample)
+
+---
+
+EDIT:
+
+What I really want to say is that: $\sum\limits_{k=1}^n O(k) \subset O(n^2)$ means there is a constant $C$ such that $\sum\limits_{k=1}^n O(k) \leq Cn^2$ for $n$ big enough (more than $n_C$ let's say).
+
+To prove this, you need to be able to get the constants of each $O(k)$ in the sum and ensure that you can take "the max $n$" (you'll have $n_1, \ldots, n_n$ $n$ such that the constant apply), but such "max" (or sup really, it's not a finite number of $n$) doesn't exist as the sequence of $n$ is not necessarily bound.
+
+The counterexample above tried to build such a sequence, but writing this on a phone, I think I didn't write the correct counterexample.
