@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] contributing: Explain how to run common tests
-Date: Mon, 19 Jun 2023 03:19:05 +0000
-Message-ID: <238501.rc1233481258@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 03:20:28 +0000
+Message-ID: <238501.rc1233481752@nixpkgs.nixlore.dev>
 In-Reply-To: <238501.rc1233475731@nixpkgs.nixlore.dev>
 References: <238501@nixpkgs.nixlore.dev> <238501.rc1233475731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238501#discussion_r1233481258
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238501#discussion_r1233481752
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- Run [NixOS tests](https://nixos.org/manual/nixos/unstable/#sec-nixos-tests) with `nix-build nixos/tests/NAME.nix`, where `NAME` is the name of a specific test file
 
-`nix-build`, because `nix build` is still experimental.
+Fair enough.
