@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.15.0 -> 1.15.1
-Date: Mon, 19 Jun 2023 23:18:08 +0000
-Message-ID: <238605.merged.1687216688@nixpkgs.nixlore.dev>
-In-Reply-To: <238605@nixpkgs.nixlore.dev>
-References: <238605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.remember-nvim: init at 2023-06-12; vimPlugins.nvim-test: init at 2023-05-02
+Date: Mon, 19 Jun 2023 23:20:26 +0000
+Message-ID: <238643.r1487028005@nixpkgs.nixlore.dev>
+In-Reply-To: <238643@nixpkgs.nixlore.dev>
+References: <238643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238605
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238643#pullrequestreview-1487028005
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56b647e6d06b443f1fb1dbdc14a579f2cf2c92b1.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
