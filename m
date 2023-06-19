@@ -1,25 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Mon, 19 Jun 2023 22:38:09 +0000
-Message-ID: <238378.rc1234531154@nixpkgs.nixlore.dev>
-In-Reply-To: <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev> <238378.patch.8d34b31b3179@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.6.0?=
+Date: Mon, 19 Jun 2023 22:38:17 +0000
+Message-ID: <238422.merged.1687214297@nixpkgs.nixlore.dev>
+In-Reply-To: <238422@nixpkgs.nixlore.dev>
+References: <238422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1234531154
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238422
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -40805,4 +40805,16 @@ with pkgs;
->    reindeer = callPackage ../development/tools/reindeer { };
->  
->    charasay = callPackage ../tools/misc/charasay { };
-> +
-> +  libvoikko = callPackage ../development/libraries/libvoikko/default.nix { };
-
-```suggestion
-  libvoikko = callPackage ../development/libraries/libvoikko { };
-```
+Merged into master as 556adf12475f9af84f541188fcebc3e074da9544.
