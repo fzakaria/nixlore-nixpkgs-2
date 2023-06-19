@@ -1,29 +1,31 @@
 From: "jacksmithinsulander" <666.jack.smith@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] zenroom: added derivation
-Date: Mon, 19 Jun 2023 12:14:53 +0000
-Message-ID: <238569.patch.18e7ad346cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] zenroom: added derivation
+Date: Mon, 19 Jun 2023 12:14:54 +0000
+Message-ID: <238569.patch.914e9f38ee49@nixpkgs.nixlore.dev>
 In-Reply-To: <238569@nixpkgs.nixlore.dev>
 References: <238569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238569/commits/18e7ad346cd78c5acc8e8242573a8fd53439da8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238569/commits/914e9f38ee49c64ddc3322828f59755315f81615
 X-GitHub-Login: jacksmithinsulander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/zenroom/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/zenroom/default.nix b/pkgs/development/interpreters/zenroom/default.nix
-index d0a46490a44d..0934857f5b32 100644
---- a/pkgs/development/interpreters/zenroom/default.nix
-+++ b/pkgs/development/interpreters/zenroom/default.nix
-@@ -1,5 +1,4 @@
--{ 
--  lib
-+{ lib
-   , stdenv
-   , fetchurl
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc75a0dbd3be..a9a6cd8dd176 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2504,7 +2504,7 @@ with pkgs;
+   yapesdl = callPackage ../applications/emulators/yapesdl { };
+ 
+   zesarux = callPackage ../applications/emulators/zesarux { };
+-
++  
+   zenroom = callPackage ../development/interpreters/zenroom { }; 
+ 
+   zsnes = pkgsi686Linux.callPackage ../applications/emulators/zsnes { };
