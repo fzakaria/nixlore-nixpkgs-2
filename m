@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] python3Packages.ev3dev2: fix build failure
-Date: Mon, 19 Jun 2023 04:49:32 +0000
-Message-ID: <238513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ev3dev2: fix build failure
+Date: Mon, 19 Jun 2023 04:49:33 +0000
+Message-ID: <238513.patch.00c8f6c061f2@nixpkgs.nixlore.dev>
+In-Reply-To: <238513@nixpkgs.nixlore.dev>
+References: <238513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238513/commits/00c8f6c061f2017c275eddbbc0fbfd4cc6e31317
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #237935.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 0eef6b580136f1ad38455d9a9496ab73b10d2942)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238513
-base-commit: c081dc2f3249f52413ba9fc81b61205aa3c3b062
+ pkgs/development/python-modules/ev3dev2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ev3dev2/default.nix b/pkgs/development/python-modules/ev3dev2/default.nix
+index 5afbb7da655f..dc4720e8f903 100644
+--- a/pkgs/development/python-modules/ev3dev2/default.nix
++++ b/pkgs/development/python-modules/ev3dev2/default.nix
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    echo "${version}\n" > RELEASE-VERSION
++    echo "${version}" > RELEASE-VERSION
+   '';
+ 
+   propagatedBuildInputs = [ pillow ];
