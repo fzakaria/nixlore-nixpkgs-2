@@ -1,40 +1,65 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] just: 1.13.0 -> 1.14.0
-Date: Mon, 19 Jun 2023 18:42:42 +0000
-Message-ID: <238631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] just: 1.13.0 -> 1.14.0
+Date: Mon, 19 Jun 2023 18:42:43 +0000
+Message-ID: <238631.patch.29a57bc337b4@nixpkgs.nixlore.dev>
+In-Reply-To: <238631@nixpkgs.nixlore.dev>
+References: <238631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238631/commits/29a57bc337b4678134464a6fa58532aa4c664dac
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/casey/just/blob/1.14.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238631
-base-commit: 6957b8ed8b6019b82883c6a857a9d089e257650e
+ pkgs/development/tools/just/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index ec21765e3a3e..711f360b48a5 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -7,21 +7,22 @@
+ , installShellFiles
+ , libiconv
+ , mdbook
++, nix-update-script
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "just";
+-  version = "1.13.0";
++  version = "1.14.0";
+   outputs = [ "out" "man" "doc" ];
+ 
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5JI3QaUuWvwI3pClZXMPU8v1lcPZ5YioMPGKl/lIjQ0=";
++    hash = "sha256-gItTmei+nxa56CoVv9xBmsOUH5AP48XNxdlHmXRqo2Y=";
+   };
+ 
+-  cargoHash = "sha256-91C/5m2avsW7GKQDg/Ez9fzzFhe8ih1De1RbV/MBJbM=";
++  cargoHash = "sha256-iZh9M3QgTH0brh6DkKeQyJiCDmYFUggMiZWTkAGjggE=";
+ 
+   nativeBuildInputs = [ installShellFiles mdbook ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+@@ -57,6 +58,7 @@ rustPlatform.buildRustPackage rec {
+     "--skip=edit" # trying to run "vim" fails as there's no /usr/bin/env or which in the sandbox to find vim and the dependency is not easily patched
+     "--skip=run_shebang" # test case very rarely fails with "Text file busy"
+     "--skip=invoke_error_function" # wants JUST_CHOOSER to be fzf
++    "--skip=choose::default" # symlinks cat->fzf which fails as coreutils doesn't understand name
+   ];
+ 
+   postInstall = ''
+@@ -70,6 +72,8 @@ rustPlatform.buildRustPackage rec {
+       --zsh completions/just.zsh
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     homepage = "https://github.com/casey/just";
+     changelog = "https://github.com/casey/just/blob/${version}/CHANGELOG.md";
