@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pytest-testinfra: init at 8.1.0
-Date: Sun, 18 Jun 2023 20:18:40 +0000
-Message-ID: <223291.merged.1687119520@nixpkgs.nixlore.dev>
-In-Reply-To: <223291@nixpkgs.nixlore.dev>
-References: <223291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] writeArgbashShellApplication
+Date: Mon, 19 Jun 2023 07:28:34 +0000
+Message-ID: <223144.c1596655703@nixpkgs.nixlore.dev>
+In-Reply-To: <223144@nixpkgs.nixlore.dev>
+References: <223144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223144#issuecomment-1596655703
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a9e97d808ec8dc6fd97013df6fc2925f61a10c1.
+`pkgs/build-support/trivial-builders.nix` is renamed as `pkgs/build-support/trivial-builders/default.nix` on the master branch, and this PR needs rebasing.
