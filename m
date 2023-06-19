@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Sun, 18 Jun 2023 01:06:02 +0000
-Message-ID: <211672.c1595914243@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant complains of missing `bluetoothctl`
+Date: Mon, 19 Jun 2023 21:56:17 +0000
+Message-ID: <211879.c1597803931@nixpkgs.nixlore.dev>
+In-Reply-To: <211879@nixpkgs.nixlore.dev>
+References: <211879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1595914243
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211879#issuecomment-1597803931
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though I like variable fonts and am broadly in favour of keeping them as the default, and would personally prefer stricter inclusion standards than nixpkgs currently has, I think "a version of one of the most popular, high-coverage open source fonts that works with a long tail of other software we package, some actively maintained, that doesn't support variable fonts and is unlikely to for some time" is probably more useful than the majority of packages in nixpkgs. Especially since it worked fine before.
+I do have `hardware.bluetooth.enable` turned on, and Home Assistant is still complaining that it can't determine the BlueZ version.
 
-For what it's worth, Fedora (which [was among the first to default to the variable font versions](https://fedoraproject.org/wiki/Changes/VariableNotoFonts)) still offers non-`vf` packages with the separate weights.
+`hardware.bluetooth.enable` adds bluez to the environment packages, but it's unclear to me if Home Assistant runs in a context that gives it access to the system-installed packages. I'm not particularly familiar with systemd services, but I know the macOS equivalent, launchd agents/services, do not run any sort of shell initialization and therefore only have the default PATH available (e.g. `/usr/bin:/bin`) unless otherwise configured. So I'm wondering if Home Assistant needs to add bluez to its PATH manually when the bluetooth module is enabled.
