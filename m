@@ -1,136 +1,40 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] commitizen: 2.42.1 -> 3.5.2
-Date: Mon, 19 Jun 2023 05:56:32 +0000
-Message-ID: <238521.patch.7650ed178569@nixpkgs.nixlore.dev>
-In-Reply-To: <238521@nixpkgs.nixlore.dev>
-References: <238521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gettext: 0.21.1 -> 0.22
+Date: Mon, 19 Jun 2023 05:57:19 +0000
+Message-ID: <238522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238521/commits/7650ed17856969b7fcc8f2de332e47423934307f
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238522
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/commitizen/default.nix | 49 ++++++++++---------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+Changelog: https://savannah.gnu.org/news/?id=10378
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index ab15b09a4d18..5528a29847c0 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -1,76 +1,82 @@
--{ buildPythonApplication
-+{ argcomplete
-+, buildPythonApplication
- , charset-normalizer
- , colorama
- , commitizen
- , decli
-+, deprecated
- , fetchFromGitHub
- , git
-+, importlib-metadata
- , jinja2
- , lib
-+, nix-update-script
- , packaging
- , poetry-core
-+, pre-commit
- , py
- , pytest-freezer
- , pytest-mock
- , pytest-regressions
- , pytestCheckHook
-+, pythonRelaxDepsHook
- , pyyaml
- , questionary
- , termcolor
- , testers
- , tomlkit
- , typing-extensions
--, argcomplete
--, nix-update-script
--, pre-commit
- }:
- 
- buildPythonApplication rec {
-   pname = "commitizen";
--  version = "2.42.1";
-+  version = "3.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-lrZfMqmslwx3B2WkvFosm3EmCHgpZEA/fOzR6UYf6f8=";
-+    hash = "sha256-4m3NCnGUX9lHCk6czwzxXLqf8GLi2u2A/crBZYTyplA=";
-   };
- 
-   format = "pyproject";
- 
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'charset-normalizer = "^2.1.0"' 'charset-normalizer = "*"' \
--      --replace 'argcomplete = ">=1.12.1,<2.1"' 'argcomplete = ">=1.12.1"'
--  '';
-+  pythonRelaxDeps = [
-+    "decli"
-+  ];
- 
-   propagatedBuildInputs = [
-+    argcomplete
-     charset-normalizer
--    termcolor
--    questionary
-     colorama
-     decli
--    tomlkit
-+    importlib-metadata
-     jinja2
-+    packaging
-     pyyaml
--    argcomplete
-+    questionary
-+    termcolor
-+    tomlkit
-     typing-extensions
--    packaging
-   ];
- 
-   doCheck = true;
- 
-   nativeCheckInputs = [
-+    argcomplete
-+    deprecated
-+    git
-     pre-commit
-     py
--    pytestCheckHook
-     pytest-freezer
-     pytest-mock
-     pytest-regressions
--    argcomplete
--    git
-+    pytestCheckHook
-   ];
- 
-   # the tests require a functional git installation
-@@ -90,10 +96,7 @@ buildPythonApplication rec {
-     "test_bump_on_git_with_hooks_no_verify_enabled"
-     "test_bump_on_git_with_hooks_no_verify_disabled"
-     "test_bump_pre_commit_changelog"
--    "test_bump_pre_commit_changelog_fails_always"
-     "test_get_commits_with_signature"
--    # fatal: not a git repository (or any of the parent directories): .git
--    "test_commitizen_debug_excepthook"
-   ];
- 
-   passthru = {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238522
+base-commit: 856c1243c808e5f8b8f2eeea84c64d1e52e02b9b
