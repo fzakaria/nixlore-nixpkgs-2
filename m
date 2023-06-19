@@ -1,18 +1,23 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: 0.22.1 -> 0.23.0
-Date: Mon, 19 Jun 2023 22:01:20 +0000
-Message-ID: <238651.c1597816706@nixpkgs.nixlore.dev>
-In-Reply-To: <238651@nixpkgs.nixlore.dev>
-References: <238651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
+Date: Mon, 19 Jun 2023 22:04:27 +0000
+Message-ID: <238625.rc1234513056@nixpkgs.nixlore.dev>
+In-Reply-To: <238625.patch.c8e7ad9448d9@nixpkgs.nixlore.dev>
+References: <238625@nixpkgs.nixlore.dev> <238625.patch.c8e7ad9448d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238651#issuecomment-1597816706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1234513056
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne @yanganto
-currently the tests are broken with gitui because of a rust 1.70 update.
-Would you mind if we merged this?
-(I'm running a nixpkgs-review on linux-x86_64 right now).
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -202,7 +202,7 @@ in
+>  
+>          environment = {
+>            LEMMY_CONFIG_LOCATION = "${settingsFormat.generate "config.hjson" cfg.settings}";
+> -          LEMMY_DATABASE_URL = mkIf (cfg.database.uri != null) cfg.database.uri;
+> +          LEMMY_DATABASE_URL = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
+
+how about putting the mkIf after line 105, this is where the defaults are. (it would be more consistent to keep the defaults together).
