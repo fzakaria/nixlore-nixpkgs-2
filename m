@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonnet: 2.5.2 -> 3.0.1
-Date: Mon, 19 Jun 2023 20:26:32 +0000
-Message-ID: <238601.c1597721490@nixpkgs.nixlore.dev>
-In-Reply-To: <238601@nixpkgs.nixlore.dev>
-References: <238601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.6 -> 1.39.7
+Date: Mon, 19 Jun 2023 20:26:33 +0000
+Message-ID: <238603.c1597721507@nixpkgs.nixlore.dev>
+In-Reply-To: <238603@nixpkgs.nixlore.dev>
+References: <238603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238601#issuecomment-1597721490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238603#issuecomment-1597721507
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
