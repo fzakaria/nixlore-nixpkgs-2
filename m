@@ -1,47 +1,30 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: 1.3.0 -> 1.4.0
-Date: Mon, 19 Jun 2023 19:51:53 +0000
-Message-ID: <238641.patch.40c8a605a936@nixpkgs.nixlore.dev>
-In-Reply-To: <238641@nixpkgs.nixlore.dev>
-References: <238641@nixpkgs.nixlore.dev>
+Subject: sway test flaky, blocks channel updates
+Date: Mon, 19 Jun 2023 19:58:04 +0000
+Message-ID: <238642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238641/commits/40c8a605a936958d2c623e72fcb30e87078b83c6
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238642
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index c2de7c0404d7..7173b90626d6 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ferretdb";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    sha256 = "sha256-V33NeNpQZFUN/aUCaaxnCgIYaVgbAI5L6GZQo8ZMvUI=";
-+    sha256 = "sha256-WSjIUnjMdrRsdygDqQaxNosc/XGrSz/Yx3xauDkQDzU=";
-   };
- 
-   postPatch = ''
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     echo nixpkgs     > build/version/package.txt
-   '';
- 
--  vendorSha256 = "sha256-QoDNQXZGfUq/t8fiovCv0+N9e4shJGpwS3y/z0YXMi4=";
-+  vendorSha256 = "sha256-xWmzTqy0yoOZRvMllsVaRkUmAUWE/Nn4UFyT+0JiCFU=";
- 
-   CGO_ENABLED = 0;
- 
+the sway test is flaky, both because ocr itself seems to flaky *and* because ocr seems to be very slow.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `nixosTests.sway` a couple times, we haven't gotten it to work even once
+
+### Additional context
+
+this seems to be blocking nixos-unstable channel updates. there are a number of timeouts in the hydra build logs that we can very clearly attribute to either ocr not working, or ocr timing out because it gets only one shot at finding the gpg prompt (and if that fails, loops forever on the empty desktop).
+
+### Notify maintainers
+
+@primeos @Synthetica9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238642
