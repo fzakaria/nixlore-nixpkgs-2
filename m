@@ -1,15 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "anas-z0" <anas-z0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] libxc: 6.2.0 -> 6.2.2
-Date: Mon, 19 Jun 2023 16:48:10 +0000
-Message-ID: <238582.merged.1687193290@nixpkgs.nixlore.dev>
-In-Reply-To: <238582@nixpkgs.nixlore.dev>
-References: <238582@nixpkgs.nixlore.dev>
+Subject: Package request: Folia
+Date: Mon, 19 Jun 2023 16:49:04 +0000
+Message-ID: <238623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238582
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238623
+X-GitHub-Login: anas-z0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as ad157fe26e74211e7dde0456cb3fd9ab78b6e552.
+**Project description**
+ Fork of Paper which adds regionised multithreading to the dedicated server. 
+**Metadata**
+* homepage URL:https://papermc.io/software/folia
+* source URL:https://github.com/PaperMC/Folia.git
+* license: gpl3
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238623
