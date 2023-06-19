@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
-Date: Mon, 19 Jun 2023 12:05:03 +0000
-Message-ID: <237557.merged.1687176303@nixpkgs.nixlore.dev>
-In-Reply-To: <237557@nixpkgs.nixlore.dev>
-References: <237557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: init at 0.0.6.1+2023-06-18
+Date: Mon, 19 Jun 2023 14:03:09 +0000
+Message-ID: <237664.r1486309847@nixpkgs.nixlore.dev>
+In-Reply-To: <237664@nixpkgs.nixlore.dev>
+References: <237664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237664#pullrequestreview-1486309847
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8b4e5d557c997c441f67a7fc6960c21f76298ab.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
