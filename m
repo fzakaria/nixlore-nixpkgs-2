@@ -1,43 +1,63 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "kknives" <kknives@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rdkit: 2023.03.1 -> 2023.03.2
-Date: Mon, 19 Jun 2023 16:45:03 +0000
-Message-ID: <238620.patch.e1f0a6884420@nixpkgs.nixlore.dev>
-In-Reply-To: <238620@nixpkgs.nixlore.dev>
-References: <238620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librealsense: Fix bad include directory in cmake
+Date: Mon, 19 Jun 2023 16:47:08 +0000
+Message-ID: <238621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238620/commits/e1f0a6884420dd5591b25b6a0e5fc17b4939c7f0
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238621
+X-GitHub-Login: kknives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rdkit/rdkit/compare/Release_2023_03_1...Release_2023_03_2
+###### Description of changes
+The cmake manifest for `librealsense` set the `INTERFACE_INCLUDE_DIRECTORIES` directory as `$lib/include` which does not exist, leading to the following cmake error:
+```
+CMake Error in CMakeLists.txt:
+  Imported target "realsense2::realsense2" includes non-existent path
+                                                                                                                                                                                              
+    "/nix/store/yv2838a3hfqd52qvpj1lrsk50h6q7svs-librealsense-2.45.0/include"
+                                                                                                                                                                                              
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+                                                                                                                                                                                              
+  * The path was deleted, renamed, or moved to another location.
+                                                                                                                                                                                              
+  * An install or uninstall procedure did not complete successfully.
+                                                                                                                                                                                              
+  * The installation package was faulty and references files it does not
+  provide.
+                                                                                                                                                                                              
+                                                                                                                                                                                              
+                                                                                                                                                                                              
+-- Generating done
+CMake Generate step failed.  Build files cannot be regenerated correctly.
 
-Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_03_2
+```
+To correct this, a solution similar to https://github.com/NixOS/nixpkgs/issues/86622 was implemented, setting the include directory to `$dev/include` which actually has the headers.
+
+The binaries `realsense-viewer` and `rs-pointcloud` have been tested to work with this change.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/rdkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index 3cc092535c97..ddb79cf36a02 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -42,7 +42,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "rdkit";
--  version = "2023.03.1";
-+  version = "2023.03.2";
-   format = "other";
- 
-   src =
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-       owner = pname;
-       repo = pname;
-       rev = "Release_${versionTag}";
--      hash = "sha256-hiDaPWDAWzALRf3+SAfzghu2K706rcajeZ69tMFplhU=";
-+      hash = "sha256-p1zJLMtIlO+0qKMO7ghDLrONNZFPTuc2QtOtB1LJPtc=";
-     };
- 
-   unpackPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/238621
+base-commit: b1ecaa93014092d9cc8048dfe4ed0709978398fe
