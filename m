@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Dessix" <Dessix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix jenkins-job-builder
-Date: Mon, 19 Jun 2023 19:31:40 +0000
-Message-ID: <238316.c1597664744@nixpkgs.nixlore.dev>
-In-Reply-To: <238316@nixpkgs.nixlore.dev>
-References: <238316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_1.cudatoolkit: Fix build failure over missing QT dependencies
+Date: Mon, 19 Jun 2023 20:13:14 +0000
+Message-ID: <238341.c1597708477@nixpkgs.nixlore.dev>
+In-Reply-To: <238341@nixpkgs.nixlore.dev>
+References: <238341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238316#issuecomment-1597664744
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238341#issuecomment-1597708477
+X-GitHub-Login: Dessix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Since this fixes a build-break, and I'm rather new at this to boot, I'd rather attempt that as a second pass- or have someone more familiar with Nix do so @SomeoneSerge; is that acceptable to you?
