@@ -1,22 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
-Date: Mon, 19 Jun 2023 04:10:40 +0000
-Message-ID: <238421.rc1233500290@nixpkgs.nixlore.dev>
-In-Reply-To: <238421@nixpkgs.nixlore.dev>
-References: <238421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cssutils: 2.7.0 -> 2.7.1
+Date: Mon, 19 Jun 2023 04:11:18 +0000
+Message-ID: <238447.merged.1687147878@nixpkgs.nixlore.dev>
+In-Reply-To: <238447@nixpkgs.nixlore.dev>
+References: <238447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#discussion_r1233500290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238447
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3947,6 +3947,13 @@
->      githubId = 17111639;
->      name = "Devin Singh";
->    };
-> +  devpikachu = {
-
-Would you please do this in a separate commit titled `maintainers: add devpikachu`? Thanks!
+Merged into master as 96820ae04b3fc935385e091f3f3f722dc43f02c3.
