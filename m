@@ -1,12 +1,12 @@
 From: "quag" <quag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libnut: init at unstable-2020-11-06
-Date: Mon, 19 Jun 2023 04:44:26 +0000
-Message-ID: <194104.rc1233514639@nixpkgs.nixlore.dev>
-In-Reply-To: <194104.rc1233408802@nixpkgs.nixlore.dev>
-References: <194104@nixpkgs.nixlore.dev> <194104.rc1233408802@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 04:58:09 +0000
+Message-ID: <194104.rc1233526512@nixpkgs.nixlore.dev>
+In-Reply-To: <194104.rc1233409824@nixpkgs.nixlore.dev>
+References: <194104@nixpkgs.nixlore.dev> <194104.rc1233409824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104#discussion_r1233514639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104#discussion_r1233526512
 X-GitHub-Login: quag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/libnut/default.nix b/pkgs/development/libraries/libnut/default.nix
 > @@ -0,0 +1,25 @@
-> +{ stdenv, lib, fetchgit }:
+> [...]
+> +    url = "https://git.ffmpeg.org/nut.git";
+> +    rev = "12f6a7af3e0f34fd957cf078b66f072d3dc695b3";
+> +    sha256 = "1wgl2mb9482c1j3yac0v2ilfjs7gb9mhw9kjnrmlj9kp0whm4l1j";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src/trunk";
+> +  patches = [ ./prefix.patch ];
+> +  dontConfigure = true;
 
-Done! Thank you for the suggestion.
+You are right. I have removed the patch and the dontConfigure = true. The sourceRoot still seems to be required. Do you know a way it can also be removed?
