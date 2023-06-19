@@ -1,26 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contributing: Explain how to run common tests
-Date: Mon, 19 Jun 2023 03:03:28 +0000
-Message-ID: <238501.rc1233475731@nixpkgs.nixlore.dev>
-In-Reply-To: <238501.patch.96299edd4cac@nixpkgs.nixlore.dev>
-References: <238501@nixpkgs.nixlore.dev> <238501.patch.96299edd4cac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap: make sources a non-tarballs.nixos.org FOD
+Date: Mon, 19 Jun 2023 03:03:45 +0000
+Message-ID: <238357.rc1233475852@nixpkgs.nixlore.dev>
+In-Reply-To: <238357.patch.c8080b06a945@nixpkgs.nixlore.dev>
+References: <238357@nixpkgs.nixlore.dev> <238357.patch.c8080b06a945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238501#discussion_r1233475731
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238357#discussion_r1233475852
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -61,6 +61,15 @@ Pull requests should not be squash merged in order to keep complete commit messa
->  This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
->  Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`. For more details consult the git man pages or online resources like [git-rebase.io](https://git-rebase.io/) or [The Pro Git Book](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
->  
-> +## Testing changes
-> +
-> +To run the main types of tests locally:
-> +
-> +- Run [NixOS tests](https://nixos.org/manual/nixos/unstable/#sec-nixos-tests) with `nix-build nixos/tests/NAME.nix`, where `NAME` is the name of a specific test file
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+> @@ -15,20 +18,63 @@ rec {
+>      executable = true;
 
-Should we use `nix-build` or `nix build` ?
+> While it is included in the stage0-posix source bundle and is synced with
+
+Would you mind updating this comment while you're at it to reflect that this binary is no longer in the source bundle?
