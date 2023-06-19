@@ -1,17 +1,24 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: use persistent block device names
-Date: Mon, 19 Jun 2023 11:08:44 +0000
-Message-ID: <236656.c1596987474@nixpkgs.nixlore.dev>
+Date: Mon, 19 Jun 2023 11:17:56 +0000
+Message-ID: <236656.c1597001165@nixpkgs.nixlore.dev>
 In-Reply-To: <236656@nixpkgs.nixlore.dev>
 References: <236656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1596987474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236656#issuecomment-1597001165
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I wasn't expecting `e2fsprogs` to be portable enough to build on Darwin but apparently it is, except that all the tests fail horribly. Not sure if it's just a matter of skipping the tests on Darwin or if something is more fundamentally broken there.
+Unfortunately it is not that simple:
 
-The actual observed issue is that the VM run script references a Linux `mkfs.ext4` (but Darwin versions of all other tools), I guess because `pkgs` here is for the guest system?
+```
+emily@yuyuko ~> /nix/store/66wby349s40sp4pyzj40s01kzrxhpc7f-e2fsprogs-1.47.0-bin/bin/mkfs.ext4 test.img
+mke2fs 1.47.0 (5-Feb-2023)
+dyld[13680]: missing symbol called
+fish: Job 1, '/nix/store/66wby349s40sp4pyzj40…' terminated by signal SIGABRT (Abort)
+```
+
+I don't really have any idea where to start debugging it. Homebrew has a package that apparently works, so it should be possible to fix. I'll try to take a look tomorrow.
