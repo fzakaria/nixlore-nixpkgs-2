@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enochecker-test: init at 0.9.0
-Date: Sun, 18 Jun 2023 23:26:26 +0000
-Message-ID: <237770.rc1233404909@nixpkgs.nixlore.dev>
-In-Reply-To: <237770.patch.70ef85e77867@nixpkgs.nixlore.dev>
-References: <237770@nixpkgs.nixlore.dev> <237770.patch.70ef85e77867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pr-template: Move contributor instructions to CONTRIBUTING.md
+Date: Mon, 19 Jun 2023 02:02:54 +0000
+Message-ID: <238019.c1596377672@nixpkgs.nixlore.dev>
+In-Reply-To: <238019@nixpkgs.nixlore.dev>
+References: <238019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237770#discussion_r1233404909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238019#issuecomment-1596377672
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/enochecker-core/default.nix b/pkgs/development/python-modules/enochecker-core/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "enochecker_core"
-> +  ];
-> +
-> +  # no tests upstream
-> +  doCheck = false;
-> +
-> +  src = fetchPypi {
+Thank you all for the feedback! I'm splitting this up and changing this into a more well-documented set of changes. So far I've split out changes into the following PRs:
 
-src should be between disabled and pythonImportsCheck
+- #238501
+- #238502
+- #238504
+
+@RaitoBezarius Auto-ticking what's been done is outside the scope for this change, since that's a huge job compared to just improving the template a bit.
