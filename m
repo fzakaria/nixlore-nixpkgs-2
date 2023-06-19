@@ -1,55 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] prismlauncher: rename to programs/libs runtimePrograms/runtimeLibs
-Date: Mon, 19 Jun 2023 20:31:07 +0000
-Message-ID: <238645.patch.dc958682e934@nixpkgs.nixlore.dev>
-In-Reply-To: <238645@nixpkgs.nixlore.dev>
-References: <238645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
+Date: Mon, 19 Jun 2023 20:32:02 +0000
+Message-ID: <238625.c1597726376@nixpkgs.nixlore.dev>
+In-Reply-To: <238625@nixpkgs.nixlore.dev>
+References: <238625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238645/commits/dc958682e9342d32d8f587977f8a33a6747fdb2a
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#issuecomment-1597726376
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/games/prismlauncher/wrapper.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-index 7a56be534307..240deec4e2fe 100644
---- a/pkgs/games/prismlauncher/wrapper.nix
-+++ b/pkgs/games/prismlauncher/wrapper.nix
-@@ -50,7 +50,7 @@ symlinkJoin {
- 
-   qtWrapperArgs =
-     let
--      libs = (with xorg; [
-+      runtimeLibs = (with xorg; [
-         libX11
-         libXext
-         libXcursor
-@@ -68,18 +68,18 @@ symlinkJoin {
-       ++ lib.optional textToSpeechSupport flite
-       ++ additionalLibs;
- 
--      programs = [
-+      runtimePrograms = [
-         xorg.xrandr
--        mesa-demos  # need glxinfo
-+        mesa-demos # need glxinfo
-       ]
-       ++ additionalPrograms;
- 
-     in
-     [ "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}" ]
-     ++ lib.optionals stdenv.isLinux [
--      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${lib.makeLibraryPath libs}"
-+      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}"
-       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
--      "--prefix PATH : ${lib.makeBinPath programs}"
-+      "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
-     ];
- 
-   inherit (prismlauncherFinal) meta;
+God I can't work with git.
