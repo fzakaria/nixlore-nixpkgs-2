@@ -1,31 +1,48 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cryptsetup: re-encrypt is a default extension now
-Date: Mon, 19 Jun 2023 00:35:37 +0000
-Message-ID: <238496.patch.ab4146f9332d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cryptsetup: compile against libargon2 by default
+Date: Mon, 19 Jun 2023 00:35:38 +0000
+Message-ID: <238496.patch.df215cfa9a22@nixpkgs.nixlore.dev>
 In-Reply-To: <238496@nixpkgs.nixlore.dev>
 References: <238496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238496/commits/ab4146f9332da846eefa982b0020e76b2f98937d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238496/commits/df215cfa9a2207be6d1ca404c0a78c3c7799aaf6
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can only be disabled.
+This will provide a nice fast Argon2 implementation rather than the slow internal one.
 ---
- pkgs/os-specific/linux/cryptsetup/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/cryptsetup/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index 0e7988f4d99a..37361f74360b 100644
+index 37361f74360b..c56c41624304 100644
 --- a/pkgs/os-specific/linux/cryptsetup/default.nix
 +++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
-   NIX_LDFLAGS = lib.optionalString (stdenv.cc.isGNU && !stdenv.hostPlatform.isStatic) "-lgcc_s";
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, lvm2, json_c, asciidoctor
+ , openssl, libuuid, pkg-config, popt, nixosTests
++, libargon2, withInternalArgon2 ? false
  
-   configureFlags = [
--    "--enable-cryptsetup-reencrypt"
-     "--with-crypto_backend=openssl"
+   # The release tarballs contain precomputed manpage files, so we don't need
+   # to run asciidoctor on the man sources. By avoiding asciidoctor, we make
+@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
      "--disable-ssh-token"
    ] ++ lib.optionals (!rebuildMan) [
+     "--disable-asciidoc"
++  ] ++ lib.optionals (!withInternalArgon2) [
++    "--enable-libargon2"
+   ] ++ lib.optionals stdenv.hostPlatform.isStatic [
+     "--disable-external-tokens"
+     # We have to override this even though we're removing token
+@@ -50,7 +53,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals rebuildMan [ asciidoctor ];
+-  buildInputs = [ lvm2 json_c openssl libuuid popt ];
++  buildInputs = [ lvm2 json_c openssl libuuid popt ] ++ lib.optional (!withInternalArgon2) libargon2;
+ 
+   # The test [7] header backup in compat-test fails with a mysterious
+   # "out of memory" error, even though tons of memory is available.
