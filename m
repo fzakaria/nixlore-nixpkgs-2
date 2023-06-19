@@ -1,16 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fakeroute: 0.2 -> 0.3
-Date: Mon, 19 Jun 2023 21:41:39 +0000
-Message-ID: <238347.c1597794911@nixpkgs.nixlore.dev>
-In-Reply-To: <238347@nixpkgs.nixlore.dev>
-References: <238347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
+Date: Mon, 19 Jun 2023 21:50:35 +0000
+Message-ID: <238378.rc1234498166@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.a7e43128154c@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.a7e43128154c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238347#issuecomment-1597794911
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1234498166
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently half of the socket APIs in BSD, linux and darwin are slightly incompatible.
-For now it will stay linux only.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9559,6 +9559,12 @@
+>      githubId = 782440;
+>      name = "Luna Nova";
+>    };
+> +  lurkki = {
+
+Add yourself to maintainers list as a separate commit (`maintainers: add lurkki`).
