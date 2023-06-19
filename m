@@ -1,73 +1,40 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gow: init at 0-unstable-2025-03-28
-Date: Mon, 19 Jun 2023 11:16:39 +0000
-Message-ID: <238561.patch.47263cda4343@nixpkgs.nixlore.dev>
-In-Reply-To: <238561@nixpkgs.nixlore.dev>
-References: <238561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigervnc: 1.12.0 -> 1.13.1
+Date: Mon, 19 Jun 2023 11:36:30 +0000
+Message-ID: <238562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238561/commits/47263cda43431b0ca656f415c56c987ac9540fa5
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238562
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gow/package.nix | 48 +++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/go/gow/package.nix
+###### Description of changes
+https://github.com/TigerVNC/tigervnc/releases/tag/v1.13.1
+https://github.com/TigerVNC/tigervnc/releases/tag/v1.13.0
 
-diff --git a/pkgs/by-name/go/gow/package.nix b/pkgs/by-name/go/gow/package.nix
-new file mode 100644
-index 000000000000..9586f96ea55d
---- /dev/null
-+++ b/pkgs/by-name/go/gow/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule {
-+  pname = "gow";
-+  version = "0-unstable-2025-03-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "mitranim";
-+    repo = "gow";
-+    rev = "576bf37beebc38106597ce1092f5b438027c8bdc";
-+    hash = "sha256-+1u3eUwo7S7Iun98JobO9Y0nXNo8RVzKlKX5O1QCn/w=";
-+  };
-+
-+  vendorHash = "sha256-L/GyzLH2j1rvSfsuxQ5pC8M42nxZDepuMRiGmKDS3vE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/gow -h
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Missing watch mode for Go commands. Watch Go files and execute a command like \"go run\" or \"go test\"";
-+    longDescription = ''
-+      Go Watch: missing watch mode for the go command. It's invoked exactly
-+      like go, but also watches Go files and reruns on changes.
-+    '';
-+    homepage = "https://github.com/mitranim/gow";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ jk ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "gow";
-+  };
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238562
+base-commit: 607b9c86822a5ab4e81d35164ec0d532ef3dece8
