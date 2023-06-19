@@ -1,37 +1,31 @@
-From: "Shashwat Ganesh" <57328978+kknives@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librealsense: Refactor postInstall for better clarity
-Date: Mon, 19 Jun 2023 16:47:10 +0000
-Message-ID: <238621.patch.85b87c5cc408@nixpkgs.nixlore.dev>
-In-Reply-To: <238621@nixpkgs.nixlore.dev>
-References: <238621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Mon, 19 Jun 2023 16:47:48 +0000
+Message-ID: <238622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238621/commits/85b87c5cc408a3561c57d21c7bfb733d1f7f7f41
-X-GitHub-Login: kknives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238622
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librealsense/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-index cb7c64b57586..cfe7fb89bd56 100644
---- a/pkgs/development/libraries/librealsense/default.nix
-+++ b/pkgs/development/libraries/librealsense/default.nix
-@@ -78,11 +78,11 @@ stdenv.mkDerivation rec {
-   # script does not do this, and it's questionable if intel knows it should be
-   # done
-   # ( https://github.com/IntelRealSense/meta-intel-realsense/issues/20 )
--  postInstall = lib.optionalString enablePython  ''
--    cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
--  '' + ''
-+  postInstall = ''
-     substituteInPlace $out/lib/cmake/realsense2/realsense2Targets.cmake \
-     --replace "\''${_IMPORT_PREFIX}/include" "$dev/include"
-+  '' + lib.optionalString enablePython  ''
-+    cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
-   '';
- 
-   meta = with lib; {
+Updated the default cudaPackages from 11.7 to 11.8 to address https://github.com/NixOS/nixpkgs/issues/222778. Pytorch doesn't support 12, yet, so this is an interim change. A nixpkgs-review with cudaSupport enabled is forthcoming.
+
+Replaces 224927.
+
+@ConnorBaker, @samuela, @SomeoneSerge - ugh, sorry about 224927. I think I managed to salvage the changes here.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238622
+base-commit: 97f556cac1530ab7fd1dc75c4066fc9405f00cce
