@@ -1,40 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.camomile_0_8_2: drop
-Date: Mon, 19 Jun 2023 04:41:33 +0000
-Message-ID: <238511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.camomile_0_8_2: drop
+Date: Mon, 19 Jun 2023 04:41:34 +0000
+Message-ID: <238511.patch.14c735ccf7cb@nixpkgs.nixlore.dev>
+In-Reply-To: <238511@nixpkgs.nixlore.dev>
+References: <238511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238511/commits/14c735ccf7cbd829c48b77eb02f226fb3972b53d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Seems orphaned.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238511
-base-commit: f6054413cfd771aa9c71c67a89b5a9c9daa08a3b
+ .../ocaml-modules/camomile/0.8.2.nix          | 32 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  1 -
+ 2 files changed, 33 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/camomile/0.8.2.nix
+
+diff --git a/pkgs/development/ocaml-modules/camomile/0.8.2.nix b/pkgs/development/ocaml-modules/camomile/0.8.2.nix
+deleted file mode 100644
+index 502e517b2a9d..000000000000
+--- a/pkgs/development/ocaml-modules/camomile/0.8.2.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{stdenv, lib, fetchurl, ocaml, findlib, camlp4}:
+-
+-if lib.versionAtLeast ocaml.version "4.05"
+-then throw "camomile-0.8.2 is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation rec {
+-  pname = "camomile";
+-  version = "0.8.2";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/camomile/camomile-${version}.tar.bz2";
+-    sha256 = "0x43pjxx70kgip86mmdn08s97k4qzdqc8i79xfyyx28smy1bsa00";
+-  };
+-
+-  nativeBuildInputs = [ ocaml findlib camlp4 ];
+-
+-  strictDeps = true;
+-
+-  createFindlibDestdir = true;
+-
+-  meta = {
+-    homepage = "http://camomile.sourceforge.net/";
+-    description = "A comprehensive Unicode library for OCaml";
+-    license = lib.licenses.lgpl21;
+-    branch = "0.8.2";
+-    inherit (ocaml.meta) platforms;
+-    maintainers = [
+-      lib.maintainers.maggesi
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 64fabf5d1b32..8f455480f8df 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -156,7 +156,6 @@ let
+       if lib.versionOlder "4.02" ocaml.version
+       then callPackage ../development/ocaml-modules/camomile { }
+       else callPackage ../development/ocaml-modules/camomile/0.8.5.nix { };
+-    camomile_0_8_2 = callPackage ../development/ocaml-modules/camomile/0.8.2.nix { };
+ 
+     caqti = callPackage ../development/ocaml-modules/caqti { };
+ 
