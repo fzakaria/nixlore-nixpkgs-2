@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 2.2.0 -> 2.2.1
-Date: Mon, 19 Jun 2023 03:59:55 +0000
-Message-ID: <238450.merged.1687147195@nixpkgs.nixlore.dev>
-In-Reply-To: <238450@nixpkgs.nixlore.dev>
-References: <238450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: support `aarch64-linux`
+Date: Mon, 19 Jun 2023 04:00:22 +0000
+Message-ID: <238506.rc1233496011@nixpkgs.nixlore.dev>
+In-Reply-To: <238506.rc1233494452@nixpkgs.nixlore.dev>
+References: <238506@nixpkgs.nixlore.dev> <238506.rc1233494452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238450
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238506#discussion_r1233496011
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a0e1e22fef38eb162156e577dd8242780422f29.
+> diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+> @@ -64,16 +64,26 @@ let
+> [...]
+>    ];
+>  
+> +  version = "2023.3";
+> +
+> +  srcs = {
+> +    "x86_64-linux" = fetchurl {
+> +      url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
+> +      sha256 = "sha256-+XK9xUeSs93egmtsQ7qATug/n9taeQkmc4ZgObPYvn4=";
+
+Updated :+1:
