@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_15: init at 1.15.0
-Date: Mon, 19 Jun 2023 14:54:57 +0000
-Message-ID: <238583.c1597331665@nixpkgs.nixlore.dev>
-In-Reply-To: <238583@nixpkgs.nixlore.dev>
-References: <238583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use cfg.host.pkgs
+Date: Mon, 19 Jun 2023 15:02:31 +0000
+Message-ID: <238596.r1486426667@nixpkgs.nixlore.dev>
+In-Reply-To: <238596@nixpkgs.nixlore.dev>
+References: <238596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238583#issuecomment-1597331665
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596#pullrequestreview-1486426667
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! It looks like we are going to have to pin the elixir version for those failing dependencies at some point. Ill let the maintainers have a look.
+Approved.
+
+Thank you! This looks right (dunno about the `closureInfo` but I'll defer to you). I'll look into `e2fsprogs` myself soon.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
