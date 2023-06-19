@@ -1,23 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Mon, 19 Jun 2023 22:26:52 +0000
-Message-ID: <238331.rc1234526820@nixpkgs.nixlore.dev>
-In-Reply-To: <238331.rc1233305043@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev> <238331.rc1233305043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
+Date: Mon, 19 Jun 2023 22:36:49 +0000
+Message-ID: <238378.rc1234530793@nixpkgs.nixlore.dev>
+In-Reply-To: <238378.patch.22f9b7b27941@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev> <238378.patch.22f9b7b27941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#discussion_r1234526820
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#discussion_r1234530793
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5534,18 +5534,18 @@ with pkgs;
->    # example of an error which this fixes
->    # [Errno 8] Exec format error: './gdk3-scan'
->    mesonEmulatorHook =
-> -    if (!stdenv.buildPlatform.canExecute stdenv.targetPlatform) then
-> +    if (!lib.systems.canExecute stdenv.buildPlatform stdenv.targetPlatform) then
+> diff --git a/pkgs/development/libraries/libvoikko/default.nix b/pkgs/development/libraries/libvoikko/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    python3
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://voikko.puimula.org/";
+> +    description = "Finnish language processing library";
+> +    license = licenses.lgpl21Plus;
+> +    maintainers = with maintainers; [ lurkki ];
 
-Figured out what was irking me, let's discuss at https://github.com/NixOS/nixpkgs/pull/238654.
+```suggestion
+    maintainers = with maintainers; [ lurkki ];
+    platforms = platforms.unix;
+```
