@@ -1,42 +1,61 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd: secureboot experiment with addons
-Date: Mon, 19 Jun 2023 00:41:23 +0000
-Message-ID: <238498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemdMinimal: expose `withRepart` flag and disable it
+Date: Mon, 19 Jun 2023 00:41:24 +0000
+Message-ID: <238498.patch.15ed3567c5d0@nixpkgs.nixlore.dev>
+In-Reply-To: <238498@nixpkgs.nixlore.dev>
+References: <238498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238498/commits/15ed3567c5d0871274d5a05fa1d94a7a14b7fd51
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-For **systemd reviewers**: you are interested into the v254 bump commit for your own consumption. Otherwise, this is an internal development PR for showcase purpose.
-
-For **lanzaboote contributors**: you are not interested here except if you want to touch systemd or read systemd stuff, everything should happen downstream in lanzaboote branch.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+systemd-repart relies on cryptsetup to perform LUKS operations,
+therefore, it's not suitable for systemdMinimal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238498
-base-commit: c1bca7fe84c646cfd4ebf3482c0e6317a0b13f22
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index fd5ca2df5a94..f419c5868ec7 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -89,6 +89,7 @@
+ , withCompression ? true  # adds bzip2, lz4, xz and zstd
+ , withCoredump ? true
+ , withCryptsetup ? true
++, withRepart ? true
+ , withDocumentation ? true
+ , withEfi ? stdenv.hostPlatform.isEfi
+ , withFido2 ? true
+@@ -141,6 +142,7 @@ assert withCoredump -> withCompression;
+ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+ assert withUkify -> withEfi;
++assert withRepart -> withCryptsetup;
+ 
+ let
+   wantCurl = withRemote || withImportd;
+@@ -482,6 +484,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dlibcurl=${lib.boolToString wantCurl}"
+     "-Dlibidn=false"
+     "-Dlibidn2=${lib.boolToString withLibidn2}"
++    "-Drepart=${lib.boolToString withRepart}"
+     "-Dquotacheck=false"
+     "-Dldconfig=false"
+     "-Dsmack=true"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index debd2a6ae5e6..fb5f3338d745 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27891,6 +27891,7 @@ with pkgs;
+     withCompression = false;
+     withCoredump = false;
+     withCryptsetup = false;
++    withRepart = false;
+     withDocumentation = false;
+     withEfi = false;
+     withFido2 = false;
