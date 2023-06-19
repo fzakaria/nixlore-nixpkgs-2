@@ -1,17 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Erlang: fix cross compilation
-Date: Tue, 21 Mar 2023 06:54:08 +0000
-Message-ID: <100835.c1477356490@nixpkgs.nixlore.dev>
-In-Reply-To: <100835@nixpkgs.nixlore.dev>
-References: <100835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh plugins: use omz-compatible paths
+Date: Mon, 19 Jun 2023 17:05:17 +0000
+Message-ID: <101007.c1597501220@nixpkgs.nixlore.dev>
+In-Reply-To: <101007@nixpkgs.nixlore.dev>
+References: <101007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100835#issuecomment-1477356490
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101007#issuecomment-1597501220
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please go work on it! I want it!
-
-But note that i tried the intermediary derivation and i never got it to work. It always pick the wrong system-arch triplet.
+Hi, I'm so sorry no one reviewed this especially since this was your first pr. I sadly don't know zsh well enough to reviews this. Are you still interested in getting this merged, if you are just ping me and I will ask in the matrix if some one could review this.
