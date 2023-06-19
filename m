@@ -1,41 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscenegraph: unbreak on darwin
-Date: Mon, 19 Jun 2023 06:02:53 +0000
-Message-ID: <238524.patch.b725745509f5@nixpkgs.nixlore.dev>
-In-Reply-To: <238524@nixpkgs.nixlore.dev>
-References: <238524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patch-shebangs: add a flag to update shebangs with store paths
+Date: Mon, 19 Jun 2023 06:05:59 +0000
+Message-ID: <238525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238524/commits/b725745509f5599e62b162679e9338647dec67e3
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238525
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openscenegraph/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
-index 8fc4539c6687..42bcf436b9a2 100644
---- a/pkgs/development/libraries/openscenegraph/default.nix
-+++ b/pkgs/development/libraries/openscenegraph/default.nix
-@@ -39,8 +39,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config cmake doxygen ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals (!stdenv.isDarwin) [
-     libX11 libXinerama libXrandr libGLU libGL
-+  ] ++ [
-     glib ilmbase libxml2 pcre zlib
-   ] ++ lib.optional jpegSupport libjpeg
-     ++ lib.optional exrSupport openexr
-@@ -62,6 +63,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional sdlSupport SDL2
-     ++ lib.optional restSupport asio
-     ++ lib.optionals withExamples [ fltk ]
-+    ++ lib.optionals (!stdenv.isDarwin) [  ]
-     ++ lib.optionals stdenv.isDarwin [ AGL Accelerate Carbon Cocoa Foundation ]
-     ++ lib.optional (restSupport || colladaSupport) boost
-   ;
+This change adds a flag to update shebang paths that point to the Nix store. This is particularly useful when a cross-compiled package uses same script at compile-time and run-time, but the interpreter must be changed since hostPlatform ≠ buildPlatform.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238525
+base-commit: a452e85f106ee2667a7bc9fa2e21e29ab4de99d2
