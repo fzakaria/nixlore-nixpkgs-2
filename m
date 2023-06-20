@@ -1,30 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 16:01:46 +0000
-Message-ID: <238777.rc1235486103@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snagboot: 1.0 -> 1.1
+Date: Tue, 20 Jun 2023 16:01:50 +0000
+Message-ID: <238780.r1488502100@nixpkgs.nixlore.dev>
+In-Reply-To: <238780@nixpkgs.nixlore.dev>
+References: <238780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235486103
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238780#pullrequestreview-1488502100
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +, protobufc
-> +, pkg-config
-> +, fuse3
-> +, meson
-> +, ninja
-> +, libselinux
-> +, jitterentropy
-> +, selinuxSupport ? false
+Approved.
 
-To keep it consistent with the other options, this should be 
-```suggestion
-, selinux ? false
-```
+Can't test with hardware but it builds fine.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
