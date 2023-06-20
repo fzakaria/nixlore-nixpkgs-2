@@ -1,36 +1,36 @@
-From: "Oliver Richter" <oliver.richter@secunet.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] add orichter as maintainer
-Date: Tue, 20 Jun 2023 15:48:31 +0000
-Message-ID: <238777.patch.e3db2a39c2c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] add thillux to maintainer list
+Date: Tue, 20 Jun 2023 15:48:32 +0000
+Message-ID: <238777.patch.4d06b4373c62@nixpkgs.nixlore.dev>
 In-Reply-To: <238777@nixpkgs.nixlore.dev>
 References: <238777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777/commits/e3db2a39c2c8982edc16a19650f578f2cd223748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777/commits/4d06b4373c62596f7bfad6cc037ebe3cf52e6d65
 X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Oliver Richter <richter-oliver@gmx.net>
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
  maintainers/maintainer-list.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2b1df9ae0b31..1dfd2666611e 100644
+index 1dfd2666611e..4e3ca2fd13b6 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -12389,6 +12389,12 @@
-     githubId = 75299;
-     name = "Malcolm Matalka";
+@@ -16381,6 +16381,12 @@
+     github = "thielema";
+     githubId = 898989;
    };
-+  orichter = {
-+    email = "richter-oliver@gmx.net";
-+    github = "RichterOliver";
-+    githubId = 135209509;
-+    name = "Oliver Richter";
++  thillux = {
++    name = "Markus Theil";
++    email = "theil.markus@gmail.com";
++    github = "thillux";
++    githubId = 2171995;
 +  };
-   orivej = {
-     email = "orivej@gmx.fr";
-     github = "orivej";
+   thilobillerbeck = {
+     name = "Thilo Billerbeck";
+     email = "thilo.billerbeck@officerent.de";
