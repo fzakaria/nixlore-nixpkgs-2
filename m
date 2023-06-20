@@ -1,36 +1,57 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snagboot: 1.0 -> 1.1
-Date: Tue, 20 Jun 2023 15:56:37 +0000
-Message-ID: <238780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snagboot: 1.0 -> 1.1
+Date: Tue, 20 Jun 2023 15:56:38 +0000
+Message-ID: <238780.patch.9d905447da51@nixpkgs.nixlore.dev>
+In-Reply-To: <238780@nixpkgs.nixlore.dev>
+References: <238780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238780/commits/9d905447da5179f5887224f2eac8b2e5c46ceba0
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238780
-base-commit: 2c9ecd1f0400076a4d6b2193ad468ff0a7e7fdc5
+ pkgs/applications/misc/snagboot/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/snagboot/default.nix b/pkgs/applications/misc/snagboot/default.nix
+index 5618078d419c..35ac8b28aa99 100644
+--- a/pkgs/applications/misc/snagboot/default.nix
++++ b/pkgs/applications/misc/snagboot/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "snagboot";
+-  version = "1.0";
++  version = "1.1";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "bootlin";
+     repo = "snagboot";
+     rev = "v${version}";
+-    hash = "sha256-QqGeELm2seX3tIKQvuXp9VsNDah+m9FNcaEVk6TMP0U=";
++    hash = "sha256-MU6LzjH6s2MS7T3u1OUeJ5ZmWgL0otA/q0ylwTNH4fA=";
+   };
+ 
+   passthru = {
+@@ -56,14 +56,14 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   postInstall = lib.optionalString stdenv.isLinux ''
+-    rules="src/snagrecover/80-snagboot.rules"
++    rules="src/snagrecover/50-snagboot.rules"
+     if [ ! -f "$rules" ]; then
+         echo "$rules is missing, must update the Nix file."
+         exit 1
+     fi
+ 
+     mkdir -p "$out/lib/udev/rules.d"
+-    cp "$rules" "$out/lib/udev/rules.d/80-snagboot.rules"
++    cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
+   '';
+ 
+   # There are no tests
