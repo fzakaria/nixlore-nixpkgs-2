@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 16:09:07 +0000
-Message-ID: <238777.rc1235494633@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maven: refactor
+Date: Tue, 20 Jun 2023 16:09:25 +0000
+Message-ID: <238764.rc1235495012@nixpkgs.nixlore.dev>
+In-Reply-To: <238764.patch.00bc3c531dc3@nixpkgs.nixlore.dev>
+References: <238764@nixpkgs.nixlore.dev> <238764.patch.00bc3c531dc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235494633
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764#discussion_r1235495012
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
-> @@ -0,0 +1,82 @@
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+> @@ -1,21 +1,43 @@
 > [...]
-> +    cp -r ../addon/linux_esdm_es/*.patch $out/addon/linux_esdm_es/
-> +  '';
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+> -  inherit jdk;
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +  meta = {
-> +    homepage = "https://www.chronox.de/esdm.html";
-> +    description = "Entropy Source and DRNG Manager in user space";
-> +    license = [ lib.licenses.gpl2Only lib.licenses.bsd3 ];
-> +    platforms = lib.platforms.all;
+> +    mkdir -p $out/maven
+> +    cp -r ${finalAttrs.pname}-${finalAttrs.version}/* $out/maven
 
-Does this really run on all platforms? It seems like this is something that only works on Linux.
+Does everything need to be copied over?
