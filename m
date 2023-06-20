@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/public-inbox: remove unused indexing code
-Date: Tue, 20 Jun 2023 16:32:11 +0000
-Message-ID: <237777.r1488554937@nixpkgs.nixlore.dev>
-In-Reply-To: <237777@nixpkgs.nixlore.dev>
-References: <237777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] public-inbox: add xapian to PATH
+Date: Tue, 20 Jun 2023 16:58:47 +0000
+Message-ID: <237781.merged.1687280327@nixpkgs.nixlore.dev>
+In-Reply-To: <237781@nixpkgs.nixlore.dev>
+References: <237781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237777#pullrequestreview-1488554937
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237781
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Merged into master as c2730b96dc6130cece9eb0546b2eb74b44cefcda.
