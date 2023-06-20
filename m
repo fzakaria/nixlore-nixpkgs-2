@@ -1,15 +1,19 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: pin icu to 72, fix timezone issue
-Date: Tue, 20 Jun 2023 08:49:57 +0000
-Message-ID: <238700.c1598373517@nixpkgs.nixlore.dev>
-In-Reply-To: <238700@nixpkgs.nixlore.dev>
-References: <238700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-cli: convert to mavenfod
+Date: Tue, 20 Jun 2023 08:51:58 +0000
+Message-ID: <238703.c1598376535@nixpkgs.nixlore.dev>
+In-Reply-To: <238703@nixpkgs.nixlore.dev>
+References: <238703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238700#issuecomment-1598373517
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238703#issuecomment-1598376535
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this fix. I can confirm #238025 is fixed after pinning icu back with this patch.
+Result of `nixpkgs-review pr 238703` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jd-cli
