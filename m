@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: make sources a non-tarballs.nixos.org FOD
-Date: Tue, 20 Jun 2023 01:46:14 +0000
-Message-ID: <238357.c1598002333@nixpkgs.nixlore.dev>
-In-Reply-To: <238357@nixpkgs.nixlore.dev>
-References: <238357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.826 -> 1.1.897
+Date: Tue, 20 Jun 2023 02:23:03 +0000
+Message-ID: <238414.merged.1687227783@nixpkgs.nixlore.dev>
+In-Reply-To: <238414@nixpkgs.nixlore.dev>
+References: <238414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238357#issuecomment-1598002333
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238414
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs would you be interested in adding yourself the `minimal-bootstrap` maintainers team as well?
+Merged into master as 54be4c58364e1cee3de4df7dfe48955cf4fa11c7.
