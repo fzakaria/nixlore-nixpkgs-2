@@ -1,40 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluent-gtk-theme: 2022-12-15 -> 2023-06-20
-Date: Tue, 20 Jun 2023 20:21:57 +0000
-Message-ID: <238821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluent-gtk-theme: 2022-12-15 -> 2023-06-20
+Date: Tue, 20 Jun 2023 20:21:58 +0000
+Message-ID: <238821.patch.0572036c33d0@nixpkgs.nixlore.dev>
+In-Reply-To: <238821@nixpkgs.nixlore.dev>
+References: <238821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238821/commits/0572036c33d09d8a2fd79ca22f2319c2c12ef47b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to version [2023-06-20](https://github.com/vinceliuice/Fluent-gtk-theme/releases/tag/2023-06-20)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238821
-base-commit: 46e5e1edd559a94b44dd8d14eebdcc54a9c74584
+ pkgs/data/themes/fluent-gtk-theme/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/fluent-gtk-theme/default.nix b/pkgs/data/themes/fluent-gtk-theme/default.nix
+index 3359e6e1b128..b6f3fdc092ea 100644
+--- a/pkgs/data/themes/fluent-gtk-theme/default.nix
++++ b/pkgs/data/themes/fluent-gtk-theme/default.nix
+@@ -23,13 +23,13 @@ lib.checkListOfEnum "${pname}: tweaks" [ "solid" "float" "round" "blur" "noborde
+ 
+ stdenvNoCC.mkDerivation rec {
+   inherit pname;
+-  version = "2022-12-15";
++  version = "2023-06-20";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-lGT6MIpc7cdAznZlbSJJ7aBzZPHucyfR8ZNMdJI0LP8=";
++    hash = "sha256-hUXlzLdcWeOHEJx3+vCMpxvJst6Rr8ISvlzlsUgCrhg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,6 +57,7 @@ stdenvNoCC.mkDerivation rec {
+       ${lib.optionalString (colorVariants != []) "--color " + builtins.toString colorVariants} \
+       ${lib.optionalString (sizeVariants != []) "--size " + builtins.toString sizeVariants} \
+       ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
++      --icon nixos \
+       --dest $out/share/themes
+ 
+     jdupes --quiet --link-soft --recurse $out/share
