@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stratovirt: init at 2.2.0
-Date: Tue, 20 Jun 2023 12:43:02 +0000
-Message-ID: <238022.c1598699942@nixpkgs.nixlore.dev>
-In-Reply-To: <238022@nixpkgs.nixlore.dev>
-References: <238022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {guacamole-server,guacamole-client}: init at 1.5.2
+Date: Tue, 20 Jun 2023 13:20:49 +0000
+Message-ID: <237824.rc1235259078@nixpkgs.nixlore.dev>
+In-Reply-To: <237824.rc1235171299@nixpkgs.nixlore.dev>
+References: <237824@nixpkgs.nixlore.dev> <237824.rc1235171299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238022#issuecomment-1598699942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237824#discussion_r1235259078
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+> diff --git a/nixos/modules/services/web-apps/guacamole-client.nix b/nixos/modules/services/web-apps/guacamole-client.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +in
+> +{
+> +  options = {
+> +    services.guacamole-client = {
+> +      enable = lib.mkEnableOption (lib.mdDoc "Apache Guacamole Client (Tomcat)");
+> +      package = lib.mkPackageOptionMD pkgs "guacamole-client" { };
+> +
+> +      guacamoleProperties = lib.mkOption {
+
+Fixed.
