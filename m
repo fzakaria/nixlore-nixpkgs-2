@@ -1,45 +1,86 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymatgen-lammps: remove
-Date: Tue, 20 Jun 2023 13:06:18 +0000
-Message-ID: <238756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymatgen-lammps: remove
+Date: Tue, 20 Jun 2023 13:06:19 +0000
+Message-ID: <238756.patch.fb8b386820cb@nixpkgs.nixlore.dev>
+In-Reply-To: <238756@nixpkgs.nixlore.dev>
+References: <238756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238756/commits/fb8b386820cb5c86dc07ca5d24484d74b2cea90b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This library has not been maintained for several years and has been broken.
-https://gitlab.com/costrouc/pymatgen-lammps
-
-Related packages have already removed in #129085.
-
-relates to #95265
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238756
-base-commit: 6b08e553b4d829ce2758b68a8fa783100667f5af
+ .../pymatgen-lammps/default.nix               | 34 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pymatgen-lammps/default.nix
+
+diff --git a/pkgs/development/python-modules/pymatgen-lammps/default.nix b/pkgs/development/python-modules/pymatgen-lammps/default.nix
+deleted file mode 100644
+index b1b5cf473855..000000000000
+--- a/pkgs/development/python-modules/pymatgen-lammps/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib
+-, fetchurl
+-, buildPythonPackage
+-, pymatgen
+-, pytest-runner
+-, pytestCheckHook
+-, isPy3k
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pymatgen-lammps";
+-  version = "0.4.5";
+-  disabled = !isPy3k;
+-
+-  src = fetchurl {
+-     url = "https://gitlab.com/costrouc/${pname}/-/archive/v${version}/${pname}-v${version}.tar.gz";
+-     sha256 = "0shldl8is3195jmji7dr3zsh1bzxlahaqrmpr28niks7nnfj80fx";
+-  };
+-
+-  buildInputs = [ pytest-runner ];
+-  nativeCheckInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [ pymatgen ];
+-
+-  pythonImportsCheck = [ "pmg_lammps" ];
+-
+-  meta = {
+-    description = "A LAMMPS wrapper using pymatgen";
+-    homepage = "https://gitlab.com/costrouc/pymatgen-lammps";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ costrouc ];
+-    # not compatible with recent versions of pymatgen
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 11052f5cde5b..7bd25d88ae49 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -222,6 +222,7 @@ mapAliases ({
+   pyjson5 = json5; # added 2022-08-28
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+   PyLD = pyld; # added 2022-06-22
++  pymatgen-lammps = throw "pymatgen-lammps has been removed because it is unmaintained and broken"; # added 2023-06-20
+   pymc3 = pymc; # added 2022-06-05, module was rename starting with 4.0.0
+   pymssql = throw "pymssql has been abandoned upstream."; # added 2020-05-04
+   PyMVGLive = pymvglive; # added 2023-02-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7d3e4d186a17..51321b147131 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8897,8 +8897,6 @@ self: super: with self; {
+ 
+   pymatgen = callPackage ../development/python-modules/pymatgen { };
+ 
+-  pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
+-
+   pymaven-patch = callPackage ../development/python-modules/pymaven-patch { };
+ 
+   pymavlink = callPackage ../development/python-modules/pymavlink { };
