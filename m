@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.24.0 -> 2023.26.0
-Date: Tue, 20 Jun 2023 19:04:08 +0000
-Message-ID: <238720.merged.1687287848@nixpkgs.nixlore.dev>
-In-Reply-To: <238720@nixpkgs.nixlore.dev>
-References: <238720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.mmh3: 3.1.0 -> 4.0.0
+Date: Tue, 20 Jun 2023 19:04:10 +0000
+Message-ID: <238686.r1488839885@nixpkgs.nixlore.dev>
+In-Reply-To: <238686@nixpkgs.nixlore.dev>
+References: <238686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238720
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238686#pullrequestreview-1488839885
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a224021ca6f4caa3b9523d7952ce21f1e96192dd.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
