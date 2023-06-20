@@ -1,15 +1,15 @@
-From: "RusticCraftsman" <RusticCraftsman@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
-Date: Mon, 19 Jun 2023 22:54:06 +0000
-Message-ID: <234801.reopened.1687215246@nixpkgs.nixlore.dev>
-In-Reply-To: <234801@nixpkgs.nixlore.dev>
-References: <234801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kmapper: mark broken
+Date: Tue, 20 Jun 2023 02:24:44 +0000
+Message-ID: <235004.merged.1687227884@nixpkgs.nixlore.dev>
+In-Reply-To: <235004@nixpkgs.nixlore.dev>
+References: <235004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234801
-X-GitHub-Login: RusticCraftsman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235004
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b244a6b8ff76dd1446ae2793631b4a1e7721502c.
