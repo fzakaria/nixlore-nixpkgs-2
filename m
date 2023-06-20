@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lennihein" <lennihein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pyopnsense: 0.3.0 -> 0.4.0
-Date: Tue, 20 Jun 2023 07:25:08 +0000
-Message-ID: <238712.c1598256535@nixpkgs.nixlore.dev>
-In-Reply-To: <238712@nixpkgs.nixlore.dev>
-References: <238712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gitkraken: 9.4.0 -> 9.5.1
+Date: Tue, 20 Jun 2023 07:25:50 +0000
+Message-ID: <238648.c1598257378@nixpkgs.nixlore.dev>
+In-Reply-To: <238648@nixpkgs.nixlore.dev>
+References: <238648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238712#issuecomment-1598256535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238648#issuecomment-1598257378
+X-GitHub-Login: lennihein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.opnsense
-- python310Packages.pyopnsense
-- python310Packages.pyopnsense.dist
-- python311Packages.pyopnsense
-- python311Packages.pyopnsense.dist
+@wegank sorry, I checked beforehand, we almost created the PR at the same time ^^
