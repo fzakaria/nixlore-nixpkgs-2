@@ -1,27 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo: old -> 10.0.5
-Date: Tue, 20 Jun 2023 20:44:51 +0000
-Message-ID: <237892.rc1235808897@nixpkgs.nixlore.dev>
-In-Reply-To: <237892.patch.e85228766cff@nixpkgs.nixlore.dev>
-References: <237892@nixpkgs.nixlore.dev> <237892.patch.e85228766cff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mips64-linux: declare it an n32 ABI target
+Date: Tue, 20 Jun 2023 22:14:06 +0000
+Message-ID: <237815.c1599643549@nixpkgs.nixlore.dev>
+In-Reply-To: <237815@nixpkgs.nixlore.dev>
+References: <237815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237892#discussion_r1235808897
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237815#issuecomment-1599643549
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/pharo/default.nix b/pkgs/development/pharo/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    cmake --build . --target=install
-> +    mkdir -p "$out/lib"
-> +    mkdir "$out/bin"
-> +    cp build/vm/*.so* "$out/lib/"
-> +    cp build/vm/pharo "$out/bin/.pharo"
-> +    cat >"$out/bin/pharo" <<EOF
+At the risk of stating the obvious `mips64-linux` (and `mips64el-linux`) is already an ...:
 
-This should be possible using wrapProgram / makeWrapper. See the nixpkgs manual and other derivations for some info
+```
+# in nixpkgs.git adjusted to use `gcc-13`:
+
+$ nix build -f. re2c --argstr crossSystem mips64-linux re2c && file result/bin/re2c; nix build -f. re2c --argstr crossSystem mips64el-linux re2c && file result/bin/re2c
+result/bin/re2c: ELF 32-bit MSB executable, MIPS, N32 MIPS-III version 1 (SYSV), dynamically linked, interpreter /nix/store/0m8xmj5xamldxf3rxvpf2cdx2j3idpv3-glibc-mips64-unknown-linux-gnu-2.37-8/lib/ld.so.1, for GNU/Linux 3.10.0, not stripped
+result/bin/re2c: ELF 32-bit LSB executable, MIPS, N32 MIPS-III version 1 (SYSV), dynamically linked, interpreter /nix/store/nb5jwa0xy04rfz78arwg2mla7xhfv493-glibc-mips64el-unknown-linux-gnu-2.37-8/lib/ld.so.1, for GNU/Linux 3.10.0, not stripped
+```
+
+...  `n32` ABI in `nixpkgs` on `gcc`.
+
+AFAIU the change did not alter this fact and only exposed it to the packages so they would enable the usual `n32`-specific workarounds. It would be nice if predicate did not lie at least for these `mips64-unknown-linux-gnu` / `mips64el-unknown-linux-gnu` cases.
