@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topiary: 0.2.2 -> 0.2.3
-Date: Tue, 20 Jun 2023 14:34:02 +0000
-Message-ID: <238767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topiary: 0.2.2 -> 0.2.3
+Date: Tue, 20 Jun 2023 14:34:03 +0000
+Message-ID: <238767.patch.7a221a0f19a2@nixpkgs.nixlore.dev>
+In-Reply-To: <238767@nixpkgs.nixlore.dev>
+References: <238767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238767/commits/7a221a0f19a2bf359565745fc5766ece964e52d1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,150 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tweag/topiary/compare/v0.2.2...v0.2.3
 
 Changelog: https://github.com/tweag/topiary/blob/v0.2.3/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238767
-base-commit: 7e55510ba2f90f121fa136a0683f5e1d8101ff3c
+ .../development/tools/misc/topiary/Cargo.lock | 49 ++++++++++++++++---
+ .../tools/misc/topiary/default.nix            |  5 +-
+ 2 files changed, 46 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/topiary/Cargo.lock b/pkgs/development/tools/misc/topiary/Cargo.lock
+index 5a3c3f13b9ca..0314a5cdf35b 100644
+--- a/pkgs/development/tools/misc/topiary/Cargo.lock
++++ b/pkgs/development/tools/misc/topiary/Cargo.lock
+@@ -411,6 +411,15 @@ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6184e33543162437515c2e2b48714794e37845ec9851711914eec9d308f6ebe8"
+ 
++[[package]]
++name = "directories"
++version = "5.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a49173b84e034382284f27f1af4dcbbd231ffa358c0fe316541a7337f376a35"
++dependencies = [
++ "dirs-sys",
++]
++
+ [[package]]
+ name = "dirs-next"
+ version = "2.0.0"
+@@ -421,6 +430,18 @@ dependencies = [
+  "dirs-sys-next",
+ ]
+ 
++[[package]]
++name = "dirs-sys"
++version = "0.4.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "520f05a5cbd335fae5a99ff7a6ab8627577660ee5cfd6a94a6a929b52ff0321c"
++dependencies = [
++ "libc",
++ "option-ext",
++ "redox_users",
++ "windows-sys",
++]
++
+ [[package]]
+ name = "dirs-sys-next"
+ version = "0.1.2"
+@@ -786,6 +807,12 @@ version = "11.1.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0ab1bc2a289d34bd04a330323ac98a1b4bc82c9d9fcb1e66b63caa84da26b575"
+ 
++[[package]]
++name = "option-ext"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
++
+ [[package]]
+ name = "os_str_bytes"
+ version = "6.5.1"
+@@ -1082,6 +1109,15 @@ dependencies = [
+  "serde_derive",
+ ]
+ 
++[[package]]
++name = "serde-toml-merge"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a78072b550e5c20bc4a9d1384be28809cbdb7b25b2b4707ddc6d908b7e6de3bf"
++dependencies = [
++ "toml",
++]
++
+ [[package]]
+ name = "serde_derive"
+ version = "1.0.164"
+@@ -1360,7 +1396,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "topiary"
+-version = "0.2.2"
++version = "0.2.3"
+ dependencies = [
+  "clap 4.3.3",
+  "criterion",
+@@ -1391,12 +1427,14 @@ dependencies = [
+ 
+ [[package]]
+ name = "topiary-cli"
+-version = "0.2.2"
++version = "0.2.3"
+ dependencies = [
+  "assert_cmd",
+  "clap 4.3.3",
++ "directories",
+  "env_logger",
+  "log",
++ "serde-toml-merge",
+  "tempfile",
+  "tokio",
+  "toml",
+@@ -1405,7 +1443,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "topiary-playground"
+-version = "0.2.2"
++version = "0.2.3"
+ dependencies = [
+  "cfg-if",
+  "itertools",
+@@ -1467,9 +1505,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "tree-sitter-ocaml"
+-version = "0.20.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fd16598f40f35974b5e5ec503fcea921d20cefbd8eaf0914ce6bd6edfbb5cee4"
++version = "0.20.1"
++source = "git+https://github.com/tree-sitter/tree-sitter-ocaml#f1106bf834703f1f2f795da1a3b5f8f40174ffcc"
+ dependencies = [
+  "cc",
+  "tree-sitter",
+diff --git a/pkgs/development/tools/misc/topiary/default.nix b/pkgs/development/tools/misc/topiary/default.nix
+index 81065d46ab81..af463c6d4dd5 100644
+--- a/pkgs/development/tools/misc/topiary/default.nix
++++ b/pkgs/development/tools/misc/topiary/default.nix
+@@ -6,13 +6,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "topiary";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "tweag";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-dovuVMvD/M5Dp6G7/54W8eWiXkNbX9QZb38x7+AD1FA=";
++    hash = "sha256-RYJaZGJijaS4a9gJmEvi4jVDN0sglUJHuy04pGdv5YE=";
+   };
+ 
+   cargoLock = {
+@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage rec {
+       "tree-sitter-bash-0.19.0" = "sha256-Po2r+wUWJwC+ODk/xotYI7PsmjC3TFSu1dU0FrrnAXQ=";
+       "tree-sitter-facade-0.9.3" = "sha256-M/npshnHJkU70pP3I4WMXp3onlCSWM5mMIqXP45zcUs=";
+       "tree-sitter-nickel-0.0.1" = "sha256-aYsEx1Y5oDEqSPCUbf1G3J5Y45ULT9OkD+fn6stzrOU=";
++      "tree-sitter-ocaml-0.20.1" = "sha256-5X2c2Deb8xNlp0LPQKFWIT3jwxKuuKdFlp9b3iA818Y=";
+       "tree-sitter-query-0.1.0" = "sha256-Gv882sbL2fmR++h4/I7dFCp+g6pddRCaLyX7+loEoHU=";
+       "web-tree-sitter-sys-1.3.0" = "sha256-9rKB0rt0y9TD/HLRoB9LjEP9nO4kSWR9ylbbOXo2+2M=";
+     };
