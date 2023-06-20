@@ -1,49 +1,19 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xonotic: 0.8.5 -> 0.8.6
-Date: Tue, 20 Jun 2023 20:09:46 +0000
-Message-ID: <238817.patch.d08d99efd5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <238817@nixpkgs.nixlore.dev>
-References: <238817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-langservers-extracted: fix Darwin build
+Date: Tue, 20 Jun 2023 20:10:13 +0000
+Message-ID: <238814.c1599432595@nixpkgs.nixlore.dev>
+In-Reply-To: <238814@nixpkgs.nixlore.dev>
+References: <238814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238817/commits/d08d99efd5cbe4b0a679ddaeecae1ccff8b6ac85
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238814#issuecomment-1599432595
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/xonotic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 238814` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
-index 56f1336db8da..785e889421fd 100644
---- a/pkgs/games/xonotic/default.nix
-+++ b/pkgs/games/xonotic/default.nix
-@@ -16,7 +16,7 @@
- 
- let
-   pname = "xonotic";
--  version = "0.8.5";
-+  version = "0.8.6";
-   name = "${pname}-${version}";
-   variant =
-     if withSDL && withGLX then
-@@ -61,7 +61,7 @@ let
- 
-     src = fetchurl {
-       url = "https://dl.xonotic.org/xonotic-${version}-source.zip";
--      sha256 = "sha256-oagbpVqxUb8JdY5/WWFLLlFQ6EIkdT53lQvNB6KC6l0=";
-+      hash = "sha256-i5KseBz/SuicEhoj6s197AWiqr7azMI6GdGglYtAEqg=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
-@@ -145,7 +145,7 @@ in rec {
-   xonotic-data = fetchzip {
-     name = "xonotic-data";
-     url = "https://dl.xonotic.org/xonotic-${version}.zip";
--    sha256 = "sha256-/malKGbDdUnqG+bJOJ2f3zHb7hAGiNZdprczr2Fgb5E=";
-+    hash = "sha256-Lhjpyk7idmfQAVn4YUb7diGyyKZQBfwNXxk2zMOqiZQ=";
-     postFetch = ''
-       cd $out
-       rm -rf $(ls | grep -v "^data$" | grep -v "^key_0.d0pk$")
+  1 package built:
+
+- vscode-langservers-extracted
