@@ -1,114 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-mtg: convert to mavenfod
-Date: Tue, 20 Jun 2023 07:26:40 +0000
-Message-ID: <238718.patch.49f518114021@nixpkgs.nixlore.dev>
-In-Reply-To: <238718@nixpkgs.nixlore.dev>
-References: <238718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] multipass: 1.12.0 -> 1.12.1
+Date: Tue, 20 Jun 2023 07:35:37 +0000
+Message-ID: <238719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238718/commits/49f51811402165958b9907410dbfc4ee57e36065
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238719
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/java-modules/maven-fod.nix | 12 +++---
- pkgs/games/forge-mtg/default.nix            | 42 +++------------------
- 2 files changed, 12 insertions(+), 42 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/java-modules/maven-fod.nix b/pkgs/development/java-modules/maven-fod.nix
-index 8f56c4aa9b32..753db956dfe0 100644
---- a/pkgs/development/java-modules/maven-fod.nix
-+++ b/pkgs/development/java-modules/maven-fod.nix
-@@ -20,9 +20,9 @@
- stdenv.mkDerivation (rec {
-   fetchedMavenDeps = stdenv.mkDerivation ({
-     name = "${pname}-${version}-maven-deps";
--    inherit src;
-+    inherit src patches;
- 
--    buildInputs = [
-+    nativeBuildInputs = [
-       maven
-     ];
- 
-@@ -32,10 +32,10 @@ stdenv.mkDerivation (rec {
- 
-     # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
-     installPhase = ''
--      find $out -type f \
--        -name \*.lastUpdated -or \
--        -name resolver-status.properties -or \
--        -name _remote.repositories \
-+      find $out -type f \( \
-+        -name \*.lastUpdated \
-+        -o -name resolver-status.properties \
-+        -o -name _remote.repositories \) \
-         -delete
-     '';
- 
-diff --git a/pkgs/games/forge-mtg/default.nix b/pkgs/games/forge-mtg/default.nix
-index 134d37215811..bc59764e8aa2 100644
---- a/pkgs/games/forge-mtg/default.nix
-+++ b/pkgs/games/forge-mtg/default.nix
-@@ -1,6 +1,7 @@
- { coreutils
- , fetchFromGitHub
- , gnused
-+, javaPackages
- , lib
- , maven
- , makeWrapper
-@@ -21,46 +22,15 @@ let
-   # launch4j downloads and runs a native binary during the package phase.
-   patches = [ ./no-launch4j.patch ];
- 
--  mavenRepository = stdenv.mkDerivation {
--    pname = "forge-mtg-maven-repository";
--    inherit version src patches;
--
--    nativeBuildInputs = [ maven ];
--
--    buildPhase = ''
--      runHook preBuild
--      # Tests need a running Xorg.
--      mvn package -Dmaven.repo.local=$out -DskipTests
--      runHook postBuild
--    '';
--
--    installPhase = ''
--      runHook preInstall
--      find $out -type f \( \
--        -name \*.lastUpdated \
--        -o -name resolver-status.properties \
--        -o -name _remote.repositories \) \
--        -delete
--      runHook postInstall
--    '';
--
--    outputHashAlgo = "sha256";
--    outputHashMode = "recursive";
--    outputHash = "sha256-aSNqAWbLebmiYnByyw5myc7eivzpP2STStz6qUUMw90=";
--  };
--
--in stdenv.mkDerivation {
-+in javaPackages.mavenfod {
-   pname = "forge-mtg";
-   inherit version src patches;
- 
--  nativeBuildInputs = [ maven makeWrapper ];
-+  # Tests need a running Xorg.
-+  mvnParameters = "-DskipTests";
-+  mvnHash = "sha256-Bq02zyOZjah5jtFBEvE+Xif6aAAwPiuP5sUL42V8dUs=";
- 
--  buildPhase = ''
--    runHook preBuild
--    # Tests need a running Xorg.
--    mvn --offline -Dmaven.repo.local=${mavenRepository} -DskipTests package;
--    runHook postBuild
--  '';
-+  nativeBuildInputs = [ maven makeWrapper ];
- 
-   installPhase = ''
-     runHook preInstall
+Bumps multipass to latest patch release
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238719
+base-commit: 205ee073b053fc4d87d5adf2ebd44ebbef7bca4d
