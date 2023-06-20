@@ -1,23 +1,34 @@
-From: "Tillerino" <Tillerino@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maven: 3.8.6 -> 3.9.2
-Date: Tue, 20 Jun 2023 15:56:42 +0000
-Message-ID: <238746.rc1235479842@nixpkgs.nixlore.dev>
-In-Reply-To: <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
-References: <238746@nixpkgs.nixlore.dev> <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.4.0 -> 0.5.0
+Date: Tue, 20 Jun 2023 15:56:47 +0000
+Message-ID: <238773.r1488492755@nixpkgs.nixlore.dev>
+In-Reply-To: <238773@nixpkgs.nixlore.dev>
+References: <238773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238746#discussion_r1235479842
-X-GitHub-Login: Tillerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238773#pullrequestreview-1488492755
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/forge-mtg/default.nix b/pkgs/games/forge-mtg/default.nix
-> @@ -28,7 +28,7 @@ in javaPackages.mavenfod {
->  
->    # Tests need a running Xorg.
->    mvnParameters = "-DskipTests";
-> -  mvnHash = "sha256-Bq02zyOZjah5jtFBEvE+Xif6aAAwPiuP5sUL42V8dUs=";
-> +  mvnHash = "sha256-ajrHnaiJS7ZnR9BjLaXK2bnAKCp5UWQqYpjWbz3z6bw=";
+Approved.
 
-(note to self) This package is up-to-date and I opened a PR to enforce all maven plugin versions to be set. With the next update of this package, the hash should no longer be affected by the Maven version.
+LGTM; but you might want to add sehll completions for the other one supported:
+```
+./result/bin/qc completion    
+
+Generate the autocompletion script for qc for the specified shell.
+See each sub-command's help for details on how to use the generated script.
+
+Usage:
+  qc completion [command]
+
+Available Commands:
+  bash        generate the autocompletion script for bash
+  fish        generate the autocompletion script for fish
+  powershell  generate the autocompletion script for powershell
+  zsh         generate the autocompletion script for zsh
+```
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
