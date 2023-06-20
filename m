@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-option: update to nix 2.15
-Date: Tue, 20 Jun 2023 13:52:06 +0000
-Message-ID: <237442.r1488213465@nixpkgs.nixlore.dev>
-In-Reply-To: <237442@nixpkgs.nixlore.dev>
-References: <237442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.Libsystem: fix existing file error during build
+Date: Tue, 20 Jun 2023 15:20:31 +0000
+Message-ID: <237348.r1488420017@nixpkgs.nixlore.dev>
+In-Reply-To: <237348@nixpkgs.nixlore.dev>
+References: <237348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237442#pullrequestreview-1488213465
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348#pullrequestreview-1488420017
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,6 @@ Approved.
 
 LGTM
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Builds both with and without the override when on a4d88eeaee1a it only built without the override.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
