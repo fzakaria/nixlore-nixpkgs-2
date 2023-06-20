@@ -1,27 +1,33 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: init at 0.3.0
-Date: Tue, 20 Jun 2023 02:24:29 +0000
-Message-ID: <238383.rc1234664098@nixpkgs.nixlore.dev>
-In-Reply-To: <238383.patch.6cc5c4f04eae@nixpkgs.nixlore.dev>
-References: <238383@nixpkgs.nixlore.dev> <238383.patch.6cc5c4f04eae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: 5.5-> 5.5.1, fix rpath
+Date: Tue, 20 Jun 2023 02:33:29 +0000
+Message-ID: <238379.rc1234667858@nixpkgs.nixlore.dev>
+In-Reply-To: <238379.rc1233261271@nixpkgs.nixlore.dev>
+References: <238379@nixpkgs.nixlore.dev> <238379.rc1233261271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238383#discussion_r1234664098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238379#discussion_r1234667858
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/terramate/default.nix b/pkgs/development/tools/misc/terramate/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  vendorHash = "sha256-bja4v48BSPZC/vJVps2LKq90fReYpMY/yKTThsQQCHE=";
-> +
-> +  nativeBuildInputs = [ git ];
-> +
-> +  ldflags = [ "-extldflags" "-static" ];
-> +
-> +  meta = with lib; {
-> +    description = "Maintain highly scalable Terraform projects by adding powerful capabilities such as code generation, stacks, orchestration, change detection, data sharing and more";
+> diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
+> @@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
+>      nfs-utils
+>    ];
+>  
+> +  postFixup = ''
+> +    patchelf --add-rpath $out/lib $out/bin/ganesha.nfsd
 
-Keep the description short while informative.
+Looks like it is cmake mangling the RPATH:
+```
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /nix/store/lgaapc69qiksccsbmvjn95q2fb5s8f12-nfs-ganesha-5.3/etc/ganesha/ganesha.conf
+-- Installing: /nix/store/lgaapc69qiksccsbmvjn95q2fb5s8f12-nfs-ganesha-5.3/bin/ganesha.nfsd
+-- Set runtime path of "/nix/store/lgaapc69qiksccsbmvjn95q2fb5s8f12-nfs-ganesha-5.3/bin/ganesha.nfsd" to ""
+-- Installing: /nix/store/lgaapc69qiksccsbmvjn95q2fb5s8f12-nfs-ganesha-5.3/lib64/ganesha/libfsalnull.so
+-- Set runtime path of "/nix/store/lgaapc69qiksccsbmvjn95q2fb5s8f12-nfs-ganesha-5.3/lib64/ganesha/libfsalnull.so" to ""
+...
+```
