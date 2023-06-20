@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] stratovirt: init at 2.2.0
-Date: Tue, 20 Jun 2023 15:07:47 +0000
-Message-ID: <238752.r1488392482@nixpkgs.nixlore.dev>
-In-Reply-To: <238752@nixpkgs.nixlore.dev>
-References: <238752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemaspy: fix hash
+Date: Tue, 20 Jun 2023 15:07:54 +0000
+Message-ID: <238772.merged.1687273674@nixpkgs.nixlore.dev>
+In-Reply-To: <238772@nixpkgs.nixlore.dev>
+References: <238772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238752#pullrequestreview-1488392482
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238772
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+Merged into master as e635ccdfeec84ffac2b62143198fb5383506c5e4.
