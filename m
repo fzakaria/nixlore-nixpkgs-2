@@ -1,27 +1,28 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystalline: init at 0.9.0
-Date: Tue, 20 Jun 2023 15:37:26 +0000
-Message-ID: <238775.rc1235454880@nixpkgs.nixlore.dev>
-In-Reply-To: <238775.rc1235452255@nixpkgs.nixlore.dev>
-References: <238775@nixpkgs.nixlore.dev> <238775.rc1235452255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynein: init at 0.2.1
+Date: Tue, 20 Jun 2023 15:38:50 +0000
+Message-ID: <238762.rc1235457382@nixpkgs.nixlore.dev>
+In-Reply-To: <238762.rc1235411196@nixpkgs.nixlore.dev>
+References: <238762@nixpkgs.nixlore.dev> <238762.rc1235411196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238775#discussion_r1235454880
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238762#discussion_r1235457382
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/tools/database/dynein/default.nix b/pkgs/development/tools/database/dynein/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    }'
+> +
+> +  preBuild = ''
+> +    export OPENSSL_DIR=${lib.getDev openssl}
+> +    export OPENSSL_LIB_DIR=${lib.getLib openssl}/lib
 > +  '';
 > +
-> +  meta = with lib; {
-> +    description = "A Language Server Protocol implementation for Crystal";
-> +    homepage = "https://github.com/elbywan/crystalline";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ donovanglover ];
+> +  # Tests are long to compile
+> +  doCheck = false;
 
-But I got many other build errors too when building with `nixpkgs-review pr`. 😅
+The test even fail when just enabling them :(
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/2e00ed35-9c7b-412e-ad58-7896d9776b71)
