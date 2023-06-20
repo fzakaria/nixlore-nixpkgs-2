@@ -1,46 +1,38 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Any config change will cause a doc rebuild with documentation.nixos.includeAllModules
-Date: Tue, 20 Jun 2023 08:28:27 +0000
-Message-ID: <238726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops_1_26: 1.26.3 -> 1.26.4
+Date: Tue, 20 Jun 2023 08:29:49 +0000
+Message-ID: <238727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238726
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238727
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-On any deploy with a config change, the manual pages get rebuilt when `documentation.nixos.includeAllModules = true;`
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set `documentation.nixos.includeAllModules = true`
-2. build profile 2x. The second time it won't build anything
-3. change a setting that doesn't change the list of enabled modules
-4. build profile. It will build your change + the manual
-
-### Expected behavior
-
-The manual only gets rebuilt if the option descriptions change.
-
-### Additional context
-
-NixOS 23.05
-
-### Notify maintainers
-
-@arianvp 
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.20230618.572d269`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/run/current-system/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238726
+GitHub: https://github.com/NixOS/nixpkgs/pull/238727
+base-commit: 030ba16f5c596c534e607de84b7edf8931cd5011
