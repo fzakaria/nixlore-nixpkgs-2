@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
-Date: Wed, 03 May 2023 22:04:48 +0000
-Message-ID: <165666.rc1184337650@nixpkgs.nixlore.dev>
-In-Reply-To: <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
-References: <165666@nixpkgs.nixlore.dev> <165666.patch.4fe96125c92f@nixpkgs.nixlore.dev>
+Subject: Re: Embedded target triplets (system, config) are used and interpreted incorrectly
+Date: Tue, 20 Jun 2023 23:05:02 +0000
+Message-ID: <165836.c1599694894@nixpkgs.nixlore.dev>
+In-Reply-To: <165836@nixpkgs.nixlore.dev>
+References: <165836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r1184337650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165836#issuecomment-1599694894
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix b/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    certifi
-> +    pyopenssl
-> +    tldextract
-> +    python-dateutil
-> +  ];
-> +
-> +  # Tests missing in source distribution
-> +  doCheck = false;
+> autotools won't accept this `elf` is not an OS that works with Kernel `none` to their knowledge.
 
-Did you try fetching from github instead?
+This is true for nixpkgs as well after #235230.
