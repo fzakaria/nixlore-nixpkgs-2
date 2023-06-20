@@ -1,63 +1,38 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl_3_4: drop unsupported package
-Date: Tue, 20 Jun 2023 21:07:55 +0000
-Message-ID: <238826.patch.0d8316000c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <238826@nixpkgs.nixlore.dev>
-References: <238826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: 2023.1 -> 2023.1.3
+Date: Tue, 20 Jun 2023 21:10:00 +0000
+Message-ID: <238827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238826/commits/0d8316000c0b07dab104ce21c5a97d388de2d9bd
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238827
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LibreSSL 3.4 has been unsupported for a long time, but we couldn't drop
-it because some packages still depended on it. A quick 'git grep' shows
-that this is no longer the case now, we can finally remove it.
+###### Description of changes
 
-This fixes https://github.com/NixOS/nixpkgs/issues/216207.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libressl/default.nix | 16 ----------------
- pkgs/top-level/all-packages.nix                 |  1 -
- 2 files changed, 17 deletions(-)
-
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index c4f75f45950f..e39739164bb2 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -91,22 +91,6 @@ let
-   };
- 
- in {
--  libressl_3_4 = generic {
--    version = "3.4.3";
--    hash = "sha256-/4i//jVIGLPM9UXjyv5FTFAxx6dyFwdPUzJx1jw38I0=";
--    knownVulnerabilities = [ "Support ended 2022-10-14." ];
--    patches = [
--      (fetchpatch {
--        # https://marc.info/?l=libressl&m=167582148932407&w=2
--        name = "backport-type-confusion-fix.patch";
--        url = "https://raw.githubusercontent.com/libressl/portable/30dc760ed1d7c70766b135500950d8ca9d17b13a/patches/x509_genn.c.diff";
--        sha256 = "sha256-N9jsOueqposDWZwaR+n/v/cHgNiZbZ644d8/wKjN2/M=";
--        stripLen = 2;
--        extraPrefix = "crypto/";
--      })
--    ];
--  };
--
-   libressl_3_6 = generic {
-     version = "3.6.2";
-     hash = "sha256-S+gP/wc3Rs9QtKjlur4nlayumMaxMqngJRm0Rd+/0DM=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 790acf39453c..8d89d48e2ef0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23626,7 +23626,6 @@ with pkgs;
-   };
- 
-   inherit (callPackages ../development/libraries/libressl { })
--    libressl_3_4
-     libressl_3_6
-     libressl_3_7;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/238827
+base-commit: 8407b20a4e732c3f1d28d2a9524641e3899e06b8
