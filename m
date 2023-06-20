@@ -1,37 +1,18 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix services not exiting
-Date: Tue, 20 Jun 2023 11:17:27 +0000
-Message-ID: <238747.patch.f5d017636696@nixpkgs.nixlore.dev>
-In-Reply-To: <238747@nixpkgs.nixlore.dev>
-References: <238747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] systemd: fix services not exiting
+Date: Tue, 20 Jun 2023 11:17:35 +0000
+Message-ID: <238734.c1598587239@nixpkgs.nixlore.dev>
+In-Reply-To: <238734@nixpkgs.nixlore.dev>
+References: <238734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238747/commits/f5d017636696867bd864fb82c87d5d72cf2f284a
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238734#issuecomment-1598587239
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #237591
----
- pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Please next time follow the instructions in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging on how to change a base branch without causing people to be mass-notified. .  I'm closing this now as it mass-notified a bunch of  unrelated people. You can open a new pull request that targets `staging-23.05`. 
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index fd5ca2df5a94..ab64c9f9c483 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -190,6 +190,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0017-core-don-t-taint-on-unmerged-usr.patch
-     ./0018-tpm2_context_init-fix-driver-name-checking.patch
-     ./0019-bootctl-also-print-efi-files-not-owned-by-systemd-in.patch
-+
-+    # https://github.com/systemd/systemd/pull/28000
-+    (fetchpatch {
-+      name = "fix-service-exit";
-+      url = "https://github.com/systemd/systemd/commit/5f7f82ba625ee48d662c1f0286f44b8b0918d05d.patch";
-+      sha256 = "sha256-pFRXpZjeVl5ZG/mOjHEuMg9zXq4Orwvdp+/LYTbR09I=";
-+    })
-   ] ++ lib.optional stdenv.hostPlatform.isMusl (
-     let
-       oe-core = fetchzip {
+
+(this is because I can't unassigned them as reviewers. And now everybody will get emails for whatever happens in the review of this PR. which can be annoying for them).
