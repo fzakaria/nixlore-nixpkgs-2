@@ -1,21 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 17:02:47 +0000
-Message-ID: <238777.rc1235556112@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-local-registry: init at 0.2.3
+Date: Tue, 20 Jun 2023 17:04:01 +0000
+Message-ID: <238677.rc1235557433@nixpkgs.nixlore.dev>
+In-Reply-To: <238677.patch.651cd4e4c7a6@nixpkgs.nixlore.dev>
+References: <238677@nixpkgs.nixlore.dev> <238677.patch.651cd4e4c7a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235556112
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238677#discussion_r1235557433
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
-> @@ -0,0 +1,82 @@
-> +{ lib
-> +, stdenv
-> +, fetchpatch
+> diff --git a/pkgs/development/tools/rust/cargo-local-registry/default.nix b/pkgs/development/tools/rust/cargo-local-registry/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  # tests require internet access
+> +  doCheck = false;
+> +
+> +  # Cargo.lock is outdated
+> +  preConfigure = ''
+> +    cargo metadata --offline
+> +  '';
 
-There are a few unused packages here. Can you remove them please?
+What does this do?
