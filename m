@@ -1,16 +1,32 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] systemd: fix services not exiting
-Date: Tue, 20 Jun 2023 11:21:10 +0000
-Message-ID: <238734.c1598591629@nixpkgs.nixlore.dev>
-In-Reply-To: <238734@nixpkgs.nixlore.dev>
-References: <238734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maven: 3.8.6 -> 3.9.2
+Date: Tue, 20 Jun 2023 11:22:55 +0000
+Message-ID: <238746.c1598593721@nixpkgs.nixlore.dev>
+In-Reply-To: <238746@nixpkgs.nixlore.dev>
+References: <238746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238734#issuecomment-1598591629
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238746#issuecomment-1598593721
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm completely aware of this. This was a [magit](https://magit.vc/) mishap where the merge base/push target of my new a branch was set incorrectly.
-Again, sorry for the trouble caused.
+Result of `nixpkgs-review pr 238746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- cryptomator
+- dbeaver
+- digital
+- exhibitor
+- forge-mtg
+- gephi
+- global-platform-pro
+- java-language-server
+- jd-cli
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- kotlin-language-server
+- maven
+- schemaspy
