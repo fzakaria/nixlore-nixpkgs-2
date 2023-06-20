@@ -1,15 +1,15 @@
-From: "twoolie" <twoolie@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter requires aha to display firmware security info
-Date: Thu, 08 Jun 2023 01:18:08 +0000
-Message-ID: <208452.closed.1686187088@nixpkgs.nixlore.dev>
-In-Reply-To: <208452@nixpkgs.nixlore.dev>
-References: <208452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.makeOverridable: allow attrs for overrideAttrs
+Date: Tue, 20 Jun 2023 20:54:20 +0000
+Message-ID: <208276.c1599480024@nixpkgs.nixlore.dev>
+In-Reply-To: <208276@nixpkgs.nixlore.dev>
+References: <208276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208452
-X-GitHub-Login: twoolie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208276#issuecomment-1599480024
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@roberth May I ask for your opinion on this one?
