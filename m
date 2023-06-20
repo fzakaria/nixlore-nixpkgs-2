@@ -1,30 +1,38 @@
-From: "metiulekm" <metiulekm@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] vimPlugins.highlight-undo-nvim: init at 2023-06-19
-Date: Tue, 20 Jun 2023 17:28:40 +0000
-Message-ID: <238789.patch.ef8aae5fac26@nixpkgs.nixlore.dev>
-In-Reply-To: <238789@nixpkgs.nixlore.dev>
-References: <238789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.4.0 -> 0.5.0
+Date: Tue, 20 Jun 2023 17:28:41 +0000
+Message-ID: <238773.c1599221344@nixpkgs.nixlore.dev>
+In-Reply-To: <238773@nixpkgs.nixlore.dev>
+References: <238773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238789/commits/ef8aae5fac2690d4a44b92f1cf746b6014e090a3
-X-GitHub-Login: metiulekm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238773#issuecomment-1599221344
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+> LGTM; but you might want to add sehll completions for the other one supported:
+> 
+> ```
+> ./result/bin/qc completion    
+> 
+> Generate the autocompletion script for qc for the specified shell.
+> See each sub-command's help for details on how to use the generated script.
+> 
+> Usage:
+>   qc completion [command]
+> 
+> Available Commands:
+>   bash        generate the autocompletion script for bash
+>   fish        generate the autocompletion script for fish
+>   powershell  generate the autocompletion script for powershell
+>   zsh         generate the autocompletion script for zsh
+> ```
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 59226ad6a43b..68e46c56085a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -332,6 +332,7 @@ https://github.com/wenzel-hoffman/haskell-with-unicode.vim/,HEAD,
- https://github.com/travitch/hasksyn/,,
- https://github.com/rebelot/heirline.nvim/,,
- https://github.com/Yggdroot/hiPairs/,,
-+https://github.com/tzachar/highlight-undo.nvim/,HEAD,
- https://git.sr.ht/~soywod/himalaya-vim,,
- https://github.com/mpickering/hlint-refactor-vim/,,
- https://github.com/edluffy/hologram.nvim/,,
+@Janik-Haag, thank you for your feedback!
+Is that possible to feed the output of a command to `installShellCompletion` during `postInstall`?
+
+Something like: `qc completion fish | installShellCompletion --cmd qc --fish -`?
+
+And will it be a problem for users that already have done this in their user-config?
