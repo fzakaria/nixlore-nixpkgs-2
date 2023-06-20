@@ -1,38 +1,30 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "metiulekm" <metiulekm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qc: 0.4.0 -> 0.5.0
+Subject: [PATCH 04/10] vimPlugins.notifier-nvim: init at 2023-06-09
 Date: Tue, 20 Jun 2023 17:28:41 +0000
-Message-ID: <238773.c1599221344@nixpkgs.nixlore.dev>
-In-Reply-To: <238773@nixpkgs.nixlore.dev>
-References: <238773@nixpkgs.nixlore.dev>
+Message-ID: <238789.patch.b4e7688a1949@nixpkgs.nixlore.dev>
+In-Reply-To: <238789@nixpkgs.nixlore.dev>
+References: <238789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238773#issuecomment-1599221344
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238789/commits/b4e7688a19498f4d0f15e628793282b1f30e45fa
+X-GitHub-Login: metiulekm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM; but you might want to add sehll completions for the other one supported:
-> 
-> ```
-> ./result/bin/qc completion    
-> 
-> Generate the autocompletion script for qc for the specified shell.
-> See each sub-command's help for details on how to use the generated script.
-> 
-> Usage:
->   qc completion [command]
-> 
-> Available Commands:
->   bash        generate the autocompletion script for bash
->   fish        generate the autocompletion script for fish
->   powershell  generate the autocompletion script for powershell
->   zsh         generate the autocompletion script for zsh
-> ```
+---
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
 
-@Janik-Haag, thank you for your feedback!
-Is that possible to feed the output of a command to `installShellCompletion` during `postInstall`?
-
-Something like: `qc completion fish | installShellCompletion --cmd qc --fish -`?
-
-And will it be a problem for users that already have done this in their user-config?
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 68e46c56085a..41083caa5cdb 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -526,6 +526,7 @@ https://github.com/shortcuts/no-neck-pain.nvim/,HEAD,
+ https://github.com/folke/noice.nvim/,HEAD,
+ https://github.com/shaunsingh/nord.nvim/,,
+ https://github.com/andersevenrud/nordic.nvim/,,
++https://github.com/vigoux/notifier.nvim/,HEAD,
+ https://github.com/jlesquembre/nterm.nvim/,,
+ https://github.com/MunifTanjim/nui.nvim/,main,
+ https://github.com/jose-elias-alvarez/null-ls.nvim/,,
