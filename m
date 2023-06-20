@@ -1,56 +1,43 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nftables: extend check redirects
-Date: Tue, 20 Jun 2023 23:14:58 +0000
-Message-ID: <238846.patch.4895aa65fb26@nixpkgs.nixlore.dev>
-In-Reply-To: <238846@nixpkgs.nixlore.dev>
-References: <238846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: optionally disable overriding fileSystems
+Date: Tue, 20 Jun 2023 23:21:41 +0000
+Message-ID: <238847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238846/commits/4895aa65fb267b548d69316bc1e0236e86b3d6d3
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238847
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `checkPhase` script that runs `nft --check` uses libredirect to link
-/etc/services and /etc/protocols inside the sandbox.
-The problem is that it resets NIX_REDIRECTS *after* running the
-user-provided `preCheckRuleset`, so it's not possible to add more
-redirects.
+Allow the user to disable overriding the fileSystems option with virtualisation.fileSystems by setting
+`virtualisation.fileSystems = lib.mkForce { };`.
 
-This adds the generated /etc/hosts as well, needed to resolve static
-hostnames, and a `:$NIX_REDIRECTS` to make this extensible.
+With this change you can use the qemu-vm module to boot from an external image that was not produced by the qemu-vm module itself. The user can now re-use the modularly set fileSystems option instead of having to reproduce it in virtualisation.fileSystems.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/nftables.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index faff1dca89ba..ec76f8bb65d4 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -51,6 +51,12 @@ in
-         This script gets run before the ruleset is checked. It can be used to
-         create additional files needed for the ruleset check to work, or modify
-         the ruleset for cases the build environment cannot cover.
-+
-+        You can also create a redirect from a path outside the build sandbox to
-+        any given file (provided it is available at build time) like this:
-+        ```bash
-+          export NIX_REDIRECTS="/path/to/redirect=''${someFile}"
-+        ```
-       '';
-     };
- 
-@@ -144,7 +150,11 @@ in
-           checkPhase = lib.optionalString cfg.checkRuleset ''
-             cp $out ruleset.conf
-             ${cfg.preCheckRuleset}
--            export NIX_REDIRECTS=/etc/protocols=${pkgs.buildPackages.iana-etc}/etc/protocols:/etc/services=${pkgs.buildPackages.iana-etc}/etc/services
-+            export NIX_REDIRECTS=${concatStringsSep ":"
-+              [ "/etc/protocols=${config.environment.etc.protocols.source}"
-+                "/etc/services=${config.environment.etc.services.source}"
-+                "/etc/hosts=${config.environment.etc.hosts.source}"
-+              ]}''${NIX_REDIRECTS:+:$NIX_REDIRECTS}
-             LD_PRELOAD="${pkgs.buildPackages.libredirect}/lib/libredirect.so ${pkgs.buildPackages.lklWithFirewall.lib}/lib/liblkl-hijack.so" \
-               ${pkgs.buildPackages.nftables}/bin/nft --check --file ruleset.conf
-           '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/238847
+base-commit: 4c969d6925c720369fda56dbab14b708170dab73
