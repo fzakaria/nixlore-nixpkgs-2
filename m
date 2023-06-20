@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 0.6.4 -> 0.6.6
-Date: Tue, 20 Jun 2023 04:07:35 +0000
-Message-ID: <238475.c1598079227@nixpkgs.nixlore.dev>
-In-Reply-To: <238475@nixpkgs.nixlore.dev>
-References: <238475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grafana: Update and add config options
+Date: Tue, 20 Jun 2023 06:11:16 +0000
+Message-ID: <238472.c1598172533@nixpkgs.nixlore.dev>
+In-Reply-To: <238472@nixpkgs.nixlore.dev>
+References: <238472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238475#issuecomment-1598079227
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238472#issuecomment-1598172533
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I released v0.6.7 to fix this issue.
+After this commit my grafana installation with pkgs.mysql80 now cannot start with error:
+```
+logger=migrator t=2023-06-20T06:05:52.767841772Z level=error msg="alert migration failure: could not get migration log" error="failed to check table existence: Error 1193: Unknown system variable 'tx_isolation'"
+```
