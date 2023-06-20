@@ -1,40 +1,75 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plog: init at 1.1.9
-Date: Tue, 20 Jun 2023 19:27:58 +0000
-Message-ID: <238806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plog: init at 1.1.9
+Date: Tue, 20 Jun 2023 19:27:59 +0000
+Message-ID: <238806.patch.aab854c95ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <238806@nixpkgs.nixlore.dev>
+References: <238806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238806/commits/aab854c95ea61990421b07741285efa934bc6c15
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Motivation: required for https://github.com/NixOS/nixpkgs/pull/237099 which will be required for next OBS Studio release.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238806
-base-commit: fd6b1b92bda3fe445ebc191e1d8b61cafc58e6cc
+ pkgs/development/libraries/plog/default.nix | 36 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/plog/default.nix
+
+diff --git a/pkgs/development/libraries/plog/default.nix b/pkgs/development/libraries/plog/default.nix
+new file mode 100644
+index 000000000000..789502283b7f
+--- /dev/null
++++ b/pkgs/development/libraries/plog/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "plog";
++  version = "1.1.9";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "SergiusTheBest";
++    repo = pname;
++    rev = version;
++    hash = "sha256-CARTr1EEqXNJtp6XwHhr7aiRBiYR0cClzexpNCMaQJc=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DPLOG_BUILD_SAMPLES=NO"
++  ];
++
++  meta = with lib; {
++    description = "Portable, simple and extensible C++ logging library";
++    homepage = "https://github.com/SergiusTheBest/plog";
++    license = licenses.mit;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ raphaelr erdnaxe ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index debd2a6ae5e6..99a41aded261 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8486,6 +8486,8 @@ with pkgs;
+ 
+   pixz = callPackage ../tools/compression/pixz { };
+ 
++  plog = callPackage ../development/libraries/plog {};
++
+   plplot = callPackage ../development/libraries/plplot {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
