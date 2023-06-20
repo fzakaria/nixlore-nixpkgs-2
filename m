@@ -1,38 +1,58 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] contour: 0.3.1.200 -> 0.3.12.262
-Date: Tue, 20 Jun 2023 07:00:39 +0000
-Message-ID: <238711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libunicode: init at 0.3.0-unstable-2023-03-05
+Date: Tue, 20 Jun 2023 07:00:40 +0000
+Message-ID: <238711.patch.8f5dd15a66d2@nixpkgs.nixlore.dev>
+In-Reply-To: <238711@nixpkgs.nixlore.dev>
+References: <238711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238711/commits/8f5dd15a66d2481296257dc6e5b91e0a41516943
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238711
-base-commit: 0c6d8c783336a59f4c59d4a6daed6ab269c4b361
+ .../libraries/libunicode/default.nix          | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libunicode/default.nix
+
+diff --git a/pkgs/development/libraries/libunicode/default.nix b/pkgs/development/libraries/libunicode/default.nix
+new file mode 100644
+index 000000000000..4241f5bc7676
+--- /dev/null
++++ b/pkgs/development/libraries/libunicode/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub, fetchzip, cmake, catch2, fmt, python3 }:
++
++let
++  ucd-version = "15.0.0";
++
++  ucd-src = fetchzip {
++    url = "https://www.unicode.org/Public/${ucd-version}/ucd/UCD.zip";
++    hash = "sha256-jj6bX46VcnH7vpc9GwM9gArG+hSPbOGL6E4SaVd0s60=";
++    stripRoot = false;
++  };
++in stdenv.mkDerivation (final: {
++  pname = "libunicode";
++  version = "0.3.0-unstable-2023-03-05";
++
++  src = fetchFromGitHub {
++    owner = "contour-terminal";
++    repo = "libunicode";
++    rev = "65e0c6ddf9648b94aa9bc7dda0718401efa9ef8e";
++    hash = "sha256-F4CVU5MImkM571mD4iFxqTnNbk2GXKTGksqO4LH2uEk=";
++  };
++
++  nativeBuildInputs = [ cmake python3 ];
++  buildInputs = [ catch2 fmt ];
++
++  cmakeFlags = [ "-DLIBUNICODE_UCD_DIR=${ucd-src}" ];
++
++  meta = with lib; {
++    description = "Modern C++17 Unicode library";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ moni ];
++  };
++})
