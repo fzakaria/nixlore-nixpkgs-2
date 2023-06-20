@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MeTheFlea" <MeTheFlea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.0.272 -> 0.0.273; python310Packages.ruff-lsp: 0.0.32 -> 0.0.34
-Date: Tue, 20 Jun 2023 20:26:49 +0000
-Message-ID: <238813.r1488966053@nixpkgs.nixlore.dev>
-In-Reply-To: <238813@nixpkgs.nixlore.dev>
-References: <238813@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+Date: Tue, 20 Jun 2023 20:29:05 +0000
+Message-ID: <238820.c1599452536@nixpkgs.nixlore.dev>
+In-Reply-To: <238820@nixpkgs.nixlore.dev>
+References: <238820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238813#pullrequestreview-1488966053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238820#issuecomment-1599452536
+X-GitHub-Login: MeTheFlea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Ah, setting QT_PLUGIN_PATH to that cache dir specifically was useless, thanks for that information.
