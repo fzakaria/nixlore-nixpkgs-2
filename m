@@ -1,22 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wine WOW builds don't support 32-bit gstreamer
-Date: Mon, 19 Jun 2023 22:38:55 +0000
-Message-ID: <132352.c1597843809@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 05:51:44 +0000
+Message-ID: <132352.c1598156351@nixpkgs.nixlore.dev>
 In-Reply-To: <132352@nixpkgs.nixlore.dev>
 References: <132352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1597843809
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1598156351
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What game exactly?
-I tried running Sonic Mania (which is 32 bit) on a fresh prefix, and it runs fine.
-
-Also, the error:
-> GStreamer-WARNING ... : Failed to load plugin ... wrong ELF class: ELFCLASS64
-Doesn't necessarily mean that something is wrong, it's possible that it tries to load the 64 bit plugin first, and then successfully loads the 32 bit plugin with no log.
-
-Have you tried on a fresh prefix?
+Game is Cyanotype Daydream. Sadly fresh prefix does not fix it.
+What bothers me is that Wine 8.05 does not have these warnings, yet 8.10 does. Nix is supposed to be all about reproducibility, so different wine versions looking for libraries in different order in weird. Especially when they have identical wrappers (literally compared them with diff, both wines point to the same gstreamer related files in the same order, then launch `.wine` of corresponding version)
+Strace logs are also similar. I took a quick look: before crash there was load of  `~/.cache/gstreamer-1.0/registry.i686.bin`, removing it didn't fix anything. There might be other environment impurities that could potentially break things.
