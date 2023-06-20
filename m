@@ -1,19 +1,38 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pve-exporter: 2.2.2 -> 2.3.0
-Date: Tue, 20 Jun 2023 16:45:47 +0000
-Message-ID: <238754.r1488577219@nixpkgs.nixlore.dev>
-In-Reply-To: <238754@nixpkgs.nixlore.dev>
-References: <238754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: enable video support
+Date: Tue, 20 Jun 2023 16:46:21 +0000
+Message-ID: <238759.rc1235535090@nixpkgs.nixlore.dev>
+In-Reply-To: <238759.patch.74fd95a6349a@nixpkgs.nixlore.dev>
+References: <238759@nixpkgs.nixlore.dev> <238759.patch.74fd95a6349a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238754#pullrequestreview-1488577219
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238759#discussion_r1235535090
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
+> @@ -23,7 +24,11 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
+> +  buildInputs = [ ffmpeg ];
+> +
+> +  nativeBuildInputs = [ rustPlatform.bindgenHook ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
+> +
+> +  cargoBuildFlags = [ "--features=video" ];
 
-LGTM
+```suggestion
+  nativeBuildInputs = [
+    pkg-config
+    rustPlatform.bindgenHook
+  ];
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+  buildInputs = [
+    ffmpeg
+  ];
+
+  buildFeatures = [ "video" ];
+```
