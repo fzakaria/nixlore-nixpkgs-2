@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] lua53Packages.vstruct: mark as not broken
-Date: Tue, 20 Jun 2023 07:29:16 +0000
-Message-ID: <238530.merged.1687246156@nixpkgs.nixlore.dev>
-In-Reply-To: <238530@nixpkgs.nixlore.dev>
-References: <238530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gr-framework: init at 0.72.9
+Date: Tue, 20 Jun 2023 07:41:11 +0000
+Message-ID: <238469.c1598277468@nixpkgs.nixlore.dev>
+In-Reply-To: <238469@nixpkgs.nixlore.dev>
+References: <238469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238530
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238469#issuecomment-1598277468
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2f5b6acb472b2f74c332d1af77dcee0704fe07ba.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2348
