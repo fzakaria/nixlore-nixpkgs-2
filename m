@@ -1,33 +1,26 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
-Date: Tue, 20 Jun 2023 10:40:59 +0000
-Message-ID: <238625.rc1235078282@nixpkgs.nixlore.dev>
-In-Reply-To: <238625.rc1234513056@nixpkgs.nixlore.dev>
-References: <238625@nixpkgs.nixlore.dev> <238625.rc1234513056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc12: disable libsanitizer for mips64
+Date: Tue, 20 Jun 2023 10:42:05 +0000
+Message-ID: <238716.rc1235079385@nixpkgs.nixlore.dev>
+In-Reply-To: <238716.r1487844924@nixpkgs.nixlore.dev>
+References: <238716@nixpkgs.nixlore.dev> <238716.r1487844924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1235078282
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238716#discussion_r1235079385
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -202,7 +202,7 @@ in
+> diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+> @@ -288,7 +288,10 @@ lib.pipe (stdenv.mkDerivation ({
 >  
->          environment = {
->            LEMMY_CONFIG_LOCATION = "${settingsFormat.generate "config.hjson" cfg.settings}";
-> -          LEMMY_DATABASE_URL = mkIf (cfg.database.uri != null) cfg.database.uri;
-> +          LEMMY_DATABASE_URL = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
+>    configurePlatforms = [ "build" "host" "target" ];
+>  
+> -  configureFlags = callFile ../common/configure-flags.nix { };
+> +  configureFlags = callFile ../common/configure-flags.nix { }
+> +    # On mips64-unknown-linux-gnu libsanitizer defines collide with
+> +    # glibc's definitions and fail the build. It was fixed in gcc-13+.
+> +    ++ lib.optionals targetPlatform.isMips [ "--disable-libsanitizer" ];
 
-was this what you were referring to?
-
-```diff
-database = mapAttrs (name: mkDefault) {
-          user = "lemmy";
-          host = "/run/postgresql";
-          port = 5432;
-          database = "lemmy";
-          pool_size = 5;
-+         uri = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
-        };
+You'd rather disable it across the board on MIPS, rather than just the MIPS platforms it affects (IIRC, ones without an explicit ABI)?  (I have no opinion — you're the one who actually uses MIPS!)
