@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphene-hardened-malloc: refactor
-Date: Tue, 20 Jun 2023 16:58:23 +0000
-Message-ID: <238786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphene-hardened-malloc: refactor
+Date: Tue, 20 Jun 2023 16:58:24 +0000
+Message-ID: <238786.patch.2a619ae20ea2@nixpkgs.nixlore.dev>
+In-Reply-To: <238786@nixpkgs.nixlore.dev>
+References: <238786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238786/commits/2a619ae20ea22ad7346b0fd2aa17dcd7fe939174
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 - use finalAttrs instead of lib.fix
 - use checkTarget
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238786
-base-commit: c2730b96dc6130cece9eb0546b2eb74b44cefcda
+ .../graphene-hardened-malloc/default.nix      | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
+index 65498357b5d0..1e2eddf27519 100644
+--- a/pkgs/development/libraries/graphene-hardened-malloc/default.nix
++++ b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
+@@ -7,23 +7,21 @@
+ , stress-ng
+ }:
+ 
+-lib.fix (self: stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "graphene-hardened-malloc";
+   version = "11";
+ 
+   src = fetchFromGitHub {
+     owner = "GrapheneOS";
+     repo = "hardened_malloc";
+-    rev = version;
++    rev = finalAttrs.version;
+     sha256 = "sha256-BbjL0W12QXFmGCzFrFYY6CZZeFbUt0elCGhM+mbL/IU=";
+   };
+ 
+   doCheck = true;
+   nativeCheckInputs = [ python3 ];
+   # these tests cover use as a build-time-linked library
+-  checkPhase = ''
+-    make test
+-  '';
++  checkTarget = "test";
+ 
+   installPhase = ''
+     install -Dm444 -t $out/include include/*
+@@ -38,8 +36,8 @@ lib.fix (self: stdenv.mkDerivation rec {
+ 
+   passthru = {
+     ld-preload-tests = stdenv.mkDerivation {
+-      name = "${self.name}-ld-preload-tests";
+-      src = self.src;
++      name = "${finalAttrs.pname}-ld-preload-tests";
++      inherit (finalAttrs) src;
+ 
+       nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -66,13 +64,13 @@ lib.fix (self: stdenv.mkDerivation rec {
+       '';
+     };
+     tests = {
+-      ld-preload = runCommand "ld-preload-test-run" {} ''
+-        ${self}/bin/preload-hardened-malloc ${self.ld-preload-tests}/bin/run-tests
++      ld-preload = runCommand "ld-preload-test-run" { } ''
++        ${finalAttrs.finalPackage}/bin/preload-hardened-malloc ${finalAttrs.passthru.ld-preload-tests}/bin/run-tests
+         touch $out
+       '';
+       # to compensate for the lack of tests of correct normal malloc operation
+-      stress = runCommand "stress-test-run" {} ''
+-        ${self}/bin/preload-hardened-malloc ${stress-ng}/bin/stress-ng \
++      stress = runCommand "stress-test-run" { } ''
++        ${finalAttrs.finalPackage}/bin/preload-hardened-malloc ${stress-ng}/bin/stress-ng \
+           --no-rand-seed \
+           --malloc 8 \
+           --malloc-ops 1000000 \
