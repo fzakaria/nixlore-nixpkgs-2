@@ -1,17 +1,32 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.2 -> 1.86.0
-Date: Tue, 20 Jun 2023 19:01:18 +0000
-Message-ID: <238794.r1488836051@nixpkgs.nixlore.dev>
-In-Reply-To: <238794@nixpkgs.nixlore.dev>
-References: <238794@nixpkgs.nixlore.dev>
+Subject: Remmina client to GNOME remote desktop server (RDP) results in black screen
+Date: Tue, 20 Jun 2023 19:01:46 +0000
+Message-ID: <238800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238794#pullrequestreview-1488836051
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Like the title says.
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+This worked fine in NixOS 22.11, now broken in 23.05.
+
+### Additional context
+I have the server connected to a physical display and observe that mouse and keyboard events get forwarded to the remote side through Remmina, but the Remmina window is black. Both computers on same LAN.
+
+...uhm, while I'm writing this, it seems that the display eventually appears in the Remmina client... if I wait a minute? But the image is seemingly frozen and if I make a change (looking at the physical display) the Remmina window doesn't update until another ~minute has passed. (So it's a remote desktop with 0.016 FPS!)
+
+### Notify maintainers
+
+For Remmina: @melsigl @ryantm 
+For GNOME: @NixOS/gnome 
+
+### Metadata
+NixOS 23.05 (regression since 22.11).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238800
