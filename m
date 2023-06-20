@@ -1,27 +1,137 @@
-From: "Tillerino" <Tillerino@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maven: 3.8.6 -> 3.9.2
-Date: Tue, 20 Jun 2023 16:52:52 +0000
-Message-ID: <238746.rc1235544147@nixpkgs.nixlore.dev>
-In-Reply-To: <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
-References: <238746@nixpkgs.nixlore.dev> <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma: 5.27.5 -> 5.27.6
+Date: Tue, 20 Jun 2023 16:55:37 +0000
+Message-ID: <238784.c1599168107@nixpkgs.nixlore.dev>
+In-Reply-To: <238784@nixpkgs.nixlore.dev>
+References: <238784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238746#discussion_r1235544147
-X-GitHub-Login: Tillerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238784#issuecomment-1599168107
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/exhibitor/default.nix b/pkgs/servers/exhibitor/default.nix
-> @@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
->      sha256 = "07vikhkldxy51jbpy3jgva6wz75jksch6bjd6dqkagfgqd6baw45";
->      rev = "5fcdb411d06e8638c2380f7acb72a8a6909739cd";
->    };
-> -  mavenDependenciesSha256 = "00r69n9hwvrn5cbhxklx7w00sjmqvcxs7gvhbm150ggy7bc865qv";
-> +  mavenDependenciesSha256 = "sha256-oGd8PFF1Z9BElNsgqbC/llQm8j/T+T01VwvSw3tTU0E=";
+Result of `nixpkgs-review pr 238784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@wegank From https://github.com/soabase/exhibitor:
+  119 packages built:
 
-> This repository has been archived by the owner on Apr 23, 2020. It is now read-only.
-
-That's three years ago. Is that something that would be removed eventually? There's a whole service that depends on this in NixOS, though, if I understand this correctly: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/exhibitor.nix#L382
+- breath-theme
+- deepin.dde-kwin
+- deepin.deepin-kwin
+- deepin.deepin-kwin.dev
+- digikam
+- goverlay
+- goverlay.man
+- haruna
+- kde-rounded-corners
+- latte-dock
+- libsForQt5.applet-window-buttons
+- libsForQt5.aura-browser
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.breeze-grub
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.breeze-qt5.bin
+- libsForQt5.breeze-qt5.dev
+- libsForQt5.buho
+- libsForQt5.clip
+- libsForQt5.communicator
+- libsForQt5.discover
+- libsForQt5.flatpak-kcm
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kde-cli-tools
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kde2-decoration.dev
+- libsForQt5.kdecoration
+- libsForQt5.kdecoration.dev
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kgamma5
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kleopatra
+- libsForQt5.kmail
+- libsForQt5.kmail.doc
+- libsForQt5.kmenuedit
+- libsForQt5.kpipewire
+- libsForQt5.krfb
+- libsForQt5.krohnkite
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.kscreenlocker.dev
+- libsForQt5.ksshaskpass
+- libsForQt5.ksystemstats
+- libsForQt5.kwallet-pam
+- libsForQt5.kwayland-integration
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kwrited
+- libsForQt5.kzones
+- libsForQt5.layer-shell-qt
+- libsForQt5.libkscreen
+- libsForQt5.libkscreen.dev
+- libsForQt5.libksysguard
+- libsForQt5.libksysguard.bin
+- libsForQt5.libksysguard.dev
+- libsForQt5.lightly
+- libsForQt5.milou
+- libsForQt5.nota
+- libsForQt5.oxygen
+- libsForQt5.oxygen-sounds
+- libsForQt5.oxygen.bin
+- libsForQt5.oxygen.dev
+- libsForQt5.parachute
+- libsForQt5.pix
+- libsForQt5.plank-player
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-welcome
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.polkit-kde-agent
+- libsForQt5.polkit-kde-agent.dev
+- libsForQt5.powerdevil
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.sddm-kcm
+- libsForQt5.shelf
+- libsForQt5.spectacle
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.vvave
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- lxqt.lxqt-config
+- material-kwin-decoration
+- maui-shell
+- plasma-applet-volumewin7mixer
+- sierra-breeze-enhanced
+- wacomtablet
