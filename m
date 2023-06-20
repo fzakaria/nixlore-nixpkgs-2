@@ -1,19 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt-extras: 2023-01-05 -> 2023-06-07
-Date: Tue, 20 Jun 2023 11:14:37 +0000
-Message-ID: <238664.c1598583521@nixpkgs.nixlore.dev>
-In-Reply-To: <238664@nixpkgs.nixlore.dev>
-References: <238664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
+Date: Tue, 20 Jun 2023 11:15:27 +0000
+Message-ID: <238625.rc1235115512@nixpkgs.nixlore.dev>
+In-Reply-To: <238625.rc1234513056@nixpkgs.nixlore.dev>
+References: <238625@nixpkgs.nixlore.dev> <238625.rc1234513056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238664#issuecomment-1598583521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1235115512
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238664` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -202,7 +202,7 @@ in
+>  
+>          environment = {
+>            LEMMY_CONFIG_LOCATION = "${settingsFormat.generate "config.hjson" cfg.settings}";
+> -          LEMMY_DATABASE_URL = mkIf (cfg.database.uri != null) cfg.database.uri;
+> +          LEMMY_DATABASE_URL = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
 
-  1 package built:
-
-- sbt-extras
+that is the right place for the change.
+The change is almost correct IMO.
+All of these settings are mapped to mkDefault, supposed to act as a default. So if uri is defined, it will override the value we use here. Therefore we don't need to check for cfg.database.uri. We only need the mkIf part.
+Also for the actual uri itself, you shouldn't need the host and user, just `postgres:///lemmy` should be enough.
