@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hap-python: 4.6.0 -> 4.7.0
-Date: Tue, 20 Jun 2023 06:02:38 +0000
-Message-ID: <238611.merged.1687240958@nixpkgs.nixlore.dev>
-In-Reply-To: <238611@nixpkgs.nixlore.dev>
-References: <238611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.requests-futures: 1.0.0 -> 1.0.1
+Date: Tue, 20 Jun 2023 06:05:59 +0000
+Message-ID: <238690.c1598167911@nixpkgs.nixlore.dev>
+In-Reply-To: <238690@nixpkgs.nixlore.dev>
+References: <238690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238611
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238690#issuecomment-1598167911
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c01fbf87db919db2f526886f157606bca583a09.
+Result of `nixpkgs-review pr 238690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- maigret
+- maigret.dist
+- python310Packages.requests-futures
+- python310Packages.requests-futures.dist
+- python311Packages.requests-futures
+- python311Packages.requests-futures.dist
+- sherlock
