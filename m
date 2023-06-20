@@ -1,15 +1,24 @@
-From: "cultpony" <cultpony@users.noreply.github.com>
+From: "MadDogMayCry0" <MadDogMayCry0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [restic] Allow backup without prune/check
-Date: Tue, 20 Jun 2023 06:24:30 +0000
-Message-ID: <216457.c1598184154@nixpkgs.nixlore.dev>
-In-Reply-To: <216457@nixpkgs.nixlore.dev>
-References: <216457@nixpkgs.nixlore.dev>
+Subject: Re: WebGL stopped working in Firefox
+Date: Tue, 20 Jun 2023 11:37:42 +0000
+Message-ID: <216493.c1598611802@nixpkgs.nixlore.dev>
+In-Reply-To: <216493@nixpkgs.nixlore.dev>
+References: <216493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216457#issuecomment-1598184154
-X-GitHub-Login: cultpony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216493#issuecomment-1598611802
+X-GitHub-Login: MadDogMayCry0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes but then forget isn't run at all either, I would like to run forget without the check or prune, as I can prune the repo later without issue but atm it's causing issues with the repo randomly just being deadlocked due to an OOM event.
+> Is this still a problem?
+
+For me yes.. On mesa-amber driver i got the same result on firefox 112
+and for glxgears
+```vblank_mode=0 glxgears
+ATTENTION: default value of option vblank_mode overridden by environment.
+intel_do_flush_locked failed: Invalid argument```
+
+glxinfo | grep "OpenGL version"
+OpenGL version string: 1.4 Mesa 21.3.9 Amber
