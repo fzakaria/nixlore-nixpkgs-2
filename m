@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystalline: init at 0.9.0
-Date: Tue, 20 Jun 2023 17:55:37 +0000
-Message-ID: <238775.rc1235622682@nixpkgs.nixlore.dev>
-In-Reply-To: <238775.rc1235452255@nixpkgs.nixlore.dev>
-References: <238775@nixpkgs.nixlore.dev> <238775.rc1235452255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Tue, 20 Jun 2023 18:12:54 +0000
+Message-ID: <238622.merged.1687284774@nixpkgs.nixlore.dev>
+In-Reply-To: <238622@nixpkgs.nixlore.dev>
+References: <238622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238775#discussion_r1235622682
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238622
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    }'
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A Language Server Protocol implementation for Crystal";
-> +    homepage = "https://github.com/elbywan/crystalline";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ donovanglover ];
-
-Fixed. `nixpkgs-review` seems very useful!
+Merged into master as 725e8ab49c6a0014d963c9dffb769b65e5a527d4.
