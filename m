@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.0.272 -> 0.0.273; python310Packages.ruff-lsp: 0.0.32 -> 0.0.34
-Date: Tue, 20 Jun 2023 20:30:18 +0000
-Message-ID: <238813.rc1235795848@nixpkgs.nixlore.dev>
-In-Reply-To: <238813.rc1235792634@nixpkgs.nixlore.dev>
-References: <238813@nixpkgs.nixlore.dev> <238813.rc1235792634@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+Date: Tue, 20 Jun 2023 20:30:44 +0000
+Message-ID: <238820.c1599454411@nixpkgs.nixlore.dev>
+In-Reply-To: <238820@nixpkgs.nixlore.dev>
+References: <238820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238813#discussion_r1235795848
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238820#issuecomment-1599454411
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ruff-lsp/default.nix b/pkgs/development/python-modules/ruff-lsp/default.nix
-> @@ -15,16 +16,25 @@
-> [...]
->      inherit version;
->      pname = "ruff_lsp";
-> -    hash = "sha256-n69Ibm+SFpjEkwPoYAJxVmmgtrRhzWh0PLfRe+iLxdo=";
-> +    hash = "sha256-KKDkfTTKM7ZATRS7nZ2nKwCGauAhOHWGC8EDKt56HSc=";
->    };
->  
-> +  patches = [
-> +    # fix tests with ruff >= 0.0.273
-
-thanks, I forgot
+What's happening here is that the AppImage bundles an old version of Qt, and we set QT_PLUGIN_PATH to our new Qt version (and a bunch of other things), and the old Qt version tries to load the new Qt plugins and explodes. Ideally, the appimage would just not leak that into the environment, but alas.
