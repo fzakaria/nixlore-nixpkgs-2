@@ -1,57 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.requests-futures: add changelog to meta
-Date: Tue, 20 Jun 2023 03:57:09 +0000
-Message-ID: <238690.patch.d85eb0045cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.requests-futures: add format
+Date: Tue, 20 Jun 2023 03:57:10 +0000
+Message-ID: <238690.patch.4b123e5bf319@nixpkgs.nixlore.dev>
 In-Reply-To: <238690@nixpkgs.nixlore.dev>
 References: <238690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238690/commits/d85eb0045cb2f566d84cd57372482f564fcae506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238690/commits/4b123e5bf3193f34535fb8ba33ba783268bc8c4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../python-modules/requests-futures/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/requests-futures/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
-index 095319c34d2a..13ec8998b164 100644
+index 13ec8998b164..b2f1aab46988 100644
 --- a/pkgs/development/python-modules/requests-futures/default.nix
 +++ b/pkgs/development/python-modules/requests-futures/default.nix
-@@ -1,4 +1,8 @@
--{ buildPythonPackage, fetchPypi, requests, lib }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, requests
-+}:
+@@ -1,12 +1,16 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , requests
+ }:
  
  buildPythonPackage rec {
    pname = "requests-futures";
-@@ -9,16 +13,21 @@ buildPythonPackage rec {
-     sha256 = "sha256-9VpO+ABw4oWOfR5zEj0r+uryW5P9NDhNjd8UjitnY3M=";
-   };
+   version = "1.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [
-+    requests
-+  ];
- 
--  # tests are disabled because they require being online
-+  # Tests are disabled because they require being online
-   doCheck = false;
- 
--  pythonImportsCheck = [ "requests_futures" ];
-+  pythonImportsCheck = [
-+    "requests_futures"
-+  ];
- 
-   meta = with lib; {
-     description = "Asynchronous Python HTTP Requests for Humans using Futures";
-     homepage = "https://github.com/ross/requests-futures";
-+    changelog = "https://github.com/ross/requests-futures/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ applePrincess ];
-   };
+   src = fetchPypi {
+     inherit pname version;
