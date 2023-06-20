@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bear: fix
-Date: Tue, 20 Jun 2023 18:27:12 +0000
-Message-ID: <238531.c1599296013@nixpkgs.nixlore.dev>
-In-Reply-To: <238531@nixpkgs.nixlore.dev>
-References: <238531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_1.cudatoolkit: Fix build failure over missing QT dependencies
+Date: Tue, 20 Jun 2023 18:42:25 +0000
+Message-ID: <238341.c1599323946@nixpkgs.nixlore.dev>
+In-Reply-To: <238341@nixpkgs.nixlore.dev>
+References: <238341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238531#issuecomment-1599296013
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238341#issuecomment-1599323946
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the majority of the Linux test case failures but there are a few remaining ones relating to arcane LD_PRELOAD interception stuff. I will try to see if I can get them fixed soon.
+Result of `nixpkgs-review pr 238341 --extra-nixpkgs-config '{ config.cudaSupport = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
