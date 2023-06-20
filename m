@@ -1,32 +1,39 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remmina client to GNOME remote desktop server (RDP) results in black screen
-Date: Tue, 20 Jun 2023 19:01:46 +0000
-Message-ID: <238800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.55 -> 9.2.56
+Date: Tue, 20 Jun 2023 19:01:54 +0000
+Message-ID: <238801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238800
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238801
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Like the title says.
+###### Description of changes
+Bump `angr` stack to 9.2.56
 
-This worked fine in NixOS 22.11, now broken in 23.05.
+###### Things done
 
-### Additional context
-I have the server connected to a physical display and observe that mouse and keyboard events get forwarded to the remote side through Remmina, but the Remmina window is black. Both computers on same LAN.
-
-...uhm, while I'm writing this, it seems that the display eventually appears in the Remmina client... if I wait a minute? But the image is seemingly frozen and if I make a change (looking at the physical display) the Remmina window doesn't update until another ~minute has passed. (So it's a remote desktop with 0.016 FPS!)
-
-### Notify maintainers
-
-For Remmina: @melsigl @ryantm 
-For GNOME: @NixOS/gnome 
-
-### Metadata
-NixOS 23.05 (regression since 22.11).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238800
+GitHub: https://github.com/NixOS/nixpkgs/pull/238801
+base-commit: 0d66dc8f72f2c692cf77c4960194b5095c11b15e
