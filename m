@@ -1,29 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 18:58:32 +0000
-Message-ID: <238777.rc1235704793@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topiary: 0.2.2 -> 0.2.3
+Date: Tue, 20 Jun 2023 18:59:08 +0000
+Message-ID: <238767.r1488833060@nixpkgs.nixlore.dev>
+In-Reply-To: <238767@nixpkgs.nixlore.dev>
+References: <238767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235704793
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238767#pullrequestreview-1488833060
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      type = lib.types.bool;
-> +      default = true;
-> +      description = lib.mdDoc ''
-> +        enable option for ESDM proc service
-> +      '';
-> +    };
-> +
-> +    verboseEnable = lib.mkOption {
+Approved.
 
-```suggestion
-    verbose = lib.mkOption {
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>
