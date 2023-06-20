@@ -1,32 +1,27 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cl-gtk4.webkit2: mark as broken
-Date: Tue, 20 Jun 2023 17:31:49 +0000
-Message-ID: <238790.patch.ec7dea44bf0e@nixpkgs.nixlore.dev>
-In-Reply-To: <238790@nixpkgs.nixlore.dev>
-References: <238790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maven: refactor
+Date: Tue, 20 Jun 2023 17:33:30 +0000
+Message-ID: <238764.rc1235594945@nixpkgs.nixlore.dev>
+In-Reply-To: <238764.rc1235495129@nixpkgs.nixlore.dev>
+References: <238764@nixpkgs.nixlore.dev> <238764.rc1235495129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238790/commits/ec7dea44bf0e6086cd62f0d90ef7d9e0789d7127
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764#discussion_r1235594945
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work with the new webkitgtk_6_0
----
- pkgs/development/lisp-modules/packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+> @@ -1,21 +1,43 @@
+> [...]
+>  
+> -  builder = ./builder.sh;
+> -
+>    src = fetchurl {
+> -    url = "mirror://apache/maven/maven-3/${version}/binaries/${pname}-${version}-bin.tar.gz";
+> -    sha256 = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
+> +    url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
+> +    hash = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index a963daf7f36e..e70500d98639 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -719,6 +719,8 @@ let
-     nativeLibs = [
-       pkgs.webkitgtk_6_0
-     ];
-+    # Requires old webkitgtk_5_0 which was replaced by webkitgtk_6_0
-+    meta.broken = true;
-   };
- 
-   cl-avro = build-asdf-system {
+Yeah, that's fair. It would be broken before too.
