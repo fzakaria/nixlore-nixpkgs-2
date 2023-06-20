@@ -1,15 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: 0.22.1 -> 0.23.0
-Date: Tue, 20 Jun 2023 02:26:37 +0000
-Message-ID: <238651.merged.1687227997@nixpkgs.nixlore.dev>
-In-Reply-To: <238651@nixpkgs.nixlore.dev>
-References: <238651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Tue, 20 Jun 2023 02:26:47 +0000
+Message-ID: <238622.rc1234665138@nixpkgs.nixlore.dev>
+In-Reply-To: <238622.patch.8284735aef3c@nixpkgs.nixlore.dev>
+References: <238622@nixpkgs.nixlore.dev> <238622.patch.8284735aef3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238651
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238622#discussion_r1234665138
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77f7c89255507fb0f6428bf368464feb09d54922.
+> diff --git a/pkgs/test/cuda/cuda-samples/generic.nix b/pkgs/test/cuda/cuda-samples/generic.nix
+> @@ -1,14 +1,18 @@
+>  { lib
+> -, stdenv
+> +, cudaPackages
+> +, gcc11Stdenv
+
+where is this used?
