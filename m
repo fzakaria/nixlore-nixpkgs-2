@@ -1,57 +1,40 @@
-From: "linsui" <linsui@inbox.lv>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pot: remove the workground for different branch of the same git dep
-Date: Tue, 20 Jun 2023 18:48:50 +0000
-Message-ID: <238797.patch.dad2be07224c@nixpkgs.nixlore.dev>
-In-Reply-To: <238797@nixpkgs.nixlore.dev>
-References: <238797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2023-06-16 -> 2023-06-20
+Date: Tue, 20 Jun 2023 18:49:29 +0000
+Message-ID: <238798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238797/commits/dad2be07224cbdcb0521820a071beae17fad77e3
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238798
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pot/Cargo.lock  | 2 +-
- pkgs/applications/misc/pot/default.nix | 7 +------
- 2 files changed, 2 insertions(+), 7 deletions(-)
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-06-16...2023-06-20
 
-diff --git a/pkgs/applications/misc/pot/Cargo.lock b/pkgs/applications/misc/pot/Cargo.lock
-index be864c40e44f..7772f9927ede 100644
---- a/pkgs/applications/misc/pot/Cargo.lock
-+++ b/pkgs/applications/misc/pot/Cargo.lock
-@@ -3802,7 +3802,7 @@ dependencies = [
- [[package]]
- name = "tauri-plugin-single-instance"
- version = "0.0.0"
--source = "git+https://github.com/tauri-apps/plugins-workspace?branch=v1#c4d2c8c693a8e0da627f4c845486dbe1b1e32c64"
-+source = "git+https://github.com/tauri-apps/plugins-workspace?branch=dev#dce0f02bc571128308c30278cde3233f341e6a50"
- dependencies = [
-  "log",
-  "serde",
-diff --git a/pkgs/applications/misc/pot/default.nix b/pkgs/applications/misc/pot/default.nix
-index e029d365bfa9..cad203519f70 100644
---- a/pkgs/applications/misc/pot/default.nix
-+++ b/pkgs/applications/misc/pot/default.nix
-@@ -34,11 +34,6 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "source/src-tauri";
- 
--  postUnpack = ''
--    sed -i -e 's/dev/v1/' source/src-tauri/Cargo.toml
--    cp ${./Cargo.lock} source/src-tauri/Cargo.lock
--  '';
--
-   postPatch = ''
-     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-       --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-@@ -81,7 +76,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.importCargoLock {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
--      "tauri-plugin-single-instance-0.0.0" = "sha256-9eclolp+Gb8qF/KYIRiOoCJbMJLI8LyWLQu82npI7mQ=";
-+      "tauri-plugin-single-instance-0.0.0" = "sha256-M6uGcf4UWAU+494wAK/r2ta1c3IZ07iaURLwJJR9F3U=";
-       "tauri-plugin-autostart-0.0.0" = "sha256-9eclolp+Gb8qF/KYIRiOoCJbMJLI8LyWLQu82npI7mQ=";
-       "enigo-0.1.2" = "sha256-99VJ0WYD8jV6CYUZ1bpYJBwIE2iwOZ9SjOvyA2On12Q=";
-       "selection-0.1.0" = "sha256-85NUACRi7TjyMNKVz93G+W1EXKIVZZge/h/HtDwiW/Q=";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238798
+base-commit: 725e8ab49c6a0014d963c9dffb769b65e5a527d4
