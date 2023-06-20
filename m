@@ -1,15 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.Libsystem: fix existing file error during build
-Date: Tue, 20 Jun 2023 15:20:45 +0000
-Message-ID: <237348.merged.1687274445@nixpkgs.nixlore.dev>
-In-Reply-To: <237348@nixpkgs.nixlore.dev>
-References: <237348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
+Date: Tue, 20 Jun 2023 16:51:44 +0000
+Message-ID: <237439.rc1235541353@nixpkgs.nixlore.dev>
+In-Reply-To: <237439.rc1229866259@nixpkgs.nixlore.dev>
+References: <237439@nixpkgs.nixlore.dev> <237439.rc1229866259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1235541353
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 62f759132d9d3554415929dab2a3c2c95ddbf70b.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -47,6 +47,11 @@
+>  /pkgs/build-support/setup-hooks/auto-patchelf.py @layus
+>  /pkgs/pkgs-lib                                   @infinisil
+>  
+> +# Unit directories
+> +/pkgs/top-level/unit-files.nix                   @infinisil @roberth
+> +/pkgs/unit/Readme.md                             @infinisil @roberth
+
+Done
