@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc12: mark broken for MIPS64 with unspecified ABI
-Date: Tue, 20 Jun 2023 08:25:23 +0000
-Message-ID: <237780.c1598339129@nixpkgs.nixlore.dev>
-In-Reply-To: <237780@nixpkgs.nixlore.dev>
-References: <237780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: fetchgit -> fetchzip (git.kernel.org)
+Date: Tue, 20 Jun 2023 09:09:14 +0000
+Message-ID: <237920.rc1234974765@nixpkgs.nixlore.dev>
+In-Reply-To: <237920.rc1232250017@nixpkgs.nixlore.dev>
+References: <237920@nixpkgs.nixlore.dev> <237920.rc1232250017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237780#issuecomment-1598339129
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237920#discussion_r1234974765
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks for tracking this down.
+> diff --git a/pkgs/os-specific/linux/tuna/default.nix b/pkgs/os-specific/linux/tuna/default.nix
+> @@ -16,13 +16,12 @@ buildPythonApplication rec {
+> [...]
+>    version = "0.15";
+>  
+> -  src = fetchgit {
+> -    url = "https://git.kernel.org/pub/scm/utils/${pname}/${pname}.git";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-lRHlbdCQ0NcjcWgLvCze67kN8NsK0f5RmKfPbkHhk78=";
+> +  src = fetchzip {
+> +    url = "https://git.kernel.org/pub/scm/utils/tuna/tuna.git/snapshot/tuna-v0.15.tar.gz";
 
-I was able to reproduce the problem (both mips64 and mips64el).  I think @trofi had the right solution with 6cec03027a07162b1fe1d5bfd61c98e98eb5c316.  I also was able to verify that his 6cec03027a07162b1fe1d5bfd61c98e98eb5c316 fixes it.
-
-Could we do that instead?  I've opened https://github.com/NixOS/nixpkgs/pull/238716 to do that.
+Fixed.
