@@ -1,39 +1,35 @@
-From: "K900" <me@0upti.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kernel/common-config: enable DAMON
-Date: Tue, 20 Jun 2023 12:20:41 +0000
-Message-ID: <238751.patch.23f23b5603ff@nixpkgs.nixlore.dev>
-In-Reply-To: <238751@nixpkgs.nixlore.dev>
-References: <238751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watershot: init at 0.1.2
+Date: Tue, 20 Jun 2023 12:21:36 +0000
+Message-ID: <238680.rc1235185353@nixpkgs.nixlore.dev>
+In-Reply-To: <238680.patch.26e8e6a6719a@nixpkgs.nixlore.dev>
+References: <238680@nixpkgs.nixlore.dev> <238680.patch.26e8e6a6719a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238751/commits/23f23b5603ff94bdda2c93475f8448620f4d3fa4
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238680#discussion_r1235185353
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/applications/misc/watershot/default.nix b/pkgs/applications/misc/watershot/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Kirottu";
+> +    repo = "watershot";
+> +    rev = "v${version}";
+> +    hash = "sha256-8GqO7Y0d+AoYr3Us3FEfNobrQNSw7XyGwmZz5HkVvDg=";
+> +  };
+> +
+> +  cargoLock.lockFile = src + "/Cargo.lock";
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 090205b0dc0e..0d0bddb61319 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -125,6 +125,16 @@ let
-       CC_OPTIMIZE_FOR_SIZE = no;
-     };
- 
-+    memory = {
-+      DAMON = whenAtLeast "5.15" yes;
-+      DAMON_VADDR = whenAtLeast "5.15" yes;
-+      DAMON_PADDR = whenAtLeast "5.15" yes;
-+      DAMON_SYSFS = whenAtLeast "5.15" yes;
-+      DAMON_DBGFS = whenAtLeast "5.15" yes;
-+      DAMON_RECLAIM = whenAtLeast "5.15" yes;
-+      DAMON_LRU_SORT = whenAtLeast "5.15" yes;
-+    };
-+
-     memtest = {
-       MEMTEST = yes;
-     };
+That's an IFD (import from derivation), which isn't allowed in nixpkgs.
+
+In rare cases where `cargoLock.lockFile` is needed, because `cargoHash` does not work, the `Cargo.lock` needs to be upstreamed into nixpkgs.
+
+But this isn't the case here :)
+
+```suggestion
+  cargoHash = "sha256-yJD7c/I3rwzczcrxbD8sinzP7bjMzhWWAVcCFCsTdeo=";
+```
