@@ -1,28 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remote-exec: init at 1.13.2
-Date: Tue, 20 Jun 2023 12:58:41 +0000
-Message-ID: <221907.rc1235230397@nixpkgs.nixlore.dev>
-In-Reply-To: <221907.patch.6f92449add95@nixpkgs.nixlore.dev>
-References: <221907@nixpkgs.nixlore.dev> <221907.patch.6f92449add95@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 12:59:27 +0000
+Message-ID: <221907.r1488093374@nixpkgs.nixlore.dev>
+In-Reply-To: <221907@nixpkgs.nixlore.dev>
+References: <221907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221907#discussion_r1235230397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221907#pullrequestreview-1488093374
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +, fetchFromGitHub
-> +, buildPythonApplication
-> +# runtime
-> +, click
-> +, pydantic
-> +, toml
-> +, watchdog
-> +# check
-
-```suggestion
-```
+Changes requested.
