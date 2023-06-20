@@ -1,39 +1,38 @@
-From: "christianparpart" <christianparpart@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] contour: 0.3.1.200 -> 0.3.12.262
-Date: Tue, 20 Jun 2023 21:13:18 +0000
-Message-ID: <238711.c1599548631@nixpkgs.nixlore.dev>
-In-Reply-To: <238711@nixpkgs.nixlore.dev>
-References: <238711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 115.0.5790.24 -> 115.0.5790.32
+Date: Tue, 20 Jun 2023 21:15:05 +0000
+Message-ID: <238829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238711#issuecomment-1599548631
-X-GitHub-Login: christianparpart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238829
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin failed with
->
-> ```
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/build/src/contour/display/ContourTerminalDisplay_autogen/mocs_compilation.cpp:2:
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/build/src/contour/display/ContourTerminalDisplay_autogen/EWIEGA46WW/moc_TerminalWidget.cpp:9:
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/build/src/contour/display/ContourTerminalDisplay_autogen/EWIEGA46WW/../../../../../../src/contour/displ>
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/TerminalSession.h:17:
-> /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/Audio.h:11:14: fatal error: 'QtMultimedia/QAudioSink' file not found
->     #include <QtMultimedia/QAudioSink>
->              ^~~~~~~~~~~~~~~~~~~~~~~~~
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/display/TerminalWidget.cpp:16:
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/ContourGuiApp.h:18:
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/TerminalSessionManager.h:3:
-> In file included from /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/TerminalSession.h:17:
-> /tmp/nix-build-contour-0.3.12.262.drv-0/source/src/contour/Audio.h:11:14: fatal error: 'QtMultimedia/QAudioSink' file not found
->     #include <QtMultimedia/QAudioSink>
->              ^~~~~~~~~~~~~~~~~~~~~~~~~
-> 1 error generated.
-> ```
->
-> for some reason
+###### Description of changes
 
-this may be because you may not have the Qt multimedia package (dev headers) installed on OS/X. I looked at the diff, it seems like you default to Qt6. If that turns out to be non-trivial on OS/X, I'd generally recommend to stick with Qt5 for the time being (just set the passed var to 5 instead of 6 and update the dependencies respectively).
+###### Things done
 
-EDIT: ps. I do not know much about NixOS and its packaging system, I just learned about you (great project idea, btw). So please bare with me, if there's something super obvious that I don't see.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238829
+base-commit: 8407b20a4e732c3f1d28d2a9524641e3899e06b8
