@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-credential-manager: init at 2.1.2
-Date: Tue, 20 Jun 2023 11:36:04 +0000
-Message-ID: <236850.rc1235136691@nixpkgs.nixlore.dev>
-In-Reply-To: <236850.rc1233335034@nixpkgs.nixlore.dev>
-References: <236850@nixpkgs.nixlore.dev> <236850.rc1233335034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ligo: 0.66.0 -> 0.67.1
+Date: Tue, 20 Jun 2023 12:03:59 +0000
+Message-ID: <236659.merged.1687262639@nixpkgs.nixlore.dev>
+In-Reply-To: <236659@nixpkgs.nixlore.dev>
+References: <236659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236850#discussion_r1235136691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236659
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-credential-manager/default.nix b/pkgs/applications/version-management/git-credential-manager/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  passthru.updateScript = ./update.sh;
-> +
-> +  meta = with lib; {
-> +    description = "Secure, cross-platform Git credential storage with authentication to GitHub, Azure Repos, and other popular Git hosting services.";
-> +    homepage = "https://github.com/git-ecosystem/git-credential-manager";
-> +    license = with licenses; [ mit ];
-> +    platforms = with platforms; [ linux darwin ];
-
-```suggestion
-    platforms = platforms.unix;
-```
-that should do the trick
+Merged into master as 83fe300f2b0f874f9aff8da48766a8e835931c48.
