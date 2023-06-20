@@ -1,15 +1,28 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nym: 0.11.0 -> 1.1.21
-Date: Mon, 19 Jun 2023 15:12:24 +0000
-Message-ID: <233608.merged.1687187544@nixpkgs.nixlore.dev>
-In-Reply-To: <233608@nixpkgs.nixlore.dev>
-References: <233608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inotify-tools: add fanotify support and refactor package expression
+Date: Tue, 20 Jun 2023 09:47:30 +0000
+Message-ID: <233767.rc1235020682@nixpkgs.nixlore.dev>
+In-Reply-To: <233767.patch.2b37d66776e5@nixpkgs.nixlore.dev>
+References: <233767@nixpkgs.nixlore.dev> <233767.patch.2b37d66776e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233608
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233767#discussion_r1235020682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 605c86ad63bac191f54dfe0c6133bc8732cb13dd.
+> diff --git a/pkgs/development/tools/misc/inotify-tools/default.nix b/pkgs/development/tools/misc/inotify-tools/default.nix
+> @@ -1,16 +1,22 @@
+> [...]
+> -    rev = version;
+> -    sha256 = "sha256-EYWVSgwoMjAlc/V5kv+2jfxEqWVW/lEoIxVd+ctEMsk=";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-EYWVSgwoMjAlc/V5kv+2jfxEqWVW/lEoIxVd+ctEMsk=";
+>    };
+>  
+> +  fanotifySupport = true;
+> +
+
+```suggestion
+```
