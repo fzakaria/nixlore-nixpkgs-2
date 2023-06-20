@@ -1,132 +1,42 @@
-From: "gngram" <gngram@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: matrix-synapse
-Date: Tue, 20 Jun 2023 14:25:43 +0000
-Message-ID: <238765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-shuttle: 0.18.0 -> 0.19.0
+Date: Tue, 20 Jun 2023 14:31:58 +0000
+Message-ID: <238766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238765
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238766
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/shuttle-hq/shuttle/compare/v0.18.0...v0.19.0
 
-Steps to reproduce the behavior:
-1. Cross build matrix-synapse module for riscv64
-`nix-build '<nixpkgs>' -A 'pkgsCross.riscv64.matrix-synapse'`
+Changelog: https://github.com/shuttle-hq/shuttle/releases/tag/v0.19.0
 
-### Build log
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing sphinx-hook
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/z5xlvzj5cv83h9b9awr8m7i0d2rmvbcg-psycopg2-2.9.5.tar.gz
-source root is psycopg2-2.9.5
-setting SOURCE_DATE_EPOCH to timestamp 1666695949 of file psycopg2-2.9.5/setup.cfg
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Executing setuptoolsBuildPhase
-/nix/store/nzabhk30rnhh4vfj1xzgs3ncy73vj63c-python3.10-setuptools-65.3.0-riscv64-unknown-linux-gnu/lib/python3.10/site-packages/setuptools/config/setupcfg.py:508: SetuptoolsDeprec>
-  warnings.warn(msg, warning_class)
-running bdist_wheel
-running build
-running build_py
-creating build
-creating build/lib.linux-riscv64-cpython-310
-creating build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/_range.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/errors.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/__init__.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/pool.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/_ipaddress.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/extras.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/tz.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/sql.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/extensions.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/_json.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-copying lib/errorcodes.py -> build/lib.linux-riscv64-cpython-310/psycopg2
-running build_ext
-building 'psycopg2._psycopg' extension
-creating build/temp.linux-riscv64-cpython-310
-creating build/temp.linux-riscv64-cpython-310/psycopg
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
-riscv64-unknown-linux-gnu-gcc -shared -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-riscv64-unknown-linux-gnu-1.2.13/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-r>
-/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: skipping incompatible /nix/store/8zl09j9nwag408h5shl03xx7mvkp>
-/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: cannot find -lpq: No such file or directory
-/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: skipping incompatible /nix/store/8zl09j9nwag408h5shl03xx7mvkp>
-collect2: error: ld returned 1 exit status
-error: command '/nix/store/yafzv0dk625g0ixlaw3vgv5rpq5vm3ji-riscv64-unknown-linux-gnu-stage-final-gcc-wrapper-11.3.0/bin/riscv64-unknown-linux-gnu-gcc' failed with exit code 1
-lines 38-90/90 (END)
+###### Description of changes
 
-```
-### Additional context
+###### Things done
 
-Trying to link wrong library.
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 5.15.103, NixOS, 23.05 (Stoat), 23.05pre466479.19cf008bb18`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238765
+GitHub: https://github.com/NixOS/nixpkgs/pull/238766
+base-commit: 7e55510ba2f90f121fa136a0683f5e1d8101ff3c
