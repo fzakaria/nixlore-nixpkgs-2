@@ -1,38 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: enable video support
-Date: Tue, 20 Jun 2023 16:46:21 +0000
-Message-ID: <238759.rc1235535090@nixpkgs.nixlore.dev>
-In-Reply-To: <238759.patch.74fd95a6349a@nixpkgs.nixlore.dev>
-References: <238759@nixpkgs.nixlore.dev> <238759.patch.74fd95a6349a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma: 5.27.5 -> 5.27.6
+Date: Tue, 20 Jun 2023 16:50:42 +0000
+Message-ID: <238784.c1599157805@nixpkgs.nixlore.dev>
+In-Reply-To: <238784@nixpkgs.nixlore.dev>
+References: <238784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238759#discussion_r1235535090
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238784#issuecomment-1599157805
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
-> @@ -23,7 +24,11 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    };
->  
-> -  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
-> +  buildInputs = [ ffmpeg ];
-> +
-> +  nativeBuildInputs = [ rustPlatform.bindgenHook ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
-> +
-> +  cargoBuildFlags = [ "--features=video" ];
-
-```suggestion
-  nativeBuildInputs = [
-    pkg-config
-    rustPlatform.bindgenHook
-  ];
-
-  buildInputs = [
-    ffmpeg
-  ];
-
-  buildFeatures = [ "video" ];
-```
+I'm interested (primarily to get to tinker with the experimental kwin HDR bits) but can't promise I'd be able to spend a lot of time on it.
