@@ -1,40 +1,36 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "Oliver Richter" <oliver.richter@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 15:48:30 +0000
-Message-ID: <238777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add orichter as maintainer
+Date: Tue, 20 Jun 2023 15:48:31 +0000
+Message-ID: <238777.patch.e3db2a39c2c8@nixpkgs.nixlore.dev>
+In-Reply-To: <238777@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777/commits/e3db2a39c2c8982edc16a19650f578f2cd223748
 X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The Entropy Source and DRNG Manager (ESDM) manages a set of deterministic random number generators (DRNG) and ensures their proper seeding and reseeding. To seed the DRNGs, a set of entropy sources are managed by the ESDM. The cryptographic strength of the entire ESDM is always 256 bits. All entropy processing is designed to maintain this strength. 
-website: http://chronox.de/esdm.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Oliver Richter <richter-oliver@gmx.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238777
-base-commit: 4959cd51c6731a0e2fe92eaf0c9288f98333e2b5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b1df9ae0b31..1dfd2666611e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12389,6 +12389,12 @@
+     githubId = 75299;
+     name = "Malcolm Matalka";
+   };
++  orichter = {
++    email = "richter-oliver@gmx.net";
++    github = "RichterOliver";
++    githubId = 135209509;
++    name = "Oliver Richter";
++  };
+   orivej = {
+     email = "orivej@gmx.fr";
+     github = "orivej";
