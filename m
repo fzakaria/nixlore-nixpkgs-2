@@ -1,23 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: pin icu to 72, fix timezone issue
-Date: Tue, 20 Jun 2023 09:38:54 +0000
-Message-ID: <238700.rc1235010324@nixpkgs.nixlore.dev>
-In-Reply-To: <238700.rc1235001169@nixpkgs.nixlore.dev>
-References: <238700@nixpkgs.nixlore.dev> <238700.rc1235001169@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/54] systemd: fix services not exiting
+Date: Tue, 20 Jun 2023 09:39:48 +0000
+Message-ID: <238734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238700#discussion_r1235010324
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238734
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -440,7 +440,7 @@ buildStdenv.mkDerivation ({
->      freetype
->      glib
->      gtk3
-> -    icu
-> +    icu72
+Fixes #237591
 
-yes, this is much better
+This fixes a rather severe systemd bug that can render NixOS 23.05 unusable for some tasks.
+
+It might take some time until this patch is backported to `systemd-stable`. See: https://github.com/systemd/systemd-stable/issues/302
+
+cc @NixOS/systemd
+
+###### Things done
+
+- [x] Tested on `x86_64-linux`. [Test src](https://gist.github.com/erikarvstedt/79244b556255f7875c846254815256d7).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238734
+base-commit: c4434c7ac529d3e69617766daaaca101fe8cecc0
