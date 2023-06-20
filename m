@@ -1,38 +1,83 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptomator: convert to mavenfod
-Date: Tue, 20 Jun 2023 12:16:11 +0000
-Message-ID: <238750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptomator: convert to mavenfod
+Date: Tue, 20 Jun 2023 12:16:12 +0000
+Message-ID: <238750.patch.570c2535e5da@nixpkgs.nixlore.dev>
+In-Reply-To: <238750@nixpkgs.nixlore.dev>
+References: <238750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238750/commits/570c2535e5da615b2ee9c442c5809727642a1c2d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238750
-base-commit: 87650d0a2855fe685c7816f06a2520eb7c259247
+ pkgs/tools/security/cryptomator/default.nix | 40 ++++-----------------
+ 1 file changed, 6 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+index a7341ef79d9b..2c20615b1e20 100644
+--- a/pkgs/tools/security/cryptomator/default.nix
++++ b/pkgs/tools/security/cryptomator/default.nix
+@@ -1,10 +1,10 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib, javaPackages, fetchFromGitHub
+ , autoPatchelfHook
+ , fuse3
+ , maven, jdk, makeShellWrapper, glib, wrapGAppsHook
+ }:
+ 
+-let
++javaPackages.mavenfod rec {
+   pname = "cryptomator";
+   version = "1.8.0";
+ 
+@@ -12,43 +12,15 @@ let
+     owner = "cryptomator";
+     repo = "cryptomator";
+     rev = version;
+-    sha256 = "sha256-4MjF2PDH0JB1biY4HO2wOC0i6EIGSlzkK6tDm8nzvIo=";
++    hash = "sha256-4MjF2PDH0JB1biY4HO2wOC0i6EIGSlzkK6tDm8nzvIo=";
+   };
+ 
+-  # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
+-  deps = stdenv.mkDerivation {
+-    name = "cryptomator-${version}-deps";
+-    inherit src;
++  mvnParameters = "-Dmaven.test.skip=true";
++  mvnHash = "sha256-rHLLYkZq3GGE0uhTgZT0tnsh+ChzQdpQ2e+SG1TwBvw=";
+ 
+-    nativeBuildInputs = [ jdk maven ];
+-    buildInputs = [ jdk ];
+-
+-    buildPhase = ''
+-      while mvn -Plinux package -Dmaven.test.skip=true -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
+-        echo "timeout, restart maven to continue downloading"
+-      done
+-    '';
+-
+-    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
+-    installPhase = ''
+-      find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete
+-      find $out/.m2 -type f -iname '*.pom' -exec sed -i -e 's/\r\+$//' {} \;
+-    '';
+-
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
+-
+-    doCheck = false;
+-  };
+-
+-in stdenv.mkDerivation rec {
+-  inherit pname version src;
+-
+-  buildPhase = ''
++  preBuild = ''
+     VERSION=${version}
+     SEMVER_STR=${version}
+-
+-    mvn -Plinux package --offline -Dmaven.test.skip=true -Dmaven.repo.local=$(cp -dpR ${deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
+   '';
+ 
+ 
