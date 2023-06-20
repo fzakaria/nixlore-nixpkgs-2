@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.2 -> 1.86.0
-Date: Tue, 20 Jun 2023 23:13:34 +0000
-Message-ID: <238794.c1599707314@nixpkgs.nixlore.dev>
-In-Reply-To: <238794@nixpkgs.nixlore.dev>
-References: <238794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] matrix-synapse: 1.85.2 -> 1.86.0
+Date: Tue, 20 Jun 2023 23:13:45 +0000
+Message-ID: <238845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238794#issuecomment-1599707314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238845
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Bot-based backport to `release-23.05`, triggered by a label in #238794.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238845
+base-commit: b6c73c5fe53bb3afbf65e870541e0645e9145171
