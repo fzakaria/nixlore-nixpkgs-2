@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remote-exec: init at 1.13.2
-Date: Tue, 20 Jun 2023 12:59:27 +0000
-Message-ID: <221907.r1488093374@nixpkgs.nixlore.dev>
-In-Reply-To: <221907@nixpkgs.nixlore.dev>
-References: <221907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: modify cmake files to fix build errors on darwin
+Date: Tue, 20 Jun 2023 19:38:35 +0000
+Message-ID: <221882.closed.1687289915@nixpkgs.nixlore.dev>
+In-Reply-To: <221882@nixpkgs.nixlore.dev>
+References: <221882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221907#pullrequestreview-1488093374
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221882
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
