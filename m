@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.metawear: init at 1.0.8
-Date: Tue, 20 Jun 2023 16:28:37 +0000
-Message-ID: <238630.c1599124122@nixpkgs.nixlore.dev>
-In-Reply-To: <238630@nixpkgs.nixlore.dev>
-References: <238630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Tue, 20 Jun 2023 16:29:22 +0000
+Message-ID: <238777.rc1235516955@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238630#issuecomment-1599124122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235516955
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +, es_cpu ? true
+> +, es_kernel ? true
+> +, es_irq ? true
+> +, es_sched ? true
+> +, es_hwrand ? true
+> +, hash_sha512 ? false
+> +, hash_sha3_512 ? true
+> +, debugMode ? false
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2351
+This option does not seem to do anything.
