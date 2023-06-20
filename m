@@ -1,32 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.python-sql: add changelog to meta
-Date: Tue, 20 Jun 2023 02:15:16 +0000
-Message-ID: <238672.patch.bd507fd64825@nixpkgs.nixlore.dev>
-In-Reply-To: <238672@nixpkgs.nixlore.dev>
-References: <238672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] python3Packages.kmapper: mark broken
+Date: Tue, 20 Jun 2023 02:25:19 +0000
+Message-ID: <238673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238672/commits/bd507fd64825c9428fc33ea44a7a8ea28e93f4aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238673
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sql/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #235004.
 
-diff --git a/pkgs/development/python-modules/python-sql/default.nix b/pkgs/development/python-modules/python-sql/default.nix
-index 2201527e4823..783f7654d49e 100644
---- a/pkgs/development/python-modules/python-sql/default.nix
-+++ b/pkgs/development/python-modules/python-sql/default.nix
-@@ -27,7 +27,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Library to write SQL queries in a pythonic way";
--    homepage = "https://pypi.org/project/python-sql/";
-+    homepage = "https://foss.heptapod.net/tryton/python-sql";
-+    changelog = "https://foss.heptapod.net/tryton/python-sql/-/blob/${version}/CHANGELOG";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ johbo ];
-   };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238673
+base-commit: 91ec4d0da97feb0e61a821f1f9f94c592592e3b8
