@@ -1,23 +1,25 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: statically link against magma
-Date: Tue, 20 Jun 2023 13:35:20 +0000
-Message-ID: <238465.c1598805374@nixpkgs.nixlore.dev>
-In-Reply-To: <238465@nixpkgs.nixlore.dev>
-References: <238465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pcscd: suggest yubikey-personalization, fix restartTriggers
+Date: Tue, 20 Jun 2023 16:50:35 +0000
+Message-ID: <238474.rc1235540332@nixpkgs.nixlore.dev>
+In-Reply-To: <238474.patch.74808f169cf1@nixpkgs.nixlore.dev>
+References: <238474@nixpkgs.nixlore.dev> <238474.patch.74808f169cf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238465#issuecomment-1598805374
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238474#discussion_r1235540332
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238465 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+> @@ -16,17 +16,14 @@ let
+>  
+>  in
+>  {
+> -
+> -  ###### interface
 
-  5 packages built:
+Could you explain why you delete these two comments?
 
-- magma-cuda-static
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
+I cannot see the benefits of doing so and it adds some "noise" to `git blame`.
