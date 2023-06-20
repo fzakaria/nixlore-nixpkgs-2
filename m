@@ -1,27 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maven: refactor
-Date: Tue, 20 Jun 2023 17:33:30 +0000
-Message-ID: <238764.rc1235594945@nixpkgs.nixlore.dev>
-In-Reply-To: <238764.rc1235495129@nixpkgs.nixlore.dev>
-References: <238764@nixpkgs.nixlore.dev> <238764.rc1235495129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Tue, 20 Jun 2023 17:35:56 +0000
+Message-ID: <238777.rc1235597150@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764#discussion_r1235594945
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235597150
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
-> @@ -1,21 +1,43 @@
+> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
+> @@ -0,0 +1,132 @@
 > [...]
->  
-> -  builder = ./builder.sh;
-> -
->    src = fetchurl {
-> -    url = "mirror://apache/maven/maven-3/${version}/binaries/${pname}-${version}-bin.tar.gz";
-> -    sha256 = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
-> +    url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
-> +    hash = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
+> +
+> +        assertions = lib.lists.singleton {
+> +          assertion = (linux_6_3 || cfg.kernelEnable) == true;
+> +          message = "Expected kernel-version >= 6.3. got kernel-version:${kernelVersion}";
+> +        };
+> +
+> +        #patch kernel (works for kernel version 6.3)
+> +        boot.kernelPatches = [ ]
 
-Yeah, that's fair. It would be broken before too.
+Are the kernel patches required to use the kernel module? Just judging from the options, this block should be in the block below (starting on line 81), then you only need to check that the kernel version is correct.
