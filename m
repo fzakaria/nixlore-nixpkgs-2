@@ -1,17 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Mon, 19 Jun 2023 20:54:38 +0000
-Message-ID: <225401.c1597743956@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt5: 5.15.8 -> 5.15.9
+Date: Tue, 20 Jun 2023 07:33:50 +0000
+Message-ID: <225336.c1598267813@nixpkgs.nixlore.dev>
+In-Reply-To: <225336@nixpkgs.nixlore.dev>
+References: <225336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#issuecomment-1597743956
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225336#issuecomment-1598267813
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Total PHP noob here: is there a reason why this builder invokes composer with `--no-plugins`? For Symfony projects it looks like this is causing `autoload_runtime.php` to not get generated. https://symfony.com/doc/current/components/runtime.html#:~:text=createFromGlobals())%2D%3Esend()).-,If%20you%20use%20the%20Composer,-%2D%2Dno%2Dplugins%20option
+This update broke the `tbe` package. Any idea about how to fix it?
 
-This was something I had to remove, I just did it. Thanks for noticing it.
+Relevant log: https://hydra.nixos.org/build/217476919
+
+```
+[  1%] Generating .lupdate/tbe_be.ts.stamp
+QFSFileEngine::open: No file name specified
+lupdate error: List file '' is not readable.
+make[2]: *** [i18n/CMakeFiles/translations.dir/build.make:177: i18n/.lupdate/tbe_be.ts.stamp] Error 1
+```
