@@ -1,17 +1,20 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.modules: usage of newly-private `pushDownProperties` function
-Date: Tue, 20 Jun 2023 12:42:38 +0000
-Message-ID: <238592.c1598699298@nixpkgs.nixlore.dev>
-In-Reply-To: <238592@nixpkgs.nixlore.dev>
-References: <238592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] stratovirt: init at 2.2.0
+Date: Tue, 20 Jun 2023 12:42:42 +0000
+Message-ID: <238752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238592#issuecomment-1598699298
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238752
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, thank you, that issue looks quite similar.
+Bot-based backport to `release-23.05`, triggered by a label in #238022.
 
-Yes, that kind of interface would be very helpful. I would have proposed the function naming `mkInclude`/`mkExclude` (perhaps suffixed with `Attrs`) depending on whether it lists the attributes to keep or remove. But if I understand your argument correctly, a `mkExclude` would keep the risk of infinite recursion unnecessarily high, if consumers of the module set options conditionally on the value of not-exluded-but-not-set options? A `mkInclude`/`mkDynamicMerge` is sufficient for my usecase, and I like the more fine-grained attribute selection, it looks more convenient than my current `pushDownProperties` usage.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238752
+base-commit: c4434c7ac529d3e69617766daaaca101fe8cecc0
