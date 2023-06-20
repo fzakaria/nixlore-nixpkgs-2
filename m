@@ -1,39 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.primer3: add format
-Date: Tue, 20 Jun 2023 03:39:49 +0000
-Message-ID: <238688.patch.fdd5d7e8262f@nixpkgs.nixlore.dev>
-In-Reply-To: <238688@nixpkgs.nixlore.dev>
-References: <238688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.113.0 -> 0.114.0
+Date: Tue, 20 Jun 2023 03:50:10 +0000
+Message-ID: <238689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238688/commits/fdd5d7e8262ff9d77329f357f2b7a9f201a31657
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238689
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- pkgs/development/python-modules/primer3/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/primer3/default.nix b/pkgs/development/python-modules/primer3/default.nix
-index 0d5ec7d98f32..84068a9d9671 100644
---- a/pkgs/development/python-modules/primer3/default.nix
-+++ b/pkgs/development/python-modules/primer3/default.nix
-@@ -5,11 +5,15 @@
- , cython
- , gcc
- , click
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "primer3";
-   version = "2.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "libnano";
+https://github.com/gohugoio/hugo/releases/tag/v0.114.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238689
+base-commit: 1e08d91dfa9facdade906a99f52b4bcf9ac84c92
