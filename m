@@ -1,27 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lammps-mpi: Use a generic extraBuildInputs instead of withMpi
-Date: Tue, 20 Jun 2023 15:28:47 +0000
-Message-ID: <238771.rc1235443449@nixpkgs.nixlore.dev>
-In-Reply-To: <238771.patch.4a64b8d9f305@nixpkgs.nixlore.dev>
-References: <238771@nixpkgs.nixlore.dev> <238771.patch.4a64b8d9f305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metawear: init at 1.0.8
+Date: Tue, 20 Jun 2023 15:30:33 +0000
+Message-ID: <238630.rc1235445649@nixpkgs.nixlore.dev>
+In-Reply-To: <238630.patch.532b6a241764@nixpkgs.nixlore.dev>
+References: <238630@nixpkgs.nixlore.dev> <238630.patch.532b6a241764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238771#discussion_r1235443449
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238630#discussion_r1235445649
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-> @@ -53,24 +60,28 @@ stdenv.mkDerivation rec {
->    '';
->    nativeBuildInputs = [
->      cmake
-> +    pkg-config
->    ];
->  
->    passthru = {
-> -    inherit mpi;
+> diff --git a/pkgs/development/python-modules/metawear/default.nix b/pkgs/development/python-modules/metawear/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-gNEI6P6GslNd1DzFwCFndVIfUvSTPYollGdqkZhQ4Y8=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    gcc11
 
-This allows you to access the corresponding MPI package that the application was built with. When you remove it, you lose that access. 
-I.e. you could overwise run `nix-shell -p lammps lamps.passthru.mpi --run mpirun lammps ...`.
+I tested this with gcc (12), gcc49 to gcc13. Only gcc49 and gcc11 compiles (`nlohmann_json` in c-binding causing error).
+
+Additional context:
+- https://github.com/NixOS/nixpkgs/pull/238628#discussion_r1234459249
+- https://github.com/mbientlab/MetaWear-SDK-Cpp/blob/dbe83c59219906be10af08c7586a74db086c71e2/src/metawear/dfu/cpp/json.hpp
