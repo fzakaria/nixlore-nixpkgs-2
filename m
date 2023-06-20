@@ -1,48 +1,17 @@
-From: "michaelBelsanti" <quasigod-io@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-qt: 2.7.7 -> 2.8.0
-Date: Tue, 20 Jun 2023 02:56:46 +0000
-Message-ID: <238681.patch.91f5da5ba17a@nixpkgs.nixlore.dev>
-In-Reply-To: <238681@nixpkgs.nixlore.dev>
-References: <238681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gql: init at 0.1.0
+Date: Tue, 20 Jun 2023 02:57:03 +0000
+Message-ID: <238604.r1487214143@nixpkgs.nixlore.dev>
+In-Reply-To: <238604@nixpkgs.nixlore.dev>
+References: <238604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238681/commits/91f5da5ba17a38bd1ef1a2c74fb8b73c96bb7bc3
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238604#pullrequestreview-1487214143
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/protonup-qt/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
-index dab36aaeefd2..f52b2681495b 100644
---- a/pkgs/applications/misc/protonup-qt/default.nix
-+++ b/pkgs/applications/misc/protonup-qt/default.nix
-@@ -1,14 +1,14 @@
- { appimageTools, fetchurl, lib }:
- let
-   pname = "protonup-qt";
--  version = "2.7.7";
-+  version = "2.8.0";
-   src = fetchurl {
-     url = "https://github.com/DavidoTek/ProtonUp-Qt/releases/download/v${version}/ProtonUp-Qt-${version}-x86_64.AppImage";
--    sha256 = "sha256-eDi13DYS4Rtj3ouuhRoET1Ctc4D7p50khqXNOSBIvto=";
-+    hash = "sha256-o3Tsrdrj5qDcTqhdgdf4Lcpp9zfBQY+/l3Ohm1A/pm4=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
--appimageTools.wrapType2 rec {
-+appimageTools.wrapType2 {
-   inherit pname version src;
- 
-   extraInstallCommands = ''
-@@ -27,6 +27,7 @@ appimageTools.wrapType2 rec {
-     license = licenses.gpl3;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     mainProgram = "protonup-qt";
-+    changelog = "https://github.com/DavidoTek/ProtonUp-Qt/releases/tag/v${version}";
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ michaelBelsanti ];
-   };
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
