@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gcal-sync: 4.2.0 -> 4.2.1
-Date: Tue, 20 Jun 2023 06:01:31 +0000
-Message-ID: <238671.merged.1687240891@nixpkgs.nixlore.dev>
-In-Reply-To: <238671@nixpkgs.nixlore.dev>
-References: <238671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pipdeptree: 2.7.1 -> 2.9.3
+Date: Tue, 20 Jun 2023 06:01:56 +0000
+Message-ID: <238662.r1487369821@nixpkgs.nixlore.dev>
+In-Reply-To: <238662@nixpkgs.nixlore.dev>
+References: <238662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238662#pullrequestreview-1487369821
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bba96079de25adec1fa4a5db288bb13fbde0bc5.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
