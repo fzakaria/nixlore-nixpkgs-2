@@ -1,15 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
-Date: Tue, 20 Jun 2023 11:26:32 +0000
-Message-ID: <235802.c1598598056@nixpkgs.nixlore.dev>
-In-Reply-To: <235802@nixpkgs.nixlore.dev>
-References: <235802@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 11:35:41 +0000
+Message-ID: <235802.rc1235136343@nixpkgs.nixlore.dev>
+In-Reply-To: <235802.patch.06db1e6aeb9d@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev> <235802.patch.06db1e6aeb9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#issuecomment-1598598056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#discussion_r1235136343
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.async-tkinter-loop
+> diff --git a/pkgs/development/python-modules/async-tkinter-loop/default.nix b/pkgs/development/python-modules/async-tkinter-loop/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pythonRelaxDepsHook
+> +    poetry-core
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    python3Packages.tkinter
+
+In python-module, we can call `tkinter` directly, like `poetry-core`.
