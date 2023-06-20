@@ -1,102 +1,183 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maven: remove builder.sh
-Date: Tue, 20 Jun 2023 14:24:30 +0000
-Message-ID: <238764.patch.75a3ce9316a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maven.buildMavenPackage: rename from javaPackages.mavenfod
+Date: Tue, 20 Jun 2023 14:24:31 +0000
+Message-ID: <238764.patch.00bc3c531dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <238764@nixpkgs.nixlore.dev>
 References: <238764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764/commits/75a3ce9316a845985a51c3640f03196751d4036e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764/commits/00bc3c531dc3a074717e80dc0914c5e7d390c2d2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit also drops support for Maven 1.x.
 ---
- .../build-managers/apache-maven/builder.sh    | 19 -----------
- .../build-managers/apache-maven/default.nix   | 33 ++++++++++++++-----
- 2 files changed, 25 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/apache-maven/builder.sh
+ pkgs/development/java-modules/maven-fod.nix   | 56 -------------------
+ .../apache-maven/build-package.nix            | 56 +++++++++++++++++++
+ .../build-managers/apache-maven/default.nix   |  5 ++
+ pkgs/top-level/java-packages.nix              |  2 +-
+ 4 files changed, 62 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/development/java-modules/maven-fod.nix
+ create mode 100644 pkgs/development/tools/build-managers/apache-maven/build-package.nix
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/builder.sh b/pkgs/development/tools/build-managers/apache-maven/builder.sh
+diff --git a/pkgs/development/java-modules/maven-fod.nix b/pkgs/development/java-modules/maven-fod.nix
 deleted file mode 100644
-index 96fe8ebfac29..000000000000
---- a/pkgs/development/tools/build-managers/apache-maven/builder.sh
+index 5353572af13e..000000000000
+--- a/pkgs/development/java-modules/maven-fod.nix
 +++ /dev/null
-@@ -1,19 +0,0 @@
--if [ -e .attrs.sh ]; then source .attrs.sh; fi
--source $stdenv/setup
+@@ -1,56 +0,0 @@
+-{ lib
+-, stdenv
+-, maven
+-}:
 -
--unpackPhase
+-{ src
+-, patches ? [ ]
+-, pname
+-, version
+-, mvnHash ? ""
+-, mvnFetchExtraArgs ? { }
+-, mvnParameters ? ""
+-, ...
+-} @args:
 -
--mkdir -p $out/maven
--cp -r $name/* $out/maven
+-# originally extracted from dbeaver
+-# created to allow using maven packages in the same style as rust
 -
--makeWrapper $out/maven/bin/mvn $out/bin/mvn --set-default JAVA_HOME "$jdk"
--makeWrapper $out/maven/bin/mvnDebug $out/bin/mvnDebug --set-default JAVA_HOME "$jdk"
+-stdenv.mkDerivation (rec {
+-  fetchedMavenDeps = stdenv.mkDerivation ({
+-    name = "${pname}-${version}-maven-deps";
+-    inherit src patches;
 -
--# Add the maven-axis and JIRA plugin by default when using maven 1.x
--if [ -e $out/maven/bin/maven ]
--then
--  export OLD_HOME=$HOME
--  export HOME=.
--  $out/maven/bin/maven plugin:download -DgroupId=maven-plugins -DartifactId=maven-axis-plugin -Dversion=0.7
--  export HOME=OLD_HOME
--fi
+-    nativeBuildInputs = [
+-      maven
+-    ];
+-
+-    buildPhase = ''
+-      mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}
+-    '';
+-
+-    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
+-    installPhase = ''
+-      find $out -type f \( \
+-        -name \*.lastUpdated \
+-        -o -name resolver-status.properties \
+-        -o -name _remote.repositories \) \
+-        -delete
+-    '';
+-
+-    # don't do any fixup
+-    dontFixup = true;
+-    outputHashAlgo = if mvnHash != "" then null else "sha256";
+-    outputHashMode = "recursive";
+-    outputHash = mvnHash;
+-  } // mvnFetchExtraArgs);
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    mvnDeps=$(cp -dpR ${fetchedMavenDeps}/.m2 ./ && chmod +w -R .m2 && pwd)
+-    mvn package --offline "-Dmaven.repo.local=$mvnDeps/.m2" ${mvnParameters}
+-
+-    runHook postBuild
+-  '';
+-} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
+diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+new file mode 100644
+index 000000000000..5353572af13e
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, maven
++}:
++
++{ src
++, patches ? [ ]
++, pname
++, version
++, mvnHash ? ""
++, mvnFetchExtraArgs ? { }
++, mvnParameters ? ""
++, ...
++} @args:
++
++# originally extracted from dbeaver
++# created to allow using maven packages in the same style as rust
++
++stdenv.mkDerivation (rec {
++  fetchedMavenDeps = stdenv.mkDerivation ({
++    name = "${pname}-${version}-maven-deps";
++    inherit src patches;
++
++    nativeBuildInputs = [
++      maven
++    ];
++
++    buildPhase = ''
++      mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}
++    '';
++
++    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
++    installPhase = ''
++      find $out -type f \( \
++        -name \*.lastUpdated \
++        -o -name resolver-status.properties \
++        -o -name _remote.repositories \) \
++        -delete
++    '';
++
++    # don't do any fixup
++    dontFixup = true;
++    outputHashAlgo = if mvnHash != "" then null else "sha256";
++    outputHashMode = "recursive";
++    outputHash = mvnHash;
++  } // mvnFetchExtraArgs);
++
++  buildPhase = ''
++    runHook preBuild
++
++    mvnDeps=$(cp -dpR ${fetchedMavenDeps}/.m2 ./ && chmod +w -R .m2 && pwd)
++    mvn package --offline "-Dmaven.repo.local=$mvnDeps/.m2" ${mvnParameters}
++
++    runHook postBuild
++  '';
++} // builtins.removeAttrs args [ "mvnFetchExtraArgs" ])
 diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
-index c6a42aaaef1c..a32d12a35514 100644
+index a32d12a35514..4206bc48927d 100644
 --- a/pkgs/development/tools/build-managers/apache-maven/default.nix
 +++ b/pkgs/development/tools/build-managers/apache-maven/default.nix
-@@ -1,21 +1,38 @@
--{ lib, stdenv, fetchurl, jdk, makeWrapper }:
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, jdk
-+, makeWrapper
-+}:
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , jdk
+ , makeWrapper
++, callPackage
+ }:
  
  assert jdk != null;
+@@ -34,6 +35,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apache-maven";
-   version = "3.9.2";
- 
--  builder = ./builder.sh;
--
-   src = fetchurl {
--    url = "mirror://apache/maven/maven-3/${version}/binaries/${pname}-${version}-bin.tar.gz";
--    sha256 = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
-+    url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
-+    hash = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
-   };
- 
-+  sourceRoot = ".";
++  passthru.buildMavenPackage = callPackage ./build-package.nix {
++    maven = finalAttrs.finalPackage;
++  };
 +
-   nativeBuildInputs = [ makeWrapper ];
- 
--  inherit jdk;
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/maven
-+    cp -r ${finalAttrs.pname}-${finalAttrs.version}/* $out/maven
-+
-+    makeWrapper $out/maven/bin/mvn $out/bin/mvn \
-+      --set-default JAVA_HOME "${jdk}"
-+    makeWrapper $out/maven/bin/mvnDebug $out/bin/mvnDebug \
-+      --set-default JAVA_HOME "${jdk}"
-+
-+    runHook postInstall
-+  '';
- 
    meta = with lib; {
      mainProgram = "mvn";
-@@ -25,4 +42,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ cko ];
-   };
--}
-+})
+     description = "Build automation tool (used primarily for Java projects)";
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index f4e39fb81086..98567c7b9fca 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -8,7 +8,7 @@ let
+   openjfx17 = callPackage ../development/compilers/openjdk/openjfx/17.nix { };
+   openjfx19 = callPackage ../development/compilers/openjdk/openjfx/19.nix { };
+ 
+-  mavenfod = callPackage ../development/java-modules/maven-fod.nix { };
++  mavenfod = pkgs.maven.buildMavenPackage;
+ 
+ in {
+   inherit mavenfod openjfx11 openjfx15 openjfx17 openjfx19;
