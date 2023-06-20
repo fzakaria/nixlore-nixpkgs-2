@@ -1,24 +1,19 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2023.1 -> 2023.1.3
-Date: Tue, 20 Jun 2023 21:37:34 +0000
-Message-ID: <238827.c1599597732@nixpkgs.nixlore.dev>
-In-Reply-To: <238827@nixpkgs.nixlore.dev>
-References: <238827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.85.2 -> 1.86.0
+Date: Tue, 20 Jun 2023 21:41:30 +0000
+Message-ID: <238794.r1489144397@nixpkgs.nixlore.dev>
+In-Reply-To: <238794@nixpkgs.nixlore.dev>
+References: <238794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238827#issuecomment-1599597732
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238794#pullrequestreview-1489144397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to self:
-Always check disk space before building... :/
+Approved.
 
-Result of `nixpkgs-review pr 238827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+deployed and chatting still works
 
-  3 packages failed to build:
-
-- jetbrains.dataspell
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
