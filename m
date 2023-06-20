@@ -1,19 +1,31 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snagboot: 1.0 -> 1.1
-Date: Tue, 20 Jun 2023 16:01:50 +0000
-Message-ID: <238780.r1488502100@nixpkgs.nixlore.dev>
-In-Reply-To: <238780@nixpkgs.nixlore.dev>
-References: <238780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Tue, 20 Jun 2023 16:02:10 +0000
+Message-ID: <238777.rc1235486548@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238780#pullrequestreview-1488502100
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235486548
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +, meson
+> +, ninja
+> +, libselinux
+> +, jitterentropy
+> +, selinuxSupport ? false
+> +, drng_hash_drbg ? true
+> +, drng_chacha20 ? false
+> +, ais2031Support ? true
 
-Can't test with hardware but it builds fine.
+Same as with `selinux`:
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+```suggestion
+, ais2031 ? true
+```
