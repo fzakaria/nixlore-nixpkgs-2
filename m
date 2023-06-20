@@ -1,40 +1,62 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-langservers-extracted: fix Darwin build
-Date: Tue, 20 Jun 2023 20:00:00 +0000
-Message-ID: <238814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-langservers-extracted: fix Darwin build
+Date: Tue, 20 Jun 2023 20:00:01 +0000
+Message-ID: <238814.patch.3191d1e14dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <238814@nixpkgs.nixlore.dev>
+References: <238814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238814/commits/3191d1e14dd06b283fcb1c3e76b6773548884dda
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes: #238763
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238814
-base-commit: 34038fa36a74ad98f1531e4136d6d9981e6fe6b0
+ .../vscode-langservers-extracted/default.nix  | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
+index fdaa503c77af..723e56810e7e 100644
+--- a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
++++ b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildNpmPackage, fetchFromGitHub, vscode }:
++{ lib, stdenv, buildNpmPackage, fetchFromGitHub, vscode }:
+ 
+ buildNpmPackage rec {
+   pname = "vscode-langservers-extracted";
+@@ -19,15 +19,24 @@ buildNpmPackage rec {
+     sed -i '/^\s*"vscode-eslint-language-server":.*bin\//d' package.json package-lock.json
+   '';
+ 
+-  buildPhase = let
+-    extensions = "${vscode}/lib/vscode/resources/app/extensions";
+-  in ''
+-    npx babel ${extensions}/css-language-features/server/dist/* --out-dir lib/css-language-server/node/
+-    npx babel ${extensions}/html-language-features/server/dist/* --out-dir lib/html-language-server/node/
+-    npx babel ${extensions}/json-language-features/server/dist/* --out-dir lib/json-language-server/node/
+-    npx babel ${extensions}/markdown-language-features/server/dist/* --out-dir lib/markdown-language-server/node/
+-    mv lib/markdown-language-server/node/workerMain.js lib/markdown-language-server/node/main.js
+-  '';
++  buildPhase =
++    let
++      extensions =
++        if stdenv.isDarwin
++        then "${vscode}/Applications/Visual\\ Studio\\ Code.app/Contents/Resources/app/extensions"
++        else "${vscode}/lib/vscode/resources/app/extensions";
++    in
++    ''
++      npx babel ${extensions}/css-language-features/server/dist/node \
++        --out-dir lib/css-language-server/node/
++      npx babel ${extensions}/html-language-features/server/dist/node \
++        --out-dir lib/html-language-server/node/
++      npx babel ${extensions}/json-language-features/server/dist/node \
++        --out-dir lib/json-language-server/node/
++      npx babel ${extensions}/markdown-language-features/server/dist/node \
++        --out-dir lib/markdown-language-server/node/
++      mv lib/markdown-language-server/node/workerMain.js lib/markdown-language-server/node/main.js
++    '';
+ 
+   meta = with lib; {
+     description = "HTML/CSS/JSON/ESLint language servers extracted from vscode.";
