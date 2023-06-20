@@ -1,19 +1,21 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pinocchio: 2.6.18 -> 2.6.19
-Date: Tue, 20 Jun 2023 17:00:45 +0000
-Message-ID: <238755.r1488606670@nixpkgs.nixlore.dev>
-In-Reply-To: <238755@nixpkgs.nixlore.dev>
-References: <238755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Tue, 20 Jun 2023 17:02:47 +0000
+Message-ID: <238777.rc1235556112@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238755#pullrequestreview-1488606670
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235556112
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
+> @@ -0,0 +1,82 @@
+> +{ lib
+> +, stdenv
+> +, fetchpatch
 
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+There are a few unused packages here. Can you remove them please?
