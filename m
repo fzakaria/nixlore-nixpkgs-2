@@ -1,28 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
-Date: Mon, 19 Jun 2023 16:14:39 +0000
-Message-ID: <224927.c1597449407@nixpkgs.nixlore.dev>
-In-Reply-To: <224927@nixpkgs.nixlore.dev>
-References: <224927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dhcpd: remove
+Date: Tue, 20 Jun 2023 19:29:31 +0000
+Message-ID: <224635.c1599385438@nixpkgs.nixlore.dev>
+In-Reply-To: <224635@nixpkgs.nixlore.dev>
+References: <224635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1597449407
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224635#issuecomment-1599385438
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
-
-Please open a new pull request with your changes, link back to this one and ping the
-people actually involved in here over there.
-
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
+cc @abbradar since `google-guest-agent` still has this as a input and I don't really understand if/how that's still used in that software
