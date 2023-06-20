@@ -1,41 +1,32 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Mon, 19 Jun 2023 23:37:05 +0000
-Message-ID: <237439.rc1234554907@nixpkgs.nixlore.dev>
-In-Reply-To: <237439.rc1229732651@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev> <237439.rc1229732651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.Libsystem: fix existing file error during build
+Date: Tue, 20 Jun 2023 01:31:53 +0000
+Message-ID: <237348.c1597995527@nixpkgs.nixlore.dev>
+In-Reply-To: <237348@nixpkgs.nixlore.dev>
+References: <237348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1234554907
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237348#issuecomment-1597995527
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/unit-files.nix b/pkgs/top-level/unit-files.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  #
-> +  # but this has rather poor evaluation performance for a large number of shards.
-> +  # This is because `l // r` has complexity O(l + r) with l and r being the number attributes on the left and right side respectively.
-> +  # So e.g. if we have n shards each with m entries, the above fold would be evaluated like this:
-> +  #     /\     O((n-1)m + m) = O(nm)
-> +  #    ⋰  m    ... (n times)
-> +  #   /\       O(2m + m)     = O(3m)
-> +  #  /\ m      O(m + m)      = O(2m)
+@toonn I updated the PR to reflect that this is a Libsystem issue caused by Libc rather than a Libc issue alone. I also tested using the command you provided and can confirm it reproduces the error using the current stdenv.
 
-No, consider the almost finite sequence u_n^k = kn if n <= k else 0.
-All u_n^k are O(kn) where k is a fixed constant.
-But sum of u_n^k is not an O(n^2) because you cannot bound uniformly the constant for all k
-
-(Example written quickly, I am not totally sure it works but it sure feels a counterexample)
-
----
-
-EDIT:
-
-What I really want to say is that: $\sum\limits_{k=1}^n O(k) \subset O(n^2)$ means there is a constant $C$ such that $\sum\limits_{k=1}^n O(k) \leq Cn^2$ for $n$ big enough (more than $n_C$ let's say).
-
-To prove this, you need to be able to get the constants of each $O(k)$ in the sum and ensure that you can take "the max $n$" (you'll have $n_1, \ldots, n_n$ $n$ such that the constant apply), but such "max" (or sup really, it's not a finite number of $n$) doesn't exist as the sequence of $n$ is not necessarily bound.
-
-The counterexample above tried to build such a sequence, but writing this on a phone, I think I didn't write the correct counterexample.
+```console
+$ nix-build --pure --no-out-link -E 'with (import ./. {}); darwin.Libsystem.override { inherit stdenv; }' --system x86_64-darwin
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/85zm06baw94yi7cz4nmr9yynqdrsigcw-Libsystem-1238.60.2.tar.gz
+source root is Libsystem-Libsystem-1238.60.2
+setting SOURCE_DATE_EPOCH to timestamp 1633495754 of file Libsystem-Libsystem-1238.60.2/xcodescripts/linker_arguments.sh
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+cp: not replacing '/nix/store/g65n8z3fgvy8dld580d53nqakv43g7ka-Libsystem-1238.60.2/include/./setjmp.h'
+```
