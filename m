@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dvc-objects: 0.22.0 -> 0.23.0, python311Packages.dvc-data: 1.7.0 -> 2.0.2
-Date: Tue, 20 Jun 2023 07:51:15 +0000
-Message-ID: <238708.merged.1687247475@nixpkgs.nixlore.dev>
-In-Reply-To: <238708@nixpkgs.nixlore.dev>
-References: <238708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.24.0 -> 2023.26.0
+Date: Tue, 20 Jun 2023 07:53:17 +0000
+Message-ID: <238720.c1598292504@nixpkgs.nixlore.dev>
+In-Reply-To: <238720@nixpkgs.nixlore.dev>
+References: <238720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238720#issuecomment-1598292504
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31d0b6230fd6faebcaeb1f787d826e40681c76aa.
+Result of `nixpkgs-review pr 238720` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.charliermarsh.ruff
