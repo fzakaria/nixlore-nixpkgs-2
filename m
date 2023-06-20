@@ -1,15 +1,23 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensible-utils: init at 0.0.18
-Date: Tue, 20 Jun 2023 10:41:01 +0000
-Message-ID: <237715.c1598533251@nixpkgs.nixlore.dev>
-In-Reply-To: <237715@nixpkgs.nixlore.dev>
-References: <237715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: etc
+Date: Tue, 20 Jun 2023 10:49:40 +0000
+Message-ID: <237928.rc1235087170@nixpkgs.nixlore.dev>
+In-Reply-To: <237928.rc1235036557@nixpkgs.nixlore.dev>
+References: <237928@nixpkgs.nixlore.dev> <237928.rc1235036557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237715#issuecomment-1598533251
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237928#discussion_r1235087170
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your feedback and changes, @SuperSandro2000! I integrated and squashed.
+> diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+> @@ -39,7 +38,7 @@ let
+>    packages = [ "classical" "analysis" ];
+>  
+>    mathcomp_ = package: let
+> -      classical-deps = [ mathcomp.algebra mathcomp-finmap hierarchy-builder ];
+> +      classical-deps = [ mathcomp.algebra mathcomp-finmap ];
+
+Indeed, thanks for the explanation.
