@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox gets wrong timezone on NixOS
-Date: Tue, 20 Jun 2023 08:04:12 +0000
-Message-ID: <238025.c1598307767@nixpkgs.nixlore.dev>
-In-Reply-To: <238025@nixpkgs.nixlore.dev>
-References: <238025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12: mark broken for MIPS64 with unspecified ABI
+Date: Tue, 20 Jun 2023 08:25:23 +0000
+Message-ID: <237780.c1598339129@nixpkgs.nixlore.dev>
+In-Reply-To: <237780@nixpkgs.nixlore.dev>
+References: <237780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1598307767
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237780#issuecomment-1598339129
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works if sandbox is disabled 
+Hey thanks for tracking this down.
 
-```
-MOZ_DISABLE_CONTENT_SANDBOX=1 ./result/bin/firefox https://webbrowsertools.com/timezone/
-```
+I was able to reproduce the problem (both mips64 and mips64el).  I think @trofi had the right solution with 6cec03027a07162b1fe1d5bfd61c98e98eb5c316.  I also was able to verify that his 6cec03027a07162b1fe1d5bfd61c98e98eb5c316 fixes it.
+
+Could we do that instead?  I've opened https://github.com/NixOS/nixpkgs/pull/238716 to do that.
