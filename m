@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx(Mainline|Quic): 1.25.0 -> 1.25.1
-Date: Tue, 20 Jun 2023 17:26:18 +0000
-Message-ID: <238788.c1599217794@nixpkgs.nixlore.dev>
-In-Reply-To: <238788@nixpkgs.nixlore.dev>
-References: <238788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maven: refactor
+Date: Tue, 20 Jun 2023 17:27:41 +0000
+Message-ID: <238764.rc1235589457@nixpkgs.nixlore.dev>
+In-Reply-To: <238764.rc1235495129@nixpkgs.nixlore.dev>
+References: <238764@nixpkgs.nixlore.dev> <238764.rc1235495129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238788#issuecomment-1599217794
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764#discussion_r1235589457
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.nginx-sandbox` fails to build, but already does so on master
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+> @@ -1,21 +1,43 @@
+> [...]
+>  
+> -  builder = ./builder.sh;
+> -
+>    src = fetchurl {
+> -    url = "mirror://apache/maven/maven-3/${version}/binaries/${pname}-${version}-bin.tar.gz";
+> -    sha256 = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
+> +    url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
+> +    hash = "sha256-gJ7zIgxtF5GVwGwyTLmm002Oy6Vmxc/Y64MWe8A0EX0=";
+
+I actually expect a user to override `pname` or `version` at the same time as `src`, whether `rec` is present or not.
