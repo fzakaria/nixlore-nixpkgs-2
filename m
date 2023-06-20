@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathcomp-infotheo: 0.5.1 -> 0.5.2
-Date: Tue, 20 Jun 2023 19:25:28 +0000
-Message-ID: <238729.c1599380404@nixpkgs.nixlore.dev>
-In-Reply-To: <238729@nixpkgs.nixlore.dev>
-References: <238729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watershot: init at 0.1.2
+Date: Tue, 20 Jun 2023 19:25:46 +0000
+Message-ID: <238680.r1488875173@nixpkgs.nixlore.dev>
+In-Reply-To: <238680@nixpkgs.nixlore.dev>
+References: <238680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238729#issuecomment-1599380404
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238680#pullrequestreview-1488875173
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
