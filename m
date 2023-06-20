@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.yeelight: 0.7.10 -> 0.7.11
-Date: Tue, 20 Jun 2023 18:44:12 +0000
-Message-ID: <238792.c1599328510@nixpkgs.nixlore.dev>
-In-Reply-To: <238792@nixpkgs.nixlore.dev>
-References: <238792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: fix services not stopping
+Date: Tue, 20 Jun 2023 18:45:03 +0000
+Message-ID: <238796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238792#issuecomment-1599328510
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238796
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixes #237591
 
-  5 packages built:
+This fixes a rather severe systemd bug that can render NixOS unusable for some tasks.
 
-- home-assistant-component-tests.yeelight
-- python310Packages.yeelight
-- python310Packages.yeelight.dist
-- python311Packages.yeelight
-- python311Packages.yeelight.dist
+It might take some time until this patch is backported to `systemd-stable`. See: https://github.com/systemd/systemd-stable/issues/302
+
+cc @NixOS/systemd
+
+###### Things done
+
+- [x] Tested on `x86_64-linux`. [Test src](https://gist.github.com/erikarvstedt/79244b556255f7875c846254815256d7).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238796
+base-commit: 8b9041779d570adb5de8b3fae57c0dfcdb1fd920
