@@ -1,23 +1,30 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
-Date: Tue, 20 Jun 2023 15:17:50 +0000
-Message-ID: <238625.rc1235428570@nixpkgs.nixlore.dev>
-In-Reply-To: <238625.rc1234513056@nixpkgs.nixlore.dev>
-References: <238625@nixpkgs.nixlore.dev> <238625.rc1234513056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] riffdiff: init at 2.23.3
+Date: Tue, 20 Jun 2023 15:19:30 +0000
+Message-ID: <238696.rc1235430732@nixpkgs.nixlore.dev>
+In-Reply-To: <238696.patch.3113ac359f3b@nixpkgs.nixlore.dev>
+References: <238696@nixpkgs.nixlore.dev> <238696.patch.3113ac359f3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1235428570
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238696#discussion_r1235430732
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -202,7 +202,7 @@ in
->  
->          environment = {
->            LEMMY_CONFIG_LOCATION = "${settingsFormat.generate "config.hjson" cfg.settings}";
-> -          LEMMY_DATABASE_URL = mkIf (cfg.database.uri != null) cfg.database.uri;
-> +          LEMMY_DATABASE_URL = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
+> diff --git a/pkgs/tools/text/riffdiff/default.nix b/pkgs/tools/text/riffdiff/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  cargoHash = "sha256-xHdlU9YXvEvfspDntLLgWr/knAfjMmiWK9JCV9wtIIE=";
+> +
+> +  meta = with lib; {
+> +    description = "A diff filter highlighting which line parts have changed";
+> +    homepage = "https://github.com/walles/riff";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ johnpyp ];
+> +  };
 
-The problem with this approach is that the parent attribute (lemmy.settings) is then parsed to write the rjson file, which doesn't contain a line for the database connection.
+```suggestion
+    mainProgram = "riff";
+  };
+```
