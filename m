@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] input-leap: init at unstable-2023-05-24
-Date: Tue, 20 Jun 2023 02:51:58 +0000
-Message-ID: <216003.rc1234676970@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 17:19:20 +0000
+Message-ID: <216003.rc1235575924@nixpkgs.nixlore.dev>
 In-Reply-To: <216003.rc1215048916@nixpkgs.nixlore.dev>
 References: <216003@nixpkgs.nixlore.dev> <216003.rc1215048916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216003#discussion_r1234676970
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216003#discussion_r1235575924
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Arguments to be passed to `makeWrapper`, only used by qt5’s mkDerivation
 
-What will happen if this comment is not included?
-
-It looks like "I am a novice, I should document every single line or else I will forget what this piece of code does" to me.
+My apologies, I always forget how to avoid double wrapping, so went to the manual https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-double-wrapped and I just used the example from there. Feel free to remove if you want
