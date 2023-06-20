@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathcomp-infotheo: 0.5.1 -> 0.5.2
-Date: Tue, 20 Jun 2023 19:18:53 +0000
-Message-ID: <238729.merged.1687288733@nixpkgs.nixlore.dev>
-In-Reply-To: <238729@nixpkgs.nixlore.dev>
-References: <238729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Tue, 20 Jun 2023 19:19:42 +0000
+Message-ID: <238777.r1488498390@nixpkgs.nixlore.dev>
+In-Reply-To: <238777@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238729
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#pullrequestreview-1488498390
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f53e37269445b2c9e7b9aaaabb8ac16fa3c89c.
+Changes requested.
+
+Thank you for your first contribution to Nixpkgs! This is quite an extensive change, so I tried to review it thoroughly.
+
+Please adjust the commit message to follow the guidelines from CONTRIBUTING.md and ideally also adjust the PR name.
