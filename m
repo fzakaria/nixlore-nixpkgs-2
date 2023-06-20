@@ -1,39 +1,20 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usrsctp: 0.9.5.0 -> unstable-2023-05-24
-Date: Tue, 20 Jun 2023 19:36:01 +0000
-Message-ID: <238810.patch.70955bd45e99@nixpkgs.nixlore.dev>
-In-Reply-To: <238810@nixpkgs.nixlore.dev>
-References: <238810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] clickhouse: build on darwin
+Date: Tue, 20 Jun 2023 19:39:12 +0000
+Message-ID: <238811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238810/commits/70955bd45e99c45c3aa49924518ad680f1113914
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238811
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/usrsctp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #237401.
 
-diff --git a/pkgs/development/libraries/usrsctp/default.nix b/pkgs/development/libraries/usrsctp/default.nix
-index af8979c79d13..b54a84e6528c 100644
---- a/pkgs/development/libraries/usrsctp/default.nix
-+++ b/pkgs/development/libraries/usrsctp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "usrsctp";
--  version = "0.9.5.0";
-+  version = "unstable-2023-05-24";
- 
-   src = fetchFromGitHub {
-     owner = "sctplab";
-     repo = "usrsctp";
--    rev = version;
--    sha256 = "10ndzkip8blgkw572n3dicl6mgjaa7kygwn3vls80liq92vf1sa9";
-+    rev = "ac559d2a95277e5e0827e9ee5a1d3b1b50e0822a";
-+    hash = "sha256-CIdLGBVCVjz3LFAZXc0IcYsQUOG2NpgEHsWNpzs97gI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238811
+base-commit: 9a978f480712db18c39addd776e9d247dfbc3db8
