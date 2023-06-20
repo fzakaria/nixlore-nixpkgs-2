@@ -1,40 +1,51 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tbe: fix build, clean up dependencies
-Date: Tue, 20 Jun 2023 07:50:52 +0000
-Message-ID: <238721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tbe: fix build, clean up dependencies
+Date: Tue, 20 Jun 2023 07:50:53 +0000
+Message-ID: <238721.patch.eade7e0058e1@nixpkgs.nixlore.dev>
+In-Reply-To: <238721@nixpkgs.nixlore.dev>
+References: <238721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238721/commits/eade7e0058e1cd730bdd27839a5d471bd2e17595
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes breakage uncovered by https://github.com/NixOS/nixpkgs/pull/225336#issuecomment-1598267813
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238721
-base-commit: 9dce767026ad8a1e5f196b949a08578a8ffaa55f
+ pkgs/games/the-butterfly-effect/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/the-butterfly-effect/default.nix b/pkgs/games/the-butterfly-effect/default.nix
+index cc753783f035..021dedc17bd9 100644
+--- a/pkgs/games/the-butterfly-effect/default.nix
++++ b/pkgs/games/the-butterfly-effect/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, mkDerivation, fetchFromGitHub, qt5, box2d, which, cmake, gettext }:
++{ lib, mkDerivation, fetchFromGitHub, cmake, qttools, wrapQtAppsHook, qtbase, qtsvg }:
+ 
+ mkDerivation rec {
+   pname = "tbe";
+@@ -11,13 +11,16 @@ mkDerivation rec {
+     sha256 = "1ag2cp346f9bz9qy6za6q54id44d2ypvkyhvnjha14qzzapwaysj";
+   };
+ 
+-  postPatch = "sed '1i#include <vector>' -i src/model/World.h";
++  postPatch = ''
++    sed '1i#include <vector>' -i src/model/World.h
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [
+-    qt5.qtbase qt5.qtsvg qt5.qttranslations box2d which
+-    gettext
+-  ];
++    # fix translations not building: https://gitlab.kitware.com/cmake/cmake/-/issues/21931
++    substituteInPlace i18n/CMakeLists.txt --replace qt5_create_translation qt_add_translation
++  '';
++
++  nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
++  buildInputs = [ qtbase qtsvg ];
++  strictDeps = true;
+ 
+   installPhase = ''
+     make DESTDIR=.. install
