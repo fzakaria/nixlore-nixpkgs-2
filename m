@@ -1,30 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kmapper: mark broken
-Date: Tue, 20 Jun 2023 02:25:20 +0000
-Message-ID: <238673.patch.96c3a3ac19fb@nixpkgs.nixlore.dev>
-In-Reply-To: <238673@nixpkgs.nixlore.dev>
-References: <238673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.18.4 -> 0.18.5
+Date: Tue, 20 Jun 2023 02:25:38 +0000
+Message-ID: <238674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238673/commits/96c3a3ac19fb152cef36b19564854f68d80270bf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238674
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b141061769db1b712a027ade19312ac112a9dab)
----
- pkgs/development/python-modules/kmapper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/evanw/esbuild/compare/v0.18.4...v0.18.5
 
-diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
-index a3788cb123fd..64ad208b3847 100644
---- a/pkgs/development/python-modules/kmapper/default.nix
-+++ b/pkgs/development/python-modules/kmapper/default.nix
-@@ -45,5 +45,6 @@ buildPythonPackage rec {
-     homepage = "https://kepler-mapper.scikit-tda.org/";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
+Changelog: https://github.com/evanw/esbuild/blob/v0.18.5/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238674
+base-commit: b244a6b8ff76dd1446ae2793631b4a1e7721502c
