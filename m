@@ -1,17 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 16:30:31 +0000
-Message-ID: <238777.rc1235518092@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.r1488498390@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.r1488498390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 1.0.0 -> 1.1.0
+Date: Tue, 20 Jun 2023 16:31:10 +0000
+Message-ID: <238779.r1488553248@nixpkgs.nixlore.dev>
+In-Reply-To: <238779@nixpkgs.nixlore.dev>
+References: <238779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235518092
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238779#pullrequestreview-1488553248
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/esdm/debugMode.patch b/pkgs/applications/misc/esdm/debugMode.patch
+Approved.
 
-I don't think this file is needed anymore.
+Yes, these dependencies were introduced in https://github.com/nix-community/nixd/pull/131
+
+Reviewed-by: inclyc <inclyc@users.noreply.github.com>
