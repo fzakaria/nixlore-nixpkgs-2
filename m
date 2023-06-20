@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrcodegen: fix on darwin
-Date: Tue, 20 Jun 2023 02:29:43 +0000
-Message-ID: <237795.c1598026239@nixpkgs.nixlore.dev>
-In-Reply-To: <237795@nixpkgs.nixlore.dev>
-References: <237795@nixpkgs.nixlore.dev>
+Subject: Re: firefox gets wrong timezone on NixOS
+Date: Tue, 20 Jun 2023 07:52:30 +0000
+Message-ID: <238025.c1598291439@nixpkgs.nixlore.dev>
+In-Reply-To: <238025@nixpkgs.nixlore.dev>
+References: <238025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237795#issuecomment-1598026239
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1598291439
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two days and I will merge - and revert what I don't like, generating the second Bikeshedding Battle.
+I can't reproduce the issue in `firefox` on current nixpkgs master (f891c1c65e), at least when running NixOS 23.05.  (`$TZ` is not set when I start up shell.)  EDIT: I'm GMT+2 now.
