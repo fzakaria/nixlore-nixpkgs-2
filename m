@@ -1,27 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
-Date: Tue, 20 Jun 2023 11:35:41 +0000
-Message-ID: <235802.rc1235136343@nixpkgs.nixlore.dev>
-In-Reply-To: <235802.patch.06db1e6aeb9d@nixpkgs.nixlore.dev>
-References: <235802@nixpkgs.nixlore.dev> <235802.patch.06db1e6aeb9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
+Date: Tue, 20 Jun 2023 22:48:46 +0000
+Message-ID: <235798.rc1235976961@nixpkgs.nixlore.dev>
+In-Reply-To: <235798.patch.e2d726c15172@nixpkgs.nixlore.dev>
+References: <235798@nixpkgs.nixlore.dev> <235798.patch.e2d726c15172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#discussion_r1235136343
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1235976961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/async-tkinter-loop/default.nix b/pkgs/development/python-modules/async-tkinter-loop/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/python-modules/unidic/default.nix b/pkgs/development/python-modules/unidic/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
 > +
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +    poetry-core
-> +  ];
+> +  propagatedBuildInputs = [ requests tqdm wasabi plac platformdirs ];
 > +
-> +  propagatedBuildInputs = [
-> +    python3Packages.tkinter
+> +  nativeBuildInputs = [ cython mecab setuptools-scm ];
+> +
+> +  pythonImportsCheck = [ "unidic" ];
+> +
+> +  patches = [ ./download.patch ];
 
-In python-module, we can call `tkinter` directly, like `poetry-core`.
+What is that patch doing? also patches goes between postPatch and src
