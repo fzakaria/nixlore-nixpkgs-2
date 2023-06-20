@@ -1,187 +1,132 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] treewide: replace mavenfod with buildMavenPackage
-Date: Tue, 20 Jun 2023 14:24:33 +0000
-Message-ID: <238764.patch.dca415554f27@nixpkgs.nixlore.dev>
-In-Reply-To: <238764@nixpkgs.nixlore.dev>
-References: <238764@nixpkgs.nixlore.dev>
+Subject: Build failure: matrix-synapse
+Date: Tue, 20 Jun 2023 14:25:43 +0000
+Message-ID: <238765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238764/commits/dca415554f27352768e7c85edec71271e70196b7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238765
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/digital/default.nix    | 4 ++--
- pkgs/development/tools/database/schemaspy/default.nix        | 3 +--
- pkgs/development/tools/java/java-language-server/default.nix | 4 ++--
- pkgs/games/forge-mtg/default.nix                             | 5 ++---
- pkgs/servers/exhibitor/default.nix                           | 4 ++--
- pkgs/servers/keycloak/scim-for-keycloak/default.nix          | 4 +---
- .../keycloak/scim-keycloak-user-storage-spi/default.nix      | 4 +---
- pkgs/tools/security/cryptomator/default.nix                  | 4 ++--
- pkgs/tools/security/jd-cli/default.nix                       | 4 ++--
- 9 files changed, 15 insertions(+), 21 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/science/electronics/digital/default.nix b/pkgs/applications/science/electronics/digital/default.nix
-index b0fa0af6c481..147e27a83530 100644
---- a/pkgs/applications/science/electronics/digital/default.nix
-+++ b/pkgs/applications/science/electronics/digital/default.nix
-@@ -1,4 +1,4 @@
--{ lib, javaPackages, fetchFromGitHub, makeDesktopItem, copyDesktopItems, makeWrapper
-+{ lib, fetchFromGitHub, makeDesktopItem, copyDesktopItems, makeWrapper
- , jre, maven
- }:
- 
-@@ -27,7 +27,7 @@ let
-   # Also use the commit date as a build and output timestamp.
-   mvnParameters = "-Pno-git-rev -Dgit.commit.id.describe=${version} -Dproject.build.outputTimestamp=${buildDate} -DbuildTimestamp=${buildDate}";
- in
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "digital";
-   inherit version jre;
- 
-diff --git a/pkgs/development/tools/database/schemaspy/default.nix b/pkgs/development/tools/database/schemaspy/default.nix
-index 8f17e16122ec..92bbb19a599a 100644
---- a/pkgs/development/tools/database/schemaspy/default.nix
-+++ b/pkgs/development/tools/database/schemaspy/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, javaPackages
- , maven
- , jre
- , makeWrapper
-@@ -9,7 +8,7 @@
- , ensureNewerSourcesHook
- }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "schemaspy";
-   version = "6.1.1-SNAPSHOT";
- 
-diff --git a/pkgs/development/tools/java/java-language-server/default.nix b/pkgs/development/tools/java/java-language-server/default.nix
-index 0a11c9c0e79d..6087b0496b1e 100644
---- a/pkgs/development/tools/java/java-language-server/default.nix
-+++ b/pkgs/development/tools/java/java-language-server/default.nix
-@@ -1,4 +1,4 @@
--{ lib, javaPackages, stdenv, fetchFromGitHub
-+{ lib, stdenv, fetchFromGitHub
- , jdk, maven
- , makeWrapper
- }:
-@@ -10,7 +10,7 @@ let
-     else if stdenv.isWindows then "windows"
-     else throw "unsupported platform";
- in
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "java-language-server";
-   version = "0.2.38";
- 
-diff --git a/pkgs/games/forge-mtg/default.nix b/pkgs/games/forge-mtg/default.nix
-index e5b209c6510d..32a756ce620f 100644
---- a/pkgs/games/forge-mtg/default.nix
-+++ b/pkgs/games/forge-mtg/default.nix
-@@ -1,12 +1,10 @@
- { coreutils
- , fetchFromGitHub
- , gnused
--, javaPackages
- , lib
- , maven
- , makeWrapper
- , openjdk
--, stdenv
- }:
- 
- let
-@@ -22,7 +20,8 @@ let
-   # launch4j downloads and runs a native binary during the package phase.
-   patches = [ ./no-launch4j.patch ];
- 
--in javaPackages.mavenfod {
-+in
-+maven.buildMavenPackage {
-   pname = "forge-mtg";
-   inherit version src patches;
- 
-diff --git a/pkgs/servers/exhibitor/default.nix b/pkgs/servers/exhibitor/default.nix
-index fce258a8ebae..ead65a9b2055 100644
---- a/pkgs/servers/exhibitor/default.nix
-+++ b/pkgs/servers/exhibitor/default.nix
-@@ -1,6 +1,6 @@
--{ lib, javaPackages, fetchFromGitHub, maven, makeWrapper, jdk }:
-+{ lib, fetchFromGitHub, maven, makeWrapper, jdk }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "exhibitor";
-   version = "1.5.6";
- 
-diff --git a/pkgs/servers/keycloak/scim-for-keycloak/default.nix b/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-index e2dca3f632e1..f694c3f32e58 100644
---- a/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-+++ b/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-@@ -1,11 +1,9 @@
- { lib
--, stdenv
- , fetchFromGitHub
- , maven
--, javaPackages
- }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "scim-for-keycloak";
-   version = "kc-15-b2"; # When updating also update mvnHash
- 
-diff --git a/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix b/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-index 8f0ecd740488..74b2d2efa8e0 100644
---- a/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-+++ b/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix
-@@ -1,11 +1,9 @@
- { lib
--, stdenv
- , fetchFromGitHub
- , maven
--, javaPackages
- }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage {
-   pname = "scim-keycloak-user-storage-spi";
-   version = "unstable-2023-04-12";
- 
-diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-index 2c20615b1e20..cfde59a7e786 100644
---- a/pkgs/tools/security/cryptomator/default.nix
-+++ b/pkgs/tools/security/cryptomator/default.nix
-@@ -1,10 +1,10 @@
--{ lib, javaPackages, fetchFromGitHub
-+{ lib, fetchFromGitHub
- , autoPatchelfHook
- , fuse3
- , maven, jdk, makeShellWrapper, glib, wrapGAppsHook
- }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "cryptomator";
-   version = "1.8.0";
- 
-diff --git a/pkgs/tools/security/jd-cli/default.nix b/pkgs/tools/security/jd-cli/default.nix
-index b345565cbba2..102a41833ec1 100644
---- a/pkgs/tools/security/jd-cli/default.nix
-+++ b/pkgs/tools/security/jd-cli/default.nix
-@@ -1,6 +1,6 @@
--{ lib, javaPackages, fetchFromGitHub, jre, makeWrapper, maven }:
-+{ lib, fetchFromGitHub, jre, makeWrapper, maven }:
- 
--javaPackages.mavenfod rec {
-+maven.buildMavenPackage rec {
-   pname = "jd-cli";
-   version = "1.2.1";
- 
+Steps to reproduce the behavior:
+1. Cross build matrix-synapse module for riscv64
+`nix-build '<nixpkgs>' -A 'pkgsCross.riscv64.matrix-synapse'`
+
+### Build log
+```
+Sourcing python-remove-tests-dir-hook
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Using setuptoolsShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing sphinx-hook
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/z5xlvzj5cv83h9b9awr8m7i0d2rmvbcg-psycopg2-2.9.5.tar.gz
+source root is psycopg2-2.9.5
+setting SOURCE_DATE_EPOCH to timestamp 1666695949 of file psycopg2-2.9.5/setup.cfg
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Executing setuptoolsBuildPhase
+/nix/store/nzabhk30rnhh4vfj1xzgs3ncy73vj63c-python3.10-setuptools-65.3.0-riscv64-unknown-linux-gnu/lib/python3.10/site-packages/setuptools/config/setupcfg.py:508: SetuptoolsDeprec>
+  warnings.warn(msg, warning_class)
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib.linux-riscv64-cpython-310
+creating build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/_range.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/errors.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/__init__.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/pool.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/_ipaddress.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/extras.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/tz.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/sql.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/extensions.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/_json.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+copying lib/errorcodes.py -> build/lib.linux-riscv64-cpython-310/psycopg2
+running build_ext
+building 'psycopg2._psycopg' extension
+creating build/temp.linux-riscv64-cpython-310
+creating build/temp.linux-riscv64-cpython-310/psycopg
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/dr3qvgrbw90ws153027y1fs18cyybfnl-libxcrypt-riscv64-unknown-linux-gnu-4.4>
+riscv64-unknown-linux-gnu-gcc -shared -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-riscv64-unknown-linux-gnu-1.2.13/lib -L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-r>
+/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: skipping incompatible /nix/store/8zl09j9nwag408h5shl03xx7mvkp>
+/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: cannot find -lpq: No such file or directory
+/nix/store/4pl7hf8798knp5bzcsp19k7v9xlccc4f-riscv64-unknown-linux-gnu-binutils-2.39/bin/riscv64-unknown-linux-gnu-ld: skipping incompatible /nix/store/8zl09j9nwag408h5shl03xx7mvkp>
+collect2: error: ld returned 1 exit status
+error: command '/nix/store/yafzv0dk625g0ixlaw3vgv5rpq5vm3ji-riscv64-unknown-linux-gnu-stage-final-gcc-wrapper-11.3.0/bin/riscv64-unknown-linux-gnu-gcc' failed with exit code 1
+lines 38-90/90 (END)
+
+```
+### Additional context
+
+Trying to link wrong library.
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.15.103, NixOS, 23.05 (Stoat), 23.05pre466479.19cf008bb18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238765
