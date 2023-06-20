@@ -1,30 +1,25 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 9.4.0 -> 9.5.1
-Date: Tue, 20 Jun 2023 09:29:50 +0000
-Message-ID: <238640.c1598435557@nixpkgs.nixlore.dev>
-In-Reply-To: <238640@nixpkgs.nixlore.dev>
-References: <238640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: pin icu to 72, fix timezone issue
+Date: Tue, 20 Jun 2023 09:31:06 +0000
+Message-ID: <238700.rc1235001130@nixpkgs.nixlore.dev>
+In-Reply-To: <238700.patch.549e40bff0d1@nixpkgs.nixlore.dev>
+References: <238700@nixpkgs.nixlore.dev> <238700.patch.549e40bff0d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238640#issuecomment-1598435557
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238700#discussion_r1235001130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > That output dosn't look correct:
-> > ```
-> > ./result/bin/gitkraken
-> > DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> > failed to bind extensions
-> > DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> > failed to bind extensions
-> > DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> > failed to bind extensions
-> > DRI driver not from this Mesa build ('23.1.1' vs '23.1.2')
-> > failed to bind extensions
-> > ```
-> 
-> When are you getting this error? Since I'm currently using this as an overlay and don't see that issue.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -54,7 +54,7 @@
+>  , glib
+>  , gnum4
+>  , gtk3
+> -, icu
+> +, icu72 #https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
 
-I'm already on unstable and updated yesterday before i started doing PR reviews.
+```suggestion
+, icu72
+```
