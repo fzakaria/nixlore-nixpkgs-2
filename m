@@ -1,54 +1,74 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fakeroute: 0.2 -> 0.3
-Date: Tue, 20 Jun 2023 23:07:29 +0000
-Message-ID: <238843.patch.85851f7ad831@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/fakeroute: run as unprivileged user
+Date: Tue, 20 Jun 2023 23:07:30 +0000
+Message-ID: <238843.patch.c97a6a513f01@nixpkgs.nixlore.dev>
 In-Reply-To: <238843@nixpkgs.nixlore.dev>
 References: <238843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238843/commits/85851f7ad831ba61413c6ac6a428239fe42a1746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238843/commits/c97a6a513f01b6d0551b66140860c8f91cca6dc4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1edaecafbfa6929739bb590913aa54e4090a4a9)
+(cherry picked from commit c57d5168fe84676284f285fc4699e93c5b446258)
 ---
- pkgs/tools/networking/fakeroute/default.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../modules/services/networking/fakeroute.nix | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
-index 73e75627c031..80753112a31e 100644
---- a/pkgs/tools/networking/fakeroute/default.nix
-+++ b/pkgs/tools/networking/fakeroute/default.nix
-@@ -1,24 +1,19 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchurl }:
+diff --git a/nixos/modules/services/networking/fakeroute.nix b/nixos/modules/services/networking/fakeroute.nix
+index ed6b1a3c4d26..faf5879a6ed3 100644
+--- a/nixos/modules/services/networking/fakeroute.nix
++++ b/nixos/modules/services/networking/fakeroute.nix
+@@ -1,10 +1,8 @@
+ { config, lib, pkgs, ... }:
  
- stdenv.mkDerivation rec {
-   pname = "fakeroute";
-   version = "0.3";
- 
--  src = fetchFromGitHub {
--    owner = "museoa";
--    repo = "fakeroute";
--    rev = "f8cb9c0ae3abb4c0662d9e1fcac67eefeeac3963";
--    sha256 = "12dhahwlpjzv79wpdpryjihamfbh4d8cfzfw4wi1jkl0dv2d41jg";
-+  src = fetchurl {
-+    url = "https://maxwell.ydns.eu/git/rnhmjoj/fakeroute/releases/download/v${version}/fakeroute-${version}.tar.gz";
-+    hash = "sha256-DoXGJm8vOlAD6ZuvVAt6bkgfahc8WgyYIXCrgqzfiWg=";
-   };
- 
--  sourceRoot = "source/fakeroute-0.3";
+-with lib;
 -
-   meta = with lib; {
-     description = ''
--      Makes your machine appear to be anywhere on the internet
--      to any host running a (UDP) unix traceroute
-+      Make your machine appears to be anywhere on the internet in a traceroute
-     '';
--    homepage = "https://github.com/museoa/fakeroute"; # Formerly https://moxie.org/software/fakeroute/
-+    homepage = "https://maxwell.ydns.eu/git/rnhmjoj/fakeroute";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-   };
+ let
+   cfg = config.services.fakeroute;
+-  routeConf = pkgs.writeText "route.conf" (concatStringsSep "\n" cfg.route);
++  routeConf = pkgs.writeText "route.conf" (lib.concatStringsSep "\n" cfg.route);
+ 
+ in
+ 
+@@ -16,16 +14,10 @@ in
+ 
+     services.fakeroute = {
+ 
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Whether to enable the fakeroute service.
+-        '';
+-      };
++      enable = lib.mkEnableOption (lib.mdDoc "the fakeroute service");
+ 
+-      route = mkOption {
+-        type = types.listOf types.str;
++      route = lib.mkOption {
++        type = with lib.types; listOf str;
+         default = [];
+         example = [
+           "216.102.187.130"
+@@ -46,14 +38,16 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.fakeroute = {
+       description = "Fakeroute Daemon";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         Type = "forking";
+-        User = "root";
++        User = "fakeroute";
++        DynamicUser = true;
++        AmbientCapabilities = [ "CAP_NET_RAW" ];
+         ExecStart = "${pkgs.fakeroute}/bin/fakeroute -f ${routeConf}";
+       };
+     };
