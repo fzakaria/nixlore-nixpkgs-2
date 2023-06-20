@@ -1,50 +1,56 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: pin icu to 72
-Date: Tue, 20 Jun 2023 06:15:45 +0000
-Message-ID: <238700.patch.549e40bff0d1@nixpkgs.nixlore.dev>
-In-Reply-To: <238700@nixpkgs.nixlore.dev>
-References: <238700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioshelly: 5.3.2 -> 5.4.0
+Date: Tue, 20 Jun 2023 06:16:04 +0000
+Message-ID: <238699.c1598176767@nixpkgs.nixlore.dev>
+In-Reply-To: <238699@nixpkgs.nixlore.dev>
+References: <238699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238700/commits/549e40bff0d1c498ad033c82bb59dcbee78fdbe5
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238699#issuecomment-1598176767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an issue where the timezone would not be correctly read, due to a
-behavior change in icu 73, where the path to the timezone is now read
-using realpath instead of readlink.
+Result of `nixpkgs-review pr 238699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This leads lookups for /etc/localtime into the nix store, instead of
-into /etc/zoneinfo, which gets blocked by sandboxing.
+  38 packages built:
 
-Reported upstream at https://bugzilla.mozilla.org/show_bug.cgi?id=1839287.
----
- pkgs/applications/networking/browsers/firefox/common.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index b58f96d6e6fc..933740bef768 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -54,7 +54,7 @@
- , glib
- , gnum4
- , gtk3
--, icu
-+, icu72
- , libGL
- , libGLU
- , libevent
-@@ -440,7 +440,9 @@ buildStdenv.mkDerivation ({
-     freetype
-     glib
-     gtk3
--    icu
-+    # icu73 changed how it follows symlinks which breaks in the firefox sandbox
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
-+    icu72
-     libffi
-     libGL
-     libGLU
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioshelly
+- python310Packages.aioshelly.dist
+- python311Packages.aioshelly
+- python311Packages.aioshelly.dist
