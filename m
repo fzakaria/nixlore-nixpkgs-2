@@ -1,23 +1,31 @@
-From: "Tillerino" <Tillerino@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maven: 3.8.6 -> 3.9.2
-Date: Tue, 20 Jun 2023 15:49:38 +0000
-Message-ID: <238746.rc1235471360@nixpkgs.nixlore.dev>
-In-Reply-To: <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
-References: <238746@nixpkgs.nixlore.dev> <238746.patch.13dd515a9216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystalline: init at 0.9.0
+Date: Tue, 20 Jun 2023 15:51:36 +0000
+Message-ID: <238775.rc1235473656@nixpkgs.nixlore.dev>
+In-Reply-To: <238775.rc1235452255@nixpkgs.nixlore.dev>
+References: <238775@nixpkgs.nixlore.dev> <238775.rc1235452255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238746#discussion_r1235471360
-X-GitHub-Login: Tillerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238775#discussion_r1235473656
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-> @@ -37,7 +37,7 @@ in
->      hash = "sha256-TUdtrhQ1JzqZx+QNauNA1P/+WDSSeOGIgGX3SdS0JTI=";
->    };
->  
-> -  mvnHash = "sha256-87pf7XRXCuZlAbL54pX+a5Lo/874DmUr/W37/V+5YpQ=";
-> +  mvnHash = "sha256-ERZYDsPxp1YXteSmunFIgTGZUYqjZJhqrNytLnIUNBQ=";
+> diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    }'
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A Language Server Protocol implementation for Crystal";
+> +    homepage = "https://github.com/elbywan/crystalline";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ donovanglover ];
 
-(note to self) This package is up-to-date and I opened a PR to enforce all maven plugin versions to be set. With the next update of this package, the hash should no longer be affected by the Maven version.
+Builds fine when doing:
+```bash
+gh pr checkout 238775
+nix-build -A crystalline
+```
