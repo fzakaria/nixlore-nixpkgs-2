@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.241 -> 0.21.258
-Date: Tue, 20 Jun 2023 11:17:15 +0000
-Message-ID: <238685.c1598586880@nixpkgs.nixlore.dev>
-In-Reply-To: <238685@nixpkgs.nixlore.dev>
-References: <238685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: fix services not stopping
+Date: Tue, 20 Jun 2023 11:17:26 +0000
+Message-ID: <238747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238685#issuecomment-1598586880
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238747
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238685` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Fixes #237591
 
-  1 package built:
+This fixes a rather severe systemd bug that can render NixOS 23.05 unusable for some tasks.
 
-- jackett
+It might take some time until this patch is backported to `systemd-stable`. See: https://github.com/systemd/systemd-stable/issues/302
+
+cc @NixOS/systemd
+
+###### Things done
+
+- [x] Tested on `x86_64-linux`. [Test src](https://gist.github.com/erikarvstedt/79244b556255f7875c846254815256d7).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238747
+base-commit: e5df9c0727ce81783517666813c84f9aa9ef3b26
