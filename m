@@ -1,30 +1,31 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 20 Jun 2023 16:39:46 +0000
-Message-ID: <238777.rc1235527934@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.patch.9d6cd34766b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caeml: init at unstable-2023-05-24
+Date: Tue, 20 Jun 2023 16:40:24 +0000
+Message-ID: <238749.rc1235529102@nixpkgs.nixlore.dev>
+In-Reply-To: <238749.patch.d045cfa32ac2@nixpkgs.nixlore.dev>
+References: <238749@nixpkgs.nixlore.dev> <238749.patch.d045cfa32ac2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1235527934
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238749#discussion_r1235529102
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
-> @@ -0,0 +1,132 @@
+> diff --git a/pkgs/applications/networking/mailreaders/caeml/default.nix b/pkgs/applications/networking/mailreaders/caeml/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +        '';
-> +        boot.kernelModules = [ "esdm_es" ];
-> +      })
+> +}:
+> +buildGoModule rec {
+> +  pname = "caeml";
+> +  version = "unstable-2023-05-24";
 > +
-> +      #need the following lines for NixOS to recongnize, that it indeed should start these services
-> +      (lib.mkIf cfg.serverEnable {
-> +        systemd.services."esdm-server".wantedBy = [ "basic.target" ];
-> +        systemd.services."esdm-server".serviceConfig = lib.attrsets.optionalAttrs cfg.verboseEnable {
+> +  src = fetchFromGitHub {
+> +    owner = "ferdinandyb";
+> +    repo = pname;
 
-Can't you use `lib.mkIf` here instead?
+nitpick: 
 ```suggestion
-        systemd.services."esdm-server".serviceConfig = lib.mkIf cfg.verboseEnable {
+    repo = finalAttrs.pname;
 ```
+and remove rec
