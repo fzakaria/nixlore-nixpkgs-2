@@ -1,25 +1,25 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Update sandboxing check
-Date: Tue, 20 Jun 2023 20:35:00 +0000
-Message-ID: <238575.rc1235799875@nixpkgs.nixlore.dev>
-In-Reply-To: <238575.patch.c05019d716e2@nixpkgs.nixlore.dev>
-References: <238575@nixpkgs.nixlore.dev> <238575.patch.c05019d716e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: 0.8.5 -> 0.8.6
+Date: Tue, 20 Jun 2023 20:35:16 +0000
+Message-ID: <238817.c1599459334@nixpkgs.nixlore.dev>
+In-Reply-To: <238817@nixpkgs.nixlore.dev>
+References: <238817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238575#discussion_r1235799875
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238817#issuecomment-1599459334
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -14,7 +14,9 @@ For new packages please briefly describe the package or provide a link to its ho
->    - [ ] aarch64-linux
->    - [ ] x86_64-darwin
->    - [ ] aarch64-darwin
-> -- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-> +- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-> +  - [ ] `sandbox = relaxed`
-> +  - [ ] `sandbox = true`
+Result of `nixpkgs-review pr 238817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think there's two other options: `false` and unset.
+  7 packages built:
+
+- xonotic
+- xonotic-data
+- xonotic-dedicated
+- xonotic-dedicated-unwrapped
+- xonotic-glx
+- xonotic-glx-unwrapped
+- xonotic-sdl-unwrapped
