@@ -1,33 +1,42 @@
-From: "kknives" <kknives@users.noreply.github.com>
+From: "johnpyp" <johnpyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librealsense: Fix bad include directory in cmake
-Date: Tue, 20 Jun 2023 05:03:56 +0000
-Message-ID: <238621.rc1234739032@nixpkgs.nixlore.dev>
-In-Reply-To: <238621.rc1234681094@nixpkgs.nixlore.dev>
-References: <238621@nixpkgs.nixlore.dev> <238621.rc1234681094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] riffdiff: init at 2.23.3
+Date: Tue, 20 Jun 2023 05:10:45 +0000
+Message-ID: <238696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238621#discussion_r1234739032
-X-GitHub-Login: kknives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238696
+X-GitHub-Login: johnpyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -78,7 +78,10 @@ stdenv.mkDerivation rec {
->    # script does not do this, and it's questionable if intel knows it should be
->    # done
->    # ( https://github.com/IntelRealSense/meta-intel-realsense/issues/20 )
-> -  postInstall = lib.optionalString enablePython  ''
-> +  postInstall = ''
-> +    substituteInPlace $out/lib/cmake/realsense2/realsense2Targets.cmake \
-> +    --replace "\''${_IMPORT_PREFIX}/include" "$dev/include"
+###### Description of changes
 
-The cmake files are moved to the dev output, however, the `_IMPORT_PREFIX` is set to $out/include:
-```zsh
-$ grep IMPORT_PREFIX /nix/store/im4q79iymcm0f8nki4vyqw1wb4brnzh6-librealsense-2.45.0-dev/lib/cmake/realsense2/realsense2Targets.cmake
+Adds the package [riff](https://github.com/walles/riff), a nicer alternative to `diff`.
 
-set(_IMPORT_PREFIX "/nix/store/yv2838a3hfqd52qvpj1lrsk50h6q7svs-librealsense-2.45.0")
-  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-set(_IMPORT_PREFIX)
-```
-and $out/include does not exist
+Note: The binary is `riff`, but that pname would conflict with another existing package. The maintainer uses `riffdiff` for the package managers he's currently supporting, so I followed that here.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238696
+base-commit: 14f4ba0007da31ae2b003f2c5c2ba0cc2e92e094
