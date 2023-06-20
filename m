@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jefferson: 0.4.2 -> 0.4.5
-Date: Mon, 19 Jun 2023 22:32:38 +0000
-Message-ID: <233487.merged.1687213958@nixpkgs.nixlore.dev>
-In-Reply-To: <233487@nixpkgs.nixlore.dev>
-References: <233487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: use electron 24
+Date: Tue, 20 Jun 2023 13:45:18 +0000
+Message-ID: <233514.c1598822906@nixpkgs.nixlore.dev>
+In-Reply-To: <233514@nixpkgs.nixlore.dev>
+References: <233514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233487
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233514#issuecomment-1598822906
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be82caa1c5ed9a23fb553437ea6080109e4a66bc.
+Superseded by #237663
