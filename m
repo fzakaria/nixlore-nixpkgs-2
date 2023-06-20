@@ -1,15 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
-Date: Tue, 20 Jun 2023 03:05:13 +0000
-Message-ID: <238657.r1487215922@nixpkgs.nixlore.dev>
-In-Reply-To: <238657@nixpkgs.nixlore.dev>
-References: <238657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-06-20
+Date: Tue, 20 Jun 2023 03:12:29 +0000
+Message-ID: <238684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#pullrequestreview-1487215922
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238684
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-formatting issue: I like `alejandra` too, but we should use `nixpkgs-fmt` here for now.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/5318075595
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238684
+base-commit: 1e08d91dfa9facdade906a99f52b4bcf9ac84c92
