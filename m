@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Mon, 19 Jun 2023 07:20:25 +0000
-Message-ID: <231951.c1596646237@nixpkgs.nixlore.dev>
-In-Reply-To: <231951@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev>
+Subject: Re: neovide couldn't be launched by a desktop launcher in sway-wm
+Date: Tue, 20 Jun 2023 15:59:20 +0000
+Message-ID: <232030.c1599078527@nixpkgs.nixlore.dev>
+In-Reply-To: <232030@nixpkgs.nixlore.dev>
+References: <232030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#issuecomment-1596646237
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232030#issuecomment-1599078527
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#235230 is done; reviewing this PR is next on my list.
+this seems to be fixed on latest git on neovide... should work with wayland now
