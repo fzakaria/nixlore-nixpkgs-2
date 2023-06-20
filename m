@@ -1,46 +1,34 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kgalkowski@comscore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sbcl.pkgs: update to Quicklisp dist from June 2023
-Date: Tue, 20 Jun 2023 17:31:46 +0000
-Message-ID: <238790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sbcl.pkgs: update to Quicklisp dist from June 2023
+Date: Tue, 20 Jun 2023 17:31:47 +0000
+Message-ID: <238790.patch.0d84933bfe2f@nixpkgs.nixlore.dev>
+In-Reply-To: <238790@nixpkgs.nixlore.dev>
+References: <238790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238790/commits/0d84933bfe2fec2a5de540c07287ab69428409da
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Ran `ql-import.lisp`
-
-Upstream announcement: http://blog.quicklisp.org/2023/06/june-2023-quicklisp-dist-update-now.html
-
-Notably:
-
-> I **removed Nyxt** because it uses its own style of build system (nasdf) that doesn't work very well with Quicklisp. I recommend getting it directly if you want to use it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238790
-base-commit: 97e406059790c6ff80b973e02c5816d1db6aca23
+ .../lisp-modules/import/database/sqlite.lisp  |    2 -
+ .../import/repository/quicklisp.lisp          |    9 +-
+ pkgs/development/lisp-modules/imported.nix    | 6658 ++++++++++-------
+ pkgs/development/lisp-modules/packages.nix    |   67 +-
+ .../patches/log4cl-fix-build.patch            |    5 -
+ pkgs/development/lisp-modules/ql.nix          |    3 -
+ 6 files changed, 3957 insertions(+), 2787 deletions(-)
+ delete mode 100644 pkgs/development/lisp-modules/patches/log4cl-fix-build.patch
+
+[nixlore: this patch is 596655 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/lisp-modules/import/database/sqlite.lisp b/pkgs/development/lisp-modules/import/database/sqlite.lisp
+diff --git a/pkgs/development/lisp-modules/import/repository/quicklisp.lisp b/pkgs/development/lisp-modules/import/repository/quicklisp.lisp
+diff --git a/pkgs/development/lisp-modules/imported.nix b/pkgs/development/lisp-modules/imported.nix
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+diff --git a/pkgs/development/lisp-modules/patches/log4cl-fix-build.patch b/pkgs/development/lisp-modules/patches/log4cl-fix-build.patch
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0d84933bfe2fec2a5de540c07287ab69428409da.patch
