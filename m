@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sensible-utils: init at 0.0.18
-Date: Tue, 20 Jun 2023 09:40:10 +0000
-Message-ID: <237715.rc1235011762@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2023 09:40:17 +0000
+Message-ID: <237715.rc1235011940@nixpkgs.nixlore.dev>
 In-Reply-To: <237715.patch.317c072d7de1@nixpkgs.nixlore.dev>
 References: <237715@nixpkgs.nixlore.dev> <237715.patch.317c072d7de1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237715#discussion_r1235011762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237715#discussion_r1235011940
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/sensible-utils/default.nix b/pkgs/tools/misc/sensible-utils/default.nix
 > @@ -0,0 +1,52 @@
-> [...]
+> +{ stdenv, lib, fetchgit, makeWrapper, bash }:
+> +
 > +let
 > +  pname = "sensible-utils";
 > +  version = "0.0.18";
 > +in
 > +stdenv.mkDerivation rec {
 > +  inherit pname version;
-> +
-> +  # https://salsa.debian.org/debian/sensible-utils
 
 ```suggestion
+stdenv.mkDerivation rec {
+  pname = "sensible-utils";
+  version = "0.0.18";
 ```
-when I open the git link, I land there
