@@ -1,22 +1,22 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: fix crosscompilation for 16.x
-Date: Tue, 20 Jun 2023 15:11:11 +0000
-Message-ID: <238597.c1598985494@nixpkgs.nixlore.dev>
-In-Reply-To: <238597@nixpkgs.nixlore.dev>
-References: <238597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add a note about automatic maven upgrades
+Date: Tue, 20 Jun 2023 15:13:17 +0000
+Message-ID: <238774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238597#issuecomment-1598985494
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238774
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avnik I meant [this bit](https://github.com/NixOS/nixpkgs/pull/226551/files#diff-aaa35d68512c62164bdfc12f65685eae233d764c393a88b9f438bae1fb596b05L39) (to be changed [here](https://github.com/NixOS/nixpkgs/blob/dc5fde10cde912b998040f7dcb2ff847431504ce/pkgs/development/compilers/llvm/16/clang/default.nix#L39)):
+This is motivated by #238746
 
-```diff
--] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-```
+When upgrading maven, we had to update the hashes of the first invocation of the double invocation methods of packaging maven projects. This was caused by the implicit versions of maven plugins changing with the Maven upgrade. This is not an issue when the versions of all relevant plugins are explicitly set in the Maven project.
 
-It's not a big deal (cross comp will work without it; this just lets us skip an extra LLVM build in cases where the build platform can execute host platform binaries — i.e. x86_64 and i386), I mostly just wanted to keep the LLVM package sets in sync.
+I added the section below to the docs so that hopefully this will be less of an issue in the future.
+I will approach the upstream devs of existing packages and ask them to explicitly set the versions of the plugins.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238774
+base-commit: e635ccdfeec84ffac2b62143198fb5383506c5e4
