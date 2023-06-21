@@ -1,37 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] knot-dns: 3.3.2 -> 3.3.3
-Date: Wed, 21 Jun 2023 02:42:42 +0000
-Message-ID: <238866.patch.b12769d76d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] bomber-go: 0.4.5 -> 0.4.7
+Date: Wed, 21 Jun 2023 02:42:43 +0000
+Message-ID: <238866.patch.16d97f57df84@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/b12769d76d140c805c2519c7cec4d0c4ac97805c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/16d97f57df84b2a6432a90256375175a1c5f8621
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.3
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/bomber-go/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index bc18c91ef7fe..26c578cd73c3 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/tools/bomber-go/default.nix b/pkgs/development/tools/bomber-go/default.nix
+index 00424389584b..7857dff0302a 100644
+--- a/pkgs/development/tools/bomber-go/default.nix
++++ b/pkgs/development/tools/bomber-go/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.3.2";
-+  version = "3.3.3";
+ buildGoModule rec {
+   pname = "bomber-go";
+-  version = "0.4.5";
++  version = "0.4.7";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "0d65d4b59f5df69b78c6295ade0a2ea7931831de7ef5eeee3e00f8a20af679e4";
-+    sha256 = "aab40aab2acd735c500f296bacaa5c84ff0488221a4068ce9946e973beacc5ae";
+   src = fetchFromGitHub {
+     owner = "devops-kung-fu";
+     repo = "bomber";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TsN/1ZtxVLJIWa7YkkCBzDF3xTeFKzSPLA7tIVe1oCI=";
++    hash = "sha256-q3x3duXc2++BvVul2a5fBTcPHWrOHpPOGHBUXL08syg=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+-  vendorHash = "sha256-P2g8KfQ+jNZla5GKONtB4MjDnTGBUtd9kmCi0j1xq7s=";
++  vendorHash = "sha256-jVdrvc48/Vt240EYk5PtZCjNGipX7M1qF8OJdpu/qI4=";
+ 
+   ldflags = [
+     "-w"
