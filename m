@@ -1,47 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: fix build on x86_64-darwin
-Date: Wed, 21 Jun 2023 15:48:09 +0000
-Message-ID: <238914.c1601089685@nixpkgs.nixlore.dev>
-In-Reply-To: <238914@nixpkgs.nixlore.dev>
-References: <238914@nixpkgs.nixlore.dev>
+Subject: buildFHSEnv mounts /nix/store read-only and prevents FHS-installers from running.
+Date: Wed, 21 Jun 2023 15:49:13 +0000
+Message-ID: <239017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238914#issuecomment-1601089685
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239017
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 238914` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`buildFHSEnv` mounts /nix/store read-only, so we can't use an FHS environment inside a derivation to produce an output inside /nix/store. This is the case, for instance, when running a proprietary installer that requires an FHS environment. `buildFHSEnvChroot` still works though.
 
-  2 packages marked as broken and skipped:
+Please see https://github.com/clefru/nur-packages/blob/master/pkgs/ib-tws/default.nix#L28 for my main motivation.
 
-- dbmonster
-- ostinato
+### Steps To Reproduce
+```
+{ pkgs ? import <nixpkgs> {} }:
+with pkgs;
+stdenv.mkDerivation {
+  name = "my-foo-installer";
+  phases = [ "installPhase" ];
+  installPhase = ''
+    echo "Running foo..."
+    ${buildFHSEnvChroot { name = "fhs"; }}/bin/fhs ${pkgs.writeShellScript "okay" ''
+    mkdir -p $out/works && echo "buildFHSEnvChroot worked"
+''}
+    ${buildFHSEnv { name = "fhs"; }}/bin/fhs ${pkgs.writeShellScript "fail" ''
+    mkdir -p $out/fails && echo "buildFHSEnv worked"
+''}
+  '';
+}
+```
+### Expected behavior
+`buildFHSEnv` should support installers (used inside a derivation builder script) that require an FHS environment.
 
-  2 packages failed to build:
+### Notify maintainers
+@Atemu
 
-- python311Packages.dissect
-- python311Packages.dissect.dist
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.117, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-hardware"`
+ - channels(clemens): `""`
+ - nixpkgs: `/nix/nixpkgs`
+```
 
-  19 packages built:
-
-- credslayer
-- credslayer.dist
-- hfinger
-- hfinger.dist
-- python310Packages.dissect
-- python310Packages.dissect-cobaltstrike
-- python310Packages.dissect-cobaltstrike.dist
-- python310Packages.dissect.dist
-- python310Packages.pyshark
-- python310Packages.pyshark.dist
-- python311Packages.dissect-cobaltstrike
-- python311Packages.dissect-cobaltstrike.dist
-- python311Packages.pyshark
-- python311Packages.pyshark.dist
-- termshark
-- tshark (wireshark-cli)
-- tshark.dev (wireshark-cli.dev)
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239017
