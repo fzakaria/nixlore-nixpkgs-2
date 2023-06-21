@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-gradient-source: init at 0.3.1
-Date: Wed, 21 Jun 2023 14:46:07 +0000
-Message-ID: <238928.merged.1687358767@nixpkgs.nixlore.dev>
-In-Reply-To: <238928@nixpkgs.nixlore.dev>
-References: <238928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] llvm 15, 16: add zstd support
+Date: Wed, 21 Jun 2023 14:46:44 +0000
+Message-ID: <238866.rc1237133488@nixpkgs.nixlore.dev>
+In-Reply-To: <238866.r1490967629@nixpkgs.nixlore.dev>
+References: <238866@nixpkgs.nixlore.dev> <238866.r1490967629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238928
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866#discussion_r1237133488
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecfdc3556869189946d204b2a7d35bedc8e6dd10.
+> diff --git a/nixos/modules/services/printing/cupsd_tmpfiles.conf b/nixos/modules/services/printing/cupsd_tmpfiles.conf
+
+I think this was added by mistake?
