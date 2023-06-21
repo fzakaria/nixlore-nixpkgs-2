@@ -1,15 +1,42 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] Merge pull request #273581 from helsinki-systems/fix/openvpn-auth-ldap
-Date: Wed, 21 Jun 2023 02:42:57 +0000
-Message-ID: <238866.patch.249198f27e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] rio: v0.0.31 -> v0.0.32
+Date: Wed, 21 Jun 2023 02:42:58 +0000
+Message-ID: <238866.patch.3ae150e098cb@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/249198f27e1c958cfdcb1bea5529a86320ba7dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/3ae150e098cbaf928a8e843f51e2a77675d5396c
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 249198f27e1c958cfdcb1bea5529a86320ba7dbb is a merge and has no patch of its own.]
+---
+ pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 145b77e542ff..26fb3a24c50e 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -51,16 +51,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.0.31";
++  version = "0.0.32";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-D8Ty3en9hlL8U/8Pilrok22u36ejuOELDYcoN6Tj3is=";
++    hash = "sha256-lMqtXST7IuSfdiVl3bkKOhWhigFCulg9/r4jf5bTfXo=";
+   };
+ 
+-  cargoHash = "sha256-waHgVbek1la2DfHayjN9MIUi61X/oPhsQs/d6lH8p+Y=";
++  cargoHash = "sha256-i+pS6eChSZBOqGXUJIqcOpDfOkrYNHqXV14lM0hZUdE=";
+ 
+   nativeBuildInputs = [
+     ncurses
