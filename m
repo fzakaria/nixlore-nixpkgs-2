@@ -1,33 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.libargon2: fix build
-Date: Wed, 21 Jun 2023 19:06:56 +0000
-Message-ID: <239036.patch.d6660fa81bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <239036@nixpkgs.nixlore.dev>
-References: <239036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.sway: don't use ORC
+Date: Wed, 21 Jun 2023 19:07:09 +0000
+Message-ID: <238997.rc1237509937@nixpkgs.nixlore.dev>
+In-Reply-To: <238997.patch.5bd226bfd912@nixpkgs.nixlore.dev>
+References: <238997@nixpkgs.nixlore.dev> <238997.patch.5bd226bfd912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239036/commits/d6660fa81bb6c14c2b6565ccada1b459ae25d9df
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238997#discussion_r1237509937
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, LIBRARIES includes both $(LIB_SH) (the shared library),
-and $(LIB_ST) (the static library).
----
- pkgs/development/libraries/libargon2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+> @@ -71,16 +75,53 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+> [...]
+> +
+> +            if last_chance:
+> +                nodes = list(nodes)
+> +                machine.log(f"Last call! Current list of windows: {nodes}")
+> +
+> +            return any(pattern in name for name in nodes)
+> +
+> +        retry(func)
 
-diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
-index 4eb28fb02fe2..ae9ba47cdc3f 100644
---- a/pkgs/development/libraries/libargon2/default.nix
-+++ b/pkgs/development/libraries/libargon2/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-     "ARGON2_VERSION=${version}"
-     "LIBRARY_REL=lib"
-     "PKGCONFIG_REL=lib"
-+  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-+    "LIBRARIES=$(LIB_ST)"
-   ];
- 
-   meta = with lib; {
+Not sure how safe it is to rely on `retry` being available but it should be fine given that other tests also already rely on it.
