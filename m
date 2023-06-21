@@ -1,29 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Wed, 21 Jun 2023 13:32:01 +0000
-Message-ID: <238777.rc1237010200@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.r1490746166@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.r1490746166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: add additionalSpace, bootSize and diskSize options
+Date: Wed, 21 Jun 2023 13:32:16 +0000
+Message-ID: <238735.rc1237010579@nixpkgs.nixlore.dev>
+In-Reply-To: <238735.rc1236856129@nixpkgs.nixlore.dev>
+References: <238735@nixpkgs.nixlore.dev> <238735.rc1236856129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1237010200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238735#discussion_r1237010579
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/esdm_es/default.nix b/pkgs/os-specific/linux/esdm_es/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A kernel module for esdm entropy gathering";
-> +    homepage = "http://www.chronox.de/esdm.html";
-> +    license = [ licenses.gpl2Only licenses.bsd2 ];
-> +    maintainers = with maintainers; [ orichter thillux ];
-> +    platforms = platforms.linux;
-> +    outputsToInstall = [ "out" ];
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -234,6 +253,8 @@ with lib;
+>          mkdir -p $out/nix-support
+>          echo "file vma $out/vzdump-qemu-${cfg.filenameSuffix}.vma.zst" >> $out/nix-support/hydra-build-products
+>        '';
+> +      bootSize = cfg.qemuConf.bootSize;
+> +      diskSize = cfg.qemuConf.diskSize;
 
-```suggestion
-```
-thats the default
+> Yep, that would be useful to have too.
+
+* added it as well
+* forced pushed the changes with better fitting commit message
+* changed name of PR
+* tested the `additionalSpace` option -> worked just fine
