@@ -1,55 +1,42 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting XAUTHORITY breaks wrappers
-Date: Wed, 21 Jun 2023 21:21:44 +0000
-Message-ID: <239054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegraf: 1.27.0 -> 1.27.1
+Date: Wed, 21 Jun 2023 21:35:11 +0000
+Message-ID: <239055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239054
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239055
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When setting XAUTHORITY ~~(in an desperate attempt to clean up $HOME)~~, the build-fhsenv-bubblewrap function doesn't forward either the ENV variable or the file path to the Xauthority file. Thus, when using apps that make use of FHS wrappers, such as Lutris, they fail to launch due to failing to authenticate with the X server.
+Diff: https://github.com/influxdata/telegraf/compare/v1.27.0...v1.27.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use ``lightdm`` as the primary display manager.
-2. Use the following Nix configuration.
-```nix
-services.xserver.displayManager.lightdm.extraConfig = ''
-    user-authority-in-system-dir=true
-'';
-```
-3. Try to launch lutris via either nix shell or install it via system configuration and then launch it.
+Changelog: https://github.com/influxdata/telegraf/blob/v1.27.1/CHANGELOG.md
 
-### Expected behavior
-The Lutris app launches as normal and everything works.
+###### Description of changes
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/4696350/de06ef71-7a58-49cf-a338-e63370828440)
+###### Things done
 
-### Additional context
-Reverting these changes, ie. removing that ``extraConfig`` key avoids this problem.
-
-### Notify maintainers
-
-Don't know who to @ honestly, this is a wrapper issue.
-
-@K900 - via git blame in the ~~[relevant wrapper code](https://github.com/NixOS/nixpkgs/blame/5a2ba3cb695fee2908e0b1e8fc24542b5aa5d08c/pkgs/build-support/build-fhsenv-bubblewrap/default.nix#L217)~~ (not so according to said maintainer)
-
-### Metadata
-```console
-nikp123@HP-Box ~> nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.1-zen1, NixOS, 23.05 (Stoat), 23.05.20230614.ddf4688`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-22.11, nixos-unstable, nixpkgs-22.11"`
- - nixpkgs: `/nix/store/bgafiyrvwdrynr2h8p3cm9x32vzj5aww-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/239054
+GitHub: https://github.com/NixOS/nixpkgs/pull/239055
+base-commit: 13f34826d860285a41a55b4c6aafdcc875948258
