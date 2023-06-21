@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "eddsteel" <eddsteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] wavebox: 4.11.3->10.114.26-2
-Date: Wed, 21 Jun 2023 14:09:47 +0000
-Message-ID: <200938.rc1237069319@nixpkgs.nixlore.dev>
-In-Reply-To: <200938.patch.115710e54d2a@nixpkgs.nixlore.dev>
-References: <200938@nixpkgs.nixlore.dev> <200938.patch.115710e54d2a@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jun 2023 17:10:39 +0000
+Message-ID: <200938.rc1237330731@nixpkgs.nixlore.dev>
+In-Reply-To: <200938.rc1237069319@nixpkgs.nixlore.dev>
+References: <200938@nixpkgs.nixlore.dev> <200938.rc1237069319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938#discussion_r1237069319
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938#discussion_r1237330731
+X-GitHub-Login: eddsteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
 > +    sha256 = "084z1fgvsb797abxh94d442q5n3xrmwmfxf9sk7lm6scda43nl9a";
 
-It seems that the hash changed:
-
-```
-vin@scadrial ~/w/v/n/master ((e032c6f3)) [1] 4.8s> nix build .#wavebox -L
-Wavebox_10.111.36> trying https://download.wavebox.app/stable/linux/tar/Wavebox_10.111.36-2.tar.gz
-Wavebox_10.111.36>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-Wavebox_10.111.36>                                  Dload  Upload   Total   Spent    Left  Speed
-Wavebox_10.111.36> 100  179M  100  179M    0     0  4574k      0  0:00:40  0:00:40 --:--:-- 5246k
-error: hash mismatch in fixed-output derivation '/nix/store/0c5md1i7l0wwlakwqpaj276m1irwhvs3-Wavebox_10.111.36-2.tar.gz.drv':
-         specified: sha256-KlE7iGpMm0rP1Ml1V3nNfdiCBSGNJNiXOuksvZ8LnyA=
-            got:    sha256-K5OWIQpAM4FNML/Rfd1Yp/TGI0CgQIBZs5XDfkXKh3c=
-error: 1 dependencies of derivation '/nix/store/3p4fznrsc42v33kpx1sx173k16x6q7q1-wavebox-10.111.36-2.drv' failed to build
-```
-
-```suggestion
-    sha256 = "sha256-K5OWIQpAM4FNML/Rfd1Yp/TGI0CgQIBZs5XDfkXKh3c=";
-```
+Thanks, I'll update to the latest version.
