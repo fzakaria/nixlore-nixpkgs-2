@@ -1,47 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: Cannot import `tkinter`
-Date: Wed, 21 Jun 2023 13:39:05 +0000
-Message-ID: <238990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wine: fix gstreamer on WoW builds
+Date: Wed, 21 Jun 2023 13:43:56 +0000
+Message-ID: <238991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238991
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug / Steps To Reproduce
+###### Description of changes
 
-This fails:
-```
-$ nix shell --impure --expr 'with builtins.getFlake "nixpkgs"; with legacyPackages.${builtins.currentSystem}; python3.withPackages(ps: [ps.tkinter])' --command python -c "import tkinter"
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/5a457g4zr7q11b4mz0ifc9z88kwcp8g7-python3-3.10.12/lib/python3.10/tkinter/__init__.py", line 37, in <module>
-    import _tkinter # If this fails your Python may not be configured for Tk
-ModuleNotFoundError: No module named '_tkinter'
-```
-### Expected behavior
+Fixes  #132352.
+This is *so* dirty...
 
-No failure.
+Tested The Elder Scrolls IV: Oblivion.
 
-### Additional context
+###### Things done
 
-Maybe https://github.com/NixOS/nixpkgs/pull/235268 is related. EDIT: On branch `release-23.05` it doesn't fail.
-
-### Notify maintainers
-
-Maybe @wegank or @FRidh can help.
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.11 (Tapir), 23.11.20230618.e4bca8e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/grai7z02irhi8yd6k9ccqslkbjddpld3-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238990
+GitHub: https://github.com/NixOS/nixpkgs/pull/238991
+base-commit: f7549bd89e02d3a3be4ed330aa65dd5310240327
