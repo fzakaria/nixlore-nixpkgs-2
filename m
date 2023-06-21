@@ -1,52 +1,27 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: colordiff should specify "banner=no" in /etc/colordiffrc
-Date: Wed, 21 Jun 2023 16:15:37 +0000
-Message-ID: <239022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Wed, 21 Jun 2023 16:15:39 +0000
+Message-ID: <238777.rc1237263361@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1235565794@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1235565794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239022
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1237263361
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    (lib.strings.mesonEnable "selinux" selinuxSupport)
+> +    (lib.strings.mesonEnable "drng_hash_drbg" drng_hash_drbg)
+> +    (lib.strings.mesonEnable "drng_chacha20" drng_chacha20)
+> +  ];
+> +
+> +  mesonBuildType = "release";
+> +
+> +  preBuild = ''
 
-Currently, colordiff spits out a noisy header each time it is run.
-```
-colordiff 1.0.21 (http://www.colordiff.org/)
-(C)2002-2022 Dave Ewart, davee@sungate.co.uk
-```
-
-The banner can be suppressed by setting `banner=no` in `/etc/colordiffrc`
-(Per https://github.com/daveewart/colordiff/issues/19)
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install colordiff
-2. Run a colordiff command
-
-### Expected behavior
-I believe the default configuration should be to suppress this banner as it's not relevant to the output of the diff.
-
-### Screenshots
-```diff
-$ colordiff -u /etc/nixos/configuration.nix /etc/nixos/configuration.nix.new
-colordiff 1.0.21 (http://www.colordiff.org/)
-(C)2002-2022 Dave Ewart, davee@sungate.co.uk
-
---- /etc/nixos/configuration.nix        2023-06-21 11:59:20.224095783 -0400
-+++ /etc/nixos/configuration.nix.new    2023-06-21 12:03:44.973968364 -0400
-@@ -194,6 +194,7 @@
-       element-desktop
-       lens
-       colordiff
-+      wdiff
-     ];
-   };
-```
-### Notify maintainers
-@r-ryantm @amjoseph-nixpkgs @Artturin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239022
+The line is now changed from `preBuild` to `postInstall` in commit: 1f5bc3d821bf1d1d80b654a2eb29080335f7d6be.
