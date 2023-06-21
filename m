@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfs-ganesha: 5.5-> 5.5.1, fix rpath
-Date: Wed, 21 Jun 2023 02:36:53 +0000
-Message-ID: <238379.rc1236212233@nixpkgs.nixlore.dev>
-In-Reply-To: <238379.rc1233261271@nixpkgs.nixlore.dev>
-References: <238379@nixpkgs.nixlore.dev> <238379.rc1233261271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fscan: init at 1.8.2
+Date: Wed, 21 Jun 2023 04:33:35 +0000
+Message-ID: <238503.merged.1687322015@nixpkgs.nixlore.dev>
+In-Reply-To: <238503@nixpkgs.nixlore.dev>
+References: <238503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238379#discussion_r1236212233
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238503
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-> @@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
->      nfs-utils
->    ];
->  
-> +  postFixup = ''
-> +    patchelf --add-rpath $out/lib $out/bin/ganesha.nfsd
-
-You may try grepping for `RPATH` in the cmake files to see if any relevant options are set.
+Merged into master as fb6fb6b09528c693066f990a51a5b7e834dd09d4.
