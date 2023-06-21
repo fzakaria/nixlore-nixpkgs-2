@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.pyglet: 2.0.7 -> 2.0.8
-Date: Wed, 21 Jun 2023 01:43:59 +0000
-Message-ID: <238858.patch.3eb80d2e097c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] aaaaxy: 1.4.8 -> 1.4.18
+Date: Wed, 21 Jun 2023 01:44:00 +0000
+Message-ID: <238858.patch.782947adb5d5@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/3eb80d2e097c77acdac2bdeef01908b8c5e2deee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/782947adb5d5f20f1506b395e8c319450cf72472
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/divVerent/aaaaxy/releases/tag/v1.4.18
 ---
- pkgs/development/python-modules/pyglet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/aaaaxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyglet/default.nix b/pkgs/development/python-modules/pyglet/default.nix
-index 29d3bab48ab1..85aead0f9b42 100644
---- a/pkgs/development/python-modules/pyglet/default.nix
-+++ b/pkgs/development/python-modules/pyglet/default.nix
-@@ -18,13 +18,13 @@
- }:
+diff --git a/pkgs/games/aaaaxy/default.nix b/pkgs/games/aaaaxy/default.nix
+index 06805a25bf4f..6539cb2db37a 100644
+--- a/pkgs/games/aaaaxy/default.nix
++++ b/pkgs/games/aaaaxy/default.nix
+@@ -19,17 +19,17 @@
  
- buildPythonPackage rec {
--  version = "2.0.7";
-+  version = "2.0.8";
-   pname = "pyglet";
-   disabled = pythonOlder "3.6";
+ buildGoModule rec {
+   pname = "aaaaxy";
+-  version = "1.4.8";
++  version = "1.4.18";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-koL5SXwcDNyyzDnYwFCQz2ht7bnrvvSo3kmvIqCuDo8=";
-+    hash = "sha256-xc+aEywcAaZ/VL959aTNi0Rm1Cb1aFIDMHij9nzYg8Y=";
-     extension = "zip";
+   src = fetchFromGitHub {
+     owner = "divVerent";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-WiU4pTIsgwkotKLvqTL/P1CZdW20y6VQbBjoPyMCd4E=";
++    hash = "sha256-g2xUBh0zRB+9awYEr15ay0k+EyAiWmGG5UfZatE24/8=";
+     fetchSubmodules = true;
    };
  
+-  vendorHash = "sha256-On2J/9qnUGTysCWKRoU79mE1bFz275RWjJSfHqjsAoI=";
++  vendorHash = "sha256-9SeNXOl1wEcG/CtNuuYQ8Y5XEw2GYAIQ2lXk5lgXsN8=";
+ 
+   buildInputs = [
+     alsa-lib
