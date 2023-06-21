@@ -1,44 +1,96 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] browsr: 1.10.7 -> 1.11.0; python310Packages.textual-universal-directorytree: init
-Date: Wed, 21 Jun 2023 20:14:20 +0000
-Message-ID: <239046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.textual-universal-directorytree: init at 1.0.1
+Date: Wed, 21 Jun 2023 20:14:21 +0000
+Message-ID: <239046.patch.4285acb8c739@nixpkgs.nixlore.dev>
+In-Reply-To: <239046@nixpkgs.nixlore.dev>
+References: <239046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239046/commits/4285acb8c7395f3550431202911f161c90460aee
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/juftin/browsr/compare/v1.10.7...v1.11.0
-
-Changelog: https://github.com/juftin/browsr/releases/tag/v1.11.0
-
-added https://github.com/juftin/textual-universal-directorytree
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/juftin/textual-universal-directorytree
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239046
-base-commit: 4ff0f8ac6074f4a9a600b8b51fdb1cfb4a7f6976
+ .../default.nix                               | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textual-universal-directorytree/default.nix
+
+diff --git a/pkgs/development/python-modules/textual-universal-directorytree/default.nix b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
+new file mode 100644
+index 000000000000..9224f06511b9
+--- /dev/null
++++ b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, hatchling
++, textual
++, universal-pathlib
++, adlfs
++, aiohttp
++, gcsfs
++, paramiko
++, requests
++, s3fs
++}:
++
++buildPythonPackage rec {
++  pname = "textual-universal-directorytree";
++  version = "1.0.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "juftin";
++    repo = "textual-universal-directorytree";
++    rev = "v${version}";
++    hash = "sha256-a7alxVmHTKJnJiU7X6UlUD2y7MY4O5TMR+02KcyPwEs=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    textual
++    universal-pathlib
++  ];
++
++  passthru.optional-dependencies = {
++    remote = [
++      adlfs
++      aiohttp
++      gcsfs
++      paramiko
++      requests
++      s3fs
++    ];
++  };
++
++  pythonImportsCheck = [ "textual_universal_directorytree" ];
++
++  meta = with lib; {
++    description = "Textual plugin for a DirectoryTree compatible with remote filesystems";
++    homepage = "https://github.com/juftin/textual-universal-directorytree";
++    changelog = "https://github.com/juftin/textual-universal-directorytree/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1fa34835e11..0d92b4fcb793 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12104,6 +12104,8 @@ self: super: with self; {
+ 
+   textual = callPackage ../development/python-modules/textual { };
+ 
++  textual-universal-directorytree = callPackage ../development/python-modules/textual-universal-directorytree { };
++
+   testbook = callPackage ../development/python-modules/testbook { };
+ 
+   testing-common-database = callPackage ../development/python-modules/testing-common-database { };
