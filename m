@@ -1,40 +1,46 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stress: 1.0.4 -> 1.0.7
-Date: Wed, 21 Jun 2023 13:10:49 +0000
-Message-ID: <238984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stress: 1.0.4 -> 1.0.7
+Date: Wed, 21 Jun 2023 13:10:50 +0000
+Message-ID: <238984.patch.a25e038111a1@nixpkgs.nixlore.dev>
+In-Reply-To: <238984@nixpkgs.nixlore.dev>
+References: <238984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238984/commits/a25e038111a19dea6f367c4d5ab0f1d4e58b7e06
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/resurrecting-open-source-projects/stress/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238984
-base-commit: 3cd360a2de66c1f17099b2edffdf1842c1266abd
+ pkgs/tools/system/stress/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/system/stress/default.nix b/pkgs/tools/system/stress/default.nix
+index 10aa285085f7..ab765c820131 100644
+--- a/pkgs/tools/system/stress/default.nix
++++ b/pkgs/tools/system/stress/default.nix
+@@ -1,14 +1,18 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "stress";
+-  version = "1.0.4";
++  version = "1.0.7";
+ 
+-  src = fetchurl {
+-    url = "https://people.seas.harvard.edu/~apw/stress/stress-${version}.tar.gz";
+-    sha256 = "0nw210jajk38m3y7h8s130ps2qsbz7j75wab07hi2r3hlz14yzh5";
++  src = fetchFromGitHub {
++    owner = "resurrecting-open-source-projects";
++    repo = pname;
++    rev = version;
++    hash = "sha256-1r0n/KE4RpO0txIViGxuc7G+I4Ds9AJYcuMx2/R97jg=";
+   };
+ 
++  nativeBuildInputs = [ autoreconfHook ];
++
+   meta = with lib; {
+     description = "Simple workload generator for POSIX systems. It imposes a configurable amount of CPU, memory, I/O, and disk stress on the system";
+     license = licenses.gpl2;
