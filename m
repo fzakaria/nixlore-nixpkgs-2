@@ -1,23 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: init at 1.2.2
-Date: Wed, 21 Jun 2023 14:44:09 +0000
-Message-ID: <229644.r1490961286@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jun 2023 14:44:16 +0000
+Message-ID: <229644.merged.1687358656@nixpkgs.nixlore.dev>
 In-Reply-To: <229644@nixpkgs.nixlore.dev>
 References: <229644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229644#pullrequestreview-1490961286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229644
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 229644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- obs-studio-plugins.obs-vertical-canvas
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Merged into master as b69e2110e95c00e7e1458626f9ba59a3fc51e58e.
