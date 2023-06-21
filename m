@@ -1,36 +1,33 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blktrace: fix cross compilation
-Date: Wed, 21 Jun 2023 08:20:50 +0000
-Message-ID: <238913.patch.d9d028f0ddda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] blktrace: fix license, add nickcao to maintainers
+Date: Wed, 21 Jun 2023 08:20:51 +0000
+Message-ID: <238913.patch.c1e772cc6c83@nixpkgs.nixlore.dev>
 In-Reply-To: <238913@nixpkgs.nixlore.dev>
 References: <238913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238913/commits/d9d028f0dddaeaa9c7dd16863303d48e224d1575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238913/commits/c1e772cc6c83cf820b95492153d9c8be713b004a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/blktrace/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/blktrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/blktrace/default.nix b/pkgs/os-specific/linux/blktrace/default.nix
-index 8ff4b16a1a53..a812c50e5b9c 100644
+index a812c50e5b9c..d1b2376e7bd2 100644
 --- a/pkgs/os-specific/linux/blktrace/default.nix
 +++ b/pkgs/os-specific/linux/blktrace/default.nix
-@@ -13,9 +13,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libaio ];
- 
--  preConfigure = ''
--    sed s,/usr/local,$out, -i Makefile
--  '';
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "CC:=$(CC)"
-+  ];
+@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
      description = "Block layer IO tracing mechanism";
+-    maintainers = with maintainers; [ ];
+-    license = licenses.gpl2;
++    maintainers = with maintainers; [ nickcao ];
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
+ }
