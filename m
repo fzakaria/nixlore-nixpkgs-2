@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-option: update to nix 2.15
-Date: Wed, 21 Jun 2023 10:32:45 +0000
-Message-ID: <237442.rc1236772437@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jun 2023 11:06:35 +0000
+Message-ID: <237442.rc1236807527@nixpkgs.nixlore.dev>
 In-Reply-To: <237442.rc1235304192@nixpkgs.nixlore.dev>
 References: <237442@nixpkgs.nixlore.dev> <237442.rc1235304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237442#discussion_r1236772437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237442#discussion_r1236807527
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    const std::string & name = symbolTable[symbol];
 > +    return (!name.empty() && name[0] == '_') || name == "haskellPackages";
 
-I am not fully sure what I should write into that tbh. Maybe something like this?
-
-```suggestion
-    # TODO: figure out why haskellPackages is not recursed here
-    return (!name.empty() && name[0] == '_') || name == "haskellPackages";
-```
+It was added with the rewrite in 59c5bfc86b75247cb48539eeaaea2a3c5f320b1d without explenation.
