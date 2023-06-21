@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cross-compiling knot-resolver fails on LMDB check
-Date: Wed, 21 Jun 2023 16:33:16 +0000
-Message-ID: <239014.c1601165422@nixpkgs.nixlore.dev>
-In-Reply-To: <239014@nixpkgs.nixlore.dev>
-References: <239014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: fix build on x86_64-darwin
+Date: Wed, 21 Jun 2023 16:35:55 +0000
+Message-ID: <238914.merged.1687365355@nixpkgs.nixlore.dev>
+In-Reply-To: <238914@nixpkgs.nixlore.dev>
+References: <238914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239014#issuecomment-1601165422
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, well runtime tests like
-```
-Checking that 'http' module loads, i.e. lua search paths work:
-```
-aren't really what "we" normally want to do when cross-compiling.
+Merged into master as 00b9bdc61f963626394f652c3f67b414922bb5ee.
