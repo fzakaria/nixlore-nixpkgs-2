@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: Fix and adjust config options
-Date: Wed, 21 Jun 2023 09:45:25 +0000
-Message-ID: <238832.merged.1687340725@nixpkgs.nixlore.dev>
-In-Reply-To: <238832@nixpkgs.nixlore.dev>
-References: <238832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/grafana: Fix and adjust config options
+Date: Wed, 21 Jun 2023 09:46:05 +0000
+Message-ID: <238930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238832
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238930
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec2b581c3400b7dcbad99f86edd5b8a4d10cefd0.
+Bot-based backport to `release-23.05`, triggered by a label in #238832.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238930
+base-commit: 2edaf454b125737726506dcd7290caa724167239
