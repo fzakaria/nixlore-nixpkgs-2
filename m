@@ -1,57 +1,78 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Martin Wimpress" <code@flexion.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-text-pthread: init at 2.0.2
-Date: Wed, 21 Jun 2023 11:38:24 +0000
-Message-ID: <238955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-text-pthread: init at 2.0.2
+Date: Wed, 21 Jun 2023 11:38:25 +0000
+Message-ID: <238955.patch.4a69f787e59f@nixpkgs.nixlore.dev>
+In-Reply-To: <238955@nixpkgs.nixlore.dev>
+References: <238955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238955/commits/4a69f787e59f716c2b08218b50371278f3050c83
 X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Rich text source plugin for OBS Studio: https://github.com/norihiro/obs-text-pthread
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- obs-studio-plugins.obs-text-pthread
-```
- result
-├──  lib
-│  └──  obs-plugins
-│     └──  obs-text-pthread.so
-└──  share
-   └──  obs
-      └──  obs-plugins
-         └──  obs-text-pthread
-            └──  textalpha.effect
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238955
-base-commit: 43be38bd783d957475c714a07c63a32fbe25a5fc
+ .../video/obs-studio/plugins/default.nix      |  2 +
+ .../obs-studio/plugins/obs-text-pthread.nix   | 39 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
+index 394203bf391f..8438825d80c3 100644
+--- a/pkgs/applications/video/obs-studio/plugins/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/default.nix
+@@ -46,6 +46,8 @@
+ 
+   obs-teleport = callPackage ./obs-teleport { };
+ 
++  obs-text-pthread = callPackage ./obs-text-pthread.nix { };
++
+   obs-transition-table = qt6Packages.callPackage ./obs-transition-table.nix { };
+ 
+   obs-vaapi = callPackage ./obs-vaapi { };
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
+new file mode 100644
+index 000000000000..94efde5003cf
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, cairo
++, obs-studio
++, pango
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "obs-text-pthread";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "norihiro";
++    repo = "obs-text-pthread";
++    rev = version;
++    sha256 = "sha256-HN8tSagxmk6FusDrp7d0fi15ardFgUCZBiYkeBqUI34=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ cairo obs-studio pango ];
++
++  postInstall = ''
++    mkdir $out/lib $out/share
++    mv $out/obs-plugins/64bit $out/lib/obs-plugins
++    rm -rf $out/obs-plugins
++    mv $out/data $out/share/obs
++  '';
++
++  meta = with lib; {
++    description = "Rich text source plugin for OBS Studio";
++    homepage = "https://github.com/norihiro/obs-text-pthread";
++    maintainers = with maintainers; [ flexiondotorg ];
++    license = licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" "i686-linux" ];
++  };
++}
