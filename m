@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: elinks 0.16.1.1 --enable-gemini configure flag
-Date: Wed, 21 Jun 2023 09:01:09 +0000
-Message-ID: <237525.c1600463557@nixpkgs.nixlore.dev>
-In-Reply-To: <237525@nixpkgs.nixlore.dev>
-References: <237525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add alderlake support
+Date: Wed, 21 Jun 2023 10:10:35 +0000
+Message-ID: <237167.c1600564863@nixpkgs.nixlore.dev>
+In-Reply-To: <237167@nixpkgs.nixlore.dev>
+References: <237167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237525#issuecomment-1600463557
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237167#issuecomment-1600564863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your noticing! I just opened pull request #238922 accordingly. :-) Sorry that this took so long!
+Most of those machines where added without real hardware and based on the linked resources like https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
