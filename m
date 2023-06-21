@@ -1,38 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-sdk: 5.27.6 -> 5.27.6.1, drop workaround
-Date: Wed, 21 Jun 2023 09:34:49 +0000
-Message-ID: <238927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-sdk: 5.27.6 -> 5.27.6.1, drop workaround
+Date: Wed, 21 Jun 2023 09:34:50 +0000
+Message-ID: <238927.patch.8be18e91e1cd@nixpkgs.nixlore.dev>
+In-Reply-To: <238927@nixpkgs.nixlore.dev>
+References: <238927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238927/commits/8be18e91e1cd140b29faf423d40b3505dcb7cd88
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238927
-base-commit: c7ec5adc00107ca448ac63c83930e6f2d8940461
+ pkgs/desktops/plasma-5/plasma-sdk.nix | 5 -----
+ pkgs/desktops/plasma-5/srcs.nix       | 8 ++++----
+ 2 files changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/plasma-sdk.nix b/pkgs/desktops/plasma-5/plasma-sdk.nix
+index 04f73c13ead7..88a1968d9d63 100644
+--- a/pkgs/desktops/plasma-5/plasma-sdk.nix
++++ b/pkgs/desktops/plasma-5/plasma-sdk.nix
+@@ -21,11 +21,6 @@
+ mkDerivation {
+   pname = "plasma-sdk";
+ 
+-  # work around build failure due to duplicate docs
+-  # see: https://invent.kde.org/plasma/plasma-sdk/-/issues/5
+-  # FIXME: remove when fixed
+-  postPatch = "rm -rf po/nl/docs/plasma-sdk";
+-
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     karchive
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+index b045efce9443..562a1282ac6b 100644
+--- a/pkgs/desktops/plasma-5/srcs.nix
++++ b/pkgs/desktops/plasma-5/srcs.nix
+@@ -364,11 +364,11 @@
+     };
+   };
+   plasma-sdk = {
+-    version = "5.27.6";
++    version = "5.27.6.1";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.27.6/plasma-sdk-5.27.6.tar.xz";
+-      sha256 = "1gvniypjbd6a866vhs7npdf19004kmrb0b5g5mpkvpa7rzzfqlp3";
+-      name = "plasma-sdk-5.27.6.tar.xz";
++      url = "${mirror}/stable/plasma/5.27.6/plasma-sdk-5.27.6.1.tar.xz";
++      sha256 = "1byfknk60j4hajy1ibh25dv96irkpl4b5hyrrdg39m6fdx30wjrf";
++      name = "plasma-sdk-5.27.6.1.tar.xz";
+     };
+   };
+   plasma-systemmonitor = {
