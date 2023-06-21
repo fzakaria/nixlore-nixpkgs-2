@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 0.6.4 -> 0.6.5
-Date: Tue, 20 Jun 2023 03:56:51 +0000
-Message-ID: <231617.closed.1687233411@nixpkgs.nixlore.dev>
-In-Reply-To: <231617@nixpkgs.nixlore.dev>
-References: <231617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 0.49.0 -> 0.49.1
+Date: Wed, 21 Jun 2023 20:48:43 +0000
+Message-ID: <231616.c1601652477@nixpkgs.nixlore.dev>
+In-Reply-To: <231616@nixpkgs.nixlore.dev>
+References: <231616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231617
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231616#issuecomment-1601652477
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 231616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ktlint
