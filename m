@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cch000" <cch000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 99.0.4788.65 -> 99.0.4788.77
-Date: Wed, 21 Jun 2023 22:37:04 +0000
-Message-ID: <239058.patch.a1dfb123a1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <239058@nixpkgs.nixlore.dev>
-References: <239058@nixpkgs.nixlore.dev>
+Subject: supergfxctl -S fails with: GFX fail: get_runtime_status: Could not find dGPU
+Date: Wed, 21 Jun 2023 22:47:05 +0000
+Message-ID: <239059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239058/commits/a1dfb123a1d4983497f795754702a4cc394dc868
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239059
+X-GitHub-Login: cch000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+supergfxctl -S fails with: GFX fail: get_runtime_status: Could not find dGPU
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 0744eaf46fcf..9dd813b28372 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "99.0.4788.65";
-+  version = "99.0.4788.77";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-B57yTunq6wQTjYMYvocy1A3//I22w0TTUcK1bohpp2U=";
-+    hash = "sha256-VdhUyXKqQaIpvwE4izQXIVdyDHfW7FQLfiiUBop70rI=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+### Steps To Reproduce
+1. enable supergfxd
+2. run supergfxctl -S
+
+### Expected behavior
+Returns dgpu state
+
+### Fixed adding the following line: 
+```nix
+  systemd.services.supergfxd.path = [ pkgs.pciutils ];
+```
+
+### Notify maintainers
+@K900 @nazarewk @aacebedo 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.8, NixOS, 23.11 (Tapir), 23.11.20230617.04af42f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239059
