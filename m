@@ -1,47 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.wxPython_4_2: 4.2.0 -> 4.2.1
-Date: Wed, 21 Jun 2023 10:34:18 +0000
-Message-ID: <238936.patch.adf84c345f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <238936@nixpkgs.nixlore.dev>
-References: <238936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.17.1 -> 6.21.0, signal-desktop-beta: 6.18.0-beta.2 -> 6.22.0-beta.3
+Date: Wed, 21 Jun 2023 10:36:56 +0000
+Message-ID: <238639.c1600598832@nixpkgs.nixlore.dev>
+In-Reply-To: <238639@nixpkgs.nixlore.dev>
+References: <238639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238936/commits/adf84c345f4b7afe9001265db94d0b0ba7ba924e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238639#issuecomment-1600598832
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wxWidgets/Phoenix/blob/wxPython-4.2.1/CHANGES.rst
----
- pkgs/development/python-modules/wxPython/4.2.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@teutat3s which version did you try it? I've tried to reproduce the 404 you mentioned and the URLs still work for me:
 
-diff --git a/pkgs/development/python-modules/wxPython/4.2.nix b/pkgs/development/python-modules/wxPython/4.2.nix
-index 3d4ddb1e7061..0ed40b8a9173 100644
---- a/pkgs/development/python-modules/wxPython/4.2.nix
-+++ b/pkgs/development/python-modules/wxPython/4.2.nix
-@@ -41,13 +41,13 @@
- 
- buildPythonPackage rec {
-   pname = "wxPython";
--  version = "4.2.0";
-+  version = "4.2.1";
-   format = "other";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ZjzrxFCdfl0RNRiGX+J093+VQ0xdV7w4btWNZc7thsc=";
-+    hash = "sha256-5I3iEaZga/By7D+neHcda3RsALf0uXDrWHKN31bRPVw=";
-   };
- 
-   patches = [
-@@ -127,6 +127,7 @@ buildPythonPackage rec {
- 
- 
-   meta = with lib; {
-+    changelog = "https://github.com/wxWidgets/Phoenix/blob/wxPython-${version}/CHANGES.rst";
-     description = "Cross platform GUI toolkit for Python, Phoenix version";
-     homepage = "http://wxpython.org/";
-     license = licenses.wxWindows;
+```shell
+➜  nixpkgs git:(signal-fix-download-url) nix build .\#signal-desktop.src --rebuild -Lv; nix build .\#signal-desktop-beta.src --rebuild -Lv 
+checking outputs of '/nix/store/9gvwzdp37x8y9flnh9lrfyvkyq937ncq-signal-desktop_6.21.0_amd64.deb.drv'...
+signal-desktop_6.21.0_amd64.deb> trying https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_6.21.0_amd64.deb
+signal-desktop_6.21.0_amd64.deb>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+signal-desktop_6.21.0_amd64.deb>                                  Dload  Upload   Total   Spent    Left  Speed
+signal-desktop_6.21.0_amd64.deb> 100  107M  100  107M    0     0  11.4M      0  0:00:09  0:00:09 --:--:-- 11.6M
+checking outputs of '/nix/store/rfa267z5llab3yji00ff0xh2gpc85d75-signal-desktop-beta_6.22.0-beta.3_amd64.deb.drv'...
+signal-desktop-beta_6.22.0-beta.3_amd64.deb> trying https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_6.22.0-beta.3_amd64.deb
+signal-desktop-beta_6.22.0-beta.3_amd64.deb>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+signal-desktop-beta_6.22.0-beta.3_amd64.deb>                                  Dload  Upload   Total   Spent    Left  Speed
+signal-desktop-beta_6.22.0-beta.3_amd64.deb> 100  107M  100  107M    0     0   9.7M      0  0:00:11  0:00:11 --:--:-- 11.0M
+```
