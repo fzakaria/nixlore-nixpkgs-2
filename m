@@ -1,60 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] telegraf: 1.28.5 -> 1.29.0
-Date: Wed, 21 Jun 2023 02:42:36 +0000
-Message-ID: <238866.patch.da353681bd18@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #272842 from ners/rider
+Date: Wed, 21 Jun 2023 02:42:37 +0000
+Message-ID: <238866.patch.55f58f76ecfa@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/da353681bd185c6293db383a833d402b496537e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/55f58f76ecfa7fc833bf70d2f239ac11ed8d75eb
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/influxdata/telegraf/compare/v1.28.5...v1.29.0
-
-Changelog: https://github.com/influxdata/telegraf/blob/v1.29.0/CHANGELOG.md
----
- nixos/tests/telegraf.nix                     | 1 -
- pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
- 2 files changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
-index af9c5c387a5d..c3cdb1645213 100644
---- a/nixos/tests/telegraf.nix
-+++ b/nixos/tests/telegraf.nix
-@@ -12,7 +12,6 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     services.telegraf.extraConfig = {
-       agent.interval = "1s";
-       agent.flush_interval = "1s";
--      inputs.procstat = {};
-       inputs.exec = {
-         commands = [
-           "${pkgs.runtimeShell} -c 'echo $SECRET,tag=a i=42i'"
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index 8dcee384d6da..0cd20589caa2 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.28.5";
-+  version = "1.29.0";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -16,10 +16,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-dmePzJ10VgzN6CxFAz7QloIsPULuTZH+Pjkd/kIQUmU=";
-+    hash = "sha256-I6fc2cjM9dFOKvUBcMA5Suvwe3oQw2kKswfkoSJZf5I=";
-   };
- 
--  vendorHash = "sha256-3buC6N/tHTf6FMEXU3+XlJVGntLe86Hx3eNpn7w0yMs=";
-+  vendorHash = "sha256-frLMaB+n2YYsdmh3C7xPmZXwm984mYBws9jUPNhfIaU=";
-   proxyVendor = true;
- 
-   ldflags = [
+[nixlore: commit 55f58f76ecfa7fc833bf70d2f239ac11ed8d75eb is a merge and has no patch of its own.]
