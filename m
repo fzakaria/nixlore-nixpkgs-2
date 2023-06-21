@@ -1,24 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.sway: don't use ORC
-Date: Wed, 21 Jun 2023 19:09:34 +0000
-Message-ID: <238997.rc1237522997@nixpkgs.nixlore.dev>
-In-Reply-To: <238997.patch.5bd226bfd912@nixpkgs.nixlore.dev>
-References: <238997@nixpkgs.nixlore.dev> <238997.patch.5bd226bfd912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] opentelemetry-collector: add NixOS module
+Date: Wed, 21 Jun 2023 19:10:28 +0000
+Message-ID: <239037.merged.1687374628@nixpkgs.nixlore.dev>
+In-Reply-To: <239037@nixpkgs.nixlore.dev>
+References: <239037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238997#discussion_r1237522997
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239037
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
-> @@ -117,16 +158,24 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
->  
->      # Test gpg-agent starting pinentry-gnome3 via D-Bus (tests if
->      # $WAYLAND_DISPLAY is correctly imported into the D-Bus user env):
-> -    swaymsg("exec gpg --no-tty --yes --quick-generate-key test")
-> +    swaymsg("exec mkdir -p ~/.gnupg")
-> +    swaymsg("exec cp /etc/gpg-agent.conf ~/.gnupg")
-
-That's a bit unfortunate but the package seems to use `sysconfdir=${gnupg}/etc/gnupg` so it's fine for now.
+Merged into release-23.05 as fe94455f35537febc768e5908e066bb392fa171b.
