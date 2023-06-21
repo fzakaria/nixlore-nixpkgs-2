@@ -1,42 +1,55 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-relevant-history: init package at 2022-09-15
-Date: Wed, 21 Jun 2023 11:26:31 +0000
-Message-ID: <238952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-relevant-history: init package at 2022-09-15
+Date: Wed, 21 Jun 2023 11:26:32 +0000
+Message-ID: <238952.patch.579ed210a193@nixpkgs.nixlore.dev>
+In-Reply-To: <238952@nixpkgs.nixlore.dev>
+References: <238952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952/commits/579ed210a1931fb85e6833cbfa7b64fda980bb87
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [git-relevant-history](https://github.com/rainlabs-eu/git-relevant-history/) package.
-
-This can separate git file histories, while tracking renames.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238952
-base-commit: 4b9dcab76aa3710ad184f85b75f6ce9df91924a9
+ .../git-relevant-history/default.nix             | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-relevant-history/default.nix
+
+diff --git a/pkgs/applications/version-management/git-relevant-history/default.nix b/pkgs/applications/version-management/git-relevant-history/default.nix
+new file mode 100644
+index 000000000000..ba56d1ff3820
+--- /dev/null
++++ b/pkgs/applications/version-management/git-relevant-history/default.nix
+@@ -0,0 +1,16 @@
++{ fetchFromGitHub, python3, git, git-filter-repo }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "git-relevant-history";
++  version = "2022-09-15";
++  src = fetchFromGitHub {
++    owner = "rainlabs-eu";
++    repo = pname;
++    rev = "84552324d7cb4790db86282fc61bf98a05b7a4fd";
++    hash = "sha256-46a6TR1Hi3Lg2DTmOp1aV5Uhd4IukTojZkA3TVbTnRY=";
++  };
++  propagatedBuildInputs = [
++    git git-filter-repo
++    python3.pkgs.docopt
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec146342702a..063b4ee2567f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2097,6 +2097,8 @@ with pkgs;
+     util-linux = if stdenv.isLinux then util-linuxMinimal else util-linux;
+   };
+ 
++  git-relevant-history = callPackage ../applications/version-management/git-relevant-history { };
++
+   git-remote-codecommit = python3Packages.callPackage ../applications/version-management/git-remote-codecommit { };
+ 
+   gitRepo = git-repo;
