@@ -1,29 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiconvReal: implement ABI compatibility on Darwin
+Subject: [PATCH 0/1] starship: Remove INSIDE_EMACS checks
 Date: Wed, 21 Jun 2023 19:38:25 +0000
-Message-ID: <238993.rc1237596826@nixpkgs.nixlore.dev>
-In-Reply-To: <238993.rc1237339764@nixpkgs.nixlore.dev>
-References: <238993@nixpkgs.nixlore.dev> <238993.rc1237339764@nixpkgs.nixlore.dev>
+Message-ID: <239039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238993#discussion_r1237596826
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239039
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
-> @@ -28,8 +28,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +      for iconv_h_in in iconv.h.in iconv.h.build.in; do
-> +        substituteInPlace "include/$iconv_h_in" \
-> +          --replace "#define iconv libiconv" "" \
-> +          --replace "#define iconv_close libiconv_close" "" \
-> +          --replace "#define iconv_open libiconv_open" "" \
-> +          --replace "#define iconv_open_into libiconv_open_into" "" \
-> +          --replace "#define iconvctl libiconvctl" "" \
-> +          --replace "#define iconvlist libiconvlist" ""
+Many of the terminals supported inside emacs work perfectly fine with STARSHIP. The TERM=dumb case already handles the tramp and eterm cases, so as far as I can tell, this is basically just a check for the benefit of OLD versions of term-mode (see
+https://www.emacswiki.org/emacs/AnsiTerm#:~:text=Historically%2C%20'M%2Dx%20ansi%2Dterm,the%20older%20'C%2Dc'%20binding., which indicates that it also now handles colors)
 
-Both glibc and Musl use the `iconv` prefix. The reason for the `libiconv` prefix in GNU libiconv is to allow it to be used on systems that provide their own implementations in libc. However, on Darwin, the system implementation is GNU libiconv, and it’s being (or will be) replaced with this version.
+###### Description of changes
 
-As far as I can tell, (almost?) all Linux packages in nixpkgs use `iconv` from libc (glibc or Musl). It’s possible a Darwin app might link both the system and the separate libiconv, but I’d like to see an actual example before attempting to support that use case. I’d had to add to Darwin’s maintenance load to support something no one actually does.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239039
+base-commit: 83491c8a393bda10cbfc03299eb79d23b350e50f
