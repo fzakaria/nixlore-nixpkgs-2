@@ -1,15 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pritunl-client-electron
-Date: Wed, 21 Jun 2023 02:14:38 +0000
-Message-ID: <233793.c1599967750@nixpkgs.nixlore.dev>
-In-Reply-To: <233793@nixpkgs.nixlore.dev>
-References: <233793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.directBoot`
+Date: Wed, 21 Jun 2023 12:34:55 +0000
+Message-ID: <234034.c1600753762@nixpkgs.nixlore.dev>
+In-Reply-To: <234034@nixpkgs.nixlore.dev>
+References: <234034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233793#issuecomment-1599967750
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234034#issuecomment-1600753762
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pending review in #238857
+Is there a chance we can backport this to 23.05? It doesn't really change anything in a backwards-incompatible manner.
