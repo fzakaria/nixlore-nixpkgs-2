@@ -1,63 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiconvReal: implement ABI compatibility on Darwin
-Date: Wed, 21 Jun 2023 14:32:02 +0000
-Message-ID: <238993.c1600951251@nixpkgs.nixlore.dev>
-In-Reply-To: <238993@nixpkgs.nixlore.dev>
-References: <238993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] stdenv: let overrideAttrs accept attrset OR function
+Date: Wed, 21 Jun 2023 14:33:40 +0000
+Message-ID: <239005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238993#issuecomment-1600951251
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239005
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libiconvReal after this commit:
+Rebased/Adapted https://github.com/NixOS/nixpkgs/pull/146347
 
-```console
-$ nix build .#libiconvReal
-$ otool -L ./result/lib/libiconv.2.dylib
-./result/lib/libiconv.2.dylib:
-	/nix/store/i7xdmh2v362nn88jnqgzpnvpx8qfjs8b-libiconv-1.16/lib/libiconv.2.dylib (compatibility version 9.0.0, current version 9.1.0)
-	/nix/store/i7xdmh2v362nn88jnqgzpnvpx8qfjs8b-libiconv-1.16/lib/libcharset.1.dylib (compatibility version 2.0.0, current version 2.0.0, reexport)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1292.60.1)
-$ nm ./result/lib/libiconv.2.dylib | rg iconv
-00000000000e4088 D __libiconv_version
-000000000000437c T _iconv
-0000000000004ae4 T _iconv_canonicalize
-00000000000043a0 T _iconv_close
-0000000000003374 T _iconv_open
-00000000000043b8 T _iconv_open_into
-0000000000004750 T _iconvctl
-00000000000048a0 T _iconvlist
-0000000000017b5c t _libiconv_relocate
-0000000000017c40 t _libiconv_relocate2
-0000000000017a94 T _libiconv_set_relocation_prefix
-```
+Makes overrideAttrs usable in the same way that `override` can be used.
+It allows the first argument of `overrideAttrs` to be either a function
+or an attrset, instead of only a function:
 
-This is libiconv extracted from the dyld cache on a macOS 13.4 system.
+hello.overrideAttrs (old: { postBuild = "echo hello"; })
+hello.overrideAttrs { postBuild = "echo hello"; }
 
-```console
-$ otool -L libiconv.2.dylib
-libiconv.2.dylib:
-	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
-	/usr/lib/libcharset.1.dylib (compatibility version 2.0.0, current version 2.0.0, reexport)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1319.100.3)
-$ nm libiconv.2.dylib
-00000001d8ce15c0 D __libiconv_version
-000000018bdc80e0 T _iconv
-000000018bddba50 s _iconv_2VersionNumber
-000000018bddba20 s _iconv_2VersionString
-000000018bdc8558 T _iconv_canonicalize
-000000018bdc8104 T _iconv_close
-000000018bdc7064 T _iconv_open
-000000018bdc8120 T _iconvctl
-000000018bdc8284 T _iconvlist
-000000018bddb89c T _libiconv_set_relocation_prefix
-```
+Previously only the first example was possible.
 
-I believe the `_iconv_2VersionNumber` and `_iconv_2VersionString` symbols are private, so they should not affect compatibility. The additional symbols from libiconv 1.16 also should not be an issue since it is very unlikely Apple will be updating their libiconv past 1.11.
+###### Things done
 
-The version differences appear to be an artifact of how libtool implements versioning on Darwin. Apple’s libiconv s 6:0:4 while 1.16 is 8:1:6, which should be compatible according to the [libtool documentation][versioning].
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[versioning]: https://www.gnu.org/software/libtool/manual/libtool.html#Libtool-versioning
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239005
+base-commit: 67b08d46a1cf2fe7caa4439226f96a0434855b1b
