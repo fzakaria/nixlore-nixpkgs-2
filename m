@@ -1,41 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] oh-my-zsh: 2023-06-20 -> 2023-06-26
-Date: Wed, 21 Jun 2023 01:43:02 +0000
-Message-ID: <238858.patch.96181a45debc@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] knot-dns: 3.2.7 -> 3.2.8
+Date: Wed, 21 Jun 2023 01:43:03 +0000
+Message-ID: <238858.patch.5ea80ebacc7f@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/96181a45debc76027da44dc79cb054cb6b834b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/5ea80ebacc7fb174794cb781db4759cb741944c5
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.2.8
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/dns/knot-dns/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 0d2db8f28795..7eb37db64d48 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index f5a3dec64e5e..ba394429926a 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
--  version = "2023-06-20";
-+  version = "2023-06-26";
-   pname = "oh-my-zsh";
--  rev = "8a6fc5c16d49368dc8f9ddd965a9e25ef652e129";
-+  rev = "d5f1f50ad2d62363785464d5b6eef1a009243d7a";
+   pname = "knot-dns";
+-  version = "3.2.7";
++  version = "3.2.8";
  
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "sha256-/t4BUntSWNES8c+ePFOPniqYp2edlgc4IWW4RKfDZsU=";
-+    sha256 = "sha256-QN4UTsug7pA0VjA18n/Yek77lwooVaYHZDSCr579iAk=";
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "d3b7872ac8aa80f7f54ddb1bb3b1e2f90ec55f7270a2c4a9338eab42b7d2767b";
++    sha256 = "ef419a428f327def77780bc90eda763b51e6121fe548543da84b9eb96a261a6e";
    };
  
-   strictDeps = true;
+   outputs = [ "bin" "out" "dev" ];
+@@ -29,12 +29,6 @@ stdenv.mkDerivation rec {
+     ./runtime-deps.patch
+   ];
+ 
+-  # Upstream mistake in 3.2.7: too strict constraint.
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-      --replace 'libngtcp2 = 0.13.0' 'libngtcp2 = 0.13.1'
+-  '';
+-
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [
+     gnutls liburcu libidn2 libunistring
