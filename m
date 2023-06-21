@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] bomber-go: 0.4.5 -> 0.4.7
-Date: Wed, 21 Jun 2023 02:42:43 +0000
-Message-ID: <238866.patch.16d97f57df84@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] bosh-cli: 7.5.0 -> 7.5.1
+Date: Wed, 21 Jun 2023 02:42:44 +0000
+Message-ID: <238866.patch.125c39688b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/16d97f57df84b2a6432a90256375175a1c5f8621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/125c39688b2b25838d732593367c0c0f344d6a9e
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bomber-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/bosh-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/bomber-go/default.nix b/pkgs/development/tools/bomber-go/default.nix
-index 00424389584b..7857dff0302a 100644
---- a/pkgs/development/tools/bomber-go/default.nix
-+++ b/pkgs/development/tools/bomber-go/default.nix
-@@ -5,16 +5,16 @@
- 
+diff --git a/pkgs/applications/networking/cluster/bosh-cli/default.nix b/pkgs/applications/networking/cluster/bosh-cli/default.nix
+index 41dd4cbb08b9..cc826faf11f1 100644
+--- a/pkgs/applications/networking/cluster/bosh-cli/default.nix
++++ b/pkgs/applications/networking/cluster/bosh-cli/default.nix
+@@ -8,13 +8,13 @@
  buildGoModule rec {
-   pname = "bomber-go";
--  version = "0.4.5";
-+  version = "0.4.7";
+   pname = "bosh-cli";
+ 
+-  version = "7.5.0";
++  version = "7.5.1";
  
    src = fetchFromGitHub {
-     owner = "devops-kung-fu";
-     repo = "bomber";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TsN/1ZtxVLJIWa7YkkCBzDF3xTeFKzSPLA7tIVe1oCI=";
-+    hash = "sha256-q3x3duXc2++BvVul2a5fBTcPHWrOHpPOGHBUXL08syg=";
+     owner = "cloudfoundry";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-LWfS722V0ubh4QaUNuGwrvFsVAzA9Hd5xLlDfTG0PBs=";
++    sha256 = "sha256-rgqs7L0V4OFOfHZw6poS/DxcCgxmcKZAc3TAal7B8FA=";
    };
+   vendorHash = null;
  
--  vendorHash = "sha256-P2g8KfQ+jNZla5GKONtB4MjDnTGBUtd9kmCi0j1xq7s=";
-+  vendorHash = "sha256-jVdrvc48/Vt240EYk5PtZCjNGipX7M1qF8OJdpu/qI4=";
- 
-   ldflags = [
-     "-w"
