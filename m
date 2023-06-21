@@ -1,48 +1,50 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Michael Livshin" <repo@cmm.kakpryg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] karmor: add version test
-Date: Wed, 21 Jun 2023 01:43:19 +0000
-Message-ID: <238858.patch.5ae63ba9eb76@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] libnatpmp: fix install
+Date: Wed, 21 Jun 2023 01:43:20 +0000
+Message-ID: <238858.patch.265682e42d06@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/5ae63ba9eb7612bc5848a3c07128c39b2805662b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/265682e42d065e9745ea8ad9354e5845afaaae49
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Import an upstream patch (which actually predates 2023-04-23!) to
+install natpmp_declspec.h, so that users of this library can be built.
 ---
- .../networking/cluster/karmor/default.nix         | 15 ++++++++++++++-
+ pkgs/development/libraries/libnatpmp/default.nix | 15 ++++++++++++++-
  1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
-index 3a673cb0a16a..c0c718197441 100644
---- a/pkgs/applications/networking/cluster/karmor/default.nix
-+++ b/pkgs/applications/networking/cluster/karmor/default.nix
-@@ -1,4 +1,10 @@
--{ buildGoModule, fetchFromGitHub, installShellFiles, lib }:
+diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
+index 8841de12f9a4..49e89b97344b 100644
+--- a/pkgs/development/libraries/libnatpmp/default.nix
++++ b/pkgs/development/libraries/libnatpmp/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchurl, fixDarwinDylibNames }:
 +{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, karmor
++, stdenv
++, fetchurl
++, fetchpatch
++, fixDarwinDylibNames
 +}:
  
- buildGoModule rec {
-   pname = "karmor";
-@@ -33,6 +39,13 @@ buildGoModule rec {
-       --zsh  <($out/bin/karmor completion zsh)
-   '';
+ stdenv.mkDerivation rec {
+   pname = "libnatpmp";
+@@ -9,6 +14,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-BoTtLIQGQ351GaG9IOqDeA24cbOjpddSMRuj6Inb/HA=";
+   };
  
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = karmor;
-+      command = "karmor version || true";
-+    };
-+  };
++  patches = [
++    # install natpmp_declspec.h too, else nothing that uses this library will build
++    (fetchpatch {
++      url = "https://github.com/miniupnp/libnatpmp/commit/5f4a7c65837a56e62c133db33c28cd1ea71db662.patch";
++      hash = "sha256-tvoGFmo5AzUgb40bIs/EzikE0ex1SFzE5peLXhktnbc=";
++    })
++  ];
 +
-   meta = with lib; {
-     description = "A client tool to help manage KubeArmor";
-     homepage = "https://kubearmor.io";
+   makeFlags = [
+     "INSTALLPREFIX=$(out)"
+     "CC:=$(CC)"
