@@ -1,38 +1,63 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "gruve-p" <jackielove4u@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-grs 4.3.1 -> 4.4.4
-Date: Wed, 21 Jun 2023 17:02:18 +0000
-Message-ID: <239025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum-grs 4.3.1 -> 4.4.4
+Date: Wed, 21 Jun 2023 17:02:19 +0000
+Message-ID: <239025.patch.c0ce5cfac059@nixpkgs.nixlore.dev>
+In-Reply-To: <239025@nixpkgs.nixlore.dev>
+References: <239025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239025/commits/c0ce5cfac0593987aaedc78fd88ef059be157881
 X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239025
-base-commit: 26937f95223cdd917418dfc4e9957a5f81f012f9
+ pkgs/applications/misc/electrum/grs.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/grs.nix b/pkgs/applications/misc/electrum/grs.nix
+index fd1e6706e440..a0c9e49fb60e 100644
+--- a/pkgs/applications/misc/electrum/grs.nix
++++ b/pkgs/applications/misc/electrum/grs.nix
+@@ -9,11 +9,11 @@
+ }:
+ 
+ let
+-  version = "4.3.1";
++  version = "4.4.4";
+ 
+   libsecp256k1_name =
+-    if stdenv.isLinux then "libsecp256k1.so.0"
+-    else if stdenv.isDarwin then "libsecp256k1.0.dylib"
++    if stdenv.isLinux then "libsecp256k1.so.{v}"
++    else if stdenv.isDarwin then "libsecp256k1.{v}.dylib"
+     else "libsecp256k1${stdenv.hostPlatform.extensions.sharedLibrary}";
+ 
+   libzbar_name =
+@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication {
+     owner = "Groestlcoin";
+     repo = "electrum-grs";
+     rev = "refs/tags/v${version}";
+-    sha256 = "1h9r32wdn0p7br36r719x96c8gay83dijw80y2ks951mam16mkkb";
++    sha256 = "0fl01qdvb1z6l6kwipj1lj0qmjk3mzw25wv7yh5j1hh1f5lng0s8";
+   };
+ 
+   nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
+@@ -55,6 +55,7 @@ python3.pkgs.buildPythonApplication {
+     tlslite-ng
+     # plugins
+     btchip-python
++    ledger-bitcoin
+     ckcc-protocol
+     keepkey
+     trezor
+@@ -66,7 +67,7 @@ python3.pkgs.buildPythonApplication {
+   postPatch = ''
+     # make compatible with protobuf4 by easing dependencies ...
+     substituteInPlace ./contrib/requirements/requirements.txt \
+-      --replace "protobuf>=3.12,<4" "protobuf>=3.12"
++      --replace "protobuf>=3.20,<4" "protobuf>=3.20"
+     # ... and regenerating the paymentrequest_pb2.py file
+     protoc --python_out=. electrum_grs/paymentrequest.proto
+ 
