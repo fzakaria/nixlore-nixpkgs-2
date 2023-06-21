@@ -1,56 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildMozilaMach: use latest icu from 115.0
-Date: Wed, 21 Jun 2023 00:50:38 +0000
-Message-ID: <238853.patch.760a5fd603c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefox-beta-unwrapped: 114.0b7 -> 115.0b7
+Date: Wed, 21 Jun 2023 00:50:39 +0000
+Message-ID: <238853.patch.0f5c248820bd@nixpkgs.nixlore.dev>
 In-Reply-To: <238853@nixpkgs.nixlore.dev>
 References: <238853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238853/commits/760a5fd603c9bed28675c3886dbea121384f13c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238853/commits/0f5c248820bd3f7bdf4f0ca298ab4dbbe1041950
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The beta and devedition browsers already require icu73, so we need to
-relax this pin again.
-
-firefox-beta-unwrapped> 0:24.92 ERROR: Requested 'icu-i18n >= 73.1' but version of icu-i18n is 72.1
-
-(cherry picked from commit e13e01a80af97cf4ee05b31e1e716a2ee3db427d)
+(cherry picked from commit 9356d0b4b7b8926d97f11550df6682970ff8f213)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 3c62c81b74ee..b2a954e9b1c8 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -54,6 +54,7 @@
- , glib
- , gnum4
- , gtk3
-+, icu
- , icu72
- , libGL
- , libGLU
-@@ -427,9 +428,6 @@ buildStdenv.mkDerivation ({
-     freetype
-     glib
-     gtk3
--    # icu73 changed how it follows symlinks which breaks in the firefox sandbox
--    # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
--    icu72
-     libffi
-     libGL
-     libGLU
-@@ -457,6 +455,9 @@ buildStdenv.mkDerivation ({
-     zip
-     zlib
-   ]
-+  # icu73 changed how it follows symlinks which breaks in the firefox sandbox
-+  # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
-+  ++ [ (if (lib.versionAtLeast version "115") then icu else icu72) ]
-   ++ [ (if (lib.versionAtLeast version "103") then nss_latest else nss_esr) ]
-   ++ lib.optional  alsaSupport alsa-lib
-   ++ lib.optional  jackSupport libjack2
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index f781997587a4..e35b5a22fd65 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -29,11 +29,11 @@
+ 
+   firefox-beta = buildMozillaMach rec {
+     pname = "firefox-beta";
+-    version = "114.0b7";
++    version = "115.0b7";
+     applicationName = "Mozilla Firefox Beta";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "6cfcaa08d74d6e123047cd33c1bc2e012e948890ea8bab5feb43459048a41c10f6bc549241386a3c81d438b59e966e7949161fe3f18b359ec8659bdf2ba0f187";
++      sha512 = "4ae6b74e7a47c06c3630c911d5bbcd6c390f1462f4335c8fd084cf455675c88872864390e22847da16564484b70fbac09625015fc6a4cf10a01ed8052016991e";
+     };
+ 
+     meta = {
