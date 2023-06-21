@@ -1,42 +1,105 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu: fix build on darwin
-Date: Wed, 21 Jun 2023 11:52:49 +0000
-Message-ID: <238959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: fix build on darwin
+Date: Wed, 21 Jun 2023 11:52:50 +0000
+Message-ID: <238959.patch.bd8f5e7cbafe@nixpkgs.nixlore.dev>
+In-Reply-To: <238959@nixpkgs.nixlore.dev>
+References: <238959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238959/commits/bd8f5e7cbafe4b7ce70814e29236ebf59548ee86
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-What to do when `hidapi` propagates a bunch of macOS 10.12 frameworks, causing SDK mixing failures?
-
-Well, put all macOS 11 frameworks first to override them.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238959
-base-commit: be0d864e8f73ce60f75e8c5908757f032d71aeac
+ .../emulators/dolphin-emu/default.nix         | 24 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
+index c341d2a58725..ba7fc2cfb8f7 100644
+--- a/pkgs/applications/emulators/dolphin-emu/default.nix
++++ b/pkgs/applications/emulators/dolphin-emu/default.nix
+@@ -66,12 +66,21 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
++    stdenv.cc
+     cmake
+     pkg-config
+     wrapQtAppsHook
+   ];
+ 
+-  buildInputs = [
++  buildInputs = lib.optionals stdenv.isDarwin [
++    CoreBluetooth
++    ForceFeedback
++    IOBluetooth
++    IOKit
++    moltenvk
++    OpenGL
++    VideoToolbox
++  ] ++ [
+     bzip2
+     cubeb
+     curl
+@@ -79,7 +88,6 @@ stdenv.mkDerivation rec {
+     ffmpeg
+     fmt_8
+     hidapi
+-    libGL
+     libiconv
+     libpulseaudio
+     libspng
+@@ -99,20 +107,13 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     bluez
+     libevdev
++    libGL
+     libXext
+     libXrandr
+     # FIXME: Remove comment on next mgba version
+     #mgba # Derivation doesn't support Darwin
+     udev
+     vulkan-loader
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    CoreBluetooth
+-    ForceFeedback
+-    IOBluetooth
+-    IOKit
+-    moltenvk
+-    OpenGL
+-    VideoToolbox
+   ];
+ 
+   cmakeFlags = [
+@@ -124,6 +125,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     "-DOSX_USE_DEFAULT_SEARCH_PATH=True"
+     "-DUSE_BUNDLED_MOLTENVK=OFF"
++    "-DMACOS_CODE_SIGNING=OFF"
+     # Bundles the application folder into a standalone executable, so we cannot devendor libraries
+     "-DSKIP_POSTPROCESS_BUNDLE=ON"
+     # Needs xcode so compilation fails with it enabled. We would want the version to be fixed anyways.
+@@ -184,7 +186,5 @@ stdenv.mkDerivation rec {
+       xfix
+       ivar
+     ];
+-    # Requires both LLVM and SDK bump
+-    broken = stdenv.isDarwin && stdenv.isx86_64;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 790acf39453c..65079bdb105c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2540,7 +2540,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) CoreBluetooth ForceFeedback IOBluetooth IOKit OpenGL VideoToolbox;
+     inherit (darwin) moltenvk;
+     stdenv =
+-      if stdenv.isDarwin && stdenv.isAarch64 then llvmPackages_14.stdenv
++      if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv
+       else stdenv;
+   };
+ 
