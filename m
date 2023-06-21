@@ -1,51 +1,41 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] postgresqlPackages.pgroonga: 3.0.7 -> 3.0.8, use msgpack-c
-Date: Wed, 21 Jun 2023 01:43:56 +0000
-Message-ID: <238858.patch.b99819a07c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] qjackctl: 0.9.10 -> 0.9.11
+Date: Wed, 21 Jun 2023 01:43:57 +0000
+Message-ID: <238858.patch.f17643e49ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/b99819a07c11570581778d23544003683fb33fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/f17643e49ca247b6e196ce800d3a70f137f0ed11
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgroonga/pgroonga/compare/3.0.7...3.0.8
-Changelog: https://github.com/pgroonga/pgroonga/releases/tag/3.0.8
+Diff: https://github.com/rncbc/qjackctl/compare/qjackctl_0_9_10...qjackctl_0_9_11
 ---
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/qjackctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index 835701456dce..b847de1f3ae6 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -1,18 +1,21 @@
--{ lib, stdenv, fetchurl, pkg-config, postgresql, msgpack, groonga }:
-+{ lib, stdenv, fetchurl, pkg-config, postgresql, msgpack-c, groonga }:
+diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
+index 140fb9fef0c5..bc384f68a676 100644
+--- a/pkgs/applications/audio/qjackctl/default.nix
++++ b/pkgs/applications/audio/qjackctl/default.nix
+@@ -5,7 +5,7 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "pgroonga";
--  version = "3.0.7";
-+  version = "3.0.8";
+ mkDerivation rec {
+-  version = "0.9.10";
++  version = "0.9.11";
+   pname = "qjackctl";
  
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-iF/zh4zDDpAw5fxW1WG8i2bfPt4VYsnYArwOoE/lwgM=";
-+    hash = "sha256-2/dInLG8isiSJHJgNyxgbUwMd/mtcUJxcTvSnVpBZ9M=";
+   # some dependencies such as killall have to be installed additionally
+@@ -14,7 +14,7 @@ mkDerivation rec {
+     owner = "rncbc";
+     repo = "qjackctl";
+     rev = "${pname}_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "sha256-XF5v+VgSCqqV2ft9qw1NTNzeYOv1OuhljJGdgikPLEo=";
++    sha256 = "sha256-dZW9bZ17O/1DxBr5faYSE+YkSuz7NIJSc1vqxzOOxyg=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ postgresql msgpack groonga ];
-+  buildInputs = [ postgresql msgpack-c groonga ];
- 
--  makeFlags = [ "HAVE_MSGPACK=1" ];
-+  makeFlags = [
-+    "HAVE_MSGPACK=1"
-+    "MSGPACK_PACKAGE_NAME=msgpack-c"
-+  ];
- 
-   installPhase = ''
-     install -D pgroonga.so -t $out/lib/
+   buildInputs = [
