@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: Remove doronbehar from maintainers
-Date: Wed, 21 Jun 2023 06:34:39 +0000
-Message-ID: <238879.merged.1687329279@nixpkgs.nixlore.dev>
-In-Reply-To: <238879@nixpkgs.nixlore.dev>
-References: <238879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] prometheus-pve-exporter: 2.2.2 -> 2.3.0
+Date: Wed, 21 Jun 2023 06:37:29 +0000
+Message-ID: <238867.merged.1687329449@nixpkgs.nixlore.dev>
+In-Reply-To: <238867@nixpkgs.nixlore.dev>
+References: <238867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238879
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238867
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 30889c9bf93f33a5dcb03454b6969f35c48ba9f6.
+Merged into release-23.05 as f9f3856e5fb6237cffeb8ae398206e4855a3085d.
