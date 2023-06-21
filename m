@@ -1,41 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] fclones-gui: 0.1.2 -> 0.1.3
-Date: Wed, 21 Jun 2023 01:43:34 +0000
-Message-ID: <238858.patch.2407777b8f12@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] compressFirmwareXz: preserve meta attributes
+Date: Wed, 21 Jun 2023 01:43:35 +0000
+Message-ID: <238858.patch.b3eef20297c2@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/2407777b8f122344170ea5fe45ac670ea9cdc5bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/b3eef20297c2ef852babdf1934be03c46af9f5c6
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/fclones-gui/0.1.2/0.1.3
+Among other things, this preserves the package priority, which is
+important when building the `hardware.firmware` environment in NixOS.
 ---
- pkgs/tools/misc/fclones/gui.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/kernel/compress-firmware-xz.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/fclones/gui.nix b/pkgs/tools/misc/fclones/gui.nix
-index 5f0959f55b42..0e7a6ae4dafa 100644
---- a/pkgs/tools/misc/fclones/gui.nix
-+++ b/pkgs/tools/misc/fclones/gui.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+index 6a797226aa67..cfb06a5c0f15 100644
+--- a/pkgs/build-support/kernel/compress-firmware-xz.nix
++++ b/pkgs/build-support/kernel/compress-firmware-xz.nix
+@@ -1,8 +1,12 @@
+-{ runCommand }:
++{ runCommand, lib }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "fclones-gui";
--  version = "0.1.2";
-+  version = "0.1.3";
+ firmware:
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-ge2l414kYHK3y4V837GTQ5sSxVRlU8ZYyGdBj4+vUL8=";
-+    hash = "sha256-SQJ6CZlvu4V9Rs+rhH4jMf0AVWs71KvRUnUxGPlgj80=";
-   };
- 
--  cargoHash = "sha256-rDAUA75KCWlhf13bCucV5w9WAJ+Uw+s8sUCCeWBYJeA=";
-+  cargoHash = "sha256-8WLYbEbPrR8c0y+Uaxo6YGiFRt7FLHZM+1O/UZq0c7g=";
- 
-   nativeBuildInputs = [
-     pkg-config
+-runCommand "${firmware.name}-xz" {} ''
++let
++  args = lib.optionalAttrs (firmware ? meta) { inherit (firmware) meta; };
++in
++
++runCommand "${firmware.name}-xz" args ''
+   mkdir -p $out/lib
+   (cd ${firmware} && find lib/firmware -type d -print0) |
+       (cd $out && xargs -0 mkdir -v --)
