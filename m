@@ -1,40 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_023/100]_ocamlPackages.batteries:_3.7.1_=E2=86=92_3.7.2?=
-Date: Wed, 21 Jun 2023 02:42:19 +0000
-Message-ID: <238866.patch.9a32ae4cb4de@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] automatic-timezoned: 1.0.131 -> 1.0.137
+Date: Wed, 21 Jun 2023 02:42:20 +0000
+Message-ID: <238866.patch.bccc6afcce6a@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/9a32ae4cb4de83a03366ca02692b8718d2ccaea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/bccc6afcce6a3ad01732c4082526e1c2bc3d48c6
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/batteries/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
-index 16d9e7c50fb7..6b9cff2143c9 100644
---- a/pkgs/development/ocaml-modules/batteries/default.nix
-+++ b/pkgs/development/ocaml-modules/batteries/default.nix
-@@ -4,13 +4,15 @@
+diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
+index f6bfe6db6958..edc02b3f4465 100644
+--- a/pkgs/tools/system/automatic-timezoned/default.nix
++++ b/pkgs/tools/system/automatic-timezoned/default.nix
+@@ -5,16 +5,16 @@
  
- buildDunePackage rec {
-   pname = "batteries";
--  version = "3.7.1";
-+  version = "3.7.2";
-+
-+  minimalOCamlVersion = "4.05";
+ rustPlatform.buildRustPackage rec {
+   pname = "automatic-timezoned";
+-  version = "1.0.131";
++  version = "1.0.137";
  
    src = fetchFromGitHub {
-     owner = "ocaml-batteries-team";
-     repo = "batteries-included";
+     owner = "maxbrunet";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-0ZCaJA9xowO9QxCWcyJ1zhqG7+GNkMYJt62+VPOFj4Y=";
-+    hash = "sha256-POhdb6d4VZyCm9QYgj0m3ejduaBmm+cnd1tshWjgp04=";
+-    sha256 = "sha256-92OpvUt+0iN+UdEGjDdVCjUUlbuOjUgOjc+DGMUnx9U=";
++    sha256 = "sha256-+/P+pt79kGIr399c3oTwqbvtMc1nJNRhBYmYJsLrmDg=";
    };
  
-   nativeCheckInputs = [ qtest ];
+-  cargoHash = "sha256-FaQwxt3XcDOXlzcKEdMyE9TpmGykQOnJdxtM3EqMpfU=";
++  cargoHash = "sha256-QCWlyuoogrU09JvP+X5If1KcYjaoL0zVhBexXwSqc1U=";
+ 
+   meta = with lib; {
+     description = "Automatically update system timezone based on location";
