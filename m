@@ -1,29 +1,40 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.17.1 -> 6.21.0, signal-desktop-beta: 6.18.0-beta.2 -> 6.22.0-beta.3
-Date: Wed, 21 Jun 2023 10:36:56 +0000
-Message-ID: <238639.c1600598832@nixpkgs.nixlore.dev>
-In-Reply-To: <238639@nixpkgs.nixlore.dev>
-References: <238639@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.domain-local-await:_0.2.0_=E2=86=92_0?= =?utf-8?q?.2.1;_ocamlPackages.thread-table:_init_at_0.1.0?=
+Date: Wed, 21 Jun 2023 10:41:35 +0000
+Message-ID: <238937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238639#issuecomment-1600598832
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238937
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s which version did you try it? I've tried to reproduce the 404 you mentioned and the URLs still work for me:
+###### Description of changes
 
-```shell
-➜  nixpkgs git:(signal-fix-download-url) nix build .\#signal-desktop.src --rebuild -Lv; nix build .\#signal-desktop-beta.src --rebuild -Lv 
-checking outputs of '/nix/store/9gvwzdp37x8y9flnh9lrfyvkyq937ncq-signal-desktop_6.21.0_amd64.deb.drv'...
-signal-desktop_6.21.0_amd64.deb> trying https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_6.21.0_amd64.deb
-signal-desktop_6.21.0_amd64.deb>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-signal-desktop_6.21.0_amd64.deb>                                  Dload  Upload   Total   Spent    Left  Speed
-signal-desktop_6.21.0_amd64.deb> 100  107M  100  107M    0     0  11.4M      0  0:00:09  0:00:09 --:--:-- 11.6M
-checking outputs of '/nix/store/rfa267z5llab3yji00ff0xh2gpc85d75-signal-desktop-beta_6.22.0-beta.3_amd64.deb.drv'...
-signal-desktop-beta_6.22.0-beta.3_amd64.deb> trying https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_6.22.0-beta.3_amd64.deb
-signal-desktop-beta_6.22.0-beta.3_amd64.deb>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-signal-desktop-beta_6.22.0-beta.3_amd64.deb>                                  Dload  Upload   Total   Spent    Left  Speed
-signal-desktop-beta_6.22.0-beta.3_amd64.deb> 100  107M  100  107M    0     0   9.7M      0  0:00:11  0:00:11 --:--:-- 11.0M
-```
+The new version introduces a new dependency that needs to propagate. In my AMD Ryzen Zen 3 machine, I was able to build `thread-table`, `domain-local-await`, and `eio`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238937
+base-commit: 86a9533155ed8a204f9920a9b253c6cc070eab03
