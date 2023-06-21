@@ -1,57 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 22.3.5 -> 22.3.7
-Date: Wed, 21 Jun 2023 22:58:49 +0000
-Message-ID: <239061.patch.10240e0456d0@nixpkgs.nixlore.dev>
-In-Reply-To: <239061@nixpkgs.nixlore.dev>
-References: <239061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst-lsp: 0.6.2 -> 0.7.0
+Date: Wed, 21 Jun 2023 23:02:16 +0000
+Message-ID: <239062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239061/commits/10240e0456d0bdcccd23feb594eedfc119c07450
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239062
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/intel-gmmlib/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Diff: https://github.com/nvarner/typst-lsp/compare/v0.6.2...v0.7.0
 
-diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
-index 9f40598d14c9..7faeb324ad55 100644
---- a/pkgs/development/libraries/intel-gmmlib/default.nix
-+++ b/pkgs/development/libraries/intel-gmmlib/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- # for passthru.tests
- , intel-compute-runtime
-@@ -9,15 +10,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "22.3.5";
-+  version = "22.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "gmmlib";
-     rev = "intel-gmmlib-${version}";
--    sha256 = "sha256-txh0HGtWc39bWesTfyUjG4n560w8iRLyiHec6JA7FJQ=";
-+    sha256 = "sha256-/iwTPWRVTZk1dhZD2Grcnc76ItgXjf2VrFD+93h8YvM=";
-   };
- 
-+  patches = [
-+    # fix build on i686
-+    # https://github.com/intel/gmmlib/pull/104
-+    (fetchpatch {
-+      url = "https://github.com/intel/gmmlib/commit/2526286f29d8ad3d3a5833bdc29e23e5f3300b34.patch";
-+      hash = "sha256-mChK6wprAt+bo39g6LTNy25kJeGoKabpXFq2gSDhaPw=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   passthru.tests = {
+Changelog: https://github.com/nvarner/typst-lsp/releases/tag/v0.7.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239062
+base-commit: faee04a8a407c9bb2f1f370ec1fb45946f936288
