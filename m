@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] aws-iam-authenticator: 0.6.13 -> 0.6.14
-Date: Wed, 21 Jun 2023 02:42:23 +0000
-Message-ID: <238866.patch.c76f52581626@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] azure-storage-azcopy: 10.21.1 -> 10.22.0
+Date: Wed, 21 Jun 2023 02:42:24 +0000
+Message-ID: <238866.patch.f43a0a2e4f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/c76f5258162696766e78a01c8430837b4508cf7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/f43a0a2e4f8edbfa848ad8ece1a8fee87cb7a7ec
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/aws-iam-authenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/azcopy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/aws-iam-authenticator/default.nix b/pkgs/tools/security/aws-iam-authenticator/default.nix
-index 0ce5e00e58bb..046f173ce100 100644
---- a/pkgs/tools/security/aws-iam-authenticator/default.nix
-+++ b/pkgs/tools/security/aws-iam-authenticator/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
+index 3c60d0e25e2e..c35309daca88 100644
+--- a/pkgs/development/tools/azcopy/default.nix
++++ b/pkgs/development/tools/azcopy/default.nix
+@@ -6,18 +6,18 @@
  
  buildGoModule rec {
-   pname = "aws-iam-authenticator";
--  version = "0.6.13";
-+  version = "0.6.14";
+   pname = "azure-storage-azcopy";
+-  version = "10.21.1";
++  version = "10.22.0";
  
    src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = pname;
+     owner = "Azure";
+     repo = "azure-storage-azcopy";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ggTxiijZQ5URNgdimrx2MPA3phy+XKvwHzr8YVmfFDo=";
-+    hash = "sha256-NWYTOHqeCxIgKvslezHAZT1GastWcbavWdfmY6KlbXc=";
+-    hash = "sha256-FdiDxWmCRkSOa+6A9XgKeyFGk/ba+BgFm3/ChERkYvk=";
++    hash = "sha256-njDC1KxxWaeCxALF5MRE/6+z6bcEQt/PTjN29hEg4Hw=";
    };
  
-   vendorHash = "sha256-TDsY05jnutNIKx0z6/8vGvsgYCIKBkTxh9mXqk4IR38=";
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-F5YMPwdS2A5FAwuG1gfiAqBKapZ24VIGzJXnwojoDk0=";
++  vendorHash = "sha256-vHHUbXpO4Z2VKSyA8itywx5oei9bFuSmvW1d7KENeUM=";
+ 
+   doCheck = false;
+ 
