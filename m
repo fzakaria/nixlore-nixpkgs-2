@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bradzacher" <bradzacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.diff-cover: 7.5.0 -> 7.6.0
-Date: Wed, 21 Jun 2023 03:02:43 +0000
-Message-ID: <238850.merged.1687316563@nixpkgs.nixlore.dev>
-In-Reply-To: <238850@nixpkgs.nixlore.dev>
-References: <238850@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_NodeJS_June_20th_2023_security_patches_-_16.20.?= =?utf-8?q?0_=E2=86=92_16.20.1,_18.16.0_=E2=86=92_18.16.1,_20.3.0_?= =?utf-8?q?=E2=86=92_20.3.1?=
+Date: Wed, 21 Jun 2023 03:07:32 +0000
+Message-ID: <238869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238850
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238869
+X-GitHub-Login: bradzacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 182d471a23be33536eb130c630be6c70d07c1cb4.
+https://nodejs.org/en/blog/vulnerability/june-2023-security-releases
+
+- Package name: NodeJS
+- Latest released version: 16.20.1, 18.16.1, 20.3.1
+
+- Current version on the unstable channel: 16.20.0, 18.16.0, 20.3.0
+- Current version on the stable/release channel: 16.20.0, 18.16.0, 20.3.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@marsam @cko @gilligan @cillianderoiste
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238869
