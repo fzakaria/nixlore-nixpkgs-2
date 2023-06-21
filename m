@@ -1,38 +1,25 @@
-From: "skorpy" <skorpy@frankfurt.ccc.de>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.27.2 -> 1.27.3
-Date: Wed, 21 Jun 2023 11:35:38 +0000
-Message-ID: <238954.patch.40742bbbb9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <238954@nixpkgs.nixlore.dev>
-References: <238954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: add additionalSpace, bootSize and diskSize options
+Date: Wed, 21 Jun 2023 11:36:59 +0000
+Message-ID: <238735.rc1236856129@nixpkgs.nixlore.dev>
+In-Reply-To: <238735.patch.d7f89bbfb664@nixpkgs.nixlore.dev>
+References: <238735@nixpkgs.nixlore.dev> <238735.patch.d7f89bbfb664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238954/commits/40742bbbb9f25439b825a611eef5312987f4c127
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238735#discussion_r1236856129
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -234,6 +253,8 @@ with lib;
+>          mkdir -p $out/nix-support
+>          echo "file vma $out/vzdump-qemu-${cfg.filenameSuffix}.vma.zst" >> $out/nix-support/hydra-build-products
+>        '';
+> +      bootSize = cfg.qemuConf.bootSize;
+> +      diskSize = cfg.qemuConf.diskSize;
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 75d9f12e5a4e..944607955e00 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -20,13 +20,13 @@
- 
- buildGoModule rec {
-   pname = "kubernetes";
--  version = "1.27.2";
-+  version = "1.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    hash = "sha256-9Xeehm9E9ZZheS1Wgl4INAIIa0mZc+MMyr/0d81dsSg=";
-+    hash = "sha256-g/YRwhhGjeBhbSFS/6xJbljTTMiwJHE3WRySwJlzKys=";
-   };
- 
-   vendorHash = null;
+```suggestion
+      inherit (cfg.qemuConf) diskSize bootSize;
+```
