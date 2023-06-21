@@ -1,17 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] llvm 15, 16: add zstd support
-Date: Wed, 21 Jun 2023 14:46:44 +0000
-Message-ID: <238866.rc1237133488@nixpkgs.nixlore.dev>
-In-Reply-To: <238866.r1490967629@nixpkgs.nixlore.dev>
-References: <238866@nixpkgs.nixlore.dev> <238866.r1490967629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix-fm: 2.4.0 -> 2.4.1
+Date: Wed, 21 Jun 2023 14:47:32 +0000
+Message-ID: <238999.c1600979593@nixpkgs.nixlore.dev>
+In-Reply-To: <238999@nixpkgs.nixlore.dev>
+References: <238999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866#discussion_r1237133488
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238999#issuecomment-1600979593
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd_tmpfiles.conf b/nixos/modules/services/printing/cupsd_tmpfiles.conf
-
-I think this was added by mistake?
+the ui looks quite different compared to joshuto, looks pretty similar to nnn, though I've never tried nnn before so I don't really know the differences
