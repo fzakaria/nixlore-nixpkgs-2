@@ -1,21 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Cannot import `tkinter`
-Date: Wed, 21 Jun 2023 20:06:59 +0000
-Message-ID: <238990.c1601601930@nixpkgs.nixlore.dev>
-In-Reply-To: <238990@nixpkgs.nixlore.dev>
-References: <238990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 9.14.0 -> 9.15.0
+Date: Wed, 21 Jun 2023 20:08:05 +0000
+Message-ID: <238897.c1601603097@nixpkgs.nixlore.dev>
+In-Reply-To: <238897@nixpkgs.nixlore.dev>
+References: <238897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990#issuecomment-1601601930
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238897#issuecomment-1601603097
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The log on Hydra is at https://hydra.nixos.org/log/xlb9h04hjnari8gncwzdnc1phzn0jg8d-python3-3.10.12.drv:
+Result of `nixpkgs-review pr 238897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-*** WARNING: renaming "_tkinter" since importing it failed: /nix/store/glk21f0vr9lfjjmw6qh0rky9haslhijr-expat-2.5.0/lib/libexpat.so.1: invalid ELF header
-```
+  1 package built:
 
-I'm not able to reproduce it by doing `nix-build -A python310Packages.tkinter.src --check`.
+- vscode-extensions.esbenp.prettier-vscode
