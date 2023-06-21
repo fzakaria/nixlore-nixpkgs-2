@@ -1,12 +1,12 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] sbclPackages.prompter: 0.1.0 -> 0.1.1
-Date: Wed, 21 Jun 2023 02:43:09 +0000
-Message-ID: <238866.patch.1f664005cbad@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] sbclPackages.nsymbols: 0.3.1 -> 0.3.2
+Date: Wed, 21 Jun 2023 02:43:10 +0000
+Message-ID: <238866.patch.cb5f05ece443@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/1f664005cbad931261bbbec3e920c2aa6c37e35c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/cb5f05ece443faace5740c39d4a10f5510160311
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index f53ffb86c258..3cd374a5d72b 100644
+index 3cd374a5d72b..0733e68dedd0 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -230,15 +230,15 @@ let
-     };
+@@ -280,14 +280,14 @@ let
+     systems = [ "njson" "njson/cl-json" "njson/jzon"];
    };
  
--  prompter = build-asdf-system {
-+  prompter = build-asdf-system rec {
-     pname = "prompter";
--    version = "0.1.0";
-+    version = "0.1.1";
- 
+-  nsymbols = build-asdf-system {
++  nsymbols = build-asdf-system rec {
+     pname = "nsymbols";
+-    version = "0.3.1";
++    version = "0.3.2";
      src = pkgs.fetchFromGitHub {
        owner = "atlas-engineer";
-       repo = "prompter";
--      rev = "0.1.0";
--      sha256 = "sha256-Duv7L2lMjr3VXsoujQDOMNHCbdUDX4RWoncVm9LDCZE=";
+       repo = "nsymbols";
+-      rev = "0.3.1";
+-      sha256 = "sha256-KcrE06bG5Khp5/807wb/TbPG3nWTlNWHrDpmK6bm7ZM=";
 +      rev = version;
-+      sha256 = "sha256-A9gIUBj0oUDFGR5aqHz+tdNR6t03LPMrx0n9qM3ACwE=";
++      sha256 = "sha256-psk29WEA7Hxgp29oUniBNvI+lyZfMkdpa5A7okc6kKs=";
      };
- 
-     lispLibs = [
+     lispLibs = [ super.closer-mop ];
+     systems = [ "nsymbols" "nsymbols/star" ];
