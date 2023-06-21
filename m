@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unityhub unusable on stable(2.3.2) and unstable(3.4.2) versions
-Date: Wed, 21 Jun 2023 18:32:43 +0000
-Message-ID: <234801.closed.1687372363@nixpkgs.nixlore.dev>
-In-Reply-To: <234801@nixpkgs.nixlore.dev>
-References: <234801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-lint-community: init at 0.2.1
+Date: Wed, 21 Jun 2023 21:12:35 +0000
+Message-ID: <234895.c1601684173@nixpkgs.nixlore.dev>
+In-Reply-To: <234895@nixpkgs.nixlore.dev>
+References: <234895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234801
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234895#issuecomment-1601684173
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Should we go with the current approach instead?
