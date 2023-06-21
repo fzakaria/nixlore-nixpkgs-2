@@ -1,44 +1,79 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.descartes: remove
-Date: Wed, 21 Jun 2023 15:09:39 +0000
-Message-ID: <239009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.descartes: remove
+Date: Wed, 21 Jun 2023 15:09:40 +0000
+Message-ID: <239009.patch.442835cfb654@nixpkgs.nixlore.dev>
+In-Reply-To: <239009@nixpkgs.nixlore.dev>
+References: <239009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239009/commits/442835cfb654287e7ea2e118523ccd002cfd9cf5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This library has been removed from upstream and no longer exists.
-
-There are no other libraries that depend on it.
-
-relates to https://github.com/NixOS/nixpkgs/issues/95265
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239009
-base-commit: d6b7d2bac8b90c4713526962fdbf7bb5562072b5
+ .../python-modules/descartes/default.nix      | 27 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/descartes/default.nix
+
+diff --git a/pkgs/development/python-modules/descartes/default.nix b/pkgs/development/python-modules/descartes/default.nix
+deleted file mode 100644
+index a4df1fe20c99..000000000000
+--- a/pkgs/development/python-modules/descartes/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  matplotlib, shapely
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "descartes";
+-  version = "1.1.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0nq36w9ylvfwmwn5qd9c8fsp2jzsqpmy4xcr6pzxcpmg8qhm0nhk";
+-  };
+-
+-  propagatedBuildInputs = [
+-    matplotlib
+-    shapely
+-  ];
+-
+-  meta = with lib; {
+-    description = "Python library to use Shapely or GeoJSON objects as matplotlib paths";
+-    homepage = "https://bitbucket.org/sgillies/descartes/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ knedlsepp ];
+-    # all tests are failing
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index c030823624ee..cba9445284e6 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -74,6 +74,7 @@ mapAliases ({
+   dask-xgboost = throw "dask-xgboost was removed because its features are available in xgboost"; # added 2022-05-24
+   dateutil = python-dateutil; # added 2021-07-03
+   demjson = throw "demjson has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-01-18
++  descartes = throw "descartes has been removed, since it is abandoned and broken"; # added 2023-06-21
+   detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
+   dftfit = throw "dftfit dependency lammps-cython no longer builds"; # added 2021-07-04
+   dictpath = pathable; # added 2023-01-28
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edf300b44989..0c89bbc6c4b0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2505,8 +2505,6 @@ self: super: with self; {
+ 
+   derpconf = callPackage ../development/python-modules/derpconf { };
+ 
+-  descartes = callPackage ../development/python-modules/descartes { };
+-
+   desktop-notifier = callPackage ../development/python-modules/desktop-notifier { };
+ 
+   detect-secrets = callPackage ../development/python-modules/detect-secrets { };
