@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] lego: 4.12.1 -> 4.12.3
-Date: Wed, 21 Jun 2023 01:43:01 +0000
-Message-ID: <238858.patch.3f15b39eedf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] oh-my-zsh: 2023-06-20 -> 2023-06-26
+Date: Wed, 21 Jun 2023 01:43:02 +0000
+Message-ID: <238858.patch.96181a45debc@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/3f15b39eedf29d6df6911a1460f812c43003059e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/96181a45debc76027da44dc79cb054cb6b834b31
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lego/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index 00fc7ff64f65..4ef0fb7a5837 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 0d2db8f28795..7eb37db64d48 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
  
- buildGoModule rec {
-   pname = "lego";
--  version = "4.12.1";
-+  version = "4.12.3";
+ stdenv.mkDerivation rec {
+-  version = "2023-06-20";
++  version = "2023-06-26";
+   pname = "oh-my-zsh";
+-  rev = "8a6fc5c16d49368dc8f9ddd965a9e25ef652e129";
++  rev = "d5f1f50ad2d62363785464d5b6eef1a009243d7a";
  
    src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-NmJQkNdqki1La6yt7cFY0sAEz9Ksrx3hWmWOTUMST+g=";
-+    sha256 = "sha256-H6JGeLE/fzbfo8/mn5hTKcr7XfvmjOojeXLxUKGzt4w=";
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "sha256-/t4BUntSWNES8c+ePFOPniqYp2edlgc4IWW4RKfDZsU=";
++    sha256 = "sha256-QN4UTsug7pA0VjA18n/Yek77lwooVaYHZDSCr579iAk=";
    };
  
-   vendorHash = "sha256-Pwtvv/qVX91yWx49IYdveVCySoVxekvHomfAzOdFj7w=";
+   strictDeps = true;
