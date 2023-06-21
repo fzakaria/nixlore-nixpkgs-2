@@ -1,42 +1,39 @@
-From: "TornaxO7" <tornax@proton.me>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] rio: v0.0.31 -> v0.0.32
-Date: Wed, 21 Jun 2023 02:42:58 +0000
-Message-ID: <238866.patch.3ae150e098cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] tinyproxy: add meta.mainProgram
+Date: Wed, 21 Jun 2023 02:42:59 +0000
+Message-ID: <238866.patch.7a0fffdfe958@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/3ae150e098cbaf928a8e843f51e2a77675d5396c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/7a0fffdfe9589ff60c5b3dfed154a7ae552ada70
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix the following warning when using services.tinyproxy:
 
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index 145b77e542ff..26fb3a24c50e 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -51,16 +51,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rio";
--  version = "0.0.31";
-+  version = "0.0.32";
- 
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     rev = "v${version}";
--    hash = "sha256-D8Ty3en9hlL8U/8Pilrok22u36ejuOELDYcoN6Tj3is=";
-+    hash = "sha256-lMqtXST7IuSfdiVl3bkKOhWhigFCulg9/r4jf5bTfXo=";
+trace: warning: getExe: Package "tinyproxy-1.11.1" does not have the
+meta.mainProgram attribute. We'll assume that the main program has the same
+name for now, but this behavior is deprecated, because it leads to surprising
+errors when the assumption does not hold. If the package has a main program,
+please set `meta.mainProgram` in its definition to make this warning go away.
+Otherwise, if the package does not have a main program, or if you don't control
+its definition, use getExe' to specify the name to the program, such as
+lib.getExe' foo "bar".
+---
+ pkgs/tools/networking/tinyproxy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
+index 8778b90b2b02..855c559448a2 100644
+--- a/pkgs/tools/networking/tinyproxy/default.nix
++++ b/pkgs/tools/networking/tinyproxy/default.nix
+@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     platforms = platforms.all;
+     maintainers = [ maintainers.carlosdagos ];
++    mainProgram = "tinyproxy";
    };
- 
--  cargoHash = "sha256-waHgVbek1la2DfHayjN9MIUi61X/oPhsQs/d6lH8p+Y=";
-+  cargoHash = "sha256-i+pS6eChSZBOqGXUJIqcOpDfOkrYNHqXV14lM0hZUdE=";
- 
-   nativeBuildInputs = [
-     ncurses
+ }
