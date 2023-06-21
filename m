@@ -1,41 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] qjackctl: 0.9.10 -> 0.9.11
-Date: Wed, 21 Jun 2023 01:43:57 +0000
-Message-ID: <238858.patch.f17643e49ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] megapixels: 1.6.0 -> 1.6.1
+Date: Wed, 21 Jun 2023 01:43:58 +0000
+Message-ID: <238858.patch.0c31873353a2@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/f17643e49ca247b6e196ce800d3a70f137f0ed11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/0c31873353a22c984b8061a2cecb40eb051d6ec9
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rncbc/qjackctl/compare/qjackctl_0_9_10...qjackctl_0_9_11
+https://gitlab.com/postmarketOS/megapixels/-/tags/1.6.1
 ---
- pkgs/applications/audio/qjackctl/default.nix | 4 ++--
+ pkgs/applications/graphics/megapixels/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
-index 140fb9fef0c5..bc384f68a676 100644
---- a/pkgs/applications/audio/qjackctl/default.nix
-+++ b/pkgs/applications/audio/qjackctl/default.nix
-@@ -5,7 +5,7 @@
- }:
+diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
+index 14a22bfbfe17..24732eee9e3a 100644
+--- a/pkgs/applications/graphics/megapixels/default.nix
++++ b/pkgs/applications/graphics/megapixels/default.nix
+@@ -29,13 +29,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "megapixels";
+-  version = "1.6.0";
++  version = "1.6.1";
  
- mkDerivation rec {
--  version = "0.9.10";
-+  version = "0.9.11";
-   pname = "qjackctl";
- 
-   # some dependencies such as killall have to be installed additionally
-@@ -14,7 +14,7 @@ mkDerivation rec {
-     owner = "rncbc";
-     repo = "qjackctl";
-     rev = "${pname}_${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-XF5v+VgSCqqV2ft9qw1NTNzeYOv1OuhljJGdgikPLEo=";
-+    sha256 = "sha256-dZW9bZ17O/1DxBr5faYSE+YkSuz7NIJSc1vqxzOOxyg=";
+   src = fetchFromGitLab {
+     owner = "postmarketOS";
+     repo = "megapixels";
+     rev = version;
+-    hash = "sha256-xrO9Xr9DPjlDs4yaKy32yb4X8wFqLKfy8rsjtBuN+Rg=";
++    hash = "sha256-ZkTDHDL5nhpR8PKqia12pbrEZLnRXEm8DwBYdYrP5Qo=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [
