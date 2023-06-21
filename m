@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RMED24" <RMED24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dbeaver-ce
-Date: Wed, 21 Jun 2023 08:00:50 +0000
-Message-ID: <238899.closed.1687334450@nixpkgs.nixlore.dev>
-In-Reply-To: <238899@nixpkgs.nixlore.dev>
-References: <238899@nixpkgs.nixlore.dev>
+Subject: Package request: btrfs-assistant
+Date: Wed, 21 Jun 2023 08:01:48 +0000
+Message-ID: <238909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238899
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238909
+X-GitHub-Login: RMED24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Project description**
+
+ BTRFS Assistant aims to be a utility to make managing BTRFS partitions easier, with tools such as balancing and managing backups through snapper.
+
+**Metadata**
+
+* homepage URL: https://gitlab.com/btrfs-assistant/btrfs-assistant (They don't have a typical website or homepage)
+* source URL: https://gitlab.com/btrfs-assistant/btrfs-assistant
+* license: gpl3-or-later
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/238909
