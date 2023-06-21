@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: fix build on x86_64-darwin
-Date: Wed, 21 Jun 2023 16:35:55 +0000
-Message-ID: <238914.merged.1687365355@nixpkgs.nixlore.dev>
-In-Reply-To: <238914@nixpkgs.nixlore.dev>
-References: <238914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wireshark: fix build on x86_64-darwin
+Date: Wed, 21 Jun 2023 16:36:37 +0000
+Message-ID: <239023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238914
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239023
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b9bdc61f963626394f652c3f67b414922bb5ee.
+Bot-based backport to `release-23.05`, triggered by a label in #238914.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239023
+base-commit: 876181e3ae452cc6186486f6f7300a8a6de237cb
