@@ -1,29 +1,38 @@
-From: "Arjun31415" <arjunp0710@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] signal-desktop-beta: fix missing `callPackage`
-Date: Wed, 21 Jun 2023 02:42:40 +0000
-Message-ID: <238866.patch.2a8d453a2567@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] apfel: 3.1.0 -> 3.1.1
+Date: Wed, 21 Jun 2023 02:42:41 +0000
+Message-ID: <238866.patch.354184a83e73@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/2a8d453a2567184a07f3e7639c94d4e4b5eaae97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/354184a83e7360c7c5a6fd76d9f6d28508ac3461
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-desktop/default.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/physics/apfel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 085f8e5d895b..364843e7bfa8 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -2,5 +2,5 @@
-   signal-desktop = if hostPlatform.system == "aarch64-linux"
-     then callPackage ./signal-desktop-aarch64.nix { }
-     else callPackage ./signal-desktop.nix { };
--  signal-desktop-beta = ./signal-desktop-beta.nix;
-+  signal-desktop-beta = callPackage ./signal-desktop-beta.nix{ };
- }
+diff --git a/pkgs/development/libraries/physics/apfel/default.nix b/pkgs/development/libraries/physics/apfel/default.nix
+index ae48fb90ac83..e1192cdcd05e 100644
+--- a/pkgs/development/libraries/physics/apfel/default.nix
++++ b/pkgs/development/libraries/physics/apfel/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apfel";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "scarrazza";
+     repo = "apfel";
+     rev = version;
+-    hash = "sha256-RXzHcLgitIk+6pINqcvpQv7QpDpAuFrOHKqjwZ0K5zI=";
++    hash = "sha256-0Ix7KwEZUG/NmGJ380DVJbUA0PcoEJDlcGSc09l5Tbc=";
+   };
+ 
+   patches = [
