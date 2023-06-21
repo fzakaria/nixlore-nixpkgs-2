@@ -1,39 +1,38 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] tinyproxy: add meta.mainProgram
-Date: Wed, 21 Jun 2023 02:42:59 +0000
-Message-ID: <238866.patch.7a0fffdfe958@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] buildah-unwrapped: 1.32.2 -> 1.33.2
+Date: Wed, 21 Jun 2023 02:43:00 +0000
+Message-ID: <238866.patch.115db5520961@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/7a0fffdfe9589ff60c5b3dfed154a7ae552ada70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/115db55209616941a6afdc20e7a3f27398580e13
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the following warning when using services.tinyproxy:
-
-trace: warning: getExe: Package "tinyproxy-1.11.1" does not have the
-meta.mainProgram attribute. We'll assume that the main program has the same
-name for now, but this behavior is deprecated, because it leads to surprising
-errors when the assumption does not hold. If the package has a main program,
-please set `meta.mainProgram` in its definition to make this warning go away.
-Otherwise, if the package does not have a main program, or if you don't control
-its definition, use getExe' to specify the name to the program, such as
-lib.getExe' foo "bar".
 ---
- pkgs/tools/networking/tinyproxy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/buildah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
-index 8778b90b2b02..855c559448a2 100644
---- a/pkgs/tools/networking/tinyproxy/default.nix
-+++ b/pkgs/tools/networking/tinyproxy/default.nix
-@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     platforms = platforms.all;
-     maintainers = [ maintainers.carlosdagos ];
-+    mainProgram = "tinyproxy";
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index a6761a7350c7..81d00d6304e0 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -17,13 +17,13 @@
+ 
+ buildGoModule rec {
+   pname = "buildah";
+-  version = "1.32.2";
++  version = "1.33.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+     rev = "v${version}";
+-    hash = "sha256-Av4wrJ+anVu1pTSFTpaseBhj+7ECsRoKb1bATrUKYuo=";
++    hash = "sha256-jkUEGaECBNidKreoyezWw7LN38uHqyYo40dOwfuuuI4=";
    };
- }
+ 
+   outputs = [ "out" "man" ];
