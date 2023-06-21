@@ -1,40 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python310Packages.pdm-backend: 2.1.0 -> 2.1.1
-Date: Wed, 21 Jun 2023 01:43:47 +0000
-Message-ID: <238858.patch.50b8c695fea9@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] cargo-nextest: 0.9.53 -> 0.9.54
+Date: Wed, 21 Jun 2023 01:43:48 +0000
+Message-ID: <238858.patch.f0d24a3780c3@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/50b8c695fea9e1953df17b6fd00e959d91d030a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/f0d24a3780c3616ebc28e1772a046a80f0acb1c8
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.1.1
----
- pkgs/development/python-modules/pdm-backend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.53...cargo-nextest-0.9.54
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 19ba24ef6991..eb1d1f3df3a1 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -15,14 +15,14 @@
+Changelog: https://nexte.st/CHANGELOG.html
+---
+ pkgs/development/tools/rust/cargo-nextest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
+index 69ca714bd685..a7725ad4eefc 100644
+--- a/pkgs/development/tools/rust/cargo-nextest/default.nix
++++ b/pkgs/development/tools/rust/cargo-nextest/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.1.0";
-+  version = "2.1.1";
-   format = "pyproject";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-nextest";
+-  version = "0.9.53";
++  version = "0.9.54";
  
    src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     rev = "refs/tags/${version}";
--    hash = "sha256-asW5L9jS++9ovq7WFh0rU7aB7R2rwi5ce80Hxk9NrI4=";
-+    hash = "sha256-g8VL5nO180XplMgbbeeJIp6lmbWcMKdY/IftlkL6e5U=";
+     owner = "nextest-rs";
+     repo = "nextest";
+     rev = "cargo-nextest-${version}";
+-    hash = "sha256-oDkPURyVLOXSnRReCEkXubj0nNeMvHNH/WqG+Wp54ek=";
++    hash = "sha256-HkDGW91XDoYMfknPg6td51KTYniCfGtGQd3dkzumRpo=";
    };
  
-   env.PDM_BUILD_SCM_VERSION = version;
+-  cargoHash = "sha256-iXZy4pPYnf3A3mPg5Os00I//QJha68agvwhLU5vf320=";
++  cargoHash = "sha256-McL5G/PtdOou17hWLiNTSJEjTh4YpT1GUPjTMAVNxQA=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
