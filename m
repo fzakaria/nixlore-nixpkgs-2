@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: fetch submodules in parallel
-Date: Wed, 21 Jun 2023 06:58:06 +0000
-Message-ID: <238733.c1600286584@nixpkgs.nixlore.dev>
-In-Reply-To: <238733@nixpkgs.nixlore.dev>
-References: <238733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: compress tarball
+Date: Wed, 21 Jun 2023 07:01:15 +0000
+Message-ID: <238901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238733#issuecomment-1600286584
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238901
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do we check that the resulting FODs are still the same?
+The comment said the limit was 4GB, but it's really 2GB so we need to compress.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238901
+base-commit: 43be38bd783d957475c714a07c63a32fbe25a5fc
