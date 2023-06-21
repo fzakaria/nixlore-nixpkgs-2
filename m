@@ -1,42 +1,45 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: drop PHP 8.0
-Date: Wed, 21 Jun 2023 20:18:19 +0000
-Message-ID: <239049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] n98-magerun: mark as broken
+Date: Wed, 21 Jun 2023 20:18:20 +0000
+Message-ID: <239049.patch.62c0b2b71579@nixpkgs.nixlore.dev>
+In-Reply-To: <239049@nixpkgs.nixlore.dev>
+References: <239049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239049/commits/62c0b2b7157938e2a68a03662ea78389eee98363
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change drops PHP 8.0. `n98-magerun` is marked as broken until it can support PHP 8.1+.
-
-Closes #224505
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+n98-magerun is not yet compatible with PHP 8.1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239049
-base-commit: 4ff0f8ac6074f4a9a600b8b51fdb1cfb4a7f6976
+ pkgs/development/tools/misc/n98-magerun/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
+index 062cb39d62d4..9b3fb21602cc 100644
+--- a/pkgs/development/tools/misc/n98-magerun/default.nix
++++ b/pkgs/development/tools/misc/n98-magerun/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php80 }:
++{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php81 }:
+ 
+ let
+   pname = "n98-magerun";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     runHook preInstall
+     mkdir -p $out/bin
+     install -D $src/n98-magerun $out/libexec/n98-magerun/n98-magerun-${version}.phar
+-    makeWrapper ${php80}/bin/php $out/bin/n98-magerun \
++    makeWrapper ${php81}/bin/php $out/bin/n98-magerun \
+       --add-flags "$out/libexec/n98-magerun/n98-magerun-${version}.phar" \
+       --prefix PATH : ${lib.makeBinPath [ unzip ]}
+     runHook postInstall
+@@ -34,5 +34,6 @@ stdenv.mkDerivation {
+     homepage = "https://magerun.net/";
+     changelog = "https://magerun.net/category/magerun/";
+     maintainers = teams.php.members;
++    broken = true; # Not compatible with PHP 8.1, see https://github.com/netz98/n98-magerun/issues/1275
+   };
+ }
