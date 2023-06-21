@@ -1,45 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.15.2 -> 1.15.3
-Date: Wed, 21 Jun 2023 19:59:10 +0000
-Message-ID: <239045.patch.8666aabb278f@nixpkgs.nixlore.dev>
-In-Reply-To: <239045@nixpkgs.nixlore.dev>
-References: <239045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiconvReal: implement ABI compatibility on Darwin
+Date: Wed, 21 Jun 2023 20:02:37 +0000
+Message-ID: <238993.rc1237618984@nixpkgs.nixlore.dev>
+In-Reply-To: <238993.rc1237339764@nixpkgs.nixlore.dev>
+References: <238993@nixpkgs.nixlore.dev> <238993.rc1237339764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239045/commits/8666aabb278f69aa3e95a8687045a692f0455b3c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238993#discussion_r1237618984
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.15.2...v1.15.3
+> diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+> @@ -28,8 +28,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +      for iconv_h_in in iconv.h.in iconv.h.build.in; do
+> +        substituteInPlace "include/$iconv_h_in" \
+> +          --replace "#define iconv libiconv" "" \
+> +          --replace "#define iconv_close libiconv_close" "" \
+> +          --replace "#define iconv_open libiconv_open" "" \
+> +          --replace "#define iconv_open_into libiconv_open_into" "" \
+> +          --replace "#define iconvctl libiconvctl" "" \
+> +          --replace "#define iconvlist libiconvlist" ""
 
-Changelog: https://github.com/crate-ci/typos/blob/v1.15.3/CHANGELOG.md
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 2fd151dc3321..33b0c7d9dab9 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.15.2";
-+  version = "1.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-O7sv8tVBzqpPN7u1Ug/f5CfDAlI9k9wuaEzc+dmCsRM=";
-+    hash = "sha256-zT8+teKDnjvgJNVMpK5b0c6EH1BugVgl0QGVidpxoso=";
-   };
- 
--  cargoHash = "sha256-JFbMmRIG0AwwpHvoVSym+14TUOISyrJZoTaZz7rT66w=";
-+  cargoHash = "sha256-2AZSJSAjxdUrt9W3xOVNOWhjJrbuvAw0/aO9YWmNDJA=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+Aha, makes sense. I just worry about having the same `pkgs.libiconvReal` with different behaviour across platforms, even though it's probably not going to come up. How would you feel about adding a `forDarwinStdenv` (or whatever) option to the package to conditionalize this logic on, and setting that in the `pkgs.libiconv` logic rather than changing `pkgs.libiconvReal` directly?
