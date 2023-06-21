@@ -1,22 +1,22 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wine WOW builds don't support 32-bit gstreamer
-Date: Tue, 20 Jun 2023 19:14:47 +0000
-Message-ID: <132352.c1599367673@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jun 2023 11:06:00 +0000
+Message-ID: <132352.c1600635846@nixpkgs.nixlore.dev>
 In-Reply-To: <132352@nixpkgs.nixlore.dev>
 References: <132352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1599367673
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1600635846
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shot in the dark, but maybe this is a regression upstream?
+Let's go back to the original issue, though.
+The problem is that pkgconfig is bad at picking the right architecture. (As I said on https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1454751514)
 
-That's unlikely, otherwise we would have seen a lot of similar reports.
+I see two ways to fix this:
+1) The dirty way is in `builder-wow.sh`, before starting to configure the 32 build, to prune out all 64 bit derivations from `PKG_CONFIG_PATH`. Or alternatively, replace it with `PKG_CONFIG_PATH` from `wine32`. Problem is... how do I do that?
 
-Turns out root of all evil is nvidia (haha, classics). I have optimus laptop / hybrid graphics (nvidia prime), yet game has never been launched on dGPU, iGPU was used instead. But for the sake of experiment I decided to completely remove nvidia from system config and did nixos-rebuild after that. Same warnings were printed, but game worked in the end!
-
-So nvidia randomly breaks things on wineWow 8.10 and works on wineWow 8.05, no idea why.
-At the same time `nix-shell -p winePackages.unstable` (pure 32-bit only wine 8.10) works fine on nvidia + intel setup.
+2) Rework how `wine-wow` is built. Instead of building everything in a single derivation, split `wine64` in two derivations: one that stops after building (let's call it `wine64Build`), and the other (the actual `wine64`) that finishes from where wine64Build left off. This way, we can use `wine64Build` as a starting point for `wine-wow`, and have only 32 bit dependencies in the environment.
+Problem is, in nixpkgs Wine wasn't set up for doing all this. For example, staging patches are obtained by overriding the derivation, meaning that `wine64Build` won't be patched since it's just an input. Other example, Wine uses a fully fledged builder that isn't meant to be divided in phases like this.
