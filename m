@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway-unwrapped: rename wlroots_0_16 argument to wlroots
-Date: Wed, 21 Jun 2023 08:48:44 +0000
-Message-ID: <237044.c1600445237@nixpkgs.nixlore.dev>
-In-Reply-To: <237044@nixpkgs.nixlore.dev>
-References: <237044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-lint: remove top-level attribute
+Date: Wed, 21 Jun 2023 17:15:17 +0000
+Message-ID: <236766.r1491305677@nixpkgs.nixlore.dev>
+In-Reply-To: <236766@nixpkgs.nixlore.dev>
+References: <236766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237044#issuecomment-1600445237
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766#pullrequestreview-1491305677
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos gentle ping
+Changes requested.
+
+Yes this might be fine, but the toplevel attributes are part of Nixpkgs API, so we shouldn't break this without deprecating it
