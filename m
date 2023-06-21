@@ -1,57 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] fastJson: cleanup, use autoreconfHook
-Date: Wed, 21 Jun 2023 01:43:26 +0000
-Message-ID: <238858.patch.66c48219b94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] gnupg: fix tests
+Date: Wed, 21 Jun 2023 01:43:27 +0000
+Message-ID: <238858.patch.0394008d408c@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/66c48219b94a26cb97a4b3d53a48788ef3681fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/0394008d408c03e6153411b7bd7ab40182b283f2
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/fastjson/default.nix            | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/tools/security/gnupg/24.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/fastjson/default.nix b/pkgs/development/libraries/fastjson/default.nix
-index fe71d56357d7..8cf571e2c931 100644
---- a/pkgs/development/libraries/fastjson/default.nix
-+++ b/pkgs/development/libraries/fastjson/default.nix
-@@ -1,21 +1,23 @@
--{ lib, stdenv, fetchFromGitHub, libtool, autoconf, automake }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+}:
+diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
+index c8e313cd9cf5..953f2a211c75 100644
+--- a/pkgs/tools/security/gnupg/24.nix
++++ b/pkgs/tools/security/gnupg/24.nix
+@@ -6,6 +6,7 @@
+ , withPcsc ? !enableMinimal, pcsclite
+ , guiSupport ? stdenv.isDarwin, pinentry
+ , withTpm2Tss ? !stdenv.isDarwin && !enableMinimal, tpm2-tss
++, nixosTests
+ }:
  
- stdenv.mkDerivation rec {
--  version = "1.2304.0";
-   pname = "fastjson";
-+  version = "1.2304.0";
-+
-   src = fetchFromGitHub {
--    repo = "libfastjson";
-     owner = "rsyslog";
--    rev = "v${version}";
--    sha256 = "sha256-WnM6lQjHz0n5BwWWZoDBavURokcaROXJW46RZen9vj4=";
-+    repo = "libfastjson";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WnM6lQjHz0n5BwWWZoDBavURokcaROXJW46RZen9vj4=";
-   };
+ assert guiSupport -> enableMinimal == false;
+@@ -85,7 +86,7 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ autoconf automake ];
--  buildInputs = [ libtool ];
--
--  preConfigure = ''
--    sh autogen.sh
--  '';
-+  nativeBuildInputs = [
-+    autoreconfHook
-+  ];
+   enableParallelBuilding = true;
+ 
+-  passthru.tests.connman = lib.nixosTests.gnupg;
++  passthru.tests.connman = nixosTests.gnupg;
  
    meta = with lib; {
-     description = "A fast json library for C";
+     homepage = "https://gnupg.org";
