@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtree: 1.7.50 -> 1.7.51
-Date: Wed, 21 Jun 2023 14:28:03 +0000
-Message-ID: <239002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtree: 1.7.50 -> 1.7.51
+Date: Wed, 21 Jun 2023 14:28:04 +0000
+Message-ID: <239002.patch.32e51f939953@nixpkgs.nixlore.dev>
+In-Reply-To: <239002@nixpkgs.nixlore.dev>
+References: <239002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239002/commits/32e51f939953a4a145c262087f0b83e18aafb4e8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ddddddO/gtree/compare/v1.7.50...v1.7.51
 
 Changelog: https://github.com/ddddddO/gtree/releases/tag/v1.7.51
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239002
-base-commit: 86c5cabb2528252af054bf1c72118783ba18f1f3
+ pkgs/tools/text/gtree/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/gtree/default.nix b/pkgs/tools/text/gtree/default.nix
+index acb8a9d516ac..a737412ba331 100644
+--- a/pkgs/tools/text/gtree/default.nix
++++ b/pkgs/tools/text/gtree/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "gtree";
+-  version = "1.7.50";
++  version = "1.7.51";
+ 
+   src = fetchFromGitHub {
+     owner = "ddddddO";
+     repo = "gtree";
+     rev = "v${version}";
+-    hash = "sha256-o71LuV94o0ZmxPILH9ZcZQ5ZLxrzZwWjz3YYRap2lnM=";
++    hash = "sha256-3xDXRuRpSoEtC2QGWQgZLBsYcFOsqdSmaHb9YvOoaBA=";
+   };
+ 
+   vendorHash = "sha256-YrqJljKoYpsgVW4PPNYGMUB5uDQF0YTt9s7KxjQHkTw=";
+@@ -32,7 +32,6 @@ buildGoModule rec {
+   passthru.tests = {
+     version = testers.testVersion {
+       package = gtree;
+-      command = "gtree version";
+     };
+   };
+ 
