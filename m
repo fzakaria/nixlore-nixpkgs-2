@@ -1,33 +1,66 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] linux_xanmod: 6.1.31 -> 6.1.35
-Date: Wed, 21 Jun 2023 01:44:03 +0000
-Message-ID: <238858.patch.f143b794fef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] notation: init at 1.0.0-rc.7
+Date: Wed, 21 Jun 2023 01:44:04 +0000
+Message-ID: <238858.patch.f67696718f54@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/f143b794fef55e1c12de106778bb929d39c1d26e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/f67696718f54f91bcf61e432178de631e873f4f9
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/notation/default.nix | 27 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/notation/default.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 4e00bb73f1dd..d5be2d43d2c0 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -3,8 +3,8 @@
- let
-   # These names are how they are designated in https://xanmod.org.
-   ltsVariant = {
--    version = "6.1.31";
--    hash = "sha256-quYsp6h7IV6gUT0e55FeBlS8rH9OGrqdbM1XSIYNRV4=";
-+    version = "6.1.35";
-+    hash = "sha256-CfrM2CNaGUTfkVteudL8xnAuCdZJxD5pUEC1YW9LiuU=";
-     variant = "lts";
-   };
+diff --git a/pkgs/tools/security/notation/default.nix b/pkgs/tools/security/notation/default.nix
+new file mode 100644
+index 000000000000..4c579f3f016d
+--- /dev/null
++++ b/pkgs/tools/security/notation/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "notation";
++  version = "1.0.0-rc.7";
++
++  src = fetchFromGitHub {
++    owner = "notaryproject";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-EM2QunSL88Am3zgKwgI94jET3xaVfvsa4MCtMZ3ejjU=";
++  };
++
++  vendorHash = "sha256-88PCnIm7nQB8jLzrfVOyDLXWX7RZeT31n1cwvb4Qza0=";
++
++  # This is a Go sub-module and cannot be built directly (e2e tests).
++  excludedPackages = [ "./test" ];
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "CLI tool to sign and verify OCI artifacts and container images";
++    homepage = "https://notaryproject.dev/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ aaronjheng ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 678d6a412b94..c4e973da8783 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10764,6 +10764,8 @@ with pkgs;
  
+   notary = callPackage ../tools/security/notary { };
+ 
++  notation = callPackage ../tools/security/notation { };
++
+   notify-osd = callPackage ../applications/misc/notify-osd { };
+ 
+   notes-up = callPackage ../applications/office/notes-up { };
