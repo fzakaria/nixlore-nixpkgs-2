@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amass: 3.23.2 -> 3.23.3
-Date: Wed, 21 Jun 2023 14:20:06 +0000
-Message-ID: <239000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amass: 3.23.2 -> 3.23.3
+Date: Wed, 21 Jun 2023 14:20:07 +0000
+Message-ID: <239000.patch.69ef481dd938@nixpkgs.nixlore.dev>
+In-Reply-To: <239000@nixpkgs.nixlore.dev>
+References: <239000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239000/commits/69ef481dd9383ffca58ea525d3843e43d9a1ab10
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/OWASP/Amass/compare/v3.23.2...v3.23.3
 
 Changelog: https://github.com/OWASP/Amass/releases/tag/v3.23.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239000
-base-commit: 86c5cabb2528252af054bf1c72118783ba18f1f3
+ pkgs/tools/networking/amass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
+index f01c2aa17d6d..ade6a6c60072 100644
+--- a/pkgs/tools/networking/amass/default.nix
++++ b/pkgs/tools/networking/amass/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "amass";
+-  version = "3.23.2";
++  version = "3.23.3";
+ 
+   src = fetchFromGitHub {
+     owner = "OWASP";
+     repo = "Amass";
+     rev = "v${version}";
+-    hash = "sha256-u8ARJZYd+25g3G2MoLWHZd5fgxPsj7Mtx7cROa8VvUA=";
++    hash = "sha256-aOir4ezLBNWoTaDeQDWoDdV/A+Qzbq09601297o6uDE=";
+   };
+ 
+   vendorHash = "sha256-zUl1q6rRjX958VXKnVB2YmLUpKMUtFvdh+hkIrTomes=";
