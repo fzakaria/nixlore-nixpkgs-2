@@ -1,46 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nodejs_20: 20.3.0 -> 20.3.1
-Date: Wed, 21 Jun 2023 05:07:56 +0000
-Message-ID: <238884.patch.12bbce3e6c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <238884@nixpkgs.nixlore.dev>
-References: <238884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lammps-mpi: Use a generic extraBuildInputs instead of withMpi
+Date: Wed, 21 Jun 2023 05:12:13 +0000
+Message-ID: <238771.rc1236287939@nixpkgs.nixlore.dev>
+In-Reply-To: <238771.rc1235459961@nixpkgs.nixlore.dev>
+References: <238771@nixpkgs.nixlore.dev> <238771.rc1235459961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238884/commits/12bbce3e6c2b298892768d5fb99696b8bbf73ce2
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238771#discussion_r1236287939
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following CVEs are fixed in this release:
-- CVE-2023-30581: mainModule.__proto__ Bypass Experimental Policy Mechanism (High)
-- CVE-2023-30584: Path Traversal Bypass in Experimental Permission Model (High)
-- CVE-2023-30587: Bypass of Experimental Permission Model via Node.js Inspector (High)
-- CVE-2023-30582: Inadequate Permission Model Allows Unauthorized File Watching (Medium)
-- CVE-2023-30583: Bypass of Experimental Permission Model via fs.openAsBlob() (Medium)
-- CVE-2023-30585: Privilege escalation via Malicious Registry Key manipulation during Node.js installer repair process (Medium)
-- CVE-2023-30586: Bypass of Experimental Permission Model via Arbitrary OpenSSL Engines (Medium)
-- CVE-2023-30588: Process interuption due to invalid Public Key information in x509 certificates (Medium)
-- CVE-2023-30589: HTTP Request Smuggling via Empty headers separated by CR (Medium)
-- CVE-2023-30590: DiffieHellman does not generate keys after setting a private key (Medium)
+> diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+> @@ -35,6 +38,10 @@
+>    SRD = true;
+>    REAXFF = true;
+>  }
+> +# Extra cmakeFlags to add as "-D${attr}=${value}"
+> +, extraCmakeFlags ? {}
+> +# Extra `buildInputs` - meant for packages that require more inputs
+> +, extraBuildInputs ? []
 
-https://github.com/nodejs/node/releases/tag/v20.3.1
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Using `extraBuildInputs` is a bit of a paradigm shift, that is not widely used (but an interesting approach). Wouldn't it be better to have uniform solution?
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 2f44c3e26a60..fe7a0b328a9d 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -9,8 +9,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.3.0";
--  sha256 = "sha256-G6jUlCPtOnVykGa7PqJkk+6ct9ZWjvlIWX/J70VPdDU=";
-+  version = "20.3.1";
-+  sha256 = "sha256-EqgtswZpeVm0OJs1Gl+XhImGsTE/mQGw4LPYz08/mZE=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+What kind of a solution would you like to see? I mean, unifying which ideas?
+
+> Yes, that would work. When mpi is in `propagatedBuildInputs` it would even work without special intervention.
+
+We could also add `propagatedBuildInputs` as an argument to the expression... 
+
+With a good message in `passthru.mpi = throw "...";` and a release notes entry, perhaps this is good enough for `nixos-unstable`?
+
+TBH I feel very comfortable introducing breaking changes to the interface of this package, as it was very outdated no long ago, and I doubt there were many if any, users relying on the `passthru.mpi` interface.
