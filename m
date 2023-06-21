@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] avalanchego: 1.10.15 -> 1.10.17
-Date: Wed, 21 Jun 2023 02:42:21 +0000
-Message-ID: <238866.patch.ed8eec0f1481@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #273832 from ostrolucky/relay-fix
+Date: Wed, 21 Jun 2023 02:42:22 +0000
+Message-ID: <238866.patch.b72039975346@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/ed8eec0f1481b58e8a99120440728046ed7d349b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/b720399753467194facf243c58c2901c6233ca92
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/avalanchego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
-index 7ac034568c82..b748acfa12e5 100644
---- a/pkgs/applications/networking/avalanchego/default.nix
-+++ b/pkgs/applications/networking/avalanchego/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "avalanchego";
--  version = "1.10.15";
-+  version = "1.10.17";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vx9Vfbdxd3Y0fdjpKC6LFAUEej1RHszyM5GUUGKy0zU=";
-+    hash = "sha256-KttDsSOrnaFsGHoKnYkj94U6WbHXJP2RJNtqSMs3PTo=";
-   };
- 
--  vendorHash = "sha256-br/z6k1D1r9JEECKNy7BOZzfHaaveCMUA1bKos0+p0Q=";
-+  vendorHash = "sha256-B4UuVmUf1aFu+7gFAdTLcm+iZoTwVFmBcckOXQxRuI0=";
-   # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
-   proxyVendor = true;
- 
+[nixlore: commit b720399753467194facf243c58c2901c6233ca92 is a merge and has no patch of its own.]
