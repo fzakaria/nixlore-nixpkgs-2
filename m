@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
-Date: Tue, 20 Jun 2023 14:52:11 +0000
-Message-ID: <225877.c1598946863@nixpkgs.nixlore.dev>
-In-Reply-To: <225877@nixpkgs.nixlore.dev>
-References: <225877@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jun 2023 16:23:04 +0000
+Message-ID: <225877.rc1237274736@nixpkgs.nixlore.dev>
+In-Reply-To: <225877.patch.45539f85522d@nixpkgs.nixlore.dev>
+References: <225877@nixpkgs.nixlore.dev> <225877.patch.45539f85522d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#issuecomment-1598946863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#discussion_r1237274736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/keter/default.nix b/nixos/modules/services/web-servers/keter/default.nix
+> @@ -1,53 +1,82 @@
+> [...]
+> +            type = lib.types.listOf (lib.types.submodule {
+> +              options = {
+> +                host = lib.mkOption {
+> +                  type = lib.types.str;
+> +                  description = lib.mdDoc "host";
+> +                };
+> +                port = lib.mkOption {
+> +                  type = lib.types.int;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2350
+```suggestion
+                  type = lib.types.port;
+```
