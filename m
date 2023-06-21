@@ -1,50 +1,43 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] knot-dns: 3.2.7 -> 3.2.8
-Date: Wed, 21 Jun 2023 01:43:03 +0000
-Message-ID: <238858.patch.5ea80ebacc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python311Packages.env-canada: 0.5.34 -> 0.5.35
+Date: Wed, 21 Jun 2023 01:43:04 +0000
+Message-ID: <238858.patch.db444115068d@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/5ea80ebacc7fb174794cb781db4759cb741944c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/db444115068d5026033c14e25f13cfa15defc260
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.2.8
----
- pkgs/servers/dns/knot-dns/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Diff: https://github.com/michaeldavie/env_canada/compare/refs/tags/v0.5.34...v0.5.35
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index f5a3dec64e5e..ba394429926a 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+Changelog: https://github.com/michaeldavie/env_canada/blob/v0.5.35/CHANGELOG.md
+---
+ pkgs/development/python-modules/env-canada/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
+index 9bd758342278..ec35a06c2029 100644
+--- a/pkgs/development/python-modules/env-canada/default.nix
++++ b/pkgs/development/python-modules/env-canada/default.nix
+@@ -15,7 +15,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.2.7";
-+  version = "3.2.8";
+ buildPythonPackage rec {
+   pname = "env-canada";
+-  version = "0.5.34";
++  version = "0.5.35";
+   format = "setuptools";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "d3b7872ac8aa80f7f54ddb1bb3b1e2f90ec55f7270a2c4a9338eab42b7d2767b";
-+    sha256 = "ef419a428f327def77780bc90eda763b51e6121fe548543da84b9eb96a261a6e";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "michaeldavie";
+     repo = "env_canada";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gnNncWhrqGTWq8cNVmNMzkgqW0hoglzVGrLjqyUvOIc=";
++    hash = "sha256-gHHLKviU1ZHrlBp4R3WqAwEGWiM7VuB7lOYiUIJ1J7A=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
-@@ -29,12 +29,6 @@ stdenv.mkDerivation rec {
-     ./runtime-deps.patch
-   ];
- 
--  # Upstream mistake in 3.2.7: too strict constraint.
--  postPatch = ''
--    substituteInPlace configure.ac \
--      --replace 'libngtcp2 = 0.13.0' 'libngtcp2 = 0.13.1'
--  '';
--
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [
-     gnutls liburcu libidn2 libunistring
+   propagatedBuildInputs = [
