@@ -1,48 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] linux-rt_5_10: 5.10.78-rt55 -> 5.10.184-rt90
-Date: Wed, 21 Jun 2023 15:57:28 +0000
-Message-ID: <239020.patch.5fcaa94255cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] linux_latest-libre: 19331 -> 19337
+Date: Wed, 21 Jun 2023 15:57:29 +0000
+Message-ID: <239020.patch.786896e22900@nixpkgs.nixlore.dev>
 In-Reply-To: <239020@nixpkgs.nixlore.dev>
 References: <239020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239020/commits/5fcaa94255cc52c0039a16253ab5663301c5ee25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239020/commits/786896e22900d7b5c4904997365333e83865defc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index cd8ed2a17572..65a4462bbb35 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.10.78-rt55"; # updated by ./update-rt.sh
-+  version = "5.10.184-rt90"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -17,14 +17,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "03q5lrv8gr9hnm7984pxi9kwsvxrn21qwykj60amisi2wac6r05y";
-+    sha256 = "0219qv9rxg4fi7w2s0s9y7ggral40wm2riis58hmg80z3nybxabp";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1wcw682r238qi5jgn5zk9m6j2506p9ypfax13bzhjfyjzz3h98kp";
-+      sha256 = "1cyxlc229j23yqgl65h3hgv51x76h1pppcn6ihicvc50vv7h5mjk";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 3202519f86b1..0681df9ceb31 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19331";
+-    sha256 = "063xjwhsmjm4zfcj9ivlx10nr3f36adw1aqp8dyasq83jqbwbfhd";
++    rev = "19337";
++    sha256 = "1ps7f7dfxjsl6xj6fiz5nw01an44aqsjmfmjzs8y2h0jpb7il9s5";
+   }
+ , ...
+ }:
