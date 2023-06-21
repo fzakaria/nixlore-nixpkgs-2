@@ -1,42 +1,37 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "Freya Arbjerg" <freya@arbjerg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Darktable: 4.2.1 -> 4.4.0
-Date: Wed, 21 Jun 2023 21:10:49 +0000
-Message-ID: <239053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Darktable: 4.2.1 -> 4.4.0
+Date: Wed, 21 Jun 2023 21:10:50 +0000
+Message-ID: <239053.patch.008dc892205c@nixpkgs.nixlore.dev>
+In-Reply-To: <239053@nixpkgs.nixlore.dev>
+References: <239053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239053/commits/008dc892205c39230477ad197ff6f06971f38388
 X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/darktable-org/darktable/releases/tag/release-4.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I have tested basic functionality of the `darktable` executable
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239053
-base-commit: c09bf88297b6fc7b7b902fcf06e194756221579c
+ pkgs/applications/graphics/darktable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index b00e8f822ad2..8488e4c6d153 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -58,12 +58,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.2.1";
++  version = "4.4.0";
+   pname = "darktable";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    sha256 = "603a39c6074291a601f7feb16ebb453fd0c5b02a6f5d3c7ab6db612eadc97bac";
++    sha256 = "8887fc34abd97c4998b0888c3197e0c509d63bdeab2238906915319811f3b080";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja llvm_13 pkg-config intltool perl desktop-file-utils wrapGAppsHook ];
