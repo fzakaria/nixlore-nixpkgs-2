@@ -1,17 +1,27 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "gunar" <gunar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.42.0 -> 2.44.0
-Date: Wed, 21 Jun 2023 18:05:51 +0000
-Message-ID: <238958.r1491393511@nixpkgs.nixlore.dev>
-In-Reply-To: <238958@nixpkgs.nixlore.dev>
-References: <238958@nixpkgs.nixlore.dev>
+Subject: Package request: CLBlast
+Date: Wed, 21 Jun 2023 18:20:14 +0000
+Message-ID: <239031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238958#pullrequestreview-1491393511
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239031
+X-GitHub-Login: gunar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+> CLBlast is a lightweight, performant and tunable OpenCL BLAS library written in C++11. It is designed to leverage the full performance potential of a wide variety of OpenCL devices from different vendors, including desktop and laptop GPUs, embedded GPUs, and other accelerators. CLBlast implements BLAS routines: basic linear algebra subprograms operating on vectors and matrices.
+
+I'd like to be able to use CLBlast on NixOS so I can run [whisper.cpp on my Thinkad X1 Nano Gen2 on the GPU (more efficient) instead of on the CPU](https://github.com/ggerganov/whisper.cpp#opencl-gpu-support-via-clblast).
+
+**Metadata**
+
+* homepage URL: https://github.com/CNugteren/CLBlast
+* source URL: https://github.com/CNugteren/CLBlast
+* license: Apache
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239031
