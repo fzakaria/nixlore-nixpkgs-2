@@ -1,52 +1,56 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildMozillaMach: pin icu to 72
-Date: Wed, 21 Jun 2023 00:50:37 +0000
-Message-ID: <238853.patch.0a7581f6a9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildMozilaMach: use latest icu from 115.0
+Date: Wed, 21 Jun 2023 00:50:38 +0000
+Message-ID: <238853.patch.760a5fd603c9@nixpkgs.nixlore.dev>
 In-Reply-To: <238853@nixpkgs.nixlore.dev>
 References: <238853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238853/commits/0a7581f6a9dcc5cc291fea50286657f0bdd021e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238853/commits/760a5fd603c9bed28675c3886dbea121384f13c6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an issue where the timezone would not be correctly read, due to a
-behavior change in icu 73, where the path to the timezone is now read
-using realpath instead of readlink.
+The beta and devedition browsers already require icu73, so we need to
+relax this pin again.
 
-This leads lookups for /etc/localtime into the nix store, instead of
-into /etc/zoneinfo, which gets blocked by sandboxing.
+firefox-beta-unwrapped> 0:24.92 ERROR: Requested 'icu-i18n >= 73.1' but version of icu-i18n is 72.1
 
-Reported upstream at https://bugzilla.mozilla.org/show_bug.cgi?id=1839287.
-
-(cherry picked from commit 549e40bff0d1c498ad033c82bb59dcbee78fdbe5)
+(cherry picked from commit e13e01a80af97cf4ee05b31e1e716a2ee3db427d)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index ae7223ec721b..3c62c81b74ee 100644
+index 3c62c81b74ee..b2a954e9b1c8 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -54,7 +54,7 @@
+@@ -54,6 +54,7 @@
  , glib
  , gnum4
  , gtk3
--, icu
-+, icu72
++, icu
+ , icu72
  , libGL
  , libGLU
- , libevent
-@@ -427,7 +427,9 @@ buildStdenv.mkDerivation ({
+@@ -427,9 +428,6 @@ buildStdenv.mkDerivation ({
      freetype
      glib
      gtk3
--    icu
-+    # icu73 changed how it follows symlinks which breaks in the firefox sandbox
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
-+    icu72
+-    # icu73 changed how it follows symlinks which breaks in the firefox sandbox
+-    # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
+-    icu72
      libffi
      libGL
      libGLU
+@@ -457,6 +455,9 @@ buildStdenv.mkDerivation ({
+     zip
+     zlib
+   ]
++  # icu73 changed how it follows symlinks which breaks in the firefox sandbox
++  # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
++  ++ [ (if (lib.versionAtLeast version "115") then icu else icu72) ]
+   ++ [ (if (lib.versionAtLeast version "103") then nss_latest else nss_esr) ]
+   ++ lib.optional  alsaSupport alsa-lib
+   ++ lib.optional  jackSupport libjack2
