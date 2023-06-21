@@ -1,39 +1,69 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dhcpdump: rework packaging, fix cross compilation
-Date: Wed, 21 Jun 2023 08:48:44 +0000
-Message-ID: <238918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dhcpdump: rework packaging, fix cross compilation
+Date: Wed, 21 Jun 2023 08:48:45 +0000
+Message-ID: <238918.patch.995dc69ca4a3@nixpkgs.nixlore.dev>
+In-Reply-To: <238918@nixpkgs.nixlore.dev>
+References: <238918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238918/commits/995dc69ca4a345e10f5d0f714ce05a0a14ed25e1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238918
-base-commit: 7b697d9698d5ae350e49e8eeb05c568708bdd9f0
+ pkgs/tools/networking/dhcpdump/default.nix | 31 +++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcpdump/default.nix b/pkgs/tools/networking/dhcpdump/default.nix
+index d940731c7c95..345b8914a572 100644
+--- a/pkgs/tools/networking/dhcpdump/default.nix
++++ b/pkgs/tools/networking/dhcpdump/default.nix
+@@ -1,21 +1,40 @@
+-{ lib, stdenv, fetchurl, libpcap, perl }:
++{ lib
++, stdenv
++, fetchurl
++, perl
++, installShellFiles
++, libpcap
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dhcpdump";
+   version = "1.8";
+ 
+   src = fetchurl {
+-    url = "mirror://ubuntu/pool/universe/d/dhcpdump/dhcpdump_${version}.orig.tar.gz";
+-    sha256 = "143iyzkqvhj4dscwqs75jvfr4wvzrs11ck3fqn5p7yv2h50vjpkd";
++    url = "http://www.mavetju.org/download/dhcpdump-${version}.tar.gz";
++    hash = "sha256-bV65QYFi+3OLxW5MFoLOf3OS3ZblaMyZbkTCjef3cZA=";
+   };
+ 
+-  buildInputs = [libpcap perl];
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    perl # pod2man
++    installShellFiles
++  ];
++
++  buildInputs = [
++    libpcap
++  ];
+ 
+   hardeningDisable = [ "fortify" ];
+ 
+   installPhase = ''
+-    mkdir -pv $out/bin
+-    cp dhcpdump $out/bin
++    runHook preBuild
++
++    install -Dm555 dhcpdump "$out/bin/dhcpdump"
++    installManPage dhcpdump.8
++
++    runHook postBuild
+   '';
+ 
+   meta = with lib; {
