@@ -1,32 +1,30 @@
-From: "bradzacher" <bradzacher@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_NodeJS_June_20th_2023_security_patches_-_16.20.?= =?utf-8?q?0_=E2=86=92_16.20.1,_18.16.0_=E2=86=92_18.16.1,_20.3.0_?= =?utf-8?q?=E2=86=92_20.3.1?=
-Date: Wed, 21 Jun 2023 03:07:32 +0000
-Message-ID: <238869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-06-21
+Date: Wed, 21 Jun 2023 03:22:15 +0000
+Message-ID: <238870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238869
-X-GitHub-Login: bradzacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238870
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nodejs.org/en/blog/vulnerability/june-2023-security-releases
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-- Package name: NodeJS
-- Latest released version: 16.20.1, 18.16.1, 20.3.1
+https://github.com/NixOS/nixpkgs/actions/runs/5329644215
 
-- Current version on the unstable channel: 16.20.0, 18.16.0, 20.3.0
-- Current version on the stable/release channel: 16.20.0, 18.16.0, 20.3.0
+These providers failed to update:
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+```
 
-**Notify maintainers**
-
-@marsam @cko @gilligan @cillianderoiste
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238869
+GitHub: https://github.com/NixOS/nixpkgs/pull/238870
+base-commit: db261a3a10a2e2e104175ea30f0d8ffc52736276
