@@ -1,40 +1,76 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.domain-local-await:_0.2.0_=E2=86=92_0?= =?utf-8?q?.2.1;_ocamlPackages.thread-table:_init_at_0.1.0?=
-Date: Wed, 21 Jun 2023 10:41:35 +0000
-Message-ID: <238937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.thread-table: init at 0.1.0
+Date: Wed, 21 Jun 2023 10:41:36 +0000
+Message-ID: <238937.patch.44ff8583ff17@nixpkgs.nixlore.dev>
+In-Reply-To: <238937@nixpkgs.nixlore.dev>
+References: <238937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238937/commits/44ff8583ff176ff1de7e928b729eebd0c9ed45b9
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The new version introduces a new dependency that needs to propagate. In my AMD Ryzen Zen 3 machine, I was able to build `thread-table`, `domain-local-await`, and `eio`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238937
-base-commit: 86a9533155ed8a204f9920a9b253c6cc070eab03
+ .../ocaml-modules/thread-table/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/thread-table/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/thread-table/default.nix b/pkgs/development/ocaml-modules/thread-table/default.nix
+new file mode 100644
+index 000000000000..497572c4f413
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/thread-table/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchurl
++, buildDunePackage
++, alcotest
++, mdx
++}:
++
++buildDunePackage rec {
++  pname = "thread-table";
++  version = "0.1.0";
++
++  minimalOCamlVersion = "4.08";
++
++  src = fetchurl {
++    url = "https://github.com/ocaml-multicore/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "d84BwC9W5udWJgYuaQwmA1e2d6uk0v210M7nK72VjXs=";
++  };
++
++  doCheck = true;
++
++  checkInputs = [
++    alcotest
++    mdx
++  ];
++
++  nativeCheckInputs = [
++    mdx.bin
++  ];
++
++  meta = {
++    homepage = "https://github.com/ocaml-multicore/ocaml-${pname}";
++    changelog = "https://github.com/ocaml-multicore/ocaml-${pname}/raw/${version}/CHANGES.md";
++    description = "A lock-free thread-safe integer keyed hash table";
++    license = with lib.licenses; [ isc ];
++    maintainers = with lib.maintainers; [ toastal ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index afc1a1524dcc..11547ffad976 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1603,6 +1603,8 @@ let
+ 
+     theora = callPackage ../development/ocaml-modules/theora { };
+ 
++    thread-table = callPackage ../development/ocaml-modules/thread-table { };
++
+     timed = callPackage ../development/ocaml-modules/timed { };
+ 
+     tiny_httpd = callPackage ../development/ocaml-modules/tiny_httpd { };
