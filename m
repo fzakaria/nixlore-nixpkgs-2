@@ -1,39 +1,53 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] signalbackup-tools: 20230625 -> 20230626
-Date: Wed, 21 Jun 2023 01:44:13 +0000
-Message-ID: <238858.patch.d91722b8408d@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] starship: Remove INSIDE_EMACS checks (#239039)
+Date: Wed, 21 Jun 2023 01:44:14 +0000
+Message-ID: <238858.patch.590afaa69f00@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/d91722b8408d74e2130c7207b49bb3e4cee57ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/590afaa69f0038ecf5a6a11bf324e8d4d89d4374
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20230625...20230626
+Many of the terminals supported inside emacs work perfectly fine with STARSHIP.
+The TERM=dumb case already handles the tramp and eterm cases, so as far as I can
+tell, this is basically just a check for the benefit of OLD versions of
+term-mode (see
+https://www.emacswiki.org/emacs/AnsiTerm#:~:text=Historically%2C%20'M%2Dx%20ansi%2Dterm,the%20older%20'C%2Dc'%20binding.,
+which indicates that it also now handles colors)
 ---
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/starship.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 32bba88630fb..7efd99b8152d 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
+index cacad8eafe3d..9dca39da5edc 100644
+--- a/nixos/modules/programs/starship.nix
++++ b/nixos/modules/programs/starship.nix
+@@ -43,21 +43,21 @@ in
  
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20230625";
-+  version = "20230626";
+   config = mkIf cfg.enable {
+     programs.bash.${initOption} = ''
+-      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm") ]]; then
++      if [[ $TERM != "dumb" ]]; then
+         export STARSHIP_CONFIG=${settingsFile}
+         eval "$(${pkgs.starship}/bin/starship init bash)"
+       fi
+     '';
  
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-dtLCa0ufLrIpYAaK2RwnB01S1P2cmCXUjOIrfCiHE+8=";
-+    hash = "sha256-5FdiWmD7Z/Dk39om2NneckINQ2stw7EobmpcuzSC+5c=";
-   };
+     programs.fish.${initOption} = ''
+-      if test "$TERM" != "dumb" -a \( -z "$INSIDE_EMACS" -o "$INSIDE_EMACS" = "vterm" \)
++      if test "$TERM" != "dumb"
+         set -x STARSHIP_CONFIG ${settingsFile}
+         eval (${pkgs.starship}/bin/starship init fish)
+       end
+     '';
  
-   postPatch = ''
+     programs.zsh.${initOption} = ''
+-      if [[ $TERM != "dumb" && (-z $INSIDE_EMACS || $INSIDE_EMACS == "vterm") ]]; then
++      if [[ $TERM != "dumb" ]]; then
+         export STARSHIP_CONFIG=${settingsFile}
+         eval "$(${pkgs.starship}/bin/starship init zsh)"
+       fi
