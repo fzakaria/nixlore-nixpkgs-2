@@ -1,19 +1,38 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.sway: don't use ORC
-Date: Wed, 21 Jun 2023 19:20:26 +0000
-Message-ID: <238997.r1491466867@nixpkgs.nixlore.dev>
-In-Reply-To: <238997@nixpkgs.nixlore.dev>
-References: <238997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containerlab: 0.41.2 -> 0.42.0
+Date: Wed, 21 Jun 2023 19:20:37 +0000
+Message-ID: <239038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238997#pullrequestreview-1491466867
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239038
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-It basically seems fine to me but would you mind briefly documenting in the commit message why we're making these changes (1-2 sentences and a link to https://github.com/NixOS/nixpkgs/issues/238642 should be enough)? Commit messages / documentation is important to me. I can also take care of it if you don't want.
+###### Things done
 
-And did you test if everything looks fine with a Nixpkgs revision where the OCR part fails? I'm asking because it could fail for good reasons. I'm also not keen on removing OCR tbh. It was never required but it always provided the extra security that the text rendering works properly (this already caused issues in the past - with Chromium as well). But we can certainly drop the OCR support for now as long as someone can confirm that only the OCR is the issue.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [<c] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239038
+base-commit: b3f5bcf0be3e15226b0e9d698aa734ee098aa08f
