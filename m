@@ -1,40 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.graphene-django: 3.1.1 -> 3.1.2
-Date: Wed, 21 Jun 2023 23:55:53 +0000
-Message-ID: <239066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.graphene-django: 3.1.1 -> 3.1.2
+Date: Wed, 21 Jun 2023 23:55:54 +0000
+Message-ID: <239066.patch.5aaaa6baea3e@nixpkgs.nixlore.dev>
+In-Reply-To: <239066@nixpkgs.nixlore.dev>
+References: <239066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239066/commits/5aaaa6baea3e090de6ce69e578b70be7e9487406
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/graphql-python/graphene-django/releases/tag/v3.1.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239066
-base-commit: d208b9fea436df72b9aeb76ee693b6f30d418833
+ pkgs/development/python-modules/graphene-django/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/graphene-django/default.nix b/pkgs/development/python-modules/graphene-django/default.nix
+index 069eae162bd6..68dc792aecfb 100644
+--- a/pkgs/development/python-modules/graphene-django/default.nix
++++ b/pkgs/development/python-modules/graphene-django/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "graphene-django";
+-  version = "3.1.1";
++  version = "3.1.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "graphql-python";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xMEC2GEP39UVWqdLQMRjLOn93PY0aJWEnQRcn8YwxWo=";
++    hash = "sha256-VQwDK9FRbHy/AFbdZKmvl5e52smSCyWTrs00DvJqVmo=";
+   };
+ 
+   postPatch = ''
