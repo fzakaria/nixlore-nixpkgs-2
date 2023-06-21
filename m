@@ -1,15 +1,45 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge pull request #273878 from numinit/nebula-startup-race
-Date: Wed, 21 Jun 2023 02:43:31 +0000
-Message-ID: <238866.patch.223b0a4fd777@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] wasm-tools: 1.0.52 -> 1.0.54
+Date: Wed, 21 Jun 2023 02:43:32 +0000
+Message-ID: <238866.patch.f9484cfa2f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/223b0a4fd77724805839859972e6502bc388fb98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/f9484cfa2f7abf7f02dc10c116accd2b0d9b1a9e
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 223b0a4fd77724805839859972e6502bc388fb98 is a merge and has no patch of its own.]
+---
+ pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
+index 26d3d34e58c4..443cfa85f808 100644
+--- a/pkgs/tools/misc/wasm-tools/default.nix
++++ b/pkgs/tools/misc/wasm-tools/default.nix
+@@ -5,19 +5,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-tools";
+-  version = "1.0.52";
++  version = "1.0.54";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-6x2H+WY23XxBWmAqD2Lsc4TdCY76XiR/BhSU++XuIFY=";
++    hash = "sha256-ZiOuD7aiBI1virfcXzxHnX5/uPZRc+Nntg24K2b9Mbo=";
+     fetchSubmodules = true;
+   };
+ 
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-1YnoHL+FKXhopcW0Scya22sRBwantRH9gF7w/rxU0H8=";
++  cargoHash = "sha256-OPNxs5WSQEatIJQ48GYjCzwM4twvQd38W/xsFgU9dB0=";
+   cargoBuildFlags = [ "--package" "wasm-tools" ];
+   cargoTestFlags = [ "--all" ];
+ 
