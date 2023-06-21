@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] automatic-timezoned: 1.0.131 -> 1.0.137
-Date: Wed, 21 Jun 2023 02:42:20 +0000
-Message-ID: <238866.patch.bccc6afcce6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] avalanchego: 1.10.15 -> 1.10.17
+Date: Wed, 21 Jun 2023 02:42:21 +0000
+Message-ID: <238866.patch.ed8eec0f1481@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/bccc6afcce6a3ad01732c4082526e1c2bc3d48c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/ed8eec0f1481b58e8a99120440728046ed7d349b
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
+ pkgs/applications/networking/avalanchego/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
-index f6bfe6db6958..edc02b3f4465 100644
---- a/pkgs/tools/system/automatic-timezoned/default.nix
-+++ b/pkgs/tools/system/automatic-timezoned/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
+index 7ac034568c82..b748acfa12e5 100644
+--- a/pkgs/applications/networking/avalanchego/default.nix
++++ b/pkgs/applications/networking/avalanchego/default.nix
+@@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "1.0.131";
-+  version = "1.0.137";
+ buildGoModule rec {
+   pname = "avalanchego";
+-  version = "1.10.15";
++  version = "1.10.17";
  
    src = fetchFromGitHub {
-     owner = "maxbrunet";
+     owner = "ava-labs";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-92OpvUt+0iN+UdEGjDdVCjUUlbuOjUgOjc+DGMUnx9U=";
-+    sha256 = "sha256-+/P+pt79kGIr399c3oTwqbvtMc1nJNRhBYmYJsLrmDg=";
+-    hash = "sha256-vx9Vfbdxd3Y0fdjpKC6LFAUEej1RHszyM5GUUGKy0zU=";
++    hash = "sha256-KttDsSOrnaFsGHoKnYkj94U6WbHXJP2RJNtqSMs3PTo=";
    };
  
--  cargoHash = "sha256-FaQwxt3XcDOXlzcKEdMyE9TpmGykQOnJdxtM3EqMpfU=";
-+  cargoHash = "sha256-QCWlyuoogrU09JvP+X5If1KcYjaoL0zVhBexXwSqc1U=";
+-  vendorHash = "sha256-br/z6k1D1r9JEECKNy7BOZzfHaaveCMUA1bKos0+p0Q=";
++  vendorHash = "sha256-B4UuVmUf1aFu+7gFAdTLcm+iZoTwVFmBcckOXQxRuI0=";
+   # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
+   proxyVendor = true;
  
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
