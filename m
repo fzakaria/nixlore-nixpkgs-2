@@ -1,55 +1,41 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] git-relevant-history: init package at 2022-09-15
-Date: Wed, 21 Jun 2023 11:26:32 +0000
-Message-ID: <238952.patch.579ed210a193@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-relevant-history: add metadata
+Date: Wed, 21 Jun 2023 11:26:33 +0000
+Message-ID: <238952.patch.bafb64e3fb2e@nixpkgs.nixlore.dev>
 In-Reply-To: <238952@nixpkgs.nixlore.dev>
 References: <238952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952/commits/579ed210a1931fb85e6833cbfa7b64fda980bb87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952/commits/bafb64e3fb2e6201d4995e25f177478561676aee
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-relevant-history/default.nix             | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                  |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-relevant-history/default.nix
+ .../git-relevant-history/default.nix                   | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/version-management/git-relevant-history/default.nix b/pkgs/applications/version-management/git-relevant-history/default.nix
-new file mode 100644
-index 000000000000..ba56d1ff3820
---- /dev/null
+index ba56d1ff3820..c4cb223d253b 100644
+--- a/pkgs/applications/version-management/git-relevant-history/default.nix
 +++ b/pkgs/applications/version-management/git-relevant-history/default.nix
-@@ -0,0 +1,16 @@
-+{ fetchFromGitHub, python3, git, git-filter-repo }:
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, python3, git, git-filter-repo }:
++{ lib, fetchFromGitHub, python3, git, git-filter-repo }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "git-relevant-history";
+@@ -13,4 +13,12 @@ python3.pkgs.buildPythonApplication rec {
+     git git-filter-repo
+     python3.pkgs.docopt
+   ];
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "git-relevant-history";
-+  version = "2022-09-15";
-+  src = fetchFromGitHub {
-+    owner = "rainlabs-eu";
-+    repo = pname;
-+    rev = "84552324d7cb4790db86282fc61bf98a05b7a4fd";
-+    hash = "sha256-46a6TR1Hi3Lg2DTmOp1aV5Uhd4IukTojZkA3TVbTnRY=";
++  meta = with lib; {
++    description = "Extract only relevant history from git repo";
++    homepage = "https://github.com/rainlabs-eu/git-relevant-history";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = [ maintainers.bendlas ];
 +  };
-+  propagatedBuildInputs = [
-+    git git-filter-repo
-+    python3.pkgs.docopt
-+  ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec146342702a..063b4ee2567f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2097,6 +2097,8 @@ with pkgs;
-     util-linux = if stdenv.isLinux then util-linuxMinimal else util-linux;
-   };
- 
-+  git-relevant-history = callPackage ../applications/version-management/git-relevant-history { };
-+
-   git-remote-codecommit = python3Packages.callPackage ../applications/version-management/git-remote-codecommit { };
- 
-   gitRepo = git-repo;
+ }
