@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] allure: 2.24.1 -> 2.25.0
-Date: Wed, 21 Jun 2023 02:42:08 +0000
-Message-ID: <238866.patch.f83bb17bb65c@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] android-udev-rules: 20231124 -> 20231207
+Date: Wed, 21 Jun 2023 02:42:09 +0000
+Message-ID: <238866.patch.81c97f004c89@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/f83bb17bb65c21a8f3c198aee0ee871d65c3cc4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/81c97f004c89d26ab2de997180cab9b12419f3fc
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/allure/default.nix | 4 ++--
+ pkgs/os-specific/linux/android-udev-rules/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
-index 30b8a11a420d..9cbe3cc1034a 100644
---- a/pkgs/development/tools/allure/default.nix
-+++ b/pkgs/development/tools/allure/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
+index b5f879c1bd31..7765ce0aa52a 100644
+--- a/pkgs/os-specific/linux/android-udev-rules/default.nix
++++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
+@@ -6,13 +6,13 @@
  
- let
-   pname = "allure";
--  version = "2.24.1";
-+  version = "2.25.0";
- in
  stdenv.mkDerivation rec {
-   inherit pname version;
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   pname = "android-udev-rules";
+-  version = "20231124";
++  version = "20231207";
  
-   src = fetchurl {
-     url = "https://github.com/allure-framework/allure2/releases/download/${version}/allure-${version}.tgz";
--    sha256 = "sha256-pUNHE1bJclo8fsHBj6FUHqp6SZtC+RCrmICgn9/PL9c=";
-+    sha256 = "sha256-eR26rvrLla7kcrr/IYKXFlV8jKCwKUjpUj6/oLrz9sA=";
+   src = fetchFromGitHub {
+     owner = "M0Rf30";
+     repo = "android-udev-rules";
+     rev = version;
+-    hash = "sha256-pDAAC8RibPtkhVVz5WPj/eUjz0A+8bZt/pjzG8zpaE4=";
++    hash = "sha256-wNGIDOHbQ4qtKqtGqLOGEopWgnox3cATY77daRNVUFM=";
    };
-   dontConfigure = true;
-   dontBuild = true;
+ 
+   installPhase = ''
