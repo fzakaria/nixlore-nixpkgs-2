@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.26.4+k3s1 -> 1.27.1+k3s1
-Date: Wed, 21 Jun 2023 13:58:05 +0000
-Message-ID: <231342.closed.1687355885@nixpkgs.nixlore.dev>
-In-Reply-To: <231342@nixpkgs.nixlore.dev>
-References: <231342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal_1_8: 1.8.1 -> 1.8.2
+Date: Wed, 21 Jun 2023 22:30:43 +0000
+Message-ID: <231101.c1601762692@nixpkgs.nixlore.dev>
+In-Reply-To: <231101@nixpkgs.nixlore.dev>
+References: <231101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231342
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231101#issuecomment-1601762692
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What's required to get this merged? The patch release 1.8.2 includes some relevant bug fixes.
