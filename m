@@ -1,27 +1,34 @@
-From: "gunar" <gunar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: CLBlast
-Date: Wed, 21 Jun 2023 18:20:14 +0000
-Message-ID: <239031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Linux kernel updates 2023-06-21
+Date: Wed, 21 Jun 2023 18:22:15 +0000
+Message-ID: <239020.c1601362727@nixpkgs.nixlore.dev>
+In-Reply-To: <239020@nixpkgs.nixlore.dev>
+References: <239020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239031
-X-GitHub-Login: gunar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239020#issuecomment-1601362727
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 239020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> CLBlast is a lightweight, performant and tunable OpenCL BLAS library written in C++11. It is designed to leverage the full performance potential of a wide variety of OpenCL devices from different vendors, including desktop and laptop GPUs, embedded GPUs, and other accelerators. CLBlast implements BLAS routines: basic linear algebra subprograms operating on vectors and matrices.
+  16 packages built:
 
-I'd like to be able to use CLBlast on NixOS so I can run [whisper.cpp on my Thinkad X1 Nano Gen2 on the GPU (more efficient) instead of on the CPU](https://github.com/ggerganov/whisper.cpp#opencl-gpu-support-via-clblast).
-
-**Metadata**
-
-* homepage URL: https://github.com/CNugteren/CLBlast
-* source URL: https://github.com/CNugteren/CLBlast
-* license: Apache
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239031
+- linuxKernel.kernels.linux_4_14
+- linuxKernel.kernels.linux_4_14.dev
+- linuxKernel.kernels.linux_4_19
+- linuxKernel.kernels.linux_4_19.dev
+- linuxKernel.kernels.linux_5_10
+- linuxKernel.kernels.linux_5_10.dev
+- linuxKernel.kernels.linux_5_15
+- linuxKernel.kernels.linux_5_15.dev
+- linuxKernel.kernels.linux_5_4
+- linuxKernel.kernels.linux_5_4.dev
+- linuxKernel.kernels.linux_6_3
+- linuxKernel.kernels.linux_6_3.dev
+- linuxKernel.kernels.linux_latest_libre
+- linuxKernel.kernels.linux_latest_libre.dev
+- linuxKernel.kernels.linux_rt_5_10
+- linuxKernel.kernels.linux_rt_5_10.dev
