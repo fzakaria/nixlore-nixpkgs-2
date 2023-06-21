@@ -1,40 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python310Packages.ttp: 0.9.4 -> 0.9.5
-Date: Wed, 21 Jun 2023 01:44:08 +0000
-Message-ID: <238858.patch.29494544681b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python310Packages.trainer: 0.0.26 -> 0.0.27
+Date: Wed, 21 Jun 2023 01:44:09 +0000
+Message-ID: <238858.patch.10bcfb6f741c@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/29494544681b421f3836825646863aa9c6ac2a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/10bcfb6f741c040b2d3c1f786dd7351557614805
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dmulyalin/ttp/releases/tag/0.9.5
+https://github.com/coqui-ai/Trainer/releases/tag/v0.0.27
 ---
- pkgs/development/python-modules/ttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trainer/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
-index 9fc1c5eff2a1..1807fdcf2b12 100644
---- a/pkgs/development/python-modules/ttp/default.nix
-+++ b/pkgs/development/python-modules/ttp/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
+index 78bc04fceb4a..ea4f0e265d7f 100644
+--- a/pkgs/development/python-modules/trainer/default.nix
++++ b/pkgs/development/python-modules/trainer/default.nix
+@@ -1,13 +1,11 @@
+ { lib
+ , buildPythonPackage
+-, fetchpatch
+ , fetchFromGitHub
+-, pythonAtLeast
  
- buildPythonPackage rec {
-   pname = "ttp";
--  version = "0.9.4";
-+  version = "0.9.5";
-   format = "pyproject";
+ , coqpit
+ , fsspec
+ , torch-bin
+-, tensorboardx
++, tensorboard
+ , protobuf
+ , psutil
  
-   src = fetchFromGitHub {
-     owner = "dmulyalin";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-iZJ38NQnofW9awisY5cFBIN1rjXinA6CpJYSCCnNaOY=";
-+    hash = "sha256-IWqPFspERBVkjsTYTAkOTOrugq4fD65Q140G3SCEV0w=";
+@@ -18,7 +16,7 @@
+ 
+ let
+   pname = "trainer";
+-  version = "0.0.26";
++  version = "0.0.27";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -28,7 +26,7 @@ buildPythonPackage {
+     owner = "coqui-ai";
+     repo = "Trainer";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-poC1aCXBb5mjZvqQjxhiv3+mKK262rxisgkHvAuNCsk=";
++    hash = "sha256-2uITlcaGcRujhSZPK746d13X8ZrgaGbfMZruLmTpQIs=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -41,7 +39,7 @@ buildPythonPackage {
+     protobuf
+     psutil
+     soundfile
+-    tensorboardx
++    tensorboard
+     torch-bin
+   ];
+ 
