@@ -1,59 +1,104 @@
-From: "David Knaack" <davidkna@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] openai-whisper-cpp: enable CoreML support
-Date: Wed, 21 Jun 2023 01:43:14 +0000
-Message-ID: <238858.patch.6793b22be389@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python310Packages.matplotx: init at 0.3.10 (#227075)
+Date: Wed, 21 Jun 2023 01:43:15 +0000
+Message-ID: <238858.patch.c4e14009dc74@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/6793b22be3896c5b7554db5daaa3c8f8ec3919ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/c4e14009dc741f02e15a1c228c73f84ec7e36c5b
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: wegank <9713184+wegank@users.noreply.github.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/audio/openai-whisper-cpp/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix                 | 4 ++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/matplotx/default.nix       | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/matplotx/default.nix
 
-diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-index 5ebfcbec8286..c41c461acf0b 100644
---- a/pkgs/tools/audio/openai-whisper-cpp/default.nix
-+++ b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-@@ -6,6 +6,7 @@
- , wget
- , Accelerate
- , CoreGraphics
-+, CoreML
- , CoreVideo
- }:
+diff --git a/pkgs/development/python-modules/matplotx/default.nix b/pkgs/development/python-modules/matplotx/default.nix
+new file mode 100644
+index 000000000000..7acb17c93667
+--- /dev/null
++++ b/pkgs/development/python-modules/matplotx/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, setuptools
++, matplotlib
++, numpy
++, networkx
++, pypng
++, scipy
++}:
++
++buildPythonPackage rec {
++  pname = "matplotx";
++  version = "0.3.10";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "nschloe";
++    repo = "matplotx";
++    rev = "v${version}";
++    hash = "sha256-EWEiEY23uFwd/vgWVLCH/buUmgRqz1rqqlJEdXINYMg=";
++  };
++
++  propagatedBuildInputs = [
++    setuptools
++    matplotlib
++    numpy
++  ];
++
++  passthru.optional-dependencies = {
++    all = [
++      networkx
++      pypng
++      scipy
++    ];
++    contour = [ networkx ];
++    spy = [
++      pypng
++      scipy
++    ];
++  };
++
++  checkInputs = passthru.optional-dependencies.all;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    "tests/test_spy.py" # Requires meshzoo (non-free) and pytest-codeblocks (not packaged)
++  ];
++
++  pythonImportsCheck = [ "matplotx" ];
++
++  meta = {
++    homepage = "https://github.com/nschloe/matplotx";
++    description = "More styles and useful extensions for Matplotlib";
++    changelog = "https://github.com/nschloe/matplotx/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ swflint ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a8949202ad9..d344b9788fe5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6123,6 +6123,8 @@ self: super: with self; {
  
-@@ -28,8 +29,10 @@ stdenv.mkDerivation rec {
+   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };
  
-   nativeBuildInputs = [ makeWrapper ];
++  matplotx = callPackage ../development/python-modules/matplotx { };
++
+   matrix-api-async = callPackage ../development/python-modules/matrix-api-async { };
  
--  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreVideo ];
-+  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreML CoreVideo ];
- 
-+  WHISPER_COREML = lib.optionalString stdenv.isDarwin "1";
-+  WHISPER_COREML_ALLOW_FALLBACK = lib.optionalString stdenv.isDarwin "1";
-   makeFlags = [ "main" "stream" ];
- 
-   installPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7581f2f2cda5..b2d1ef35c125 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19170,8 +19170,8 @@ with pkgs;
- 
-   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
- 
--  openai-whisper-cpp = callPackage ../tools/audio/openai-whisper-cpp {
--    inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-+  openai-whisper-cpp = darwin.apple_sdk_11_0.callPackage ../tools/audio/openai-whisper-cpp {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Accelerate CoreGraphics CoreML CoreVideo;
-   };
- 
-   opengrok = callPackage ../development/tools/misc/opengrok { };
+   matrix-client = callPackage ../development/python-modules/matrix-client { };
