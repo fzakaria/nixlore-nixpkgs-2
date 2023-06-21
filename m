@@ -1,32 +1,31 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] buildbot: unset SQLALCHEMY_SILENCE_UBER_WARNING
-Date: Wed, 21 Jun 2023 01:43:45 +0000
-Message-ID: <238858.patch.cf1833926543@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] nixos/pixelfed: Fix missing php modules for pixelfed-horizon
+Date: Wed, 21 Jun 2023 01:43:46 +0000
+Message-ID: <238858.patch.81ecd2c3015d@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/cf1833926543fdd514f6c675a83f0922a6892966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/81ecd2c3015df0333b7bfd53859f8316a8ba53b9
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/buildbot/master.nix           | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/services/web-apps/pixelfed.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-index eacf45074f4f..68b5d8ed373a 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/master.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-@@ -120,9 +120,6 @@ let
-       substituteInPlace buildbot/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
-     '';
- 
--    # Silence the depreciation warning from SqlAlchemy
--    SQLALCHEMY_SILENCE_UBER_WARNING = 1;
--
-     # TimeoutErrors on slow machines -> aarch64
-     doCheck = !stdenv.isAarch64;
- 
+diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+index b0c92aac979f..a696d3f9323f 100644
+--- a/nixos/modules/services/web-apps/pixelfed.nix
++++ b/nixos/modules/services/web-apps/pixelfed.nix
+@@ -24,7 +24,7 @@ let
+     if [[ "$USER" != ${user} ]]; then
+       sudo='exec /run/wrappers/bin/sudo -u ${user}'
+     fi
+-    $sudo ${cfg.phpPackage}/bin/php artisan "$@"
++    $sudo ${phpPackage}/bin/php artisan "$@"
+   '';
+   dbSocket = {
+     "pgsql" = "/run/postgresql";
