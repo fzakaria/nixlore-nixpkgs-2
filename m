@@ -1,70 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_framac:_27.1_(Cobalt)_=E2=86=92_28.0_(Nickel)?=
-Date: Wed, 21 Jun 2023 02:42:15 +0000
-Message-ID: <238866.patch.a2b78690c34c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_020/100]_coqPackages.QuickChick:_1.6.5_=E2=86=92_2.0.1?=
+Date: Wed, 21 Jun 2023 02:42:16 +0000
+Message-ID: <238866.patch.0c38aa9ce82a@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/a2b78690c34c2d1d1e3bd175f3f7e572b225d930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/0c38aa9ce82a6b2f17b61201bb21252c5a9f39c6
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/frama-c/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix                     | 4 +---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/coq-modules/QuickChick/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index e1a6b8c34162..4b6cadfcfa82 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -28,6 +28,7 @@ let
-     sexplib0
-     parsexp
-     base
-+    unionFind
-     yojson
-     zarith
-   ];
-@@ -36,12 +37,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "frama-c";
--  version = "27.1";
--  slang   = "Cobalt";
-+  version = "28.0";
-+  slang   = "Nickel";
- 
-   src = fetchurl {
-     url  = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
--    hash = "sha256-WxNXShaliXHCeQm+6Urn83sX2JeFK0DHaKPU4uCeOdI=";
-+    hash = "sha256-KWEogjMOy27d0LTKOvwEkrcND+szeaG46JMZTG4XOYM=";
-   };
- 
-   postConfigure = "patchShebangs src/plugins/eva/gen-api.sh";
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-     lablgtk3 lablgtk3-sourceview3 coq graphviz zarith apron why3 mlgmpidl doxygen
-     ppx_deriving ppx_import ppx_deriving_yaml ppx_deriving_yojson
-     gdk-pixbuf
-+    unionFind
-   ];
- 
-   buildPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37abeeeddcfa..14e01dbed619 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19182,9 +19182,7 @@ with pkgs;
- 
-   fprettify = callPackage ../development/tools/fprettify { };
- 
--  framac = callPackage ../development/tools/analysis/frama-c {
--    why3 = pkgs.why3.override { version = "1.6.0"; };
--  };
-+  framac = callPackage ../development/tools/analysis/frama-c { };
- 
-   frame = callPackage ../development/libraries/frame { };
- 
+diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
+index 60ab65d8b6ac..d68f0e2f0586 100644
+--- a/pkgs/development/coq-modules/QuickChick/default.nix
++++ b/pkgs/development/coq-modules/QuickChick/default.nix
+@@ -6,6 +6,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
+   owner = "QuickChick";
+   inherit version;
+   defaultVersion = with lib; with versions; lib.switch [ coq.coq-version ssreflect.version ] [
++      { cases = [ (range "8.15" "8.18") pred.true  ]; out = "2.0.1"; }
+       { cases = [ (range "8.13" "8.17") pred.true  ]; out = "1.6.5"; }
+       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
+       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
+@@ -17,6 +18,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
+       { cases = [ "8.6"  pred.true  ];  out = "20171102"; }
+       { cases = [ "8.5"  pred.true  ];  out = "20170512"; }
+     ] null;
++  release."2.0.1".sha256    = "sha256-gJc+9Or6tbqE00920Il4pnEvokRoiADX6CxP/Q0QZaY=";
+   release."1.6.5".sha256    = "sha256-rcFyRDH8UbB9KVk10P5qjtPkWs04p78VNHkCq4mXr3U=";
+   release."1.6.4".sha256    = "sha256-C1060wPSU33yZAFLxGmZlAMXASnx98qz3oSLO8DO+mM=";
+   release."1.6.2".sha256    = "0g5q9zw3xd4zndihq96nxkq4w3dh05418wzlwdk1nnn3b6vbx6z0";
