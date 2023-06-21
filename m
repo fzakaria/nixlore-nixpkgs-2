@@ -1,36 +1,40 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] tidal-hifi: 5.2.0 -> 5.3.0
-Date: Wed, 21 Jun 2023 01:43:22 +0000
-Message-ID: <238858.patch.65eec45e8971@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] eid-mw: 5.1.10 -> 5.1.11
+Date: Wed, 21 Jun 2023 01:43:23 +0000
+Message-ID: <238858.patch.bd300be601ab@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/65eec45e8971b3623923a409ef3f02dcff902df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/bd300be601ab61a5f274f5688a7323a8905d3373
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Fedict/eid-mw/releases/tag/v5.1.11 (no changelog/release
+notes, sadly)
 ---
- pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
+ pkgs/tools/security/eid-mw/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index 296b28fab360..87fdc02beb65 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -36,11 +36,11 @@
- 
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index a4b6f6c164f3..102313ddbdfc 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -21,13 +21,13 @@
  stdenv.mkDerivation rec {
-   pname = "tidal-hifi";
--  version = "5.2.0";
-+  version = "5.3.0";
+   pname = "eid-mw";
+   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
+-  version = "5.1.10";
++  version = "5.1.11";
  
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${version}/tidal-hifi_${version}_amd64.deb";
--    sha256 = "sha256-ZdEbGsGt1Z/vve3W/Z6Pw1+m5xoTY/l7Es03yM4T0tE=";
-+    sha256 = "sha256-YGSHEvanWek6qiWvKs6g+HneGbuuqJn/DBfhawjQi5M=";
+   src = fetchFromGitHub {
+     owner = "Fedict";
+     repo = "eid-mw";
+     rev = "v${version}";
+-    hash = "sha256-2Xru/s7KawZlIxON5nO679P+L3okofE054WDfRsE3ZI=";
++    hash = "sha256-70UjfkH+rx1Q+2XEuAByoDsP5ZelyuGXaHdkjTe/sCY=";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config makeWrapper ];
