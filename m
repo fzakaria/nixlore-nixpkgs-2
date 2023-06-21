@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] ark-pixel-font: 2023.08.15 -> 2023.11.26
-Date: Wed, 21 Jun 2023 02:42:14 +0000
-Message-ID: <238866.patch.60b23fa8c57a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_framac:_27.1_(Cobalt)_=E2=86=92_28.0_(Nickel)?=
+Date: Wed, 21 Jun 2023 02:42:15 +0000
+Message-ID: <238866.patch.a2b78690c34c@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/60b23fa8c57aaaffc301c786df9c34029398217a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/a2b78690c34c2d1d1e3bd175f3f7e572b225d930
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/ark-pixel-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/frama-c/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
-index f5ffd4f9b2c6..1339015a8c65 100644
---- a/pkgs/by-name/ar/ark-pixel-font/package.nix
-+++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index e1a6b8c34162..4b6cadfcfa82 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -28,6 +28,7 @@ let
+     sexplib0
+     parsexp
+     base
++    unionFind
+     yojson
+     zarith
+   ];
+@@ -36,12 +37,12 @@ in
  
- python3Packages.buildPythonPackage rec {
-   pname = "ark-pixel-font";
--  version = "2023.08.15";
-+  version = "2023.11.26";
+ stdenv.mkDerivation rec {
+   pname = "frama-c";
+-  version = "27.1";
+-  slang   = "Cobalt";
++  version = "28.0";
++  slang   = "Nickel";
  
-   src = fetchFromGitHub {
-     owner = "TakWolf";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Qaa3uuMCPrRG0wo2AGU0v+fonY1c/KuQYTGoyvITcio=";
-+    hash = "sha256-6a9wNmcXlEesPthpMt+GrWyO3x6WVtemVTXP8rbWmLk=";
+   src = fetchurl {
+     url  = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
+-    hash = "sha256-WxNXShaliXHCeQm+6Urn83sX2JeFK0DHaKPU4uCeOdI=";
++    hash = "sha256-KWEogjMOy27d0LTKOvwEkrcND+szeaG46JMZTG4XOYM=";
    };
  
-   format = "other";
+   postConfigure = "patchShebangs src/plugins/eva/gen-api.sh";
+@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
+     lablgtk3 lablgtk3-sourceview3 coq graphviz zarith apron why3 mlgmpidl doxygen
+     ppx_deriving ppx_import ppx_deriving_yaml ppx_deriving_yojson
+     gdk-pixbuf
++    unionFind
+   ];
+ 
+   buildPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37abeeeddcfa..14e01dbed619 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19182,9 +19182,7 @@ with pkgs;
+ 
+   fprettify = callPackage ../development/tools/fprettify { };
+ 
+-  framac = callPackage ../development/tools/analysis/frama-c {
+-    why3 = pkgs.why3.override { version = "1.6.0"; };
+-  };
++  framac = callPackage ../development/tools/analysis/frama-c { };
+ 
+   frame = callPackage ../development/libraries/frame { };
+ 
