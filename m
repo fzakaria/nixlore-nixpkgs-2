@@ -1,43 +1,16 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.37.1 -> 0.37.2
-Date: Wed, 21 Jun 2023 06:00:39 +0000
-Message-ID: <238894.patch.aa76a47ed6c8@nixpkgs.nixlore.dev>
-In-Reply-To: <238894@nixpkgs.nixlore.dev>
-References: <238894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usrsctp: 0.9.5.0 -> unstable-2023-05-24
+Date: Wed, 21 Jun 2023 06:02:53 +0000
+Message-ID: <238812.c1600234874@nixpkgs.nixlore.dev>
+In-Reply-To: <238812@nixpkgs.nixlore.dev>
+References: <238812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238894/commits/aa76a47ed6c80caa3bfe5cfd10c76ec31711e4f3
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238812#issuecomment-1600234874
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index ed712b84b04e..8fc80d7b0ebb 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.37.1";
-+  version = "0.37.2";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    sha256 = "sha256-2RMZP6XDeMV/gKuPPLYn4TmH69tupHkq8W6uLeJdKTI=";
-+    sha256 = "sha256-YceH3qW0B+h7UvI84PIlfwJXWi4jyxSXIYDsZFrpc1c=";
-   };
- 
--  cargoSha256 = "sha256-l4DxUzcc1QNE6BI/2zelni8/pP1YyOCkRHTVNuMGw5w=";
-+  cargoSha256 = "sha256-uD8z8oQ/z2zk5/MSohgcg5N5984hJhKyPz8dQQUnWL8=";
- 
-   nativeBuildInputs = [
-     mandown
+I think it's better to just use the vendored version of usrsctp in libdatachannel.
+Also https://dont-ship.it/
