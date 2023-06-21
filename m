@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fable: init at 4.0.0-theta-018
-Date: Tue, 20 Jun 2023 22:36:12 +0000
-Message-ID: <221437.closed.1687300572@nixpkgs.nixlore.dev>
-In-Reply-To: <221437@nixpkgs.nixlore.dev>
-References: <221437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: add NixOS module
+Date: Wed, 21 Jun 2023 12:07:50 +0000
+Message-ID: <221169.merged.1687349270@nixpkgs.nixlore.dev>
+In-Reply-To: <221169@nixpkgs.nixlore.dev>
+References: <221169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b37c9b89a43ac2f27bb22962254822cdd49381bf.
