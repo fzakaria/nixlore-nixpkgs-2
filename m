@@ -1,25 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: portage
-Date: Wed, 21 Jun 2023 12:36:58 +0000
-Message-ID: <238970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix services not stopping
+Date: Wed, 21 Jun 2023 12:39:32 +0000
+Message-ID: <238796.r1490637970@nixpkgs.nixlore.dev>
+In-Reply-To: <238796@nixpkgs.nixlore.dev>
+References: <238796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238970
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238796#pullrequestreview-1490637970
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Portage is the package management and distribution system for Gentoo
-
-**Metadata**
-
-* homepage URL: https://gitweb.gentoo.org/proj/portage
-* source URL: https://pypi.org/project/portage
-* license: gpl2+
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/238970
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
