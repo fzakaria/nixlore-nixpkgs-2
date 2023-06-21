@@ -1,41 +1,24 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-relevant-history: add metadata
-Date: Wed, 21 Jun 2023 11:26:33 +0000
-Message-ID: <238952.patch.bafb64e3fb2e@nixpkgs.nixlore.dev>
-In-Reply-To: <238952@nixpkgs.nixlore.dev>
-References: <238952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: fix build on x86_64-darwin
+Date: Wed, 21 Jun 2023 11:33:07 +0000
+Message-ID: <238914.rc1236852083@nixpkgs.nixlore.dev>
+In-Reply-To: <238914.rc1236814816@nixpkgs.nixlore.dev>
+References: <238914@nixpkgs.nixlore.dev> <238914.rc1236814816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952/commits/bafb64e3fb2e6201d4995e25f177478561676aee
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238914#discussion_r1236852083
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-relevant-history/default.nix                   | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30941,8 +30941,8 @@ with pkgs;
+>  
+>    welle-io = libsForQt5.callPackage ../applications/radio/welle-io { };
+>  
+> -  wireshark = callPackage ../applications/networking/sniffers/wireshark {
+> -    inherit (darwin.apple_sdk.frameworks) ApplicationServices SystemConfiguration;
+> +  wireshark = darwin.apple_sdk_11_0.callPackage ../applications/networking/sniffers/wireshark {
 
-diff --git a/pkgs/applications/version-management/git-relevant-history/default.nix b/pkgs/applications/version-management/git-relevant-history/default.nix
-index ba56d1ff3820..c4cb223d253b 100644
---- a/pkgs/applications/version-management/git-relevant-history/default.nix
-+++ b/pkgs/applications/version-management/git-relevant-history/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, python3, git, git-filter-repo }:
-+{ lib, fetchFromGitHub, python3, git, git-filter-repo }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "git-relevant-history";
-@@ -13,4 +13,12 @@ python3.pkgs.buildPythonApplication rec {
-     git git-filter-repo
-     python3.pkgs.docopt
-   ];
-+
-+  meta = with lib; {
-+    description = "Extract only relevant history from git repo";
-+    homepage = "https://github.com/rainlabs-eu/git-relevant-history";
-+    license = licenses.asl20;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.bendlas ];
-+  };
- }
+The point is that `x86_64-darwin` targets macOS 10.12, which is too old for Wireshark, so the macOS 11 SDK needs to be included somehow. `qt6Packages.callPackage` should also work here.
