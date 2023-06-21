@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emote: 3.1.0 -> 4.0.1
-Date: Wed, 21 Jun 2023 12:12:11 +0000
-Message-ID: <238842.merged.1687349531@nixpkgs.nixlore.dev>
-In-Reply-To: <238842@nixpkgs.nixlore.dev>
-References: <238842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: add additionalSpace, bootSize and diskSize options
+Date: Wed, 21 Jun 2023 12:13:55 +0000
+Message-ID: <238735.rc1236901358@nixpkgs.nixlore.dev>
+In-Reply-To: <238735.rc1236856129@nixpkgs.nixlore.dev>
+References: <238735@nixpkgs.nixlore.dev> <238735.rc1236856129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238735#discussion_r1236901358
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be0d864e8f73ce60f75e8c5908757f032d71aeac.
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -234,6 +253,8 @@ with lib;
+>          mkdir -p $out/nix-support
+>          echo "file vma $out/vzdump-qemu-${cfg.filenameSuffix}.vma.zst" >> $out/nix-support/hydra-build-products
+>        '';
+> +      bootSize = cfg.qemuConf.bootSize;
+> +      diskSize = cfg.qemuConf.diskSize;
+
+Yep, that would be useful to have too.
