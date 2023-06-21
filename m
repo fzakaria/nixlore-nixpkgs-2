@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Audacity` playback cursor doesn't get updated when running under Wayland
-Date: Wed, 21 Jun 2023 08:25:34 +0000
-Message-ID: <238910.c1600408969@nixpkgs.nixlore.dev>
-In-Reply-To: <238910@nixpkgs.nixlore.dev>
-References: <238910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Wed, 21 Jun 2023 08:28:59 +0000
+Message-ID: <238777.rc1236610515@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1235491280@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1235491280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238910#issuecomment-1600408969
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1236610515
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest adding an alias to `environment.shellAliases` to avoid triggering extra rebuild.
+> diff --git a/pkgs/applications/misc/esdm/default.nix b/pkgs/applications/misc/esdm/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +assert drng_hash_drbg -> !drng_chacha20;
+> +assert !drng_hash_drbg -> drng_chacha20;
+> +assert hash_sha512 -> !hash_sha3_512;
+> +assert !hash_sha512 -> hash_sha3_512;
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "esdm";
+> +  version = "unstable-2023-06-19";
+
+Release 0.6.0 will happen in the next days/week to the best of my knowledge. We'll update this afterwards.
