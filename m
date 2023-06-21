@@ -1,44 +1,27 @@
-From: "Victor" <victor@xirion.net>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weave-gitops: 0.23.0 -> 0.26.0
-Date: Wed, 21 Jun 2023 14:28:19 +0000
-Message-ID: <239003.patch.71390a19f902@nixpkgs.nixlore.dev>
-In-Reply-To: <239003@nixpkgs.nixlore.dev>
-References: <239003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiconvReal: implement ABI compatibility on Darwin
+Date: Wed, 21 Jun 2023 14:30:30 +0000
+Message-ID: <238993.rc1237108135@nixpkgs.nixlore.dev>
+In-Reply-To: <238993.patch.057dd0effeb0@nixpkgs.nixlore.dev>
+References: <238993@nixpkgs.nixlore.dev> <238993.patch.057dd0effeb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239003/commits/71390a19f9028adbbc841464e2643a360c8f1f92
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238993#discussion_r1237108135
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/weave-gitops/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+> @@ -28,8 +28,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # This is hacky, but `libiconv.dylib` needs to reexport `libcharset.dylib` to match the behavior
+> +  # of the system libiconv on Darwin. Trying to do this by modifying the `Makefile` results in an
+> +  # error linking `iconv` because `libcharset.dylib` is not at its final path yet. Avoid the error
+> +  # by building without the reexport then clean and rebuild `libiconv.dylib` with the reexport.
+> +  #
+> +  # For an explanation why `libcharset.dylib` is reexported, see:
+> +  # https://github.com/apple-oss-distributions/libiconv/blob/a167071feb7a83a01b27ec8d238590c14eb6faff/xcodeconfig/libiconv.xcconfig
+> +  postBuild = lib.optionalString stdenv.targetPlatform.isDarwin ''
 
-diff --git a/pkgs/applications/networking/cluster/weave-gitops/default.nix b/pkgs/applications/networking/cluster/weave-gitops/default.nix
-index 3133fdb3ca53..3107b31ac682 100644
---- a/pkgs/applications/networking/cluster/weave-gitops/default.nix
-+++ b/pkgs/applications/networking/cluster/weave-gitops/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "weave-gitops";
--  version = "0.23.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nXFR+X63yp9IFTeW41ncBt77bCD3QFTs4phJMMLWrxs=";
-+    sha256 = "sha256-sHk9ULh/792BEjPRcaeY3umx3pcLb41urrrouunm9nw=";
-   };
- 
-   ldflags = [ "-s" "-w" "-X github.com/weaveworks/weave-gitops/cmd/gitops/version.Version=${version}" ];
- 
--  vendorSha256 = "sha256-3CgR9F3Bz4k1MVOufaF/E2GD6+bTOnnUqOXkNO9ZFrc=";
-+  vendorSha256 = "sha256-Q9LjKgaFUx4txJlPcrG/YIbHV4hh5oWHVXIBDDgKYRg=";
- 
-   subPackages = [ "cmd/gitops" ];
- 
+Are you sure `targetPlatform` is right here, not `hostPlatform`?
