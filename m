@@ -1,60 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yamllint: 1.31.0 -> 1.32.0, switch to github source
-Date: Wed, 21 Jun 2023 13:03:42 +0000
-Message-ID: <238983.patch.27aafa685255@nixpkgs.nixlore.dev>
-In-Reply-To: <238983@nixpkgs.nixlore.dev>
-References: <238983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stress: 1.0.4 -> 1.0.7
+Date: Wed, 21 Jun 2023 13:10:49 +0000
+Message-ID: <238984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238983/commits/27aafa685255036e2b62155b6cf7b6b4a1773274
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238984
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/adrienverge/yamllint/blob/v1.32.0/CHANGELOG.rst
----
- .../python-modules/yamllint/default.nix       | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-index ba5e9e85ea49..7db56a0d617a 100644
---- a/pkgs/development/python-modules/yamllint/default.nix
-+++ b/pkgs/development/python-modules/yamllint/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, setuptools
- , pathspec
- , pytestCheckHook
- , pythonOlder
-@@ -10,16 +11,22 @@
- 
- buildPythonPackage rec {
-   pname = "yamllint";
--  version = "1.31.0";
--  format = "setuptools";
-+  version = "1.32.0";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-LYPx0S9zPhYqh+BrF2FJ17ucW65Knl/OHHcdf3A/emU=";
-+  src = fetchFromGitHub {
-+    owner = "adrienverge";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-DtIQ/gUBFQBm0OOJC2c/ONn2ZKsMAzdwMx7FbUo+uIU=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     pyyaml
-     pathspec
+https://github.com/resurrecting-open-source-projects/stress/releases
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238984
+base-commit: 3cd360a2de66c1f17099b2edffdf1842c1266abd
