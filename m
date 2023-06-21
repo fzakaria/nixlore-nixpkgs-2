@@ -1,56 +1,38 @@
-From: "John Sullivan" <john.t.sullivan@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] corkscrew: fix build
-Date: Wed, 21 Jun 2023 02:42:13 +0000
-Message-ID: <238866.patch.762d26ae8905@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] ark-pixel-font: 2023.08.15 -> 2023.11.26
+Date: Wed, 21 Jun 2023 02:42:14 +0000
+Message-ID: <238866.patch.60b23fa8c57a@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/762d26ae89057d717331f30f73a959eeb65d1806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/60b23fa8c57aaaffc301c786df9c34029398217a
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #273771, update source to maintained location
 ---
- pkgs/tools/networking/corkscrew/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/by-name/ar/ark-pixel-font/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/corkscrew/default.nix b/pkgs/tools/networking/corkscrew/default.nix
-index 3aacb0da6a2e..757a07c91989 100644
---- a/pkgs/tools/networking/corkscrew/default.nix
-+++ b/pkgs/tools/networking/corkscrew/default.nix
-@@ -1,23 +1,22 @@
--{ lib, stdenv, fetchurl, automake }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
+diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
+index f5ffd4f9b2c6..1339015a8c65 100644
+--- a/pkgs/by-name/ar/ark-pixel-font/package.nix
++++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "corkscrew";
-   version = "2.0";
--
--  src = fetchurl {
--    url = "http://agroman.net/corkscrew/corkscrew-${version}.tar.gz";
--    sha256 = "0d0fcbb41cba4a81c4ab494459472086f377f9edb78a2e2238ed19b58956b0be";
-+  src = fetchFromGitHub {
-+    owner = "bryanpkc";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JiddvTbuOysenrVWGUEyKSzpCF1PJaYWQUdz3FuLCdw=";
+ python3Packages.buildPythonPackage rec {
+   pname = "ark-pixel-font";
+-  version = "2023.08.15";
++  version = "2023.11.26";
+ 
+   src = fetchFromGitHub {
+     owner = "TakWolf";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Qaa3uuMCPrRG0wo2AGU0v+fonY1c/KuQYTGoyvITcio=";
++    hash = "sha256-6a9wNmcXlEesPthpMt+GrWyO3x6WVtemVTXP8rbWmLk=";
    };
  
--  preConfigure = ''
--    ln -sf ${automake}/share/automake-*/config.sub config.sub
--    ln -sf ${automake}/share/automake-*/config.guess config.guess
--  '';
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   meta = with lib; {
--    homepage    = "http://agroman.net/corkscrew/";
-+    homepage = "https://github.com/bryanpkc/corkscrew";
-     description = "A tool for tunneling SSH through HTTP proxies";
-     license = lib.licenses.gpl2;
-     platforms = platforms.unix;
-   };
- }
-+
+   format = "other";
