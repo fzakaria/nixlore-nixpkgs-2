@@ -1,22 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] GNOME updates 2023-06-20
-Date: Wed, 21 Jun 2023 12:51:23 +0000
-Message-ID: <238782.r1490665242@nixpkgs.nixlore.dev>
-In-Reply-To: <238782@nixpkgs.nixlore.dev>
-References: <238782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zlib-ng: 2.0.7 -> 2.1.2, minizip-ng: 3.0.10 -> 4.0.0
+Date: Wed, 21 Jun 2023 12:53:51 +0000
+Message-ID: <238978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238782#pullrequestreview-1490665242
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238978
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Changelogs look okay:
+https://github.com/zlib-ng/zlib-ng/releases/tag/2.1.2
+https://github.com/zlib-ng/minizip-ng/releases/tag/4.0.0
 
-- g-v-e: the [newly added scanlines effect](https://gitlab.gnome.org/GNOME/gnome-video-effects/-/commit/b33de1a7238f36259c217030e5236a661320e95f) depends on frei0r, which is [part of gst-plugins-bad](https://gstreamer.freedesktop.org/documentation/frei0r/index.html). Cheese (the only consumer of g-v-e) already pulls that in. I have not been able to test it because Cheese does not work with v4l2loopback.
-- I tested Cambalache, successfully adding WebKitGTK widgets in GTK 3 and GTK 4 projects.
+###### Things done
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238978
+base-commit: 13acdc21b762429b4c5c4bbe5a97bb5fa07a0175
