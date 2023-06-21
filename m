@@ -1,44 +1,44 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] sbclPackages.nclasses: 0.6.0 -> 0.6.1
-Date: Wed, 21 Jun 2023 02:43:05 +0000
-Message-ID: <238866.patch.755b07776a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] sbclPackages.nfiles: 20230705-git -> 1.1.4
+Date: Wed, 21 Jun 2023 02:43:06 +0000
+Message-ID: <238866.patch.195e46267a05@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/755b07776a3c23ab9b002c1b92ac2e06e0e8e920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/195e46267a05c098de0b3fbfdb00ebe98734d95b
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 4b8cbd1998e7..b078e70545be 100644
+index b078e70545be..c87ce861aa15 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -294,16 +294,16 @@ let
- 
+@@ -306,17 +306,16 @@ let
+     lispLibs = [ super.moptilities ];
    };
  
--  nclasses = build-asdf-system {
-+  nclasses = build-asdf-system rec {
-     pname = "nclasses";
--    version = "0.6.0";
-+    version = "0.6.1";
+-  nfiles = build-asdf-system {
++  nfiles = build-asdf-system rec {
+     pname = "nfiles";
+-    version = "20230705-git";
++    version = "1.1.4";
      src = pkgs.fetchFromGitHub {
        owner = "atlas-engineer";
-       repo = "nclasses";
--      rev = "0.6.0";
--      sha256 = "sha256-JupP+TIxavUoyOPnp57FqpEjWfgKspdFoSRnV2rk5U4=";
+       repo = "nfiles";
+-      rev = "3626e8d512a84efc12479ceb3969d194511757f7";
+-      sha256 = "sha256-MoJdbTOVfw2rJk4cf/rEnR55BxdXkoqqu9Txd/R9OYQ=";
 +      rev = version;
-+      sha256 = "sha256-foXmaLxMYMFieB2Yd2iPsU4EX5kLXq7kyElqGZ47OgI=";
++      sha256 = "sha256-4rhpBErQgZHcwZRblxgiYaUmKalvllSbJjnRteDVH6k=";
      };
--    lispLibs = [ self.nasdf super.moptilities ];
-+    lispLibs = [ super.moptilities ];
-   };
- 
-   nfiles = build-asdf-system {
+     lispLibs = [
+-      self.nasdf
+       self.nclasses
+       super.quri
+       super.alexandria
