@@ -1,50 +1,39 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libnatpmp: fix install
-Date: Wed, 21 Jun 2023 01:43:20 +0000
-Message-ID: <238858.patch.265682e42d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python310Packages.ytmusicapi: 1.0.2 -> 1.1.0
+Date: Wed, 21 Jun 2023 01:43:21 +0000
+Message-ID: <238858.patch.df2d62e8c241@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/265682e42d065e9745ea8ad9354e5845afaaae49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/df2d62e8c241a8f63cc39b7776c71a1751858604
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Import an upstream patch (which actually predates 2023-04-23!) to
-install natpmp_declspec.h, so that users of this library can be built.
 ---
- pkgs/development/libraries/libnatpmp/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
-index 8841de12f9a4..49e89b97344b 100644
---- a/pkgs/development/libraries/libnatpmp/default.nix
-+++ b/pkgs/development/libraries/libnatpmp/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchurl, fixDarwinDylibNames }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, fixDarwinDylibNames
-+}:
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index 8cb0c036e344..4c43febd19dc 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -9,14 +9,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "libnatpmp";
-@@ -9,6 +14,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-BoTtLIQGQ351GaG9IOqDeA24cbOjpddSMRuj6Inb/HA=";
+ buildPythonPackage rec {
+   pname = "ytmusicapi";
+-  version = "1.0.2";
++  version = "1.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-95i/7dSXOL7OgqrBWy2X8EV4zLFXLzR6NQy3BN9NDhA=";
++    hash = "sha256-MobeeelKkU5KFIFP/+Ny0ktzTnhKzX+fpzTuODrfjG0=";
    };
  
-+  patches = [
-+    # install natpmp_declspec.h too, else nothing that uses this library will build
-+    (fetchpatch {
-+      url = "https://github.com/miniupnp/libnatpmp/commit/5f4a7c65837a56e62c133db33c28cd1ea71db662.patch";
-+      hash = "sha256-tvoGFmo5AzUgb40bIs/EzikE0ex1SFzE5peLXhktnbc=";
-+    })
-+  ];
-+
-   makeFlags = [
-     "INSTALLPREFIX=$(out)"
-     "CC:=$(CC)"
+   nativeBuildInputs = [
