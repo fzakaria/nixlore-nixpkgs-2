@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
-Date: Wed, 21 Jun 2023 12:26:11 +0000
-Message-ID: <238303.r1490609041@nixpkgs.nixlore.dev>
-In-Reply-To: <238303@nixpkgs.nixlore.dev>
-References: <238303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Wed, 21 Jun 2023 15:42:56 +0000
+Message-ID: <238459.c1601080842@nixpkgs.nixlore.dev>
+In-Reply-To: <238459@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#pullrequestreview-1490609041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#issuecomment-1601080842
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Anything else to do? (`malloc.nix` change is still not reverted)
