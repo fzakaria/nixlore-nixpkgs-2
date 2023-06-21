@@ -1,71 +1,38 @@
-From: "kilianar" <mail@kilianar.de>
+From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] geogebra6: 6-0-745-0 -> 6-0-785-0
-Date: Wed, 21 Jun 2023 14:06:41 +0000
-Message-ID: <238994.patch.46f3360e1a75@nixpkgs.nixlore.dev>
-In-Reply-To: <238994@nixpkgs.nixlore.dev>
-References: <238994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/base16-schemes unstable-2022-12-16 -> unstable-2023-05-02
+Date: Wed, 21 Jun 2023 14:07:24 +0000
+Message-ID: <238995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238994/commits/46f3360e1a7559075af58f3bd095481536ae2796
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238995
+X-GitHub-Login: TotalChaos05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                       |  4 +---
- 2 files changed, 6 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-index 22978347f4c0..db066ea46317 100644
---- a/pkgs/applications/science/math/geogebra/geogebra6.nix
-+++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
- let
-   pname = "geogebra";
--  version = "6-0-745-0";
-+  version = "6-0-785-0";
- 
-   srcIcon = geogebra.srcIcon;
-   desktopItem = geogebra.desktopItem;
-@@ -30,9 +30,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        "https://web.archive.org/web/20221126110648/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+        "https://web.archive.org/web/20230627211859/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-       ];
--      hash = "sha256-UksHZt7bEs/aRzFiJrT1Quz/SFSvA88sdhoi1IEVdBc=";
-+      hash = "sha256-Yv8pTCKkyM7XMUNV2Pcn/YxWo1MbOTNMQBFuJFhB/uE=";
-     };
- 
-     dontConfigure = true;
-@@ -65,9 +65,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--        "https://web.archive.org/web/20221126111123/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+        "https://web.archive.org/web/20230627214413/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-       ];
--      hash = "sha256-Qn2MD3W5icX45Tfs19oRV8J3lYmL8T+hp7A+crRb9tQ=";
-+      hash = "sha256-HtIhhq8E1Q5B6xZ7q6Ok95Rt53VWLoGf8PbY+UEOSKg=";
-     };
- 
-     dontUnpack = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c3be6463d55..1c00122bde22 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38929,9 +38929,7 @@ with pkgs;
-   gap-full = lowPrio (gap.override { packageSet = "full"; });
- 
-   geogebra = callPackage ../applications/science/math/geogebra { };
--  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix {
--    electron = electron_14;
--   };
-+  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix { };
- 
-   maxima = callPackage ../applications/science/math/maxima {
-     lisp-compiler = sbcl;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238995
+base-commit: 47c90a7c514ff6961eded36a763aa8d102109fcc
