@@ -1,57 +1,40 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] grass: 8.2.1 -> 8.3.0 (#239901)
-Date: Wed, 21 Jun 2023 01:44:07 +0000
-Message-ID: <238858.patch.e2a07e558bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python310Packages.ttp: 0.9.4 -> 0.9.5
+Date: Wed, 21 Jun 2023 01:44:08 +0000
+Message-ID: <238858.patch.29494544681b@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/e2a07e558bfacb634e33e3f0b17dcecc3c866c79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/29494544681b421f3836825646863aa9c6ac2a6b
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/dmulyalin/ttp/releases/tag/0.9.5
 ---
- pkgs/applications/gis/grass/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ttp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index db3aae01c6b4..19b42b6b7ad7 100644
---- a/pkgs/applications/gis/grass/default.nix
-+++ b/pkgs/applications/gis/grass/default.nix
-@@ -1,18 +1,18 @@
- { lib, stdenv, fetchFromGitHub, flex, bison, pkg-config, zlib, libtiff, libpng, fftw
--, cairo, readline, ffmpeg, makeWrapper, wxGTK32, libiconv, netcdf, blas
-+, cairo, readline, ffmpeg, makeWrapper, wxGTK32, libiconv, libxml2, netcdf, blas
- , proj, gdal, geos, sqlite, postgresql, libmysqlclient, python3Packages, proj-datumgrid
- , zstd, pdal, wrapGAppsHook
- }:
+diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
+index 9fc1c5eff2a1..1807fdcf2b12 100644
+--- a/pkgs/development/python-modules/ttp/default.nix
++++ b/pkgs/development/python-modules/ttp/default.nix
+@@ -18,14 +18,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "grass";
--  version = "8.2.1";
-+  version = "8.3.0";
+ buildPythonPackage rec {
+   pname = "ttp";
+-  version = "0.9.4";
++  version = "0.9.5";
+   format = "pyproject";
  
-   src = with lib; fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "grass";
-     rev = version;
--    hash = "sha256-U3PQd3u9i+9Bc7BSd0gK8Ss+iV9BT1xLBDrKydtl3Qk=";
-+    hash = "sha256-YHQtvp/AYMWme46yIc4lE/izjqVePnPxn3GY5RRfPq4=";
+   src = fetchFromGitHub {
+     owner = "dmulyalin";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iZJ38NQnofW9awisY5cFBIN1rjXinA6CpJYSCCnNaOY=";
++    hash = "sha256-IWqPFspERBVkjsTYTAkOTOrugq4fD65Q140G3SCEV0w=";
    };
  
    nativeBuildInputs = [
-@@ -21,11 +21,10 @@ stdenv.mkDerivation rec {
-     geos # for `geos-config`
-     netcdf # for `nc-config`
-     libmysqlclient # for `mysql_config`
--    pdal # for `pdal-config`; remove with next version, see https://github.com/OSGeo/grass/pull/2851
-   ] ++ (with python3Packages; [ python-dateutil numpy wxPython_4_2 ]);
- 
-   buildInputs = [
--    cairo zlib proj libtiff libpng fftw sqlite
-+    cairo zlib proj libtiff libpng libxml2 fftw sqlite
-     readline ffmpeg postgresql blas wxGTK32
-     proj-datumgrid zstd
-     gdal
