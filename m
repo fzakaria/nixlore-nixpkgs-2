@@ -1,82 +1,57 @@
-From: "Ivan Bastrakov" <bastaynav@proton.me>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: rename ggwpaiushtha to bastaynav
-Date: Wed, 21 Jun 2023 11:16:53 +0000
-Message-ID: <238946.patch.6ad7facb148b@nixpkgs.nixlore.dev>
-In-Reply-To: <238946@nixpkgs.nixlore.dev>
-References: <238946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-scale-to-sound: init at 1.2.3
+Date: Wed, 21 Jun 2023 11:17:15 +0000
+Message-ID: <238947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238946/commits/6ad7facb148bb270b85248bc490f9e25e0aa861b
-X-GitHub-Login: bastaynav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238947
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               | 19 ++++++++++---------
- .../editors/vscode/extensions/default.nix     |  2 +-
- .../themes/catppuccin-kvantum/default.nix     |  2 +-
- 3 files changed, 12 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb12c8629dec..f7c5ba0261d1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1794,6 +1794,16 @@
-       fingerprint = "A3E1 C409 B705 50B3 BF41  492B 5684 0A61 4DBE 37AE";
-     }];
-   };
-+  bastaynav = {
-+    name = "Ivan Bastrakov";
-+    email = "bastaynav@proton.me";
-+    matrix = "@bastaynav:matrix.org";
-+    github = "bastaynav";
-+    githubId = 6987136;
-+    keys = [{
-+      fingerprint = "2C6D 37D4 6AA1 DCDA BE8D  F346 43E2 CF4C 01B9 4940";
-+    }];
-+  };
-   basvandijk = {
-     email = "v.dijk.bas@gmail.com";
-     github = "basvandijk";
-@@ -5825,15 +5835,6 @@
-     githubId = 3217744;
-     name = "Peter Ferenczy";
-   };
--  ggwpaiushtha = {
--    name = "Ivan";
--    email = "ggwpaiushtha@gmail.com";
--    github = "GGwpAiushtha";
--    githubId = 6987136;
--    keys = [{
--      fingerprint = "2C6D 37D4 6AA1 DCDA BE8D  F346 43E2 CF4C 01B9 4940";
--    }];
--  };
-   ghostbuster91 = {
-     name = "Kasper Kondzielski";
-     email = "kghost0@gmail.com";
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index dd583683d589..4129ca37172a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3445,7 +3445,7 @@ let
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons";
-           homepage = "https://github.com/vscode-icons/vscode-icons";
-           license = lib.licenses.mit;
--          maintainers = [ lib.maintainers.ggwpaiushtha ];
-+          maintainers = [ lib.maintainers.bastaynav ];
-         };
-       };
- 
-diff --git a/pkgs/data/themes/catppuccin-kvantum/default.nix b/pkgs/data/themes/catppuccin-kvantum/default.nix
-index 222f9178ff4f..0588695b5bdf 100644
---- a/pkgs/data/themes/catppuccin-kvantum/default.nix
-+++ b/pkgs/data/themes/catppuccin-kvantum/default.nix
-@@ -33,6 +33,6 @@ in
-       homepage = "https://github.com/catppuccin/Kvantum";
-       license = licenses.mit;
-       platforms = platforms.linux;
--      maintainers = with maintainers; [ggwpaiushtha];
-+      maintainers = with maintainers; [ bastaynav ];
-     };
-   }
+OBS filter plugin that scales a source reactively to sound levels: https://github.com/dimtpap/obs-scale-to-sound
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- obs-studio-plugins.obs-scale-to-sound
+```
+ result
+├──  lib
+│  └──  obs-plugins
+│     └──  scale-to-sound.so
+└──  share
+   └──  obs
+      └──  obs-plugins
+         └──  scale-to-sound
+            └──  default_move.effect
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/238947
+base-commit: 4b9dcab76aa3710ad184f85b75f6ce9df91924a9
