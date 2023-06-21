@@ -1,34 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] apple_sdk_11_0.stdenv: replace extraBuildInputs with CF from 11.0 SDK
-Date: Wed, 21 Jun 2023 01:44:25 +0000
-Message-ID: <238858.patch.112385d0131e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] mupdf: actually build and install the shared libraries version
+Date: Wed, 21 Jun 2023 01:44:26 +0000
+Message-ID: <238858.patch.e55b689a90a7@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/112385d0131ea439051878334d6c559a35fd1013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/e55b689a90a73508bfd002e0b7666f804e6d4506
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can result in swift-corefoundation being included even when a
-derivation uses `apple_sdk_11_0.stdenv` directly, which may result in
-hard to debug compiler errors (unless you just happen to know cryptic
-compiler errors means the 10.12 and 11.0 SDKs have been mixed).
----
- pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The current version of the derivation builds in shared libraries mode,
+but then the "shared" flag is not passed to the "make install"
+invocation. This causes "make install" to perform a whole second build
+from scratch, in static mode, and install this to $out instead.
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-index ad52653968d7..fe0d0ca63ea9 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-@@ -62,6 +62,7 @@ let
-     if stdenv.isAarch64 then stdenv
-     else
-       (overrideCC stdenv (mkCc stdenv.cc)).override {
-+        extraBuildInputs = [ pkgs.darwin.apple_sdk_11_0.frameworks.CoreFoundation ];
-         targetPlatform = stdenv.targetPlatform // {
-           darwinMinVersion = "10.12";
-           darwinSdkVersion = "11.0";
+Instead pass shared=yes as part of the makeFlags -- this is basically
+the only thing that the "shared" build target does anyway, and I don't
+think there is a similar target for "make install".
+
+This issue was detected because the .pc shipped with mupdf doesn't work
+with the static libraries currently shipped (it doesn't include
+recursive dependencies like zlib).
+---
+ pkgs/applications/misc/mupdf/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index c9523581b0a9..99ca27514345 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -64,11 +64,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"
+   '';
+ 
+-  # Use shared libraries to decrease size
+-  buildFlags = [ "shared" ];
+-
+   makeFlags = [
+     "prefix=$(out)"
++    "shared=yes"
+     "USE_SYSTEM_LIBS=yes"
+     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+   ] ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
