@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] terraform-providers.linode: 2.4.0 -> 2.5.0
-Date: Wed, 21 Jun 2023 03:22:19 +0000
-Message-ID: <238870.patch.fd87fcd48392@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] terraform-providers.google-beta: 4.69.1 -> 4.70.0
+Date: Wed, 21 Jun 2023 03:22:20 +0000
+Message-ID: <238870.patch.3de65a0036ee@nixpkgs.nixlore.dev>
 In-Reply-To: <238870@nixpkgs.nixlore.dev>
 References: <238870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238870/commits/fd87fcd48392f9306c7448e250380a97b64b94a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238870/commits/3de65a0036eeae3c2428e656fa9e584a72ad4045
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 038887ea2112..a9a5a0bf031f 100644
+index a9a5a0bf031f..d0b3d7ad98fd 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -674,13 +674,13 @@
-     "vendorHash": "sha256-4jAJf2FC83NdH4t1l7EA26yQ0pqteWmTIyrZDJdi7fg="
+@@ -456,14 +456,14 @@
+     "vendorHash": "sha256-0ZCyJiFzfWvmV+dNNUWKopdEHreXyjRFpaCA8BWil3k="
    },
-   "linode": {
--    "hash": "sha256-wv45KDeCLQgQH7m22PM8Wm4aWGrXQd/n72bSoDkJtkE=",
-+    "hash": "sha256-9Z1FxCWNDlQ64ZY7UBQkQQJJpZeshw7kkeyjFCt/Fos=",
-     "homepage": "https://registry.terraform.io/providers/linode/linode",
-     "owner": "linode",
-     "repo": "terraform-provider-linode",
--    "rev": "v2.4.0",
-+    "rev": "v2.5.0",
+   "google-beta": {
+-    "hash": "sha256-QvW1BRZn0d0uzPw385w7FTrlVkRIQ0Qz3ImlF7L+sE4=",
++    "hash": "sha256-p8RnKNSa5qugzNUlYmoMy+m/Gy0m3yO+GLfDwALduvM=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
+     "owner": "hashicorp",
+     "proxyVendor": true,
+     "repo": "terraform-provider-google-beta",
+-    "rev": "v4.69.1",
++    "rev": "v4.70.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-mYsX74Zcs16LAjCpOa33H/Im/52uJeIPsJNOThW8/w8="
-+    "vendorHash": "sha256-n9ZZsTNE4E3T3SjF3+JjElDq5PVaD9o2Q2ATexRS/q0="
+-    "vendorHash": "sha256-xMnkZYZikJX0aCvRc07ONMsXTv9DUgGArge+6evTyCE="
++    "vendorHash": "sha256-0ZCyJiFzfWvmV+dNNUWKopdEHreXyjRFpaCA8BWil3k="
    },
-   "linuxbox": {
-     "hash": "sha256-MzasMVtXO7ZeZ+qEx2Z+7881fOIA0SFzSvXVHeEROtg=",
+   "googleworkspace": {
+     "hash": "sha256-dedYnsKHizxJZibuvJOMbJoux0W6zgKaK5fxIofKqCY=",
