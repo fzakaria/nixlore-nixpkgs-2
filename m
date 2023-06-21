@@ -1,200 +1,96 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] gtk2: refactor
-Date: Wed, 21 Jun 2023 01:44:28 +0000
-Message-ID: <238858.patch.4250db62f32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] glibc: split getent into its own output
+Date: Wed, 21 Jun 2023 01:44:29 +0000
+Message-ID: <238858.patch.99d1fa11615f@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/4250db62f32bddbe8339c6a3ea347763a9ac15db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/99d1fa11615f7d8cff6155ee2f80ef2fa5b5c92f
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Many dependents only require getent and not all the locale generation
+tools that are included in the `bin` output. This can save some
+closure size!
 ---
- pkgs/development/libraries/gtk/2.x.nix | 119 +++++++++++++++----------
- 1 file changed, 74 insertions(+), 45 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md |  2 ++
+ pkgs/development/libraries/glibc/common.nix       | 12 ++++++++++--
+ pkgs/development/libraries/glibc/default.nix      |  2 +-
+ pkgs/top-level/unixtools.nix                      |  2 +-
+ 4 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index 4a77afa176a6..539cfc37051b 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -1,45 +1,63 @@
--{ config, lib, substituteAll, stdenv, fetchurl, pkg-config, gettext, glib, atk, pango, cairo, perl, xorg
--, gdk-pixbuf, gobject-introspection
--, xineramaSupport ? stdenv.isLinux
--, cupsSupport ? config.gtk2.cups or stdenv.isLinux, cups
--, gdktarget ? if stdenv.isDarwin then "quartz" else "x11"
--, AppKit, Cocoa
--, fetchpatch, buildPackages
-+{ config
-+, lib
-+, stdenv
-+, fetchurl
-+, atk
-+, buildPackages
-+, cairo
-+, cups
-+, gdk-pixbuf
-+, gettext
-+, glib
-+, gobject-introspection
-+, libXcomposite
-+, libXcursor
-+, libXdamage
-+, libXi
-+, libXinerama
-+, libXrandr
-+, libXrender
-+, pango
-+, perl
-+, pkg-config
-+, substituteAll
- , testers
-+, AppKit
-+, Cocoa
-+, gdktarget ? if stdenv.isDarwin then "quartz" else "x11"
-+, cupsSupport ? config.gtk2.cups or stdenv.isLinux
-+, xineramaSupport ? stdenv.isLinux
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 39abdb715336..00d52376b18a 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -30,6 +30,8 @@
  
- let
--
-   gtkCleanImmodulesCache = substituteAll {
-     src = ./hooks/clean-immodules-cache.sh;
-     gtk_module_path = "gtk-2.0";
-     gtk_binary_version = "2.10.0";
-   };
--
- in
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+";
-   version = "2.24.33";
+ - `mariadb` now defaults to `mariadb_1011` instead of `mariadb_106`, meaning the default version was upgraded from 10.6.x to 10.11.x. See the [upgrade notes](https://mariadb.com/kb/en/upgrading-from-mariadb-10-6-to-mariadb-10-11/) for potential issues.
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/gtk+/2.24/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    sha256 = "rCrHV/WULTGKMRpUsMgLXvKV8pnCpzxjL2v7H/Scxto=";
-+    url = "mirror://gnome/sources/gtk+/2.24/gtk+-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-rCrHV/WULTGKMRpUsMgLXvKV8pnCpzxjL2v7H/Scxto=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
--  enableParallelBuilding = true;
--
-   setupHooks =  [
-     ./hooks/drop-icon-theme-cache.sh
-     gtkCleanImmodulesCache
-   ];
- 
--
-   nativeBuildInputs = finalAttrs.setupHooks ++ [
--    perl pkg-config gettext gobject-introspection
-+    gettext
-+    gobject-introspection
-+    perl
-+    pkg-config
-   ];
- 
-   patches = [
-@@ -50,19 +68,31 @@ stdenv.mkDerivation (finalAttrs: {
-     ./patches/2.0-darwin-x11.patch
-   ];
- 
--  propagatedBuildInputs = with xorg;
--    [ glib cairo pango gdk-pixbuf atk ]
--    ++ lib.optionals (stdenv.isLinux || stdenv.isDarwin) [
--         libXrandr libXrender libXcomposite libXi libXcursor
--       ]
--    ++ lib.optionals stdenv.isDarwin [ libXdamage ]
--    ++ lib.optional xineramaSupport libXinerama
--    ++ lib.optionals cupsSupport [ cups ]
--    ++ lib.optionals stdenv.isDarwin [ AppKit Cocoa ];
-+  propagatedBuildInputs = [
-+    atk
-+    cairo
-+    gdk-pixbuf
-+    glib
-+    pango
-+  ] ++ lib.optionals (stdenv.isLinux || stdenv.isDarwin) [
-+    libXcomposite
-+    libXcursor
-+    libXi
-+    libXrandr
-+    libXrender
-+  ] ++ lib.optional xineramaSupport libXinerama
-+  ++ lib.optional cupsSupport cups
-+  ++ lib.optionals stdenv.isDarwin [
-+    libXdamage
-+    AppKit
-+    Cocoa
-+  ];
- 
--  preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
--    MACOSX_DEPLOYMENT_TARGET=10.16
--  '' else null;
-+  preConfigure =
-+    lib.optionalString (stdenv.isDarwin
-+                        && lib.versionAtLeast
-+                          stdenv.hostPlatform.darwinMinVersion "11")
-+      "MACOSX_DEPLOYMENT_TARGET=10.16";
- 
-   configureFlags = [
-     "--sysconfdir=/etc"
-@@ -77,6 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "ac_cv_path_GDK_PIXBUF_CSOURCE=${buildPackages.gdk-pixbuf.dev}/bin/gdk-pixbuf-csource"
-   ];
- 
-+  enableParallelBuilding = true;
++- `getent` has been moved from `glibc`'s `bin` output to its own dedicated output, reducing closure size for many dependents. Dependents using the `getent` alias should not be affected; others should move from using `glibc.bin` or `getBin glibc` to `getent` (which also improves compatibility with non-glibc platforms).
 +
-   installFlags = [
-     "sysconfdir=${placeholder "out"}/etc"
-   ];
-@@ -98,11 +130,21 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
+ - `etcd` has been updated to 3.5, you will want to read the [3.3 to 3.4](https://etcd.io/docs/v3.5/upgrades/upgrade_3_4/) and [3.4 to 3.5](https://etcd.io/docs/v3.5/upgrades/upgrade_3_5/) upgrade guides
  
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://www.gtk.org/";
-     description = "A multi-platform toolkit for creating graphical user interfaces";
--    homepage    = "https://www.gtk.org/";
--    license     = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ lovek323 raskin ];
-+    longDescription = ''
-+      GTK is a highly usable, feature rich toolkit for creating graphical user
-+      interfaces which boasts cross platform compatibility and an easy to use
-+      API.  GTK it is written in C, but has bindings to many other popular
-+      programming languages such as C++, Python and C# among others.  GTK is
-+      licensed under the GNU LGPL 2.1 allowing development of both free and
-+      proprietary software with GTK without any license fees or royalties.
-+    '';
-+    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${finalAttrs.version}/NEWS";
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = with lib.maintainers; [ lovek323 raskin ];
-+    platforms = lib.platforms.all;
-     pkgConfigModules = [
-       "gdk-2.0"
-       "gtk+-2.0"
-@@ -110,18 +152,5 @@ stdenv.mkDerivation (finalAttrs: {
-       "gdk-x11-2.0"
-       "gtk+-x11-2.0"
-     ];
--    platforms   = platforms.all;
--
--    longDescription = ''
--      GTK is a highly usable, feature rich toolkit for creating
--      graphical user interfaces which boasts cross platform
--      compatibility and an easy to use API.  GTK it is written in C,
--      but has bindings to many other popular programming languages
--      such as C++, Python and C# among others.  GTK is licensed
--      under the GNU LGPL 2.1 allowing development of both free and
--      proprietary software with GTK without any license fees or
--      royalties.
--    '';
--    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${version}/NEWS";
-   };
- })
+ - `himalaya` has been updated to `0.8.0`, which drops the native TLS support (in favor of Rustls) and add OAuth 2.0 support. See the [release note](https://github.com/soywod/himalaya/releases/tag/v0.8.0) for more details.
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 00b78f57db61..de9867f41d0d 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -165,10 +165,18 @@ stdenv.mkDerivation ({
+     "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
+   ];
+ 
++  postInstall = (args.postInstall or "") + ''
++    moveToOutput bin/getent $getent
++  '';
++
+   installFlags = [ "sysconfdir=$(out)/etc" ];
+ 
+   # out as the first output is an exception exclusive to glibc
+-  outputs = [ "out" "bin" "dev" "static" ];
++
++  # getent is its own output, not kept in bin, since many things
++  # depend on getent but not on the locale generation tools in the bin
++  # output. This saves a couple of megabytes of closure size in many cases.
++  outputs = [ "out" "bin" "dev" "static" "getent" ];
+ 
+   strictDeps = true;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -188,7 +196,7 @@ stdenv.mkDerivation ({
+   passthru = { inherit version; minorRelease = version; };
+ }
+ 
+-// (removeAttrs args [ "withLinuxHeaders" "withGd" ]) //
++// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" ]) //
+ 
+ {
+   src = fetchurl {
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 1c0c1b09e154..0f6cad157bb7 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -94,7 +94,7 @@ in
+         "user-defined-trusted-dirs=${stdenv.cc.cc.libgcc}/lib"
+       ];
+ 
+-    postInstall = (if stdenv.hostPlatform == stdenv.buildPlatform then ''
++    postInstall = previousAttrs.postInstall + (if stdenv.hostPlatform == stdenv.buildPlatform then ''
+       echo SUPPORTED-LOCALES=C.UTF-8/UTF-8 > ../glibc-2*/localedata/SUPPORTED
+       make -j''${NIX_BUILD_CORES:-1} localedata/install-locales
+     '' else lib.optionalString stdenv.buildPlatform.isLinux ''
+diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
+index aa282adf6a3a..40faa7642129 100644
+--- a/pkgs/top-level/unixtools.nix
++++ b/pkgs/top-level/unixtools.nix
+@@ -72,7 +72,7 @@ let
+       darwin = pkgs.darwin.system_cmds;
+     };
+     getent = {
+-      linux = if stdenv.hostPlatform.libc == "glibc" then pkgs.stdenv.cc.libc
++      linux = if stdenv.hostPlatform.libc == "glibc" then pkgs.stdenv.cc.libc.getent
+               else pkgs.netbsd.getent;
+       darwin = pkgs.netbsd.getent;
+     };
