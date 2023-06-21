@@ -1,40 +1,36 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] sbclPackages.nasdf: deprecate
-Date: Wed, 21 Jun 2023 02:43:16 +0000
-Message-ID: <238866.patch.f8e60526f47b@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nixos/jenkins: set StateDirectory if home is /var/lib/jenkins
+Date: Wed, 21 Jun 2023 02:43:17 +0000
+Message-ID: <238866.patch.70808d0217b2@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/f8e60526f47b0bf296f351188f461ff0b665eb8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/70808d0217b2860d3f5bf2d662fff8667433ba91
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/packages.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+This will cause systemd to chown /var/lib/jenkins to the user that
+the jenkins systemd service runs as, fixing permission issues when
+mounting /var/lib/jenkins from another data volume.
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 9bfce63178b5..afb2d834579a 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -256,17 +256,6 @@ let
+It uses the same logic that garage is using, too, checking for the
+prefix.
+---
+ .../modules/services/continuous-integration/jenkins/default.nix  | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+index e96743784e04..d69cf4587aab 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/default.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
+@@ -236,6 +236,7 @@ in {
  
+       serviceConfig = {
+         User = cfg.user;
++        StateDirectory = mkIf (hasPrefix "/var/lib/jenkins" cfg.home) "jenkins";
+       };
+     };
    };
- 
--  nasdf = build-asdf-system {
--    pname = "nasdf";
--    version = "20230911-git";
--    src = pkgs.fetchFromGitHub {
--      owner = "atlas-engineer";
--      repo = "ntemplate";
--      rev = "ab7a018f3a67a999c72710644b10b4545130c139";
--      sha256 = "sha256-fXGh0h6CXLoBgK1jRxkSNyQVAY1gvi4iyHQBuzueR5Y=";
--    };
--  };
--
-   njson = build-asdf-system rec {
-     pname = "njson";
-     version = "1.2.2";
