@@ -1,15 +1,27 @@
-From: "lucky9-cyou" <lucky9-cyou@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [BUG]: e2fsck has unsupported feature(s): FEATURE_C12
-Date: Tue, 20 Jun 2023 14:14:21 +0000
-Message-ID: <229450.c1598879655@nixpkgs.nixlore.dev>
-In-Reply-To: <229450@nixpkgs.nixlore.dev>
-References: <229450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] setuptools-scm: add setup hook for version and sources inclusion
+Date: Wed, 21 Jun 2023 08:15:13 +0000
+Message-ID: <229460.rc1236588099@nixpkgs.nixlore.dev>
+In-Reply-To: <229460.rc1183428923@nixpkgs.nixlore.dev>
+References: <229460@nixpkgs.nixlore.dev> <229460.rc1183428923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229450#issuecomment-1598879655
-X-GitHub-Login: lucky9-cyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229460#discussion_r1236588099
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps you should not use the option "install alongside". I'm also dual booting arch and nixos, but I put them on different disks and created `/boot` and `/` directory for each one.
+> diff --git a/pkgs/development/python-modules/setuptools-scm/setup-hook.sh b/pkgs/development/python-modules/setuptools-scm/setup-hook.sh
+> @@ -0,0 +1,32 @@
+> [...]
+> +# We generate a MANIFEST.in automatically that includes all tracked files to
+> +# emulate this behavior of setuptools-scm.
+> +include-tracked-files-hook() {
+> +    if [ -z "$dontIncludeTrackedFiles" ]; then
+> +        echo Including all tracked files automatically
+> +        old_manifest="$(cat MANIFEST.in 2>/dev/null || true)"
+> +        echo 'global-include **' > MANIFEST.in
+> +        echo "$old_manifest" >> MANIFEST.in
+
+Fixed.
