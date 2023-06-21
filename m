@@ -1,40 +1,53 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrot: 1.7 -> 1.10
-Date: Wed, 21 Jun 2023 13:21:33 +0000
-Message-ID: <238988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrot: 1.7 -> 1.10
+Date: Wed, 21 Jun 2023 13:21:34 +0000
+Message-ID: <238988.patch.44ea75db4a37@nixpkgs.nixlore.dev>
+In-Reply-To: <238988@nixpkgs.nixlore.dev>
+References: <238988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238988/commits/44ea75db4a37cb2c64fb0bfc6f786807cb73b143
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/resurrecting-open-source-projects/scrot/blob/master/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238988
-base-commit: 30eca7ecb37cd1dd52bc329b916cd0252c0b2b5a
+ pkgs/tools/graphics/scrot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
+index ad0eb23035d6..4771fa2a4fa1 100644
+--- a/pkgs/tools/graphics/scrot/default.nix
++++ b/pkgs/tools/graphics/scrot/default.nix
+@@ -8,19 +8,20 @@
+ , libXext
+ , libXfixes
+ , libXcomposite
++, libXinerama
+ , pkg-config
+ , libbsd
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "scrot";
+-  version = "1.7";
++  version = "1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "resurrecting-open-source-projects";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-oVmEPkEK1xDcIRUQjCp6CKf+aKnnVe3L7aRTdSsCmmY=";
++    sha256 = "sha256-ypPUQt3N30qUw5ecVRhwz3Hnh9lTOnbAm7o5tdxjyds=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+     libXext
+     libXfixes
+     libXcomposite
++    libXinerama
+     libbsd
+   ];
+ 
