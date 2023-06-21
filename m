@@ -1,15 +1,38 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #273832 from ostrolucky/relay-fix
-Date: Wed, 21 Jun 2023 02:42:22 +0000
-Message-ID: <238866.patch.b72039975346@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] aws-iam-authenticator: 0.6.13 -> 0.6.14
+Date: Wed, 21 Jun 2023 02:42:23 +0000
+Message-ID: <238866.patch.c76f52581626@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/b720399753467194facf243c58c2901c6233ca92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/c76f5258162696766e78a01c8430837b4508cf7c
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b720399753467194facf243c58c2901c6233ca92 is a merge and has no patch of its own.]
+---
+ pkgs/tools/security/aws-iam-authenticator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/aws-iam-authenticator/default.nix b/pkgs/tools/security/aws-iam-authenticator/default.nix
+index 0ce5e00e58bb..046f173ce100 100644
+--- a/pkgs/tools/security/aws-iam-authenticator/default.nix
++++ b/pkgs/tools/security/aws-iam-authenticator/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "aws-iam-authenticator";
+-  version = "0.6.13";
++  version = "0.6.14";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ggTxiijZQ5URNgdimrx2MPA3phy+XKvwHzr8YVmfFDo=";
++    hash = "sha256-NWYTOHqeCxIgKvslezHAZT1GastWcbavWdfmY6KlbXc=";
+   };
+ 
+   vendorHash = "sha256-TDsY05jnutNIKx0z6/8vGvsgYCIKBkTxh9mXqk4IR38=";
