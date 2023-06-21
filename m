@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: update 2023-06-21
-Date: Wed, 21 Jun 2023 04:57:01 +0000
-Message-ID: <238870.merged.1687323421@nixpkgs.nixlore.dev>
-In-Reply-To: <238870@nixpkgs.nixlore.dev>
-References: <238870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grim: 1.4.0 -> 1.4.1
+Date: Wed, 21 Jun 2023 05:00:15 +0000
+Message-ID: <238838.merged.1687323615@nixpkgs.nixlore.dev>
+In-Reply-To: <238838@nixpkgs.nixlore.dev>
+References: <238838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238870
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238838
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c3f3efa4fbf2b783b22fb54d809406c045e932.
+Merged into master as f96d41e499f0a03cfdcce14351c7302238780ef9.
