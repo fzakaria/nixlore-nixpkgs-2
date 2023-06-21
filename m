@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] staging-next-22.11 - iteration 10 - 2023-06-18
-Date: Wed, 21 Jun 2023 19:38:09 +0000
-Message-ID: <238445.merged.1687376289@nixpkgs.nixlore.dev>
-In-Reply-To: <238445@nixpkgs.nixlore.dev>
-References: <238445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: statically link against magma
+Date: Wed, 21 Jun 2023 19:43:53 +0000
+Message-ID: <238465.r1491707379@nixpkgs.nixlore.dev>
+In-Reply-To: <238465@nixpkgs.nixlore.dev>
+References: <238465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238445
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238465#pullrequestreview-1491707379
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 7859e9c101fabbd62551b8f4260124a6e2f01a46.
+static -> cudaSupport iiuc? in that case can we add an assert
+```
+assert static -> cudaSupport;
+```
+or add it to `meta.broken`?
