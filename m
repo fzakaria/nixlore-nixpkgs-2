@@ -1,38 +1,99 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_020/100]_coqPackages.QuickChick:_1.6.5_=E2=86=92_2.0.1?=
-Date: Wed, 21 Jun 2023 02:42:16 +0000
-Message-ID: <238866.patch.0c38aa9ce82a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_021/100]_ocamlPackages.gsl:_1.24.3_=E2=86=92_1.25.0?=
+Date: Wed, 21 Jun 2023 02:42:17 +0000
+Message-ID: <238866.patch.0e98a613ff0b@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/0c38aa9ce82a6b2f17b61201bb21252c5a9f39c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/0e98a613ff0b754256880307473feee7cede09e0
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/QuickChick/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../development/ocaml-modules/gsl/default.nix | 32 ++-----------------
+ .../ocaml-modules/phylogenetics/default.nix   |  5 ++-
+ 2 files changed, 7 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index 60ab65d8b6ac..d68f0e2f0586 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -6,6 +6,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
-   owner = "QuickChick";
-   inherit version;
-   defaultVersion = with lib; with versions; lib.switch [ coq.coq-version ssreflect.version ] [
-+      { cases = [ (range "8.15" "8.18") pred.true  ]; out = "2.0.1"; }
-       { cases = [ (range "8.13" "8.17") pred.true  ]; out = "1.6.5"; }
-       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
-       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
-@@ -17,6 +18,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
-       { cases = [ "8.6"  pred.true  ];  out = "20171102"; }
-       { cases = [ "8.5"  pred.true  ];  out = "20170512"; }
-     ] null;
-+  release."2.0.1".sha256    = "sha256-gJc+9Or6tbqE00920Il4pnEvokRoiADX6CxP/Q0QZaY=";
-   release."1.6.5".sha256    = "sha256-rcFyRDH8UbB9KVk10P5qjtPkWs04p78VNHkCq4mXr3U=";
-   release."1.6.4".sha256    = "sha256-C1060wPSU33yZAFLxGmZlAMXASnx98qz3oSLO8DO+mM=";
-   release."1.6.2".sha256    = "0g5q9zw3xd4zndihq96nxkq4w3dh05418wzlwdk1nnn3b6vbx6z0";
+diff --git a/pkgs/development/ocaml-modules/gsl/default.nix b/pkgs/development/ocaml-modules/gsl/default.nix
+index 48dd8817a565..27791d6aa5f3 100644
+--- a/pkgs/development/ocaml-modules/gsl/default.nix
++++ b/pkgs/development/ocaml-modules/gsl/default.nix
+@@ -1,11 +1,8 @@
+-{ lib, stdenv, ocaml, fetchFromGitHub, fetchpatch, buildDunePackage, pkg-config, gsl, darwin, dune-configurator }:
+-
+-lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
+-  "gsl is not available for OCaml ${ocaml.version}"
++{ lib, stdenv, fetchFromGitHub, buildDunePackage, pkg-config, gsl, darwin, dune-configurator }:
+ 
+ buildDunePackage rec {
+   pname = "gsl";
+-  version = "1.24.3";
++  version = "1.25.0";
+ 
+   minimalOCamlVersion = "4.12";
+ 
+@@ -13,32 +10,9 @@ buildDunePackage rec {
+     owner = "mmottl";
+     repo = "gsl-ocaml";
+     rev = version;
+-    hash = "sha256-I+u7lFEredt8ZLiba8x904eTgSUdZq82/e82B+/GIlo=";
++    hash = "sha256-vxXv0ZcToXmdYu5k0aLdV3seNn3Y6Sgg+8dpy3Iw68I=";
+   };
+ 
+-  patches = [
+-    # Switched to Dune lang 2.7
+-    (fetchpatch {
+-      url = "https://github.com/mmottl/gsl-ocaml/commit/be0f6933f16fea6d6fb2e39178816974be4c3724.patch";
+-      sha256 = "sha256-G/4JT8XPYw+oNJEwJ9zRdUBwtNUHL+T8/htCb3qfuT8=";
+-    })
+-    # Fix dune rules
+-    (fetchpatch {
+-      url = "https://github.com/mmottl/gsl-ocaml/commit/0b38a22d9813de27eab5caafafeabd945f298b5e.patch";
+-      sha256 = "sha256-S6OUDase2kR7V6fizaev5huqEAIM5QOkx3n18rj4y3w=";
+-    })
+-    # Updated opam file
+-    (fetchpatch {
+-      url = "https://github.com/mmottl/gsl-ocaml/commit/b749455b76501c9e3623e05d659565eab7292602.patch";
+-      sha256 = "sha256-/GACjI3cRCApyGyk1kQp0rB/Hae8DIR9zs6q9KiS1ZQ=";
+-    })
+-    # Used new OCaml 4.12 C-macros
+-    (fetchpatch {
+-      url = "https://github.com/mmottl/gsl-ocaml/commit/cca79ea56a7ee83a4c67b432decdaef3de8c9d30.patch";
+-      sha256 = "sha256-bsIKkvj9W8oAYSvP6ZfbqSgt5fSirc780O08WBhVRmI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ dune-configurator gsl ];
+   propagatedBuildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Accelerate ];
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+index d41e7c16ce1b..7c4f90b6f976 100644
+--- a/pkgs/development/ocaml-modules/phylogenetics/default.nix
++++ b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, ocaml
+ , buildDunePackage
+ , fetchFromGitHub
+ , ppx_deriving
+@@ -14,6 +15,9 @@
+ , printbox-text
+ }:
+ 
++lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
++  "phylogenetics is not compatible with OCaml ${ocaml.version}"
++
+ buildDunePackage rec {
+   pname = "phylogenetics";
+   version = "unstable-2022-05-06";
+@@ -26,7 +30,6 @@ buildDunePackage rec {
+   };
+ 
+   minimalOCamlVersion = "4.08";
+-  duneVersion = "3";
+ 
+   nativeCheckInputs = [ bppsuite ];
+   checkInputs = [ alcotest ];
