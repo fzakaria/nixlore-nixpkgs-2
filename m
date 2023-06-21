@@ -1,36 +1,48 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] karmor: fix version
-Date: Wed, 21 Jun 2023 01:43:18 +0000
-Message-ID: <238858.patch.bd914387a552@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] karmor: add version test
+Date: Wed, 21 Jun 2023 01:43:19 +0000
+Message-ID: <238858.patch.5ae63ba9eb76@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/bd914387a5522a522ca2c3c73bd450c6adc08582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/5ae63ba9eb7612bc5848a3c07128c39b2805662b
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/karmor/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../networking/cluster/karmor/default.nix         | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
-index 2ea584f7dee9..3a673cb0a16a 100644
+index 3a673cb0a16a..c0c718197441 100644
 --- a/pkgs/applications/networking/cluster/karmor/default.nix
 +++ b/pkgs/applications/networking/cluster/karmor/default.nix
-@@ -15,6 +15,13 @@ buildGoModule rec {
+@@ -1,4 +1,10 @@
+-{ buildGoModule, fetchFromGitHub, installShellFiles, lib }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, testers
++, karmor
++}:
  
-   nativeBuildInputs = [ installShellFiles ];
+ buildGoModule rec {
+   pname = "karmor";
+@@ -33,6 +39,13 @@ buildGoModule rec {
+       --zsh  <($out/bin/karmor completion zsh)
+   '';
  
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/kubearmor/kubearmor-client/selfupdate.BuildDate=1970-01-01"
-+    "-X=github.com/kubearmor/kubearmor-client/selfupdate.GitSummary=${version}"
-+  ];
++  passthru.tests = {
++    version = testers.testVersion {
++      package = karmor;
++      command = "karmor version || true";
++    };
++  };
 +
-   # integration tests require network access
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "A client tool to help manage KubeArmor";
+     homepage = "https://kubearmor.io";
