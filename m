@@ -1,43 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] aliyun-cli: 3.0.186 -> 3.0.189
-Date: Wed, 21 Jun 2023 02:42:04 +0000
-Message-ID: <238866.patch.d2241ab5276b@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] cudaPackages.cudnn: correct hash for CUDA 10.2, v7.6.5.32 release
+Date: Wed, 21 Jun 2023 02:42:05 +0000
+Message-ID: <238866.patch.b4fe267be583@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/d2241ab5276b3334e373b97e1521f49a62ff2862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/b4fe267be58386f2f5a977997d69ba7760f63ca3
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/aliyun-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/cuda-modules/cudnn/releases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index eb713b56a050..fd0737a848c8 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.186";
-+  version = "3.0.189";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-Uz34+Z9JH9clAFwbTn8RXxokv0yMD05lrYGexUQwmjo=";
-+    sha256 = "sha256-XSFIf2/k6uRHTSpvSpFApU+RjS5WlYVFoVJiyOU7Lvg=";
-   };
- 
--  vendorHash = "sha256-9vrfctA1r0eheCBU0CeTgjs/JVt4CB3o3n5KVeFuaRI=";
-+  vendorHash = "sha256-5Pmd1gQ0nS3h43YXGP4s8uZNQAH30o1s8y8r1nuh6b0=";
- 
-   subPackages = [ "main" ];
- 
+diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
+index 701cb4c20d36..f81afae1374f 100644
+--- a/pkgs/development/cuda-modules/cudnn/releases.nix
++++ b/pkgs/development/cuda-modules/cudnn/releases.nix
+@@ -101,7 +101,7 @@
+         minCudaVersion = "10.2";
+         maxCudaVersion = "10.2";
+         url = "https://developer.download.nvidia.com/compute/redist/cudnn/v7.6.5/cudnn-10.2-linux-x64-v7.6.5.32.tgz";
+-        hash = "sha256-fq7IA5osMKsLx1jTA1iHZ2k972v0myJIWiwAvy4TbLN=";
++        hash = "sha256-YAJn8squ0v1Y6yFLpmnY6jXzlqfRm5SCLms2+fcIjCA='";
+       }
+       {
+         version = "8.0.5.39";
