@@ -1,21 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
-Date: Wed, 21 Jun 2023 13:05:59 +0000
-Message-ID: <237651.rc1236970718@nixpkgs.nixlore.dev>
-In-Reply-To: <237651.patch.a103593b3bb8@nixpkgs.nixlore.dev>
-References: <237651@nixpkgs.nixlore.dev> <237651.patch.a103593b3bb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utsushi: fix build with SANE 1.1 and above
+Date: Wed, 21 Jun 2023 17:16:37 +0000
+Message-ID: <237580.rc1237338918@nixpkgs.nixlore.dev>
+In-Reply-To: <237580.patch.b8f05fdfb366@nixpkgs.nixlore.dev>
+References: <237580@nixpkgs.nixlore.dev> <237580.patch.b8f05fdfb366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1236970718
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237580#discussion_r1237338918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/slipstream/default.nix b/pkgs/tools/games/slipstream/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib, fetchFromGitHub, stdenv, makeWrapper, buildMaven, maven, jdk8 }:
-> +let
-> +  settings = (buildMaven ./project-info.json).settings;
+> diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
+> @@ -37,6 +37,7 @@ in stdenv.mkDerivation rec {
+>        url = "https://raw.githubusercontent.com/archlinux/svntogit-community/b3046e0e78b95440f135fcadb19a9eb531729a58/trunk/boost-1.74.patch";
+>        sha256 = "sha256-W8R1l7ZPcsfiIy1QBJvh0M8du0w1cnTg3PyAz65v4rE=";
+>      })
+> +    ./sane_version.patch
 
-Maven packages in nixpkgs are built using `maven.buildMavenPackage` (aka double invocation) these days. You might want to check out [this package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/keycloak/scim-keycloak-user-storage-spi/default.nix) as an example.
+```suggestion
+    # fix build with sane version 1.1 and above
+    ./sane_version.patch
+```
