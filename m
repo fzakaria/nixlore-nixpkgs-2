@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: General Global DotNet Tools Mechanism
-Date: Tue, 20 Jun 2023 20:52:01 +0000
-Message-ID: <216285.c1599477546@nixpkgs.nixlore.dev>
-In-Reply-To: <216285@nixpkgs.nixlore.dev>
-References: <216285@nixpkgs.nixlore.dev>
+Subject: Re: Blockers for dropping the unsupported LibreSSL 3.4
+Date: Wed, 21 Jun 2023 03:45:06 +0000
+Message-ID: <216207.closed.1687319106@nixpkgs.nixlore.dev>
+In-Reply-To: <216207@nixpkgs.nixlore.dev>
+References: <216207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216285#issuecomment-1599477546
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216207
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that https://github.com/NixOS/nixpkgs/pull/235041 has been merged, which packages some dotnet global tools as well as provides a framework to packages them.
+Closed.
