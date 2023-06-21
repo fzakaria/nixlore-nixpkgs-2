@@ -1,57 +1,71 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geogebra: 5-0-745-0 -> 5-0-785-0
-Date: Wed, 21 Jun 2023 14:06:40 +0000
-Message-ID: <238994.patch.48a30529f7b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geogebra6: 6-0-745-0 -> 6-0-785-0
+Date: Wed, 21 Jun 2023 14:06:41 +0000
+Message-ID: <238994.patch.46f3360e1a75@nixpkgs.nixlore.dev>
 In-Reply-To: <238994@nixpkgs.nixlore.dev>
 References: <238994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238994/commits/48a30529f7b5c218522efdaa6e5d619ce21d88cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238994/commits/46f3360e1a7559075af58f3bd095481536ae2796
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/geogebra/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                       |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index cde4ed20c2d8..b8d149364ef2 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
+diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+index 22978347f4c0..db066ea46317 100644
+--- a/pkgs/applications/science/math/geogebra/geogebra6.nix
++++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
 @@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, jre, makeDesktopItem, makeWrapper, unzip, language ? "en_US" }:
+ { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
  let
    pname = "geogebra";
--  version = "5-0-745-0";
-+  version = "5-0-785-0";
+-  version = "6-0-745-0";
++  version = "6-0-785-0";
  
-   srcIcon = fetchurl {
-     url = "http://static.geogebra.org/images/geogebra-logo.svg";
-@@ -45,9 +45,9 @@ let
+   srcIcon = geogebra.srcIcon;
+   desktopItem = geogebra.desktopItem;
+@@ -30,9 +30,9 @@ let
      src = fetchurl {
        urls = [
-         "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
--        "https://web.archive.org/web/20221126102702/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-+        "https://web.archive.org/web/20230627211902/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-        "https://web.archive.org/web/20221126110648/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++        "https://web.archive.org/web/20230627211859/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
        ];
--      hash = "sha256-DhZ9inK/6Cc/vunYNHhyP4tI/9/toUOgV4lZWmFIj3c=";
-+      hash = "sha256-cL4ERKZpE9Y6IdOjvYiX3nIIW3E2qoqkpMyTszvFseM=";
+-      hash = "sha256-UksHZt7bEs/aRzFiJrT1Quz/SFSvA88sdhoi1IEVdBc=";
++      hash = "sha256-Yv8pTCKkyM7XMUNV2Pcn/YxWo1MbOTNMQBFuJFhB/uE=";
      };
  
-     nativeBuildInputs = [ makeWrapper ];
-@@ -75,10 +75,10 @@ let
- 
+     dontConfigure = true;
+@@ -65,9 +65,9 @@ let
      src = fetchurl {
        urls = [
--        "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
--        "https://web.archive.org/web/20221126102602/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}.zip"
-+        "https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}-x64.zip"
-+        "https://web.archive.org/web/20230627211427/https://download.geogebra.org/installers/5.0/GeoGebra-MacOS-Installer-withJava-${version}-x64.zip"
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+-        "https://web.archive.org/web/20221126111123/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
++        "https://web.archive.org/web/20230627214413/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
        ];
--      hash = "sha256-La7NzEoao4ExUw3mBGstvSHm94/JM5LHlhOE9ewJePY=";
-+      hash = "sha256-KHjNH8c3/aMJ5CcwCwW9z0QRxJwqYU5I610zpMMruBQ=";
+-      hash = "sha256-Qn2MD3W5icX45Tfs19oRV8J3lYmL8T+hp7A+crRb9tQ=";
++      hash = "sha256-HtIhhq8E1Q5B6xZ7q6Ok95Rt53VWLoGf8PbY+UEOSKg=";
      };
  
      dontUnpack = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c3be6463d55..1c00122bde22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38929,9 +38929,7 @@ with pkgs;
+   gap-full = lowPrio (gap.override { packageSet = "full"; });
+ 
+   geogebra = callPackage ../applications/science/math/geogebra { };
+-  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix {
+-    electron = electron_14;
+-   };
++  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix { };
+ 
+   maxima = callPackage ../applications/science/math/maxima {
+     lisp-compiler = sbcl;
