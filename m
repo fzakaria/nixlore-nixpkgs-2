@@ -1,48 +1,36 @@
-From: "purefan" <purefan@users.noreply.github.com>
+From: "skorpy2009" <skorpy2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ferdium: Discord -> RTC-connecting
-Date: Wed, 21 Jun 2023 12:01:38 +0000
-Message-ID: <238961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bgpq4 1.10 -> 1.11
+Date: Wed, 21 Jun 2023 12:04:32 +0000
+Message-ID: <238962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238961
-X-GitHub-Login: purefan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238962
+X-GitHub-Login: skorpy2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Things done
 
-### Describe the bug
-Using Discord I am unable to do a voice call, discord displays "RTC Connecting" and never succeeds.
-The suggested solution I have found is to open a large range of ports, I doubt this is the best solution but part of my intention with opening this issue is to start a discussion about what is a feasible solution. For example, can we request a smaller range from Discord? can we say that Ferdium opens a specific port and its up to the user to port forward? or perhaps opening that range of ports is ok...
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Just try to do a voice call with anyone
-
-### Expected behavior
-I expect to be able to hear and speak in a voice call
-
-### Additional context
-Several sources seem to indicate that the problem is related to opening ports 
-[[1]](https://www.online-tech-tips.com/computer-tips/how-to-fix-a-discord-rtc-connecting-error/) [[2]](https://www.reddit.com/r/discordapp/comments/77cdq1/rtc_connecting_to_no_route_message_every_time_i/) [[3]](https://discord.com/developers/docs/topics/voice-connections)
-> Discord uses a random UDP port between 50,000 and 65,535 to establish voice communications
-
-### Notify maintainers
-@magnouvean 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[purefan@nixos:/etc/nixos]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.553.e7603eba51f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(purefan): `"home-manager-23.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/238961
+GitHub: https://github.com/NixOS/nixpkgs/pull/238962
+base-commit: 43be38bd783d957475c714a07c63a32fbe25a5fc
