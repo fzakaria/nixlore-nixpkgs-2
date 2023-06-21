@@ -1,36 +1,17 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trigger-control: init at unstable-2023-06-18
-Date: Wed, 21 Jun 2023 12:18:43 +0000
-Message-ID: <238758.rc1236907321@nixpkgs.nixlore.dev>
-In-Reply-To: <238758.rc1236880879@nixpkgs.nixlore.dev>
-References: <238758@nixpkgs.nixlore.dev> <238758.rc1236880879@nixpkgs.nixlore.dev>
+Subject: Re: sway test flaky, blocks channel updates
+Date: Wed, 21 Jun 2023 12:18:47 +0000
+Message-ID: <238642.c1600730884@nixpkgs.nixlore.dev>
+In-Reply-To: <238642@nixpkgs.nixlore.dev>
+References: <238642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238758#discussion_r1236907321
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238642#issuecomment-1600730884
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/trigger-control/default.nix b/pkgs/tools/games/trigger-control/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    dbus
-> +    libnotify
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    libdecor
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace trigger-control.cpp --replace "/usr/share/fonts/" "${dejavu_fonts}/share/fonts/"
+> So it looks like either `alacritty` doesn't start when using the Wayland backend or the font rendering is broken then (with the X11 backend (XWayland) the test succeeds).
 
-The app crash when the font dir is not found:
-
-```
-dpi scaling: 1.000000
-terminate called after throwing an instance of 'std::filesystem::__cxx11::filesystem_error'
-  what():  filesystem error: recursive directory iterator cannot open directory: No such file or directory [/usr/share/fonts/]
-zsh: abort (core dumped)  ./result/bin/trigger-control
-```
-
-dejavu_fonts is recommended by upstream for better font.
+run locally here the things the tests wants to happen did always happen, but OCR was incredibly flaky and either did not detect them at the first try, or not at all. this is especially bad for pinentry because it closes after 10 seconds for reasons we have not dug into. it looks like this is squarely a failure of OCR (and the way it's used here does seem at least somewhat suspect, maybe using other tooling to list windows would be more appropriate? would almost certainly not take three minutes per attempt to find a window)
