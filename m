@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] apfel: 3.1.0 -> 3.1.1
-Date: Wed, 21 Jun 2023 02:42:41 +0000
-Message-ID: <238866.patch.354184a83e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] knot-dns: 3.3.2 -> 3.3.3
+Date: Wed, 21 Jun 2023 02:42:42 +0000
+Message-ID: <238866.patch.b12769d76d14@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/354184a83e7360c7c5a6fd76d9f6d28508ac3461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/b12769d76d140c805c2519c7cec4d0c4ac97805c
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.3
 ---
- pkgs/development/libraries/physics/apfel/default.nix | 4 ++--
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/apfel/default.nix b/pkgs/development/libraries/physics/apfel/default.nix
-index ae48fb90ac83..e1192cdcd05e 100644
---- a/pkgs/development/libraries/physics/apfel/default.nix
-+++ b/pkgs/development/libraries/physics/apfel/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index bc18c91ef7fe..26c578cd73c3 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "apfel";
--  version = "3.1.0";
-+  version = "3.1.1";
+   pname = "knot-dns";
+-  version = "3.3.2";
++  version = "3.3.3";
  
-   src = fetchFromGitHub {
-     owner = "scarrazza";
-     repo = "apfel";
-     rev = version;
--    hash = "sha256-RXzHcLgitIk+6pINqcvpQv7QpDpAuFrOHKqjwZ0K5zI=";
-+    hash = "sha256-0Ix7KwEZUG/NmGJ380DVJbUA0PcoEJDlcGSc09l5Tbc=";
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "0d65d4b59f5df69b78c6295ade0a2ea7931831de7ef5eeee3e00f8a20af679e4";
++    sha256 = "aab40aab2acd735c500f296bacaa5c84ff0488221a4068ce9946e973beacc5ae";
    };
  
-   patches = [
+   outputs = [ "bin" "out" "dev" ];
