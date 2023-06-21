@@ -1,104 +1,37 @@
-From: "Samuel W. Flint" <swflint@flintfam.org>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python310Packages.matplotx: init at 0.3.10 (#227075)
-Date: Wed, 21 Jun 2023 01:43:15 +0000
-Message-ID: <238858.patch.c4e14009dc74@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gnucash: 5.1 -> 5.2
+Date: Wed, 21 Jun 2023 01:43:16 +0000
+Message-ID: <238858.patch.3330c9ec6d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/c4e14009dc741f02e15a1c228c73f84ec7e36c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/3330c9ec6d2ef9632ea779ffd1b4aa2e5dd6ed36
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../python-modules/matplotx/default.nix       | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/matplotx/default.nix
+ pkgs/applications/office/gnucash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotx/default.nix b/pkgs/development/python-modules/matplotx/default.nix
-new file mode 100644
-index 000000000000..7acb17c93667
---- /dev/null
-+++ b/pkgs/development/python-modules/matplotx/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, setuptools
-+, matplotlib
-+, numpy
-+, networkx
-+, pypng
-+, scipy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "matplotx";
-+  version = "0.3.10";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "nschloe";
-+    repo = "matplotx";
-+    rev = "v${version}";
-+    hash = "sha256-EWEiEY23uFwd/vgWVLCH/buUmgRqz1rqqlJEdXINYMg=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+    matplotlib
-+    numpy
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    all = [
-+      networkx
-+      pypng
-+      scipy
-+    ];
-+    contour = [ networkx ];
-+    spy = [
-+      pypng
-+      scipy
-+    ];
-+  };
-+
-+  checkInputs = passthru.optional-dependencies.all;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_spy.py" # Requires meshzoo (non-free) and pytest-codeblocks (not packaged)
-+  ];
-+
-+  pythonImportsCheck = [ "matplotx" ];
-+
-+  meta = {
-+    homepage = "https://github.com/nschloe/matplotx";
-+    description = "More styles and useful extensions for Matplotlib";
-+    changelog = "https://github.com/nschloe/matplotx/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ swflint ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a8949202ad9..d344b9788fe5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6123,6 +6123,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index f80467d827d7..504cd6d0b5c5 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -26,12 +26,12 @@
  
-   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };
+ stdenv.mkDerivation rec {
+   pname = "gnucash";
+-  version = "5.1";
++  version = "5.2";
  
-+  matplotx = callPackage ../development/python-modules/matplotx { };
-+
-   matrix-api-async = callPackage ../development/python-modules/matrix-api-async { };
+   # raw source code doesn't work out of box; fetchFromGitHub not usable
+   src = fetchurl {
+     url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-imWB3ffHQJ22NlEGATUa9yTto2OrWbHV2o2YEDPyb3I=";
++    hash = "sha256-SCYXa35wu4ifmcIG+v+t2JJijXhSVxXp9xKOz0ixRoA=";
+   };
  
-   matrix-client = callPackage ../development/python-modules/matrix-client { };
+   nativeBuildInputs = [
