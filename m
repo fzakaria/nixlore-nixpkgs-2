@@ -1,62 +1,62 @@
 From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] fre: init at 0.3.1
-Date: Wed, 21 Jun 2023 01:44:22 +0000
-Message-ID: <238858.patch.1ff66444d8e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] kitty-img: init at 1.0.0
+Date: Wed, 21 Jun 2023 01:44:23 +0000
+Message-ID: <238858.patch.352ea3eb6151@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/1ff66444d8e86c295ce1392f18bb01bdf9cbbfef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/352ea3eb6151e403a0c840f83ce27dbef3b15139
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fre/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
+ pkgs/tools/misc/kitty-img/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
  2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/fre/default.nix
+ create mode 100644 pkgs/tools/misc/kitty-img/default.nix
 
-diff --git a/pkgs/tools/misc/fre/default.nix b/pkgs/tools/misc/fre/default.nix
+diff --git a/pkgs/tools/misc/kitty-img/default.nix b/pkgs/tools/misc/kitty-img/default.nix
 new file mode 100644
-index 000000000000..92393eb4fc27
+index 000000000000..75a2b81d7d75
 --- /dev/null
-+++ b/pkgs/tools/misc/fre/default.nix
++++ b/pkgs/tools/misc/kitty-img/default.nix
 @@ -0,0 +1,23 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
++{ lib, rustPlatform, fetchFromSourcehut }:
 +
 +rustPlatform.buildRustPackage rec {
-+  pname = "fre";
-+  version = "0.3.1";
++  pname = "kitty-img";
++  version = "1.0.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "camdencheek";
-+    repo = "fre";
++  src = fetchFromSourcehut {
++    owner = "~zethra";
++    repo = "kitty-img";
 +    rev = version;
-+    hash = "sha256-nG2+LsmmzAsan3ZjFXGPMz/6hTdj9jiDfgeAwNpu7Eg=";
++    hash = "sha256-5thx4ADmJE29bxN+ZO3hF0jhgXK+boqt8oj4Sygl5SU=";
 +  };
 +
-+  cargoHash = "sha256-y0sWe7q5MKebwKObXRgRs348hmjZaklnhYdfUnHoYX0=";
++  cargoHash = "sha256-Ai1Esw83V3jbPDDQyNh8bTNLQBYBonIDkWP3AFgN78U=";
 +
 +  meta = with lib; {
-+    description = "A CLI tool for tracking your most-used directories and files";
-+    homepage = "https://github.com/camdencheek/fre";
-+    changelog = "https://github.com/camdencheek/fre/blob/${version}/CHANGELOG.md";
++    description = "Print images inline in kitty";
++    homepage = "https://git.sr.ht/~zethra/kitty-img";
++    changelog = "https://git.sr.ht/~zethra/kitty-img/refs/${version}";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ gaykitty ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3a46219ed52..7d7fb1f9c289 100644
+index 7d7fb1f9c289..275940deef70 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5019,6 +5019,8 @@ with pkgs;
+@@ -5033,6 +5033,8 @@ with pkgs;
  
-   frawk = callPackage ../tools/text/frawk { };
+   fsql = callPackage ../tools/misc/fsql { };
  
-+  fre = callPackage ../tools/misc/fre { };
++  kitty-img = callPackage ../tools/misc/kitty-img { };
 +
-   frei = callPackage ../tools/misc/frei { };
+   ### TOOLS/TYPESETTING/TEX
  
-   frogmouth = callPackage ../tools/text/frogmouth { };
+   advi = callPackage ../tools/typesetting/tex/advi { };
