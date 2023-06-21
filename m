@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.path.hasPrefix`: init
-Date: Wed, 21 Jun 2023 11:36:26 +0000
-Message-ID: <237610.merged.1687347386@nixpkgs.nixlore.dev>
-In-Reply-To: <237610@nixpkgs.nixlore.dev>
-References: <237610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
+Date: Wed, 21 Jun 2023 12:59:59 +0000
+Message-ID: <237651.c1600791362@nixpkgs.nixlore.dev>
+In-Reply-To: <237651@nixpkgs.nixlore.dev>
+References: <237651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237610
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#issuecomment-1600791362
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43be38bd783d957475c714a07c63a32fbe25a5fc.
+@ofborg build slipstream slipstream.passthru.tests
