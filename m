@@ -1,18 +1,19 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scenebuilder: "Could not find or load main class com.oracle.javafx.scenebuilder.app.SceneBuilderApp"
-Date: Wed, 21 Jun 2023 07:25:23 +0000
-Message-ID: <238902.c1600320018@nixpkgs.nixlore.dev>
-In-Reply-To: <238902@nixpkgs.nixlore.dev>
-References: <238902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.4.0 -> 0.5.0
+Date: Wed, 21 Jun 2023 07:26:17 +0000
+Message-ID: <238773.c1600321076@nixpkgs.nixlore.dev>
+In-Reply-To: <238773@nixpkgs.nixlore.dev>
+References: <238773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238902#issuecomment-1600320018
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238773#issuecomment-1600321076
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce and have a rough idea what the problem is. It looks like javafx is missing. This used to be part of the jdk (<v8), was then factored out into a separate openjfx dependency in JDK9, but many distributions including nix built jdk versions that manually patched openjfx into openjdk to not have to change the packaging of older javafx applications that expect it to be part of the jdk.
-As an additional complication, we cannot just use javafx from maven central because it contains binary libraries linked against e.g. gtk that would have to be patchelfed.
+Result of `nixpkgs-review pr 238773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll have a look later, let me know if you find out anything in the meantime or if you have any questions.
+  1 package built:
+
+- qc
