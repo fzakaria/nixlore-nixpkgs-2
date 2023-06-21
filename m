@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
-Date: Tue, 20 Jun 2023 22:51:23 +0000
-Message-ID: <235798.rc1235978521@nixpkgs.nixlore.dev>
-In-Reply-To: <235798.patch.89fac5de5079@nixpkgs.nixlore.dev>
-References: <235798@nixpkgs.nixlore.dev> <235798.patch.89fac5de5079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
+Date: Wed, 21 Jun 2023 09:20:42 +0000
+Message-ID: <235802.c1600493359@nixpkgs.nixlore.dev>
+In-Reply-To: <235802@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#discussion_r1235978521
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#issuecomment-1600493359
+X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fugashi/default.nix b/pkgs/development/python-modules/fugashi/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    repo = "fugashi";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-VDqRhJiNDbKFE284EAUS0d5T9cl8kgyHjh+r/HjjDY8=";
-> +  };
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [ cython mecab setuptools-scm ];
-
-does the library compile against mecab? Then it needs to go to buildInputs
+@ofborg build python311Packages.async-tkinter-loop
