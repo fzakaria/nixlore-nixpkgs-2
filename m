@@ -1,40 +1,66 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rlci: init at 1.1.2
-Date: Wed, 21 Jun 2023 02:21:08 +0000
-Message-ID: <238864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rlci: init at 1.1.2
+Date: Wed, 21 Jun 2023 02:21:09 +0000
+Message-ID: <238864.patch.883f7ae4d6a1@nixpkgs.nixlore.dev>
+In-Reply-To: <238864@nixpkgs.nixlore.dev>
+References: <238864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238864/commits/883f7ae4d6a19ad6a03f4cb265bf34a68ed76fc4
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/orsinium-labs/rlci
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238864
-base-commit: 86c5cabb2528252af054bf1c72118783ba18f1f3
+ .../development/interpreters/rlci/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/interpreters/rlci/default.nix
+
+diff --git a/pkgs/development/interpreters/rlci/default.nix b/pkgs/development/interpreters/rlci/default.nix
+new file mode 100644
+index 000000000000..ce8e0a9ee8f2
+--- /dev/null
++++ b/pkgs/development/interpreters/rlci/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rlci";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    owner = "orsinium-labs";
++    repo = "rlci";
++    rev = version;
++    hash = "sha256-+Hd1Ymm2LKnHUKoUlfN6D6pwebxgwJQHgqwMHXXtP6Y=";
++  };
++
++  cargoHash = "sha256-7Q6WSEiVLzRsyHNECbPhWN9prrN0A/nSJDtZWi09zzg=";
++
++  meta = with lib; {
++    description = "A lambda calculus interpreter";
++    homepage = "https://github.com/orsinium-labs/rlci";
++    changelog = "https://github.com/orsinium-labs/rlci/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4904fb4f6cba..9fa5a0674a91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11971,6 +11971,8 @@ with pkgs;
+ 
+   richgo = callPackage ../development/tools/richgo {  };
+ 
++  rlci = callPackage ../development/interpreters/rlci { };
++
+   rs = callPackage ../tools/text/rs { };
+ 
+   rst2html5 = callPackage ../tools/text/rst2html5 { };
