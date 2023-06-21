@@ -1,84 +1,76 @@
-From: "Jennifer Graul" <jennifer.graul@wobcom.de>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.starlette-wtf: init at 0.4.3
-Date: Wed, 21 Jun 2023 02:42:53 +0000
-Message-ID: <238866.patch.38579995830f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3.pkgs.asgi-logger: init at 0.1.0
+Date: Wed, 21 Jun 2023 02:42:54 +0000
+Message-ID: <238866.patch.988d52941d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/38579995830f16f8b63dae9dc4bd3cdf35c602ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/988d52941d5c3860c8b34e83c07b27b41d3463b0
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/starlette-wtf/default.nix  | 45 +++++++++++++++++++
+ .../python-modules/asgi-logger/default.nix    | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/starlette-wtf/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asgi-logger/default.nix
 
-diff --git a/pkgs/development/python-modules/starlette-wtf/default.nix b/pkgs/development/python-modules/starlette-wtf/default.nix
+diff --git a/pkgs/development/python-modules/asgi-logger/default.nix b/pkgs/development/python-modules/asgi-logger/default.nix
 new file mode 100644
-index 000000000000..113c1442a99e
+index 000000000000..fb79236d784c
 --- /dev/null
-+++ b/pkgs/development/python-modules/starlette-wtf/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/asgi-logger/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, itsdangerous
-+, python-multipart
-+, starlette
-+, wtforms
-+, pytestCheckHook
++, fetchPypi
++, poetry-core
++, asgiref
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "starlette-wtf";
-+  version = "0.4.3";
++  pname = "asgi-logger";
++  version = "0.1.0";
 +  format = "pyproject";
 +
-+  src = fetchFromGitHub {
-+    owner = "muicss";
-+    repo = "starlette-wtf";
-+    rev = "v${version}";
-+    hash = "sha256-TSxcIgINRjQwiyhpGOEEpXJKcPlhFCxMQh4/GY1g1lw=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-son1ML9J0UMgJCpWdYD/yK0FO6VmfuzifSWpeCLToKo=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
++    poetry-core
 +  ];
 +  propagatedBuildInputs = [
-+    itsdangerous
-+    python-multipart
-+    starlette
-+    wtforms
++    asgiref
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  # tests are not in the pypi release, and there are no tags/release corresponding to the pypi releases in the github
++  doCheck = false;
++  pythonImportsCheck = [
++    "asgi_logger"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A simple tool for integrating Starlette and WTForms";
-+    changelog = "https://github.com/muicss/starlette-wtf/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/muicss/starlette-wtf";
++    description = "Access logger for ASGI servers";
++    homepage = "https://github.com/Kludex/asgi-logger";
 +    license = licenses.mit;
 +    maintainers = teams.wdz.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f0350d2bd049..c2d14afc7dc0 100644
+index c2d14afc7dc0..644f03a90b76 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13648,6 +13648,8 @@ self: super: with self; {
-     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -748,6 +748,8 @@ self: super: with self; {
  
-+  starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };
+   asgi-csrf = callPackage ../development/python-modules/asgi-csrf { };
+ 
++  asgi-logger = callPackage ../development/python-modules/asgi-logger { };
 +
-   starkbank-ecdsa = callPackage ../development/python-modules/starkbank-ecdsa { };
+   asgineer = callPackage ../development/python-modules/asgineer { };
  
-   starline = callPackage ../development/python-modules/starline { };
+   asgiref = callPackage ../development/python-modules/asgiref { };
