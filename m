@@ -1,15 +1,39 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] Merge pull request #265558 from danielslee/jetbrains-update
-Date: Wed, 21 Jun 2023 02:41:59 +0000
-Message-ID: <238866.patch.13607b9e13fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] jetbrains.rider: fix dotnet linking
+Date: Wed, 21 Jun 2023 02:42:00 +0000
+Message-ID: <238866.patch.33207dd7fcb3@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/13607b9e13fb950e3dd041e19685e849781b5af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/33207dd7fcb3f8ddc2af95f5f6bed80b04859c0d
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 13607b9e13fb950e3dd041e19685e849781b5af1 is a merge and has no patch of its own.]
+---
+ pkgs/applications/editors/jetbrains/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index d47c9019fbfe..e4e7046a1ee6 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -28,8 +28,6 @@
+ }:
+ 
+ let
+-  platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+-
+   inherit (stdenv.hostPlatform) system;
+ 
+   # `ides.json` is handwritten and contains information that doesn't change across updates, like maintainers and other metadata
+@@ -203,6 +201,7 @@ rec {
+             --replace-needed libcrypt.so.1 libcrypt.so
+ 
+           for dir in lib/ReSharperHost/linux-*; do
++            rm -rf $dir/dotnet
+             ln -s ${dotnet-sdk_7} $dir/dotnet
+           done
+         )
