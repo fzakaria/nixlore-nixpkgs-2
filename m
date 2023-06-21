@@ -1,18 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes 1.27.2- > 1.27.3
-Date: Wed, 21 Jun 2023 11:56:31 +0000
-Message-ID: <238954.c1600700157@nixpkgs.nixlore.dev>
-In-Reply-To: <238954@nixpkgs.nixlore.dev>
-References: <238954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trigger-control: init at unstable-2023-06-18
+Date: Wed, 21 Jun 2023 11:56:41 +0000
+Message-ID: <238758.rc1236880879@nixpkgs.nixlore.dev>
+In-Reply-To: <238758.patch.a075eb3ba925@nixpkgs.nixlore.dev>
+References: <238758@nixpkgs.nixlore.dev> <238758.patch.a075eb3ba925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238954#issuecomment-1600700157
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238758#discussion_r1236880879
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
-https://github.com/NixOS/ofborg#automatic-building
+> diff --git a/pkgs/tools/games/trigger-control/default.nix b/pkgs/tools/games/trigger-control/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    dbus
+> +    libnotify
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    libdecor
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace trigger-control.cpp --replace "/usr/share/fonts/" "${dejavu_fonts}/share/fonts/"
 
-I fixed the commit message, wasn't formatted correctly.
+What is the reason for hard coding dejavu_fonts?
