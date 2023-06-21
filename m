@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.55 -> 9.2.56
-Date: Wed, 21 Jun 2023 02:59:38 +0000
-Message-ID: <238801.merged.1687316378@nixpkgs.nixlore.dev>
-In-Reply-To: <238801@nixpkgs.nixlore.dev>
-References: <238801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.85.2 -> 1.86.0
+Date: Wed, 21 Jun 2023 03:01:18 +0000
+Message-ID: <238844.merged.1687316478@nixpkgs.nixlore.dev>
+In-Reply-To: <238844@nixpkgs.nixlore.dev>
+References: <238844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238844
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a378e269f4cf245e5c01ef166a094276b2e5c2.
+Merged into release-22.11 as 79e3f141d4f6482cbc027cb89eb0ea39aa62e0bc.
