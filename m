@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systeroid: 0.4.1 -> 0.4.2
-Date: Wed, 21 Jun 2023 14:42:29 +0000
-Message-ID: <238949.merged.1687358549@nixpkgs.nixlore.dev>
-In-Reply-To: <238949@nixpkgs.nixlore.dev>
-References: <238949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 23.1.0 -> 23.3.0
+Date: Wed, 21 Jun 2023 14:45:34 +0000
+Message-ID: <238968.r1490964609@nixpkgs.nixlore.dev>
+In-Reply-To: <238968@nixpkgs.nixlore.dev>
+References: <238968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238949
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238968#pullrequestreview-1490964609
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d488016d1f6db4e19223b6dbe38925af470dff0.
+Approved.
+
+Thanks. Builds and runs fine for me on NixOS x86_64.
+
+Reviewed-by: sveitser <sveitser@users.noreply.github.com>
