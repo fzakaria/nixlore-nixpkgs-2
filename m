@@ -1,53 +1,104 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrot: 1.7 -> 1.10
-Date: Wed, 21 Jun 2023 13:21:34 +0000
-Message-ID: <238988.patch.44ea75db4a37@nixpkgs.nixlore.dev>
-In-Reply-To: <238988@nixpkgs.nixlore.dev>
-References: <238988@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.yamllint:_1.31.0_->_1.32.0,_swi?= =?utf-8?q?tch_to_github_source,_=E2=80=A6?=
+Date: Wed, 21 Jun 2023 13:21:42 +0000
+Message-ID: <238983.c1600826571@nixpkgs.nixlore.dev>
+In-Reply-To: <238983@nixpkgs.nixlore.dev>
+References: <238983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238988/commits/44ea75db4a37cb2c64fb0bfc6f786807cb73b143
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238983#issuecomment-1600826571
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/scrot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 238983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/scrot/default.nix b/pkgs/tools/graphics/scrot/default.nix
-index ad0eb23035d6..4771fa2a4fa1 100644
---- a/pkgs/tools/graphics/scrot/default.nix
-+++ b/pkgs/tools/graphics/scrot/default.nix
-@@ -8,19 +8,20 @@
- , libXext
- , libXfixes
- , libXcomposite
-+, libXinerama
- , pkg-config
- , libbsd
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "scrot";
--  version = "1.7";
-+  version = "1.10";
- 
-   src = fetchFromGitHub {
-     owner = "resurrecting-open-source-projects";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oVmEPkEK1xDcIRUQjCp6CKf+aKnnVe3L7aRTdSsCmmY=";
-+    sha256 = "sha256-ypPUQt3N30qUw5ecVRhwz3Hnh9lTOnbAm7o5tdxjyds=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
-     libXext
-     libXfixes
-     libXcomposite
-+    libXinerama
-     libbsd
-   ];
- 
+  2 packages failed to build:
+
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+
+  81 packages built:
+
+- ansible (python310Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (python310Packages.ansible-core.dist)
+- ansible_2_13
+- ansible_2_13.dist
+- ansible_2_14
+- ansible_2_14.dist
+- chart-testing
+- fdroidserver
+- fdroidserver.dist
+- kargo
+- kargo.dist
+- mozillavpn
+- mozphab
+- mozphab.dist
+- napalm
+- napalm.dist
+- peering-manager
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+- python310Packages.ansible.dist
+- python310Packages.glean-parser
+- python310Packages.glean-parser.dist
+- python310Packages.glean-sdk
+- python310Packages.glean-sdk.dist
+- python310Packages.junos-eznc
+- python310Packages.junos-eznc.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.netmiko
+- python310Packages.netmiko.dist
+- python310Packages.ntc-templates
+- python310Packages.ntc-templates.dist
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+- ttp (python310Packages.ttp)
+- ttp.dist (python310Packages.ttp.dist)
+- yamllint (python310Packages.yamllint)
+- yamllint.dist (python310Packages.yamllint.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible.dist
+- python311Packages.glean-parser
+- python311Packages.glean-parser.dist
+- python311Packages.glean-sdk
+- python311Packages.glean-sdk.dist
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.netmiko
+- python311Packages.netmiko.dist
+- python311Packages.ntc-templates
+- python311Packages.ntc-templates.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.ttp
+- python311Packages.ttp.dist
+- python311Packages.yamllint
+- python311Packages.yamllint.dist
