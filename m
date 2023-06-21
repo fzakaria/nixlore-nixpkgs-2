@@ -1,345 +1,303 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] semgrep{,-core}: 1.15.0 -> 1.27.0
-Date: Wed, 21 Jun 2023 01:44:16 +0000
-Message-ID: <238858.patch.d5c4604e76e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] php83: init at 8.3.0alpha2 (#239151)
+Date: Wed, 21 Jun 2023 01:44:17 +0000
+Message-ID: <238858.patch.18f6ef91b2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/d5c4604e76e3e5faa8806bf0675aa2d240e1097f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/18f6ef91b2ba3c3abc38fd053fb8cda512dff781
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now fetching semgrep-core from the python wheel as r2c don't add
-binaries to the GH releases anymore.
----
- pkgs/tools/security/semgrep/common.nix       | 55 +++++++-----------
- pkgs/tools/security/semgrep/default.nix      | 17 ++++--
- pkgs/tools/security/semgrep/semgrep-core.nix | 39 +++++++++++--
- pkgs/tools/security/semgrep/update.sh        | 60 ++++++++++++--------
- 4 files changed, 102 insertions(+), 69 deletions(-)
+* php83: init at 8.3.0alpha2
 
-diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
-index 48381e9eb0e6..0ad680b0ddee 100644
---- a/pkgs/tools/security/semgrep/common.nix
-+++ b/pkgs/tools/security/semgrep/common.nix
-@@ -1,54 +1,39 @@
--{ lib, fetchFromGitHub, fetchzip, stdenv }:
-+{ lib }:
- 
- rec {
--  version = "1.15.0";
-+  version = "1.27.0";
- 
--  src = fetchFromGitHub {
--    owner = "returntocorp";
--    repo = "semgrep";
--    rev = "v${version}";
--    sha256 = "sha256-x+AOt6nn2hN4MODFZCvlq0kZ3VLoS7rVcFGGCEssIu0=";
--  };
-+  srcHash = "sha256-F6n3LQY4a5sO6c8SMQF9YjjgOS+v2SH+UQPwhg2EX7Q=";
- 
-   # submodule dependencies
-   # these are fetched so we:
-   #   1. don't fetch the many submodules we don't need
-   #   2. avoid fetchSubmodules since it's prone to impurities
-   submodules = {
--    "cli/src/semgrep/lang" = fetchFromGitHub {
--      owner = "returntocorp";
--      repo = "semgrep-langs";
--      rev = "08656cdefc9e6818c64e168cf51ee1e76ea8829e";
--      sha256 = "sha256-vYf33JhfvEDmt/VW0hBOmqailIERS0GdUgrPuCxWt9I=";
--    };
--    "cli/src/semgrep/semgrep_interfaces" = fetchFromGitHub {
-+    "cli/src/semgrep/semgrep_interfaces" = {
-       owner = "returntocorp";
-       repo = "semgrep-interfaces";
--      rev = "ba9241ca8f13dea72a4ca5c5eae99f45c071c8b4";
--      sha256 = "sha256-2rcMmN42445AivcyYLPeE+HBYOyxJijQME1UUr9HISA=";
-+      rev = "213f67abea73546ca6111e1bbf0ef96aa917c940";
-+      hash = "sha256-HeNHJkTje9j16+dwsfyMhoqQn/J18q/7XvQPRwgTw/Y=";
-     };
-   };
- 
-   # fetch pre-built semgrep-core since the ocaml build is complex and relies on
-   # the opam package manager at some point
--  core = rec {
--    data = {
--      x86_64-linux = {
--        suffix = "-ubuntu-16.04.tgz";
--        sha256 = "sha256-vLtV1WAnOD6HhgrWYIP0NfXHKfvXORksdNp5UTG1QWc=";
--      };
--      x86_64-darwin = {
--        suffix = "-osx.zip";
--        sha256 = "sha256-6+ENjOOIJ5TSjpnJ5pDudblrWj/FLUe66UGr6V9c0HQ=";
--      };
-+  # pulling it out of the python wheel as r2c no longer release a built binary
-+  # on github releases
-+  core = {
-+    x86_64-linux = {
-+      platform = "any";
-+      hash = "sha256-cRj81dXpAE6S0EXajsRikOIAPzlUf42FhiDCWjv+wZQ=";
+* phpExtensions.blackfire: disable for php 8.3
+
+* phpExtensions.apcu: patch for 8.3 only
+---
+ nixos/tests/all-tests.nix                     |  1 +
+ pkgs/development/interpreters/php/8.3.nix     | 57 ++++++++++++++++++
+ .../php/fix-fileinfo-ext-php83.patch          | 14 +++++
+ .../development/php-packages/apcu/default.nix |  9 ++-
+ pkgs/top-level/all-packages.nix               | 10 ++++
+ pkgs/top-level/php-packages.nix               | 58 ++++++++++++-------
+ 6 files changed, 126 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/interpreters/php/8.3.nix
+ create mode 100644 pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a7179a028e98..6e9c893c809e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -597,6 +597,7 @@ in {
+   php = handleTest ./php {};
+   php81 = handleTest ./php { php = pkgs.php81; };
+   php82 = handleTest ./php { php = pkgs.php82; };
++  php83 = handleTest ./php { php = pkgs.php83; };
+   phylactery = handleTest ./web-apps/phylactery.nix {};
+   pict-rs = handleTest ./pict-rs.nix {};
+   pinnwand = handleTest ./pinnwand.nix {};
+diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
+new file mode 100644
+index 000000000000..b49c89050f8c
+--- /dev/null
++++ b/pkgs/development/interpreters/php/8.3.nix
+@@ -0,0 +1,57 @@
++{ callPackage, fetchurl, ... }@_args:
++
++let
++  base = (callPackage ./generic.nix (_args // {
++    version = "8.3.0alpha2";
++    hash = null;
++  })).overrideAttrs (oldAttrs: {
++    src = fetchurl {
++      url = "https://downloads.php.net/~eric/php-8.3.0alpha2.tar.xz";
++      hash = "sha256-YLCxgiDcsBisOmAodf0h8HyaCIh+4i1Q7QZw/h4KR5I=";
 +    };
-+    x86_64-darwin = {
-+      platform = "macosx_10_14_x86_64";
-+      hash = "sha256-jqfGVZGF/DFgXkr7kQg6QyqEELSr8AKE3Ga8kTftnIY=";
-     };
--    src = let
--      inherit (stdenv.hostPlatform) system;
--      selectSystemData = data: data.${system} or (throw "Unsupported system: ${system}");
--      inherit (selectSystemData data) suffix sha256;
--    in fetchzip {
--      url = "https://github.com/returntocorp/semgrep/releases/download/v${version}/semgrep-v${version}${suffix}";
--      inherit sha256;
-+    aarch64-darwin = {
-+      platform = "macosx_11_0_arm64";
-+      hash = "sha256-e/uCSRMdbVD0lvc0hukbiUzheqRNIIh1LgMq6Ae7JYI=";
-     };
++  });
++in
++base.withExtensions ({ all, ... }: with all; ([
++  bcmath
++  calendar
++  curl
++  ctype
++  dom
++  exif
++  fileinfo
++  filter
++  ftp
++  gd
++  gettext
++  gmp
++  iconv
++  imap
++  intl
++  ldap
++  mbstring
++  mysqli
++  mysqlnd
++  opcache
++  openssl
++  pcntl
++  pdo
++  pdo_mysql
++  pdo_odbc
++  pdo_pgsql
++  pdo_sqlite
++  pgsql
++  posix
++  readline
++  session
++  simplexml
++  sockets
++  soap
++  sodium
++  sysvsem
++  sqlite3
++  tokenizer
++  xmlreader
++  xmlwriter
++  zip
++  zlib
++]))
+diff --git a/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch b/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+new file mode 100644
+index 000000000000..fbd6a66dbd14
+--- /dev/null
++++ b/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+@@ -0,0 +1,14 @@
++diff --git a/ext/fileinfo/fileinfo.c b/ext/fileinfo/fileinfo.c
++index a6f3e64db6..c3047233db 100644
++--- a/ext/fileinfo/fileinfo.c
+++++ b/ext/fileinfo/fileinfo.c
++@@ -14,6 +14,9 @@
++   +----------------------------------------------------------------------+
++ */
++
+++#ifdef HAVE_CONFIG_H
+++#include "config.h"
+++#endif
++ #include "php.h"
++
++ #include "libmagic/magic.h"
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index 556d28ba0139..ffb3ef3771bc 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
+@@ -1,4 +1,4 @@
+-{ buildPecl, lib, pcre2, fetchFromGitHub }:
++{ buildPecl, lib, pcre2, fetchFromGitHub, php, fetchpatch }:
+ 
+ let
+   version = "5.1.22";
+@@ -13,6 +13,13 @@ in buildPecl {
+     sha256 = "sha256-L4a+/kWT95a1Km+FzFNiAaBw8enU6k4ZiCFRErjj9o8=";
    };
  
-@@ -66,7 +51,5 @@ rec {
-     '';
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ jk ambroisie ];
--    # limited by semgrep-core
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/tools/security/semgrep/default.nix b/pkgs/tools/security/semgrep/default.nix
-index 0e9c3ddc391c..23749643a443 100644
---- a/pkgs/tools/security/semgrep/default.nix
-+++ b/pkgs/tools/security/semgrep/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, callPackage
- , semgrep-core
- , buildPythonApplication
- , pythonPackages
-@@ -11,12 +10,20 @@
++  patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
++    (fetchpatch {
++      url = "https://github.com/krakjoe/apcu/commit/c9a29161c68c0faf71046e8f03f6a90900023ded.patch";
++      hash = "sha256-B0ZKk9TJy2+sYGs7TEX2KxUiOVawIb+RXNgToU1Fz5I=";
++    })
++  ];
++
+   buildInputs = [ pcre2 ];
+   doCheck = true;
+   checkTarget = "test";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 175f022efc3d..69aa034d24d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17338,6 +17338,16 @@ with pkgs;
+   phpExtensions = php.extensions;
+   phpPackages = php.packages;
+ 
++  # Import PHP83 interpreter, extensions and packages
++  php83 = callPackage ../development/interpreters/php/8.3.nix {
++    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
++    pcre2 = pcre2.override {
++      withJitSealloc = false; # See https://bugs.php.net/bug.php?id=78927 and https://bugs.php.net/bug.php?id=78630
++    };
++  };
++  php83Extensions = recurseIntoAttrs php83.extensions;
++  php83Packages = recurseIntoAttrs php83.packages;
++
+   # Import PHP82 interpreter, extensions and packages
+   php82 = callPackage ../development/interpreters/php/8.2.nix {
+     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 6d03fddc015c..2be6447f83be 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , pkgs
+-, fetchgit
+ , phpPackage
+ , autoconf
+ , pkg-config
+@@ -10,22 +9,16 @@
+ , curl
+ , cyrus_sasl
+ , enchant2
+-, fetchpatch
+ , freetds
+-, freetype
+ , gd
+ , gettext
+ , gmp
+ , html-tidy
+ , icu64
+-, libXpm
+ , libffi
+ , libiconv
+-, libjpeg
+ , libkrb5
+-, libpng
+ , libsodium
+-, libwebp
+ , libxml2
+ , libxslt
+ , libzip
+@@ -46,6 +39,7 @@
+ , uwimap
+ , valgrind
+ , zlib
++, fetchpatch
  }:
  
- let
--  common = callPackage ./common.nix { };
-+  common = import ./common.nix { inherit lib; };
- in
- buildPythonApplication rec {
-   pname = "semgrep";
--  inherit (common) src version;
-+  inherit (common) version;
-+  src = fetchFromGitHub {
-+    owner = "returntocorp";
-+    repo = "semgrep";
-+    rev = "v${version}";
-+    hash = common.srcHash;
+ lib.makeScope pkgs.newScope (self: with self; {
+@@ -84,15 +78,15 @@ lib.makeScope pkgs.newScope (self: with self; {
+   # will mark the extension as a zend extension or not.
+   mkExtension = lib.makeOverridable
+     ({ name
+-    , configureFlags ? [ "--enable-${extName}" ]
+-    , internalDeps ? [ ]
+-    , postPhpize ? ""
+-    , buildInputs ? [ ]
+-    , zendExtension ? false
+-    , doCheck ? true
+-    , extName ? name
+-    , ...
+-    }@args: stdenv.mkDerivation ((builtins.removeAttrs args [ "name" ]) // {
++     , configureFlags ? [ "--enable-${extName}" ]
++     , internalDeps ? [ ]
++     , postPhpize ? ""
++     , buildInputs ? [ ]
++     , zendExtension ? false
++     , doCheck ? true
++     , extName ? name
++     , ...
++     }@args: stdenv.mkDerivation ((builtins.removeAttrs args [ "name" ]) // {
+       pname = "php-${name}";
+       extensionName = extName;
+ 
+@@ -216,8 +210,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     ast = callPackage ../development/php-packages/ast { };
+ 
+-    blackfire = pkgs.callPackage ../development/tools/misc/blackfire/php-probe.nix { inherit php; };
+-
+     couchbase = callPackage ../development/php-packages/couchbase { };
+ 
+     datadog_trace = callPackage ../development/php-packages/datadog_trace { };
+@@ -282,7 +274,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     redis = callPackage ../development/php-packages/redis { };
+ 
+-    relay = callPackage ../development/php-packages/relay  { inherit php; };
++    relay = callPackage ../development/php-packages/relay { inherit php; };
+ 
+     smbclient = callPackage ../development/php-packages/smbclient { };
+ 
+@@ -332,7 +324,16 @@ lib.makeScope pkgs.newScope (self: with self; {
+         }
+         { name = "exif"; doCheck = false; }
+         { name = "ffi"; buildInputs = [ libffi ]; }
+-        { name = "fileinfo"; buildInputs = [ pcre2 ]; }
++        {
++          name = "fileinfo";
++          buildInputs = [ pcre2 ];
++          patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
++            # Fix the extension unable to be loaded due to missing `get_module` function.
++            # `ZEND_GET_MODULE` macro that creates it is conditional on `COMPILE_DL_FILEINFO` being defined.
++            # https://github.com/php/php-src/issues/11408#issuecomment-1602106200
++            ../development/interpreters/php/fix-fileinfo-ext-php83.patch
++          ];
++        }
+         { name = "filter"; buildInputs = [ pcre2 ]; }
+         { name = "ftp"; buildInputs = [ openssl ]; }
+         {
+@@ -519,7 +520,18 @@ lib.makeScope pkgs.newScope (self: with self; {
+           '';
+           doCheck = false;
+         }
+-        { name = "session"; doCheck = false; }
++        { name = "session";
++          doCheck = false;
++          patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
++            # Fix GH-11529: Crash after dealing with an Apache request
++            # To be removed in next alpha
++            # See https://github.com/php/php-src/issues/11529
++            (fetchpatch {
++              url = "https://github.com/php/php-src/commit/8d4370954ec610164a4503431bb0c52da6954aa7.patch";
++              hash = "sha256-w1uF9lRdfhz9I0gux0J4cvMzNS93uSHL1fYG23VLDPc=";
++            })
++          ];
++        }
+         { name = "shmop"; }
+         {
+           name = "simplexml";
+@@ -625,5 +637,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+       # Produce the final attribute set of all extensions defined.
+     in
+     builtins.listToAttrs namedExtensions
+-  );
++  ) // lib.optionalAttrs (!(lib.versionAtLeast php.version "8.3")) {
++    blackfire = callPackage ../development/tools/misc/blackfire/php-probe.nix { inherit php; };
 +  };
- 
-+  # prepare a subset of the submodules as we only need a handful
-+  # and there are many many submodules total
-   postPatch = (lib.concatStringsSep "\n" (lib.mapAttrsToList
-     (
-       path: submodule: ''
-@@ -27,7 +34,7 @@ buildPythonApplication rec {
-         ln -s ${submodule}/ ${path}
-       ''
-     )
--    common.submodules)) + ''
-+    passthru.submodulesSubset)) + ''
-     cd cli
-   '';
- 
-@@ -97,10 +104,12 @@ buildPythonApplication rec {
- 
-   passthru = {
-     inherit common;
-+    submodulesSubset = lib.mapAttrs (k: args: fetchFromGitHub args) common.submodules;
-     updateScript = ./update.sh;
-   };
- 
-   meta = common.meta // {
-     description = common.meta.description + " - cli";
-+    inherit (semgrep-core.meta) platforms;
-   };
- }
-diff --git a/pkgs/tools/security/semgrep/semgrep-core.nix b/pkgs/tools/security/semgrep/semgrep-core.nix
-index e5ce941298a4..c4846c6d91d5 100644
---- a/pkgs/tools/security/semgrep/semgrep-core.nix
-+++ b/pkgs/tools/security/semgrep/semgrep-core.nix
-@@ -1,21 +1,52 @@
--{ lib, stdenvNoCC, callPackage }:
-+{ lib, stdenvNoCC, fetchPypi, unzip }:
- 
- let
--  common = callPackage ./common.nix { };
-+  common = import ./common.nix { inherit lib; };
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "semgrep-core";
-   inherit (common) version;
--  inherit (common.core) src;
-+  # fetch pre-built semgrep-core since the ocaml build is complex and relies on
-+  # the opam package manager at some point
-+  # pulling it out of the python wheel as r2c no longer release a built binary
-+  # on github releases
-+  src =
-+    let
-+      inherit (stdenvNoCC.hostPlatform) system;
-+      data = common.core.${system} or (throw "Unsupported system: ${system}");
-+    in
-+    fetchPypi rec {
-+      pname = "semgrep";
-+      inherit version;
-+      format = "wheel";
-+      dist = python;
-+      python = "cp37.cp38.cp39.py37.py38.py39";
-+      inherit (data) platform hash;
-+    };
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  # _tryUnzip from unzip's setup-hook doesn't recognise .whl
-+  # "do not know how to unpack source archive"
-+  # perform unpack by hand
-+  unpackPhase = ''
-+    runHook preUnpack
-+    LANG=en_US.UTF-8 unzip -qq "$src"
-+    runHook postUnpack
-+  '';
-+
-+  dontConfigure = true;
-+  dontBuild = true;
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dm 755 -t $out/bin semgrep-core
-+    install -Dm 755 -t $out/bin semgrep-${version}.data/purelib/semgrep/bin/semgrep-core
-     runHook postInstall
-   '';
- 
-   meta = common.meta // {
-     description = common.meta.description + " - core binary";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.attrNames common.core;
-   };
- }
-diff --git a/pkgs/tools/security/semgrep/update.sh b/pkgs/tools/security/semgrep/update.sh
-index 25b18edd6e2f..090d607a6928 100755
---- a/pkgs/tools/security/semgrep/update.sh
-+++ b/pkgs/tools/security/semgrep/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl gnused jq
-+#!nix-shell -i bash -p curl gnused jq nix-prefetch
- 
- set -euxo pipefail
- 
-@@ -33,7 +33,7 @@ NEW_VERSION=$(
- )
- # trim v prefix
- NEW_VERSION="${NEW_VERSION:1}"
--OLD_VERSION="$(instantiateClean semgrep.common.version)"
-+OLD_VERSION="$(instantiateClean semgrep.passthru.common.version)"
- 
- if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
-     echo "Already up to date"
-@@ -50,43 +50,54 @@ fetchgithub() {
-     set -eo pipefail
- }
- 
--fetchzip() {
--    set +eo pipefail
--    nix-build -E "with import $NIXPKGS_ROOT {}; fetchzip {url = \"$1\"; sha256 = lib.fakeSha256; }" 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g'
--    set -eo pipefail
-+fetch_arch() {
-+  VERSION=$1
-+  PLATFORM=$2
-+  nix-prefetch "{ fetchPypi }:
-+fetchPypi rec {
-+  pname = \"semgrep\";
-+  version = \"$VERSION\";
-+  format = \"wheel\";
-+  dist = python;
-+  python = \"cp37.cp38.cp39.py37.py38.py39\";
-+  platform = \"$PLATFORM\";
-+}
-+"
- }
- 
- replace "$OLD_VERSION" "$NEW_VERSION" "$COMMON_FILE"
- 
- echo "Updating src"
- 
--OLD_HASH="$(instantiateClean semgrep.common.src.outputHash)"
-+OLD_HASH="$(instantiateClean semgrep.passthru.common.srcHash)"
- echo "Old hash $OLD_HASH"
- TMP_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
- replace "$OLD_HASH" "$TMP_HASH" "$COMMON_FILE"
--NEW_HASH="$(fetchgithub semgrep.common.src)"
-+NEW_HASH="$(fetchgithub semgrep.src)"
- echo "New hash $NEW_HASH"
- replace "$TMP_HASH" "$NEW_HASH" "$COMMON_FILE"
- 
- echo "Updated src"
- 
--# loop through platforms for core
--nix-instantiate -E "with import $NIXPKGS_ROOT {}; builtins.attrNames semgrep.common.core.data" --eval --strict --json \
--| jq '.[]' -r \
--| while read -r PLATFORM; do
--    echo "Updating core for $PLATFORM"
--    SUFFIX=$(instantiateClean semgrep.common.core.data."$PLATFORM".suffix)
--    OLD_HASH=$(instantiateClean semgrep.common.core.data."$PLATFORM".sha256)
--    echo "Old hash $OLD_HASH"
- 
--    NEW_URL="https://github.com/returntocorp/semgrep/releases/download/v$NEW_VERSION/semgrep-v$NEW_VERSION$SUFFIX"
--    NEW_HASH="$(fetchzip "$NEW_URL")"
--    echo "New hash $NEW_HASH"
-+update_core_platform() {
-+    SYSTEM=$1
-+    echo "Updating core src $SYSTEM"
-+
-+    PLATFORM="$(instantiateClean "semgrep.passthru.common.core.$SYSTEM.platform")"
- 
-+    OLD_HASH="$(instantiateClean "semgrep.passthru.common.core.$SYSTEM.hash")"
-+    echo "Old core hash $OLD_HASH"
-+    NEW_HASH="$(fetch_arch "$NEW_VERSION" "$PLATFORM")"
-+    echo "New core hash $NEW_HASH"
-     replace "$OLD_HASH" "$NEW_HASH" "$COMMON_FILE"
- 
--    echo "Updated core for $PLATFORM"
--done
-+    echo "Updated core src $SYSTEM"
-+}
-+
-+update_core_platform "x86_64-linux"
-+update_core_platform "x86_64-darwin"
-+update_core_platform "aarch64-darwin"
- 
- OLD_PWD=$PWD
- TMPDIR="$(mktemp -d)"
-@@ -109,7 +120,7 @@ nix-instantiate -E "with import $NIXPKGS_ROOT {}; builtins.attrNames semgrep.pas
-     echo "Updating $SUBMODULE"
-     OLD_REV=$(instantiateClean semgrep.passthru.common.submodules."$SUBMODULE".rev)
-     echo "Old commit $OLD_REV"
--    OLD_HASH=$(instantiateClean semgrep.passthru.common.submodules."$SUBMODULE".outputHash)
-+    OLD_HASH=$(instantiateClean semgrep.passthru.common.submodules."$SUBMODULE".hash)
-     echo "Old hash $OLD_HASH"
- 
-     NEW_REV=$(get_submodule_commit "$SUBMODULE")
-@@ -120,13 +131,12 @@ nix-instantiate -E "with import $NIXPKGS_ROOT {}; builtins.attrNames semgrep.pas
-       continue
-     fi
- 
--    NEW_URL=$(instantiateClean semgrep.passthru.common.submodules."$SUBMODULE".url | sed "s@$OLD_REV@$NEW_REV@g")
--    NEW_HASH=$(nix --experimental-features nix-command hash to-sri "sha256:$(nix-prefetch-url "$NEW_URL")")
-+    NEW_URL=$(instantiateClean semgrep.passthru.submodulesSubset."$SUBMODULE".url | sed "s@$OLD_REV@$NEW_REV@g")
- 
-     TMP_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-     replace "$OLD_REV" "$NEW_REV" "$COMMON_FILE"
-     replace "$OLD_HASH" "$TMP_HASH" "$COMMON_FILE"
--    NEW_HASH="$(fetchgithub semgrep.passthru.common.submodules."$SUBMODULE")"
-+    NEW_HASH="$(fetchgithub semgrep.passthru.submodulesSubset."$SUBMODULE")"
-     echo "New hash $NEW_HASH"
-     replace "$TMP_HASH" "$NEW_HASH" "$COMMON_FILE"
- 
+ })
