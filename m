@@ -1,62 +1,72 @@
-From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
+From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] kitty-img: init at 1.0.0
-Date: Wed, 21 Jun 2023 01:44:23 +0000
-Message-ID: <238858.patch.352ea3eb6151@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] arduinoOTA: init at 1.4.1
+Date: Wed, 21 Jun 2023 01:44:24 +0000
+Message-ID: <238858.patch.5e2e572d6520@nixpkgs.nixlore.dev>
 In-Reply-To: <238858@nixpkgs.nixlore.dev>
 References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/352ea3eb6151e403a0c840f83ce27dbef3b15139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858/commits/5e2e572d6520d54e691650d9d5c1d16f885cf380
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kitty-img/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/kitty-img/default.nix
+ .../embedded/arduino/arduinoOTA/default.nix   | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/embedded/arduino/arduinoOTA/default.nix
 
-diff --git a/pkgs/tools/misc/kitty-img/default.nix b/pkgs/tools/misc/kitty-img/default.nix
+diff --git a/pkgs/development/embedded/arduino/arduinoOTA/default.nix b/pkgs/development/embedded/arduino/arduinoOTA/default.nix
 new file mode 100644
-index 000000000000..75a2b81d7d75
+index 000000000000..1026b855770f
 --- /dev/null
-+++ b/pkgs/tools/misc/kitty-img/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, rustPlatform, fetchFromSourcehut }:
++++ b/pkgs/development/embedded/arduino/arduinoOTA/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++buildGoModule rec {
++  pname = "arduinoOTA";
++  version = "1.4.1";
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "kitty-img";
-+  version = "1.0.0";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~zethra";
-+    repo = "kitty-img";
-+    rev = version;
-+    hash = "sha256-5thx4ADmJE29bxN+ZO3hF0jhgXK+boqt8oj4Sygl5SU=";
++  src = fetchFromGitHub {
++    owner = "arduino";
++    repo = pname;
++    rev = "${version}";
++    hash = "sha256-HaNMkeV/PDEotYp8+rUKFaBxGbZO8qA99Yp2sa6glz8=";
 +  };
 +
-+  cargoHash = "sha256-Ai1Esw83V3jbPDDQyNh8bTNLQBYBonIDkWP3AFgN78U=";
++  vendorHash = null;
++
++  postPatch = ''
++    substituteInPlace version/version.go \
++      --replace 'versionString        = ""' 'versionString        = "${version}"'
++  '';
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = with lib; {
-+    description = "Print images inline in kitty";
-+    homepage = "https://git.sr.ht/~zethra/kitty-img";
-+    changelog = "https://git.sr.ht/~zethra/kitty-img/refs/${version}";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ gaykitty ];
++    homepage = "https://github.com/arduino/arduinoOTA";
++    description = "A tool for uploading programs to Arduino boards over a network";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ poelzi ];
++    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d7fb1f9c289..275940deef70 100644
+index 275940deef70..7e3ce2d36b92 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5033,6 +5033,8 @@ with pkgs;
+@@ -2975,6 +2975,8 @@ with pkgs;
  
-   fsql = callPackage ../tools/misc/fsql { };
+   arduino-mk = callPackage ../development/embedded/arduino/arduino-mk { };
  
-+  kitty-img = callPackage ../tools/misc/kitty-img { };
++  arduinoOTA = callPackage ../development/embedded/arduino/arduinoOTA { };
 +
-   ### TOOLS/TYPESETTING/TEX
+   apio = python3Packages.callPackage ../development/embedded/fpga/apio { };
  
-   advi = callPackage ../tools/typesetting/tex/advi { };
+   apitrace = libsForQt5.callPackage ../applications/graphics/apitrace { };
