@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: add some key reverse dependencies to `passthru.tests`
-Date: Tue, 20 Jun 2023 21:59:25 +0000
-Message-ID: <235259.r1489169273@nixpkgs.nixlore.dev>
-In-Reply-To: <235259@nixpkgs.nixlore.dev>
-References: <235259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
+Date: Wed, 21 Jun 2023 00:02:40 +0000
+Message-ID: <235230.rc1236019222@nixpkgs.nixlore.dev>
+In-Reply-To: <235230.patch.a364aea0f38a@nixpkgs.nixlore.dev>
+References: <235230@nixpkgs.nixlore.dev> <235230.patch.a364aea0f38a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235259#pullrequestreview-1489169273
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#discussion_r1236019222
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/tests/triples.nix b/lib/tests/triples.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +# 1. has an executable (i.e. unambiguous) specification
+> +# 2. covers a superset of the systems on which nixpkgs could be useful
+> +# 3. is *not* under nixpkgs' control (bickering/drama avoidance)
+> +# 4. emanates from an organization (GNU) which understands that
+> +#    the taxonomy is not merely an implementation detail of one of
+> +#    their software products, and has demonstrated this
+> +#    understanding over an extended period of time (multiple
+> +#    decades).
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Review thread for discussion of this comment.
