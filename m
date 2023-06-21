@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pfetch-rs: init at 2.7.0
-Date: Wed, 21 Jun 2023 03:05:21 +0000
-Message-ID: <237819.merged.1687316721@nixpkgs.nixlore.dev>
-In-Reply-To: <237819@nixpkgs.nixlore.dev>
-References: <237819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.menhirLib: 20220210 -> 20230608
+Date: Wed, 21 Jun 2023 08:21:17 +0000
+Message-ID: <238050.c1600403036@nixpkgs.nixlore.dev>
+In-Reply-To: <238050@nixpkgs.nixlore.dev>
+References: <238050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237819
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238050#issuecomment-1600403036
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1f73daedb6c9e21b6c5b1660ffd5cefc157ad9.
+The recent update to `ligo` does not help. Ulrik, do you have an idea on how to solve this issue?
