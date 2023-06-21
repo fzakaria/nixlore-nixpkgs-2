@@ -1,38 +1,48 @@
-From: "meppu" <meppu@users.noreply.github.com>
+From: "meppu" <meppu@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osu-lazer: 2023.617.0 -> 2023.621.0
-Date: Wed, 21 Jun 2023 12:17:22 +0000
-Message-ID: <238967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osu-lazer-bin: 2023.617.0 -> 2023.621.0
+Date: Wed, 21 Jun 2023 12:17:23 +0000
+Message-ID: <238967.patch.d33a9ca35365@nixpkgs.nixlore.dev>
+In-Reply-To: <238967@nixpkgs.nixlore.dev>
+References: <238967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238967/commits/d33a9ca353650eec8bcf13fb2c969c177541f37b
 X-GitHub-Login: meppu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/238967
-base-commit: be0d864e8f73ce60f75e8c5908757f032d71aeac
+ pkgs/games/osu-lazer/bin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index 227eb7ca7fe6..bc813e9be81e 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -7,21 +7,21 @@
+ 
+ let
+   pname = "osu-lazer-bin";
+-  version = "2023.617.0";
++  version = "2023.621.0";
+   name = "${pname}-${version}";
+ 
+   osu-lazer-bin-src = {
+     aarch64-darwin = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-      sha256 = "sha256-aO1yd2ha0/Adfm2GDg5atRCucPNZahxXW1Nb6tgnby0=";
++      sha256 = "sha256-TM2yGr8XmovcVxSXlI+AuddGJ+Qd+slYIqTpLpmGUyo=";
+     };
+     x86_64-darwin = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-      sha256 = "sha256-lGNcIS3QVrlur2z5cpoAxKK2a3KED9mWjtiCYycosQM=";
++      sha256 = "sha256-8yW45ZOpvd74aY42T/apQhIDOKLdYP/5Z/YZYsByrJk=";
+     };
+     x86_64-linux = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-      sha256 = "sha256-g/jBY7L06PrIHQ/2W52Itr+BkKIXEaYIHzyVMZHcrkk=";
++      sha256 = "sha256-21n04TSDBrsxTj/Os5lHLWiTzma5A6BAcyvrMofFj9g=";
+     };
+   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+ 
