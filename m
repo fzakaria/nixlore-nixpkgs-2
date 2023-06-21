@@ -1,40 +1,35 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "Adam Simpson" <adam@adamsimpson.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llm: init at version 0.8
-Date: Wed, 21 Jun 2023 20:17:32 +0000
-Message-ID: <239048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feat: add asimpson to maintainer-list
+Date: Wed, 21 Jun 2023 20:17:33 +0000
+Message-ID: <239048.patch.fb2ded8b03bb@nixpkgs.nixlore.dev>
+In-Reply-To: <239048@nixpkgs.nixlore.dev>
+References: <239048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239048/commits/fb2ded8b03bb1ee9360684ff65a138b00aecdc51
 X-GitHub-Login: asimpson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[llm](https://github.com/simonw/llm) provides a command line interface to working with various models provided by OpenAI.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239048
-base-commit: 36d3534f3eced009f2c9f9635a33681aa80e0b7b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 39fb1ca3b58d..4604407099c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1499,6 +1499,12 @@
+     githubId = 11037075;
+     name = "Ashley Hooper";
+   };
++  asimpson = {
++    email = "adam@adamsimpson.net";
++    github = "asimpson";
++    githubId = 1048831;
++    name = "Adam Simpson";
++  };
+   aske = {
+     email = "aske@fmap.me";
+     github = "aske";
