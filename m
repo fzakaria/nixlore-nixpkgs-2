@@ -1,15 +1,38 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Merge pull request #273693 from lopsided98/syncthing-database-dir
-Date: Wed, 21 Jun 2023 02:42:02 +0000
-Message-ID: <238866.patch.8ee593f8d924@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] algolia-cli: 1.4.2 -> 1.4.3
+Date: Wed, 21 Jun 2023 02:42:03 +0000
+Message-ID: <238866.patch.9dd61c8843bd@nixpkgs.nixlore.dev>
 In-Reply-To: <238866@nixpkgs.nixlore.dev>
 References: <238866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/8ee593f8d9243f5e62947d66781d5f233fe87179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238866/commits/9dd61c8843bdb3908b859abf9579aa1b242108fe
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8ee593f8d9243f5e62947d66781d5f233fe87179 is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/algolia-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/algolia-cli/default.nix b/pkgs/development/tools/algolia-cli/default.nix
+index 0e15bec58def..64ad473c3b75 100644
+--- a/pkgs/development/tools/algolia-cli/default.nix
++++ b/pkgs/development/tools/algolia-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "algolia-cli";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "algolia";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-T7LklR+NUuB5nDwEedG3eD+qSK+mjUiS/EXerqCAroE=";
++    hash = "sha256-tKLFJSlViiryH9j4ZaOtj6gA69fp//cG/ftBe2J2R+I=";
+   };
+ 
+   vendorHash = "sha256-cNuBTH7L2K4TgD0H9FZ9CjhE5AGXADaniGLD9Lhrtrk=";
