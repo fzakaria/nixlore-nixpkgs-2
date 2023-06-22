@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
-Date: Thu, 22 Jun 2023 09:50:28 +0000
-Message-ID: <235802.merged.1687427428@nixpkgs.nixlore.dev>
-In-Reply-To: <235802@nixpkgs.nixlore.dev>
-References: <235802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.24 -> 3.1.41, llvmPackages_16: 16.0.1 -> 16.0.6, binaryen: 112 -> 113
+Date: Thu, 22 Jun 2023 14:56:14 +0000
+Message-ID: <235624.c1602789079@nixpkgs.nixlore.dev>
+In-Reply-To: <235624@nixpkgs.nixlore.dev>
+References: <235624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235624#issuecomment-1602789079
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84f8da3d3558b25f3daee48c9219516e8aafca4e.
+Small ping to @NixOS/nixpkgs-committers on this for merge!
