@@ -1,40 +1,78 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snipe-it: 6.1.0 -> 6.1.1
-Date: Thu, 22 Jun 2023 05:44:51 +0000
-Message-ID: <239113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snipe-it: 6.1.0 -> 6.1.1
+Date: Thu, 22 Jun 2023 05:44:52 +0000
+Message-ID: <239113.patch.337d9f17be37@nixpkgs.nixlore.dev>
+In-Reply-To: <239113@nixpkgs.nixlore.dev>
+References: <239113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239113/commits/337d9f17be37e38ec53a8979825f1efe9a621b37
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/snipe/snipe-it/releases/tag/v6.1.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239113
-base-commit: 08285c3efb441d273ae25316c26414f8bfd01540
+ pkgs/servers/web-apps/snipe-it/default.nix    |  4 ++--
+ .../web-apps/snipe-it/php-packages.nix        | 20 +++++++++++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+index 9f782b45ddaf..8a231c33d256 100644
+--- a/pkgs/servers/web-apps/snipe-it/default.nix
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -34,13 +34,13 @@ let
+ 
+ in package.override rec {
+   pname = "snipe-it";
+-  version = "6.1.0";
++  version = "6.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "snipe";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0c8cjywhyiywfav2syjkah777qj5f1jrckgri70ypqyxbwgb4rpm";
++    sha256 = "0kqrq0blamqbfh8dxfyvn2m4q7yphamh4yvpfs7iyb3lb7z7a75i";
+   };
+ 
+   passthru.tests = nixosTests.snipe-it;
+diff --git a/pkgs/servers/web-apps/snipe-it/php-packages.nix b/pkgs/servers/web-apps/snipe-it/php-packages.nix
+index 890331d5b504..5475e5a95210 100644
+--- a/pkgs/servers/web-apps/snipe-it/php-packages.nix
++++ b/pkgs/servers/web-apps/snipe-it/php-packages.nix
+@@ -492,6 +492,16 @@ let
+         };
+       };
+     };
++    "laravel/socialite" = {
++      targetDir = "";
++      src = composerEnv.buildZipPackage {
++        name = "laravel-socialite-a14a177f2cc71d8add71e2b19e00800e83bdda09";
++        src = fetchurl {
++          url = "https://api.github.com/repos/laravel/socialite/zipball/a14a177f2cc71d8add71e2b19e00800e83bdda09";
++          sha256 = "1fxlywrr2pansda2p9k475i20il2b5sz93w9b0kr7lihf242rz1z";
++        };
++      };
++    };
+     "laravel/tinker" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
+@@ -622,6 +632,16 @@ let
+         };
+       };
+     };
++    "league/oauth1-client" = {
++      targetDir = "";
++      src = composerEnv.buildZipPackage {
++        name = "league-oauth1-client-d6365b901b5c287dd41f143033315e2f777e1167";
++        src = fetchurl {
++          url = "https://api.github.com/repos/thephpleague/oauth1-client/zipball/d6365b901b5c287dd41f143033315e2f777e1167";
++          sha256 = "0hkh8l7884g8ssja1biwfb59x0jj951lwk6kmiacjqvyvzs07qmx";
++        };
++      };
++    };
+     "league/oauth2-server" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
