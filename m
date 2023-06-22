@@ -1,15 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "AngryAnt" <AngryAnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-screenshot: init at 2023-07-02
-Date: Wed, 21 Jun 2023 20:11:00 +0000
-Message-ID: <235651.r1491746674@nixpkgs.nixlore.dev>
-In-Reply-To: <235651@nixpkgs.nixlore.dev>
-References: <235651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-tkinter-loop: init at 0.8.1
+Date: Thu, 22 Jun 2023 07:31:14 +0000
+Message-ID: <235802.rc1238120063@nixpkgs.nixlore.dev>
+In-Reply-To: <235802.rc1235136343@nixpkgs.nixlore.dev>
+References: <235802@nixpkgs.nixlore.dev> <235802.rc1235136343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235651#pullrequestreview-1491746674
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235802#discussion_r1238120063
+X-GitHub-Login: AngryAnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/async-tkinter-loop/default.nix b/pkgs/development/python-modules/async-tkinter-loop/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pythonRelaxDepsHook
+> +    poetry-core
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    python3Packages.tkinter
+
+This appears to fail on Darwin specifically?
