@@ -1,15 +1,17 @@
-From: "nesteroff" <nesteroff@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Thu, 22 Jun 2023 13:27:09 +0000
-Message-ID: <239201.c1602638869@nixpkgs.nixlore.dev>
-In-Reply-To: <239201@nixpkgs.nixlore.dev>
-References: <239201@nixpkgs.nixlore.dev>
+Subject: Re: ucx: enableCuda in an overlay causes infinite recursion
+Date: Thu, 22 Jun 2023 13:27:39 +0000
+Message-ID: <239182.c1602639563@nixpkgs.nixlore.dev>
+In-Reply-To: <239182@nixpkgs.nixlore.dev>
+References: <239182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#issuecomment-1602638869
-X-GitHub-Login: nesteroff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239182#issuecomment-1602639563
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was some discussion about this issue with @arianvp [here](https://github.com/systemd/systemd/pull/28110)
+Looks like `cuda_compat` is an ARM only library: https://github.com/NixOS/nixpkgs/blob/437d2a8aac9e3b1f35eff77cd0bb03efca7afd96/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json#L38-L48
+
+It’s also worth noting that it’s new to 11.8, maybe to help support older CUDA code on the ARM-based Grace Hopper chip? That’s why we didn’t see this failure before.
