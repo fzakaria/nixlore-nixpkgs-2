@@ -1,52 +1,190 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "Alexander Krimm" <alex@wirew0rm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scenebuilder: 15.0.1 -> 20.0.0, enable javaFX and webkit
-Date: Thu, 22 Jun 2023 22:10:40 +0000
-Message-ID: <239254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] scenebuilder: 15.0.1 -> 19.0.0
+Date: Thu, 22 Jun 2023 22:10:41 +0000
+Message-ID: <239254.patch.f2bdee4337d3@nixpkgs.nixlore.dev>
+In-Reply-To: <239254@nixpkgs.nixlore.dev>
+References: <239254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239254/commits/f2bdee4337d37a58e4ede5c37894f1d905abf6f1
 X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update scenebuilder to the latest version supported by the jdk versions available in nixpkgs.
+Bump scenebuilder to 19.0.0 as the latest release 20.0.0 depends on
+jdk20, which is not packaged in nixpkgs yet.
 
-For changelogs see: https://github.com/gluonhq/scenebuilder/releases
+Since version 15 the build system for scenebuilder was switched from
+gradle to maven.
 
-The changes are rather big, because the project switched from gradle to maven.
-
-This was triggered by #238902, which reported that scenebuilder broke and fails to find the javafx module on startup. There are different ways to handle the move of javafx from core jdk modules to external modules, with many distributions including nixkpgs shipping versions of the jdk which have the javafx modules added back in.
-This used to be the default but got changed in https://github.com/NixOS/nixpkgs/pull/206643 / ce6bc62
-to reduce the closure of non javafx java apps.
-
-Since scenic-view has the same situation and is closely related to scene-builder concerning packaging and userbase, I fixed scenic-view in a second commit. Additionally 1caf19b from the same PR mentioned earlier also removed webkit support from openjfx which is also required for scenic-view and therefore explicitly enabled.
-
-I've tested that the packages build correctly again and produce runnable binaries, but I didn't go into deep testing of functionalities.
-
-fixes #238902 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally this commit switches to using a jre which bundles
+openjfx. This used to be the default but was changed in ce6bc62,
+which prevented scenebuilder from starting.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239254
-base-commit: 2cda04d0c5ccb7bcf636a026b1c81fe55004a126
+ .../tools/scenebuilder/default.nix            | 112 +++++-------------
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 2 files changed, 32 insertions(+), 84 deletions(-)
+
+diff --git a/pkgs/development/tools/scenebuilder/default.nix b/pkgs/development/tools/scenebuilder/default.nix
+index 56ddc9af95b2..d191ff934a99 100644
+--- a/pkgs/development/tools/scenebuilder/default.nix
++++ b/pkgs/development/tools/scenebuilder/default.nix
+@@ -1,109 +1,54 @@
+-{ lib, stdenv, fetchFromGitHub, jdk11, gradle_6, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper, glib, wrapGAppsHook }:
+-let
+-  gradle = gradle_6;
+-
++{ lib, stdenv, fetchFromGitHub, jre, maven, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper, glib, wrapGAppsHook }:
++maven.buildMavenPackage rec {
+   pname = "scenebuilder";
+-  version = "15.0.1";
++  version = "19.0.0"; # 20.0.0 already available but needs java20 which is not available in nixpkgs yet
+ 
+   src = fetchFromGitHub {
+     owner = "gluonhq";
+     repo = pname;
+     rev = version;
+-    sha256 = "0dqlpfgr9qpmk62zsnhzw4q6n0swjqy00294q0kb4djp3jn47iz4";
+-  };
+-
+-  deps = stdenv.mkDerivation {
+-    name = "${pname}-deps";
+-    inherit src;
+-
+-    nativeBuildInputs = [ jdk11 perl gradle ];
+-
+-    buildPhase = ''
+-      export GRADLE_USER_HOME=$(mktemp -d);
+-      gradle --no-daemon build -x test
+-    '';
+-
+-    # Mavenize dependency paths
+-    # e.g. org.codehaus.groovy/groovy/2.4.0/{hash}/groovy-2.4.0.jar -> org/codehaus/groovy/groovy/2.4.0/groovy-2.4.0.jar
+-    installPhase = ''
+-      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
+-        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+-        | sh
+-    '';
+-
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
+-    outputHash = "01dkayad68g3zpzdnjwrc0h6s7s6n619y5b576snc35l8g2r5sgd";
++    hash = "sha256-No0yMAVmM5T++h74ZZIufaHmJBOzYhI0EtfOEGWGzis=";
+   };
+ 
+-  # Point to our local deps repo
+-  gradleInit = writeText "init.gradle" ''
+-    settingsEvaluated { settings ->
+-      settings.pluginManagement {
+-        repositories {
+-          clear()
+-          maven { url '${deps}' }
+-        }
+-      }
+-    }
+-    logger.lifecycle 'Replacing Maven repositories with ${deps}...'
+-    gradle.projectsLoaded {
+-      rootProject.allprojects {
+-        buildscript {
+-          repositories {
+-            clear()
+-            maven { url '${deps}' }
+-          }
+-        }
+-        repositories {
+-          clear()
+-          maven { url '${deps}' }
+-        }
+-      }
+-    }
+-  '';
+-
+-  desktopItem = makeDesktopItem {
+-    name = "scenebuilder";
+-    exec = "scenebuilder";
+-    icon = "scenebuilder";
+-    comment = "A visual, drag'n'drop, layout tool for designing JavaFX application user interfaces.";
+-    desktopName = "Scene Builder";
+-    mimeTypes = [ "application/java" "application/java-vm" "application/java-archive" ];
+-    categories = [ "Development" ];
+-  };
++  inherit jre;
+ 
+-in stdenv.mkDerivation rec {
+-  inherit pname src version;
++  buildDate = "2022-10-07T00:00:00+01:00"; # v20.0.0 release date
++  mvnParameters = "-Dmaven.test.skip -Dproject.build.outputTimestamp=${buildDate} -DbuildTimestamp=${buildDate}";
++  mvnHash = "sha256-G4WjQVRawNITSGh/e+fb6fVe80WSd0swT3uPIQOlif4=";
+ 
+-  nativeBuildInputs = [ jdk11 gradle makeWrapper glib wrapGAppsHook ];
++  nativeBuildInputs = [ copyDesktopItems maven makeWrapper glib wrapGAppsHook ];
+ 
+   dontWrapGApps = true; # prevent double wrapping
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export GRADLE_USER_HOME=$(mktemp -d)
+-    gradle -PVERSION=${version} --offline --no-daemon --info --init-script ${gradleInit} build -x test
+-
+-    runHook postBuild
+-    '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin $out/share/{${pname},icons/hicolor/128x128/apps}
+-    cp app/build/libs/SceneBuilder-${version}-all.jar $out/share/${pname}/${pname}.jar
+-    cp app/build/resources/main/com/oracle/javafx/scenebuilder/app/SB_Logo.png $out/share/icons/hicolor/128x128/apps/scenebuilder.png
++    mkdir -p $out/bin $out/share/java $out/share/{${pname},icons/hicolor/128x128/apps}
++    cp app/target/lib/scenebuilder-${version}-SNAPSHOT-all.jar $out/share/java/${pname}.jar
++
++    cp app/src/main/resources/com/oracle/javafx/scenebuilder/app/SB_Logo.png $out/share/icons/hicolor/128x128/apps/scenebuilder.png
+ 
+     runHook postInstall
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${jdk11}/bin/java $out/bin/${pname} --add-flags "-jar $out/share/${pname}/${pname}.jar" "''${gappsWrapperArgs[@]}"
++    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++      --add-flags "--add-modules javafx.web,javafx.fxml,javafx.swing,javafx.media" \
++      --add-flags "--add-opens=javafx.fxml/javafx.fxml=ALL-UNNAMED" \
++      --add-flags "-cp $out/share/java/${pname}.jar" \
++      --add-flags "com.oracle.javafx.scenebuilder.app.SceneBuilderApp" \
++      "''${gappsWrapperArgs[@]}"
+     '';
+ 
+-  desktopItems = [ desktopItem ];
++  desktopItems = [ (makeDesktopItem {
++    name = "scenebuilder";
++    exec = "scenebuilder";
++    icon = "scenebuilder";
++    comment = "A visual, drag'n'drop, layout tool for designing JavaFX application user interfaces.";
++    desktopName = "Scene Builder";
++    mimeTypes = [ "application/java" "application/java-vm" "application/java-archive" ];
++    categories = [ "Development" ];
++  }) ];
+ 
+   meta = with lib; {
+     broken = stdenv.isDarwin;
+@@ -118,3 +63,4 @@ in stdenv.mkDerivation rec {
+     platforms = platforms.all;
+   };
+ }
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 288098666707..ecff14adfb66 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19859,7 +19859,9 @@ with pkgs;
+ 
+   schemaspy = callPackage ../development/tools/database/schemaspy { };
+ 
+-  scenebuilder = callPackage ../development/tools/scenebuilder { };
++  scenebuilder = callPackage ../development/tools/scenebuilder {
++    jre = jre.override { enableJavaFX = true; };
++  };
+ 
+   scenic-view = callPackage ../development/tools/scenic-view { jdk = jdk11; };
+ 
