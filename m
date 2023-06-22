@@ -1,19 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wine: fix gstreamer on WoW builds
-Date: Thu, 22 Jun 2023 09:37:51 +0000
-Message-ID: <238991.r1492792968@nixpkgs.nixlore.dev>
-In-Reply-To: <238991@nixpkgs.nixlore.dev>
-References: <238991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.42.0 -> 2.44.0
+Date: Thu, 22 Jun 2023 09:41:14 +0000
+Message-ID: <238958.r1492798677@nixpkgs.nixlore.dev>
+In-Reply-To: <238958@nixpkgs.nixlore.dev>
+References: <238958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238991#pullrequestreview-1492792968
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238958#pullrequestreview-1492798677
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-As a quick fix this should do fine for now. I'll only be able to give this a proper review and merge some time next week, but approving.
-
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
