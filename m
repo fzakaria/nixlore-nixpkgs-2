@@ -1,44 +1,32 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "Mika Tammi" <mika.tammi@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libguestfs-appliance: Add aarch64-linux to meta.platforms
-Date: Thu, 22 Jun 2023 01:09:26 +0000
-Message-ID: <239077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libguestfs-appliance: Add aarch64-linux to meta.platforms
+Date: Thu, 22 Jun 2023 01:09:27 +0000
+Message-ID: <239077.patch.dafea6de16b8@nixpkgs.nixlore.dev>
+In-Reply-To: <239077@nixpkgs.nixlore.dev>
+References: <239077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239077/commits/dafea6de16b83f15a257b23ae87d4e611b30ace1
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added aarch64-linux to meta.platforms of libguestfs-appliance.
-
-Recent update of package added the meta.platforms, which didn't contain aarch64-linux and thus aarch64-linux builds with guestfstools started to fail.
-
-###### Things done
-
-I also built virtual machine on aarch64-linux platform to verify this works.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Mika Tammi <mika.tammi@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239077
-base-commit: 3fb3ce0b6b84d3b4e7b49e142da9c5764b563058
+ pkgs/development/libraries/libguestfs/appliance.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libguestfs/appliance.nix b/pkgs/development/libraries/libguestfs/appliance.nix
+index 1cedb03cb764..b8afb426a0b5 100644
+--- a/pkgs/development/libraries/libguestfs/appliance.nix
++++ b/pkgs/development/libraries/libguestfs/appliance.nix
+@@ -25,7 +25,7 @@ stdenvNoCC.mkDerivation rec {
+     description = "VM appliance disk image used in libguestfs package";
+     homepage = "https://libguestfs.org";
+     license = with licenses; [ gpl2Plus lgpl2Plus ];
+-    platforms = [ "i686-linux" "x86_64-linux" ];
++    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
+     hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
+   };
+ }
