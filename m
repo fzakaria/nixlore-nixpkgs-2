@@ -1,15 +1,17 @@
-From: "borgstad" <borgstad@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into autobrr
-Date: Thu, 22 Jun 2023 05:18:59 +0000
-Message-ID: <239107.patch.522859391218@nixpkgs.nixlore.dev>
-In-Reply-To: <239107@nixpkgs.nixlore.dev>
-References: <239107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.144.0 -> 0.145.0
+Date: Thu, 22 Jun 2023 05:21:44 +0000
+Message-ID: <239102.r1492373175@nixpkgs.nixlore.dev>
+In-Reply-To: <239102@nixpkgs.nixlore.dev>
+References: <239102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239107/commits/522859391218f11bcf74540c6e55587be7b7c7ca
-X-GitHub-Login: borgstad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239102#pullrequestreview-1492373175
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 522859391218f11bcf74540c6e55587be7b7c7ca is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
