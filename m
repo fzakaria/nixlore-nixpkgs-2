@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 5.0.3 -> 5.1.0
-Date: Thu, 22 Jun 2023 18:05:42 +0000
-Message-ID: <239050.merged.1687457142@nixpkgs.nixlore.dev>
-In-Reply-To: <239050@nixpkgs.nixlore.dev>
-References: <239050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/base16-schemes unstable-2022-12-16 -> unstable-2023-05-02
+Date: Thu, 22 Jun 2023 18:37:03 +0000
+Message-ID: <238995.r1493796852@nixpkgs.nixlore.dev>
+In-Reply-To: <238995@nixpkgs.nixlore.dev>
+References: <238995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239050
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238995#pullrequestreview-1493796852
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07b12743c86b8fc82a1f80f43d1dbf62767377e6.
+Changes requested.
+
+Can you please squash all your commits into single one named "base16-schemes: unstable-2022-12-16 -> unstable-2023-05-02" and also change the PR title to that?
