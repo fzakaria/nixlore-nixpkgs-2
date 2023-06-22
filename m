@@ -1,103 +1,42 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ucx: enableCuda in an overlay causes infinite recursion
-Date: Thu, 22 Jun 2023 14:00:06 +0000
-Message-ID: <239182.c1602693210@nixpkgs.nixlore.dev>
-In-Reply-To: <239182@nixpkgs.nixlore.dev>
-References: <239182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] runme: 1.2.4 -> 1.2.5
+Date: Thu, 22 Jun 2023 14:05:37 +0000
+Message-ID: <239205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239182#issuecomment-1602693210
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239205
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be updated as I continue to build them.
+Diff: https://github.com/stateful/runme/compare/v1.2.4...v1.2.5
 
-For packages which aren't available on `x86_64-linux`, should they be accessible through `cudaPackages` on that system?
+Changelog: https://github.com/stateful/runme/releases/tag/vv1.2.5
 
-- [x] `blender`
-  - Built without errors: `/nix/store/klxbl8jk0b2wabn8q52qxqaljaf2s45c-blender-3.5.1`
-- [x] `colmapWithCuda`
-  - Built without errors: `/nix/store/xdy04l10k6y4qyz025iz039x6s5w9mpd-colmap-3.7`
-- [x] `cudaPackages.cuda_compat`
-  - Only available on `aarch64-linux`
+###### Description of changes
 
-    https://github.com/NixOS/nixpkgs/blob/437d2a8aac9e3b1f35eff77cd0bb03efca7afd96/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json#L38-L48
-- [x] `cudaPackages.cutensor`
-  - Built without error: `/nix/store/616xl2ldszxnlampg2jc8vxv0lm7ba6q-cudatoolkit-11.8-cutensor-1.5.0.3`
-- [x] `cudaPackages.libcudla`
-  - Only available on `aarch64-linux`
-  
-    https://github.com/NixOS/nixpkgs/blob/437d2a8aac9e3b1f35eff77cd0bb03efca7afd96/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.8.0.json#L688-L698
-- [x] `python3Packages.jax`
-  - Built without errors: `/nix/store/spklzl860idj6awrsfdzznk3490afrbr-python3.10-jax-0.4.5`
-- [x] `python3Packages.jaxlib`
-  - Built without errors: `/nix/store/ym0sk71xlkhi0l3c7yqwj49ykwz5v7fc-python3.10-jaxlib-0.4.4`
-- [x] `python3Packages.tensorflowWithCuda`
-  - Built without errors: `/nix/store/zm00wmzzwazi5hvqhd357fpr9vi5f3jr-python3.10-tensorflow-gpu-2.11.1`
-- [ ] `python3Packages.torch`
-  - Perhaps it was built without using the static version of magma?
-    - I do see the dynamic version is too large (+2GB) to be linked with the default code model (which should be small).
-    - I'm trying a separate build of dynamic Magma with `"-DCMAKE_C_FLAGS=-mcmodel=medium" "-DCMAKE_CXX_FLAGS=-mcmodel=medium"` to see if that allows it to build.
-- [ ] `python3Packages.torchvision`
-- [x] `tts`
-  - Built without errors: `/nix/store/29jmgl1rgmfcxmcfwgpfpzdq8kx0f38c-tts-0.14.0`
+###### Things done
 
-Flake reproducer (to be used with `nix flake check`):
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/e5e5c5e2035f07dd73d0da1afe16a3ee22e35d6e";
-
-  nixConfig = {
-    extra-substituters = [
-      "https://cantcache.me"
-      "https://cuda-maintainers.cachix.org"
-    ];
-    extra-trusted-substituters = [
-      "https://cantcache.me"
-      "https://cuda-maintainers.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "cantcache.me:Y+FHAKfx7S0pBkBMKpNMQtGKpILAfhmqUSnr5oNwNMs="
-      "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
-    ];
-  };
-
-  outputs = inputs: let
-    system = "x86_64-linux";
-    config = {
-      allowUnfree = true;
-      cudaSupport = true;
-    };
-    pkgs = import inputs.nixpkgs {inherit system config;};
-  in {
-    checks.${system} = inputs.self.packages.${system};
-    packages.${system} = {
-      inherit
-        (pkgs)
-        blender
-        colmapWithCuda
-        tts
-        ;
-
-      # Both cuda_compat and libcudla are only available on `aarch64-linux`.
-      inherit
-        (pkgs.cudaPackages)
-        cutensor
-        ;
-
-      inherit
-        (pkgs.python3Packages)
-        jax
-        jaxlib
-        tensorflowWithCuda
-        torch
-        torchvision
-        ;
-    };
-    formatter.${system} = pkgs.alejandra;
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239205
+base-commit: 437d2a8aac9e3b1f35eff77cd0bb03efca7afd96
