@@ -1,27 +1,23 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: refactor, add service and electron app
-Date: Thu, 22 Jun 2023 14:09:39 +0000
-Message-ID: <238857.rc1238589562@nixpkgs.nixlore.dev>
-In-Reply-To: <238857.rc1238544669@nixpkgs.nixlore.dev>
-References: <238857@nixpkgs.nixlore.dev> <238857.rc1238544669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-rgb-levels-filter: init at 1.0.0
+Date: Thu, 22 Jun 2023 14:22:39 +0000
+Message-ID: <238976.r1493323435@nixpkgs.nixlore.dev>
+In-Reply-To: <238976@nixpkgs.nixlore.dev>
+References: <238976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238857#discussion_r1238589562
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238976#pullrequestreview-1493323435
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
-> @@ -1,27 +1,144 @@
-> [...]
-> +    ln -s ${service}/bin/pritunl-client-service $out/bin/
-> +
-> +    mkdir -p $out/lib/
-> +    cp -r client $out/lib/pritunl_client_electron
-> +
-> +    makeWrapper ${electron}/bin/electron $out/bin/pritunl-client-electron \
-> +      --add-flags $out/lib/pritunl_client_electron \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [gcc-unwrapped.lib]}"
+Approved.
 
-Removed
+Result of `nixpkgs-review pr 230461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- obs-studio-plugins.waveform
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
