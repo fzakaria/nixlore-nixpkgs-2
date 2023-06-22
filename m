@@ -1,36 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxManualConfig: set badPlatforms
-Date: Thu, 22 Jun 2023 12:28:35 +0000
-Message-ID: <239192.patch.e06facb0ca73@nixpkgs.nixlore.dev>
-In-Reply-To: <239192@nixpkgs.nixlore.dev>
-References: <239192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] Remove myself from maintainers
+Date: Thu, 22 Jun 2023 12:30:33 +0000
+Message-ID: <239193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239192/commits/e06facb0ca739b8d4d99a344d2afb965dced2500
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239193
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Older kernels shouldn't be marked as supporting architectures that
-were only added to the kernel later.
+Too much noise.
 
-(cherry picked from commit 2328a23b546c7fadff0612e702a96548feca73eb)
+Previously: https://github.com/NixOS/nixpkgs/pull/202385
+
+Done with `sed -i -E '/^\s+(maintainers\.)?jtojnar\s*$/d;s/ (@|maintainers\.|)jtojnar//g' (rg ' jtojnar|maintainers\.jtojnar|^\s+jtojnar\s*$' -l -g '!maintainers/maintainer-list.nix')`.
+(Always check the `rg` result beforehand to avoid corruption.)
+
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 980c754c9e50..7e20d69945e2 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -405,6 +405,9 @@ stdenv.mkDerivation ({
-       maintainers.thoughtpolice
-     ];
-     platforms = platforms.linux;
-+    badPlatforms =
-+      lib.optionals (lib.versionOlder version "4.15") [ "riscv32-linux" "riscv64-linux" ] ++
-+      lib.optional (lib.versionOlder version "5.19") "loongarch64-linux";
-     timeout = 14400; # 4 hours
-   } // extraMeta;
- } // optionalAttrs (pos != null) {
+GitHub: https://github.com/NixOS/nixpkgs/pull/239193
+base-commit: d8ec9719b93ee60a3af98fca514d50b08042f8a7
