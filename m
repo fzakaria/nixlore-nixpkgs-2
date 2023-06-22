@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ucx: enableCuda in an overlay causes infinite recursion
-Date: Thu, 22 Jun 2023 13:02:57 +0000
-Message-ID: <239182.c1602602110@nixpkgs.nixlore.dev>
-In-Reply-To: <239182@nixpkgs.nixlore.dev>
-References: <239182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] yt-dlp: 2023.6.21 -> 2023.6.22
+Date: Thu, 22 Jun 2023 13:05:31 +0000
+Message-ID: <239179.merged.1687439131@nixpkgs.nixlore.dev>
+In-Reply-To: <239179@nixpkgs.nixlore.dev>
+References: <239179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239182#issuecomment-1602602110
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239179
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will take a look shortly -- that's odd!
-
-I was able to build blender just now, will try the others soon.
+Merged into release-23.05 as aa96a7df2e4723d07f1b0ec150cd94254ee2048b.
