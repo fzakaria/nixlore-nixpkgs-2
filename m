@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: don't use lib.optional with a list
-Date: Thu, 22 Jun 2023 23:45:30 +0000
-Message-ID: <239262.merged.1687477530@nixpkgs.nixlore.dev>
-In-Reply-To: <239262@nixpkgs.nixlore.dev>
-References: <239262@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dynamic Magma with `cudaSupport`
+Date: Thu, 22 Jun 2023 23:52:58 +0000
+Message-ID: <239237.c1603447688@nixpkgs.nixlore.dev>
+In-Reply-To: <239237@nixpkgs.nixlore.dev>
+References: <239237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239262
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239237#issuecomment-1603447688
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cb61223dfefbbb35b3bcef6950df603298511e2.
+Hmm are we sure that this is actually a `-mcmodel` issue? could there be something else going on?
