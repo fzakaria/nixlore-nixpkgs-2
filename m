@@ -1,54 +1,37 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roomeqwizard: 5.20.5 -> 5.20.13
-Date: Thu, 22 Jun 2023 23:57:29 +0000
-Message-ID: <239267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roomeqwizard: 5.20.5 -> 5.20.13
+Date: Thu, 22 Jun 2023 23:57:30 +0000
+Message-ID: <239267.patch.ece0da787830@nixpkgs.nixlore.dev>
+In-Reply-To: <239267@nixpkgs.nixlore.dev>
+References: <239267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239267/commits/ece0da78783041e44cb908555b17180781a38d10
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-bump forward 8 releases
-https://www.roomeqwizard.com/changehistory.html
-
-fixed fetched url
-
-~~at least made a fontconfig buildtime and gtk runtime notice go away
-these don't seem to have improved the looks...~~
-
-~~i resolved these in an attempt to fix the tooltips and dropdown menus not being aligned
-but none of these changes improved that (on sway)
-anyone know how to fix that?~~
-
-~~(it's annoying but the utility is usable, and the alignment issues were present before these changes)~~
-
-`export _JAVA_AWT_WM_NONREPARENTING=1` resolved this
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239267
-base-commit: fdf6148999746311eeb6ec073f0c9e22a020e4cd
+ pkgs/applications/audio/roomeqwizard/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
+index acb7ae6e43a1..97f9b4f02846 100644
+--- a/pkgs/applications/audio/roomeqwizard/default.nix
++++ b/pkgs/applications/audio/roomeqwizard/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roomeqwizard";
+-  version = "5.20.5";
++  version = "5.20.13";
+ 
+   src = fetchurl {
+-    url = "https://www.roomeqwizard.com/installers/REW_linux_${lib.replaceStrings [ "." ] [ "_" ] version}.sh";
+-    sha256 = "NYTRiOZmwkni4k+jI2SV84z5umO7+l+eKpwPCdlDD3U=";
++    url = "https://www.roomeqwizard.com/installers/REW_linux_no_jre_${lib.replaceStrings [ "." ] [ "_" ] version}.sh";
++    sha256 = "sha256-6zaBDOmQlyMRQ84j64oS7TMwcctT1PSbuQOUYY9QjvY=";
+   };
+ 
+   dontUnpack = true;
