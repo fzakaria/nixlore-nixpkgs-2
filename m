@@ -1,66 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: allow enabling and disabling features
-Date: Thu, 22 Jun 2023 22:51:31 +0000
-Message-ID: <239240.rc1239098177@nixpkgs.nixlore.dev>
-In-Reply-To: <239240.patch.77ff76f711b4@nixpkgs.nixlore.dev>
-References: <239240@nixpkgs.nixlore.dev> <239240.patch.77ff76f711b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] lib: clean up
+Date: Thu, 22 Jun 2023 23:01:12 +0000
+Message-ID: <239259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239240#discussion_r1239098177
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239259
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-> @@ -6,12 +6,14 @@
-> [...]
->  , confFile ? null
->  , plugins ? [ ]
-> +, features ? [ ]
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  featureSubcommand = if builtins.length features > 0 then "--features=" + (lib.concatStringsSep "," features) else "";
+###### Description of changes
 
-How about something along the lines of the following? :)
+with the help of nil & statix
 
-(though some don't like the chained `${}` I've used)
+###### Things done
 
-```patch
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 00eb7cf2765..7df8461fed3 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -3,7 +3,6 @@
- , fetchzip
- , makeWrapper
- , jre
--, writeText
- , nixosTests
- , callPackage
- , confFile ? null
-@@ -11,9 +10,7 @@
- , features ? [ ]
- }:
- 
--let
--  featureSubcommand = if builtins.length features > 0 then "--features=" + (lib.concatStringsSep "," features) else "";
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "keycloak";
-   version = "21.1.1";
- 
-@@ -47,7 +44,7 @@ in stdenv.mkDerivation rec {
-     patchShebangs bin/kc.sh
-     export KC_HOME_DIR=$(pwd)
-     export KC_CONF_DIR=$(pwd)/conf
--    bin/kc.sh build ${featureSubcommand}
-+    bin/kc.sh build ${lib.optionalString (features != [ ]) "--features=${lib.concatStringsSep "," features}"}
- 
-     runHook postBuild
-   '';
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Not blocking.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239259
+base-commit: fff82404c8f28eb52be539aecab51fa4767d79f0
