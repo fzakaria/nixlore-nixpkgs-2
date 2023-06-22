@@ -1,31 +1,15 @@
-From: "MarSoft" <MarSoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moonraker and optional runtime dependencies
-Date: Thu, 22 Jun 2023 20:30:09 +0000
-Message-ID: <236834.c1603275299@nixpkgs.nixlore.dev>
-In-Reply-To: <236834@nixpkgs.nixlore.dev>
-References: <236834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedifetcher: init at 5.0.1
+Date: Thu, 22 Jun 2023 20:30:21 +0000
+Message-ID: <236814.merged.1687465821@nixpkgs.nixlore.dev>
+In-Reply-To: <236814@nixpkgs.nixlore.dev>
+References: <236814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236834#issuecomment-1603275299
-X-GitHub-Login: MarSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236814
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, while I was testing the code, my Raspberry became offline.
-I'm currently in the other city and cannot check what happens with it; but
-hopefully will sort it out within a week.
-
-чт, 22 июн. 2023 г., 19:06 Cabia Rangris ***@***.***>:
-
-> @MarSoft <https://github.com/MarSoft> ?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/236834#issuecomment-1602936704>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AABJZ26GWSU5AUY7KFNVJT3XMRURPANCNFSM6AAAAAAZASN2FQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Merged into master as fa68ccbd176e705a894e6438caacaf89164912cf.
