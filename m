@@ -1,15 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: statically link against magma
-Date: Thu, 22 Jun 2023 14:10:35 +0000
-Message-ID: <238465.c1602711710@nixpkgs.nixlore.dev>
-In-Reply-To: <238465@nixpkgs.nixlore.dev>
-References: <238465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pegasus-frontend: init at 0-unstable-2023-05-22
+Date: Thu, 22 Jun 2023 14:18:38 +0000
+Message-ID: <238453.rc1238601778@nixpkgs.nixlore.dev>
+In-Reply-To: <238453.patch.356e05651ad2@nixpkgs.nixlore.dev>
+References: <238453@nixpkgs.nixlore.dev> <238453.patch.356e05651ad2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238465#issuecomment-1602711710
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238453#discussion_r1238601778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sameula if the PR is okay with you, would you mind merging it?
+> diff --git a/pkgs/games/pegasus-frontend/default.nix b/pkgs/games/pegasus-frontend/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, wrapQtAppsHook
+> +, SDL2
+> +, sqlite
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "pegasus-frontend";
+> +  version = "0-unstable-2023-05-22";
+
+```suggestion
+  version = "unstable-2023-05-22";
+```
