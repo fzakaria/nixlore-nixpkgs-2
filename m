@@ -1,17 +1,15 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.0.4 -> 0.6.1
-Date: Thu, 22 Jun 2023 01:18:28 +0000
-Message-ID: <239041.c1601885846@nixpkgs.nixlore.dev>
-In-Reply-To: <239041@nixpkgs.nixlore.dev>
-References: <239041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.27.0 -> 1.27.1
+Date: Thu, 22 Jun 2023 01:44:37 +0000
+Message-ID: <239055.merged.1687398277@nixpkgs.nixlore.dev>
+In-Reply-To: <239055@nixpkgs.nixlore.dev>
+References: <239055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239041#issuecomment-1601885846
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239055
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CC @loco-choco for testing.
-
-I was able to build and check that the version being ran is 0.6.1. I still need to do furthers testing with my drawing tablet, but other then that everything looks good to me.
+Merged into master as e999e93d55c6298d151159c9e5ca4e773ff29d1f.
