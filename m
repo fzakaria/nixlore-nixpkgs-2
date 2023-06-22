@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Thu, 22 Jun 2023 06:58:57 +0000
-Message-ID: <222536.rc1238084529@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1144952822@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1144952822@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 08:04:16 +0000
+Message-ID: <222536.rc1238157899@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1238064058@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1238064058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238084529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238157899
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1007 @@
+> @@ -1,222 +1,1283 @@
 > [...]
-> +
-> +        # Hardening
-> +        LockPersonality = true;
-> +        MemoryDenyWriteExecute = true;
-> +        DevicePolicy = "closed";
-> +        DeviceAllow = "/dev/rfkill rw";
-> +        NoNewPrivileges = true;
-> +        PrivateUsers = false; # hostapd requires true root access.
+> +# All hope abandon ye who enter here. hostapd's configuration
+> +# format is ... special, and you won't be able to infer any
+> +# of their assumptions from just reading the "documentation"
+> +# (i.e. the example config). Assume footguns at all points -
+> +# to make informed decisions you will probably need to look
+> +# at hostapd's code. You have been warned, proceed with care.
+> +let
+> +  inherit
 
-I imagine this to be a pain to debug since you don't get any meaningful errors if some capability is missing
+Yeah, I'd say to just use `lib.` everywhere, it's just three letters anyway.
