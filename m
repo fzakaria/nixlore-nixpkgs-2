@@ -1,17 +1,15 @@
-From: "basavaraja-v" <basavaraja-v@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libmagic1
-Date: Thu, 22 Jun 2023 23:26:42 +0000
-Message-ID: <239263@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dynamic Magma with `cudaSupport`
+Date: Thu, 22 Jun 2023 23:26:50 +0000
+Message-ID: <239237.c1603433123@nixpkgs.nixlore.dev>
+In-Reply-To: <239237@nixpkgs.nixlore.dev>
+References: <239237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239263
-X-GitHub-Login: basavaraja-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239237#issuecomment-1603433123
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sudo apt-get install libmagic1
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239263
+@samuela @SomeoneSerge @bcdarwin I am absolutely stumped here. I would prefer to not have to prune more default capabilities. Any ideas?
