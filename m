@@ -1,15 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] create infrastructure for open-vsx vscode extensions
-Date: Sat, 17 Jun 2023 13:52:15 +0000
-Message-ID: <197293.closed.1687009935@nixpkgs.nixlore.dev>
-In-Reply-To: <197293@nixpkgs.nixlore.dev>
-References: <197293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.14.0 -> 2.14.2
+Date: Thu, 22 Jun 2023 09:45:48 +0000
+Message-ID: <197523.c1602335780@nixpkgs.nixlore.dev>
+In-Reply-To: <197523@nixpkgs.nixlore.dev>
+References: <197523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197293
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197523#issuecomment-1602335780
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded.
