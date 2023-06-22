@@ -1,64 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxdg_basedir: 1.2.0 -> 1.2.3
-Date: Thu, 22 Jun 2023 08:37:51 +0000
-Message-ID: <239137.patch.4330cec2eed3@nixpkgs.nixlore.dev>
-In-Reply-To: <239137@nixpkgs.nixlore.dev>
-References: <239137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eigenmath: unstable-2023-05-12 -> unstable-2023-06-16
+Date: Thu, 22 Jun 2023 08:42:24 +0000
+Message-ID: <239138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239137/commits/4330cec2eed36461958c1d4ad3c04fd2ec25c083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239138
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libxdg-basedir/default.nix      | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+Diff: https://github.com/georgeweigt/eigenmath/compare/a6de473ad8eb7cd7c2fba6a738881764dc2c5f83...800adc5c0bd654eb9ad28497e1b78c4061b3a4cb
 
-diff --git a/pkgs/development/libraries/libxdg-basedir/default.nix b/pkgs/development/libraries/libxdg-basedir/default.nix
-index 77047e9099d2..7786ec7908ff 100644
---- a/pkgs/development/libraries/libxdg-basedir/default.nix
-+++ b/pkgs/development/libraries/libxdg-basedir/default.nix
-@@ -1,26 +1,29 @@
--{lib, stdenv, fetchurl, fetchpatch}:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libxdg-basedir";
--  version = "1.2.0";
-+  version = "1.2.3";
- 
--  src = fetchurl {
--    url = "https://nevill.ch/libxdg-basedir/downloads/libxdg-basedir-${version}.tar.gz";
--    sha256 = "2757a949618742d80ac59ee2f0d946adc6e71576406cdf798e6ced507708cdf4";
-+  src = fetchFromGitHub {
-+    owner = "devnev";
-+    repo = pname;
-+    rev = "refs/tags/libxdg-basedir-${version}";
-+    hash = "sha256-ewtUKDdE6k9Q9hglWwhbTU3DTxvIN41t+zf2Gch9Dkk=";
-   };
- 
--  patches = [
--    # Overflow bug
--    (fetchpatch {
--      url = "https://github.com/devnev/libxdg-basedir/commit/14e000f696ef8b83264b0ca4407669bdb365fb23.patch";
--      sha256 = "0lpy1ijir0x0hhb0fz0w5vxy1wl1cw9kkd6gva0rkp41i6vrp2wq";
--    })
-+  nativeBuildInputs = [
-+    autoreconfHook
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/devnev/libxdg-basedir";
-     description = "Implementation of the XDG Base Directory specification";
-+    homepage = "https://github.com/devnev/libxdg-basedir";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ nickcao ];
-     platforms = platforms.unix;
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239138
+base-commit: 920b833494926d9252833e951f460e6b595d48aa
