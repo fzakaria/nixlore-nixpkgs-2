@@ -1,12 +1,12 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Thu, 22 Jun 2023 09:43:24 +0000
-Message-ID: <222536.rc1238277558@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1238083149@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1238083149@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 09:45:36 +0000
+Message-ID: <222536.rc1238280381@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1238068999@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1238068999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238277558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238280381
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
 > @@ -1,222 +1,1283 @@
 > [...]
-> +        )
-> +        cfg.radios));
-> 
-> -    environment.systemPackages =  [ pkgs.hostapd ];
-> +    environment.systemPackages = [cfg.package];
-> 
-> -    services.udev.packages = optionals (cfg.countryCode != null) [ pkgs.crda ];
-> +    services.udev.packages = with pkgs; [crda];
+> -        '';
+> -      };
+> +            countryCode = mkOption {
+> +              default = null;
+> +              example = "US";
+> +              type = types.nullOr types.str;
+> +              description = mdDoc ''
+> +                Country code (ISO/IEC 3166-1). Used to set regulatory domain.
 
-Same thing here.
+`crda` is added to the ~~system~~ udev packages, which should suffice.
