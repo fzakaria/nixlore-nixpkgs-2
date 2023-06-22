@@ -1,40 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "snpschaaf" <snpschaaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: unstable-2023-05-12 -> unstable-2023-06-16
-Date: Thu, 22 Jun 2023 08:42:25 +0000
-Message-ID: <239138.patch.7d73228de8c2@nixpkgs.nixlore.dev>
-In-Reply-To: <239138@nixpkgs.nixlore.dev>
-References: <239138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backintime,backintime-qt: add missing dependency
+Date: Thu, 22 Jun 2023 08:46:01 +0000
+Message-ID: <239139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239138/commits/7d73228de8c26b36dc4f0fe9539ddb7e35ba2080
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239139
+X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/georgeweigt/eigenmath/compare/a6de473ad8eb7cd7c2fba6a738881764dc2c5f83...800adc5c0bd654eb9ad28497e1b78c4061b3a4cb
----
- pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes the startup error of backintime{,-qt}:
+`ModuleNotFoundError: No module named 'packaging'`.
 
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index cb9692973158..a408f105c8bf 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "unstable-2023-05-12";
-+  version = "unstable-2023-06-16";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "a6de473ad8eb7cd7c2fba6a738881764dc2c5f83";
--    hash = "sha256-1fdGx6pYWnoyJ5ei1qZlXZG2mUEdjrRI7+X352XE/7A=";
-+    rev = "800adc5c0bd654eb9ad28497e1b78c4061b3a4cb";
-+    hash = "sha256-/ViU44E3myAc7B8amm/TaIh70g2Z7IC4KRRG3++nOKs=";
-   };
- 
-   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
+Reproduce it locally via `nix run nixpkgs#backintime`.
+
+###### Description of changes
+
+Added the 'packaging' to the list of python packages.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239139
+base-commit: 920b833494926d9252833e951f460e6b595d48aa
