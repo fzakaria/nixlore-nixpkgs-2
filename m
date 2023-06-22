@@ -1,25 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxManualConfig: set badPlatforms
-Date: Thu, 22 Jun 2023 12:28:20 +0000
-Message-ID: <237769.c1602551289@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 12:28:35 +0000
+Message-ID: <237769.c1602551577@nixpkgs.nixlore.dev>
 In-Reply-To: <237769@nixpkgs.nixlore.dev>
 References: <237769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237769#issuecomment-1602551289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237769#issuecomment-1602551577
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-237769-to-release-22.11 origin/release-22.11
-cd .worktree/backport-237769-to-release-22.11
-git checkout -b backport-237769-to-release-22.11
-ancref=$(git merge-base 39b3edb19d29865da7d09b8590594e4ec2167cd3 2328a23b546c7fadff0612e702a96548feca73eb)
-git cherry-pick -x $ancref..2328a23b546c7fadff0612e702a96548feca73eb
-```
+Successfully created backport PR for `release-23.05`:
+- #239192
