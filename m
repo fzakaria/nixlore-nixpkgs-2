@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.karton-core: 5.0.1 -> 5.1.0, python311Packages.karton-dashboard: 1.4.0 -> 1.5.0, python311Packages.malduck: 4.3.0 -> 4.3.2
-Date: Thu, 22 Jun 2023 14:33:01 +0000
-Message-ID: <238808.merged.1687444381@nixpkgs.nixlore.dev>
-In-Reply-To: <238808@nixpkgs.nixlore.dev>
-References: <238808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Thu, 22 Jun 2023 14:46:10 +0000
+Message-ID: <238777.rc1238640232@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1235703823@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1235703823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1238640232
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6bde84e8baba8bb1ef63c03fb39695aab7e6ae.
+> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      })
+> +
+> +      (lib.mkIf cfg.cuseRandomEnable {
+> +        systemd.services."esdm-cuse-random".wantedBy = [ "basic.target" ];
+> +        systemd.services."esdm-cuse-random".serviceConfig = lib.attrsets.optionalAttrs cfg.verboseEnable {
+> +          ExecStart = [
+> +            " " # unset previous value defined in 'esdm-cuse-random.service.in'
+> +            "${cfg.package}/bin/esdm-cuse-random -f -v 6"
+
+No worries. What you have done is fine.
