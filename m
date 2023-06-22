@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] terraform-providers.http: 3.3.0 -> 3.4.0
-Date: Thu, 22 Jun 2023 03:20:47 +0000
-Message-ID: <239093.patch.d9a79de709b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] terraform-providers.newrelic: 3.24.2 -> 3.25.0
+Date: Thu, 22 Jun 2023 03:20:48 +0000
+Message-ID: <239093.patch.3598888cd025@nixpkgs.nixlore.dev>
 In-Reply-To: <239093@nixpkgs.nixlore.dev>
 References: <239093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239093/commits/d9a79de709b79717b219d90fe6f4b2d036452988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239093/commits/3598888cd02539ea0e130429ff9f0dd287085974
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8bc4df95963b..f0a7869d20c5 100644
+index f0a7869d20c5..3771cf1d8d5c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -539,13 +539,13 @@
-     "vendorHash": "sha256-+D8HxLRUSh7bCN6j+NSkPZTabvqknY7uJ9F5JxefomA="
+@@ -773,13 +773,13 @@
+     "vendorHash": null
    },
-   "http": {
--    "hash": "sha256-PNgiyawIMSkuZmC0jXiuqHp3qKNfJ0NgMijEQzTg+ow=",
-+    "hash": "sha256-zffR6NS3i+aWF89c5NzKvuqWe6q8OPbRONY5gjsrUWE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/http",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-http",
--    "rev": "v3.3.0",
-+    "rev": "v3.4.0",
+   "newrelic": {
+-    "hash": "sha256-gjqU2DCHpM65ASF8dW/X/00m1vYY0MVlz/cW6LXQVig=",
++    "hash": "sha256-/LUuOjwkggHcFpIHyM4Gcdi8+wel3mt7lrgVk89myyc=",
+     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
+     "owner": "newrelic",
+     "repo": "terraform-provider-newrelic",
+-    "rev": "v3.24.2",
++    "rev": "v3.25.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-73Hpp4OLJyFmbiczVmFzCi++W0te6G9LSb8LhNwSDUg="
-+    "vendorHash": "sha256-hxT9mpKifb63wlCUeUzgVo4UB2TnYZy9lXF4fmGYpc4="
+-    "vendorHash": "sha256-WjiTfHs+MEc06aNstblGKvd3cTj49JF1fvm+tuR2WH8="
++    "vendorHash": "sha256-N7KyKI5KuX6foKNLJQ12XANAwSe/FS0tjys7uoXtULM="
    },
-   "huaweicloud": {
-     "hash": "sha256-ullp0qBo2BFokbXMek5Y5s7qN2Ig3L5ekXSlbLhvrWU=",
+   "nomad": {
+     "hash": "sha256-1TmcFS+ul7xpSGqQohcCdeQ2zuDD429xGI0X2Add5HQ=",
