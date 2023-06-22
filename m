@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: hide darwin jobs in hydra-report.hs
-Date: Mon, 19 Jun 2023 20:37:55 +0000
-Message-ID: <223042.c1597732409@nixpkgs.nixlore.dev>
-In-Reply-To: <223042@nixpkgs.nixlore.dev>
-References: <223042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: run through dbus
+Date: Thu, 22 Jun 2023 19:54:55 +0000
+Message-ID: <222826.c1603234414@nixpkgs.nixlore.dev>
+In-Reply-To: <222826@nixpkgs.nixlore.dev>
+References: <222826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223042#issuecomment-1597732409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222826#issuecomment-1603234414
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This doesn't seem to work with `dbus.implementation = "broker"`:
 
-https://discourse.nixos.org/t/darwin-again/29331/15
+```
+dbus-run-session: failed to execute message bus daemon 'dbus-daemon': No such file or directory
+dbus-run-session: EOF reading address from bus daemon
+```
