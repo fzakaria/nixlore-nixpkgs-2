@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-lint-community: init at 0.2.1
-Date: Wed, 21 Jun 2023 21:12:35 +0000
-Message-ID: <234895.c1601684173@nixpkgs.nixlore.dev>
-In-Reply-To: <234895@nixpkgs.nixlore.dev>
-References: <234895@nixpkgs.nixlore.dev>
+Subject: Re: `Duplicate sshd config key` failure
+Date: Thu, 22 Jun 2023 10:56:29 +0000
+Message-ID: <234683.c1602434539@nixpkgs.nixlore.dev>
+In-Reply-To: <234683@nixpkgs.nixlore.dev>
+References: <234683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234895#issuecomment-1601684173
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234683#issuecomment-1602434539
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we go with the current approach instead?
+Can this issue be closed since #234755 was merged?
