@@ -1,33 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: refactor, add service and electron app
-Date: Thu, 22 Jun 2023 20:54:47 +0000
-Message-ID: <238857.rc1239022203@nixpkgs.nixlore.dev>
-In-Reply-To: <238857.rc1238543239@nixpkgs.nixlore.dev>
-References: <238857@nixpkgs.nixlore.dev> <238857.rc1238543239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 9.2.0 -> 9.4.0
+Date: Thu, 22 Jun 2023 21:13:48 +0000
+Message-ID: <238953.merged.1687468428@nixpkgs.nixlore.dev>
+In-Reply-To: <238953@nixpkgs.nixlore.dev>
+References: <238953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238857#discussion_r1239022203
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238953
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
-> @@ -1,27 +1,144 @@
-> [...]
-> +    '';
-> +
-> +    postFixup = let
-> +      openvpn-wrapped = runCommand "openvpn-wrapped" {nativeBuildInputs = [makeWrapper];} ''
-> +        mkdir -p $out/bin
-> +        makeWrapper ${openvpn}/bin/openvpn $out/bin/openvpn \
-> +          --prefix PATH : ${lib.makeBinPath buildInputs} \
-> +          --add-flags "--setenv PATH \$PATH"
-
-Ok, I can take those out of `buildInputs`.
-
-But I'd say it's not right to patch `openvpn`; not passing environment variables to hook scripts is the expected/well documented/upstream behavior of openvpn, and changing it could break other stuff which depend on this behavior.
-
-Just Pritunl specifically expect the shell utils it hardcodes in the hook scripts to be available on system shell's default PATH, but of course this doesn't work for NixOS, so we need openvpn to be wrapped only for this case, to make the store tools we choose be passed to hook scripts.
-
-An alternative would be to substitute the shebangs from `runtimeShell` to some `bash` derivation/wrapper which exports PATH before running the script. Then default openvpn would work. Is there some common idiom for this interpreter? Or would this be achieved with a normal wrapper for bash, and using it as shebang interpreter for the hook scripts?
+Merged into master as bbe55f20cfde57edc52a679582e4c829f57854f1.
