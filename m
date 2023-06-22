@@ -1,27 +1,39 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flite: add audiobackend option
-Date: Thu, 22 Jun 2023 12:43:43 +0000
-Message-ID: <239194.rc1238475110@nixpkgs.nixlore.dev>
-In-Reply-To: <239194.patch.9a982a694624@nixpkgs.nixlore.dev>
-References: <239194@nixpkgs.nixlore.dev> <239194.patch.9a982a694624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r128gain: 1.0.3 -> 1.0.7
+Date: Thu, 22 Jun 2023 12:44:47 +0000
+Message-ID: <239196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239194#discussion_r1238475110
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239196
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flite/default.nix b/pkgs/development/libraries/flite/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchFromGitHub, alsa-lib, fetchpatch }:
-> +{ lib, stdenv, fetchFromGitHub, alsa-lib, fetchpatch, libpulseaudio, withPulse ? false }:
+###### Description of changes
+changes: https://github.com/desbma/r128gain/compare/1.0.3...1.0.7
 
-I think this should be more generic for longevity. I could see a PipeWire-based backend in the future. Or someone might need a package with OSS support as well in the future.
+###### Things done
 
-So maybe just make this a string like 
-```
-audioBackend ? "alsa"
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-And add the corresponding dependencies depending on the value.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239196
+base-commit: 5c5e5e2f1f47d9b0e6c48defe25aeba0bbf04d2c
