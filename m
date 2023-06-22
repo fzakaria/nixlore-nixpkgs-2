@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Thu, 22 Jun 2023 18:20:01 +0000
-Message-ID: <239201.c1603119277@nixpkgs.nixlore.dev>
-In-Reply-To: <239201@nixpkgs.nixlore.dev>
-References: <239201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klipper: update and enable can
+Date: Thu, 22 Jun 2023 18:23:34 +0000
+Message-ID: <239220.merged.1687458214@nixpkgs.nixlore.dev>
+In-Reply-To: <239220@nixpkgs.nixlore.dev>
+References: <239220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#issuecomment-1603119277
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239220
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to target staging, please look at contributing.md to avoid people getting mass -pinged while changing branches.
+Merged into master as 7dcd2be8ca287ba3fa63f672dc8761e271422577.
