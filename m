@@ -1,15 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] discord-canary: 0.0.158 -> 0.0.160
-Date: Thu, 22 Jun 2023 11:30:47 +0000
-Message-ID: <239172.merged.1687433447@nixpkgs.nixlore.dev>
-In-Reply-To: <239172@nixpkgs.nixlore.dev>
-References: <239172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.msgpack: drop nonexistent dependency on msgpack
+Date: Thu, 22 Jun 2023 11:31:37 +0000
+Message-ID: <239168.c1602479248@nixpkgs.nixlore.dev>
+In-Reply-To: <239168@nixpkgs.nixlore.dev>
+References: <239168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239172
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239168#issuecomment-1602479248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d8ec9719b93ee60a3af98fca514d50b08042f8a7.
+Result of `nixpkgs-review pr 239168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- fluentd
+- gitlab
+- gitlab-ee
+- gnvim
+- mastodon
+- metasploit
+- msfpc
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- rubyPackages.msgpack
+- rubyPackages_3_0.msgpack
+- rubyPackages_3_2.msgpack
+- social-engineer-toolkit
+- td
+- zammad
