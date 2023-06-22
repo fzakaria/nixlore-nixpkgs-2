@@ -1,39 +1,23 @@
-From: "Yaya" <mak@nyantec.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: v1.11.33 -> v1.11.34
-Date: Thu, 22 Jun 2023 11:06:32 +0000
-Message-ID: <239174.patch.4bd44c052130@nixpkgs.nixlore.dev>
-In-Reply-To: <239174@nixpkgs.nixlore.dev>
-References: <239174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tkinter: fix runtime error on darwin
+Date: Thu, 22 Jun 2023 11:07:01 +0000
+Message-ID: <239173.rc1238374752@nixpkgs.nixlore.dev>
+In-Reply-To: <239173.patch.82e6dcefb978@nixpkgs.nixlore.dev>
+References: <239173@nixpkgs.nixlore.dev> <239173.patch.82e6dcefb978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239174/commits/4bd44c052130331db06e153b1dcc7bebfa9c7eb8
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239173#discussion_r1238374752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-web/releases/tag/v1.11.34
-https://github.com/vector-im/element-desktop/releases/tag/v1.11.34
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -377,6 +377,9 @@ in with passthru; stdenv.mkDerivation {
+>    '' + optionalString stdenv.isDarwin ''
+>      # Override the auto-detection in setup.py, which assumes a universal build
+>      export PYTHON_DECIMAL_WITH_MACHINE=${if stdenv.isAarch64 then "uint128" else "x64"}
+> +  '' + optionalString (stdenv.isDarwin && x11Support && pythonAtLeast "3.11") ''
+> +    export TCLTK_LIBS="-L${tcl}/lib -L${tk}/lib -ltcl8.6 -ltk8.6"
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 1ffed54cda37..989a0ddb43bf 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.33";
-+  "version" = "1.11.34";
-   "hashes" = {
--    "desktopSrcHash" = "2rDGVoWxzpdHTo+KS9jZUUscPqv+EkuOv9ElZoVq9F4=";
--    "desktopYarnHash" = "09qcp69jgl5dcwhpvwcx8q60m2xr1paq0dih8a3zyjydrq9kggda";
--    "webSrcHash" = "eAmLnAKbRGQl2NtFmtwRKXozy9V3WzsMQ5Rd5flXSEM=";
--    "webYarnHash" = "0x7dns0wjdyxyhdg136sn4g3amqim2490qksbaczalgymx4g1k53";
-+    "desktopSrcHash" = "rq8PdRP290MLBuw8h67Zw86Ee62l1VYGNW4Ph7XGVSQ=";
-+    "desktopYarnHash" = "1ry6w9n91ma8s461rj32g11li0gpn8s65mrw2wkj8k0na52qpx57";
-+    "webSrcHash" = "28GQiU8h72kD5w5QwOOPxX2Ti0Kv+GVBDDUQYtG0bZ8=";
-+    "webYarnHash" = "1x7vlc0iqqw8jp6yha54lyk9wglpidm4p32wwgifc8vzqjr9a2ii";
-   };
- }
+The version number should not be hardcoded.
