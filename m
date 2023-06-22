@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: build only for user-requested CUDA architectures
-Date: Thu, 22 Jun 2023 15:59:12 +0000
-Message-ID: <237761.c1602918415@nixpkgs.nixlore.dev>
-In-Reply-To: <237761@nixpkgs.nixlore.dev>
-References: <237761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 525.116.04 -> 535.54.03
+Date: Thu, 22 Jun 2023 16:17:48 +0000
+Message-ID: <237818.c1602959727@nixpkgs.nixlore.dev>
+In-Reply-To: <237818@nixpkgs.nixlore.dev>
+References: <237818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237761#issuecomment-1602918415
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237818#issuecomment-1602959727
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This update introduces a [huge regression which makes a large set of monitors flicker relentlessly](https://github.com/NVIDIA/open-gpu-kernel-modules/issues/511) on both Windows and Linux. 
 
-https://discourse.nixos.org/t/cuda-team-roadmap-and-call-for-sponsors/29495/1
+I would recommend a revert to the previous version until this has been fixed by the Nvidia team.
