@@ -1,26 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: gobject-introspection from buildInputs to nativeBuildInputs
-Date: Thu, 22 Jun 2023 15:02:10 +0000
-Message-ID: <239191.rc1238664890@nixpkgs.nixlore.dev>
-In-Reply-To: <239191.rc1238464808@nixpkgs.nixlore.dev>
-References: <239191@nixpkgs.nixlore.dev> <239191.rc1238464808@nixpkgs.nixlore.dev>
+Subject: python3Packages.torch: "unbundle" git submodules
+Date: Thu, 22 Jun 2023 15:02:53 +0000
+Message-ID: <239211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239191#discussion_r1238664890
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239211
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-> @@ -33,10 +33,10 @@ stdenv.mkDerivation rec {
->      pkg-config
->      which # for locale detection
->      libxml2 # for xml-stripblanks
-> +    gobject-introspection
->    ];
->  
->    buildInputs = [
-> -    gobject-introspection
+### Describe the bug
 
-Thought typelibs were created with the bin tools but guess not
+Pytorch "vendors" a number of dependencies via [git-submodules](https://github.com/pytorch/pytorch/blob/37fd54751892f55b22463690cd13044484c4b694/.gitmodules). The bundled libraries are complex enough that they suffer from the "cabal hell"/the "diamond problem"[^1]. The Nixpkgs' pytorch expression currently keeps the submodules as is, which means that:
+
+- ...we cannot configure or consistently apply patches to torch's dependencies,
+- cannot control the bootstrap process,
+- and potentially suffer the increased build times (as we cannot cache the built dependencies as separate store paths)
+- and increased closure sizes.
+
+Pytorch's CMakeLists implement a custom mechanism, [`USE_SYSTEM_LIBS`](https://github.com/pytorch/pytorch/blob/0d653730ce4314c4c48da0e336c1e1c6259ada28/setup.py#L204-L207), that partially recovers the ability for dependency injection. Nonetheless, unbundling _all_ of the vendored libraries apparently still takes substantial patching[^1][^2][^3][^4].
+
+
+The Guix-HPC project has, apparently, made great progress addressing this issue[^1][^2]. Nixpkgs needs to catch up, but also we need to work with the upstream to render patching unnecessary.
+
+[^1]: "What's in a package": https://hpc.guix.info/blog/2021/09/whats-in-a-package/
+[^2]: "[PATCH 00/31] Unbundle and update python-pytorch": https://issues.guix.gnu.org/69591
+[^3]: "PyTorch with ROCm": https://lists.gnu.org/archive/html/guix-devel/2024-03/msg00242.html
+[^4]: https://codeberg.org/dtelsing/Guix-HPC/commit/5da1afd389d5a0adcca83538d50c0a785f81eb29
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239211
