@@ -1,43 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: 3.20.6 -> 3.20.7
-Date: Thu, 22 Jun 2023 00:03:29 +0000
-Message-ID: <239067.patch.b041c77736d1@nixpkgs.nixlore.dev>
-In-Reply-To: <239067@nixpkgs.nixlore.dev>
-References: <239067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.uproot: 5.0.8 -> 5.0.9
+Date: Thu, 22 Jun 2023 00:11:01 +0000
+Message-ID: <239060.merged.1687392661@nixpkgs.nixlore.dev>
+In-Reply-To: <239060@nixpkgs.nixlore.dev>
+References: <239060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239067/commits/b041c77736d1fcba83d80b41cc77c4c49373f138
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239060
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/awsebcli/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
-index b737eb6643a8..f9828abe629c 100644
---- a/pkgs/tools/virtualization/awsebcli/default.nix
-+++ b/pkgs/tools/virtualization/awsebcli/default.nix
-@@ -36,18 +36,17 @@ let
- in
- with localPython.pkgs; buildPythonApplication rec {
-   pname = "awsebcli";
--  version = "3.20.6";
-+  version = "3.20.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9n6nObYoZlOKgQvSdNqHLRr+RlDoKfR3fgD7Xa9wPzM=";
-+    hash = "sha256-hnLWqc4UzUnvz4wmKZ8JcEWUMPmh2BdQS1IAyxC+yb4=";
-   };
- 
- 
-   preConfigure = ''
-     substituteInPlace requirements.txt \
-       --replace "six>=1.11.0,<1.15.0" "six==1.16.0" \
--      --replace "requests>=2.20.1,<=2.26" "requests<3" \
-       --replace "pathspec==0.10.1" "pathspec>=0.10.0,<1" \
-       --replace "colorama>=0.2.5,<0.4.4" "colorama>=0.2.5,<=0.4.6" \
-       --replace "termcolor == 1.1.0" "termcolor>=2.0.0,<3"
+Merged into master as 3fb3ce0b6b84d3b4e7b49e142da9c5764b563058.
