@@ -1,33 +1,41 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] apparmor: fix licenses and add myself as maintainer
-Date: Thu, 22 Jun 2023 12:10:06 +0000
-Message-ID: <239185.patch.cf5bf9b41aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apparmor: 3.1.5 -> 3.1.6
+Date: Thu, 22 Jun 2023 12:10:07 +0000
+Message-ID: <239185.patch.c83df39b80e8@nixpkgs.nixlore.dev>
 In-Reply-To: <239185@nixpkgs.nixlore.dev>
 References: <239185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239185/commits/cf5bf9b41aa3746289ab4cfbfcd63489457edc44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239185/commits/c83df39b80e8715b5056b94c6d97e749ce2d90ca
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.6
 ---
  pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index f579c00eb5c9..4d6c8915c17b 100644
+index 4d6c8915c17b..1a2aa2943055 100644
 --- a/pkgs/os-specific/linux/apparmor/default.nix
 +++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -27,8 +27,8 @@ let
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  apparmor-version = "3.1.5";
++  apparmor-version = "3.1.6";
+ 
    apparmor-meta = component: with lib; {
      homepage = "https://apparmor.net/";
-     description = "A mandatory access control system - ${component}";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ julm thoughtpolice ];
-+    license = with licenses; [ gpl2Only lgpl21Only ];
-+    maintainers = with maintainers; [ julm thoughtpolice ajs124 ];
-     platforms = platforms.linux;
+@@ -36,7 +36,7 @@ let
+     owner = "apparmor";
+     repo = "apparmor";
+     rev = "v${apparmor-version}";
+-    hash = "sha256-nqIRs2REbSQNKglEEjAO/YSZc6r2ks128sUNq61gRWE=";
++    hash = "sha256-VPgRmmQv+kgLduc6RTu9gotyjT6OImUXsPeatgG7m9E=";
    };
  
+   aa-teardown = writeShellScript "aa-teardown" ''
