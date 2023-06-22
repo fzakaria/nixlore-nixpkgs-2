@@ -1,25 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utsushi: fix build with SANE 1.1 and above
-Date: Wed, 21 Jun 2023 17:16:37 +0000
-Message-ID: <237580.rc1237338918@nixpkgs.nixlore.dev>
-In-Reply-To: <237580.patch.b8f05fdfb366@nixpkgs.nixlore.dev>
-References: <237580@nixpkgs.nixlore.dev> <237580.patch.b8f05fdfb366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkminer: init at 2.8
+Date: Thu, 22 Jun 2023 08:37:39 +0000
+Message-ID: <237680.rc1238197634@nixpkgs.nixlore.dev>
+In-Reply-To: <237680.rc1229561285@nixpkgs.nixlore.dev>
+References: <237680@nixpkgs.nixlore.dev> <237680.rc1229561285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237580#discussion_r1237338918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237680#discussion_r1238197634
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
-> @@ -37,6 +37,7 @@ in stdenv.mkDerivation rec {
->        url = "https://raw.githubusercontent.com/archlinux/svntogit-community/b3046e0e78b95440f135fcadb19a9eb531729a58/trunk/boost-1.74.patch";
->        sha256 = "sha256-W8R1l7ZPcsfiIy1QBJvh0M8du0w1cnTg3PyAz65v4rE=";
->      })
-> +    ./sane_version.patch
+> diff --git a/pkgs/tools/security/networkminer/default.nix b/pkgs/tools/security/networkminer/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    msbuild /p:Configuration=Release NetworkMiner.sln
+> +
+> +    runHook postBuild
+> +  '';
 
-```suggestion
-    # fix build with sane version 1.1 and above
-    ./sane_version.patch
-```
+from what I gathered in the source code, this is is a .NET Framework 4.7 app, so we won't be able to build it with `dotnet build` without heavy patching.
+
+Still, pretty cool that you managed to use `buildDotnetModule` to build this, this will be propably usefull to update some .NET Framework apps in nixpkgs that still use legacy `buildDotnetPackage`
