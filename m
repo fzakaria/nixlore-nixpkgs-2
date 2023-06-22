@@ -1,20 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
-Date: Thu, 22 Jun 2023 02:31:39 +0000
-Message-ID: <238100.c1601932975@nixpkgs.nixlore.dev>
-In-Reply-To: <238100@nixpkgs.nixlore.dev>
-References: <238100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] cups: 2.4.2 -> 2.4.5
+Date: Thu, 22 Jun 2023 04:18:39 +0000
+Message-ID: <238068.c1601989216@nixpkgs.nixlore.dev>
+In-Reply-To: <238068@nixpkgs.nixlore.dev>
+References: <238068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#issuecomment-1601932975
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238068#issuecomment-1601989216
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems 1.21 breaks the `buildGoModule` FOD fetcher:
-```
-GOPROXY list is not the empty string, but contains no entries
-```
-
-Looks like we just need to fix `buildGoModule` in a backwards compatible way, the FOD hashes are still the same.
+https://nvd.nist.gov/vuln/detail/CVE-2022-26691 (CVSS: 6.7)
