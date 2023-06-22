@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: refactor, add service and electron app
-Date: Thu, 22 Jun 2023 13:34:23 +0000
-Message-ID: <238857.rc1238539225@nixpkgs.nixlore.dev>
-In-Reply-To: <238857.patch.82fc0c6e96d9@nixpkgs.nixlore.dev>
-References: <238857@nixpkgs.nixlore.dev> <238857.patch.82fc0c6e96d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.sway: don't use ORC
+Date: Thu, 22 Jun 2023 13:34:30 +0000
+Message-ID: <238997.rc1238539408@nixpkgs.nixlore.dev>
+In-Reply-To: <238997.rc1237436040@nixpkgs.nixlore.dev>
+References: <238997@nixpkgs.nixlore.dev> <238997.rc1237436040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238857#discussion_r1238539225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238997#discussion_r1238539408
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
-> @@ -1,27 +1,144 @@
-> [...]
-> +  service = buildGoModule rec {
-> +    pname = "pritunl-client-service";
-> +    inherit version src;
+> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+> @@ -45,6 +45,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+>            regular2 = foreground;
+>          };
+>        };
 > +
-> +    modRoot = "service";
-> +    vendorHash = "sha256-VuJ1giVSDlVFRJOy0UPVYp8j6TCWzXbiTgg4xyMq3dQ=";
-> +
-> +    nativeBuildInputs = [makeWrapper];
+> +      etc."gpg-agent.conf".text = ''
+> +        pinentry-timeout 86400
 
-```suggestion
-    nativeBuildInputs = [ makeWrapper ];
-```
+Actually I tried this again and it just doesn't come up. Seems like the config file is really needed.
