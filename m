@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php83: init at 8.3.0alpha2
-Date: Thu, 22 Jun 2023 10:21:27 +0000
-Message-ID: <239151.rc1238322713@nixpkgs.nixlore.dev>
-In-Reply-To: <239151.rc1238321942@nixpkgs.nixlore.dev>
-References: <239151@nixpkgs.nixlore.dev> <239151.rc1238321942@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 10:21:33 +0000
+Message-ID: <239151.rc1238322811@nixpkgs.nixlore.dev>
+In-Reply-To: <239151.rc1238322238@nixpkgs.nixlore.dev>
+References: <239151@nixpkgs.nixlore.dev> <239151.rc1238322238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#discussion_r1238322713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#discussion_r1238322811
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +let
 > +  version = "8.3.0";
-> +  base = (callPackage ./generic.nix (_args // {
-> +    version = "8.3.0";
 
 Fixed.
