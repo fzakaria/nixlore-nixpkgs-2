@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: tend to build and test infrastructure
-Date: Thu, 22 Jun 2023 15:59:17 +0000
-Message-ID: <232435.c1602918654@nixpkgs.nixlore.dev>
-In-Reply-To: <232435@nixpkgs.nixlore.dev>
-References: <232435@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: set up reliable processes for package creation, updates, and distribution
+Date: Thu, 22 Jun 2023 15:59:18 +0000
+Message-ID: <232432.c1602918700@nixpkgs.nixlore.dev>
+In-Reply-To: <232432@nixpkgs.nixlore.dev>
+References: <232432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232435#issuecomment-1602918654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232432#issuecomment-1602918700
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
