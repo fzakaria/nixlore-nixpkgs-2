@@ -1,24 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php83: init at 8.3.0alpha2
-Date: Thu, 22 Jun 2023 10:20:38 +0000
-Message-ID: <239151.rc1238321942@nixpkgs.nixlore.dev>
-In-Reply-To: <239151.patch.f13586b7fe21@nixpkgs.nixlore.dev>
-References: <239151@nixpkgs.nixlore.dev> <239151.patch.f13586b7fe21@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 10:20:43 +0000
+Message-ID: <239151.rc1238322030@nixpkgs.nixlore.dev>
+In-Reply-To: <239151.rc1238320311@nixpkgs.nixlore.dev>
+References: <239151@nixpkgs.nixlore.dev> <239151.rc1238320311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#discussion_r1238321942
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#discussion_r1238322030
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-> @@ -0,0 +1,57 @@
-> +{ callPackage, fetchurl, ... }@_args:
-> +
-> +let
-> +  version = "8.3.0";
-> +  base = (callPackage ./generic.nix (_args // {
-> +    version = "8.3.0";
+> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+> @@ -33,7 +33,7 @@ let
+>      , jq
+>  
+>      , version
+> -    , hash
+> +    , hash ? ""
 
-The version should include the alpha status.
+This is an opinionated change, I just found it odd to have an empty hash in the file 8.3.nix.
+
+Anyway, if the `hash` value is empty, will nix will complain when building, so, this is the reason.
