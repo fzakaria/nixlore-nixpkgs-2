@@ -1,40 +1,38 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] gst_all_1.gst-plugins-base: 1.22.3 -> 1.22.4
-Date: Thu, 22 Jun 2023 00:45:31 +0000
-Message-ID: <239074.patch.5d9917129b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gst_all_1.gst-plugins-good: 1.22.3 -> 1.22.4
+Date: Thu, 22 Jun 2023 00:45:32 +0000
+Message-ID: <239074.patch.d1fe0fbfde04@nixpkgs.nixlore.dev>
 In-Reply-To: <239074@nixpkgs.nixlore.dev>
 References: <239074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239074/commits/5d9917129b898b18e33b49ffb0cb7913451c4b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239074/commits/d1fe0fbfde04ac181185a88d0ea8f53788b46503
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/good/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 5c70b225e526..1b8d569f56ac 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -45,7 +45,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index ef6143b36ec9..bd1a2af0769b 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -52,13 +52,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch64);
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-base";
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-good";
 -  version = "1.22.3";
 +  version = "1.22.4";
  
    outputs = [ "out" "dev" ];
  
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version;
-   in fetchurl {
+   src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-HFliiaDUIHOAIz66jDapMsTRrOuhmTKTfZtXwkzvifM=";
-+    hash = "sha256-KSQk6C3qFwUoxCtFb2KolTK8q8BQjxkuNGcvuG9o5bg=";
+-    hash = "sha256-r4EVSzou8/TS/ro5XyVpb+6m/RPsYsktPHqXNHBxAnM=";
++    hash = "sha256-1xIMEUap1yPVPVv+gHTaJXWoHwWYQ4dSk385u3yDO2o=";
    };
  
    strictDeps = true;
