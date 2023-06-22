@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.xmlschema: 2.3.0 -> 2.3.1
-Date: Thu, 22 Jun 2023 02:23:04 +0000
-Message-ID: <239057.merged.1687400584@nixpkgs.nixlore.dev>
-In-Reply-To: <239057@nixpkgs.nixlore.dev>
-References: <239057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: 0.6.2 -> 0.7.0
+Date: Thu, 22 Jun 2023 02:32:05 +0000
+Message-ID: <239062.r1492248676@nixpkgs.nixlore.dev>
+In-Reply-To: <239062@nixpkgs.nixlore.dev>
+References: <239062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239062#pullrequestreview-1492248676
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22f0adf983f8696abf8a9afcafe67cc6a6f78556.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
