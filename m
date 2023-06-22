@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scikit-survival: 0.20.0 -> 0.21.0
-Date: Thu, 22 Jun 2023 09:13:45 +0000
-Message-ID: <239143.patch.009feb30ee58@nixpkgs.nixlore.dev>
-In-Reply-To: <239143@nixpkgs.nixlore.dev>
-References: <239143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] minidlna: 1.3.2 -> 1.3.3
+Date: Thu, 22 Jun 2023 09:17:49 +0000
+Message-ID: <239144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239143/commits/009feb30ee58f55d90978e03b563f30683a72633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239144
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-survival/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #236143.
 
-diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
-index 7e2b8bf8bfd9..b2c4218e5f33 100644
---- a/pkgs/development/python-modules/scikit-survival/default.nix
-+++ b/pkgs/development/python-modules/scikit-survival/default.nix
-@@ -17,12 +17,12 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-survival";
--  version = "0.20.0";
-+  version = "0.21.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-24+8Sociq6u3KnoGSdV5Od5t/OT1uPkv19i3p5ezLjw=";
-+    hash = "sha256-rcdEtlmD3O2BQuwxRlOJ/HOEBdWJBRJR5UR6rZoeArw=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239144
+base-commit: d449a456ba7d81038fc9ec9141eae7ee3aaf2982
