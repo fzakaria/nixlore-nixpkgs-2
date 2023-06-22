@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] cups: 2.4.2 -> 2.4.5
-Date: Thu, 22 Jun 2023 04:21:03 +0000
-Message-ID: <238068.c1601990476@nixpkgs.nixlore.dev>
-In-Reply-To: <238068@nixpkgs.nixlore.dev>
-References: <238068@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Decent Sampler
+Date: Thu, 22 Jun 2023 04:30:29 +0000
+Message-ID: <238499.c1601995355@nixpkgs.nixlore.dev>
+In-Reply-To: <238499@nixpkgs.nixlore.dev>
+References: <238499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238068#issuecomment-1601990476
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238499#issuecomment-1601995355
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh nvm had a brainfart, CVE-2022-26691 is up-to excluding 2.4.2, 2.4.2 is unaffected.
+This is the Arch AUR version
+
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=decent-sampler-bin
