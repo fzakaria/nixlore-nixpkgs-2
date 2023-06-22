@@ -1,21 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Cannot import `tkinter`
-Date: Thu, 22 Jun 2023 10:50:58 +0000
-Message-ID: <238990.c1602428096@nixpkgs.nixlore.dev>
-In-Reply-To: <238990@nixpkgs.nixlore.dev>
-References: <238990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: let overrideAttrs accept attrset OR function
+Date: Thu, 22 Jun 2023 10:55:17 +0000
+Message-ID: <239005.c1602433159@nixpkgs.nixlore.dev>
+In-Reply-To: <239005@nixpkgs.nixlore.dev>
+References: <239005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990#issuecomment-1602428096
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239005#issuecomment-1602433159
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the Python 3.11 issue on macOS, these lines look suspicious:
+with no __functor checking
+https://github.com/NixOS/nixpkgs/pull/239005/checks?check_run_id=14467615716
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/0a8b3b87-1c11-4cbe-ae6b-c55a9bd536d0)
 
-https://github.com/NixOS/nixpkgs/blob/13c9bc70606f9544ed21501cf1d5384c1731b77c/pkgs/development/interpreters/python/cpython/default.nix#L269-L271
-
-The patch is only applied on Python 3.{9,10}, and it basically disables detection, if I'm not mistaken:
-
-https://github.com/NixOS/nixpkgs/blob/13c9bc70606f9544ed21501cf1d5384c1731b77c/pkgs/development/interpreters/python/cpython/3.9/darwin-tcl-tk.patch#L9-L12
+with
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/04d85d68-3ca7-4f17-a976-aa1a897c38b8)
