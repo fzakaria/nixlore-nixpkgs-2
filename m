@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
-Date: Wed, 21 Jun 2023 20:58:53 +0000
-Message-ID: <228346.c1601669071@nixpkgs.nixlore.dev>
-In-Reply-To: <228346@nixpkgs.nixlore.dev>
-References: <228346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pillow: 9.4.0 -> 9.5.0
+Date: Thu, 22 Jun 2023 08:48:51 +0000
+Message-ID: <228493.r1492703126@nixpkgs.nixlore.dev>
+In-Reply-To: <228493@nixpkgs.nixlore.dev>
+References: <228493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#issuecomment-1601669071
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228493#pullrequestreview-1492703126
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you rebase this?
+Changes requested.
+
+Agreed, this should just apply the patch from https://github.com/python-pillow/Pillow/pull/7069
