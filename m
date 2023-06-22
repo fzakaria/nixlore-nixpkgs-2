@@ -1,46 +1,46 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] msgpack-c: init at 6.0.0
-Date: Thu, 22 Jun 2023 09:46:10 +0000
-Message-ID: <239153.patch.99095c72dbc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] msgpack-cxx: init at 6.0.0
+Date: Thu, 22 Jun 2023 09:46:11 +0000
+Message-ID: <239153.patch.d2f47a78de65@nixpkgs.nixlore.dev>
 In-Reply-To: <239153@nixpkgs.nixlore.dev>
 References: <239153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239153/commits/99095c72dbc57ee0fc477e81a0b0bbaa33bbda85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239153/commits/d2f47a78de659cd710f52b48958603e2be0ea170
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/msgpack-c/default.nix           | 44 +++++++++++++++++++
+ .../libraries/msgpack-cxx/default.nix         | 47 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/msgpack-c/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/msgpack-cxx/default.nix
 
-diff --git a/pkgs/development/libraries/msgpack-c/default.nix b/pkgs/development/libraries/msgpack-c/default.nix
+diff --git a/pkgs/development/libraries/msgpack-cxx/default.nix b/pkgs/development/libraries/msgpack-cxx/default.nix
 new file mode 100644
-index 000000000000..ded03015f39f
+index 000000000000..4ec05b581c4a
 --- /dev/null
-+++ b/pkgs/development/libraries/msgpack-c/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/libraries/msgpack-cxx/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
-+, gtest
++, boost
 +, zlib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "msgpack-c";
++  pname = "msgpack-cxx";
 +  version = "6.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "msgpack";
 +    repo = "msgpack-c";
-+    rev = "refs/tags/c-${version}";
-+    hash = "sha256-TfC37QKwqvHxsLPgsEqJYkb7mpRQekbntbBPV4v4FO8=";
++    rev = "refs/tags/cpp-${version}";
++    hash = "sha256-p0eLd0fHhsgnRomubYadumMNiC2itdePJC9B55m49LI=";
 +  };
 +
 +  strictDeps = true;
@@ -49,19 +49,22 @@ index 000000000000..ded03015f39f
 +    cmake
 +  ];
 +
++  buildInputs = [
++    boost
++  ];
++
 +  cmakeFlags = [
-+    "-DMSGPACK_BUILD_EXAMPLES=OFF" # examples are not installed even if built
-+  ] ++ lib.optional (!doCheck) "-DMSGPACK_BUILD_TESTS=OFF";
++    "-DMSGPACK_BUILD_DOCS=OFF" # docs are not installed even if built
++  ] ++ lib.optional doCheck "-DMSGPACK_BUILD_TESTS=ON";
 +
 +  checkInputs = [
-+    gtest
 +    zlib
 +  ];
 +
 +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
 +  meta = with lib; {
-+    description = "MessagePack implementation for C";
++    description = "MessagePack implementation for C++";
 +    homepage = "https://github.com/msgpack/msgpack-c";
 +    changelog = "https://github.com/msgpack/msgpack-c/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.boost;
@@ -69,14 +72,14 @@ index 000000000000..ded03015f39f
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d874c8c9a74..79009fea5a52 100644
+index 79009fea5a52..d5d0cb804a02 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23305,6 +23305,8 @@ with pkgs;
+@@ -23307,6 +23307,8 @@ with pkgs;
  
-   msgpack = callPackage ../development/libraries/msgpack { };
+   msgpack-c = callPackage ../development/libraries/msgpack-c { };
  
-+  msgpack-c = callPackage ../development/libraries/msgpack-c { };
++  msgpack-cxx = callPackage ../development/libraries/msgpack-cxx { };
 +
    msoffcrypto-tool = with python3.pkgs; toPythonApplication msoffcrypto-tool;
  
