@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: 3.12.0 -> 3.13.0
-Date: Thu, 22 Jun 2023 07:07:32 +0000
-Message-ID: <239076.merged.1687417652@nixpkgs.nixlore.dev>
-In-Reply-To: <239076@nixpkgs.nixlore.dev>
-References: <239076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] netbird-ui: 0.21.3 -> 0.21.5
+Date: Thu, 22 Jun 2023 07:07:35 +0000
+Message-ID: <239126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239076
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239126
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68be5d72f2ff333b5e0a0916ee06997ad3c0f079.
+Bot-based backport to `release-23.05`, triggered by a label in #239068.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239126
+base-commit: fa03df09b4e55c59415351e954b807b9ddf82424
