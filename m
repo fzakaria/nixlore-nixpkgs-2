@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsx: 1.0.9 -> 1.1.0
-Date: Thu, 22 Jun 2023 02:16:30 +0000
-Message-ID: <238973.merged.1687400190@nixpkgs.nixlore.dev>
-In-Reply-To: <238973@nixpkgs.nixlore.dev>
-References: <238973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernel config wibbling
+Date: Thu, 22 Jun 2023 02:17:33 +0000
+Message-ID: <238751.merged.1687400253@nixpkgs.nixlore.dev>
+In-Reply-To: <238751@nixpkgs.nixlore.dev>
+References: <238751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238973
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238751
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a169df20a302fe6413aad3c0e87fbb9b53b2912.
+Merged into master as 326ff93c90b31e1210671ba446e60944ab2ea135.
