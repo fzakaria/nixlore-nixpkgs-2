@@ -1,45 +1,190 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] php83: init at 8.3.0alpha2
-Date: Thu, 22 Jun 2023 09:43:22 +0000
-Message-ID: <239151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] php83: init at 8.3.0alpha2
+Date: Thu, 22 Jun 2023 09:43:23 +0000
+Message-ID: <239151.patch.f13586b7fe21@nixpkgs.nixlore.dev>
+In-Reply-To: <239151@nixpkgs.nixlore.dev>
+References: <239151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151/commits/f13586b7fe212500ebd089c7cdd6c03614ae3479
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- Introduces PHP 8.3.0 at version alpha2
-- Includes a patch from @nielsdos (_thanks mate!_) for fixing the issue with fileinfo extension (see https://github.com/php/php-src/issues/11408)
-- Includes a patch for APCU extension from https://github.com/krakjoe/apcu/issues/489
-- Includes a patch for session extension from https://github.com/php/php-src/pull/11530
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239151
-base-commit: 35b31f7186a90b6970676a754b9627a13f89f129
+ nixos/tests/all-tests.nix                     |  1 +
+ pkgs/development/interpreters/php/8.3.nix     | 57 +++++++++++++++++++
+ .../php/fix-fileinfo-ext-php83.patch          | 14 +++++
+ pkgs/top-level/all-packages.nix               | 10 ++++
+ pkgs/top-level/php-packages.nix               | 25 +++++++-
+ 5 files changed, 105 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/interpreters/php/8.3.nix
+ create mode 100644 pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index bfc6e11025d8..e3936a4178dd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -597,6 +597,7 @@ in {
+   php = handleTest ./php {};
+   php81 = handleTest ./php { php = pkgs.php81; };
+   php82 = handleTest ./php { php = pkgs.php82; };
++  php83 = handleTest ./php { php = pkgs.php83; };
+   phylactery = handleTest ./web-apps/phylactery.nix {};
+   pict-rs = handleTest ./pict-rs.nix {};
+   pinnwand = handleTest ./pinnwand.nix {};
+diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
+new file mode 100644
+index 000000000000..b49c89050f8c
+--- /dev/null
++++ b/pkgs/development/interpreters/php/8.3.nix
+@@ -0,0 +1,57 @@
++{ callPackage, fetchurl, ... }@_args:
++
++let
++  base = (callPackage ./generic.nix (_args // {
++    version = "8.3.0alpha2";
++    hash = null;
++  })).overrideAttrs (oldAttrs: {
++    src = fetchurl {
++      url = "https://downloads.php.net/~eric/php-8.3.0alpha2.tar.xz";
++      hash = "sha256-YLCxgiDcsBisOmAodf0h8HyaCIh+4i1Q7QZw/h4KR5I=";
++    };
++  });
++in
++base.withExtensions ({ all, ... }: with all; ([
++  bcmath
++  calendar
++  curl
++  ctype
++  dom
++  exif
++  fileinfo
++  filter
++  ftp
++  gd
++  gettext
++  gmp
++  iconv
++  imap
++  intl
++  ldap
++  mbstring
++  mysqli
++  mysqlnd
++  opcache
++  openssl
++  pcntl
++  pdo
++  pdo_mysql
++  pdo_odbc
++  pdo_pgsql
++  pdo_sqlite
++  pgsql
++  posix
++  readline
++  session
++  simplexml
++  sockets
++  soap
++  sodium
++  sysvsem
++  sqlite3
++  tokenizer
++  xmlreader
++  xmlwriter
++  zip
++  zlib
++]))
+diff --git a/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch b/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+new file mode 100644
+index 000000000000..fbd6a66dbd14
+--- /dev/null
++++ b/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+@@ -0,0 +1,14 @@
++diff --git a/ext/fileinfo/fileinfo.c b/ext/fileinfo/fileinfo.c
++index a6f3e64db6..c3047233db 100644
++--- a/ext/fileinfo/fileinfo.c
+++++ b/ext/fileinfo/fileinfo.c
++@@ -14,6 +14,9 @@
++   +----------------------------------------------------------------------+
++ */
++
+++#ifdef HAVE_CONFIG_H
+++#include "config.h"
+++#endif
++ #include "php.h"
++
++ #include "libmagic/magic.h"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff6ad9ee1159..d46c4b2a0aaf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17330,6 +17330,16 @@ with pkgs;
+   phpExtensions = php.extensions;
+   phpPackages = php.packages;
+ 
++  # Import PHP83 interpreter, extensions and packages
++  php83 = callPackage ../development/interpreters/php/8.3.nix {
++    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
++    pcre2 = pcre2.override {
++      withJitSealloc = false; # See https://bugs.php.net/bug.php?id=78927 and https://bugs.php.net/bug.php?id=78630
++    };
++  };
++  php83Extensions = recurseIntoAttrs php83.extensions;
++  php83Packages = recurseIntoAttrs php83.packages;
++
+   # Import PHP82 interpreter, extensions and packages
+   php82 = callPackage ../development/interpreters/php/8.2.nix {
+     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 6d03fddc015c..7347b4cfa8d8 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -46,6 +46,7 @@
+ , uwimap
+ , valgrind
+ , zlib
++, fetchpatch
+ }:
+ 
+ lib.makeScope pkgs.newScope (self: with self; {
+@@ -332,7 +333,16 @@ lib.makeScope pkgs.newScope (self: with self; {
+         }
+         { name = "exif"; doCheck = false; }
+         { name = "ffi"; buildInputs = [ libffi ]; }
+-        { name = "fileinfo"; buildInputs = [ pcre2 ]; }
++        {
++          name = "fileinfo";
++          buildInputs = [ pcre2 ];
++          patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
++            # Fix the extension unable to be loaded due to missing `get_module` function.
++            # `ZEND_GET_MODULE` macro that creates it is conditional on `COMPILE_DL_FILEINFO` being defined.
++            # https://github.com/php/php-src/issues/11408#issuecomment-1602106200
++            ../development/interpreters/php/fix-fileinfo-ext-php83.patch
++          ];
++        }
+         { name = "filter"; buildInputs = [ pcre2 ]; }
+         { name = "ftp"; buildInputs = [ openssl ]; }
+         {
+@@ -519,7 +529,18 @@ lib.makeScope pkgs.newScope (self: with self; {
+           '';
+           doCheck = false;
+         }
+-        { name = "session"; doCheck = false; }
++        { name = "session";
++          doCheck = false;
++          patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
++            # Fix GH-11529: Crash after dealing with an Apache request
++            # To be removed in next alpha
++            # See https://github.com/php/php-src/issues/11529
++            (fetchpatch {
++              url = "https://github.com/php/php-src/commit/8d4370954ec610164a4503431bb0c52da6954aa7.patch";
++              hash = "sha256-w1uF9lRdfhz9I0gux0J4cvMzNS93uSHL1fYG23VLDPc=";
++            })
++          ];
++        }
+         { name = "shmop"; }
+         {
+           name = "simplexml";
