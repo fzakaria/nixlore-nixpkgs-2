@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux kernel updates 2023-06-21
-Date: Thu, 22 Jun 2023 02:13:24 +0000
-Message-ID: <239020.c1601922274@nixpkgs.nixlore.dev>
-In-Reply-To: <239020@nixpkgs.nixlore.dev>
-References: <239020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scmrepo: 1.0.3 -> 1.0.4
+Date: Thu, 22 Jun 2023 02:14:34 +0000
+Message-ID: <239018.r1492237330@nixpkgs.nixlore.dev>
+In-Reply-To: <239018@nixpkgs.nixlore.dev>
+References: <239018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239020#issuecomment-1601922274
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239018#pullrequestreview-1492237330
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #239090
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
