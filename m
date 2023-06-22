@@ -1,16 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: colordiff should specify "banner=no" in /etc/colordiffrc
-Date: Thu, 22 Jun 2023 09:07:19 +0000
-Message-ID: <239022.c1602283804@nixpkgs.nixlore.dev>
-In-Reply-To: <239022@nixpkgs.nixlore.dev>
-References: <239022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmap: 7.93 -> 7.94
+Date: Thu, 22 Jun 2023 09:11:23 +0000
+Message-ID: <238960.r1492746614@nixpkgs.nixlore.dev>
+In-Reply-To: <238960@nixpkgs.nixlore.dev>
+References: <238960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239022#issuecomment-1602283804
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238960#pullrequestreview-1492746614
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be changed to read the config from $out/etc/...
-the user can then still configure using the user config file.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
