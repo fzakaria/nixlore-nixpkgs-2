@@ -1,47 +1,23 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.42.0 -> 1.44.0
-Date: Thu, 22 Jun 2023 11:08:44 +0000
-Message-ID: <239176.patch.a695c109a2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <239176@nixpkgs.nixlore.dev>
-References: <239176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tkinter: fix runtime error on darwin
+Date: Thu, 22 Jun 2023 11:08:46 +0000
+Message-ID: <239173.rc1238376466@nixpkgs.nixlore.dev>
+In-Reply-To: <239173.rc1238374752@nixpkgs.nixlore.dev>
+References: <239173@nixpkgs.nixlore.dev> <239173.rc1238374752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239176/commits/a695c109a2c0135cf0876958981cf271f9237132
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239173#discussion_r1238376466
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove rec expression, while here
----
- pkgs/servers/tailscale/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -377,6 +377,9 @@ in with passthru; stdenv.mkDerivation {
+>    '' + optionalString stdenv.isDarwin ''
+>      # Override the auto-detection in setup.py, which assumes a universal build
+>      export PYTHON_DECIMAL_WITH_MACHINE=${if stdenv.isAarch64 then "uint128" else "x64"}
+> +  '' + optionalString (stdenv.isDarwin && x11Support && pythonAtLeast "3.11") ''
+> +    export TCLTK_LIBS="-L${tcl}/lib -L${tk}/lib -ltcl8.6 -ltk8.6"
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 01ccb843b124..3af5e5b6f551 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -1,16 +1,19 @@
- { lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
- 
--buildGoModule rec {
-+let
-+  version = "1.44.0";
-+in
-+buildGoModule {
-   pname = "tailscale";
--  version = "1.42.0";
-+  inherit version;
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-J7seajRoUOG/nm5iYuiv3lcS5vTT1XxZTxiSmf/TjGI=";
-+    hash = "sha256-/SiQFkhVseLkjK7ePNzNyBs0r3XE3kHJ6CDTFjdCXec=";
-   };
--  vendorHash = "sha256-7L+dvS++UNfMVcPUCbK/xuBPwtrzW4RpZTtcl7VCwQs=";
-+  vendorHash = "sha256-fgCrmtJs1svFz0Xn7iwLNrbBNlcO6V0yqGPMY0+V1VQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
- 
+Fixed.
