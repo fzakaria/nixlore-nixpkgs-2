@@ -1,12 +1,12 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Thu, 22 Jun 2023 09:58:34 +0000
-Message-ID: <222536.rc1238296832@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1238064058@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1238064058@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 10:04:33 +0000
+Message-ID: <222536.rc1238304817@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1238064916@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1238064916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238296832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238304817
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
 > @@ -1,222 +1,1283 @@
 > [...]
-> +# All hope abandon ye who enter here. hostapd's configuration
-> +# format is ... special, and you won't be able to infer any
-> +# of their assumptions from just reading the "documentation"
-> +# (i.e. the example config). Assume footguns at all points -
-> +# to make informed decisions you will probably need to look
-> +# at hostapd's code. You have been warned, proceed with care.
-> +let
-> +  inherit
+>  
+> -    # logging (debug level)
+> -    logger_syslog=-1
+> -    logger_syslog_level=${toString cfg.logLevel}
+> -    logger_stdout=-1
+> -    logger_stdout_level=${toString cfg.logLevel}
+> +      hostapd_config_file=/run/hostapd/${escapeShellArg radio}.hostapd.conf
+> +      rm -f "$hostapd_config_file"
 
-Is this a relevant change though?
-
-Since some consider [`with lib` to be an antipattern](https://nix.dev/recipes/best-practices#with-scopes) I chose this to make the code more readable without having `lib.` bloating the line everywhere. Since serveral files in nixpkgs do the same thing I didn't expect this to be controversial.
+Shouldn't make a difference, this is an ephemeral file managed by the module either way. Or do you have something specific in mind?
