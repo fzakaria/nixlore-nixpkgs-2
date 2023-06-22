@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrcodegen: fix on darwin
-Date: Thu, 22 Jun 2023 11:59:28 +0000
-Message-ID: <237795.merged.1687435168@nixpkgs.nixlore.dev>
-In-Reply-To: <237795@nixpkgs.nixlore.dev>
-References: <237795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: set ZPOOL=y
+Date: Thu, 22 Jun 2023 12:26:50 +0000
+Message-ID: <237734.merged.1687436810@nixpkgs.nixlore.dev>
+In-Reply-To: <237734@nixpkgs.nixlore.dev>
+References: <237734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237795
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237734
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b25014367bae25dc745324cf2d3682154a8556.
+Merged into staging as 0a81cf8e7a327420340850ed6916c3d60e894f7d.
