@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "borgstad" <borgstad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dhcpd: remove
-Date: Tue, 20 Jun 2023 19:29:31 +0000
-Message-ID: <224635.c1599385438@nixpkgs.nixlore.dev>
-In-Reply-To: <224635@nixpkgs.nixlore.dev>
-References: <224635@nixpkgs.nixlore.dev>
+Subject: Re: Package request: autobrr
+Date: Thu, 22 Jun 2023 05:20:16 +0000
+Message-ID: <224560.c1602025260@nixpkgs.nixlore.dev>
+In-Reply-To: <224560@nixpkgs.nixlore.dev>
+References: <224560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224635#issuecomment-1599385438
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224560#issuecomment-1602025260
+X-GitHub-Login: borgstad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @abbradar since `google-guest-agent` still has this as a input and I don't really understand if/how that's still used in that software
+I'm working on this: https://github.com/NixOS/nixpkgs/pull/239107
+
+I embedded a lock file.
