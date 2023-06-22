@@ -1,51 +1,32 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] binutils-unwrapped: add option to have gold as ld
-Date: Thu, 22 Jun 2023 20:07:36 +0000
-Message-ID: <239247.patch.257dd3165872@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bintools-unwrapped: fix linker = "gold";
+Date: Thu, 22 Jun 2023 20:07:37 +0000
+Message-ID: <239247.patch.3d03da5e880a@nixpkgs.nixlore.dev>
 In-Reply-To: <239247@nixpkgs.nixlore.dev>
 References: <239247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239247/commits/257dd3165872b7758c6845869e922168ad9f1cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239247/commits/3d03da5e880a287cfb5d4b6734781c056c30f256
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+:b (import ./. { localSystem = { system = "x86_64-linux"; }; crossSystem = { system = "aarch64-linux"; linker = "gold"; }; }).bash
 ---
- pkgs/development/tools/misc/binutils/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 0a2610ffd2e7..fe9ec6a865f9 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -18,6 +18,7 @@ in
- , zlib
- 
- , enableGold ? withGold stdenv.targetPlatform
-+, enableGoldDefault ? false
- , enableShared ? !stdenv.hostPlatform.isStatic
-   # WARN: Enabling all targets increases output size to a multiple.
- , withAllTargets ? false
-@@ -26,6 +27,7 @@ in
- # WARN: configure silently disables ld.gold if it's unsupported, so we need to
- # make sure that intent matches result ourselves.
- assert enableGold -> withGold stdenv.targetPlatform;
-+assert enableGoldDefault -> enableGold;
- 
- 
- let
-@@ -217,8 +219,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-lib-path=:"
-   ]
-   ++ lib.optionals withAllTargets [ "--enable-targets=all" ]
--  ++ lib.optionals enableGold [ "--enable-gold" "--enable-plugins" ]
--  ++ (if enableShared
-+  ++ lib.optionals enableGold [
-+    "--enable-gold${lib.optionalString enableGoldDefault "=default"}"
-+    "--enable-plugins"
-+  ] ++ (if enableShared
-       then [ "--enable-shared" "--disable-static" ]
-       else [ "--disable-shared" "--enable-static" ])
-   ;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e952f04a5fc9..96953e09632e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18116,7 +18116,7 @@ with pkgs;
+   in     if linker == "lld"     then llvmPackages.bintools-unwrapped
+     else if linker == "cctools" then darwin.binutils-unwrapped
+     else if linker == "bfd"     then binutils-unwrapped
+-    else if linker == "gold"    then binutils-unwrapped
++    else if linker == "gold"    then binutils-unwrapped.override { enableGoldDefault = true; }
+     else null;
+   bintoolsNoLibc = wrapBintoolsWith {
+     bintools = bintools-unwrapped;
