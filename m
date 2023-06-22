@@ -1,31 +1,45 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] lib/attrsets: remove unused let bindings
-Date: Thu, 22 Jun 2023 23:01:13 +0000
-Message-ID: <239259.patch.43e07ab0ef20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] lib/debug: remove unused let bindings
+Date: Thu, 22 Jun 2023 23:01:14 +0000
+Message-ID: <239259.patch.5c124e9df8ef@nixpkgs.nixlore.dev>
 In-Reply-To: <239259@nixpkgs.nixlore.dev>
 References: <239259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239259/commits/43e07ab0ef2080f16dc0c8da5eec1745cde05bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239259/commits/5c124e9df8efd809ac086dd6f49fa414dc0cdca0
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/debug.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 73b71f68db79..0335146e2a6b 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -3,7 +3,7 @@
- 
+diff --git a/lib/debug.nix b/lib/debug.nix
+index a851cd74778c..97e87acccf0e 100644
+--- a/lib/debug.nix
++++ b/lib/debug.nix
+@@ -15,22 +15,15 @@
+ { lib }:
  let
-   inherit (builtins) head tail length;
--  inherit (lib.trivial) flip id mergeAttrs pipe;
-+  inherit (lib.trivial) id mergeAttrs;
-   inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
-   inherit (lib.lists) foldr foldl' concatMap concatLists elemAt all partition groupBy take foldl;
+   inherit (lib)
+-    isInt
+-    attrNames
+     isList
+     isAttrs
+     substring
+-    addErrorContext
+     attrValues
+     concatLists
+-    concatStringsSep
+     const
+     elem
+     generators
+-    head
+     id
+-    isDerivation
+-    isFunction
+     mapAttrs
+     trace;
  in
