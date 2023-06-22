@@ -1,50 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] splice.nix: finish nativeDrv,crossDrv removal
-Date: Thu, 22 Jun 2023 17:26:38 +0000
-Message-ID: <239233.patch.ec7d5c518c36@nixpkgs.nixlore.dev>
-In-Reply-To: <239233@nixpkgs.nixlore.dev>
-References: <239233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.274 -> 0.0.275
+Date: Thu, 22 Jun 2023 17:35:27 +0000
+Message-ID: <239234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239233/commits/ec7d5c518c3627d9e33b94a79e81d20dadd87510
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239234
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix     | 6 ------
- pkgs/top-level/splice.nix | 3 ---
- 2 files changed, 9 deletions(-)
+Diff: https://github.com/astral-sh/ruff/compare/v0.0.274...v0.0.275
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index fe32e890f357..a9281b1ab698 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -46,12 +46,6 @@ rec {
-       //
-       (drv.passthru or {})
-       //
--      # TODO(@Artturin): remove before release 23.05 and only have __spliced.
--      (lib.optionalAttrs (drv ? crossDrv && drv ? nativeDrv) {
--        crossDrv = overrideDerivation drv.crossDrv f;
--        nativeDrv = overrideDerivation drv.nativeDrv f;
--      })
--      //
-       lib.optionalAttrs (drv ? __spliced) {
-         __spliced = {} // (lib.mapAttrs (_: sDrv: overrideDerivation sDrv f) drv.__spliced);
-       });
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index ce536aa1fd2f..0a138947e8da 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -45,9 +45,6 @@ let
-             valueHostTarget = pkgsHostTarget.${name} or { };
-             valueTargetTarget = pkgsTargetTarget.${name} or { };
-             augmentedValue = defaultValue
--              # TODO(@Artturin): remove before release 23.05 and only have __spliced.
--              // (lib.optionalAttrs (pkgsBuildHost ? ${name}) { nativeDrv = lib.warn "use ${name}.__spliced.buildHost instead of ${name}.nativeDrv" valueBuildHost; })
--              // (lib.optionalAttrs (pkgsHostTarget ? ${name}) { crossDrv = lib.warn "use ${name}.__spliced.hostTarget instead of ${name}.crossDrv" valueHostTarget; })
-               // {
-               __spliced =
-                 (lib.optionalAttrs (pkgsBuildBuild ? ${name}) { buildBuild = valueBuildBuild; })
+Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.0.275
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239234
+base-commit: a0782587aaf74095b53ae4c5dd8f6e6738b9bc6a
