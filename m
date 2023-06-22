@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] msgpack-{c,cxx}: init at 6.0.0
-Date: Thu, 22 Jun 2023 16:18:28 +0000
-Message-ID: <239153.c1602960898@nixpkgs.nixlore.dev>
-In-Reply-To: <239153@nixpkgs.nixlore.dev>
-References: <239153@nixpkgs.nixlore.dev>
+Subject: Re: Package webapp-manager
+Date: Thu, 22 Jun 2023 16:29:54 +0000
+Message-ID: <239218.c1602976233@nixpkgs.nixlore.dev>
+In-Reply-To: <239218@nixpkgs.nixlore.dev>
+References: <239218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239153#issuecomment-1602960898
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239218#issuecomment-1602976233
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested nvim messagepack rpc via pynvim.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/212089 and https://github.com/NixOS/nixpkgs/issues/217927
