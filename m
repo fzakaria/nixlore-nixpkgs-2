@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] opentelemetry-collector: add NixOS module
-Date: Thu, 22 Jun 2023 15:04:49 +0000
-Message-ID: <239034.closed.1687446289@nixpkgs.nixlore.dev>
-In-Reply-To: <239034@nixpkgs.nixlore.dev>
-References: <239034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blktrace: fix cross compilation
+Date: Thu, 22 Jun 2023 15:12:30 +0000
+Message-ID: <238913.merged.1687446750@nixpkgs.nixlore.dev>
+In-Reply-To: <238913@nixpkgs.nixlore.dev>
+References: <238913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239034
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238913
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e5d57e7b0fc184f644a03556e279ab530a242b0a.
