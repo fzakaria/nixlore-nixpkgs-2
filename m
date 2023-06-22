@@ -1,46 +1,41 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.4.3 -> 6.4.5
-Date: Thu, 22 Jun 2023 11:56:41 +0000
-Message-ID: <239180.patch.e02257675875@nixpkgs.nixlore.dev>
-In-Reply-To: <239180@nixpkgs.nixlore.dev>
-References: <239180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/iperf3: add option to run multiple servers simultaneously
+Date: Thu, 22 Jun 2023 11:59:09 +0000
+Message-ID: <239181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239180/commits/e02257675875bcef6740c3da79a418a5afaf5c0d
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239181
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://wiki.mercurial-scm.org/Release6.4
----
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+This PR adds a `multipleServerPorts` option to the `iperf3` module, which allows it to run multiple `iperf3` servers at the same time on multiple ports. This is useful, because one `iperf3` server can only handle one connection at once.
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index b9f77d83ddef..c5dd09eb1970 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -21,11 +21,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.4.3";
-+    version = "6.4.5";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-p3+2LTJZNKg6ALL8bbEJ9ExnuGdo/EBJA2b1E2QMf2Q=";
-+      sha256 = "sha256-sLSwC4smOci+OHOUeW8EJb6zOTFN9+cpN/jd0qQbG4o=";
-     };
- 
-     format = "other";
-@@ -35,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-nm9RZZHtmPfeJ7StHZmfxcFqKeJHACQQeA/Evv3wYD8=";
-+      sha256 = "sha256-shB2MRGATTg4l6pJ9FVYfBtnrX/eEHRvPhc8GZTA9ns=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+The single server mode is still supported, so this change is backwards compatible.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239181
+base-commit: 64b25014367bae25dc745324cf2d3682154a8556
