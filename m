@@ -1,40 +1,106 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Bacport release-23.05] lapce: 0.2.7 -> 0.2.8
-Date: Thu, 22 Jun 2023 16:33:52 +0000
-Message-ID: <239225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapce: 0.2.7 -> 0.2.8
+Date: Thu, 22 Jun 2023 16:33:53 +0000
+Message-ID: <239225.patch.bf3d659c1c01@nixpkgs.nixlore.dev>
+In-Reply-To: <239225@nixpkgs.nixlore.dev>
+References: <239225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239225/commits/bf3d659c1c01861bd352f94790b263bc7edfb204
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 1df6f0d08ab3f9dc6b4cdf13a58d228a9c0962db)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239225
-base-commit: 0a49dd86e3fc1cee12dea55434686cb4d1e9fd41
+ pkgs/applications/editors/lapce/Cargo.lock  | 12 ++++++------
+ pkgs/applications/editors/lapce/default.nix |  6 ++----
+ 2 files changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/lapce/Cargo.lock b/pkgs/applications/editors/lapce/Cargo.lock
+index 2ef80a39f703..11496a2d55bf 100644
+--- a/pkgs/applications/editors/lapce/Cargo.lock
++++ b/pkgs/applications/editors/lapce/Cargo.lock
+@@ -2556,7 +2556,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "lapce-proxy",
+  "lapce-ui",
+@@ -2564,7 +2564,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce-core"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "anyhow",
+  "arc-swap",
+@@ -2637,7 +2637,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce-data"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -2689,7 +2689,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce-proxy"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "alacritty_terminal",
+  "anyhow",
+@@ -2742,7 +2742,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce-rpc"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "anyhow",
+  "crossbeam-channel",
+@@ -2758,7 +2758,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "lapce-ui"
+-version = "0.2.7"
++version = "0.2.8"
+ dependencies = [
+  "Inflector",
+  "alacritty_terminal",
+diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+index 699c506f648e..01ae7308ee06 100644
+--- a/pkgs/applications/editors/lapce/default.nix
++++ b/pkgs/applications/editors/lapce/default.nix
+@@ -24,21 +24,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lapce";
+-  version = "0.2.7";
++  version = "0.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "lapce";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-xq/xLoVvETGp+Yxlh3wbg74R+U9eqjFOKJyt/AUybvU=";
++    sha256 = "sha256-cfQQ+PaInUB6B61sZ9iS/zt3L6Vc/vPOJTtEwR0BLco=";
+   };
+ 
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+       "druid-0.7.0" = "sha256-PJH+Y5PScM6KnPeb5lBLKpqe9nbG3bXIJK2y4V1IM9o=";
+-      "druid-derive-0.4.0" = "sha256-PJH+Y5PScM6KnPeb5lBLKpqe9nbG3bXIJK2y4V1IM9o=";
+-      "druid-shell-0.7.0" = "sha256-PJH+Y5PScM6KnPeb5lBLKpqe9nbG3bXIJK2y4V1IM9o=";
+       "font-kit-0.11.0" = "sha256-MsUbFhWd3GdqchzwrRPuzpz3mNYde00HwA9EIRBc2SQ=";
+       "fount-0.1.0" = "sha256-ptPnisGuzip3tQUuwtPU+ETiIzxMvIgAvlIGyGw/4wI=";
+       "human-sort-0.2.2" = "sha256-tebgIJGXOY7pwWRukboKAzXY47l4Cn//0xMKQTaGu8w=";
