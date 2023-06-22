@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: refactor, add service and electron app
-Date: Thu, 22 Jun 2023 09:25:58 +0000
-Message-ID: <238857.c1602309907@nixpkgs.nixlore.dev>
-In-Reply-To: <238857@nixpkgs.nixlore.dev>
-References: <238857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use lib.isX instead of typeOf Y == X
+Date: Thu, 22 Jun 2023 09:31:39 +0000
+Message-ID: <238985.c1602317148@nixpkgs.nixlore.dev>
+In-Reply-To: <238985@nixpkgs.nixlore.dev>
+References: <238985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238857#issuecomment-1602309907
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238985#issuecomment-1602317148
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2360
+doesn't affect performance but this is more readable
