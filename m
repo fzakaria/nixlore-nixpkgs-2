@@ -1,22 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrangler: autopatchelf bundled binaries
-Date: Thu, 22 Jun 2023 08:34:51 +0000
-Message-ID: <238886.rc1238194328@nixpkgs.nixlore.dev>
-In-Reply-To: <238886.rc1238138751@nixpkgs.nixlore.dev>
-References: <238886@nixpkgs.nixlore.dev> <238886.rc1238138751@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 08:35:11 +0000
+Message-ID: <238886.r1492678914@nixpkgs.nixlore.dev>
+In-Reply-To: <238886@nixpkgs.nixlore.dev>
+References: <238886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238886#discussion_r1238194328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238886#pullrequestreview-1492678914
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-> @@ -597,6 +597,11 @@ final: prev: {
->  
->    wrangler = prev.wrangler.override (oldAttrs: {
->      meta = oldAttrs.meta // { broken = before "16.13"; };
-> +    buildInputs = with pkgs.llvmPackages; [ libraries.libcxx libunwind ] ++ lib.optional stdenv.isLinux pkgs.autoPatchelfHook;
+Approved.
 
-Also, `pkgs.llvmPackages.libraries.libcxx` is the same as `pkgs.llvmPackages.libcxx`, but I guess that doesn't matter.
+Reviewed-by: wegank <wegank@users.noreply.github.com>
