@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] netbird-ui: 0.21.3 -> 0.21.5
-Date: Thu, 22 Jun 2023 07:07:35 +0000
-Message-ID: <239126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.21.3 -> 0.21.5
+Date: Thu, 22 Jun 2023 07:07:36 +0000
+Message-ID: <239068.c1602118721@nixpkgs.nixlore.dev>
+In-Reply-To: <239068@nixpkgs.nixlore.dev>
+References: <239068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239068#issuecomment-1602118721
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #239068.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/239126
-base-commit: fa03df09b4e55c59415351e954b807b9ddf82424
+Successfully created backport PR for `release-23.05`:
+- #239126
