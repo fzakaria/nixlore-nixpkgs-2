@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] terraform-providers.gridscale: 1.19.0 -> 1.20.0
-Date: Thu, 22 Jun 2023 03:20:46 +0000
-Message-ID: <239093.patch.ba04bed514a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] terraform-providers.http: 3.3.0 -> 3.4.0
+Date: Thu, 22 Jun 2023 03:20:47 +0000
+Message-ID: <239093.patch.d9a79de709b7@nixpkgs.nixlore.dev>
 In-Reply-To: <239093@nixpkgs.nixlore.dev>
 References: <239093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239093/commits/ba04bed514a21d6cc213352e137f663a2fd456c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239093/commits/d9a79de709b79717b219d90fe6f4b2d036452988
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d0b3d7ad98fd..8bc4df95963b 100644
+index 8bc4df95963b..f0a7869d20c5 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -484,11 +484,11 @@
-     "vendorHash": "sha256-CRqUSPXap8lXRa/yIDnG11F/D+IdylY3JzkV6bXmzwY="
+@@ -539,13 +539,13 @@
+     "vendorHash": "sha256-+D8HxLRUSh7bCN6j+NSkPZTabvqknY7uJ9F5JxefomA="
    },
-   "gridscale": {
--    "hash": "sha256-5e//setNABadYgIBlDyCbAeZBg0hrVPEVKKFCBNNRLg=",
-+    "hash": "sha256-OzOI//WXMHzHSbsqLSAfVpt756SbF3Uv0r/7MsVMjzY=",
-     "homepage": "https://registry.terraform.io/providers/gridscale/gridscale",
-     "owner": "gridscale",
-     "repo": "terraform-provider-gridscale",
--    "rev": "v1.19.0",
-+    "rev": "v1.20.0",
+   "http": {
+-    "hash": "sha256-PNgiyawIMSkuZmC0jXiuqHp3qKNfJ0NgMijEQzTg+ow=",
++    "hash": "sha256-zffR6NS3i+aWF89c5NzKvuqWe6q8OPbRONY5gjsrUWE=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/http",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-http",
+-    "rev": "v3.3.0",
++    "rev": "v3.4.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-73Hpp4OLJyFmbiczVmFzCi++W0te6G9LSb8LhNwSDUg="
++    "vendorHash": "sha256-hxT9mpKifb63wlCUeUzgVo4UB2TnYZy9lXF4fmGYpc4="
    },
+   "huaweicloud": {
+     "hash": "sha256-ullp0qBo2BFokbXMek5Y5s7qN2Ig3L5ekXSlbLhvrWU=",
