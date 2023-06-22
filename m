@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: migrate to `autoAddDriverRunpath`
-Date: Thu, 22 Jun 2023 15:59:05 +0000
-Message-ID: <232420.c1602918078@nixpkgs.nixlore.dev>
-In-Reply-To: <232420@nixpkgs.nixlore.dev>
-References: <232420@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: discuss binary distribution via Hydra or otherwise
+Date: Thu, 22 Jun 2023 15:59:07 +0000
+Message-ID: <232440.c1602918173@nixpkgs.nixlore.dev>
+In-Reply-To: <232440@nixpkgs.nixlore.dev>
+References: <232440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232420#issuecomment-1602918078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232440#issuecomment-1602918173
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
