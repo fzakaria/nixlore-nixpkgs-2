@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcsvc-proto: 1.4.3 -> 1.4.4
-Date: Thu, 22 Jun 2023 10:19:30 +0000
-Message-ID: <238304.merged.1687429170@nixpkgs.nixlore.dev>
-In-Reply-To: <238304@nixpkgs.nixlore.dev>
-References: <238304@nixpkgs.nixlore.dev>
+Subject: Re: feroxbuster does not work, looks for files in /usr/share
+Date: Thu, 22 Jun 2023 10:26:38 +0000
+Message-ID: <238139.c1602396180@nixpkgs.nixlore.dev>
+In-Reply-To: <238139@nixpkgs.nixlore.dev>
+References: <238139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238304
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238139#issuecomment-1602396180
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba285377b30f7ec776af06e48a8c3c7d322b827a.
+Currently SecLists is not available in Nixpkgs, thus it's required to use `-w` to specify the wordlist.
