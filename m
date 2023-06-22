@@ -1,57 +1,23 @@
-From: "CaitlinDavitt" <CaitlinDavitt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd-notification: init at 0.8.7
-Date: Thu, 22 Jun 2023 18:57:37 +0000
-Message-ID: <239104.rc1238919283@nixpkgs.nixlore.dev>
-In-Reply-To: <239104.rc1238882337@nixpkgs.nixlore.dev>
-References: <239104@nixpkgs.nixlore.dev> <239104.rc1238882337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aranet4: 2.1.3 -> 2.2.0
+Date: Thu, 22 Jun 2023 19:05:45 +0000
+Message-ID: <239207.c1603177792@nixpkgs.nixlore.dev>
+In-Reply-To: <239207@nixpkgs.nixlore.dev>
+References: <239207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239104#discussion_r1238919283
-X-GitHub-Login: CaitlinDavitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239207#issuecomment-1603177792
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/mpd-notification/default.nix b/pkgs/tools/audio/mpd-notification/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +   installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    mv mpd-notification $out/bin
-> +
-> +    mkdir -p $out/lib/systemd/user
-> +    cp systemd/mpd-notification.service $out/lib/systemd/user
+Result of `nixpkgs-review pr 239207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm the original daemon seems a bit funky on nix. Might just have to remove it for now.
-```
-# (C) 2011-2023 by Christian Hesse <mail@eworm.de>
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
+  5 packages built:
 
-[Unit]
-Description=MPD Notification
-Requires=dbus.socket
-PartOf=graphical-session.target
-# Do not require any service here! We do rely on mpd OR network (for
-# a remote mpd instance). So let the user care.
-# We want to order after, though. This makes sure the resource is
-# available on start and mpd-notification can cleanly disconnect on
-# system shutdown.
-After=mpd.service network.target network-online.target
-# Order after notification daemons to make sure it is stopped before.
-After=dunst.service xfce4-notifyd.service
-ConditionUser=!@system
-
-[Service]
-Type=notify
-Restart=on-failure
-ExecStart=/usr/bin/mpd-notification
-
-[Install]
-WantedBy=default.target
-```
+- home-assistant-component-tests.aranet
+- python310Packages.aranet4
+- python310Packages.aranet4.dist
+- python311Packages.aranet4
+- python311Packages.aranet4.dist
