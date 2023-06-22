@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.44 -> 2.0.45
-Date: Thu, 22 Jun 2023 10:52:21 +0000
-Message-ID: <239133.merged.1687431141@nixpkgs.nixlore.dev>
-In-Reply-To: <239133@nixpkgs.nixlore.dev>
-References: <239133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] discord-canary: 0.0.154 -> 0.0.158
+Date: Thu, 22 Jun 2023 10:55:45 +0000
+Message-ID: <239171.merged.1687431345@nixpkgs.nixlore.dev>
+In-Reply-To: <239171@nixpkgs.nixlore.dev>
+References: <239171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239133
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239171
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a2ba3cb695fee2908e0b1e8fc24542b5aa5d08c.
+Merged into release-23.05 as bee355870979556abd629ab7a23b80a7ff7762b4.
