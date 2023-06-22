@@ -1,17 +1,15 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Decent Sampler
-Date: Thu, 22 Jun 2023 04:30:29 +0000
-Message-ID: <238499.c1601995355@nixpkgs.nixlore.dev>
-In-Reply-To: <238499@nixpkgs.nixlore.dev>
-References: <238499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmalltalk-vm: flatten at the top-level, use meta.platforms
+Date: Thu, 22 Jun 2023 05:22:31 +0000
+Message-ID: <238117.c1602028412@nixpkgs.nixlore.dev>
+In-Reply-To: <238117@nixpkgs.nixlore.dev>
+References: <238117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238499#issuecomment-1601995355
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238117#issuecomment-1602028412
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the Arch AUR version
-
-https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=decent-sampler-bin
+@ofborg build squeak-cog-spur squeak-stack-spur newspeak-cog-spur
