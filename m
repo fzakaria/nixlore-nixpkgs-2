@@ -1,10 +1,12 @@
-From: "snpschaaf" <snpschaaf@users.noreply.github.com>
+From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backintime,backintime-qt: add missing dependency
-Date: Thu, 22 Jun 2023 08:46:01 +0000
-Message-ID: <239139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backintime,backintime-qt: add missing dependency
+Date: Thu, 22 Jun 2023 08:46:02 +0000
+Message-ID: <239139.patch.08460e75ec8f@nixpkgs.nixlore.dev>
+In-Reply-To: <239139@nixpkgs.nixlore.dev>
+References: <239139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239139/commits/08460e75ec8f417153a89e963aefd8d90ead4c2d
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,35 @@ Content-Transfer-Encoding: 8bit
 Fixes the startup error of backintime{,-qt}:
 `ModuleNotFoundError: No module named 'packaging'`.
 
-Reproduce it locally via `nix run nixpkgs#backintime`.
-
-###### Description of changes
-
-Added the 'packaging' to the list of python packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239139
-base-commit: 920b833494926d9252833e951f460e6b595d48aa
+ pkgs/applications/networking/sync/backintime/common.nix | 2 +-
+ pkgs/applications/networking/sync/backintime/qt.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/backintime/common.nix b/pkgs/applications/networking/sync/backintime/common.nix
+index 71eece9e3bac..059716277032 100644
+--- a/pkgs/applications/networking/sync/backintime/common.nix
++++ b/pkgs/applications/networking/sync/backintime/common.nix
+@@ -2,7 +2,7 @@
+ python3, rsync, cron, openssh, sshfs-fuse, encfs }:
+ 
+ let
+-  python' = python3.withPackages (ps: with ps; [ dbus-python keyring ]);
++  python' = python3.withPackages (ps: with ps; [ dbus-python keyring packaging ]);
+ 
+   apps = lib.makeBinPath [ openssh python' cron rsync sshfs-fuse encfs ];
+ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/sync/backintime/qt.nix b/pkgs/applications/networking/sync/backintime/qt.nix
+index a48d6d8804fe..419fabc9348f 100644
+--- a/pkgs/applications/networking/sync/backintime/qt.nix
++++ b/pkgs/applications/networking/sync/backintime/qt.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation, backintime-common, python3 }:
+ 
+ let
+-  python' = python3.withPackages (ps: with ps; [ pyqt5 backintime-common ]);
++  python' = python3.withPackages (ps: with ps; [ pyqt5 backintime-common packaging ]);
+ in
+ mkDerivation {
+   inherit (backintime-common)
