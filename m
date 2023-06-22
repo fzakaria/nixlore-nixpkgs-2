@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memray: 1.8.0 -> 1.8.1
-Date: Thu, 22 Jun 2023 09:49:16 +0000
-Message-ID: <239158.patch.59f47410c809@nixpkgs.nixlore.dev>
-In-Reply-To: <239158@nixpkgs.nixlore.dev>
-References: <239158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdl2: 2.26.5 -> 2.28.0
+Date: Thu, 22 Jun 2023 09:49:34 +0000
+Message-ID: <239159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239158/commits/59f47410c809cc272a6151216a30ccf4f65dd057
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239159
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bloomberg/memray/compare/refs/tags/v1.8.0...v1.8.1
+###### Description of changes
 
-Changelog: https://github.com/bloomberg/memray/releases/tag/v1.8.1
+Last 2.x release! Bug fixes all over, support for new controllers, the usual stuff.
+
+https://github.com/libsdl-org/SDL/releases/tag/release-2.28.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/memray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/memray/default.nix b/pkgs/development/tools/memray/default.nix
-index 0ce424ac06fe..2b9611cce575 100644
---- a/pkgs/development/tools/memray/default.nix
-+++ b/pkgs/development/tools/memray/default.nix
-@@ -8,14 +8,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "memray";
--  version = "1.8.0";
-+  version = "1.8.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bloomberg";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jn14bWluN8kApIVpXX5TeoFA1FDTlkOaz6QfFSz0ojU=";
-+    hash = "sha256-ztoIUYuXfD8Mgj5vIsZnpuF8a5F9Za6xXHKW0Hscz20=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/239159
+base-commit: cf4411dc1da2ff2b324983d32dcd2593586e7123
