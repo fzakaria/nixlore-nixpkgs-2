@@ -1,15 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrangler is broken
-Date: Thu, 22 Jun 2023 09:36:36 +0000
-Message-ID: <235329.closed.1687426596@nixpkgs.nixlore.dev>
-In-Reply-To: <235329@nixpkgs.nixlore.dev>
-References: <235329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: fix credentialsFile injection
+Date: Thu, 22 Jun 2023 12:54:58 +0000
+Message-ID: <235388.c1602586866@nixpkgs.nixlore.dev>
+In-Reply-To: <235388@nixpkgs.nixlore.dev>
+References: <235388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235329
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235388#issuecomment-1602586866
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sure with this PR, it will become possible to force the use of `LoadCredentialEncrypted=`:
+```nix
+{
+systemd.services.transmission = {
+  serviceConfig = {
+    LoadCredential = mkForce "";
+    LoadCredentialEncrypted = [ "settings.json:${path/to/settings.json.enc}" ];
+  };
+};
+services.transmission.credentialsFile = "non-null";
+}
+```
+
+But that's harder to come up with than just:
+```nix
+{
+services.transmission.credentialsFile = "settings.json:${path/to/settings.json.enc}";
+}
+```
+
+Again, I'm good with this PR as it is, and I'm not asking you more, I'm just thinking out loud ;)
