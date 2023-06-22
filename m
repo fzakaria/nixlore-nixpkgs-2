@@ -1,40 +1,107 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: finish removal of deprecated string/null Flags
-Date: Thu, 22 Jun 2023 17:26:36 +0000
-Message-ID: <239233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: finish removal of deprecated string/null Flags
+Date: Thu, 22 Jun 2023 17:26:37 +0000
+Message-ID: <239233.patch.d88b362808ae@nixpkgs.nixlore.dev>
+In-Reply-To: <239233@nixpkgs.nixlore.dev>
+References: <239233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239233/commits/d88b362808ae6b84e28618feebb36eae03230980
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 forgot to do it before 23.05 but it's ok
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239233
-base-commit: 230a3705fc136d8d65ad524dc0e196193c52b0c6
+ pkgs/stdenv/generic/make-derivation.nix | 62 +++++++------------------
+ 1 file changed, 18 insertions(+), 44 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index e96fa68ba0c2..232ba2f8a8ac 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -359,57 +359,31 @@ else let
+ 
+       # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+       configureFlags = let inherit (lib) optional elem; in
+-        (/**/ if lib.isString configureFlags then lib.warn "String 'configureFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" [configureFlags]
+-         else if configureFlags == null      then lib.warn "Null 'configureFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}" []
+-         else                                     configureFlags)
++        configureFlags
+         ++ optional (elem "build"  configurePlatforms) "--build=${stdenv.buildPlatform.config}"
+         ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+         ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+ 
+       cmakeFlags =
+-        let
+-          explicitFlags =
+-            if lib.isString cmakeFlags then lib.warn
+-                "String 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+-                [cmakeFlags]
+-            else if cmakeFlags == null then
+-              lib.warn
+-                "Null 'cmakeFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+-                []
+-            else
+-              cmakeFlags;
+-
+-          crossFlags = [
+-            "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"
+-          ] ++ lib.optionals (stdenv.hostPlatform.uname.processor != null) [
+-            "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
+-          ] ++ lib.optionals (stdenv.hostPlatform.uname.release != null) [
+-            "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.uname.release}"
+-          ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-            "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+-          ] ++ lib.optionals (stdenv.buildPlatform.uname.system != null) [
+-            "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+-          ] ++ lib.optionals (stdenv.buildPlatform.uname.processor != null) [
+-            "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+-          ] ++ lib.optionals (stdenv.buildPlatform.uname.release != null) [
+-            "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
+-          ];
+-        in
+-          explicitFlags ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) crossFlags;
++        cmakeFlags
++        ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) ([
++          "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"
++        ] ++ lib.optionals (stdenv.hostPlatform.uname.processor != null) [
++          "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
++        ] ++ lib.optionals (stdenv.hostPlatform.uname.release != null) [
++          "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.uname.release}"
++        ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++          "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
++        ] ++ lib.optionals (stdenv.buildPlatform.uname.system != null) [
++          "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
++        ] ++ lib.optionals (stdenv.buildPlatform.uname.processor != null) [
++          "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
++        ] ++ lib.optionals (stdenv.buildPlatform.uname.release != null) [
++          "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
++        ]);
+ 
+       mesonFlags =
+         let
+-          explicitFlags =
+-            if lib.isString mesonFlags then lib.warn
+-                "String 'mesonFlags' is deprecated and will be removed in release 23.05. Please use a list of strings. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+-                [mesonFlags]
+-            else if mesonFlags == null then
+-              lib.warn
+-                "Null 'mesonFlags' is deprecated and will be removed in release 23.05. Please use a empty list instead '[]'. Derivation name: ${derivationArg.name}, file: ${pos.file or "unknown file"}"
+-                []
+-            else
+-              mesonFlags;
+-
+           # See https://mesonbuild.com/Reference-tables.html#cpu-families
+           cpuFamily = platform: with platform;
+             /**/ if isAarch32 then "arm"
+@@ -430,7 +404,7 @@ else let
+             llvm-config = 'llvm-config-native'
+           '';
+           crossFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
+-        in crossFlags ++ explicitFlags;
++        in crossFlags ++ mesonFlags;
+ 
+       inherit patches;
+ 
