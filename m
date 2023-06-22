@@ -1,26 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: gobject-introspection from buildInputs to nativeBuildInputs
-Date: Thu, 22 Jun 2023 15:08:33 +0000
-Message-ID: <239191.rc1238672974@nixpkgs.nixlore.dev>
-In-Reply-To: <239191.rc1238464808@nixpkgs.nixlore.dev>
-References: <239191@nixpkgs.nixlore.dev> <239191.rc1238464808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl2: 2.26.5 -> 2.28.0
+Date: Thu, 22 Jun 2023 15:09:05 +0000
+Message-ID: <239159.merged.1687446545@nixpkgs.nixlore.dev>
+In-Reply-To: <239159@nixpkgs.nixlore.dev>
+References: <239159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239191#discussion_r1238672974
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239159
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-> @@ -33,10 +33,10 @@ stdenv.mkDerivation rec {
->      pkg-config
->      which # for locale detection
->      libxml2 # for xml-stripblanks
-> +    gobject-introspection
->    ];
->  
->    buildInputs = [
-> -    gobject-introspection
-
-Yeah, that is correct. g-i probably needs to be in both here.
+Merged into staging as e959086c33fa75c63a54c8df6d70277dc9d6e7c3.
