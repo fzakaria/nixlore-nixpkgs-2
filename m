@@ -1,38 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib/tests: compatibility with more Nix versions
-Date: Thu, 22 Jun 2023 12:23:40 +0000
-Message-ID: <239188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.filesystem.pathType: Fix tests for Nix >= 2.14
+Date: Thu, 22 Jun 2023 12:23:41 +0000
+Message-ID: <239188.patch.26d6f26277d4@nixpkgs.nixlore.dev>
+In-Reply-To: <239188@nixpkgs.nixlore.dev>
+References: <239188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239188/commits/26d6f26277d4e21e46feddd9aa6ff0daa24e93dc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimal pick from PR #234070
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 04db3589a8150c0a97869b10e269d6d5c516f3e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239188
-base-commit: d8ec9719b93ee60a3af98fca514d50b08042f8a7
+ lib/tests/filesystem.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
+index 4a5ffeb12431..1e33174429b8 100755
+--- a/lib/tests/filesystem.sh
++++ b/lib/tests/filesystem.sh
+@@ -41,7 +41,7 @@ checkPathType() {
+     local actualPathType=$(nix-instantiate --eval --strict --json 2>&1 \
+         -E '{ path }: let lib = import <nixpkgs/lib>; in lib.filesystem.pathType path' \
+         --argstr path "$path")
+-    if [[ "$actualPathType" != "$expectedPathType" ]]; then
++    if [[ ! "$actualPathType" =~ $expectedPathType ]]; then
+         die "lib.filesystem.pathType \"$path\" == $actualPathType, but $expectedPathType was expected"
+     fi
+ }
+@@ -51,7 +51,8 @@ checkPathType "$PWD/directory" '"directory"'
+ checkPathType "$PWD/regular" '"regular"'
+ checkPathType "$PWD/symlink" '"symlink"'
+ checkPathType "$PWD/fifo" '"unknown"'
+-checkPathType "$PWD/non-existent" "error: evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'"
++# Different errors depending on whether the builtins.readFilePath primop is available or not
++checkPathType "$PWD/non-existent" "error: (evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'|getting status of '$PWD/non-existent': No such file or directory)"
+ 
+ checkPathIsDirectory() {
+     local path=$1
