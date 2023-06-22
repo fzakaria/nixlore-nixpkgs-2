@@ -1,58 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s6-rc-man-pages: init at 0.5.4.1.2
-Date: Thu, 22 Jun 2023 12:03:18 +0000
-Message-ID: <239183.patch.eefbed31a9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <239183@nixpkgs.nixlore.dev>
-References: <239183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 5.14 -> 5.15
+Date: Thu, 22 Jun 2023 12:05:11 +0000
+Message-ID: <239184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239183/commits/eefbed31a9a29fed9f448a377793506b888c8ef6
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239184
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/skaware-packages/default.nix            | 1 +
- .../skaware-packages/s6-rc-man-pages/default.nix         | 9 +++++++++
- pkgs/top-level/all-packages.nix                          | 1 +
- 3 files changed, 11 insertions(+)
- create mode 100644 pkgs/development/skaware-packages/s6-rc-man-pages/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/skaware-packages/default.nix b/pkgs/development/skaware-packages/default.nix
-index 02dc064ecb72..afded05e0c08 100644
---- a/pkgs/development/skaware-packages/default.nix
-+++ b/pkgs/development/skaware-packages/default.nix
-@@ -30,4 +30,5 @@ lib.makeScope pkgs.newScope (self:
-   s6-man-pages = callPackage ./s6-man-pages { };
-   s6-networking-man-pages = callPackage ./s6-networking-man-pages { };
-   s6-portable-utils-man-pages = callPackage ./s6-portable-utils-man-pages { };
-+  s6-rc-man-pages = callPackage ./s6-rc-man-pages { };
- })
-diff --git a/pkgs/development/skaware-packages/s6-rc-man-pages/default.nix b/pkgs/development/skaware-packages/s6-rc-man-pages/default.nix
-new file mode 100644
-index 000000000000..2c1df664431a
---- /dev/null
-+++ b/pkgs/development/skaware-packages/s6-rc-man-pages/default.nix
-@@ -0,0 +1,9 @@
-+{ lib, buildManPages }:
-+
-+buildManPages {
-+  pname = "s6-rc-man-pages";
-+  version = "0.5.4.1.2";
-+  sha256 = "Ywke3FG/xhhUd934auDB+iFRDCvy8IJs6IkirP6O/As=";
-+  description = "mdoc(7) versions of the documentation for the s6-rc service manager";
-+  maintainers = [ lib.maintainers.qyliss ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cd863a1871b..77cc6c100eea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24264,6 +24264,7 @@ with pkgs;
-     s6-portable-utils
-     s6-portable-utils-man-pages
-     s6-rc
-+    s6-rc-man-pages
-     sdnotify-wrapper
-     skalibs
-     skalibs_2_10
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239184
+base-commit: 64b25014367bae25dc745324cf2d3682154a8556
