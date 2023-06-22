@@ -1,40 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/supergfxd: add pciutils to path
-Date: Thu, 22 Jun 2023 05:28:05 +0000
-Message-ID: <239109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/supergfxd: add pciutils to path
+Date: Thu, 22 Jun 2023 05:28:06 +0000
+Message-ID: <239109.patch.66cb54c7fc67@nixpkgs.nixlore.dev>
+In-Reply-To: <239109@nixpkgs.nixlore.dev>
+References: <239109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239109/commits/66cb54c7fc67a0f79aa2e59f504c6cd015d7cbdc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Used for some weird code paths. Fixes #239059.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239109
-base-commit: 5da1a523cbe09f2f7e0f85605f6a54f372469bd0
+ nixos/modules/services/hardware/supergfxd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/supergfxd.nix b/nixos/modules/services/hardware/supergfxd.nix
+index 5ea05ac27716..bd82775e8246 100644
+--- a/nixos/modules/services/hardware/supergfxd.nix
++++ b/nixos/modules/services/hardware/supergfxd.nix
+@@ -32,7 +32,7 @@ in
+ 
+     systemd.packages = [ pkgs.supergfxctl ];
+     systemd.services.supergfxd.wantedBy = [ "multi-user.target" ];
+-    systemd.services.supergfxd.path = [ pkgs.kmod ];
++    systemd.services.supergfxd.path = [ pkgs.kmod pkgs.pciutils ];
+ 
+     services.dbus.packages = [ pkgs.supergfxctl ];
+     services.udev.packages = [ pkgs.supergfxctl ];
