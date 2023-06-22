@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `lib.path.removePrefix`: init
-Date: Thu, 22 Jun 2023 07:24:03 +0000
-Message-ID: <238013.rc1238111963@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 09:45:02 +0000
+Message-ID: <238013.rc1238279466@nixpkgs.nixlore.dev>
 In-Reply-To: <238013.rc1232894060@nixpkgs.nixlore.dev>
 References: <238013@nixpkgs.nixlore.dev> <238013.rc1232894060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238013#discussion_r1238111963
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238013#discussion_r1238279466
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +  - `subpath` (string): The result as a normalised subpath string, see `lib.path.subpath.normalise`
 > +    This is the same as `lib.path.subpath.join components`.
 
->     lib.path.parts :: Path -> {
->                     root :: FilesystemRoot;
->                     components :: [ Component ];
->                     subpath :: Subpath;
->                   }
+> The problem is that it's not clear what `removePrefix` should return.
 
-This is what's currently called `deconstructPath` somewhere internally, right?
+I think I'd expect a subpath because these functions have string counterparts.
 
-There could be two sets of APIs, one for component-wise paths and one for strings. We also originally discussed a structured representation that is string-coercible, but you deemed that too expensive performance-wise.
+I agree with @fricklerhandwerk that it's ok to have more functions.
 
-I'm personally inclined to keep the interface *and* implementation simple even at the potential cost of performance at scale. We have nice primitives that would make additions almost trivial, and I think we should use them. If that indeed becomes a real performance problem, one can still go measure and figure out alternatives. For now I'd prefer handling strings as we started out with. It's also more predictable for the user, as at each step you'd get out what you expect a path to look like. Otherwise we're opening up the can of design worms all over again.
+> potential cost of performance
+
+I was going to say that `__toString` is cheaper than `outPath`, but I guess we're dealing with a list :clown_face: 
+Just an `Attr` of 24 bytes added to an existing contiguous array and no extra thunk if `__toString` doesn't have the value in its scope, but rather uses the argument. iirc.
