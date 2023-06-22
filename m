@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentelemetry-collector: add NixOS module
-Date: Wed, 21 Jun 2023 19:09:18 +0000
-Message-ID: <221169.c1601467513@nixpkgs.nixlore.dev>
-In-Reply-To: <221169@nixpkgs.nixlore.dev>
-References: <221169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xkeyboard_config: 2.33 -> 2.39
+Date: Thu, 22 Jun 2023 14:57:28 +0000
+Message-ID: <221345.c1602791545@nixpkgs.nixlore.dev>
+In-Reply-To: <221345@nixpkgs.nixlore.dev>
+References: <221345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221169#issuecomment-1601467513
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221345#issuecomment-1602791545
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #239037
+2.39 is out now.
+
+The diff looks good to me and the tests in `nixosTests.keymap` build with it.
