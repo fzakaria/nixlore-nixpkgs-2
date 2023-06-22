@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tio: 2.5 -> 2.6
-Date: Thu, 22 Jun 2023 03:06:57 +0000
-Message-ID: <239092.patch.38d8504d3f25@nixpkgs.nixlore.dev>
-In-Reply-To: <239092@nixpkgs.nixlore.dev>
-References: <239092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] terraform-providers: update 2023-06-22
+Date: Thu, 22 Jun 2023 03:20:45 +0000
+Message-ID: <239093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239092/commits/38d8504d3f25128c1de98f8944ecdac180f09754
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239093
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
-index b72c17d2faef..cd03e4f52f53 100644
---- a/pkgs/tools/misc/tio/default.nix
-+++ b/pkgs/tools/misc/tio/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tio";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "tio";
-     repo = "tio";
-     rev = "v${version}";
--    hash = "sha256-7mVLfzguQ7eNIFTJMLJyoM+/pveGO88j2JUEOqvnqvk=";
-+    hash = "sha256-cYCkf9seaWcjrW0aDz+5FexfnTtiO3KQ1aX4OgG62Ug=";
-   };
- 
-   strictDeps = true;
+https://github.com/NixOS/nixpkgs/actions/runs/5341153269
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239093
+base-commit: e6825f0b5bbe3207138bf8a449b3b8db1077ce6c
