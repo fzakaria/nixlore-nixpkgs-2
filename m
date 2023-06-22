@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
-Date: Thu, 22 Jun 2023 15:53:26 +0000
-Message-ID: <225877.c1602898867@nixpkgs.nixlore.dev>
-In-Reply-To: <225877@nixpkgs.nixlore.dev>
-References: <225877@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: GPU-enabled tests
+Date: Thu, 22 Jun 2023 15:59:21 +0000
+Message-ID: <225912.c1602918842@nixpkgs.nixlore.dev>
+In-Reply-To: <225912@nixpkgs.nixlore.dev>
+References: <225912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877#issuecomment-1602898867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225912#issuecomment-1602918842
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2362
+https://discourse.nixos.org/t/cuda-team-roadmap-and-call-for-sponsors/29495/1
