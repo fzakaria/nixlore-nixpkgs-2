@@ -1,25 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.158 -> 0.0.160
-Date: Thu, 22 Jun 2023 09:13:42 +0000
-Message-ID: <238691.c1602293231@nixpkgs.nixlore.dev>
-In-Reply-To: <238691@nixpkgs.nixlore.dev>
-References: <238691@nixpkgs.nixlore.dev>
+Subject: Re: Python: Cannot import `tkinter`
+Date: Thu, 22 Jun 2023 09:15:01 +0000
+Message-ID: <238990.c1602295138@nixpkgs.nixlore.dev>
+In-Reply-To: <238990@nixpkgs.nixlore.dev>
+References: <238990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238691#issuecomment-1602293231
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990#issuecomment-1602295138
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-238691-to-release-23.05 origin/release-23.05
-cd .worktree/backport-238691-to-release-23.05
-git checkout -b backport-238691-to-release-23.05
-ancref=$(git merge-base 1e08d91dfa9facdade906a99f52b4bcf9ac84c92 b29b09406eff0c941a907749b17c6267ef25aadf)
-git cherry-pick -x $ancref..b29b09406eff0c941a907749b17c6267ef25aadf
-```
+It also seems to happen on python3.11.4 on `x86_64/aargh64-darwin`.
+For example, pysimplegui in https://hydra.nixos.org/build/224592959 and async-tkinter-loop in https://github.com/NixOS/nixpkgs/pull/235802/checks?check_run_id=14432073030
