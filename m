@@ -1,26 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxdg_basedir: 1.2.0 -> 1.2.3
-Date: Thu, 22 Jun 2023 15:27:37 +0000
-Message-ID: <239137.c1602842852@nixpkgs.nixlore.dev>
-In-Reply-To: <239137@nixpkgs.nixlore.dev>
-References: <239137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flaca: init at 2.2.1
+Date: Thu, 22 Jun 2023 15:28:03 +0000
+Message-ID: <239210.rc1238698581@nixpkgs.nixlore.dev>
+In-Reply-To: <239210.patch.3d9ecdd65d9f@nixpkgs.nixlore.dev>
+References: <239210@nixpkgs.nixlore.dev> <239210.patch.3d9ecdd65d9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239137#issuecomment-1602842852
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239210#discussion_r1238698581
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/flaca/default.nix b/pkgs/applications/graphics/flaca/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    owner = "Blobfolio";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-RXMqPpQM2h6EtIIH8Ix31euC7zK3v2QohZqouNlK7rM=";
+> +  };
+> +
+> +  cargoPatches = [ ./cargo-lock.patch ];
+> +  cargoHash = "sha256-z8nqpaSz5dZuoDJUgX1n+6gwFYsS42xwgCn7RnzBXbw=";
 
-  8 packages built:
+Please use the following instead :)
 
-- awesome
-- awesome.doc
-- libxdg_basedir
-- picom
-- picom-jonaburg
-- picom-next
-- radiotray-ng
-- xmoto
+```suggestion
+  # upstream does not provide a Cargo.lock
+  cargoLock.lockFile = ./Cargo.lock;
+  postPatch = ''
+    ln -s ${./Cargo.lock} Cargo.lock
+  '';
+```
+
+And replace `./cargo-lock.patch` with the actual `Cargo.lock` (plain, not as `diff`)
