@@ -1,54 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: Backport fix for wayland startup notification crash
-Date: Thu, 22 Jun 2023 10:41:08 +0000
-Message-ID: <239169.patch.3d4cc09febc9@nixpkgs.nixlore.dev>
-In-Reply-To: <239169@nixpkgs.nixlore.dev>
-References: <239169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photoprism: 230603-378d4746a -> 230615-90a18f6e7
+Date: Thu, 22 Jun 2023 10:49:14 +0000
+Message-ID: <239170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239169/commits/3d4cc09febc9f585f636970a3b089d2ae683828b
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239170
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixos-unstable this is done via 3.24.38 bump.
----
- pkgs/development/libraries/gtk/3.x.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 33e4c4464102..663ae21b9d28 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , substituteAll
- , fetchurl
-+, fetchpatch
- , pkg-config
- , gettext
- , docbook-xsl-nons
-@@ -63,7 +64,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
--  version = "3.24.37";
-+  version = "3.24.37"; # for 23.05 we stay on this ver for now as discussed in #237452
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
-@@ -83,6 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./patches/3.0-immodules.cache.patch
-     ./patches/3.0-Xft-setting-fallback-compute-DPI-properly.patch
-+    (fetchpatch {
-+      # wayland: Don't crash without xdg_activation_v1
-+      # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/5743
-+      # https://github.com/NixOS/nixpkgs/issues/237452
-+      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/d8190aae3ff2f0a63a8fb72922fb117b5ab34b6a.patch";
-+      sha256 = "sha256-FzWQnStjus51U80dQccMMYxyw4H/5S3/B7EizIwU0Ak=";
-+    })
-   ] ++ lib.optionals stdenv.isDarwin [
-     # X11 module requires <gio/gdesktopappinfo.h> which is not installed on Darwin
-     # let’s drop that dependency in similar way to how other parts of the library do it
+Dependency updates, new available automatic tags and various smaller updates.
+
+Changelog: https://github.com/photoprism/photoprism/releases/tag/230615-90a18f6e7
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239170
+base-commit: 13c9bc70606f9544ed21501cf1d5384c1731b77c
