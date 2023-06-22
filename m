@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erg: 0.6.13 -> 0.6.14
-Date: Thu, 22 Jun 2023 01:42:32 +0000
-Message-ID: <239073.merged.1687398152@nixpkgs.nixlore.dev>
-In-Reply-To: <239073@nixpkgs.nixlore.dev>
-References: <239073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/nvidia: fix typo in PRIME/nvidiaBusID assertion
+Date: Thu, 22 Jun 2023 01:42:43 +0000
+Message-ID: <239081.merged.1687398163@nixpkgs.nixlore.dev>
+In-Reply-To: <239081@nixpkgs.nixlore.dev>
+References: <239081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239073
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239081
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f444df8769fb4bf4c44d4086bcb49c41677457.
+Merged into release-23.05 as fa03df09b4e55c59415351e954b807b9ddf82424.
