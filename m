@@ -1,17 +1,17 @@
-From: "mobsenpai" <mobsenpai@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox gets wrong timezone on NixOS
-Date: Thu, 22 Jun 2023 13:18:44 +0000
-Message-ID: <238025.c1602626118@nixpkgs.nixlore.dev>
-In-Reply-To: <238025@nixpkgs.nixlore.dev>
-References: <238025@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: build only for user-requested CUDA architectures
+Date: Thu, 22 Jun 2023 15:59:12 +0000
+Message-ID: <237761.c1602918415@nixpkgs.nixlore.dev>
+In-Reply-To: <237761@nixpkgs.nixlore.dev>
+References: <237761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1602626118
-X-GitHub-Login: mobsenpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237761#issuecomment-1602918415
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Set the `TZ = "${config.time.timeZone}";` environment variable
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I can just manually set this but knowing that It worked in the previous update my mind just don't allow me to add another line to my config, so for now until they add it in the browser or soemthing I will just launch firefox using `TZ=mytimezone firefox`
+https://discourse.nixos.org/t/cuda-team-roadmap-and-call-for-sponsors/29495/1
