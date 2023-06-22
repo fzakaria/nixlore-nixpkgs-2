@@ -1,22 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.16.1 -> 1.16.3, python3Packages.tika-client: 0.1.0 -> 0.1.1
-Date: Thu, 22 Jun 2023 18:47:48 +0000
-Message-ID: <239239.r1493812056@nixpkgs.nixlore.dev>
-In-Reply-To: <239239@nixpkgs.nixlore.dev>
-References: <239239@nixpkgs.nixlore.dev>
+Subject: Re: ucx: enableCuda in an overlay causes infinite recursion
+Date: Thu, 22 Jun 2023 18:48:20 +0000
+Message-ID: <239182.c1603150124@nixpkgs.nixlore.dev>
+In-Reply-To: <239182@nixpkgs.nixlore.dev>
+References: <239182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239239#pullrequestreview-1493812056
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239182#issuecomment-1603150124
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about also running the new frontend tests added in 1.16.2?
+@SomeoneSerge I think I figured out the PyTorch failure. Not sure about the others/unable to reproduce.
 
-The following in fronted works for me:
-```nix
-    doCheck = true;
-    checkPhase = ''
-      npm run test
-    '';
+I suspect that your CI managed to grab a commit in-between when CUDA 11.8 was made the default (which broke dynamically linked Magma due to the binary size increase) and when I made Magma default to static builds for CUDA.
