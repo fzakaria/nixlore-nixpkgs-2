@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: drop as upstream has gone
-Date: Thu, 22 Jun 2023 10:04:53 +0000
-Message-ID: <238908.c1602365886@nixpkgs.nixlore.dev>
-In-Reply-To: <238908@nixpkgs.nixlore.dev>
-References: <238908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: respect doInstallCheck even in wrapper
+Date: Thu, 22 Jun 2023 10:14:55 +0000
+Message-ID: <239024.merged.1687428895@nixpkgs.nixlore.dev>
+In-Reply-To: <239024@nixpkgs.nixlore.dev>
+References: <239024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238908#issuecomment-1602365886
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239024
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asking the user to package the replacement is not that, helpful. Instead we may package that first before dropping this one.
+Merged into master as 744578d3c1f5bbc0256134bde7001ad508cb4a5d.
