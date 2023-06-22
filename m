@@ -1,33 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] lib/filesystem: remove unused let bindings
-Date: Thu, 22 Jun 2023 23:01:15 +0000
-Message-ID: <239259.patch.12d432648924@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] lib/licenses: remove unused rec
+Date: Thu, 22 Jun 2023 23:01:16 +0000
+Message-ID: <239259.patch.dfc5af080229@nixpkgs.nixlore.dev>
 In-Reply-To: <239259@nixpkgs.nixlore.dev>
 References: <239259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239259/commits/12d432648924891a2fa4f73ed8c7a78ec710ef6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239259/commits/dfc5af0802291a92a0fcf96fd5f50dc9b311e469
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/filesystem.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ lib/licenses.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 4860d4d02a77..f5bb8e9b5950 100644
---- a/lib/filesystem.nix
-+++ b/lib/filesystem.nix
-@@ -9,10 +9,6 @@ let
-     pathExists
-     ;
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index b128f6b6069a..c7e5b14a37c0 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1,7 +1,7 @@
+ { lib }:
  
--  inherit (lib.strings)
--    hasPrefix
--    ;
--
-   inherit (lib.filesystem)
-     pathType
-     ;
+ lib.mapAttrs (lname: lset: let
+-  defaultLicense = rec {
++  defaultLicense = {
+     shortName = lname;
+     free = true; # Most of our licenses are Free, explicitly declare unfree additions as such!
+     deprecated = false;
