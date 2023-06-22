@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Thu, 22 Jun 2023 08:04:16 +0000
-Message-ID: <222536.rc1238157899@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.rc1238064058@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.rc1238064058@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 09:24:13 +0000
+Message-ID: <222536.rc1238255407@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1238071576@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1238071576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238157899
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1238255407
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
 > @@ -1,222 +1,1283 @@
 > [...]
-> +# All hope abandon ye who enter here. hostapd's configuration
-> +# format is ... special, and you won't be able to infer any
-> +# of their assumptions from just reading the "documentation"
-> +# (i.e. the example config). Assume footguns at all points -
-> +# to make informed decisions you will probably need to look
-> +# at hostapd's code. You have been warned, proceed with care.
-> +let
-> +  inherit
+> +
+> +            channel = mkOption {
+> +              default = 7;
+> +              example = 11;
+> +              type = types.int;
+> +              description = mdDoc ''
+> +                The channel to operate on. Use 0 to enable ACS (Automatic Channel Selection).
+> +                Beware that not every device supports ACS in which case {command}`hostapd`
 
-Yeah, I'd say to just use `lib.` everywhere, it's just three letters anyway.
+Very uncommon.
