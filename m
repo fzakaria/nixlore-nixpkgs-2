@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: proper FindCUDAToolkit.cmake support
-Date: Thu, 22 Jun 2023 15:59:06 +0000
-Message-ID: <224291.c1602918121@nixpkgs.nixlore.dev>
-In-Reply-To: <224291@nixpkgs.nixlore.dev>
-References: <224291@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: split outputs
+Date: Thu, 22 Jun 2023 15:59:11 +0000
+Message-ID: <224533.c1602918353@nixpkgs.nixlore.dev>
+In-Reply-To: <224533@nixpkgs.nixlore.dev>
+References: <224533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224291#issuecomment-1602918121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224533#issuecomment-1602918353
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
