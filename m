@@ -1,15 +1,15 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2ffi: unstable-2021-06-15 -> unstable-2023-06-08
-Date: Thu, 22 Jun 2023 10:16:00 +0000
-Message-ID: <238560.c1602381970@nixpkgs.nixlore.dev>
-In-Reply-To: <238560@nixpkgs.nixlore.dev>
-References: <238560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: use lib.isX instead of typeOf Y == X
+Date: Thu, 22 Jun 2023 10:32:42 +0000
+Message-ID: <238985.merged.1687429962@nixpkgs.nixlore.dev>
+In-Reply-To: <238985@nixpkgs.nixlore.dev>
+References: <238985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238560#issuecomment-1602381970
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238985
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a quick look I don't really know why it's broken, and can't really test. Just marked it as broken.
+Merged into master as 2146b9e3e66c95c5ca0027ef00251a0e1d2f0086.
