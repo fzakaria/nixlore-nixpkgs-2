@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-duplicates: init at 0.5.1
-Date: Wed, 21 Jun 2023 23:53:42 +0000
-Message-ID: <238776.merged.1687391622@nixpkgs.nixlore.dev>
-In-Reply-To: <238776@nixpkgs.nixlore.dev>
-References: <238776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.0.4 -> 0.6.1
+Date: Thu, 22 Jun 2023 01:18:28 +0000
+Message-ID: <239041.c1601885846@nixpkgs.nixlore.dev>
+In-Reply-To: <239041@nixpkgs.nixlore.dev>
+References: <239041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238776
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239041#issuecomment-1601885846
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d208b9fea436df72b9aeb76ee693b6f30d418833.
+> CC @loco-choco for testing.
+
+I was able to build and check that the version being ran is 0.6.1. I still need to do furthers testing with my drawing tablet, but other then that everything looks good to me.
