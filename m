@@ -1,52 +1,40 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openraPackages_2019: don't use pkgs.lib
-Date: Thu, 22 Jun 2023 18:02:40 +0000
-Message-ID: <239235.patch.44f2f9efcdc6@nixpkgs.nixlore.dev>
-In-Reply-To: <239235@nixpkgs.nixlore.dev>
-References: <239235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] space-station-14-launcher: remove dotnet-specific dependencies
+Date: Thu, 22 Jun 2023 18:06:40 +0000
+Message-ID: <239236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239235/commits/44f2f9efcdc66b468ac785bcb490df4d37cb3f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239236
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openra_2019/default.nix | 4 +---
- pkgs/top-level/all-packages.nix    | 5 ++++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+This avoids having to regenerate deps.nix when updating dotnet. Closes https://github.com/NixOS/nixpkgs/issues/237779
 
-diff --git a/pkgs/games/openra_2019/default.nix b/pkgs/games/openra_2019/default.nix
-index 9696e4fe2654..0bcf71cd87f1 100644
---- a/pkgs/games/openra_2019/default.nix
-+++ b/pkgs/games/openra_2019/default.nix
-@@ -6,11 +6,9 @@
-     Additional engines or mods can be added with `openraPackages.buildOpenRAEngine` (function around `engine.nix`)
-     and `openraPackages.buildOpenRAMod` (function around `mod.nix`), respectively.
- */
--pkgs:
-+{ pkgs, lib }:
- 
- let
--  lib = pkgs.lib;
--
-   /*  Building an engine or out-of-tree mod is very similar,
-       but different enough not to be able to build them with the same package definition,
-       so instaed we define what is common between them in a separate file.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d874c8c9a74..4ba01395a9f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37138,7 +37138,10 @@ with pkgs;
- 
-   otto-matic = callPackage ../games/otto-matic { };
- 
--  openraPackages_2019 = import ../games/openra_2019 pkgs.__splicedPackages;
-+  openraPackages_2019 = import ../games/openra_2019 {
-+    inherit lib;
-+    pkgs = pkgs.__splicedPackages;
-+  };
- 
-   openra_2019 = openraPackages_2019.engines.release;
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239236
+base-commit: 2b681cc2ab04ccacef6f718ae3ff977f7c1b4aa9
