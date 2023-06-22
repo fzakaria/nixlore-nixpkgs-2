@@ -1,8 +1,8 @@
 From: "CaitlinDavitt" <CaitlinDavitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpd-notification: init at 0.8.7
-Date: Thu, 22 Jun 2023 04:52:33 +0000
-Message-ID: <239104.closed.1687409553@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 04:57:46 +0000
+Message-ID: <239104.reopened.1687409866@nixpkgs.nixlore.dev>
 In-Reply-To: <239104@nixpkgs.nixlore.dev>
 References: <239104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
