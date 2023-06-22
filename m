@@ -1,22 +1,20 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Wine WOW builds don't support 32-bit gstreamer
-Date: Wed, 21 Jun 2023 11:06:00 +0000
-Message-ID: <132352.c1600635846@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 09:41:31 +0000
+Message-ID: <132352.c1602330115@nixpkgs.nixlore.dev>
 In-Reply-To: <132352@nixpkgs.nixlore.dev>
 References: <132352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1600635846
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1602330115
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's go back to the original issue, though.
-The problem is that pkgconfig is bad at picking the right architecture. (As I said on https://github.com/NixOS/nixpkgs/issues/132352#issuecomment-1454751514)
+> from https://github.com/NixOS/nixpkgs/pull/238991#issue-1767637334
+> This is so dirty...
 
-I see two ways to fix this:
-1) The dirty way is in `builder-wow.sh`, before starting to configure the 32 build, to prune out all 64 bit derivations from `PKG_CONFIG_PATH`. Or alternatively, replace it with `PKG_CONFIG_PATH` from `wine32`. Problem is... how do I do that?
+oof ok. I think longer term, exporing your second proposal of re-using the 64bit build's build directory could be well worth it.
 
-2) Rework how `wine-wow` is built. Instead of building everything in a single derivation, split `wine64` in two derivations: one that stops after building (let's call it `wine64Build`), and the other (the actual `wine64`) that finishes from where wine64Build left off. This way, we can use `wine64Build` as a starting point for `wine-wow`, and have only 32 bit dependencies in the environment.
-Problem is, in nixpkgs Wine wasn't set up for doing all this. For example, staging patches are obtained by overriding the derivation, meaning that `wine64Build` won't be patched since it's just an input. Other example, Wine uses a fully fledged builder that isn't meant to be divided in phases like this.
+Originally, I created `builder-wow.sh` as a straight port for https://wiki.winehq.org/Building_Wine#Shared_WoW64 but that's been a few years back and may have been updated / superseded, so it may be worth revisiting that at some point
