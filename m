@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Thu, 22 Jun 2023 08:33:18 +0000
-Message-ID: <231951.rc1238192509@nixpkgs.nixlore.dev>
-In-Reply-To: <231951.rc1232422656@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev> <231951.rc1232422656@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jun 2023 12:32:47 +0000
+Message-ID: <231951.rc1238462739@nixpkgs.nixlore.dev>
+In-Reply-To: <231951.rc1232446324@nixpkgs.nixlore.dev>
+References: <231951@nixpkgs.nixlore.dev> <231951.rc1232446324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1238192509
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1238462739
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/lanzaboote/stub.nix b/pkgs/tools/system/lanzaboote/stub.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/system/lanzaboote/tool.nix b/pkgs/tools/system/lanzaboote/tool.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +    hash = "sha256-Fb5TeRTdvUlo/5Yi2d+FC8a6KoRLk2h1VE0/peMhWPs=";
-> +  };
+> +    sbsigntool
+> +  ];
 > +
-> +  sourceRoot = "source/rust/stub";
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo-stub.lock;
+> +  meta = with lib; {
+> +    description = "Lanzaboote UEFI tooling for SecureBoot enablement on NixOS systems";
+> +    homepage = "https://github.com/nix-community/lanzaboote";
+> +    license = licenses.mit;
 > +  };
 
-The purpose of nixpkgs is to contain the complete dependency tree of all its packages, in eval-time-manipulable form.  It is unfortunate that the `cargo` ecosystem publishes this tree in such a "bloaty" format, but there isn't much we can do about it.  We need it in-tree in order for overlays and overrides to work.
+I will do so shortly, I just want to focus on getting the "reimport nixpkgs" problem right.
