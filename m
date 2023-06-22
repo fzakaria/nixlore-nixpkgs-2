@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.arcam-fmj: 1.3.0 -> 1.4.0
-Date: Thu, 22 Jun 2023 15:18:08 +0000
-Message-ID: <239214.patch.da4008cb4f38@nixpkgs.nixlore.dev>
-In-Reply-To: <239214@nixpkgs.nixlore.dev>
-References: <239214@nixpkgs.nixlore.dev>
+Subject: python3Packages.torch: incorrect pybind option used during build
+Date: Thu, 22 Jun 2023 15:18:52 +0000
+Message-ID: <239215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239214/commits/da4008cb4f38921fc0d677d250042d7be5a39f3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239215
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index adc187fdc544..df5bcc40836f 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "1.3.0";
-+  version = "1.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     rev = "refs/tags/${version}";
--    hash = "sha256-TFZoWni33dzioADpTt50fqwBlZ/rdUergGs3s3d0504=";
-+    hash = "sha256-/A3Fs0JyzW05L80CtI07Y/kTTrIC6yqubJfYO0kAEf0=";
-   };
- 
-   propagatedBuildInputs = [
+Instead of setting `USE_SYSTEM_PYBIND11`, we set `USE_SYSTEM_BIND11`:
+
+https://github.com/NixOS/nixpkgs/blob/49b66bd9ef03f97e13b76846a562207c627e790f/pkgs/development/python-modules/torch/default.nix#L223-225
+
+https://github.com/pytorch/pytorch/blob/0d653730ce4314c4c48da0e336c1e1c6259ada28/CMakeLists.txt#L404
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239215
