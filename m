@@ -1,19 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
-Date: Thu, 22 Jun 2023 17:37:54 +0000
-Message-ID: <239198.c1603065008@nixpkgs.nixlore.dev>
-In-Reply-To: <239198@nixpkgs.nixlore.dev>
-References: <239198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openraPackages_2019: remove dependency on dotnetPackages
+Date: Thu, 22 Jun 2023 18:02:37 +0000
+Message-ID: <239235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-1603065008
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239235
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd strongly prefer to have the compression artifacts moved to another output (i.e. to make this opt-in).
+###### Description of changes
 
-> Most of this can be attributed to zopfli
+Helps with https://github.com/NixOS/nixpkgs/issues/234775. Turns out the packages defined
+in `buildInputs` weren't actually used, since the dependencies are fetched in a `postFetch` step by an upstream script.
 
-Please elaborate why we also create zopfli artifacts in addition to gzip and brotli.
+Also contains fixes to usages of `lib`, mentioned in a [previous PR review](https://github.com/NixOS/nixpkgs/pull/220888#discussion_r1141511993)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239235
+base-commit: 996d7cabbab484305d95fd97ac5a1a32085a51a0
