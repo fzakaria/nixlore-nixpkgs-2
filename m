@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.4.3 -> 6.4.4
-Date: Thu, 22 Jun 2023 11:57:26 +0000
-Message-ID: <238387.closed.1687435046@nixpkgs.nixlore.dev>
-In-Reply-To: <238387@nixpkgs.nixlore.dev>
-References: <238387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: raise default `vm.max_map_count` to 1048576
+Date: Thu, 22 Jun 2023 12:40:57 +0000
+Message-ID: <238459.c1602567885@nixpkgs.nixlore.dev>
+In-Reply-To: <238459@nixpkgs.nixlore.dev>
+References: <238459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238387
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238459#issuecomment-1602567885
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Artturin Why did you merge given that some threads were unresolved :/ ?
