@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.25.0 -> 1.25.1
-Date: Thu, 22 Jun 2023 21:14:53 +0000
-Message-ID: <238957.merged.1687468493@nixpkgs.nixlore.dev>
-In-Reply-To: <238957@nixpkgs.nixlore.dev>
-References: <238957@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.yamllint:_1.31.0_->_1.32.0,_swi?= =?utf-8?q?tch_to_github_source,_=E2=80=A6?=
+Date: Thu, 22 Jun 2023 21:16:50 +0000
+Message-ID: <238983.merged.1687468610@nixpkgs.nixlore.dev>
+In-Reply-To: <238983@nixpkgs.nixlore.dev>
+References: <238983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238957
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 589d0eaba9aaba4265dccfd8306f06d501ea43bc.
+Merged into master as 9ae9599ae015ba7f7a788ea4c8a5d4da28703a9f.
