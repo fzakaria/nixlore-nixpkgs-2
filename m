@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.154 -> 0.0.158
-Date: Thu, 22 Jun 2023 10:51:22 +0000
-Message-ID: <237146.c1602428545@nixpkgs.nixlore.dev>
-In-Reply-To: <237146@nixpkgs.nixlore.dev>
-References: <237146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.os-prober: fix
+Date: Thu, 22 Jun 2023 19:14:05 +0000
+Message-ID: <237235.r1493846904@nixpkgs.nixlore.dev>
+In-Reply-To: <237235@nixpkgs.nixlore.dev>
+References: <237235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237146#issuecomment-1602428545
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237235#pullrequestreview-1493846904
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #239171
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
