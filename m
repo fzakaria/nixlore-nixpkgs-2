@@ -1,23 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rxf4e1" <rxf4e1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aranet4: 2.1.3 -> 2.2.0
-Date: Thu, 22 Jun 2023 19:05:45 +0000
-Message-ID: <239207.c1603177792@nixpkgs.nixlore.dev>
-In-Reply-To: <239207@nixpkgs.nixlore.dev>
-References: <239207@nixpkgs.nixlore.dev>
+Subject: Package request: swhkd
+Date: Thu, 22 Jun 2023 19:14:37 +0000
+Message-ID: <239242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239207#issuecomment-1603177792
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239242
+X-GitHub-Login: rxf4e1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+swhkd is a display protocol-independent hotkey daemon made in Rust. swhkd uses an easy-to-use configuration system inspired by sxhkd, so you can easily add or remove hotkeys.
 
-  5 packages built:
+It also attempts to be a drop-in replacement for sxhkd, meaning your sxhkd config file is also compatible with swhkd.
 
-- home-assistant-component-tests.aranet
-- python310Packages.aranet4
-- python310Packages.aranet4.dist
-- python311Packages.aranet4
-- python311Packages.aranet4.dist
+**Metadata**
+* homepage URL: https://github.com/waycrate/swhkd
+* source URL: https://github.com/waycrate/swhkd
+* license: BSD 2-Clause "Simplified" License
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239242
