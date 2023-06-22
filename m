@@ -1,17 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pillow: 9.4.0 -> 9.5.0
-Date: Thu, 22 Jun 2023 08:48:51 +0000
-Message-ID: <228493.r1492703126@nixpkgs.nixlore.dev>
-In-Reply-To: <228493@nixpkgs.nixlore.dev>
-References: <228493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/netboot: repair testing
+Date: Thu, 22 Jun 2023 14:44:02 +0000
+Message-ID: <228346.c1602767267@nixpkgs.nixlore.dev>
+In-Reply-To: <228346@nixpkgs.nixlore.dev>
+References: <228346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228493#pullrequestreview-1492703126
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228346#issuecomment-1602767267
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Agreed, this should just apply the patch from https://github.com/python-pillow/Pillow/pull/7069
+It seems like neither `nixosTests.biosNetboot` nor `nixosTests.uefiNetboot` is actually broken. Neither in 23.05 nor on master. Is this just a refactor then? Or am I missing something?
