@@ -1,40 +1,37 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] jami: use msgpack-cxx instead of msgpack
-Date: Thu, 22 Jun 2023 09:46:12 +0000
-Message-ID: <239153.patch.6fc2cc9539c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] neovim: use msgpack-c instead of msgpack
+Date: Thu, 22 Jun 2023 09:46:13 +0000
+Message-ID: <239153.patch.03615b483770@nixpkgs.nixlore.dev>
 In-Reply-To: <239153@nixpkgs.nixlore.dev>
 References: <239153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239153/commits/6fc2cc9539c8c491199a797942811aacbbca03f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239153/commits/03615b483770345bc7ca1dea051d9e4a3bb5a9dc
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/jami/default.nix            | 4 ++--
+ pkgs/applications/editors/neovim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index d7b0a675bb52..7c2b89ede0a9 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -24,7 +24,7 @@
- , libpulseaudio
- , libupnp
- , yaml-cpp
--, msgpack
-+, msgpack-cxx
- , openssl
- , restinio
- , secp256k1
-@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
-       libpulseaudio
-       libupnp
-       yaml-cpp
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 9294e7423159..7dfbebb95df1 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, gettext, msgpack, libtermkey, libiconv
++{ lib, stdenv, fetchFromGitHub, cmake, gettext, msgpack-c, libtermkey, libiconv
+ , libuv, lua, ncurses, pkg-config
+ , unibilium, gperf
+ , libvterm-neovim
+@@ -66,7 +66,7 @@ in
+       # https://github.com/luarocks/luarocks/issues/1402#issuecomment-1080616570
+       # and it's definition at: pkgs/development/lua-modules/overrides.nix
+       lua.pkgs.libluv
 -      msgpack
-+      msgpack-cxx
-       opendht-jami
-       openssl
-       pjsip-jami
++      msgpack-c
+       ncurses
+       neovimLuaEnv
+       tree-sitter
