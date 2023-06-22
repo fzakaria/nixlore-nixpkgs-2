@@ -1,40 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] linux: 5.4.247 -> 5.4.248
-Date: Thu, 22 Jun 2023 02:13:28 +0000
-Message-ID: <239090.patch.df0dedac5e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] linux: 6.1.34 -> 6.1.35
+Date: Thu, 22 Jun 2023 02:13:29 +0000
+Message-ID: <239090.patch.179fdbe697e0@nixpkgs.nixlore.dev>
 In-Reply-To: <239090@nixpkgs.nixlore.dev>
 References: <239090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239090/commits/df0dedac5e30002044c2c6a4475647d7a05e9979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239090/commits/179fdbe697e06561efe97b8588e9599d90ac5e0d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf2aa164604966cc2c22bf607c5e224dfb2dda7a)
+(cherry picked from commit a90ca2ad2b521f759ba8d7a5af79ad1395639071)
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 8db48e56cbe7..c5d708ff6d99 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+index 41b957669e8c..b3d7132ca905 100644
+--- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.4.247";
-+  version = "5.4.248";
+-  version = "6.1.34";
++  version = "6.1.35";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = versions.pad 3 version;
 @@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1mzyzxfsqp085qx17wp9xz7z4w79kks0jpdba7mx8k9i097hs09k";
-+    sha256 = "0d9yn51rg59k39h0w6wmvjqz9n7najm9x8yb79rparbcwwrd3gis";
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
+-    sha256 = "00yniq1smlckp18k3bf6bzys8d7wfbrkdwhikz2fycc0pyy7qvxj";
++    sha256 = "1b16pk0b45k1q53nzbwv6wh0aqn160b1kip8scywf3axpi1q2dmy";
    };
- } // (args.argsOverride or {}))
+ } // (args.argsOverride or { }))
