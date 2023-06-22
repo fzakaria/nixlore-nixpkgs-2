@@ -1,15 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: drop as upstream has gone
-Date: Thu, 22 Jun 2023 09:50:47 +0000
-Message-ID: <238908.c1602345883@nixpkgs.nixlore.dev>
-In-Reply-To: <238908@nixpkgs.nixlore.dev>
-References: <238908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.sway: don't use ORC
+Date: Thu, 22 Jun 2023 09:52:08 +0000
+Message-ID: <238997.rc1238287818@nixpkgs.nixlore.dev>
+In-Reply-To: <238997.rc1238053975@nixpkgs.nixlore.dev>
+References: <238997@nixpkgs.nixlore.dev> <238997.rc1238053975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238908#issuecomment-1602345883
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238997#discussion_r1238287818
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the error should encourage users to package it's replacemen? https://github.com/ryukau/VSTPlugins
+> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+> @@ -45,6 +45,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+>            regular2 = foreground;
+
+Yeah, the entire foot config I think (unless we want to return to ORC? Not sure how common font rendering issues are vs. how finicky ORC is (doesn't work reliably in interactive mode, etc.))
