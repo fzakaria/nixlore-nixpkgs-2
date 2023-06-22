@@ -1,15 +1,15 @@
-From: "thobianchi" <thobianchi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: pam_u2f add user options
-Date: Sat, 03 Jun 2023 13:17:20 +0000
-Message-ID: <164299.c1574941157@nixpkgs.nixlore.dev>
-In-Reply-To: <164299@nixpkgs.nixlore.dev>
-References: <164299@nixpkgs.nixlore.dev>
+Subject: Re: Separate static libraries to dev outputs automatically
+Date: Thu, 22 Jun 2023 19:04:27 +0000
+Message-ID: <164141.c1603175925@nixpkgs.nixlore.dev>
+In-Reply-To: <164141@nixpkgs.nixlore.dev>
+References: <164141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164299#issuecomment-1574941157
-X-GitHub-Login: thobianchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164141#issuecomment-1603175925
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this would be very useful, at the moment it is not possible to pass options like: pinverification or userpresence, this would solve simply those use-cases.
+What should be the behaviour of `lib.getLib`, it's used to sometimes .a files ex: https://github.com/NixOS/nixpkgs/blob/faef939f4688e702dcc950dc2bb35dd175aa2a32/pkgs/servers/invidious/lsquic.nix#L85-L98
