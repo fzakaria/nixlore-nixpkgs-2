@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Stanislav_Ochotnick=C3=BD?= <stanislav@ochotnicky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] tremotesf: init at 2.4.0
-Date: Thu, 22 Jun 2023 09:23:03 +0000
-Message-ID: <239146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sochotnicky
+Date: Thu, 22 Jun 2023 09:23:04 +0000
+Message-ID: <239146.patch.8d28839d6b63@nixpkgs.nixlore.dev>
+In-Reply-To: <239146@nixpkgs.nixlore.dev>
+References: <239146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239146/commits/8d28839d6b638c492a091a9a027b027f5e837f50
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #232488.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit cdf7f08fb402bb69eb5ce535192b9bd9e837a68c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239146
-base-commit: d449a456ba7d81038fc9ec9141eae7ee3aaf2982
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08644d617898..abe76b03720f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14786,6 +14786,12 @@
+     githubId = 1437166;
+     name = "Xia Bin";
+   };
++  sochotnicky = {
++    email = "stanislav+github@ochotnicky.com";
++    github = "sochotnicky";
++    githubId = 55726;
++    name = "Stanislav Ochotnický";
++  };
+   softinio = {
+     email = "code@softinio.com";
+     github = "softinio";
