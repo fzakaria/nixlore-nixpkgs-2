@@ -1,15 +1,53 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Cannot import `tkinter`
-Date: Thu, 22 Jun 2023 12:29:04 +0000
-Message-ID: <238990.c1602552161@nixpkgs.nixlore.dev>
-In-Reply-To: <238990@nixpkgs.nixlore.dev>
-References: <238990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.karton-core: 5.0.1 -> 5.1.0, python311Packages.karton-dashboard: 1.4.0 -> 1.5.0, python311Packages.malduck: 4.3.0 -> 4.3.2
+Date: Thu, 22 Jun 2023 12:29:33 +0000
+Message-ID: <238808.c1602552760@nixpkgs.nixlore.dev>
+In-Reply-To: <238808@nixpkgs.nixlore.dev>
+References: <238808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238990#issuecomment-1602552161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238808#issuecomment-1602552760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's really possible to trigger a rebuild for successful builds.  The best I can think of is pushing a inconsequential change that still causes a change in hash.
+Result of `nixpkgs-review pr 238808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages marked as broken and skipped:
+
+- python310Packages.karton-autoit-ripper
+- python310Packages.karton-autoit-ripper.dist
+- python310Packages.karton-config-extractor
+- python310Packages.karton-config-extractor.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+
+  24 packages built:
+
+- python310Packages.karton-asciimagic
+- python310Packages.karton-asciimagic.dist
+- python310Packages.karton-classifier
+- python310Packages.karton-classifier.dist
+- python310Packages.karton-core
+- python310Packages.karton-core.dist
+- python310Packages.karton-dashboard
+- python310Packages.karton-dashboard.dist
+- python310Packages.karton-mwdb-reporter
+- python310Packages.karton-mwdb-reporter.dist
+- python310Packages.karton-yaramatcher
+- python310Packages.karton-yaramatcher.dist
+- python311Packages.karton-asciimagic
+- python311Packages.karton-asciimagic.dist
+- python311Packages.karton-classifier
+- python311Packages.karton-classifier.dist
+- python311Packages.karton-core
+- python311Packages.karton-core.dist
+- python311Packages.karton-dashboard
+- python311Packages.karton-dashboard.dist
+- python311Packages.karton-mwdb-reporter
+- python311Packages.karton-mwdb-reporter.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
