@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: init at 5.0.1
-Date: Thu, 22 Jun 2023 01:40:52 +0000
-Message-ID: <236814.c1601899535@nixpkgs.nixlore.dev>
-In-Reply-To: <236814@nixpkgs.nixlore.dev>
-References: <236814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.3 -> 2.4.5
+Date: Thu, 22 Jun 2023 04:14:29 +0000
+Message-ID: <236626.c1601987184@nixpkgs.nixlore.dev>
+In-Reply-To: <236626@nixpkgs.nixlore.dev>
+References: <236626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236814#issuecomment-1601899535
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236626#issuecomment-1601987184
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport failed for `staging-23.05`, because it was unable to cherry-pick the commit(s).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2359
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-23.05
+git worktree add -d .worktree/backport-236626-to-staging-23.05 origin/staging-23.05
+cd .worktree/backport-236626-to-staging-23.05
+git checkout -b backport-236626-to-staging-23.05
+ancref=$(git merge-base 98ca6d6baf7e4796d76422a2b48cd543deb29bfd 1ff6509383f4c74976b1d78702a1c8190aa5669a)
+git cherry-pick -x $ancref..1ff6509383f4c74976b1d78702a1c8190aa5669a
+```
