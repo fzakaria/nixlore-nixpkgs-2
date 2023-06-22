@@ -1,103 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.confluent-kafka: add optional-dependencies
-Date: Thu, 22 Jun 2023 23:10:06 +0000
-Message-ID: <239261.patch.12ef4ebea7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <239261@nixpkgs.nixlore.dev>
-References: <239261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: don't use lib.optional with a list
+Date: Thu, 22 Jun 2023 23:12:01 +0000
+Message-ID: <239262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239261/commits/12ef4ebea7c13c668981e526297b3b6ca58ff068
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239262
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
-- add pythonImportsCheck
-- add format
-- disable on unsupported Python releases
----
- .../confluent-kafka/default.nix               | 66 ++++++++++++++++---
- 1 file changed, 58 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/confluent-kafka/default.nix b/pkgs/development/python-modules/confluent-kafka/default.nix
-index 0a0433741bd5..03cdb826786c 100644
---- a/pkgs/development/python-modules/confluent-kafka/default.nix
-+++ b/pkgs/development/python-modules/confluent-kafka/default.nix
-@@ -1,18 +1,68 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, rdkafka, requests, avro3k, avro ? null, futures ? null, enum34 ? null }:
-+{ lib
-+, avro
-+, buildPythonPackage
-+, fastavro
-+, fetchFromGitHub
-+, jsonschema
-+, protobuf
-+, pyflakes
-+, pyrsistent
-+, pytestCheckHook
-+, pythonOlder
-+, rdkafka
-+, requests
-+, requests-mock
-+}:
- 
- buildPythonPackage rec {
--  version = "2.1.1";
-   pname = "confluent-kafka";
-+  version = "2.1.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "confluentinc";
-+    repo = "confluent-kafka-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xnbovQRvbhaYYXnssV0Jy+U9L6BUddIagbup2jdTugY=";
-+  };
-+
-+  buildInputs = [
-+    rdkafka
-+  ];
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-pmXnQDCoXF9CA1OM/nfkARM6hJxLkgUqYCJbJgUqfp0=";
-+  propagatedBuildInputs = [
-+    requests
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    avro = [
-+      avro
-+      fastavro
-+    ];
-+    json = [
-+      jsonschema
-+      pyrsistent
-+    ];
-+    protobuf = [
-+      protobuf
-+    ];
-   };
- 
--  buildInputs = [ rdkafka requests ] ++ (if isPy3k then [ avro3k ] else [ enum34 avro futures ]) ;
-+  nativeCheckInputs = [
-+    pyflakes
-+    pytestCheckHook
-+    requests-mock
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  pythonImportsCheck = [
-+    "confluent_kafka"
-+  ];
- 
--  # No tests in PyPi Tarball
--  doCheck = false;
-+  disabledTestPaths = [
-+    "tests/integration/"
-+  ];
- 
-   meta = with lib; {
-     description = "Confluent's Apache Kafka client for Python";
+found using nixpkgs-lint
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239262
+base-commit: 65e7b4e35049ff04e33967f4b96ef520d3d0eadc
