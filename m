@@ -1,22 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcompare: 4.4.4.27058 -> 4.4.6.27348 https://www.scootersoftware.com/download/v4changelog
-Date: Thu, 22 Jun 2023 10:31:55 +0000
-Message-ID: <232504.c1602404321@nixpkgs.nixlore.dev>
-In-Reply-To: <232504@nixpkgs.nixlore.dev>
-References: <232504@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: improve user experience
+Date: Thu, 22 Jun 2023 15:59:03 +0000
+Message-ID: <232429.c1602917981@nixpkgs.nixlore.dev>
+In-Reply-To: <232429@nixpkgs.nixlore.dev>
+References: <232429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232504#issuecomment-1602404321
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232429#issuecomment-1602917981
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greetings @kpe, thank you for your PR
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-few things to resolve 
-- please apply suggested changes
-- squash commits, this is done to aid git bisect
-- adjust commit message to follow guidelines, this is to allow automatic running of checks for pull requests
-
-otherwise, welcome to the journey !
+https://discourse.nixos.org/t/cuda-team-roadmap-and-call-for-sponsors/29495/1
