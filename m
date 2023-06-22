@@ -1,41 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.18.14 -> 9.18.16
-Date: Thu, 22 Jun 2023 10:01:05 +0000
-Message-ID: <239161.patch.75a902e2539a@nixpkgs.nixlore.dev>
-In-Reply-To: <239161@nixpkgs.nixlore.dev>
-References: <239161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goocanvas3: fix cross
+Date: Thu, 22 Jun 2023 10:03:23 +0000
+Message-ID: <239160.r1492845979@nixpkgs.nixlore.dev>
+In-Reply-To: <239160@nixpkgs.nixlore.dev>
+References: <239160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239161/commits/75a902e2539aca4dabedf7406e3da337195565b3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239160#pullrequestreview-1492845979
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://downloads.isc.org/isc/bind9/cur/9.18/CHANGES
-https://downloads.isc.org/isc/bind9/9.18.16/doc/arm/html/notes.html
+Changes requested.
 
-Fixes: CVE-2023-2828, CVE-2023-2911, CVE-202-3094, CVE-2022-3736,
-       CVE-2023-3924
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+nix-repl> pkgsCross.aarch64-multiplatform.goocanvas3.nativeBuildInputs
+[ «derivation /nix/store/5jjgpw6pz9wwlhgqpv17d705s9g03r6v-aarch64-unknown-linux-gnu-pkg-config-wrapper-0.29.2.drv» «derivation /nix/store/zrm5l0g4lj55bdqvjj4jj8cfnrnrd2jg-gettext-0.21.1.drv» «derivation /nix/store/jkpjppndrz4blshcb6vx1fjr9621gyhl-gobject-introspection-wrapped-1.76.1.drv» «derivation /nix/store/92k5kd846q6njkjb8wgdvicpcdjdxxpb-gtk-doc-1.33.2.drv» «derivation /nix/store/yiz02npf6gzdskz9bbb264q4hi2j7fqv-python3-3.10.12.drv» ]
+```
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 939ef23275d7..6d13c600a702 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.14";
-+  version = "9.18.16";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-muEu32rDxDCzPs0afAwMYIddJVGF64eFD6ml55SmSgk=";
-+    sha256 = "sha256-yII0/gfudcPIqeWRUv7mS3FGQ96OIs+Y2j200LV+B3U=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+cross works without this change
