@@ -1,43 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 25.0.7 -> 25.0.8, 26.0.2 -> 26.0.3
-Date: Fri, 23 Jun 2023 13:32:30 +0000
-Message-ID: <239368.patch.0b39fed16340@nixpkgs.nixlore.dev>
-In-Reply-To: <239368@nixpkgs.nixlore.dev>
-References: <239368@nixpkgs.nixlore.dev>
+Subject: Package request: Polonium
+Date: Fri, 23 Jun 2023 13:39:22 +0000
+Message-ID: <239369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239368/commits/0b39fed16340bf85686542326efceb77e023af3f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239369
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://nextcloud.com/changelog/#26-0-3
-ChangeLog: https://nextcloud.com/changelog/#25-0-8
----
- pkgs/servers/nextcloud/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Project description**
+"An (unofficial) successor to Bismuth built on KWin 5.27."
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 9ab2aa196017..5455fb2a8c58 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -60,14 +60,14 @@ in {
-   '';
- 
-   nextcloud25 = generic {
--    version = "25.0.7";
--    sha256 = "sha256-LpAUcSXW1riFpW3PnAC774tKE1PNE6ypVRXZlnZvNF8=";
-+    version = "25.0.8";
-+    sha256 = "sha256-Ia6afooDCNDZsGSoh5dddZvLUE3fU+jU6sy6MrxUMVs=";
-     packages = nextcloud25Packages;
-   };
- 
-   nextcloud26 = generic {
--    version = "26.0.2";
--    sha256 = "sha256-89sOxeCq/3wIjrNPdS1315kTvGeE4PxHqEzaoo5WejM=";
-+    version = "26.0.3";
-+    sha256 = "sha256-pagQy818Pc/yXyKAkyHy7UHtfMBgEgRImskOJYBgtck=";
-     packages = nextcloud26Packages;
-   };
- 
+Now that Bismuth is being [deprecated](https://github.com/Bismuth-Forge/bismuth/issues/471#issuecomment-1410969462) it would nice to package this newer tiling extension that is in development.
+
+**Metadata**
+
+* homepage URL: https://zeroxoneafour.github.io/polonium/
+* source URL: https://github.com/zeroxoneafour/polonium
+* license: `mit`
+* platforms: `linux`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239369
