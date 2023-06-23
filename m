@@ -1,29 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesonEmulatorHook: fix canExecute safety assertion
-Date: Fri, 23 Jun 2023 08:59:22 +0000
-Message-ID: <238654.rc1239559837@nixpkgs.nixlore.dev>
-In-Reply-To: <238654.patch.e31d94126fa6@nixpkgs.nixlore.dev>
-References: <238654@nixpkgs.nixlore.dev> <238654.patch.e31d94126fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dex: fix cross compilation, set strictDeps
+Date: Fri, 23 Jun 2023 09:18:35 +0000
+Message-ID: <238915.rc1239585316@nixpkgs.nixlore.dev>
+In-Reply-To: <238915.patch.31dcc4242749@nixpkgs.nixlore.dev>
+References: <238915@nixpkgs.nixlore.dev> <238915.patch.31dcc4242749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238654#discussion_r1239559837
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238915#discussion_r1239585316
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5542,18 +5542,23 @@ with pkgs;
-> [...]
-> +      }
-> +      # The throw is moved into the `makeSetupHook` derivation, so that its
-> +      # outer level, but not its outPath can still be evaluated if the condition
-> +      # doesn't hold. This ensures that splicing still can work correctly.
-> +      (if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) then
-> +        ../development/tools/build-managers/meson/emulator-hook.sh
-> +       else
-> +         throw "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed, i.e. (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)");
+> diff --git a/pkgs/tools/X11/dex/default.nix b/pkgs/tools/X11/dex/default.nix
+> @@ -11,14 +11,17 @@ stdenv.mkDerivation rec {
+>      sha256 = "03aapcywnz4kl548cygpi25m8adwbmqlmwgxa66v4156ax9dqs86";
+>    };
+>  
+> -  propagatedBuildInputs = [ python3 ];
+> -  nativeBuildInputs = [ python3.pkgs.sphinx ];
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [ python3Packages.sphinx ];
 
-```suggestion
-         throw "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config}.canExecute ${stdenv.targetPlatform.config}");
-```
+is just the binary used? if so then the toplevel `sphinx` should be used
