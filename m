@@ -1,27 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.16.1 -> 1.16.3, python3Packages.tika-client: 0.1.0 -> 0.1.1
-Date: Fri, 23 Jun 2023 17:24:14 +0000
-Message-ID: <239239.r1495562396@nixpkgs.nixlore.dev>
-In-Reply-To: <239239@nixpkgs.nixlore.dev>
-References: <239239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chart-studio: 5.13.1 -> 5.15.0
+Date: Fri, 23 Jun 2023 17:24:31 +0000
+Message-ID: <239409.r1495563027@nixpkgs.nixlore.dev>
+In-Reply-To: <239409@nixpkgs.nixlore.dev>
+References: <239409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239239#pullrequestreview-1495562396
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239409#pullrequestreview-1495563027
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 239239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM
 
-  5 packages built:
-
-- paperless-ngx
-- python310Packages.tika-client
-- python310Packages.tika-client.dist
-- python311Packages.tika-client
-- python311Packages.tika-client.dist
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
