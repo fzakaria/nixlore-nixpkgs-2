@@ -1,40 +1,63 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: fix escaping
-Date: Fri, 23 Jun 2023 18:13:30 +0000
-Message-ID: <239427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: fix escaping
+Date: Fri, 23 Jun 2023 18:13:31 +0000
+Message-ID: <239427.patch.9a9ded1675b9@nixpkgs.nixlore.dev>
+In-Reply-To: <239427@nixpkgs.nixlore.dev>
+References: <239427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239427/commits/9a9ded1675b9cba302c50ee1d0616199cc4bc321
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/239421
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239427
-base-commit: 8b576f69b8f3c104e8b79cd734f2c42226a0efb0
+ nixos/modules/services/networking/syncthing.nix | 6 +++---
+ nixos/tests/syncthing-init.nix                  | 5 +++--
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 3d41fe4013ea..69b45eb02d1d 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -55,9 +55,9 @@ let
+ 
+     # generate the new config by merging with the NixOS config options
+     new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
+-        "devices": (${builtins.toJSON devices}${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
+-        "folders": (${builtins.toJSON folders}${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
+-    } * ${builtins.toJSON cfg.extraOptions}')
++        "devices": ('${escapeShellArg (builtins.toJSON devices)}'${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
++        "folders": ('${escapeShellArg (builtins.toJSON folders)}'${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
++    } * '${escapeShellArg (builtins.toJSON cfg.extraOptions)})
+ 
+     # send the new config
+     curl -X PUT -d "$new_cfg" ${cfg.guiAddress}/rest/config
+diff --git a/nixos/tests/syncthing-init.nix b/nixos/tests/syncthing-init.nix
+index fcd90739e6a5..5102c0127832 100644
+--- a/nixos/tests/syncthing-init.nix
++++ b/nixos/tests/syncthing-init.nix
+@@ -1,6 +1,7 @@
+ import ./make-test-python.nix ({ lib, pkgs, ... }: let
+ 
+   testId = "7CFNTQM-IMTJBHJ-3UWRDIU-ZGQJFR6-VCXZ3NB-XUH3KZO-N52ITXR-LAIYUAU";
++  testName = "testDevice foo'bar";
+ 
+ in {
+   name = "syncthing-init";
+@@ -9,12 +10,12 @@ in {
+   nodes.machine = {
+     services.syncthing = {
+       enable = true;
+-      devices.testDevice = {
++      devices.${testName} = {
+         id = testId;
+       };
+       folders.testFolder = {
+         path = "/tmp/test";
+-        devices = [ "testDevice" ];
++        devices = [ testName ];
+       };
+       extraOptions.gui.user = "guiUser";
+     };
