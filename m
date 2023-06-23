@@ -1,55 +1,82 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] wip bump patches
-Date: Fri, 23 Jun 2023 05:09:05 +0000
-Message-ID: <239291.patch.0121e8c0e6ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] abseil-cpp_202308: init
+Date: Fri, 23 Jun 2023 05:09:06 +0000
+Message-ID: <239291.patch.f496d742f45d@nixpkgs.nixlore.dev>
 In-Reply-To: <239291@nixpkgs.nixlore.dev>
 References: <239291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239291/commits/0121e8c0e6ea0bc0b920c3b93305a6ad2273b5e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239291/commits/f496d742f45d0b58ad82d7a1af503b5ea020a6fa
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pthreadpool/default.nix          | 4 ++--
- pkgs/development/libraries/science/math/xnnpack/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../libraries/abseil-cpp/202308.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/abseil-cpp/202308.nix
 
-diff --git a/pkgs/development/libraries/pthreadpool/default.nix b/pkgs/development/libraries/pthreadpool/default.nix
-index dad36627e9fe..63ef72974cbe 100644
---- a/pkgs/development/libraries/pthreadpool/default.nix
-+++ b/pkgs/development/libraries/pthreadpool/default.nix
-@@ -30,8 +30,8 @@ in
-     src = fetchFromGitHub {
-       owner = "Maratyszcza";
-       repo = finalAttrs.pname;
--      rev = "edeb5d6b967bef092ff195ab40e216fa5ac11f61";
--      hash = "sha256-A5wPra4hkalizEHh/Rgga8itI4V1N7ZzascQ68ntXn4=";
-+      rev = "0961e3449544d147a8486f43a3fdbb4e5d66e162";
-+      hash = "sha256-IepLMbB0TILECDiFC7f2gdHoSVKvYRDDtRBHj2trdBE=";
-     };
-     patches = [
-       (fetchpatch {
-diff --git a/pkgs/development/libraries/science/math/xnnpack/default.nix b/pkgs/development/libraries/science/math/xnnpack/default.nix
-index a6c088dbca5f..d72e9ad5c93d 100644
---- a/pkgs/development/libraries/science/math/xnnpack/default.nix
-+++ b/pkgs/development/libraries/science/math/xnnpack/default.nix
-@@ -27,13 +27,13 @@ in
-     src = fetchFromGitHub {
-       owner = "google";
-       repo = finalAttrs.pname;
--      rev = "bc76fa1cd86ad73064241a257113a84e14bda1fe";
--      hash = "sha256-GHFi+v2rORu61V2d2oYQvAFXzrzeXOSnKjRRNvoo4bY=";
-+      rev = "0961e3449544d147a8486f43a3fdbb4e5d66e162";
-+      hash = "sha256-XX8L6OpksptB71DVjkYXRlwxR7TR4B5WWf4bldC1yG0=";
-     };
-     patches = [
-       (fetchpatch {
-         url = "https://github.com/google/XNNPACK/pull/5031.patch";
--        hash = "sha256-orYdannNK9yO+T+aKIWlXwodjVoBVRtuZ0cNdRB7AVo=";
-+        hash = "sha256-lHIVi/6trStpTRVOYY1WcKFvTZQHHN6ft1gM7Twax5E=";
-       })
-     ];
-     nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/abseil-cpp/202308.nix b/pkgs/development/libraries/abseil-cpp/202308.nix
+new file mode 100644
+index 000000000000..dbde04e6679f
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/202308.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gtest
++, static ? stdenv.hostPlatform.isStatic
++, cxxStandard ? null
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "abseil-cpp";
++  version = "20230802.0";
++
++  src = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-yILAsAERUDMbRWh8t4o6W74YiswvGIHSyBAIuLVbzxY=";
++  };
++
++  cmakeFlags = [
++    "-DABSL_BUILD_TEST_HELPERS=ON"
++    "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
++    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++  ] ++ lib.optionals (cxxStandard != null) [
++    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ gtest ];
++
++  meta = with lib; {
++    description = "An open-source collection of C++ code designed to augment the C++ standard library";
++    homepage = "https://abseil.io/";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = [ maintainers.andersk ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7005d8eb7d8c..4abcf0854fc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20481,7 +20481,8 @@ with pkgs;
+   abseil-cpp_202103 = callPackage ../development/libraries/abseil-cpp/202103.nix { };
+   abseil-cpp_202206 = callPackage ../development/libraries/abseil-cpp/202206.nix { };
+   abseil-cpp_202301 = callPackage ../development/libraries/abseil-cpp/202301.nix { };
+-  abseil-cpp = abseil-cpp_202301;
++  abseil-cpp_202308 = callPackage ../development/libraries/abseil-cpp/202308.nix { };
++  abseil-cpp = abseil-cpp_202308;
+ 
+   accountsservice = callPackage ../development/libraries/accountsservice { };
+ 
