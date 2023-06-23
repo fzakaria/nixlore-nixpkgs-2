@@ -1,45 +1,50 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: Upgrade from PHP 8.1 to 8.2 as default PHP
-Date: Fri, 23 Jun 2023 19:42:27 +0000
-Message-ID: <239449.patch.3bb385904959@nixpkgs.nixlore.dev>
-In-Reply-To: <239449@nixpkgs.nixlore.dev>
-References: <239449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fallout-ce: init at 1.0.0
+Date: Fri, 23 Jun 2023 19:42:51 +0000
+Message-ID: <239450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239449/commits/3bb385904959bdb0910d75904ce620b0e34bde0e
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239450
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
- pkgs/top-level/all-packages.nix                   | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 563b3f28a502..b0a256224970 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -38,6 +38,8 @@
- 
- - `php80` is no longer supported due to upstream not supporting this version anymore.
- 
-+- PHP now defaults to PHP 8.2, updated from 8.1.
-+
- - `util-linux` is now supported on Darwin and is no longer an alias to `unixtools`. Use the `unixtools.util-linux` package for access to the Apple variants of the utilities.
- 
- - The `vlock` program from the `kbd` package has been moved into its own package output and should now be referenced explicitly as `kbd.vlock` or replaced with an alternative such as the standalone `vlock` package or `physlock`.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b87dde10d79c..b51f6c4719d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17310,7 +17310,7 @@ with pkgs;
-   # PHP interpreters, packages and extensions.
-   #
-   # Set default PHP interpreter, extensions and packages
--  php = php81;
-+  php = php82;
-   phpExtensions = php.extensions;
-   phpPackages = php.packages;
- 
+Introduce [fallout-ce](https://github.com/alexbatalov/fallout1-ce), an open source re-implementation of the classic game.
+
+Note this is the engine only, the original game assets are still required (available on digital platforms). Build steps are adapted from their [CI](https://github.com/alexbatalov/fallout1-ce/blob/55fb75bc7799830ac1a6dab71555fb9ef8c1e690/.github/workflows/release.yml#L146).
+
+See also: [fallout2-ce PR](https://github.com/NixOS/nixpkgs/pull/239451)
+
+REVIEW REQUESTS:
+
+1. ~This game uses the 'Sustainable Use License' which I do not see as listed in `lib/licences.nix` - how should we proceed? [Here](https://github.com/NixOS/nixpkgs/blob/a2a7650c472726517c303bdb55d784829cf3ebdf/pkgs/applications/networking/n8n/default.nix#L43) is the only other usage of it within `nixpkgs`.~ Edit: I've made a [PR](https://github.com/NixOS/nixpkgs/pull/239455) for the licence.
+1. The binary name is `fallout-ce` but the project is branded `fallout1-ce`, I have hewn to the original name but am open.
+1. I was unable to have `substituteInPlace` handle the `${foo}` strings in the Makefile without triggering nix interpolation, so used a two pass process instead. I'm sure there's a better way of doing this.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239450
+base-commit: 9949be2f80b9eeb671e3260ea80df59194400b59
