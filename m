@@ -1,30 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] terraform-providers: update 2023-06-23
-Date: Fri, 23 Jun 2023 03:46:40 +0000
-Message-ID: <239284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] terraform-providers.azurerm: 3.61.0 -> 3.62.0
+Date: Fri, 23 Jun 2023 03:46:41 +0000
+Message-ID: <239284.patch.328f77b3d061@nixpkgs.nixlore.dev>
+In-Reply-To: <239284@nixpkgs.nixlore.dev>
+References: <239284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284/commits/328f77b3d06177fb0dbc2094b284b6fe41a795e6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/5352471527
-
-These providers failed to update:
-```
-terraform-provider-fortios.log
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239284
-base-commit: 86a9533155ed8a204f9920a9b253c6cc070eab03
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 68e0ce879882..7d8774872056 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -128,11 +128,11 @@
+     "vendorHash": null
+   },
+   "azurerm": {
+-    "hash": "sha256-YrAEwWHlxh8e0uH9UEy7F5wZkOzbqXUfy2g2uVwBrxA=",
++    "hash": "sha256-mpCd1POtIN/gaiXdL832UK6a1XoaUYHpS6shD8WXA88=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-azurerm",
+-    "rev": "v3.61.0",
++    "rev": "v3.62.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
