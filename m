@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Lapce: Disable internal updater
-Date: Fri, 23 Jun 2023 03:08:00 +0000
-Message-ID: <239274.rc1239274212@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 03:14:27 +0000
+Message-ID: <239274.rc1239276395@nixpkgs.nixlore.dev>
 In-Reply-To: <239274.rc1239269744@nixpkgs.nixlore.dev>
 References: <239274@nixpkgs.nixlore.dev> <239274.rc1239269744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239274#discussion_r1239274212
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239274#discussion_r1239276395
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,12 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./disable-updater.patch
 
-Ah sorry, came from email without the context.
+> you can avoid patch, and use something like this
+> 
+> ```
+> postPatch = ''
+>     substituteInPlace lapce-ui/Cargo.toml --replace ", \"lapce-data/updater\"" ""
+>   '';
+> ```
+
+Seems to work for me, change is in 👍
