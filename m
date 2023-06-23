@@ -1,59 +1,20 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 12.0.7 -> 12.5
-Date: Fri, 23 Jun 2023 22:00:12 +0000
-Message-ID: <239471.patch.4709f619505e@nixpkgs.nixlore.dev>
-In-Reply-To: <239471@nixpkgs.nixlore.dev>
-References: <239471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] tor-browser-bundle-bin: 12.0.7 -> 12.5
+Date: Fri, 23 Jun 2023 22:00:29 +0000
+Message-ID: <239472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239471/commits/4709f619505e0038c56df6b50031677f025209e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239472
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d7547e38ab38269800ef188c7033b31d07ddcd9)
----
- .../browsers/tor-browser-bundle-bin/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #239329.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 0316c8feddf4..57ee4551a4b6 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -91,7 +91,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "12.0.7";
-+  version = "12.5";
- 
-   lang = "ALL";
- 
-@@ -103,7 +103,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      hash = "sha256-lo+Iy6I7S1NV1E9CBPqJjRFzuEXGC80NRUUlpZfG5wU=";
-+      hash = "sha256-ois/0ghnQVX6A4OsGybOX2Ph0eKHOHX0+qfR9rnA3v8=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -113,7 +113,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      hash = "sha256-aLHZUFDZZ4i7BXoM5YxPrznYw812/OGmhG97t9okOvs=";
-+      hash = "sha256-Wee3wCVT+Ius9qOJOLTdAEysMh6Z2+swoS9obF28bYo=";
-     };
-   };
- 
-@@ -250,7 +250,7 @@ stdenv.mkDerivation rec {
- 
-     # Hard-code path to TBB fonts; see also FONTCONFIG_FILE in
-     # the wrapper below.
--    FONTCONFIG_FILE=$TBB_IN_STORE/TorBrowser/Data/fontconfig/fonts.conf
-+    FONTCONFIG_FILE=$TBB_IN_STORE/fontconfig/fonts.conf
-     sed -i "$FONTCONFIG_FILE" \
-         -e "s,<dir>fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239472
+base-commit: 33223d479ffde3d05ac16c6dff04ae43cc27e577
