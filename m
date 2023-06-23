@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] terraform-providers.sumologic: 2.23.0 -> 2.24.0
-Date: Fri, 23 Jun 2023 03:46:48 +0000
-Message-ID: <239284.patch.375b05757b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] terraform-providers.snowflake: 0.66.2 -> 0.67.0
+Date: Fri, 23 Jun 2023 03:46:49 +0000
+Message-ID: <239284.patch.428b67f6c829@nixpkgs.nixlore.dev>
 In-Reply-To: <239284@nixpkgs.nixlore.dev>
 References: <239284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284/commits/375b05757b9e58bf9da2e14e7f045e3a24367d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284/commits/428b67f6c82961e25c9499f403778903c2276c03
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 999d6a60c545..f81d9822c67d 100644
+index f81d9822c67d..9dadb938610b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1080,11 +1080,11 @@
-     "vendorHash": "sha256-fgvNdBwkz+YHOrLRQSe1D+3/VUhttKkJGzV6cg57g8s="
+@@ -1035,11 +1035,11 @@
+     "vendorHash": null
    },
-   "sumologic": {
--    "hash": "sha256-+9xH/cr+PMU3zd+WcfawVA0YsmOi9kc5pAe/YTsLoVw=",
-+    "hash": "sha256-v4CnT51YUN7p0PdfiUJf7YAlI2pz/zkzTiNFsIWhwUU=",
-     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
-     "owner": "SumoLogic",
-     "repo": "terraform-provider-sumologic",
--    "rev": "v2.23.0",
-+    "rev": "v2.24.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-iNBM4Y24vDGPKyb5cppSogk145F0/pAFmOzEeiWgfLI="
+   "snowflake": {
+-    "hash": "sha256-0TnsoK1B6npf4zkaG2hkE8WVXgrI7DsFZFuqFd8kz/4=",
++    "hash": "sha256-QxqzIaDzVxvxnf10rLWl4CUUIvzWLsSyWHXBg5S1608=",
+     "homepage": "https://registry.terraform.io/providers/Snowflake-Labs/snowflake",
+     "owner": "Snowflake-Labs",
+     "repo": "terraform-provider-snowflake",
+-    "rev": "v0.66.2",
++    "rev": "v0.67.0",
+     "spdx": "MIT",
+     "vendorHash": "sha256-ZNkZ2GMSBZHz+L626VqT7pTeb8fSYkaCi84O5ggd1FM="
    },
