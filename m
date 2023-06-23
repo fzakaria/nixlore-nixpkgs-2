@@ -1,51 +1,42 @@
-From: "adrianord" <adrianord@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `vscode-eslint-language-server` missing from `vscode-langservers-extracted`
-Date: Fri, 23 Jun 2023 18:06:46 +0000
-Message-ID: <239425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Fri, 23 Jun 2023 18:07:15 +0000
+Message-ID: <239426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239425
-X-GitHub-Login: adrianord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Prior to `vscode-langservers-extracted` being repackaged in this PR https://github.com/NixOS/nixpkgs/pull/234888, a binary called `vscode-eslint-language-server` was exposed. 
-This is the binary/lsp that is used by neovim lspconfig by default https://github.com/neovim/nvim-lspconfig/blob/master/lua/lspconfig/server_configurations/eslint.lua#L47
+###### Description of changes
 
-I see in the PR that eslint wasn't in scope because of the need for `vscode-eslint`, but what else can be done?
+https://github.com/dotnet/core/blob/main/release-notes/6.0/6.0.19/6.0.19.md
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. use `nixos-unstable`
-2. add nodePackages.vscode-langservers-extracted to home.packages
-3. switch
-4. try to find `vscode-eslint-language-server`
+https://github.com/dotnet/core/blob/main/release-notes/7.0/7.0.8/7.0.8.md
 
-### Expected behavior
-`vscode-eslint-language-server` should be an accessible binary on `$PATH`
+###### Things done
 
-### Notify maintainers
-
-@Lord-Valen 
-@SuperSandro2000 
-@malob 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.5.0, macOS 13.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixpkgs"`
- - channels(aordonez): `"darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/239425
+GitHub: https://github.com/NixOS/nixpkgs/pull/239426
+base-commit: 2fe5772bfa154c81b9792c91427ecb72f320b455
