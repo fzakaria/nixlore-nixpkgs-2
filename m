@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oven-media-engine: 0.15.12 -> 0.15.13
-Date: Fri, 23 Jun 2023 13:50:39 +0000
-Message-ID: <239372.patch.abee20bb35f3@nixpkgs.nixlore.dev>
-In-Reply-To: <239372@nixpkgs.nixlore.dev>
-References: <239372@nixpkgs.nixlore.dev>
+Subject: Re: nodejs: node-gyp fails to build due to hardcoded Xcode SDK paths in patch
+Date: Fri, 23 Jun 2023 13:53:32 +0000
+Message-ID: <239371.c1604318524@nixpkgs.nixlore.dev>
+In-Reply-To: <239371@nixpkgs.nixlore.dev>
+References: <239371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239372/commits/abee20bb35f36b147a87c7ef316fe57b02076980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239371#issuecomment-1604318524
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/oven-media-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Maybe it is introducing new issues though.
 
-diff --git a/pkgs/servers/misc/oven-media-engine/default.nix b/pkgs/servers/misc/oven-media-engine/default.nix
-index c0801418b0ed..5bfaeb8e046b 100644
---- a/pkgs/servers/misc/oven-media-engine/default.nix
-+++ b/pkgs/servers/misc/oven-media-engine/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oven-media-engine";
--  version = "0.15.12";
-+  version = "0.15.13";
- 
-   src = fetchFromGitHub {
-     owner = "AirenSoft";
-     repo = "OvenMediaEngine";
-     rev = "v${version}";
--    sha256 = "sha256-0Q2gBDY0wxFAKDoodkY9YmfV/OHJfBaeoW33iz3x9xo=";
-+    sha256 = "sha256-CwWQg27i5CNbfFPhFx1bxS2XGH33OVq4sMhYIHgBHnQ=";
-   };
- 
-   sourceRoot = "source/src";
+Can confirm it does introduce new issues (unfortunately) where you are now impurely using your host system xcode tools (which don't always exist) instead of the nixpkgs ones
+
+I'll see if I can root this out. Can you give me an exact derivation/command to reproduce so I don't have to make my own?
