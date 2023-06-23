@@ -1,40 +1,15 @@
-From: "JesusSierralaya" <JesusSierralaya@users.noreply.github.com>
+From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: PyGLM
-Date: Fri, 23 Jun 2023 00:05:58 +0000
-Message-ID: <235502.c1603457864@nixpkgs.nixlore.dev>
-In-Reply-To: <235502@nixpkgs.nixlore.dev>
-References: <235502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
+Date: Fri, 23 Jun 2023 11:31:18 +0000
+Message-ID: <235081.c1604152071@nixpkgs.nixlore.dev>
+In-Reply-To: <235081@nixpkgs.nixlore.dev>
+References: <235081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235502#issuecomment-1603457864
-X-GitHub-Login: JesusSierralaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#issuecomment-1604152071
+X-GitHub-Login: utkarshgupta137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using version 2.5.7 without issues, but can't run the latest 2.7.0. Here's my code, which might be helpful from my configuration.nix
-```
- environment.systemPackages = with pkgs; [
-	wget
-        # more system packages
-  (python3.withPackages(ps: with ps; [
-    numpy
-    # more python packages
-    # PyGLM the most recent version has errors
-    (
-    buildPythonPackage rec {
-      pname = "PyGLM";
-      version = "2.5.7";
-      src = fetchPypi {
-        inherit pname version;
-        sha256 = "38fdff84e6416decffe1c5874632807d58b98c5508cca3579bb2f5332e099fd8";
-      };
-      doCheck = false;
-      #propagaBuildInputs = [
-      #];
-      }
-    )
-    # More packages
-  ]))
-  ];
-```
+I want airflow in my neovim python installation for LSP. How can I achieve that now that the Python package is removed? [Here](https://github.com/utkarshgupta137/nix-config/blob/main/home/programs/neovim.nix) is my neovim conf. I'm trying to use [this](https://nix-community.github.io/home-manager/options.html#opt-programs.neovim.extraPython3Packages) option.
