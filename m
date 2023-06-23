@@ -1,43 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lsprotocol: 2023.0.0a1 -> 2023.0.0a2
-Date: Fri, 23 Jun 2023 20:19:16 +0000
-Message-ID: <239443.c1604898649@nixpkgs.nixlore.dev>
-In-Reply-To: <239443@nixpkgs.nixlore.dev>
-References: <239443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jc: 1.23.2 -> 1.23.3
+Date: Fri, 23 Jun 2023 20:19:57 +0000
+Message-ID: <239422.r1495944514@nixpkgs.nixlore.dev>
+In-Reply-To: <239422@nixpkgs.nixlore.dev>
+References: <239422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239443#issuecomment-1604898649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239422#pullrequestreview-1495944514
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  25 packages built:
+Result of `nixpkgs-review pr 239422` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- cmake-language-server
-- cmake-language-server.dist
-- python310Packages.jedi-language-server
-- python310Packages.jedi-language-server.dist
-- python310Packages.lsprotocol
-- python310Packages.lsprotocol.dist
-- python310Packages.pygls
-- python310Packages.pygls.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- python310Packages.ruff-lsp
-- python310Packages.ruff-lsp.dist
-- python311Packages.jedi-language-server
-- python311Packages.jedi-language-server.dist
-- python311Packages.lsprotocol
-- python311Packages.lsprotocol.dist
-- python311Packages.pygls
-- python311Packages.pygls.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.ruff-lsp
-- python311Packages.ruff-lsp.dist
-- vimPlugins.YouCompleteMe
-- vscode-extensions.ms-python.python
-- ycmd
+  4 packages built:
+
+- jc (python310Packages.jc)
+- jc.dist (python310Packages.jc.dist)
+- python311Packages.jc
+- python311Packages.jc.dist
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
