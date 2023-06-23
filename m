@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llhttp: 8.1.0 -> 8.1.1
-Date: Fri, 23 Jun 2023 14:02:12 +0000
-Message-ID: <239376.patch.8c3a965df0d7@nixpkgs.nixlore.dev>
-In-Reply-To: <239376@nixpkgs.nixlore.dev>
-References: <239376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
+Date: Fri, 23 Jun 2023 14:12:02 +0000
+Message-ID: <239201.rc1239871414@nixpkgs.nixlore.dev>
+In-Reply-To: <239201.patch.6008246790d4@nixpkgs.nixlore.dev>
+References: <239201@nixpkgs.nixlore.dev> <239201.patch.6008246790d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239376/commits/8c3a965df0d7f67665dcecfbf8b40cbdb657860b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1239871414
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/llhttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -365,6 +366,16 @@ stdenv.mkDerivation (finalAttrs: {
+>    + ''
+>      shopt -s extglob
+>      patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
+> +  ''
+> +  # Set LD_LIBRARY_PATH so that the timesyncd service can find the libnss_resolve.so.2 library
+> +  + ''
+> +    substituteInPlace units/systemd-timesyncd.service.in \
 
-diff --git a/pkgs/development/libraries/llhttp/default.nix b/pkgs/development/libraries/llhttp/default.nix
-index 90f274c9e560..cba1ddcf2fc3 100644
---- a/pkgs/development/libraries/llhttp/default.nix
-+++ b/pkgs/development/libraries/llhttp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "llhttp";
--  version = "8.1.0";
-+  version = "8.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
-     rev = "release/v${version}";
--    hash = "sha256-pBGjcT5MiCSJI12TiH1XH5eAzIeylCdP/82L3o38BJo=";
-+    hash = "sha256-srAHKyYvdEGtjV7BwcKQArwAChRoZqTCfa/RefI/8wQ=";
-   };
- 
-   nativeBuildInputs = [
+We can move this into the 0020-*.patch directly, it'll be less brittle.
