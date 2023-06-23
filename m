@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.requests-pkcs12: 1.16 -> 1.18
-Date: Fri, 23 Jun 2023 09:28:16 +0000
-Message-ID: <239320.c1604002283@nixpkgs.nixlore.dev>
-In-Reply-To: <239320@nixpkgs.nixlore.dev>
-References: <239320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.14.7 -> 0.15.1
+Date: Fri, 23 Jun 2023 09:29:14 +0000
+Message-ID: <239309.c1604003368@nixpkgs.nixlore.dev>
+In-Reply-To: <239309@nixpkgs.nixlore.dev>
+References: <239309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239320#issuecomment-1604002283
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239309#issuecomment-1604003368
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+0.15.0 introduced some breaking changes (see [changelog](https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog)). According to the [Criteria for Backporting changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes), it means that we should not backport this on NixOS 23.05.
 
-  8 packages built:
-
-- python310Packages.pytenable
-- python310Packages.pytenable.dist
-- python310Packages.requests-pkcs12
-- python310Packages.requests-pkcs12.dist
-- python311Packages.pytenable
-- python311Packages.pytenable.dist
-- python311Packages.requests-pkcs12
-- python311Packages.requests-pkcs12.dist
+But then what is the right way to benefit from this PR within NixOS 23.05?
