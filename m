@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-fastly-exporter: 7.5.0 -> 7.5.1
-Date: Fri, 23 Jun 2023 19:25:39 +0000
-Message-ID: <239446.patch.b7510341d34c@nixpkgs.nixlore.dev>
-In-Reply-To: <239446@nixpkgs.nixlore.dev>
-References: <239446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyatv: 0.13.0 -> 0.13.1
+Date: Fri, 23 Jun 2023 19:34:01 +0000
+Message-ID: <239445.c1604783627@nixpkgs.nixlore.dev>
+In-Reply-To: <239445@nixpkgs.nixlore.dev>
+References: <239445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239446/commits/b7510341d34c8388a75af0d828a162ab23dd1cdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239445#issuecomment-1604783627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/fastly-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 239445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-index 9eb2a702d96f..f8a58f42b75c 100644
---- a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "fastly-exporter";
--  version = "7.5.0";
-+  version = "7.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "peterbourgon";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Am8TqolPP0m+57plvG0pzh69KDD7rfabLU+E35LE6aI=";
-+    sha256 = "sha256-eMmnPxjtEYpVHm4reJYBkJ3kkkqmAAhyZot020Stb4E=";
-   };
- 
-   vendorHash = null;
+  5 packages built:
+
+- home-assistant-component-tests.apple_tv
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
