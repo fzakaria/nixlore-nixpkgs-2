@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use cfg.host.pkgs
-Date: Fri, 23 Jun 2023 18:50:16 +0000
-Message-ID: <238596.c1604716487@nixpkgs.nixlore.dev>
-In-Reply-To: <238596@nixpkgs.nixlore.dev>
-References: <238596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: fix cross compilation, set strictDeps
+Date: Fri, 23 Jun 2023 18:53:54 +0000
+Message-ID: <238923.merged.1687546434@nixpkgs.nixlore.dev>
+In-Reply-To: <238923@nixpkgs.nixlore.dev>
+References: <238923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596#issuecomment-1604716487
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238923
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gabriella439 thank you for testing
-
-> _HOWEVER_, I had to also wipe the old `nixos.qcow2` image before it worked again.
-
-Sadly, I don't think there is anything we can do about that.
+Merged into master as c8b7f5e7ab65c5732f3b4b95cc3052fda56696f4.
