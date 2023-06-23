@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.0.1562 -> 9.0.1642
-Date: Fri, 23 Jun 2023 23:27:48 +0000
-Message-ID: <239484.patch.d684b0f78c7d@nixpkgs.nixlore.dev>
-In-Reply-To: <239484@nixpkgs.nixlore.dev>
-References: <239484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Move `ruff-lsp` and fix its wrapper
+Date: Fri, 23 Jun 2023 23:30:42 +0000
+Message-ID: <239476.rc1240502875@nixpkgs.nixlore.dev>
+In-Reply-To: <239476.rc1240489500@nixpkgs.nixlore.dev>
+References: <239476@nixpkgs.nixlore.dev> <239476.rc1240489500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239484/commits/d684b0f78c7d7b3b97704e9d90a99b669e8dee8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239476#discussion_r1240502875
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -291,6 +291,7 @@ mapAliases ({
+>    ruamel_base = ruamel-base; # added 2021-11-01
+>    ruamel_yaml = ruamel-yaml; # added 2021-11-01
+>    ruamel_yaml_clib = ruamel-yaml-clib; # added 2021-11-01
+> +  ruff-lsp = throw "ruff-lsp was promoted to a top-level attribute"; # added 2023-06-23
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 11509795b546..728ab5eb54c9 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.0.1562";
-+  version = "9.0.1642";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-+QKh3CxSjwcJ+Rj9RHYHRKSZixkfA1ZCAPDIyV/Npt8=";
-+    hash = "sha256-WWj8lZZtnGrv3pxu77otBKixS3ciLcznCyPk/iGryg4=";
-   };
- 
-   enableParallelBuilding = true;
+Oh neat
