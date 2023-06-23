@@ -1,38 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-circle: 23.06.11 -> 23.06.21
-Date: Fri, 23 Jun 2023 16:16:55 +0000
-Message-ID: <239408.patch.39cec05d6aab@nixpkgs.nixlore.dev>
-In-Reply-To: <239408@nixpkgs.nixlore.dev>
-References: <239408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: buildDotnetModule: exclude local references in fetch-deps
+Date: Fri, 23 Jun 2023 16:16:59 +0000
+Message-ID: <239382.c1604507345@nixpkgs.nixlore.dev>
+In-Reply-To: <239382@nixpkgs.nixlore.dev>
+References: <239382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239408/commits/39cec05d6aabe76fd1c5f4cbccca0528560bad6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239382#issuecomment-1604507345
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-circle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 239382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-index a63f28e92642..0c37cd29cb87 100644
---- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-circle";
--  version = "23.06.11";
-+  version = "23.06.21";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-bEUT6hBAKyilbUWSbyvGRuIwatooJ3k/mvVJg1PncjA=";
-+    sha256 = "sha256-FoyBO/4AB1tEHTFyQoYB/rDK+HZfFAE9c3nVULTaWpM=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+  1 package marked as broken and skipped:
+
+- github-runner
+
+  52 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- btcpayserver-altcoins
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnetPackages.csharp-language-server-protocol
+- eventstore
+- fable
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- git-credential-manager
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- pbm
+- pinta
+- ps3-disc-dumper
+- python310Packages.clr-loader
+- python310Packages.clr-loader.dist
+- python310Packages.pythonnet
+- python310Packages.pythonnet.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tests.dotnet.project-references
+- tone
+- wasabibackend
+- xivlauncher
