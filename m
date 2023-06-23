@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] imath: 3.1.7 -> 3.1.9
-Date: Fri, 23 Jun 2023 06:45:22 +0000
-Message-ID: <239304.patch.9e7e0fedef6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gst_all_1.gst-plugins-bad: add opencvSupport option
+Date: Fri, 23 Jun 2023 06:45:23 +0000
+Message-ID: <239304.patch.42abe23c1354@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/9e7e0fedef6d9639dd80d4856abfbbb1dc25ae4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/42abe23c135498bef5134547d8ee8f5a8841a0e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gst-plugins-bad is used by a lot of packages, and opencv has `enableCuda` option. Forcing people to only use opencv when necessary reduces rebuild size when `config.cudaSupport = true`
 ---
- pkgs/development/libraries/imath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/imath/default.nix b/pkgs/development/libraries/imath/default.nix
-index 675167aaf21b..17d5f57c76c1 100644
---- a/pkgs/development/libraries/imath/default.nix
-+++ b/pkgs/development/libraries/imath/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imath";
--  version = "3.1.7";
-+  version = "3.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "imath";
-     rev = "v${version}";
--    sha256 = "sha256-8TkrRqQYnp9Ho8jT22EQCEBIjlRWYlOAZSNOnJ5zCM0=";
-+    sha256 = "sha256-NcGiYz7jbxLyVd80lOIyN3zXcC4mHh+dcFEY4Kqw9BY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index ccfbd892a97d..e05e446a9418 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -14,6 +14,8 @@
+ , enableZbar ? false
+ , faacSupport ? false
+ , faac
++, opencvSupport ? false
++, opencv4
+ , faad2
+ , ldacbt
+ , libass
+@@ -54,7 +56,6 @@
+ , libusb1
+ , neon
+ , openal
+-, opencv4
+ , openexr_3
+ , openh264
+ , libopenmpt
+@@ -171,7 +172,6 @@ stdenv.mkDerivation rec {
+     libusb1
+     neon
+     openal
+-    opencv4
+     openexr_3
+     openh264
+     rtmpdump
+@@ -192,6 +192,8 @@ stdenv.mkDerivation rec {
+     libfreeaptx
+     zxing-cpp
+     usrsctp
++  ] ++ lib.optionals opencvSupport [
++    opencv4
+   ] ++ lib.optionals enableZbar [
+     zbar
+   ] ++ lib.optionals faacSupport [
+@@ -292,6 +294,7 @@ stdenv.mkDerivation rec {
+     "-Dgs=disabled" # depends on `google-cloud-cpp`
+     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
+     "-Dopenaptx=enabled" # since gstreamer-1.20.1 `libfreeaptx` is supported for circumventing the dubious license conflict with `libopenaptx`
++    "-Dopencv=${if opencvSupport then "enabled" else "disabled"}" # Reduces rebuild size when `config.cudaSupport = true`
+     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
+     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
+     (lib.mesonEnable "doc" enableDocumentation)
