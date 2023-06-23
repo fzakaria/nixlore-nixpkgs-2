@@ -1,19 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-language-server: init at 0.8.0
-Date: Fri, 23 Jun 2023 17:15:40 +0000
-Message-ID: <239411.c1604578517@nixpkgs.nixlore.dev>
-In-Reply-To: <239411@nixpkgs.nixlore.dev>
-References: <239411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.05] `nixos/nixpkgs`: Don't check when `_module.args.pkgs` is set
+Date: Fri, 23 Jun 2023 17:18:18 +0000
+Message-ID: <239417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239411#issuecomment-1604578517
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239417
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #238136.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- csharp-language-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239417
+base-commit: b64683c81e70fa23678c5d4cef419d1514ca3649
