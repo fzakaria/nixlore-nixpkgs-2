@@ -1,46 +1,56 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] WIP: buildDotnetModule: exclude local references in fetch-deps
-Date: Fri, 23 Jun 2023 14:28:16 +0000
-Message-ID: <239382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildDotnetModule: add dontPublish flag
+Date: Fri, 23 Jun 2023 14:28:17 +0000
+Message-ID: <239382.patch.b3d889766749@nixpkgs.nixlore.dev>
+In-Reply-To: <239382@nixpkgs.nixlore.dev>
+References: <239382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239382/commits/b3d8897667499d41ef8e767910aa2c5b2d56a0bc
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently, adding a reference with `projectReferences` doesn't stop the dependency from being added to the lock-file by `fetch-deps`.
-
-This PR includes a pulling out one of the `omnisharp-roslyn` dependencies in order to build it from source.  I'll drop that from the final version unless anyone objects, but I wanted a real-world example of using `projectReferences`.  It wasn't just an arbitrary choice however, as I have a patch I need to apply to it.
-
-###### Things done
-
-- split the nuget sources so there's one containing sdk+references (local), and use that for fetch-deps
-
-- instead of passing an exclude list to nuget-to-nix, we add a source and exclude local package references from the lock-file
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239382
-base-commit: 86cee7cad38f57e35f3705d9f5968121e6cba17d
+ .../dotnet/build-dotnet-module/default.nix         |  1 +
+ .../hooks/dotnet-install-hook.sh                   | 14 ++++++++------
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index a9c49d1e526e..87be286b025c 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -41,6 +41,7 @@
+   # Unfortunately, dotnet has no method for doing this automatically.
+   # If unset, all executables in the projects root will get installed. This may cause bloat!
+ , executables ? null
++, dontPublish ? false
+   # Packs a project as a `nupkg`, and installs it to `$out/share`. If set to `true`, the derivation can be used as a dependency for another dotnet project by adding it to `projectReferences`.
+ , packNupkg ? false
+   # The packages project file, which contains instructions on how to compile it. This can be an array of multiple project files as well.
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+index 8035b42d0860..930103437c32 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+@@ -51,12 +51,14 @@ dotnetInstallHook() {
+              ${dotnetFlags[@]}
+     }
+ 
+-    if (( "${#projectFile[@]}" == 0 )); then
+-        dotnetPublish
+-    else
+-        for project in ${projectFile[@]}; do
+-            dotnetPublish "$project"
+-        done
++    if [[ -z "${dontPublish-}" ]]; then
++        if (( "${#projectFile[@]}" == 0 )); then
++            dotnetPublish
++        else
++            for project in ${projectFile[@]}; do
++                dotnetPublish "$project"
++            done
++        fi
+     fi
+ 
+     if [[ "${packNupkg-}" ]]; then
