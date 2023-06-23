@@ -1,17 +1,44 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kidanger" <kidanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Upgrade from PHP 8.1 to 8.2 as default PHP
-Date: Fri, 23 Jun 2023 20:31:52 +0000
-Message-ID: <239449.c1604915981@nixpkgs.nixlore.dev>
-In-Reply-To: <239449@nixpkgs.nixlore.dev>
-References: <239449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
+Date: Fri, 23 Jun 2023 20:33:43 +0000
+Message-ID: <239458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239449#issuecomment-1604915981
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458
+X-GitHub-Login: kidanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not upgrade? It's not like we're dropping 8.1 and people can still use it if they like. Other distros (even debian, https://www.debian.org/News/2023/20230610) is shipping PHP 8.2 by default.
+###### Description of changes
 
-Regarding the question "What is the best moment to switch the default PHP version?" I don't have a strong opinion on this either and I don't know what would be the best approach with this. I guess we definitely should do that before the end of the active support. So technically, this PR is fine!
+Diff: https://github.com/OSGeo/gdal/compare/v3.6.4...v3.7.0
+
+Changelog: https://github.com/OSGeo/gdal/blob/v3.7.0/NEWS.md
+
+This PR contains one patch over the draft PR #232222. Closes #231955.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239458
+base-commit: 4959cd51c6731a0e2fe92eaf0c9288f98333e2b5
