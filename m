@@ -1,37 +1,36 @@
 From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Licenses: Add Sustainable Use License
-Date: Fri, 23 Jun 2023 20:21:19 +0000
-Message-ID: <239455.patch.5ff8df5584e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Licenses: Update n8n to use licenses.sustainableUse
+Date: Fri, 23 Jun 2023 20:21:20 +0000
+Message-ID: <239455.patch.ffdeea83d688@nixpkgs.nixlore.dev>
 In-Reply-To: <239455@nixpkgs.nixlore.dev>
 References: <239455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239455/commits/5ff8df5584e06d8682a9490cbe4c107047f309b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239455/commits/ffdeea83d688fd91b509209cf6ed03e1cbda342f
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/networking/n8n/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index c7e5b14a37c0..a92e8e0792e5 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -995,6 +995,14 @@ in mkLicense lset) ({
-     url = "https://github.com/thestk/stk/blob/master/LICENSE";
+diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
+index e77bd7963b85..26c7d17ff9e1 100644
+--- a/pkgs/applications/networking/n8n/default.nix
++++ b/pkgs/applications/networking/n8n/default.nix
+@@ -38,12 +38,6 @@ nodePackages.n8n.override {
+   meta = with lib; {
+     description = "Free and source-available fair-code licensed workflow automation tool. Easily automate tasks across different services.";
+     maintainers = with maintainers; [ freezeboy k900 ];
+-    license = {
+-      fullName = "Sustainable Use License";
+-      url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
+-      free = false;
+-      # only free to redistribute "for non-commercial purposes"
+-      redistributable = false;
+-    };
++    license = licenses.sustainableUse;
    };
- 
-+  sustainableUse = {
-+    shortName = "sustainable";
-+    fullName = "Sustainable Use License";
-+    url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
-+    free = false;
-+    redistributable = false; # only free to redistribute "for non-commercial purposes"
-+  };
-+
-   tsl = {
-     shortName = "TSL";
-     fullName = "Timescale License Agreegment";
+ }
