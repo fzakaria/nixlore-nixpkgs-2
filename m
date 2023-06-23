@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.libargon2: fix build
-Date: Fri, 23 Jun 2023 11:28:51 +0000
-Message-ID: <239036.r1494971447@nixpkgs.nixlore.dev>
-In-Reply-To: <239036@nixpkgs.nixlore.dev>
-References: <239036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reiserfsprogs: 3.6.24 -> 3.6.27
+Date: Fri, 23 Jun 2023 11:29:20 +0000
+Message-ID: <238992.merged.1687519760@nixpkgs.nixlore.dev>
+In-Reply-To: <238992@nixpkgs.nixlore.dev>
+References: <238992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239036#pullrequestreview-1494971447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238992
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 06096c992c6ad638f54779f59633e60008b2b52c.
