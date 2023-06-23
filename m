@@ -1,36 +1,37 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] mirrors: Remove `roy`
-Date: Fri, 23 Jun 2023 06:46:13 +0000
-Message-ID: <239304.patch.6c0f4e3b1061@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] cups: 2.4.3 -> 2.4.5
+Date: Fri, 23 Jun 2023 06:46:14 +0000
+Message-ID: <239304.patch.1ff6509383f4@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/6c0f4e3b106109cb395d4f89dcca22eff9f0daf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/1ff6509383f4c74976b1d78702a1c8190aa5669a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Roy Marples now releases his code via GitHub.
+Diff: https://github.com/OpenPrinting/cups/compare/None...v2.4.4
 ---
- pkgs/build-support/fetchurl/mirrors.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 2f12be0a897d..2546b8e6dc99 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -175,12 +175,6 @@
-     "https://download.qt.io/"
-   ];
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 44e46355d0bf..7c809f0c964c 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -23,11 +23,11 @@
  
--  # Roy marples mirrors
--  roy = [
--    "https://roy.marples.name/downloads/"
--    "https://cflags.cc/roy/"
--  ];
--
-   # Sage mirrors (https://www.sagemath.org/mirrors.html)
-   sageupstream = [
-     # Africa (HTTPS)
+ stdenv.mkDerivation rec {
+   pname = "cups";
+-  version = "2.4.3";
++  version = "2.4.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+-    sha256 = "sha256-nd65jyDpyfSvEhwrEFPnQgt5vWdw8a3tKGYwPSdSb28=";
++    sha256 = "sha256-mkBN5V90UlsKaFHfDP3r+hIVrsDnwve+a5sJtpFvsAA=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
