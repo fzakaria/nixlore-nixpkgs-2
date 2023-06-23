@@ -1,45 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] maturin: 1.0.1 -> 1.1.0
-Date: Fri, 23 Jun 2023 06:46:44 +0000
-Message-ID: <239304.patch.e4770e34b20c@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python310Packages.pydantic: 1.10.8 -> 1.10.9
+Date: Fri, 23 Jun 2023 06:46:45 +0000
+Message-ID: <239304.patch.d95b8c39c8f0@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/e4770e34b20cb75e262e80651e43ba67b3478c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/d95b8c39c8f066a401cf327de24f4af9f5604599
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: PyO3/maturin@v1.0.1...v1.1.0
+Diff: https://github.com/pydantic/pydantic/compare/refs/tags/v1.10.8...v1.10.9
 
-Changelog: https://github.com/PyO3/maturin/blob/v1.1.0/Changelog.md
+Changelog: https://github.com/pydantic/pydantic/blob/v1.10.9/HISTORY.md
 ---
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pydantic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 27691c748a9a..eb2bf54f299b 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 1a2851158c52..832f82adb247 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -32,7 +32,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.0.1";
-+  version = "1.1.0";
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "1.10.8";
++  version = "1.10.9";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-iVN6LpikU+TP4P9ZJUVQR/ZNkRHjYLgdDA0aQeWMZfA=";
-+    hash = "sha256-UH+qOKKQdWXQZZMtrihbWmKaUoSy1NciGh9UTtS/W5E=";
+   outputs = [
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+     owner = "pydantic";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4oJoDlP1grLblF0ppqYM1GYEyNMEM9FssFQjacipmms=";
++    hash = "sha256-POqMxBJUFFS1TnO9h5W7jYwFlukBOng0zbtq4kzmMB4=";
    };
  
--  cargoHash = "sha256-iX4cbZ0PV0/o42f1QKNlAkwHEif2fu+RvhdzH7tWOZE=";
-+  cargoHash = "sha256-EGgVPRaofia+AwXSr6X4Aa8jbk5qDkXg1XvMoEp0qMQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+   postPatch = ''
