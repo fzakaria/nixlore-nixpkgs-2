@@ -1,25 +1,42 @@
-From: "nesteroff" <nesteroff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
-Date: Fri, 23 Jun 2023 14:27:44 +0000
-Message-ID: <239201.rc1239890224@nixpkgs.nixlore.dev>
-In-Reply-To: <239201.rc1239871414@nixpkgs.nixlore.dev>
-References: <239201@nixpkgs.nixlore.dev> <239201.rc1239871414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-insta: 1.29.0 -> 1.30.0
+Date: Fri, 23 Jun 2023 14:28:04 +0000
+Message-ID: <239381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#discussion_r1239890224
-X-GitHub-Login: nesteroff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239381
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -365,6 +366,16 @@ stdenv.mkDerivation (finalAttrs: {
->    + ''
->      shopt -s extglob
->      patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
-> +  ''
-> +  # Set LD_LIBRARY_PATH so that the timesyncd service can find the libnss_resolve.so.2 library
-> +  + ''
-> +    substituteInPlace units/systemd-timesyncd.service.in \
+Diff: https://github.com/mitsuhiko/insta/compare/refs/tags/1.29.0...1.30.0
 
-Here I'm setting LD_LIBRARY_PATH to $out/lib so that it can find libnss_resolve.so.2 in thy systemd directory which is always different like /nix/store/7d5lp02lnh4kcivmwkwx75g0a1z06znw-systemd/lib/. Is there a way to add it to the 0020-*.patch?
+Changelog: https://github.com/mitsuhiko/insta/blob/1.30.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239381
+base-commit: 86cee7cad38f57e35f3705d9f5968121e6cba17d
