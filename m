@@ -1,47 +1,61 @@
-From: "James Kay" <james@hadean.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] makeWrapper: fix flag handling
-Date: Fri, 23 Jun 2023 06:45:32 +0000
-Message-ID: <239304.patch.40fbc979883a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] libclc: fix .pc paths
+Date: Fri, 23 Jun 2023 06:45:33 +0000
+Message-ID: <239304.patch.0ff0ba125cec@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/40fbc979883a11c91138a4ef45f0eeeddd4a9637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/0ff0ba125cecf7e60246b82e021a084742f47069
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `--add-flags` is not used, `flagsBefore` is unset.  This causes an error when invoking `makeWrapper` from a context that sets `-o nounset`, as is done in `buildDotnetModule`.
-This change makes `makeWrapper` safe for use in these conditions.
 ---
- pkgs/build-support/setup-hooks/make-wrapper.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libclc/default.nix          |  7 ++++---
+ .../libraries/libclc/libclc-gnu-install-dirs.patch     | 10 ++++++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/libclc/libclc-gnu-install-dirs.patch
 
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-index 4932e934ec16..11b332bfc3eb 100644
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
-@@ -166,11 +166,11 @@ makeShellWrapper() {
-         elif [[ "$p" == "--add-flags" ]]; then
-             flags="${params[$((n + 1))]}"
-             n=$((n + 1))
--            flagsBefore="$flagsBefore $flags"
-+            flagsBefore="${flagsBefore-} $flags"
-         elif [[ "$p" == "--append-flags" ]]; then
-             flags="${params[$((n + 1))]}"
-             n=$((n + 1))
--            flagsAfter="$flagsAfter $flags"
-+            flagsAfter="${flagsAfter-} $flags"
-         elif [[ "$p" == "--argv0" ]]; then
-             argv0="${params[$((n + 1))]}"
-             n=$((n + 1))
-@@ -183,7 +183,7 @@ makeShellWrapper() {
-     done
+diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+index 1db2819a57b5..a0b8cb8efa08 100644
+--- a/pkgs/development/libraries/libclc/default.nix
++++ b/pkgs/development/libraries/libclc/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
  
-     echo exec ${argv0:+-a \"$argv0\"} \""$original"\" \
--         "$flagsBefore" '"$@"' "$flagsAfter" >> "$wrapper"
-+         "${flagsBefore-}" '"$@"' "${flagsAfter-}" >> "$wrapper"
+   outputs = [ "out" "dev" ];
  
-     chmod +x "$wrapper"
- }
++  patches = [
++    ./libclc-gnu-install-dirs.patch
++  ];
++
+   # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+@@ -35,9 +39,6 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja python3 ];
+   buildInputs = [ llvm_14 ];
+   strictDeps = true;
+-  cmakeFlags = [
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-  ];
+ 
+   postInstall = ''
+     install -Dt $dev/bin prepare_builtins
+diff --git a/pkgs/development/libraries/libclc/libclc-gnu-install-dirs.patch b/pkgs/development/libraries/libclc/libclc-gnu-install-dirs.patch
+new file mode 100644
+index 000000000000..1e5108a27c38
+--- /dev/null
++++ b/pkgs/development/libraries/libclc/libclc-gnu-install-dirs.patch
+@@ -0,0 +1,10 @@
++--- a/libclc.pc.in
+++++ b/libclc.pc.in
++@@ -1,5 +1,5 @@
++-includedir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@
++-libexecdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_DATADIR@/clc
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+++libexecdir=@CMAKE_INSTALL_FULL_DATADIR@/clc
++ 
++ Name: libclc
++ Description: Library requirements of the OpenCL C programming language
