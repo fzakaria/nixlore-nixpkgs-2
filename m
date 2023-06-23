@@ -1,20 +1,30 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: 15.0.1 -> 20.0.0, enable javaFX and webkit
-Date: Fri, 23 Jun 2023 06:39:43 +0000
-Message-ID: <239254.c1603752233@nixpkgs.nixlore.dev>
-In-Reply-To: <239254@nixpkgs.nixlore.dev>
-References: <239254@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-06-23
+Date: Fri, 23 Jun 2023 06:45:18 +0000
+Message-ID: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239254#issuecomment-1603752233
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+##### Helpful links
 
-  2 packages built:
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/237233
+- - - 
+##### Mass breakages
+(will be edited based on progress)
 
-- scenebuilder
-- scenic-view
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239304
+base-commit: e98c3025216bde4a3c5a51ab58882e7a64ea2bb7
