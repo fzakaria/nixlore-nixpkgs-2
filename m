@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.14.7 -> 0.15.1
-Date: Fri, 23 Jun 2023 09:51:55 +0000
-Message-ID: <239309.c1604029315@nixpkgs.nixlore.dev>
-In-Reply-To: <239309@nixpkgs.nixlore.dev>
-References: <239309@nixpkgs.nixlore.dev>
+Subject: Re: Program linked to the wrong libc.so.6 after updated nixpkgs flake input to 23.05 (version `GLIBC_ABI_DT_RELR' not found)
+Date: Fri, 23 Jun 2023 09:53:20 +0000
+Message-ID: <239111.c1604030828@nixpkgs.nixlore.dev>
+In-Reply-To: <239111@nixpkgs.nixlore.dev>
+References: <239111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239309#issuecomment-1604029315
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239111#issuecomment-1604030828
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then maybe just don't, that's the cost of being stable.
+Are you able to reproduce this using a build that occurs inside a derivation?  Ideally one for which you can post a `nix` expression that reproduces the issue.
+
+Your issue shows you running `cargo` from the command line -- which, frankly, is a strategy laden with landmines.  `cargo` will happily look all over the filesystem for `libc`s to link with; nothing is constraining its view of what are/aren't acceptable paths.
