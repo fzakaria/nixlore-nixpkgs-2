@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Fri, 23 Jun 2023 11:44:03 +0000
-Message-ID: <239349.r1494973238@nixpkgs.nixlore.dev>
-In-Reply-To: <239349@nixpkgs.nixlore.dev>
-References: <239349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging-next] Vulkan 1.3.254 (mostly)
+Date: Fri, 23 Jun 2023 11:44:12 +0000
+Message-ID: <239328.merged.1687520652@nixpkgs.nixlore.dev>
+In-Reply-To: <239328@nixpkgs.nixlore.dev>
+References: <239328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#pullrequestreview-1494973238
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239328
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On this commit (0ab50cfea23ff108aee2888125f5b9187af8a220) it shows the configuration pop up fine, I did not see any tkinter problem (#238990). Not tested with an actual silhouette though.
+Merged into staging-next as 85f7a6dadc79740784049034c7025829c9cd93b6.
