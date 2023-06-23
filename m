@@ -1,43 +1,63 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/60] python3Packages.langchain: 0.0.201 -> 0.0.207
-Date: Fri, 23 Jun 2023 03:16:02 +0000
-Message-ID: <239281.patch.5f63303943ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/60] vmTools: download debs from snapshot URLs
+Date: Fri, 23 Jun 2023 03:16:03 +0000
+Message-ID: <239281.patch.7a03af261e90@nixpkgs.nixlore.dev>
 In-Reply-To: <239281@nixpkgs.nixlore.dev>
 References: <239281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/5f63303943ba1020153da02278013a8b07b9532f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/7a03af261e90d4aa551161a18246bd27cbe6d0a6
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.201...v0.0.207
+The deb files we want are no longer available in the Debian mirrors,
+so we need to download them from the snapshots we download the package
+lists from.
 
-Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.207
+This makes it possible to build the os-prober NixOS test again.
 ---
- pkgs/development/python-modules/langchain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/vm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 5b6809023c3a..139380b3c77a 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -77,7 +77,7 @@
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 403bc9b1d2da..5cc107d2c4a8 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1018,7 +1018,7 @@ rec {
+         url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/buster/main/binary-i386/Packages.xz";
+         hash = "sha256-n9JquhtZgxw3qr9BX0MQoY3ZTIHN0dit+iru3DC31UY=";
+       };
+-      urlPrefix = "mirror://debian";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20221126T084953Z";
+       packages = commonDebianPackages;
+     };
  
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.0.201";
-+  version = "0.0.207";
-   format = "pyproject";
+@@ -1029,7 +1029,7 @@ rec {
+         url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/buster/main/binary-amd64/Packages.xz";
+         hash = "sha256-YukIIB3u87jgp9oudwklsxyKVKjSL618wFgDSXiFmjU=";
+       };
+-      urlPrefix = "mirror://debian";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20221126T084953Z";
+       packages = commonDebianPackages;
+     };
  
-   disabled = pythonOlder "3.8";
-@@ -86,7 +86,7 @@ buildPythonPackage rec {
-     owner = "hwchase17";
-     repo = "langchain";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+mS6rKypDrlKFg+c0GPAZ0YX7UYN+mlilnbX2hptLt0=";
-+    hash = "sha256-/gPkgHcHHyFAhPF4hqEMkOaHV9Z1159ZdB2lwtsJEKE=";
+@@ -1040,7 +1040,7 @@ rec {
+         url = "https://snapshot.debian.org/archive/debian/20230131T034648Z/dists/bullseye/main/binary-i386/Packages.xz";
+         hash = "sha256-z9eG7RlvelEnZAaeCfIO+XxTZVL3d+zTA7ShU43l/pw=";
+       };
+-      urlPrefix = "mirror://debian";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20230131T034648Z";
+       packages = commonDebianPackages;
+     };
+ 
+@@ -1051,7 +1051,7 @@ rec {
+         url = "https://snapshot.debian.org/archive/debian/20230131T034648Z/dists/bullseye/main/binary-amd64/Packages.xz";
+         hash = "sha256-mz0eCWdn6uWt40OxsSPheHzEnMeLE52yR/vpb48/VF0=";
+       };
+-      urlPrefix = "mirror://debian";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20230131T034648Z";
+       packages = commonDebianPackages;
+     };
    };
- 
-   postPatch = ''
