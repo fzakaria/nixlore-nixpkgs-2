@@ -1,33 +1,46 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.esbenp.prettier-vscode: 9.14.0 -> 9.16.0
-Date: Fri, 23 Jun 2023 06:45:50 +0000
-Message-ID: <239305.patch.272a52f9a405@nixpkgs.nixlore.dev>
-In-Reply-To: <239305@nixpkgs.nixlore.dev>
-References: <239305@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.pydantic: fix doctests race
+Date: Fri, 23 Jun 2023 06:45:51 +0000
+Message-ID: <239304.patch.224a94882a57@nixpkgs.nixlore.dev>
+In-Reply-To: <239304@nixpkgs.nixlore.dev>
+References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239305/commits/272a52f9a40501a115717bf5c13471dddca84c78
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/224a94882a57c4d5410d017d3de3884e6e889c88
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydantic/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4129ca37172a..17fe2b3f81bd 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1222,8 +1222,8 @@ let
-         mktplcRef = {
-           name = "prettier-vscode";
-           publisher = "esbenp";
--          version = "9.14.0";
--          sha256 = "sha256-0eb3W9SErsqPofjR1DaChDghvWOQFSYIMnnWbu8GiHY=";
-+          version = "9.16.0";
-+          sha256 = "sha256-MF+mPhX4Q6wi7FxfaWG6fNJHY6EsTWOX+9UmN0iIZGU=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 1a2851158c52..7312c4aac1bf 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -6,6 +6,7 @@
+ , devtools
+ , email-validator
+ , fetchFromGitHub
++, fetchpatch
+ , pytest-mock
+ , pytestCheckHook
+ , python-dotenv
+@@ -50,6 +51,15 @@ buildPythonPackage rec {
+     hash = "sha256-4oJoDlP1grLblF0ppqYM1GYEyNMEM9FssFQjacipmms=";
+   };
+ 
++  patches = [
++    # Fixes racy doctests build failures on really fast machines
++    # FIXME: remove after next release
++    (fetchpatch {
++      url = "https://github.com/pydantic/pydantic/pull/6103/commits/f05014a30340e608155683aaca17d275f93a0380.diff";
++      hash = "sha256-sr47hpl37SSFFbK+/h3hGlF6Pl6L8XPKDU0lZZV7Vzs=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i '/flake8/ d' Makefile
+   '';
