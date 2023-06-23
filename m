@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Fri, 23 Jun 2023 10:22:58 +0000
-Message-ID: <238331.r1494880730@nixpkgs.nixlore.dev>
-In-Reply-To: <238331@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
+Date: Fri, 23 Jun 2023 10:32:07 +0000
+Message-ID: <238421.c1604081782@nixpkgs.nixlore.dev>
+In-Reply-To: <238421@nixpkgs.nixlore.dev>
+References: <238421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#pullrequestreview-1494880730
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#issuecomment-1604081782
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The same restriction should apply to "mere" warnings as well.
+To be clearer about @drishal's comment, the `unpackPhase` this derivation has is no longer necessary after `dpkg` got a setup hook to automagically handle it in #225504 (and because it uses `rec {}` and `${src}` just overriding `src` is not enough for overriding the derivation)
 
-We need to make the alternative - the new functions - widely available before adding any warnings.
-As mentioned before, we shouldn't bother third party maintainers with this migration. Their migration should be instantaneous. That implies no warnings until it's time to perform the migration, because otherwise we'll both users, who will then bother the third party maintainers, who will implement the change, break the stable release, implement a version conditional, etc. This is just about the worst UX outcome, for an issue that's not even urgent.
-
-Please first make a PR (this one or a new one) that does not remove the functions and does not change the functions' behavior.
+The manual `unpackPhase` should be removed now, if you'd like to incorporate that change into this PR as well. Thank you for your contribution @devpikachu!
