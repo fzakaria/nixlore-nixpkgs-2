@@ -1,44 +1,71 @@
-From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
+From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3_regc: init at 3.10.11
-Date: Fri, 23 Jun 2023 19:08:59 +0000
-Message-ID: <239436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3_regc: init at 3.10.11
+Date: Fri, 23 Jun 2023 19:09:00 +0000
+Message-ID: <239436.patch.67a002915d04@nixpkgs.nixlore.dev>
+In-Reply-To: <239436@nixpkgs.nixlore.dev>
+References: <239436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239436/commits/67a002915d04e2cfd8ede5fc4311a9352e9c6ea6
 X-GitHub-Login: ProducerMatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-RegCPython is a new version of CPython that uses registers instead of a stack. This results in better performance.
-
-I've implemented it as an override of a regular Python package, it seems to work fine. Let me know if I should change strategies somehow.
-
-I couldn't figure out if there were any tests I could run against it. I think this interpreter isn't compatible with every package but would be nice to know which.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239436
-base-commit: d9a2741d79d4993d6b8c01a4734fbd737fd1a7b6
+ .../interpreters/python/regcpython/3-10.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/regcpython/3-10.nix
+
+diff --git a/pkgs/development/interpreters/python/regcpython/3-10.nix b/pkgs/development/interpreters/python/regcpython/3-10.nix
+new file mode 100644
+index 000000000000..dc01723f6adf
+--- /dev/null
++++ b/pkgs/development/interpreters/python/regcpython/3-10.nix
+@@ -0,0 +1,31 @@
++{ config, lib, pkgs, ... }:
++
++(pkgs.python310.overrideAttrs (old: {
++  src = pkgs.fetchFromGitHub {
++    owner = "zq1997";
++    repo = "RegCPython";
++    rev = "a589237a3e306ab9c6c9a24e2971e850f7ebacb6";
++    sha256 = "sha256-baHSTh0JRuAiG0HORk0NlCDmIB4njW00tPNOF0lXu60=";
++  };
++  version = "3.10.11_regc";
++  meta = {
++    description = "A register-based version of CPython";
++    longDescription = ''
++      - compile it as you would compile CPython,
++      - install it like you would install CPython,
++      - use it as you you would use CPython,
++      - but RegCPython is faster.
++    '';
++    homepage = "https://github.com/zq1997/RegCPython";
++    changelog = "https://github.com/zq1997/RegCPython/commit/a589237a3e306ab9c6c9a24e2971e850f7ebacb6";
++    maintainers = with lib.maintainers; [ ProducerMatt ];
++  };
++})).override {
++  sourceVersion = {
++    major = "3";
++    minor = "10";
++    path = "11";
++    patch = "";
++    suffix = "_regc";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19805c0d4c8a..d98b1a57475a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17400,6 +17400,9 @@ with pkgs;
+   pythonInterpreters = callPackage ./../development/interpreters/python { };
+   inherit (pythonInterpreters) python27 python38 python39 python310 python311 python312 python3Minimal pypy27 pypy39 pypy38 pypy37 rustpython;
+ 
++  python310_regc = callPackage ./../development/interpreters/python/regcpython/3-10.nix { };
++  python3_regc = python310_regc;
++
+   # List of extensions with overrides to apply to all Python package sets.
+   pythonPackagesExtensions = [ ];
+   # Python package sets.
