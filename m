@@ -1,79 +1,58 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-dotnet: add test for projectReferences
-Date: Fri, 23 Jun 2023 11:57:24 +0000
-Message-ID: <239352.patch.3735c76ec34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-dotnet-module: fix projectReference
+Date: Fri, 23 Jun 2023 11:57:25 +0000
+Message-ID: <239352.patch.824ddfc35daa@nixpkgs.nixlore.dev>
 In-Reply-To: <239352@nixpkgs.nixlore.dev>
 References: <239352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239352/commits/3735c76ec34ff6a82b31e6fe78a00021037527da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239352/commits/824ddfc35daa13735a313a4251b7076277dcba44
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though it's follwing the documentation, the 'console' test
-currently fails because buildDotnetModule isn't handling
-projectReferences properly.
+mkNugetSource expects packages in the root of the paths passed to it.
+Outputs from packNupkgs were under $out/share/, so they were being
+missed.  This fixes 'dotnet-sdk.tests.console'.
 ---
- .../compilers/dotnet/build-dotnet.nix         | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ .../dotnet/build-dotnet-module/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index 036d72a65358..7a0609a147d5 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -24,6 +24,8 @@ assert if type == "sdk" then packages != null else true;
- , runCommand
- , writeShellScript
- , mkNugetDeps
-+, buildDotnetModule
-+, emptyDirectory
- }:
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 07e62835956f..6cfde4bed36f 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -99,10 +99,10 @@ let
+       else dotnetCorePackages.systemToDotnetRid stdenvNoCC.targetPlatform.system;
+   }) dotnetConfigureHook dotnetBuildHook dotnetCheckHook dotnetInstallHook dotnetFixupHook;
  
- let
-@@ -139,6 +141,8 @@ stdenv.mkDerivation (finalAttrs: rec {
-       '' else null;
+-  localDeps =
+-    if (projectReferences != [ ])
+-    then linkFarmFromDrvs "${name}-project-references" projectReferences
+-    else null;
++  localSource = mkNugetSource {
++    name = "${name}-local-source";
++    deps = map (d: "${d}/share") projectReferences;
++  };
  
-     tests = {
-+    } // lib.optionalAttrs (type == "sdk") rec {
-+      # `dotnet --version` doesn't work on runtime
-       version = testers.testVersion {
-         package = finalAttrs.finalPackage;
-       };
-@@ -153,6 +157,35 @@ stdenv.mkDerivation (finalAttrs: rec {
-         # yes, older SDKs omit the comma
-         [[ "$output" =~ Hello,?\ World! ]] && touch "$out"
-       '';
-+
-+      classlib = buildDotnetModule rec {
-+        name = "classlib-test";
-+        dotnet-sdk = finalAttrs.finalPackage;
-+        dotnet-runtime = finalAttrs.finalPackage;
-+        nugetDeps = emptyDirectory;
-+        unpackPhase = ''
-+          dotnet new classlib -n ${name}
-+        '';
-+        sourceRoot = name;
-+        packNupkg = true;
-+      };
-+
-+      console = buildDotnetModule rec {
-+        name = "console-test";
-+        dotnet-sdk = finalAttrs.finalPackage;
-+        dotnet-runtime = finalAttrs.finalPackage;
-+        nugetDeps = emptyDirectory;
-+        unpackPhase = ''
-+          dotnet new console -n ${name}
-+        '';
-+        sourceRoot = name;
-+        preConfigure = ''
-+          dotnet add package ${classlib.name} --no-restore
-+        '';
-+        projectReferences = [
-+          classlib
-+        ];
-+      };
-     };
+   _nugetDeps =
+     if (nugetDeps != null) then
+@@ -115,7 +115,7 @@ let
+   dependenciesSource = mkNugetSource {
+     name = "${name}-dependencies-source";
+     description = "A Nuget source with the dependencies for ${name}";
+-    deps = [ _nugetDeps ] ++ lib.optional (localDeps != null) localDeps;
++    deps = [ _nugetDeps ];
    };
  
+   # this contains all the nuget packages that are implicitly referenced by the dotnet
+@@ -132,7 +132,7 @@ let
+ 
+   nuget-source = symlinkJoin {
+     name = "${name}-nuget-source";
+-    paths = [ dependenciesSource sdkSource ];
++    paths = [ sdkSource localSource dependenciesSource ];
+   };
+ in
+ stdenvNoCC.mkDerivation (args // {
