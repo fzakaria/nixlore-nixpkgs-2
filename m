@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] grafana: 9.4.12 -> 9.4.13, fix CVE-2023-3128
-Date: Fri, 23 Jun 2023 21:17:01 +0000
-Message-ID: <239356.merged.1687555021@nixpkgs.nixlore.dev>
-In-Reply-To: <239356@nixpkgs.nixlore.dev>
-References: <239356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] awsebcli: 3.20.6 -> 3.20.7
+Date: Fri, 23 Jun 2023 21:17:22 +0000
+Message-ID: <239336.closed.1687555042@nixpkgs.nixlore.dev>
+In-Reply-To: <239336@nixpkgs.nixlore.dev>
+References: <239336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239356
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239336
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 2cdd70976022f3c4df4f34ea5b036bb367f98879.
+Closed without merging.
