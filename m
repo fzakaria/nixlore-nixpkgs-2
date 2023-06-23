@@ -1,47 +1,54 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dictDBCollector: fix reproducibility with faketime
-Date: Fri, 23 Jun 2023 18:02:22 +0000
-Message-ID: <239423.patch.77acc364c4c2@nixpkgs.nixlore.dev>
-In-Reply-To: <239423@nixpkgs.nixlore.dev>
-References: <239423@nixpkgs.nixlore.dev>
+Subject: Avidemux startup error, missing library (libADM_coreVideoCodec6.so)
+Date: Fri, 23 Jun 2023 18:03:03 +0000
+Message-ID: <239424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239423/commits/77acc364c4c2c14def881001373bb6c369416b7e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239424
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a1cb0b40e0aa8c2a00702db66dd7273bc1b8028)
----
- pkgs/servers/dict/dictd-db-collector.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### Describe the bug
+[avidemux](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/avidemux/default.nix) could not be started since a few days/weeks. (Worked well before).
 
-diff --git a/pkgs/servers/dict/dictd-db-collector.nix b/pkgs/servers/dict/dictd-db-collector.nix
-index a0ad507c4664..793cbf66a46d 100644
---- a/pkgs/servers/dict/dictd-db-collector.nix
-+++ b/pkgs/servers/dict/dictd-db-collector.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, dict }:
-+{ stdenv, lib, dict, libfaketime }:
- ({ dictlist, allowList ? [ "127.0.0.1" ], denyList ? [ ] }:
- 
- /*
-@@ -56,7 +56,8 @@ let
-         ln -s "$i".dict.dz
-       else
-         cp "$i".dict .
--        dictzip "$base".dict
-+        source_date=$(date --utc --date=@$SOURCE_DATE_EPOCH "+%F %T")
-+        faketime -f "$source_date" dictzip "$base".dict
-       fi
-       ln -s "$i".index .
-       dictfmt_index2word --locale $locale < "$base".index > "$base".word || true
-@@ -76,6 +77,7 @@ in
- stdenv.mkDerivation {
-   name = "dictd-dbs";
- 
-+  nativeBuildInputs = [ libfaketime ];
-   buildInputs = [ dict ];
- 
-   dontUnpack = true;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p avidemux
+2. avidemux
+3. message: avidemux: error while loading shared libraries: libADM_coreVideoCodec6.so: cannot open shared object file: No such file or directory
+
+### Expected behavior
+The application starts without any problems, as it does some days (and `nixos-rebuild switch --upgrade`) cycles before.
+
+### Additional context
+I sadly have no idea, since when the error occurs exactly, and why. Because the package itself wasn't touched for a while:
+https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/applications/video/avidemux/default.nix
+and it definitely worked with this last [commit](https://github.com/NixOS/nixpkgs/commit/a5a292c7a82c694129c1045a4ee8a5078db37d71). So something other have to be changed, or it is just on my side. Hopefully someone could verify it the 'steps to reproduce' works for other people?
+
+I searched for the missing library in the path where it seems to be missed:
+"**/nix/store/4m7z30fmc4pkivr55ww84sjpqxy4gppi-avidemux-2.8.1**/bin/avidemux: error while loading shared libraries: libADM_coreVideoCodec6.so: cannot open shared object file: No such file or directory"
+and found it two times:
+* /nix/store/4m7z30fmc4pkivr55ww84sjpqxy4gppi-avidemux-2.8.1/lib/libADM_coreVideoEncoder6.so (symlinked from lib64)
+* /nix/store/4m7z30fmc4pkivr55ww84sjpqxy4gppi-avidemux-2.8.1/lib64/libADM_coreVideoCodec6.so
+
+### Notify maintainers
+@abbradar
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.8, NixOS, 23.11 (Tapir), 23.11pre496992.e603dc5f061`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - channels({user}): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Thanks in advance for any support ❤️
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239424
