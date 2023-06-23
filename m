@@ -1,19 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: 15.0.1 -> 20.0.0, enable javaFX and webkit
+Subject: [PATCH 071/100] Merge pull request #236958 from r-ryantm/auto-update/hwdata
 Date: Fri, 23 Jun 2023 06:46:29 +0000
-Message-ID: <239254.c1603757808@nixpkgs.nixlore.dev>
-In-Reply-To: <239254@nixpkgs.nixlore.dev>
-References: <239254@nixpkgs.nixlore.dev>
+Message-ID: <239304.patch.e6ca034dec5f@nixpkgs.nixlore.dev>
+In-Reply-To: <239304@nixpkgs.nixlore.dev>
+References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239254#issuecomment-1603757808
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/e6ca034dec5f8a2d00eff05733ea0c64500a894d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm worried about ofborgs eval failure, while it build locally for me…
-
-I also should add, that I am not able to do more testing than building and starting.
-
-I am as well no user of these tools, I just found a request for help in the inofficial discord which has been sitting there for several weeks unanswered, and I only realized that after the initial bisection and then posted the issue.
+[nixlore: commit e6ca034dec5f8a2d00eff05733ea0c64500a894d is a merge and has no patch of its own.]
