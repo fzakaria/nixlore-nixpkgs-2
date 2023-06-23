@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_15: init at 1.15.0
-Date: Thu, 22 Jun 2023 22:31:42 +0000
-Message-ID: <238583.c1603393365@nixpkgs.nixlore.dev>
-In-Reply-To: <238583@nixpkgs.nixlore.dev>
-References: <238583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pritunl-client: refactor, add service and electron app
+Date: Fri, 23 Jun 2023 01:49:57 +0000
+Message-ID: <238857.rc1239213850@nixpkgs.nixlore.dev>
+In-Reply-To: <238857.rc1238543239@nixpkgs.nixlore.dev>
+References: <238857@nixpkgs.nixlore.dev> <238857.rc1238543239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238583#issuecomment-1603393365
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238857#discussion_r1239213850
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #239256
+> diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
+> @@ -1,27 +1,144 @@
+> [...]
+> +    '';
+> +
+> +    postFixup = let
+> +      openvpn-wrapped = runCommand "openvpn-wrapped" {nativeBuildInputs = [makeWrapper];} ''
+> +        mkdir -p $out/bin
+> +        makeWrapper ${openvpn}/bin/openvpn $out/bin/openvpn \
+> +          --prefix PATH : ${lib.makeBinPath buildInputs} \
+> +          --add-flags "--setenv PATH \$PATH"
+
+@SuperSandro2000 Moved script dependencies to a variable, out of `buildInputs`.
