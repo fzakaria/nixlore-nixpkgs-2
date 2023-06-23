@@ -1,27 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Fri, 23 Jun 2023 12:42:47 +0000
-Message-ID: <239349.rc1239770796@nixpkgs.nixlore.dev>
-In-Reply-To: <239349.rc1239713787@nixpkgs.nixlore.dev>
-References: <239349@nixpkgs.nixlore.dev> <239349.rc1239713787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] pkgsStatic.libargon2: fix build
+Date: Fri, 23 Jun 2023 12:44:23 +0000
+Message-ID: <239354.c1604231428@nixpkgs.nixlore.dev>
+In-Reply-To: <239354@nixpkgs.nixlore.dev>
+References: <239354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1239770796
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239354#issuecomment-1604231428
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  launch-sendto_silhouette = writeScript "sendto_silhouette.sh" ''
-> +    cd $(dirname $0)
-> +    ./sendto_silhouette.py "$@"
-> +  '';
-> +  launch-silhouette_multi = writeScript "silhouette_multi.sh" ''
-> +    cd $(dirname $0)
-> +    ./silhouette_multi.py "$@"
-> +  '';
-
-Oh thanks for pointing this out. This is definitely no obvious. Commented added!
+@OfBorg build libargon2 pkgsStatic.libargon2
