@@ -1,28 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
-Date: Thu, 22 Jun 2023 21:22:25 +0000
-Message-ID: <237640.rc1239042847@nixpkgs.nixlore.dev>
-In-Reply-To: <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
-References: <237640@nixpkgs.nixlore.dev> <237640.patch.805ed91d7f87@nixpkgs.nixlore.dev>
+Subject: Re: Xdg-open does not work in steam-run
+Date: Fri, 23 Jun 2023 05:21:01 +0000
+Message-ID: <237581.c1603695421@nixpkgs.nixlore.dev>
+In-Reply-To: <237581@nixpkgs.nixlore.dev>
+References: <237581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#discussion_r1239042847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237581#issuecomment-1603695421
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rapyd-modernauth/default.nix b/pkgs/development/python-modules/django-rapyd-modernauth/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-9IIW6Xsaj2+/SR2CIX4fnUHlAehmLulpBAC7YB3ZrZE=";
-> +  };
-> +
-> +  # Tests are not part of the released package, so we cannot run them
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    set -x
+@tobiasBora does this help to fix the issue  ? https://github.com/NixOS/nixpkgs/issues/237581
 
-```suggestion
+it fixes the issue I've discovered
+
+```
+xdg-open https://test.com
+
+[kirillvr@tsutenkaku:~/nixpkgs]$ XPCOMGlueLoad error for file /nix/store/vly249ilmirndhn2n69lixpl410b1d8b-firefox-114.0.2/lib/firefox/libxul.so:
+/lib64/libssl3.so: version `NSS_3.80' not found (required by /nix/store/vly249ilmirndhn2n69lixpl410b1d8b-firefox-114.0.2/lib/firefox/libxul.so)
+Couldn't load XPCOM.
+
 ```
