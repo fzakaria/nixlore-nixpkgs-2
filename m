@@ -1,40 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gnu-efi: fix musl build
-Date: Fri, 23 Jun 2023 06:45:25 +0000
-Message-ID: <239304.patch.d5fa9726414a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] apparmor: 3.1.4 -> 3.1.5
+Date: Fri, 23 Jun 2023 06:45:26 +0000
+Message-ID: <239304.patch.7eb8fc54d147@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/d5fa9726414a185463203d2c7af211cca6a89e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/7eb8fc54d147bbd6a73fc24662716f4b72be8cdf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnu-efi> /build/gnu-efi-3.0.17//lib/console.c:84:68: error: passing argument 2 of ‘ConOut->OutputString’ from incompatible pointer type [8;;h
-ttps://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-pointer-types8;;]
-gnu-efi>    84 |                 uefi_call_wrapper(ConOut->OutputString, 2, ConOut, L"\b \b");
-gnu-efi>       |                                                                    ^~~~~~~~
-gnu-efi>       |                                                                    |
-gnu-efi>       |                                                                    short unsigned int *
+https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.5
 ---
- pkgs/development/libraries/gnu-efi/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index 1bdd6890ab21..e9746271ea27 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
-     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-   ];
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 33cdc0fb8450..f579c00eb5c9 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -22,7 +22,7 @@
+ }:
  
-+  postPatch = ''
-+    substituteInPlace Make.defaults \
-+      --replace "-Werror" ""
-+  '';
-+
-   passthru.updateScript = gitUpdater {
-     # No nicer place to find latest release.
-     url = "https://git.code.sf.net/p/gnu-efi/code";
+ let
+-  apparmor-version = "3.1.4";
++  apparmor-version = "3.1.5";
+ 
+   apparmor-meta = component: with lib; {
+     homepage = "https://apparmor.net/";
+@@ -36,7 +36,7 @@ let
+     owner = "apparmor";
+     repo = "apparmor";
+     rev = "v${apparmor-version}";
+-    hash = "sha256-YWPdIUd+2x74tqiW+YX8NKh3jxSKhD+5zdiDMjhPzpE=";
++    hash = "sha256-nqIRs2REbSQNKglEEjAO/YSZc6r2ks128sUNq61gRWE=";
+   };
+ 
+   aa-teardown = writeShellScript "aa-teardown" ''
