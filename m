@@ -1,17 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Fri, 23 Jun 2023 18:30:21 +0000
-Message-ID: <239426.r1495688133@nixpkgs.nixlore.dev>
-In-Reply-To: <239426@nixpkgs.nixlore.dev>
-References: <239426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: remove dotnet-specific dependencies
+Date: Fri, 23 Jun 2023 18:31:31 +0000
+Message-ID: <239236.r1495689833@nixpkgs.nixlore.dev>
+In-Reply-To: <239236@nixpkgs.nixlore.dev>
+References: <239236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426#pullrequestreview-1495688133
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239236#pullrequestreview-1495689833
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+I'm not sure if this is the best solution, but I can't think of a better alternative.
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>
