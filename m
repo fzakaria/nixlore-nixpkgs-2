@@ -1,20 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/base16-schemes unstable-2022-12-16 -> unstable-2023-05-02
-Date: Fri, 23 Jun 2023 07:55:03 +0000
-Message-ID: <238995.c1603879678@nixpkgs.nixlore.dev>
-In-Reply-To: <238995@nixpkgs.nixlore.dev>
-References: <238995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klee: 2.3 -> 3.0
+Date: Fri, 23 Jun 2023 08:11:32 +0000
+Message-ID: <238964.r1494673309@nixpkgs.nixlore.dev>
+In-Reply-To: <238964@nixpkgs.nixlore.dev>
+References: <238964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238995#issuecomment-1603879678
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238964#pullrequestreview-1494673309
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TotalChaos05: Search for "git squash" on the web, you will find different solutions among which:
+Approved.
 
-1. either use git reset to delete all your commits but keep your changes and then make 1 commit
-2. or use git rebase interactively and ask git to "squash" commits
+Thanks for this! Looks like klee-uclibc is still built and we just don't need to ask for it anymore.
 
-I can do it for you if you don't want to.
+Reviewed-by: numinit <numinit@users.noreply.github.com>
