@@ -1,65 +1,50 @@
 From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nv-codec-headers-12: init at 12.0.16.0
-Date: Fri, 23 Jun 2023 21:25:17 +0000
-Message-ID: <239467.patch.f8a9063f53d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jellyfin-ffmpeg: 5.1.2-8 -> 6.0-4
+Date: Fri, 23 Jun 2023 21:25:18 +0000
+Message-ID: <239467.patch.fb480f51e826@nixpkgs.nixlore.dev>
 In-Reply-To: <239467@nixpkgs.nixlore.dev>
 References: <239467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239467/commits/f8a9063f53d951cc52be290c86f8b1ed711be658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239467/commits/fb480f51e82677aeb79f9d7322027ca0e5ed1592
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/nv-codec-headers/12_x.nix       | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/nv-codec-headers/12_x.nix
+ .../libraries/jellyfin-ffmpeg/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/nv-codec-headers/12_x.nix b/pkgs/development/libraries/nv-codec-headers/12_x.nix
-new file mode 100644
-index 000000000000..1ad0076eeb20
---- /dev/null
-+++ b/pkgs/development/libraries/nv-codec-headers/12_x.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, lib
-+, fetchgit
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nv-codec-headers";
-+  version = "12.0.16.0";
-+
-+  src = fetchgit {
-+    url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
-+    rev = "n${version}";
-+    sha256 = "sha256-8YZU9pb0kzat0JBVEotaZUkNicQvLNIrIyPU9KTTjwg=";
-+  };
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  meta = with lib; {
-+    description = "FFmpeg version of headers for NVENC";
-+    homepage = "https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ MP2E ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b87dde10d79c..2c789eebb68d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23465,6 +23465,7 @@ with pkgs;
-   nv-codec-headers = callPackage ../development/libraries/nv-codec-headers { };
-   nv-codec-headers-10 = callPackage ../development/libraries/nv-codec-headers/10_x.nix { };
-   nv-codec-headers-11 = callPackage ../development/libraries/nv-codec-headers/11_x.nix { };
-+  nv-codec-headers-12 = callPackage ../development/libraries/nv-codec-headers/12_x.nix { };
+diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+index 2637ababbdd7..73bbe1782b7f 100644
+--- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
++++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+@@ -1,21 +1,21 @@
+-{ ffmpeg_5-full
+-, nv-codec-headers-11
++{ ffmpeg_6-full
++, nv-codec-headers-12
+ , chromaprint
+ , fetchFromGitHub
+ , lib
+ }:
  
-   mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
-     let
+-(ffmpeg_5-full.override {
+-  nv-codec-headers = nv-codec-headers-11;
++(ffmpeg_6-full.override {
++  nv-codec-headers-11 = nv-codec-headers-12;
+ }).overrideAttrs (old: rec {
+   pname = "jellyfin-ffmpeg";
+-  version = "5.1.2-8";
++  version = "6.0-4";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-ffmpeg";
+     rev = "v${version}";
+-    sha256 = "sha256-0ne9Xj9MnB5WOkPRtPX7W30qG1osHd0tyua+5RMrnQc=";
++    sha256 = "sha256-o0D/GWbSoy5onbYG29wTbpZ8z4sZ2s1WclGCXRMSekA=";
+   };
+ 
+   buildInputs = old.buildInputs ++ [ chromaprint ];
