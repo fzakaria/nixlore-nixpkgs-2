@@ -1,15 +1,16 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.exwm: Prefer exwm from elpa devel
-Date: Fri, 23 Jun 2023 05:29:33 +0000
-Message-ID: <239122.merged.1687498173@nixpkgs.nixlore.dev>
-In-Reply-To: <239122@nixpkgs.nixlore.dev>
-References: <239122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] johnny: init at 2.2
+Date: Fri, 23 Jun 2023 05:30:03 +0000
+Message-ID: <239293.c1603700645@nixpkgs.nixlore.dev>
+In-Reply-To: <239293@nixpkgs.nixlore.dev>
+References: <239293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239122
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239293#issuecomment-1603700645
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b8b658ec2ec5e18a75f5f9c282be2662e8fe10d.
+~~Hmmm... Is it's [LICENSE](https://github.com/openwall/johnny/blob/master/LICENSE) free or unfree?~~
+[BSD 2-clause](https://github.com/openwall/johnny/blob/master/README#L20)
