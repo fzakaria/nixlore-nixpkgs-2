@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.15.3 -> 1.15.4
-Date: Fri, 23 Jun 2023 02:03:38 +0000
-Message-ID: <239216.merged.1687485818@nixpkgs.nixlore.dev>
-In-Reply-To: <239216@nixpkgs.nixlore.dev>
-References: <239216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: 0.7.0 -> 0.7.1
+Date: Fri, 23 Jun 2023 02:06:19 +0000
+Message-ID: <239231.r1494291950@nixpkgs.nixlore.dev>
+In-Reply-To: <239231@nixpkgs.nixlore.dev>
+References: <239231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239231#pullrequestreview-1494291950
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0d941cc39038f8dfacb6068ebb745ab3457b47.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
