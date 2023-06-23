@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openiscsi: 2.1.8 -> 2.1.9
-Date: Fri, 23 Jun 2023 15:53:54 +0000
-Message-ID: <239405.patch.457600c552ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openiscsi: drop multipath test
+Date: Fri, 23 Jun 2023 15:53:55 +0000
+Message-ID: <239405.patch.e4d1cba3b63d@nixpkgs.nixlore.dev>
 In-Reply-To: <239405@nixpkgs.nixlore.dev>
 References: <239405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239405/commits/457600c552eea1eaaf9375cbb2ccf0807611e7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239405/commits/e4d1cba3b63d174150c121febc1205928e1fac28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/open-iscsi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/open-iscsi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
-index 38912e0aa215..f4b82957ac21 100644
+index f4b82957ac21..9306099213a9 100644
 --- a/pkgs/os-specific/linux/open-iscsi/default.nix
 +++ b/pkgs/os-specific/linux/open-iscsi/default.nix
-@@ -15,13 +15,13 @@
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     "-Ddbroot=/etc/iscsi"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "open-iscsi";
--  version = "2.1.8";
-+  version = "2.1.9";
+-  passthru.tests = { inherit (nixosTests) iscsi-root iscsi-multipath-root; };
++  passthru.tests = { inherit (nixosTests) iscsi-root; };
  
-   src = fetchFromGitHub {
-     owner = "open-iscsi";
-     repo = "open-iscsi";
-     rev = version;
--    hash = "sha256-JzSyX9zvUkhCEpNwTMneTZpCRgaYxHZ1wP215YnMI78=";
-+    hash = "sha256-y0NIb/KsKpCd8byr/SXI7nwTKXP2/bSSoW8QgeL5xdc=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
+     description = "A high performance, transport independent, multi-platform implementation of RFC3720";
