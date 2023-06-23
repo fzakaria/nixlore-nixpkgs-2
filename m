@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.domain-local-await:_0.2.0_?= =?utf-8?q?=E2=86=92_0.2.1;_ocamlPackages.thread-table:_init_at_0.1.0?=
-Date: Fri, 23 Jun 2023 06:41:52 +0000
-Message-ID: <238937.merged.1687502512@nixpkgs.nixlore.dev>
-In-Reply-To: <238937@nixpkgs.nixlore.dev>
-References: <238937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 9.14.0 -> 9.15.0
+Date: Fri, 23 Jun 2023 06:42:48 +0000
+Message-ID: <238897.closed.1687502568@nixpkgs.nixlore.dev>
+In-Reply-To: <238897@nixpkgs.nixlore.dev>
+References: <238897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238937
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238897
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ae20aa58a6c0d1ca95c9b11f59a2d12eebc511f.
+Closed without merging.
