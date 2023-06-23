@@ -1,35 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.libargon2: fix build
-Date: Fri, 23 Jun 2023 11:59:30 +0000
-Message-ID: <239354.patch.93cd64d6c425@nixpkgs.nixlore.dev>
-In-Reply-To: <239354@nixpkgs.nixlore.dev>
-References: <239354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] grafana: 9.5.3 -> 9.5.5, fix CVE-2023-3128
+Date: Fri, 23 Jun 2023 12:01:10 +0000
+Message-ID: <239355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239354/commits/93cd64d6c4254a71bd2f3bc78f4001e95eb9104d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239355
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, LIBRARIES includes both $(LIB_SH) (the shared library),
-and $(LIB_ST) (the static library).
 
-(cherry picked from commit d6660fa81bb6c14c2b6565ccada1b459ae25d9df)
+###### Description of changes
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.5.5
+
+https://grafana.com/blog/2023/06/22/grafana-security-release-for-cve-2023-3128/?pg=graf&plcmt=top-promo-banner
+
+PR against master: #239348.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libargon2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
-index 4eb28fb02fe2..ae9ba47cdc3f 100644
---- a/pkgs/development/libraries/libargon2/default.nix
-+++ b/pkgs/development/libraries/libargon2/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
-     "ARGON2_VERSION=${version}"
-     "LIBRARY_REL=lib"
-     "PKGCONFIG_REL=lib"
-+  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-+    "LIBRARIES=$(LIB_ST)"
-   ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/239355
+base-commit: e9ed61ff7230bd79ab18e0a5d9630b1a265370eb
