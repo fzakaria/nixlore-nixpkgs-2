@@ -1,65 +1,52 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gst_all_1.gst-plugins-bad: add opencvSupport option
-Date: Fri, 23 Jun 2023 06:45:23 +0000
-Message-ID: <239304.patch.42abe23c1354@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] cargo-c: 0.9.13 -> 0.9.20
+Date: Fri, 23 Jun 2023 06:45:24 +0000
+Message-ID: <239304.patch.4bc9b75df61c@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/42abe23c135498bef5134547d8ee8f5a8841a0e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/4bc9b75df61c063587399b8c0f3d6bff2e61bec8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gst-plugins-bad is used by a lot of packages, and opencv has `enableCuda` option. Forcing people to only use opencv when necessary reduces rebuild size when `config.cudaSupport = true`
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-c/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index ccfbd892a97d..e05e446a9418 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -14,6 +14,8 @@
- , enableZbar ? false
- , faacSupport ? false
- , faac
-+, opencvSupport ? false
-+, opencv4
- , faad2
- , ldacbt
- , libass
-@@ -54,7 +56,6 @@
- , libusb1
- , neon
- , openal
--, opencv4
- , openexr_3
- , openh264
- , libopenmpt
-@@ -171,7 +172,6 @@ stdenv.mkDerivation rec {
-     libusb1
-     neon
-     openal
--    opencv4
-     openexr_3
-     openh264
-     rtmpdump
-@@ -192,6 +192,8 @@ stdenv.mkDerivation rec {
-     libfreeaptx
-     zxing-cpp
-     usrsctp
-+  ] ++ lib.optionals opencvSupport [
-+    opencv4
-   ] ++ lib.optionals enableZbar [
-     zbar
-   ] ++ lib.optionals faacSupport [
-@@ -292,6 +294,7 @@ stdenv.mkDerivation rec {
-     "-Dgs=disabled" # depends on `google-cloud-cpp`
-     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
-     "-Dopenaptx=enabled" # since gstreamer-1.20.1 `libfreeaptx` is supported for circumventing the dubious license conflict with `libopenaptx`
-+    "-Dopencv=${if opencvSupport then "enabled" else "disabled"}" # Reduces rebuild size when `config.cudaSupport = true`
-     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
-     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
-     (lib.mesonEnable "doc" enableDocumentation)
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index e478f909a243..a3fb8ea57c67 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+-  version = "0.9.13";
++  version = "0.9.20";
+ 
+   src = fetchCrate {
+     inherit pname;
+     # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.65";
+-    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
++    version = "${version}+cargo-0.71";
++    hash = "sha256-T0/gqzeJxDSZDoi8tl4vgYEAFbJDlCoxuqoi6rnf5U4=";
+   };
+ 
+-  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
++  cargoHash = "sha256-tArfCEGFRgJPERZW1HzfdDedc+FD8bpc+LX4wNwdv6Q=";
+ 
+   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
+   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A cargo subcommand to build and install C-ABI compatibile dynamic and static libraries";
++    description = "A cargo subcommand to build and install C-ABI compatible dynamic and static libraries";
+     longDescription = ''
+       Cargo C-ABI helpers. A cargo applet that produces and installs a correct
+       pkg-config file, a static library and a dynamic library, and a C header
