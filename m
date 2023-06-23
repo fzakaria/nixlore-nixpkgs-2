@@ -1,35 +1,30 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] CODEOWNERS: add members of the dotnet team
-Date: Fri, 23 Jun 2023 12:36:18 +0000
-Message-ID: <239360.patch.64c5f8b2cc29@nixpkgs.nixlore.dev>
-In-Reply-To: <239360@nixpkgs.nixlore.dev>
-References: <239360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
+Date: Fri, 23 Jun 2023 12:38:09 +0000
+Message-ID: <239349.rc1239765783@nixpkgs.nixlore.dev>
+In-Reply-To: <239349.rc1239712749@nixpkgs.nixlore.dev>
+References: <239349@nixpkgs.nixlore.dev> <239349.rc1239712749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360/commits/64c5f8b2cc2919c04df0f29b29a9bb8d905df4db
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1239765783
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/share/inkscape/extensions
+> +    make install DESTDIR=$out PREFIX=
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index bcacc956c4f6..ba5bf4eef25d 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -294,8 +294,10 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /nixos/tests/matrix-conduit.nix                            @piegamesde
- 
- # Dotnet
--/pkgs/build-support/dotnet          @IvarWithoutBones
--/pkgs/development/compilers/dotnet  @IvarWithoutBones
-+/pkgs/build-support/dotnet                  @IvarWithoutBones
-+/pkgs/development/compilers/dotnet          @IvarWithoutBones
-+/pkgs/test/dotnet                           @IvarWithoutBones
-+/doc/languages-frameworks/dotnet.section.md @IvarWithoutBones
- 
- # Node.js
- /pkgs/build-support/node/build-npm-package      @lilyinstarlight @winterqt
+Neat idea! A couple of thoughts:
+
+1. I've added a patch to get their `Makefile` to use `PREFIX` and changed things to just use the default `installPhase`. However, I'm not optimistic about upstreaming it (because it would change the default value for `UDEV` from `/lib/udev` to `/usr/lib/udev`). Did you have something else in mind?
+2. In order to use the default `installPhase` with mk-python-derivation.nix, it looks like I have to either set `format = "other";`, or specify `dontUsePipInstall = true;`. I opted for the `dontUsePipInstall` approach.
