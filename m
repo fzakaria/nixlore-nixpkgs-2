@@ -1,15 +1,33 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-flex: 3.3.4 -> 3.3.5
-Date: Fri, 23 Jun 2023 15:02:42 +0000
-Message-ID: <239338.merged.1687532562@nixpkgs.nixlore.dev>
-In-Reply-To: <239338@nixpkgs.nixlore.dev>
-References: <239338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a .NET maintainers team
+Date: Fri, 23 Jun 2023 15:05:06 +0000
+Message-ID: <239360.rc1239934144@nixpkgs.nixlore.dev>
+In-Reply-To: <239360.rc1239875274@nixpkgs.nixlore.dev>
+References: <239360@nixpkgs.nixlore.dev> <239360.rc1239875274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239338
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#discussion_r1239934144
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd434610b0738174d7a72e76450fe0d5d21336dc.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -289,9 +289,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+> [...]
+>  
+>  # Dotnet
+> -/pkgs/build-support/dotnet          @IvarWithoutBones
+> -/pkgs/development/compilers/dotnet  @IvarWithoutBones
+> -
+> +/pkgs/build-support/dotnet          @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+> +/pkgs/development/compilers/dotnet  @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+> +/pkgs/test/dotnet                   @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+
+> The top comment in CODEOWNERS mentioned issues with teams and said to define each member separately.
+
+The comment says that's because most teams don't have write access. We could have a dotnet team that does, nothing speaking against that in principle.
+
+> I assumed the teams.nix file creates github teams automatically?
+
+That would very much surprise me, but I have no idea about how this works behind the scenes.
