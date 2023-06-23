@@ -1,23 +1,31 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Fri, 23 Jun 2023 20:54:17 +0000
-Message-ID: <239426.c1604951822@nixpkgs.nixlore.dev>
-In-Reply-To: <239426@nixpkgs.nixlore.dev>
-References: <239426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.29.0 -> 0.29.1
+Date: Fri, 23 Jun 2023 20:56:44 +0000
+Message-ID: <239442.c1604955435@nixpkgs.nixlore.dev>
+In-Reply-To: <239442@nixpkgs.nixlore.dev>
+References: <239442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426#issuecomment-1604951822
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239442#issuecomment-1604955435
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What led you to update the space-station-14-launcher deps, and how did you do it?  I ask because I'm currently writing a helper to run all the `fetch-deps`.
+Result of `nixpkgs-review pr 239442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I updated this package because it is currently dependent on dotnet-specific nuget packages defined in deps.nix.
+  1 package marked as broken and skipped:
 
-This was fixed for all packages in https://github.com/NixOS/nixpkgs/pull/181512, but this package errors out since it depends on multiple SDK versions, and only one was specified in `buildDotnetModule`.
+- netbox_3_3
 
-Overall `fetch-deps` for a package should only be called when that specific package is updated and it's dependencies change, so I don't see much value in a script to globally run fetch-deps for all packages.
+  9 packages built:
 
-More valuable would be adding a dependency check step to `buildDotnetModule`, checking if the given nugetDeps don't contain any dotnet version-specific dependencies (defined in the `dotnet-sdk` package definition). This would help avoid bugs like the one with `space-station-14-launcher`, and keep the process of updating dotnet sdk packages easy and fast.
+- griffe (python310Packages.griffe)
+- griffe.dist (python310Packages.griffe.dist)
+- netbox
+- python310Packages.mkdocstrings-python
+- python310Packages.mkdocstrings-python.dist
+- python311Packages.griffe
+- python311Packages.griffe.dist
+- python311Packages.mkdocstrings-python
+- python311Packages.mkdocstrings-python.dist
