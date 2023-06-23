@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge pull request #237937 from NickCao/liburing
-Date: Fri, 23 Jun 2023 06:46:38 +0000
-Message-ID: <239304.patch.0d726f08b652@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] glibc: allow users of glibc/common.nix to override makeFlags
+Date: Fri, 23 Jun 2023 06:46:39 +0000
+Message-ID: <239304.patch.cc22c861e805@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/0d726f08b652eb225c1da0b2085704d44096ac26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/cc22c861e805952b75941d467d826a70a7063a80
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0d726f08b652eb225c1da0b2085704d44096ac26 is a merge and has no patch of its own.]
+This commit allows to include `makeFlags` in a glibc derivation
+without clobbering the flags from `common.nix`
+---
+ pkgs/development/libraries/glibc/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index de9867f41d0d..f98c0eb1c348 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -161,7 +161,7 @@ stdenv.mkDerivation ({
+     ++ lib.optional withGd "--with-gd"
+     ++ lib.optional (!withLibcrypt) "--disable-crypt";
+ 
+-  makeFlags = [
++  makeFlags = (args.makeFlags or []) ++ [
+     "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
+   ];
+ 
+@@ -196,7 +196,7 @@ stdenv.mkDerivation ({
+   passthru = { inherit version; minorRelease = version; };
+ }
+ 
+-// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" ]) //
++// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" "makeFlags" ]) //
+ 
+ {
+   src = fetchurl {
