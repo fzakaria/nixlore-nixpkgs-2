@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release: allow nodejs 16.20.1 to be cached on Hydra
-Date: Fri, 23 Jun 2023 18:23:09 +0000
-Message-ID: <239406.merged.1687544589@nixpkgs.nixlore.dev>
-In-Reply-To: <239406@nixpkgs.nixlore.dev>
-References: <239406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: 0.12.1 -> 0.13.0
+Date: Fri, 23 Jun 2023 18:24:53 +0000
+Message-ID: <239410.merged.1687544693@nixpkgs.nixlore.dev>
+In-Reply-To: <239410@nixpkgs.nixlore.dev>
+References: <239410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239406
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239410
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4a1a45a2c53c1f38158e25af89f73b26fbe249.
+Merged into master as 9a065cedbf399ef36fcb7fb4c4d63e2377f7506a.
