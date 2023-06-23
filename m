@@ -1,47 +1,42 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/release: allow nodejs 16.20.1 to be cached on Hydra temporarily
-Date: Fri, 23 Jun 2023 19:11:11 +0000
-Message-ID: <239438.patch.52288cfe0040@nixpkgs.nixlore.dev>
-In-Reply-To: <239438@nixpkgs.nixlore.dev>
-References: <239438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pontos: 23.6.0 -> 23.6.1
+Date: Fri, 23 Jun 2023 19:14:07 +0000
+Message-ID: <239439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239438/commits/52288cfe00404952ab0d70d7efb2739ade8dddb0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4968ffb38a8b24db4891dc10b3defee1430afe25)
----
- pkgs/development/web/nodejs/v16.nix | 3 +++
- pkgs/top-level/release.nix          | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/greenbone/pontos/compare/refs/tags/v23.6.0...v23.6.1
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 71e853cfb05d..8b480d4440e8 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -10,6 +10,9 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
-+    # If you do upgrade here, please update in pkgs/top-level/release.nix
-+    # the permitted insecure version to ensure it gets cached for our users
-+    # and backport this to stable release (23.05).
-     version = "16.20.1";
-     sha256 = "sha256-g+AzgeJx8aVhkYjnrqnYXZt+EvW+KijOt41ySe0it/E=";
-     patches = [
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 6df315817048..99dc1f048ea6 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -25,7 +25,7 @@
-       # and it will be too much painful for our users to recompile them
-       # for no real reason.
-       # Remove them for 23.11.
--      "nodejs-16.20.0"
-+      "nodejs-16.20.1"
-       "openssl-1.1.1u"
-     ];
-   }; }
+Changelog: https://github.com/greenbone/pontos/releases/tag/v23.6.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239439
+base-commit: 146534f2b7c5762f2a0135124f3d3fb17aa60ab1
