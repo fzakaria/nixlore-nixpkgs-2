@@ -1,17 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "jberggg" <jberggg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add an authentication plugin to cyrus sasl for XOAUTH2
-Date: Wed, 31 May 2023 07:01:47 +0000
-Message-ID: <108480.c1569606458@nixpkgs.nixlore.dev>
-In-Reply-To: <108480@nixpkgs.nixlore.dev>
-References: <108480@nixpkgs.nixlore.dev>
+Subject: Re: Miniflux: PostgreSQL server is forced to be local
+Date: Fri, 23 Jun 2023 18:57:52 +0000
+Message-ID: <108386.c1604728127@nixpkgs.nixlore.dev>
+In-Reply-To: <108386@nixpkgs.nixlore.dev>
+References: <108386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108480#issuecomment-1569606458
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108386#issuecomment-1604728127
+X-GitHub-Login: jberggg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this in a wrapper of `isync`/`mbsync`, as can be seen in [my configuration](https://github.com/wentasah/nix-conf/blob/abe120de608abc81adda5513345bfe1e0985ba61/modules/mail.nix). 
+Run into the same issue and was puzzled when I realized that this service spawns a postgresql db.
 
-It would be good idea to integrate this directly into `isync` expression, as `withCyrusSaslXoauth2` parameter. I'll look at that.
+Especially because it is such a simple service it is very likely that there is something else running on the same host connecting to a local postgres db. The setup of a database should not be the concern of a service. If this convenience makes sense because the service is likely to be used standalone e.g. it is a very resource intensive app, there should be at least a possibility to opt-out.
