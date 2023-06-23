@@ -1,41 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] spirv-cross: 1.3.243.0 -> 1.3.250.0
-Date: Fri, 23 Jun 2023 09:45:16 +0000
-Message-ID: <239328.patch.f2a2be87eba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] spirv-tools: 2023.2 -> 2023.3.rc1
+Date: Fri, 23 Jun 2023 09:45:17 +0000
+Message-ID: <239328.patch.7226a56365d2@nixpkgs.nixlore.dev>
 In-Reply-To: <239328@nixpkgs.nixlore.dev>
 References: <239328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239328/commits/f2a2be87eba1669663d076cf8b0d5a133eda8f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239328/commits/7226a56365d2767cd2588d09e7e205c3c72f85c7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/sdk-1.3.243.0...sdk-1.3.250.0
-
-Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/23.11pre-git
+Matches 1.3.250 SDK tag.
 ---
- pkgs/tools/graphics/spirv-cross/default.nix | 4 ++--
+ pkgs/development/tools/spirv-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/spirv-cross/default.nix b/pkgs/tools/graphics/spirv-cross/default.nix
-index c4dcd2684912..265c6365d6fb 100644
---- a/pkgs/tools/graphics/spirv-cross/default.nix
-+++ b/pkgs/tools/graphics/spirv-cross/default.nix
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index c9061da1c180..63ff07b4ce54 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
 @@ -2,13 +2,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-cross";
--  version = "1.3.243.0";
-+  version = "1.3.250.0";
+ stdenv.mkDerivation rec {
+   pname = "spirv-tools";
+-  version = "2023.2";
++  version = "2023.3.rc1";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Cross";
-     rev = "sdk-${finalAttrs.version}";
--    hash = "sha256-snxbTI4q0YQq8T5NQD3kcsN59iJnhlLiu1Fvr+fCDeQ=";
-+    hash = "sha256-H4UkR/EiBWpdhdPHNBrdRkl4eN8kD9gEOzpnwfFSdpI=";
+     repo = "SPIRV-Tools";
+     rev = "v${version}";
+-    hash = "sha256-l44Ru0WjROQEDNU/2YQJGti1uDZP9osRdfsXus5EGX0=";
++    hash = "sha256-HV7jNvgTRRGnhurtT5pf5f5gzUOmr3iWNcDc8TE4ICQ=";
    };
  
    nativeBuildInputs = [ cmake python3 ];
