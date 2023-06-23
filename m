@@ -1,29 +1,20 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Fri, 23 Jun 2023 11:57:54 +0000
-Message-ID: <239349.rc1239730490@nixpkgs.nixlore.dev>
-In-Reply-To: <239349.rc1239708515@nixpkgs.nixlore.dev>
-References: <239349@nixpkgs.nixlore.dev> <239349.rc1239708515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pkgsStatic.libargon2: fix build
+Date: Fri, 23 Jun 2023 11:59:11 +0000
+Message-ID: <239353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1239730490
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  launch-silhouette_multi = writeScript "silhouette_multi.sh" ''
-> +    cd $(dirname $0)
-> +    ./silhouette_multi.py "$@"
-> +  '';
-> +in
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "inkscape-silhouette";
-> +  version = "1.28.pre+unstable=2023-06-03"; # Note: there has been lot of as-yet-not-released development since 1.27 was released: https://github.com/fablabnbg/inkscape-silhouette/releases/tag/v1.27
+Bot-based backport to `release-22.11`, triggered by a label in #239036.
 
-Ooh, I'm not sure where I got this from, but I was following some other package in nixpkgs.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-[According to @jtojnar](https://github.com/jfly/nixpkgs/blob/0ab50cfea23ff108aee2888125f5b9187af8a220/doc/languages-frameworks/python.section.md?plain=1#L726-L727), there *is* a recommendation, so I'll update this to follow that!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239353
+base-commit: 3612945be80f916cde80537433ec0a4a0e6b3d3b
