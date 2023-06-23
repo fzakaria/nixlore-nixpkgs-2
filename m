@@ -1,39 +1,45 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "purepani" <pani0028@umn.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pianoteq/version update add standard versions
-Date: Fri, 23 Jun 2023 18:50:56 +0000
-Message-ID: <239431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pianoteq.{stage-trial,standard-trial}: 8.0.8 -> 8.1.1
+Date: Fri, 23 Jun 2023 18:50:57 +0000
+Message-ID: <239431.patch.bc1e06e310c1@nixpkgs.nixlore.dev>
+In-Reply-To: <239431@nixpkgs.nixlore.dev>
+References: <239431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239431/commits/bc1e06e310c14bafaf293ad1b5fe95a288e8bd2c
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updated hashes to 8.1.1 and added hashes for standard versions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239431
-base-commit: 9f9bf351c9e18a5acc4f26774665c0a8abf01f27
+ pkgs/applications/audio/pianoteq/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+index e528cc8ade8d..364944e533c3 100644
+--- a/pkgs/applications/audio/pianoteq/default.nix
++++ b/pkgs/applications/audio/pianoteq/default.nix
+@@ -168,18 +168,18 @@ in {
+   # TODO currently can't install more than one because `lame` clashes
+   stage-trial = mkPianoteq rec {
+     name = "stage-trial";
+-    version = "8.0.8";
++    version = "8.1.1";
+     src = fetchPianoteqTrial {
+       name = "pianoteq_stage_linux_trial_v${versionForFile version}.7z";
+-      sha256 = "sha256-dp0bTzzh4aQ2KQ3z9zk+3meKQY4YRYQ86rccHd3+hAQ=";
++      sha256 = "sha256-jMGv95WiD7UHAuSzKgauLhlsNvO/RWVrHd2Yf3kiUTo=";
+     };
+   };
+   standard-trial = mkPianoteq rec {
+     name = "standard-trial";
+-    version = "8.0.8";
++    version = "8.1.1";
+     src = fetchPianoteqTrial {
+       name = "pianoteq_linux_trial_v${versionForFile version}.7z";
+-      sha256 = "sha256-LSrnrjkEhsX9TirUUFs9tNqH2A3cTt3I7YTfcTT6EP8=";
++      sha256 = "sha256-pL4tJMV8OTVLT4fwABcImWO+iaVe9gCdDN3rbkL+noc=";
+     };
+   };
+   stage-6 = mkPianoteq rec {
