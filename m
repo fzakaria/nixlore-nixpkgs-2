@@ -1,85 +1,40 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libgdiplus: 6.0.5 -> 6.1
-Date: Fri, 23 Jun 2023 06:45:28 +0000
-Message-ID: <239304.patch.9adb210298b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] xterm: 380 -> 382
+Date: Fri, 23 Jun 2023 06:45:29 +0000
+Message-ID: <239304.patch.69cd4fe5ea83@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/9adb210298b00f2169f224a90fe7657f1020e12b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/69cd4fe5ea8384397f205a940e79ae2620843322
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_382
 ---
- .../libgdiplus/configure-pkg-config.patch     | 17 ++++++++++++++
- .../libraries/libgdiplus/default.nix          | 23 +++++++++++--------
- 2 files changed, 31 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/libraries/libgdiplus/configure-pkg-config.patch
+ pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgdiplus/configure-pkg-config.patch b/pkgs/development/libraries/libgdiplus/configure-pkg-config.patch
-new file mode 100644
-index 000000000000..b636f07e2bd6
---- /dev/null
-+++ b/pkgs/development/libraries/libgdiplus/configure-pkg-config.patch
-@@ -0,0 +1,17 @@
-+diff --git a/configure.ac b/configure.ac
-+index e47a3f1..f529e69 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -16,10 +16,8 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
-+ 
-+ AC_C_BIGENDIAN
-+ 
-+-AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
-+-if test "x$PKG_CONFIG" = "xno"; then
-+-	AC_MSG_ERROR([You need to install pkg-config])
-+-fi
-++PKG_PROG_PKG_CONFIG
-++
-+ GLIB_REQUIRED_VERSION="2.2.3"
-+ PKG_CHECK_MODULES(BASE_DEPENDENCIES, glib-2.0 >= $GLIB_REQUIRED_VERSION)
-+ 
-diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
-index 705205df396c..e71aedd2cbcf 100644
---- a/pkgs/development/libraries/libgdiplus/default.nix
-+++ b/pkgs/development/libraries/libgdiplus/default.nix
-@@ -1,18 +1,23 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, glib, cairo, Carbon, fontconfig
-+{ lib, stdenv, fetchzip, pkg-config, glib, cairo, Carbon, fontconfig
- , libtiff, giflib, libjpeg, libpng
- , libXrender, libexif, autoreconfHook, fetchpatch }:
+diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
+index aad630f384ec..958f87a6c311 100644
+--- a/pkgs/applications/terminal-emulators/xterm/default.nix
++++ b/pkgs/applications/terminal-emulators/xterm/default.nix
+@@ -4,14 +4,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libgdiplus";
--  version = "6.0.5";
-+  version = "6.1";
+ stdenv.mkDerivation rec {
+   pname = "xterm";
+-  version = "380";
++  version = "382";
  
--  src = fetchFromGitHub {
--    owner = "mono";
--    repo = "libgdiplus";
--    rev = version;
--    sha256 = "1387lgph5r17viv3rkf5hbksdn435njzmra7s17q0nzk2mkkm68c";
-+  # Using source archive to avoid fetching Git submodules.
-+  # Git repo: https://github.com/mono/libgdiplus
-+  src = fetchzip {
-+    url = "https://download.mono-project.com/sources/libgdiplus/libgdiplus-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-+lP9ETlw3s0RUliQT1uBWZ2j6o3V9EECBQSppOYFq4Q=";
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
+       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
+     ];
+-    hash = "sha256-DB3B+oAPpktcWNFt25BecAsnylOKZb6MA7K6V2EQbDg=";
++    hash = "sha256-DNC889CqdGqEDqPxNm6imnQmNpTVNbXHd/J+tl1/zu0=";
    };
  
-+  patches = [
-+    # Fix pkg-config lookup when cross-compiling.
-+    ./configure-pkg-config.patch
-+  ];
-+
-   NIX_LDFLAGS = "-lgif";
- 
-   outputs = [ "out" "dev" ];
-@@ -45,4 +50,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     license = licenses.mit;
-   };
--}
-+})
+   strictDeps = true;
