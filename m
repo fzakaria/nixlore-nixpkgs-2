@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
-Date: Fri, 23 Jun 2023 12:32:53 +0000
-Message-ID: <237557.rc1239760836@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 12:42:54 +0000
+Message-ID: <237557.rc1239771112@nixpkgs.nixlore.dev>
 In-Reply-To: <237557.rc1239638042@nixpkgs.nixlore.dev>
 References: <237557@nixpkgs.nixlore.dev> <237557.rc1239638042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1239760836
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1239771112
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -            # performance (https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368246192)
 > -            visible = false;
 
-we're a bit less inclined to hide it again this time since the issue has been known for months (and, as nix-darwin has found, disabling the docs build is sufficient to unbreak everything). if you want it hidden again we'd merge it, but we'd much prefer HM fixed its docs system :(
+I'd also much prefer that, but I'm not sure exactly what needs to happen and I don't have the energy to figure it out. You made suggestions in https://github.com/nix-community/home-manager/issues/3680#issuecomment-1441034340 , do you want to try to open a MR at https://gitlab.com/rycee/nmd/ so that we can check if it resolves the breakage, now that we have a [reproducer](https://github.com/nix-community/home-manager/issues/4142#issuecomment-1604044156)?
