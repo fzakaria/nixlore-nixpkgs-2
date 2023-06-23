@@ -1,40 +1,71 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wgo: fixup
-Date: Fri, 23 Jun 2023 02:53:23 +0000
-Message-ID: <239280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wgo: fixup
+Date: Fri, 23 Jun 2023 02:53:24 +0000
+Message-ID: <239280.patch.11e85ab990f4@nixpkgs.nixlore.dev>
+In-Reply-To: <239280@nixpkgs.nixlore.dev>
+References: <239280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239280/commits/11e85ab990f426b5b950d93430b1f5278d8bede9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/216141
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239280
-base-commit: a45bb82626626d16017b09e90aa6d0242a111dbc
+ pkgs/development/tools/wgo/default.nix | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/wgo/default.nix b/pkgs/development/tools/wgo/default.nix
+index 3440c0f947e8..bcd8cb7a0044 100644
+--- a/pkgs/development/tools/wgo/default.nix
++++ b/pkgs/development/tools/wgo/default.nix
+@@ -1,8 +1,14 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
+ 
+-buildGoModule rec {
++let
+   pname = "wgo";
+   version = "0.5.1";
++in
++buildGoModule {
++  inherit pname version;
+ 
+   src = fetchFromGitHub {
+     owner = "bokwoon95";
+@@ -11,7 +17,7 @@ buildGoModule rec {
+     hash = "sha256-kfa3Lm2oJomhoHbtSPLylRr+BFGV/y7xqSIv3xHHg3Q=";
+   };
+ 
+-  vendorSha256 = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
++  vendorHash = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+@@ -21,7 +27,6 @@ buildGoModule rec {
+     description = "Live reload for Go apps";
+     homepage = "https://github.com/bokwoon95/wgo";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ bokwoon95 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29600cc58489..d65692d7777f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3792,6 +3792,8 @@ with pkgs;
+ 
+   waydroid = callPackage ../os-specific/linux/waydroid { };
+ 
++  wgo = callPackage ../development/tools/wgo { };
++
+   wiiload = callPackage ../development/tools/wiiload { };
+ 
+   winhelpcgi = callPackage ../development/tools/winhelpcgi {
