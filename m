@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtw89 kernel module broken on current default kernel 5.15
-Date: Mon, 19 Jun 2023 06:35:40 +0000
-Message-ID: <177844.c1596592558@nixpkgs.nixlore.dev>
-In-Reply-To: <177844@nixpkgs.nixlore.dev>
-References: <177844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
+Date: Fri, 23 Jun 2023 17:38:53 +0000
+Message-ID: <177578.c1604611308@nixpkgs.nixlore.dev>
+In-Reply-To: <177578@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177844#issuecomment-1596592558
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1604611308
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/wireless-device-not-working-during-install/29208/10
+I can't find anyone to review this PR, so I'm abandoning it.  I'll leave it here in case anyone wants to take over in the future.
