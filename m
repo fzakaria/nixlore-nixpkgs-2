@@ -1,32 +1,36 @@
 From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/games/fallout2-ce/default.nix
-Date: Fri, 23 Jun 2023 19:56:47 +0000
-Message-ID: <239451.patch.d8953ade314c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fallout2-ce: refactor patch substitute calls
+Date: Fri, 23 Jun 2023 19:56:48 +0000
+Message-ID: <239451.patch.8f17339e9970@nixpkgs.nixlore.dev>
 In-Reply-To: <239451@nixpkgs.nixlore.dev>
 References: <239451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239451/commits/d8953ade314c8c8e7104a16997623d56f98b895c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239451/commits/8f17339e99707f147eee2cbdc45fa300b2123bad
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/games/fallout2-ce/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/fallout2-ce/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/games/fallout2-ce/default.nix b/pkgs/games/fallout2-ce/default.nix
-index 5fe35727354c..72da803e641f 100644
+index 72da803e641f..b3808dccc898 100644
 --- a/pkgs/games/fallout2-ce/default.nix
 +++ b/pkgs/games/fallout2-ce/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ SDL2 zlib ];
-   hardeningDisable = [ "format" ];
--  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=RelWithDebInfo" ];
-+  cmakeBuildType = "RelWithDebInfo";
+@@ -24,9 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeBuildType = "RelWithDebInfo";
  
    postPatch = ''
-     substituteInPlace third_party/fpattern/CMakeLists.txt --replace "FetchContent_Populate" "#FetchContent_Populate"
+-    substituteInPlace third_party/fpattern/CMakeLists.txt --replace "FetchContent_Populate" "#FetchContent_Populate"
+-    substituteInPlace third_party/fpattern/CMakeLists.txt --replace "{fpattern_SOURCE_DIR}" "${fpattern}/include"
+-    substituteInPlace third_party/fpattern/CMakeLists.txt --replace "$/nix/" "/nix/"
++    substituteInPlace third_party/fpattern/CMakeLists.txt \
++      --replace "FetchContent_Populate" "#FetchContent_Populate" \
++      --replace "{fpattern_SOURCE_DIR}" "${fpattern}/include" \
++      --replace "$/nix/" "/nix/"
+   '';
+ 
+   installPhase = ''
