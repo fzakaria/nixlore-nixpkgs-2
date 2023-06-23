@@ -1,43 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/60] ansible-language-server: 1.0.5 -> 1.1.0
-Date: Fri, 23 Jun 2023 03:16:00 +0000
-Message-ID: <239281.patch.edfa55ef9576@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/60] python3Packages.langchainplus-sdk: 0.0.10 -> 0.0.16
+Date: Fri, 23 Jun 2023 03:16:01 +0000
+Message-ID: <239281.patch.4ddb98b0d187@nixpkgs.nixlore.dev>
 In-Reply-To: <239281@nixpkgs.nixlore.dev>
 References: <239281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/edfa55ef957698d8c18386d90b2211e43b688b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/4ddb98b0d187e71918f91eba4e45a05ffdcab894
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ansible/ansible-language-server/releases/tag/v1.1.0
 ---
- .../language-servers/ansible-language-server/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/langchainplus-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/ansible-language-server/default.nix b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
-index a4e7590ccd26..40cb2e1df28e 100644
---- a/pkgs/development/tools/language-servers/ansible-language-server/default.nix
-+++ b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/langchainplus-sdk/default.nix b/pkgs/development/python-modules/langchainplus-sdk/default.nix
+index 5924872d85cd..e741990ae518 100644
+--- a/pkgs/development/python-modules/langchainplus-sdk/default.nix
++++ b/pkgs/development/python-modules/langchainplus-sdk/default.nix
+@@ -10,7 +10,7 @@
  
- buildNpmPackage rec {
-   pname = "ansible-language-server";
--  version = "1.0.5";
-+  version = "1.1.0";
+ buildPythonPackage rec {
+   pname = "langchainplus-sdk";
+-  version = "0.0.10";
++  version = "0.0.16";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OpYxG6rSPCu2jWyOU1+Dt4LM/3pZKaQyJE8emykh2K4=";
-+    hash = "sha256-kyyYHA0+n8zo1GOzC5lW+QnAn2EtLq0bB1L11yONJbE=";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "langchainplus_sdk";
+-    hash = "sha256-T4ELON90qZ0B5XI+ZT2gLwXfPukilxzMq8Nl0Awz2/Y=";
++    hash = "sha256-L8Bn3QOO3PGAhtNC2ixpCYTE03+b+mhP/MrqNLQ+2yg=";
    };
  
--  npmDepsHash = "sha256-pK8Kn4w3QFcfjm0F1bEK9La36wTbmuGzkKMeBIc/9eo=";
-+  npmDepsHash = "sha256-0mOj0HV6fbImuYDKr3S2SUO8nHN7R0FX9Ihi0GtoSR4=";
-   npmBuildScript = "compile";
- 
-   # We remove/ignore the prepare and prepack scripts because they run the
+   nativeBuildInputs = [
