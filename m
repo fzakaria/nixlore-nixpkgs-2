@@ -1,47 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-insta: 1.29.0 -> 1.30.0
-Date: Fri, 23 Jun 2023 14:28:05 +0000
-Message-ID: <239381.patch.a79835684a25@nixpkgs.nixlore.dev>
-In-Reply-To: <239381@nixpkgs.nixlore.dev>
-References: <239381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] WIP: buildDotnetModule: exclude local references in fetch-deps
+Date: Fri, 23 Jun 2023 14:28:16 +0000
+Message-ID: <239382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239381/commits/a79835684a253307c4a1a9b39d89db86406b3c99
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239382
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitsuhiko/insta/compare/refs/tags/1.29.0...1.30.0
+###### Description of changes
 
-Changelog: https://github.com/mitsuhiko/insta/blob/1.30.0/CHANGELOG.md
+Currently, adding a reference with `projectReferences` doesn't stop the dependency from being added to the lock-file by `fetch-deps`.
+
+This PR includes a pulling out one of the `omnisharp-roslyn` dependencies in order to build it from source.  I'll drop that from the final version unless anyone objects, but I wanted a real-world example of using `projectReferences`.  It wasn't just an arbitrary choice however, as I have a patch I need to apply to it.
+
+###### Things done
+
+- split the nuget sources so there's one containing sdk+references (local), and use that for fetch-deps
+
+- instead of passing an exclude list to nuget-to-nix, we add a source and exclude local package references from the lock-file
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-insta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-insta/default.nix b/pkgs/development/tools/rust/cargo-insta/default.nix
-index 7c74eef89b70..48eed325be75 100644
---- a/pkgs/development/tools/rust/cargo-insta/default.nix
-+++ b/pkgs/development/tools/rust/cargo-insta/default.nix
-@@ -5,18 +5,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-insta";
--  version = "1.29.0";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "insta";
-     rev = "refs/tags/${version}";
--    hash = "sha256-3fN7otTIAdn7Bs96IaboxY0DG381AjCV/KsDzv8xng8=";
-+    hash = "sha256-Gh0RdWCYIYhur+nuHx68B2LllInx5Lx+5GeooWkB4dc=";
-   };
- 
-   sourceRoot = "source/cargo-insta";
- 
--  cargoHash = "sha256-zxf70F3x8eydQuUrrdoQljvmmTzS6ytxVlbHOCepxFg=";
-+  cargoHash = "sha256-bV8LzYIQuSDg8ZETzF28PTuonvI+2QsPn7uTF8kn4fA=";
- 
-   meta = with lib; {
-     description = "A Cargo subcommand for snapshot testing";
+GitHub: https://github.com/NixOS/nixpkgs/pull/239382
+base-commit: 86cee7cad38f57e35f3705d9f5968121e6cba17d
