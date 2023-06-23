@@ -1,74 +1,110 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] glibcLocales: use more than one core to build
-Date: Fri, 23 Jun 2023 06:46:40 +0000
-Message-ID: <239304.patch.b243596eb72f@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] stdenv: updateAutotoolsGnuConfigScriptsHook unconditionally
+Date: Fri, 23 Jun 2023 06:46:41 +0000
+Message-ID: <239304.patch.3b8e3c1f3de2@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/b243596eb72f12d5280447b9b817b9aa6f8e9f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/3b8e3c1f3de24472dd6dbd1fcdb3912a067bd70c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit massively reduces the build latency for glibcLocales by
-allowing it to build in parallel.  This requires passing
-`-j$NIX_BUILD_CORES` via the glibc-specific make variable
-`PARALLELMFLAGS`.
-
-This commit also fixes a preexisting bug where the glibcLocales
-package would ignore `preBuild` and `postBuild`.
+Unlike autoreconfHook, updateAutotoolsGnuConfigScriptsHook adds
+almost no compilations.  Therefore, in the interest of building the
+same source code on every platform wherever possible, let's
+eliminate the conditional guards around
+updateAutotoolsGnuConfigScriptsHook in stdenv.
 ---
- pkgs/development/libraries/glibc/locales.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/stdenv/linux/default.nix | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-index ed6f0a5b32ca..22572a003859 100644
---- a/pkgs/development/libraries/glibc/locales.nix
-+++ b/pkgs/development/libraries/glibc/locales.nix
-@@ -10,8 +10,9 @@
- , allLocales ? true, locales ? [ "en_US.UTF-8/UTF-8" ]
- }:
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 9cfe21e3640d..e10e09c56f84 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -310,8 +310,7 @@ in
+     };
  
--callPackage ./common.nix { inherit stdenv; } {
-+(callPackage ./common.nix { inherit stdenv; } {
-   pname = "glibc-locales";
-+}).overrideAttrs(finalAttrs: previousAttrs: {
+     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+-    extraNativeBuildInputs =
+-      lib.optional (localSystem.isLoongArch64) prevStage.updateAutotoolsGnuConfigScriptsHook;
++    extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+   })
  
-   builder = ./locales-builder.sh;
+   # First rebuild of gcc; this is linked against all sorts of junk
+@@ -391,8 +390,7 @@ in
+       };
  
-@@ -25,7 +26,7 @@ callPackage ./common.nix { inherit stdenv; } {
-     else "--big-endian")
-   ];
+       # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+-      extraNativeBuildInputs =
+-        lib.optional (localSystem.isLoongArch64) prevStage.updateAutotoolsGnuConfigScriptsHook;
++      extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+     })
  
--  buildPhase = ''
-+  preBuild = (previousAttrs.preBuild or "") + ''
-       # Awful hack: `localedef' doesn't allow the path to `locale-archive'
-       # to be overriden, but you *can* specify a prefix, i.e. it will use
-       # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
-@@ -57,11 +58,15 @@ callPackage ./common.nix { inherit stdenv; } {
-       fi
+   # 2nd stdenv that contains our own rebuilt binutils and is used for
+@@ -477,8 +475,7 @@ in
  
-       echo SUPPORTED-LOCALES='${toString locales}' > ../glibc-2*/localedata/SUPPORTED
--    '' + ''
--      make localedata/install-locales \
--          localedir=$out/lib/locale \
-     '';
+     # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.
+     # `libtool` comes with obsolete config.sub/config.guess that don't recognize Risc-V.
+-    extraNativeBuildInputs =
+-      lib.optional (localSystem.isLoongArch64 || localSystem.isRiscV) prevStage.updateAutotoolsGnuConfigScriptsHook;
++    extraNativeBuildInputs = [ prevStage.updateAutotoolsGnuConfigScriptsHook ];
+   })
  
-+  makeFlags = (previousAttrs.makeFlags or []) ++ [
-+    "localedata/install-locales"
-+    "localedir=${builtins.placeholder "out"}/lib/locale"
-+  ] ++ lib.optionals finalAttrs.finalPackage.enableParallelInstalling [
-+    "PARALLELMFLAGS=-j$(NIX_BUILD_CORES)"
-+  ];
-+
-   installPhase =
-     ''
-       mkdir -p "$out/lib/locale" "$out/share/i18n"
-@@ -75,4 +80,4 @@ callPackage ./common.nix { inherit stdenv; } {
-     '';
  
-   meta.description = "Locale information for the GNU C Library";
--}
-+})
+@@ -516,10 +513,11 @@ in
+         passthru = a.passthru // { inherit (self) gmp mpfr libmpc isl; };
+       });
+     };
+-    extraNativeBuildInputs = [ prevStage.patchelf ] ++
++    extraNativeBuildInputs = [
++      prevStage.patchelf
+       # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-      lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-                   prevStage.updateAutotoolsGnuConfigScriptsHook;
++      prevStage.updateAutotoolsGnuConfigScriptsHook
++    ];
+   })
+ 
+ 
+@@ -572,10 +570,11 @@ in
+         shell = self.bash + "/bin/bash";
+       };
+     };
+-    extraNativeBuildInputs = [ prevStage.patchelf prevStage.xz ] ++
++    extraNativeBuildInputs = [
++      prevStage.patchelf prevStage.xz
+       # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-      lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-                   prevStage.updateAutotoolsGnuConfigScriptsHook;
++      prevStage.updateAutotoolsGnuConfigScriptsHook
++    ];
+   })
+ 
+   # Construct the final stdenv.  It uses the Glibc and GCC, and adds
+@@ -610,10 +609,11 @@ in
+       initialPath =
+         ((import ../generic/common-path.nix) {pkgs = prevStage;});
+ 
+-      extraNativeBuildInputs = [ prevStage.patchelf ] ++
++      extraNativeBuildInputs = [
++        prevStage.patchelf
+         # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
+-        lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
+-        prevStage.updateAutotoolsGnuConfigScriptsHook;
++        prevStage.updateAutotoolsGnuConfigScriptsHook
++      ];
+ 
+       cc = prevStage.gcc;
+ 
+@@ -650,6 +650,7 @@ in
+         ++ (with gcc-unwrapped.passthru; [
+           gmp libmpc mpfr isl
+         ])
++        ++ [ prevStage.gnu-config ]
+       ;
+ 
+       overrides = self: super: {
