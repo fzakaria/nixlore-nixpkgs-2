@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: Add 16.20.1 to permittedInsecurePackages in release.nix
-Date: Fri, 23 Jun 2023 18:26:18 +0000
-Message-ID: <239400.closed.1687544778@nixpkgs.nixlore.dev>
-In-Reply-To: <239400@nixpkgs.nixlore.dev>
-References: <239400@nixpkgs.nixlore.dev>
+Subject: Re: syncthing: device names are not properly escaped
+Date: Fri, 23 Jun 2023 18:29:07 +0000
+Message-ID: <239421.c1604683966@nixpkgs.nixlore.dev>
+In-Reply-To: <239421@nixpkgs.nixlore.dev>
+References: <239421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239400
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239421#issuecomment-1604683966
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yep, https://github.com/NixOS/nixpkgs/pull/239427 fixes it. Thanks!
