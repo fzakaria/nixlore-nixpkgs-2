@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.258 -> 0.21.275
-Date: Fri, 23 Jun 2023 02:57:43 +0000
-Message-ID: <239278.merged.1687489063@nixpkgs.nixlore.dev>
-In-Reply-To: <239278@nixpkgs.nixlore.dev>
-References: <239278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lapce: Disable internal updater
+Date: Fri, 23 Jun 2023 02:57:53 +0000
+Message-ID: <239274.rc1239269744@nixpkgs.nixlore.dev>
+In-Reply-To: <239274.patch.2e4f8554d2ae@nixpkgs.nixlore.dev>
+References: <239274@nixpkgs.nixlore.dev> <239274.patch.2e4f8554d2ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239278
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239274#discussion_r1239269744
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7021c24e0a589719cfc6e904b71f4ee798dc0c.
+> diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+> @@ -84,6 +84,10 @@ rustPlatform.buildRustPackage rec {
+>      };
+>    };
+>  
+> +  patches = [
+> +    ./disable-updater.patch
+
+you can avoid patch, and use something like this
+
+```
+postPatch = ''
+    substituteInPlace lapce-ui/Cargo.toml --replace ", \"lapce-data/updater\"" ""
+  '';
+```
