@@ -1,164 +1,170 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Revert "gcc: install info files serially"
-Date: Fri, 23 Jun 2023 06:46:00 +0000
-Message-ID: <239304.patch.e8d0aa9d1901@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] gcc: disable parallelism when installing
+Date: Fri, 23 Jun 2023 06:46:01 +0000
+Message-ID: <239304.patch.f6a7658c518c@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/e8d0aa9d19014bb74a75071e70b7175e9bf58722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/f6a7658c518cf6d2611a9e34b6a53b38d9ec52e8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the build still uses a pre-4.4 version of GNU Make,
-this option makes the whole build serial rather than only
-the installation.
-
-See also https://gcc.gnu.org/PR109898
-
-This reverts commit f3995cee01fad5aeb5b67de8426a7a0321c74ebf.
+to avoid missing sections in the info pages due
+the index being overwritten by parallel `install-info`
+invocations
 ---
- pkgs/development/compilers/gcc/10/default.nix     |  1 -
- pkgs/development/compilers/gcc/11/default.nix     |  1 -
- pkgs/development/compilers/gcc/12/default.nix     |  1 -
- pkgs/development/compilers/gcc/4.8/default.nix    |  1 -
- pkgs/development/compilers/gcc/4.9/default.nix    |  1 -
- pkgs/development/compilers/gcc/6/default.nix      |  1 -
- pkgs/development/compilers/gcc/7/default.nix      |  1 -
- pkgs/development/compilers/gcc/8/default.nix      |  1 -
- pkgs/development/compilers/gcc/9/default.nix      |  1 -
- .../gcc/install-info-files-serially.patch         | 15 ---------------
- 10 files changed, 24 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/install-info-files-serially.patch
+ pkgs/development/compilers/gcc/10/default.nix  | 3 +++
+ pkgs/development/compilers/gcc/11/default.nix  | 3 +++
+ pkgs/development/compilers/gcc/12/default.nix  | 3 +++
+ pkgs/development/compilers/gcc/13/default.nix  | 3 +++
+ pkgs/development/compilers/gcc/4.8/default.nix | 3 +++
+ pkgs/development/compilers/gcc/4.9/default.nix | 3 +++
+ pkgs/development/compilers/gcc/6/default.nix   | 3 +++
+ pkgs/development/compilers/gcc/7/default.nix   | 3 +++
+ pkgs/development/compilers/gcc/8/default.nix   | 3 +++
+ pkgs/development/compilers/gcc/9/default.nix   | 3 +++
+ 10 files changed, 30 insertions(+)
 
 diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index df1cbdf18983..b8cb350311c8 100644
+index b8cb350311c8..eef6ebc68331 100644
 --- a/pkgs/development/compilers/gcc/10/default.nix
 +++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -55,7 +55,6 @@ let majorVersion = "10";
-       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
-       ../fix-bug-80431.patch
-       ../11/fix-struct-redefinition-on-glibc-2.36.patch
--      ../install-info-files-serially.patch
-     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
-       ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+@@ -237,6 +237,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 8513f03d2da1..878766a1264c 100644
+index 878766a1264c..304cd3c38110 100644
 --- a/pkgs/development/compilers/gcc/11/default.nix
 +++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -59,7 +59,6 @@ let majorVersion = "11";
-       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
-       ../fix-bug-80431.patch
-       ./fix-struct-redefinition-on-glibc-2.36.patch
--      ../install-info-files-serially.patch
-     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
-       ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+@@ -253,6 +253,9 @@ lib.pipe (stdenv.mkDerivation ({
+       + lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+     in lib.optional (target != "") target;
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index f0886f862c97..51d9f85bbbe3 100644
+index 51d9f85bbbe3..b816c554fa39 100644
 --- a/pkgs/development/compilers/gcc/12/default.nix
 +++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -68,7 +68,6 @@ let majorVersion = "12";
-         ../gnat-cflags-11.patch
-         ../gcc-12-gfortran-driving.patch
-         ../ppc-musl.patch
--        ../install-info-files-serially.patch
+@@ -299,6 +299,9 @@ lib.pipe (stdenv.mkDerivation ({
+           lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+     in lib.optional (target != "") target;
  
-         # backport ICE fix on ccache code
-         ./lambda-ICE-PR109241.patch
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
+diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
+index 4273195e7182..73b6fb968636 100644
+--- a/pkgs/development/compilers/gcc/13/default.nix
++++ b/pkgs/development/compilers/gcc/13/default.nix
+@@ -298,6 +298,9 @@ lib.pipe (stdenv.mkDerivation ({
+     stripDebugListTarget
+     preFixup;
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   # https://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
+   ${if hostPlatform.system == "x86_64-solaris" then "CC" else null} = "gcc -m64";
+ 
 diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 90489fd3fb1c..99c8ef399b5d 100644
+index 99c8ef399b5d..2f03b838e76e 100644
 --- a/pkgs/development/compilers/gcc/4.8/default.nix
 +++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -74,7 +74,6 @@ let majorVersion = "4";
-         ../struct-ucontext-4.8.patch
-         ../sigsegv-not-declared.patch
-         ../res_state-not-declared.patch
--        ../install-info-files-serially.patch
-         # gcc-11 compatibility
-         (fetchpatch {
-           name = "gcc4-char-reload.patch";
+@@ -256,6 +256,9 @@ stdenv.mkDerivation ({
+     stripDebugListTarget
+     preFixup;
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   doCheck = false; # requires a lot of tools, causes a dependency cycle for stdenv
+ 
+   # https://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
 diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index ec0f4cde781d..90880752ca7a 100644
+index 90880752ca7a..768988e210b7 100644
 --- a/pkgs/development/compilers/gcc/4.9/default.nix
 +++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -63,7 +63,6 @@ let majorVersion = "4";
-       [ ../9/fix-struct-redefinition-on-glibc-2.36.patch ../use-source-date-epoch.patch
-         ../parallel-bconfig.patch ./parallel-strsignal.patch
-         ./libsanitizer.patch
--        ../install-info-files-serially.patch
-         (fetchpatch {
-           name = "avoid-ustat-glibc-2.28.patch";
-           url = "https://gitweb.gentoo.org/proj/gcc-patches.git/plain/4.9.4/gentoo/100_all_avoid-ustat-glibc-2.28.patch?id=55fcb515620a8f7d3bb77eba938aa0fcf0d67c96";
+@@ -272,6 +272,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 965a987aab35..df1523f78b2b 100644
+index df1523f78b2b..c5799060a1e2 100644
 --- a/pkgs/development/compilers/gcc/6/default.nix
 +++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -68,7 +68,6 @@ let majorVersion = "6";
+@@ -290,6 +290,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
  
-       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
-       ../fix-bug-80431.patch
--      ../install-info-files-serially.patch
-     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
-       ++ optional langAda ../gnat-cflags.patch
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 6ec689ab2524..0f7309fc1efc 100644
+index 0f7309fc1efc..3e8e52940e75 100644
 --- a/pkgs/development/compilers/gcc/7/default.nix
 +++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -61,7 +61,6 @@ let majorVersion = "7";
-         ../fix-bug-80431.patch
+@@ -243,6 +243,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
  
-         ../9/fix-struct-redefinition-on-glibc-2.36.patch
--        ../install-info-files-serially.patch
-       ]
-       ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optionals targetPlatform.isNetBSD [
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 1baed9137856..8d70948eda51 100644
+index 8d70948eda51..25c5475ee802 100644
 --- a/pkgs/development/compilers/gcc/8/default.nix
 +++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -50,7 +50,6 @@ let majorVersion = "8";
-       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
-       ../fix-bug-80431.patch
-       ../9/fix-struct-redefinition-on-glibc-2.36.patch
--      ../install-info-files-serially.patch
-     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
+@@ -220,6 +220,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
 diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index aceb912d7a69..f68a4c2d947a 100644
+index f68a4c2d947a..53c98a0b7a88 100644
 --- a/pkgs/development/compilers/gcc/9/default.nix
 +++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -59,7 +59,6 @@ let majorVersion = "9";
-       ./fix-struct-redefinition-on-glibc-2.36.patch
-       # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
-       ../fix-bug-80431.patch
--      ../install-info-files-serially.patch
-     ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
-       ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
-       ++ optional noSysDirs ../no-sys-dirs.patch
-diff --git a/pkgs/development/compilers/gcc/install-info-files-serially.patch b/pkgs/development/compilers/gcc/install-info-files-serially.patch
-deleted file mode 100644
-index bec7c0a158d0..000000000000
---- a/pkgs/development/compilers/gcc/install-info-files-serially.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff -Naur gcc-12.2.0/gcc/Makefile.in gcc-12.2.0-new/gcc/Makefile.in
----- gcc-12.2.0/gcc/Makefile.in	2022-08-19 10:09:52.280658631 +0200
--+++ gcc-12.2.0-new/gcc/Makefile.in	2023-05-04 14:35:44.401420184 +0200
--@@ -3781,6 +3781,11 @@
-- 	  fi; \
-- 	fi
-- 
--+# We don't care about the order in which the info files are built, but
--+# install-info doesn't support multiple parallel invocations writing to
--+# the same `dir-file`, so we have to disable parallelism for that reason:
--+.NOTPARALLEL: install-info
--+
-- # Install the info files.
-- # $(INSTALL_DATA) might be a relative pathname, so we can't cd into srcdir
-- # to do the install.
+@@ -234,6 +234,9 @@ stdenv.mkDerivation ({
+     (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+     (if profiledCompiler then "profiledbootstrap" else "bootstrap");
+ 
++  # https://gcc.gnu.org/PR109898
++  enableParallelInstalling = false;
++
+   inherit (callFile ../common/strip-attributes.nix { })
+     stripDebugList
+     stripDebugListTarget
