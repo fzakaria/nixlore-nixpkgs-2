@@ -1,27 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Pyfa
-Date: Fri, 23 Jun 2023 20:20:13 +0000
-Message-ID: <239454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2023.1.2 -> 2023.1.4
+Date: Fri, 23 Jun 2023 20:20:57 +0000
+Message-ID: <239257.c1604900073@nixpkgs.nixlore.dev>
+In-Reply-To: <239257@nixpkgs.nixlore.dev>
+References: <239257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239454
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239257#issuecomment-1604900073
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-[**Pyfa**](https://github.com/pyfa-org/Pyfa) is Python Fitting Assistant, a cross-platform ship fitting tool for EVE Online.
-
-![](https://user-images.githubusercontent.com/275209/66119992-864be080-e5e2-11e9-994a-3a4368c9fad7.png)
-
-**Metadata**
-
-* homepage URL: https://forums.eveonline.com/t/pyfa-the-python-fitting-assistant/27156
-* source URL: https://github.com/pyfa-org/Pyfa
-* license: GPL-3.0
-* platforms: Windows, macOS, Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239454
+Manually checked all Programs on `x86_64-linux`. All worked fine.
