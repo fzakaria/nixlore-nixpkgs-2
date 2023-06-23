@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] terraform-providers.fly: 0.0.22 -> 0.0.23
-Date: Fri, 23 Jun 2023 03:46:43 +0000
-Message-ID: <239284.patch.deff556fe138@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] terraform-providers.github: 5.28.0 -> 5.28.1
+Date: Fri, 23 Jun 2023 03:46:44 +0000
+Message-ID: <239284.patch.11bf5a1d3b94@nixpkgs.nixlore.dev>
 In-Reply-To: <239284@nixpkgs.nixlore.dev>
 References: <239284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284/commits/deff556fe138f2340ec802c24b1a804e13bf727d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239284/commits/11bf5a1d3b94778c60db0540f7481127f3411982
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index da3ae96a26e3..62ead97974d8 100644
+index 62ead97974d8..7bf17475b1ba 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -399,13 +399,13 @@
-     "vendorHash": "sha256-DSdE0CkAIJje71/S64no9fMJMUhAnFiK3lWewvcyE14="
+@@ -428,11 +428,11 @@
+     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
    },
-   "fly": {
--    "hash": "sha256-houGmQPvoOI2We6blMRuGrcuK7M9qLbB7XhvvHR9JZY=",
-+    "hash": "sha256-9QB2fbggCKcJz8tkSYgq/X8r+MB2M76VCWXgsHARTkU=",
-     "homepage": "https://registry.terraform.io/providers/fly-apps/fly",
-     "owner": "fly-apps",
-     "repo": "terraform-provider-fly",
--    "rev": "v0.0.22",
-+    "rev": "v0.0.23",
-     "spdx": "BSD-3-Clause",
--    "vendorHash": "sha256-Z6PAMT2AyTWJr7FmZ1LcIRRK9KQB4MihBz/Vwefu/58="
-+    "vendorHash": "sha256-f+Z6Y2WPxqJoHoCwuK6sgFa8nUnkW/WwrD55dtU0wtM="
+   "github": {
+-    "hash": "sha256-12DVzeH+peamZ0GtnjGh6Bn+YdGALtrbYTqMtZC0Z6U=",
++    "hash": "sha256-xJ2mmlZZAd/a6eQ3yfu3OhZU1eq5qODgvMwjpZNfSUQ=",
+     "homepage": "https://registry.terraform.io/providers/integrations/github",
+     "owner": "integrations",
+     "repo": "terraform-provider-github",
+-    "rev": "v5.28.0",
++    "rev": "v5.28.1",
+     "spdx": "MIT",
+     "vendorHash": null
    },
-   "fortios": {
-     "deleteVendor": true,
