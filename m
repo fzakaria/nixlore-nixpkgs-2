@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgo: fixup
-Date: Fri, 23 Jun 2023 19:16:51 +0000
-Message-ID: <239280.merged.1687547811@nixpkgs.nixlore.dev>
-In-Reply-To: <239280@nixpkgs.nixlore.dev>
-References: <239280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wgo: fixup
+Date: Fri, 23 Jun 2023 19:17:34 +0000
+Message-ID: <239441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239280
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239441
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cedd6f220e2be66a24dbcc4890a4c4d1fba869b0.
+Bot-based backport to `release-23.05`, triggered by a label in #239280.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239441
+base-commit: 883657bb36bf68ca635e8602d7457961f331a6e5
