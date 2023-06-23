@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "B4rc1" <B4rc1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-lint: remove top-level attribute
-Date: Fri, 23 Jun 2023 08:39:36 +0000
-Message-ID: <236766.c1603936554@nixpkgs.nixlore.dev>
-In-Reply-To: <236766@nixpkgs.nixlore.dev>
-References: <236766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digimend: 10 -> unstable-2023-05-03
+Date: Fri, 23 Jun 2023 13:16:19 +0000
+Message-ID: <236896.c1604272838@nixpkgs.nixlore.dev>
+In-Reply-To: <236896@nixpkgs.nixlore.dev>
+References: <236896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766#issuecomment-1603936554
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236896#issuecomment-1604272838
+X-GitHub-Login: B4rc1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah Nixpkgs's API is not defined anywhere, so we have to infer it from people's expectations. And while people generally don't expect to be able to rely on things like derivation attributes, the top-level attributes are undoubtedly something people expect to be able to rely on.
+Will this be backported into NixOS-23.05? As in 23.05, `services.xserver.digimend.enable = true;` is currently broken
