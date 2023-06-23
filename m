@@ -1,42 +1,82 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dool: init at 1.2.0
-Date: Fri, 23 Jun 2023 02:39:13 +0000
-Message-ID: <239279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dool: init at 1.2.0
+Date: Fri, 23 Jun 2023 02:39:14 +0000
+Message-ID: <239279.patch.1780a3baa9fb@nixpkgs.nixlore.dev>
+In-Reply-To: <239279@nixpkgs.nixlore.dev>
+References: <239279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239279/commits/1780a3baa9fb68572ae68076d1acee25545cd23e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/scottchiefbaker/dool
-
-closes #239275
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239279
-base-commit: 644fed2285c00e2b232f271773b2c1d0d26e7234
+ pkgs/tools/system/dool/default.nix | 42 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/system/dool/default.nix
+
+diff --git a/pkgs/tools/system/dool/default.nix b/pkgs/tools/system/dool/default.nix
+new file mode 100644
+index 000000000000..c2cde5e9569c
+--- /dev/null
++++ b/pkgs/tools/system/dool/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dool";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "scottchiefbaker";
++    repo = "dool";
++    rev = "v${version}";
++    hash = "sha256-e6gLPmxOZBw6htiJ5Ljob2tQ9xB4kjK8vPs/9WMGER4=";
++  };
++
++  buildInputs = [
++    python3
++  ];
++
++  makeFlags = [
++    "prefix=$(out)"
++  ];
++
++  # fix the plugins directory
++  postPatch = ''
++    substituteInPlace dool \
++      --replace \
++        "os.path.abspath(os.path.dirname(sys.argv[0])) + '/plugins/'" \
++        "'$out/share/dool/'"
++  '';
++
++  meta = with lib; {
++    description = "Python3 compatible clone of dstat";
++    homepage = "https://github.com/scottchiefbaker/dool";
++    changelog = "https://github.com/scottchiefbaker/dool/blob/${src.rev}/ChangeLog";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ figsoda ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e3a43c73b41..7a395ee7e2c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7074,6 +7074,8 @@ with pkgs;
+     buildGoModule = buildGo119Module; # build fails with 1.20
+   };
+ 
++  dool = callPackage ../tools/system/dool { };
++
+   dosfstools = callPackage ../tools/filesystems/dosfstools { };
+ 
+   dotnetfx35 = callPackage ../development/libraries/dotnetfx35 { };
