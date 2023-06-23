@@ -1,26 +1,20 @@
-From: "drishal" <drishal@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
-Date: Fri, 23 Jun 2023 10:20:59 +0000
-Message-ID: <238421.c1604064145@nixpkgs.nixlore.dev>
-In-Reply-To: <238421@nixpkgs.nixlore.dev>
-References: <238421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
+Date: Fri, 23 Jun 2023 10:22:58 +0000
+Message-ID: <238331.r1494880730@nixpkgs.nixlore.dev>
+In-Reply-To: <238331@nixpkgs.nixlore.dev>
+References: <238331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#issuecomment-1604064145
-X-GitHub-Login: drishal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#pullrequestreview-1494880730
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like while trying to override in my config, I had to add `unpackPhase=null` else it was trying to pull down from the old url as well
-```nix
-  systemd.packages = with pkgs; [
-    (cloudflare-warp.overrideAttrs (old: {
-      src = pkgs.fetchurl {
-        url = "https://pkg.cloudflareclient.com/pool/jammy/main/c/cloudflare-warp/cloudflare-warp_2023.3.470-1_amd64.deb";
-        sha256 = "sha256-AYnmisEQKFiEB2iRJifEqRbdzAyBcfrU0ITeUokKLag=";
-      };
-      unpackPhase = null;
-    }))
-]
-```
+> The same restriction should apply to "mere" warnings as well.
+
+We need to make the alternative - the new functions - widely available before adding any warnings.
+As mentioned before, we shouldn't bother third party maintainers with this migration. Their migration should be instantaneous. That implies no warnings until it's time to perform the migration, because otherwise we'll both users, who will then bother the third party maintainers, who will implement the change, break the stable release, implement a version conditional, etc. This is just about the worst UX outcome, for an issue that's not even urgent.
+
+Please first make a PR (this one or a new one) that does not remove the functions and does not change the functions' behavior.
