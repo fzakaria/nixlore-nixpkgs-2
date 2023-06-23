@@ -1,41 +1,38 @@
-From: "ajs124" <git@ajs124.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] apparmor: 3.1.4 -> 3.1.5
-Date: Fri, 23 Jun 2023 06:45:26 +0000
-Message-ID: <239304.patch.7eb8fc54d147@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] hwdata: 0.370 -> 0.371
+Date: Fri, 23 Jun 2023 06:45:27 +0000
+Message-ID: <239304.patch.f4e2982aa74f@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/7eb8fc54d147bbd6a73fc24662716f4b72be8cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/f4e2982aa74fae31641612a11a1c6e8d33d3d0e7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.5
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
+ pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 33cdc0fb8450..f579c00eb5c9 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -22,7 +22,7 @@
- }:
+diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+index 59f9d368f2fd..08b0cd5e5c18 100644
+--- a/pkgs/os-specific/linux/hwdata/default.nix
++++ b/pkgs/os-specific/linux/hwdata/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  apparmor-version = "3.1.4";
-+  apparmor-version = "3.1.5";
+ stdenv.mkDerivation rec {
+   pname = "hwdata";
+-  version = "0.370";
++  version = "0.371";
  
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -36,7 +36,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-YWPdIUd+2x74tqiW+YX8NKh3jxSKhD+5zdiDMjhPzpE=";
-+    hash = "sha256-nqIRs2REbSQNKglEEjAO/YSZc6r2ks128sUNq61gRWE=";
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${version}";
+-    sha256 = "sha256-fqhYPKqtuI+7h/SgdWI4i7jBTgluy/hI8Q6pq4LKtY4=";
++    sha256 = "sha256-bK61nvuzm8LTotVSBtGyBMELZPqoENkPM4NKtgEx9qw=";
    };
  
-   aa-teardown = writeShellScript "aa-teardown" ''
+   postPatch = ''
