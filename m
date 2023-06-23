@@ -1,33 +1,27 @@
-From: "Philip Wilk" <wiryfuture@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lapce: disable updater
-Date: Fri, 23 Jun 2023 01:35:54 +0000
-Message-ID: <239274.patch.2e4f8554d2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <239274@nixpkgs.nixlore.dev>
-References: <239274@nixpkgs.nixlore.dev>
+Subject: Package request: dool
+Date: Fri, 23 Jun 2023 01:46:51 +0000
+Message-ID: <239275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239274/commits/2e4f8554d2ae1d2785e369ade41bbea5cc4fced8
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239275
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/lapce/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+**Project description**
 
-diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
-index 01ae7308ee06..d06647579b9a 100644
---- a/pkgs/applications/editors/lapce/default.nix
-+++ b/pkgs/applications/editors/lapce/default.nix
-@@ -84,6 +84,10 @@ rustPlatform.buildRustPackage rec {
-     };
-   };
- 
-+  postPatch = ''
-+    substituteInPlace lapce-ui/Cargo.toml --replace ", \"lapce-data/updater\"" ""
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+> Dool is a Python3 compatible fork of [Dstat](https://github.com/dagwieers/dstat).
+> 
+> After Dag Wieers ceased development of Dstat I forked the project to continue development.
+
+**Metadata**
+
+* homepage URL: https://github.com/scottchiefbaker/dool
+* source URL: https://github.com/scottchiefbaker/dool
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239275
