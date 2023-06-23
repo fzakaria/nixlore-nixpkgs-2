@@ -1,16 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ath9k-htc-blobless-firmware: use name expected by the kernel
-Date: Fri, 23 Jun 2023 12:41:44 +0000
-Message-ID: <239361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ath9k-htc-blobless-firmware: use name expected by the kernel
+Date: Fri, 23 Jun 2023 12:41:45 +0000
+Message-ID: <239361.patch.cc065fe18a56@nixpkgs.nixlore.dev>
+In-Reply-To: <239361@nixpkgs.nixlore.dev>
+References: <239361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239361/commits/cc065fe18a566677be6b2b45954be0b4cef33c61
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 The kernel asks for the firmware with the version string in the filename[1], so
 it's not easy to load the "blobs" from this package.
@@ -19,30 +19,38 @@ With this change you can just add the package with a `lib.hiPrio` to
 
 Note: I used symlinks instead of simply renaming the files in order to not
 introduce a breaking change.
-
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/net/wireless/ath/ath9k/hif_usb.h#n32
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239361
-base-commit: 2c59f96089a1a4c5c8aaee1e9095f662204a753c
+ pkgs/os-specific/linux/firmware/ath9k/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+index 28da48c31cd7..ab342d68c135 100644
+--- a/pkgs/os-specific/linux/firmware/ath9k/default.nix
++++ b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+@@ -9,9 +9,13 @@
+ , enableUnstable ? false
+ }:
+ 
++let
++  stableVersion = "1.4.0";
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ath9k-htc-blobless-firmware";
+-  version = if enableUnstable then "unstable-2022-05-22" else "1.4.0";
++  version = if enableUnstable then "unstable-2022-05-22" else stableVersion;
+ 
+   src = fetchFromGitHub ({
+     owner = "qca";
+@@ -61,7 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dt $out/lib/firmware/ath9k_htc/ target_firmware/*.fw
++    install -Dt "$out/lib/firmware/ath9k_htc/" target_firmware/*.fw
++    # make symlinks so that firmware will be automatically found
++    ln -s htc_7010.fw "$out/lib/firmware/ath9k_htc/htc_7010-${stableVersion}.fw"
++    ln -s htc_9271.fw "$out/lib/firmware/ath9k_htc/htc_9271-${stableVersion}.fw"
+     runHook postInstall
+   '';
+ 
