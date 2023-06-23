@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uftrace: 0.13.1 -> 0.14
-Date: Fri, 23 Jun 2023 23:52:55 +0000
-Message-ID: <239486.patch.0f97f01345ab@nixpkgs.nixlore.dev>
-In-Reply-To: <239486@nixpkgs.nixlore.dev>
-References: <239486@nixpkgs.nixlore.dev>
+Subject: qalculate-qt pulls in a lot of run-time dependencies
+Date: Fri, 23 Jun 2023 23:53:00 +0000
+Message-ID: <239487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239486/commits/0f97f01345ab36db9279e320d1ecdda4525a8b6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239487
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/uftrace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Installing `qalculate-qt` causes large dependencies such as `clang` and `llvm` to be pulled in at run-time
 
-diff --git a/pkgs/development/tools/uftrace/default.nix b/pkgs/development/tools/uftrace/default.nix
-index 4326556f13cb..af1dd355b5f2 100644
---- a/pkgs/development/tools/uftrace/default.nix
-+++ b/pkgs/development/tools/uftrace/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uftrace";
--  version = "0.13.1";
-+  version = "0.14";
- 
-   src = fetchFromGitHub {
-     owner = "namhyung";
-     repo = "uftrace";
-     rev = "v${version}";
--    sha256 = "sha256-hpEExyvazCH+lNTK0Ej0zbnWyX0gVLPjM9XfOuAueis=";
-+    sha256 = "sha256-f0R3EbLd0sJ1kcsRquFZRrl8jXi0msIz2SZ0oJzoWUE=";
-   };
- 
-   postUnpack = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `qalculate-qt`
+2. run `nix path-info --recursive --closure-size --size --human-readable /nix/store/*qalculate-qt-4.6.1`
+3. observe that some of the large dependencies such as `clang` are pulled in.
+
+### Expected behavior
+I'd expect `clang` and `llvm` to be build-time dependencies, and as such shouldn't be needed at run-time
+
+### Additional context
+The additional dependencies are being pulled in due to `qtttools`, which itself should be a build dependency. 
+
+FWIW, [Arch package](https://archlinux.org/packages/extra/x86_64/qalculate-qt/) declares `qt6-tools` as a *make* dependency
+
+### Notify maintainers
+@alyaeanyx 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.35, NixOS, 23.11 (Tapir), 23.11.20230622.e603dc5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(xxxxxx): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239487
