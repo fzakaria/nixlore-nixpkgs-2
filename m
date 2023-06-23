@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: reusable assertions
-Date: Tue, 20 Jun 2023 11:23:41 +0000
-Message-ID: <207187.c1598594587@nixpkgs.nixlore.dev>
-In-Reply-To: <207187@nixpkgs.nixlore.dev>
-References: <207187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaviate: init at 1.17.0
+Date: Fri, 23 Jun 2023 01:22:31 +0000
+Message-ID: <207462.c1603505104@nixpkgs.nixlore.dev>
+In-Reply-To: <207462@nixpkgs.nixlore.dev>
+References: <207462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187#issuecomment-1598594587
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207462#issuecomment-1603505104
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Removing them from `config` means that we'll have no way (as of yet) to retrieve them for independent evaluation.
-> 
-> What do you mean? `evalModules` returns both the `_module`-free `config` and `_module` separately.
-
-It's more of a `submodule` problem, and it can be solved, but it's a non-trivial design problem, which is why the built-in assertion feature has been stuck for a long time.
+Why is this failing on all architectures?
