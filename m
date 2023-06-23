@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchFromBittorrent: init
-Date: Fri, 23 Jun 2023 07:27:08 +0000
-Message-ID: <212930.rc1239469042@nixpkgs.nixlore.dev>
-In-Reply-To: <212930.patch.e27aac08a1fd@nixpkgs.nixlore.dev>
-References: <212930@nixpkgs.nixlore.dev> <212930.patch.e27aac08a1fd@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 07:27:46 +0000
+Message-ID: <212930.rc1239469661@nixpkgs.nixlore.dev>
+In-Reply-To: <212930.rc1239469042@nixpkgs.nixlore.dev>
+References: <212930@nixpkgs.nixlore.dev> <212930.rc1239469042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212930#discussion_r1239469042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212930#discussion_r1239469661
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  outputHashAlgo = "sha256";
 > +  outputHash = sha256;
 
-```suggestion
-  outputHashAlgo = if hash=="" then "sha256" else "";
-  outputHash = hash;
-```
+We use SRI-hashes now, which declare their own algorithm internally.  Raw `sha256` hex strings are only for backward compatibility; since `fetchFromBittorrent` is new, we don't have to support those.
