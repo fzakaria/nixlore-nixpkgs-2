@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.0.7 -> 12.5
-Date: Fri, 23 Jun 2023 21:59:36 +0000
-Message-ID: <239329.merged.1687557576@nixpkgs.nixlore.dev>
-In-Reply-To: <239329@nixpkgs.nixlore.dev>
-References: <239329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tor-browser-bundle-bin: 12.0.7 -> 12.5
+Date: Fri, 23 Jun 2023 22:00:11 +0000
+Message-ID: <239471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239329
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239471
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc86467d1ac770d8a69b83b0310a975b489fa8b.
+Bot-based backport to `release-22.11`, triggered by a label in #239329.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239471
+base-commit: 2cdd70976022f3c4df4f34ea5b036bb367f98879
