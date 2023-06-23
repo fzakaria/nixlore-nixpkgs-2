@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-lint: remove top-level attribute
-Date: Thu, 22 Jun 2023 21:07:08 +0000
-Message-ID: <236766.c1603316831@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 08:39:36 +0000
+Message-ID: <236766.c1603936554@nixpkgs.nixlore.dev>
 In-Reply-To: <236766@nixpkgs.nixlore.dev>
 References: <236766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766#issuecomment-1603316831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236766#issuecomment-1603936554
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes this might be fine, but the toplevel attributes are part of Nixpkgs API, so we shouldn't break this without deprecating it
-
-We don't do this in similar cases where the breakage might be even more likely.
-
-Also Nixpkgs "API" is nowhere defined or stability guaranteed especially for other things like inputs where we keep almost no compability.
+Yeah Nixpkgs's API is not defined anywhere, so we have to infer it from people's expectations. And while people generally don't expect to be able to rely on things like derivation attributes, the top-level attributes are undoubtedly something people expect to be able to rely on.
