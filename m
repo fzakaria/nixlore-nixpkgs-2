@@ -1,41 +1,78 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/60] EventStore: remove logic not needed after buildDotnetModule updates
-Date: Fri, 23 Jun 2023 03:16:13 +0000
-Message-ID: <239281.patch.e57f0509cd2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/60] fedifetcher: init at 5.0.1
+Date: Fri, 23 Jun 2023 03:16:14 +0000
+Message-ID: <239281.patch.49e8e3512280@nixpkgs.nixlore.dev>
 In-Reply-To: <239281@nixpkgs.nixlore.dev>
 References: <239281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/e57f0509cd2bb2ee067d30f7a58f68b9ceef603a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/49e8e3512280ea2ec8ab8f05d1678ece9f752605
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/eventstore/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+ pkgs/tools/misc/fedifetcher/default.nix | 39 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/misc/fedifetcher/default.nix
 
-diff --git a/pkgs/servers/nosql/eventstore/default.nix b/pkgs/servers/nosql/eventstore/default.nix
-index 54443f8c4f1a..c7bec1e4f7e0 100644
---- a/pkgs/servers/nosql/eventstore/default.nix
-+++ b/pkgs/servers/nosql/eventstore/default.nix
-@@ -39,18 +39,7 @@ buildDotnetModule rec {
-     "EventStore.Projections.Core.Tests.Services.grpc_service.ServerFeaturesTests<LogFormat+V3,UInt32>.should_receive_expected_endpoints"
-   ];
+diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
+new file mode 100644
+index 000000000000..368157e9641c
+--- /dev/null
++++ b/pkgs/tools/misc/fedifetcher/default.nix
+@@ -0,0 +1,39 @@
++{ lib, fetchFromGitHub, python3 }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "fedifetcher";
++  version = "5.0.1";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "nanos";
++    repo = "FediFetcher";
++    rev = "v${version}";
++    hash = "sha256-O7YDxNQel1XFSjGrzdBI4PsejmzPVLvYLNF/vZgdh4w=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    python-dateutil
++    requests
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -vD find_posts.py $out/bin/fedifetcher
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A tool for Mastodon that automatically fetches missing replies and posts from other fediverse instances";
++    longDescription = ''
++      FediFetcher is a tool for Mastodon that automatically fetches missing
++      replies and posts from other fediverse instances, and adds them to your
++      own Mastodon instance.
++    '';
++    homepage = "https://blog.thms.uk/fedifetcher";
++    license = licenses.mit;
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fdf68768113a..85598f474d81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3470,6 +3470,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
--  nugetBinariesToPatch = lib.optionals stdenv.isLinux [
--    "grpc.tools/2.49.1/tools/linux_x64/protoc"
--    "grpc.tools/2.49.1/tools/linux_x64/grpc_csharp_plugin"
--  ];
--
-   postConfigure = ''
--    # Fixes execution of native protoc binaries during build
--    for binary in $nugetBinariesToPatch; do
--      path="$HOME/.nuget/packages/$binary"
--      patchelf --set-interpreter "$(cat $NIX_BINTOOLS/nix-support/dynamic-linker)" $path
--    done
--
-     # Fixes git execution by GitInfo on mac os
-     substituteInPlace "$HOME/.nuget/packages/gitinfo/2.0.26/build/GitInfo.targets" \
-       --replace "<GitExe Condition=\"Exists('/usr/bin/git')\">/usr/bin/git</GitExe>" " " \
++  fedifetcher = callPackage ../tools/misc/fedifetcher { };
++
+   fitnesstrax = callPackage ../applications/misc/fitnesstrax { };
+ 
+   flavours = callPackage ../applications/misc/flavours { };
