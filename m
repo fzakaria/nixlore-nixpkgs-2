@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: use cfg.host.pkgs
-Date: Fri, 23 Jun 2023 22:32:35 +0000
-Message-ID: <238596.c1605061934@nixpkgs.nixlore.dev>
-In-Reply-To: <238596@nixpkgs.nixlore.dev>
-References: <238596@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 22:46:07 +0000
+Message-ID: <238596.rc1240478871@nixpkgs.nixlore.dev>
+In-Reply-To: <238596.rc1240364513@nixpkgs.nixlore.dev>
+References: <238596@nixpkgs.nixlore.dev> <238596.rc1240364513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596#issuecomment-1605061934
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596#discussion_r1240478871
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/239473 maybe we can eliminate the persistent image altogether? But agreed that this PR should land as-is.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -97,7 +97,7 @@ let
+>          local size=$2
+>          local temp=$(mktemp)
+>          ${qemu}/bin/qemu-img create -f raw "$temp" "$size"
+> -        ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L ${rootFilesystemLabel} "$temp"
+> +        ${cfg.host.pkgs.e2fsprogs}/bin/mkfs.ext4 -L ${rootFilesystemLabel} "$temp"
+
+Done.
