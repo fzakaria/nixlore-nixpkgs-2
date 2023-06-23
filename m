@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss_esr: 3.79.4 -> 3.90
-Date: Fri, 23 Jun 2023 15:42:02 +0000
-Message-ID: <239358.merged.1687534922@nixpkgs.nixlore.dev>
-In-Reply-To: <239358@nixpkgs.nixlore.dev>
-References: <239358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
+Date: Fri, 23 Jun 2023 15:42:39 +0000
+Message-ID: <239389.c1604464831@nixpkgs.nixlore.dev>
+In-Reply-To: <239389@nixpkgs.nixlore.dev>
+References: <239389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239358
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#issuecomment-1604464831
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 041400a99b7fa2f9497737f65a5f6e010c0decd2.
+For some reason, kwin_wayland just explodes when running in SDDM for me, but X11 works fine, so I guess this is not a regression?
