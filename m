@@ -1,60 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/60] python3Packages.yamllint: 1.31.0 -> 1.32.0, switch to github source
-Date: Fri, 23 Jun 2023 03:16:22 +0000
-Message-ID: <239281.patch.6a15c51938f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/60] python310Packages.google-cloud-bigquery: 3.11.1 -> 3.11.2
+Date: Fri, 23 Jun 2023 03:16:23 +0000
+Message-ID: <239281.patch.d96761f82ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <239281@nixpkgs.nixlore.dev>
 References: <239281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/6a15c51938f113af6155ee96fa8a88c79b406761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/d96761f82ae792d075fb0a843d276b8e278bc48c
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/adrienverge/yamllint/blob/v1.32.0/CHANGELOG.rst
 ---
- .../python-modules/yamllint/default.nix       | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-index ba5e9e85ea49..7db56a0d617a 100644
---- a/pkgs/development/python-modules/yamllint/default.nix
-+++ b/pkgs/development/python-modules/yamllint/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, setuptools
- , pathspec
- , pytestCheckHook
- , pythonOlder
-@@ -10,16 +11,22 @@
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+index d063a1c7b9c3..2551f67815dd 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+@@ -28,14 +28,14 @@
  
  buildPythonPackage rec {
-   pname = "yamllint";
--  version = "1.31.0";
--  format = "setuptools";
-+  version = "1.32.0";
-+  format = "pyproject";
+   pname = "google-cloud-bigquery";
+-  version = "3.11.1";
++  version = "3.11.2";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-LYPx0S9zPhYqh+BrF2FJ17ucW65Knl/OHHcdf3A/emU=";
-+  src = fetchFromGitHub {
-+    owner = "adrienverge";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-DtIQ/gUBFQBm0OOJC2c/ONn2ZKsMAzdwMx7FbUo+uIU=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-z+EVi8WBgna6dllZ2oonr9zaoR+j+p7tCX1WOSl9/nQ=";
++    hash = "sha256-oPDQSS//TJyRHKsnZA5pDdFLRC7agzMZsRGQBCsvdGk=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
    propagatedBuildInputs = [
-     pyyaml
-     pathspec
