@@ -1,27 +1,23 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nesteroff" <nesteroff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create a .NET maintainers team
-Date: Fri, 23 Jun 2023 16:50:02 +0000
-Message-ID: <239360.rc1240038143@nixpkgs.nixlore.dev>
-In-Reply-To: <239360.rc1239875274@nixpkgs.nixlore.dev>
-References: <239360@nixpkgs.nixlore.dev> <239360.rc1239875274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: disable NSCD when DNSSEC validation is disabled in timesyncd
+Date: Fri, 23 Jun 2023 16:53:04 +0000
+Message-ID: <239201.c1604548204@nixpkgs.nixlore.dev>
+In-Reply-To: <239201@nixpkgs.nixlore.dev>
+References: <239201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#discussion_r1240038143
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239201#issuecomment-1604548204
+X-GitHub-Login: nesteroff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -289,9 +289,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
-> [...]
->  
->  # Dotnet
-> -/pkgs/build-support/dotnet          @IvarWithoutBones
-> -/pkgs/development/compilers/dotnet  @IvarWithoutBones
-> -
-> +/pkgs/build-support/dotnet          @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
-> +/pkgs/development/compilers/dotnet  @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
-> +/pkgs/test/dotnet                   @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+> Thanks! I wonder if there's any way we can test this in a VM test, but time obviously is complicated : thinking
 
-Oh ok, too bad then. Some automation to synchronize them would be nice (similar to `maintainers-list.nix`, which I think automatically adds users from it?). I'll create the team manually then when this PR gets merged.
+Yeah, unfortunately I'm not familiar with VM test but here is my manual test procedure, just in case:
+- Stop timesyncd: sudo systemctl stop systemd-timesyncd
+- Delete the clock file: sudo rm /var/lib/systemd/timesync/clock
+- Set a wrong date and time: sudo date 01010101
+- Start timesyncd: sudo systemctl start systemd-timesyncd
+- DNS doesn't work and timesyncd is unable to get the correct date and time but with this patch it all works fine because timesyncd uses libnss_resolve.so.2 directly and it gets SYSTEMD_NSS_RESOLVE_VALIDATE=0.
+- This is only applicable when DNSSEC is enabled.
