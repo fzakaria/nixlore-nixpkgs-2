@@ -1,15 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet-sdk: 6.0.410 -> 6.0.411
-Date: Fri, 23 Jun 2023 13:59:45 +0000
-Message-ID: <239339.c1604326734@nixpkgs.nixlore.dev>
-In-Reply-To: <239339@nixpkgs.nixlore.dev>
-References: <239339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xgboost: 1.7.5 -> 1.7.6
+Date: Fri, 23 Jun 2023 14:01:21 +0000
+Message-ID: <239374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239339#issuecomment-1604326734
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239374
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`BeatSaberModManager` and `fsautocomplete` fail to build now. And `space-station-14-launcher` also doesn't build, even with the changes.
+###### Description of changes
+
+Update xgboost to 1.7.6, [a patch release](https://github.com/dmlc/xgboost/releases/tag/v1.7.6).
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239374
+base-commit: 86cee7cad38f57e35f3705d9f5968121e6cba17d
