@@ -1,41 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gdal: 3.6.4 -> 3.7.0
-Date: Fri, 23 Jun 2023 20:33:44 +0000
-Message-ID: <239458.patch.be334b710949@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gdal: add filelock
+Date: Fri, 23 Jun 2023 20:33:45 +0000
+Message-ID: <239458.patch.fd4c1318c845@nixpkgs.nixlore.dev>
 In-Reply-To: <239458@nixpkgs.nixlore.dev>
 References: <239458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458/commits/be334b7109499beeb8328bec78a971a3b21bb351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458/commits/fd4c1318c845386d6f1c019adb7bae5196f17ebd
 X-GitHub-Login: kidanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/gdal/compare/v3.6.4...v3.7.0
-
-Changelog: https://github.com/OSGeo/gdal/blob/v3.7.0/NEWS.md
 ---
- pkgs/development/libraries/gdal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gdal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 189c6f3a41a6..abe43d027345 100644
+index abe43d027345..669936a614ff 100644
 --- a/pkgs/development/libraries/gdal/default.nix
 +++ b/pkgs/development/libraries/gdal/default.nix
-@@ -62,13 +62,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gdal";
--  version = "3.6.4";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     rev = "v${version}";
--    hash = "sha256-pGdZmQBUuNCk9/scUvq4vduINu5gqtCRLaz7QE2e6WU=";
-+    hash = "sha256-hAuhftIuF9W0bQx73Mz8bAEegrX9g40ippqwv9mdstg=";
-   };
- 
-   nativeBuildInputs = [
+@@ -171,6 +171,7 @@ stdenv.mkDerivation rec {
+   nativeInstallCheckInputs = with python3.pkgs; [
+     pytestCheckHook
+     pytest-env
++    filelock
+     lxml
+   ];
+   disabledTestPaths = [
