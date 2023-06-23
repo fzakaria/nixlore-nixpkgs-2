@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: discard string context for X-Restart-Triggers
-Date: Fri, 23 Jun 2023 09:56:57 +0000
-Message-ID: <236367.c1604034872@nixpkgs.nixlore.dev>
-In-Reply-To: <236367@nixpkgs.nixlore.dev>
-References: <236367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lomiri: init basic development stuff
+Date: Fri, 23 Jun 2023 12:00:39 +0000
+Message-ID: <236282.c1604182285@nixpkgs.nixlore.dev>
+In-Reply-To: <236282@nixpkgs.nixlore.dev>
+References: <236282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236367#issuecomment-1604034872
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236282#issuecomment-1604182285
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess if the question was "why do you not want to pull `X-Restart-Triggers` paths into the closure", the answer seemed pretty obvious: save network bandwidth and disk space by reducing closure bloat. Now, if you don't think that's a _good enough_ answer, that's perfectly okay. But it is a legitimate answer.
-
-But you don't save disk space/closure bloat. If let's say the restart trigger is nginx and its config file store path, while the process itself reads through a symlink in /etc/, no matter if you discard the string context or not, nginx needs that config file to start, so you need to have it somewhere in the closure anyways.
+@SuperSandro2000 Is the uncertainty about the package set's cross-buildability a blocker for you (and thus blocked by `qtbase` itself having borked cross) or is there anything else you'd like me to change?
