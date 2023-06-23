@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.14.7 -> 0.15.1
-Date: Fri, 23 Jun 2023 08:46:28 +0000
-Message-ID: <239309.merged.1687509988@nixpkgs.nixlore.dev>
-In-Reply-To: <239309@nixpkgs.nixlore.dev>
-References: <239309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: 2.4.0 -> 2.4.2
+Date: Fri, 23 Jun 2023 08:46:39 +0000
+Message-ID: <239308.r1494725640@nixpkgs.nixlore.dev>
+In-Reply-To: <239308@nixpkgs.nixlore.dev>
+References: <239308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239308#pullrequestreview-1494725640
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c19f6c23330dfe2dab0e06a434586f290ed3c9d8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
