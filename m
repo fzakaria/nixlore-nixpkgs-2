@@ -1,85 +1,21 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Fri, 23 Jun 2023 18:33:26 +0000
-Message-ID: <239426.c1604689541@nixpkgs.nixlore.dev>
-In-Reply-To: <239426@nixpkgs.nixlore.dev>
-References: <239426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: Add 16.20.1 to permittedInsecurePackages in release.nix
+Date: Fri, 23 Jun 2023 18:33:52 +0000
+Message-ID: <239400.c1604690610@nixpkgs.nixlore.dev>
+In-Reply-To: <239400@nixpkgs.nixlore.dev>
+References: <239400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426#issuecomment-1604689541
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239400#issuecomment-1604690610
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Whoops, I might have been a bit trigger happy with the close button, sorry.
 
-  67 packages built:
+Feel free to open a new PR for what @RaitoBezarius suggested
 
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- audiobookshelf
-- azure-functions-core-tools
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- commitizen
-- commitizen.dist
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore
-- dotnet-aspnetcore_7
-- dotnet-runtime
-- dotnet-runtime_7
-- dotnet-sdk
-- dotnet-sdk_7
-- eventstore
-- fable
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- git-credential-manager
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.rider
-- kavita
-- lidarr
-- marksman
-- mqttmultimeter
-- msbuild
-- nbxplorer
-- netcoredbg
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- osu-lazer
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- python310Packages.clr-loader
-- python310Packages.clr-loader.dist
-- python310Packages.pythonnet
-- python310Packages.pythonnet.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- radarr
-- readarr
-- roslyn
-- ryujinx
-- scarab
-- slskd
-- space-station-14-launcher
-- tone
-- wasabibackend
-- wasabiwallet
-- xivlauncher
+> Also, please do the same thing as in #238443 i.e. adding a comment in the package definition to prevent further issues.
+
+(if you want, no pressure)
