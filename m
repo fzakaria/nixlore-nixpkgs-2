@@ -1,26 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
-Date: Fri, 23 Jun 2023 10:10:12 +0000
-Message-ID: <237557.rc1239638042@nixpkgs.nixlore.dev>
-In-Reply-To: <237557.patch.b9756b4de176@nixpkgs.nixlore.dev>
-References: <237557@nixpkgs.nixlore.dev> <237557.patch.b9756b4de176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelorama: 0.10.3 -> 0.11
+Date: Fri, 23 Jun 2023 10:33:19 +0000
+Message-ID: <237598.c1604083819@nixpkgs.nixlore.dev>
+In-Reply-To: <237598@nixpkgs.nixlore.dev>
+References: <237598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1239638042
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237598#issuecomment-1604083819
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -134,11 +134,6 @@ let
->              ${if prefix == []
->                then null  # unset => visible
->                else "internal"} = true;
-> -            # TODO: hidden during the markdown transition to not expose downstream
-> -            # users of the docs infra to markdown if they're not ready for it.
-> -            # we don't make this visible conditionally because it can impact
-> -            # performance (https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368246192)
-> -            visible = false;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Home Manager is [still not ready](https://github.com/nix-community/home-manager/issues/4142) to properly render Markdown.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/995
