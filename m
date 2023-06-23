@@ -1,18 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 525.116.04 -> 535.54.03
-Date: Thu, 22 Jun 2023 18:59:48 +0000
-Message-ID: <237818.c1603169740@nixpkgs.nixlore.dev>
-In-Reply-To: <237818@nixpkgs.nixlore.dev>
-References: <237818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrcodegen: fix on darwin
+Date: Fri, 23 Jun 2023 02:55:58 +0000
+Message-ID: <237795.rc1239269037@nixpkgs.nixlore.dev>
+In-Reply-To: <237795.rc1230180704@nixpkgs.nixlore.dev>
+References: <237795@nixpkgs.nixlore.dev> <237795.rc1230180704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237818#issuecomment-1603169740
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237795#discussion_r1239269037
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My suggestion is to open a new issue so people who are experiencing issues can more easily find it.
+> diff --git a/pkgs/development/libraries/qrcodegen/default.nix b/pkgs/development/libraries/qrcodegen/default.nix
+> @@ -14,9 +14,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-aci5SFBRNRrSub4XVJ2luHNZ2pAUegjgQ6pD9kpkaTY=";
+>    };
+>  
+> -  preBuild = ''
+> -    cd c/
+> -  '';
+> +  sourceRoot = "source/c";
 
-~~After thinking it over some more this doesn't actually require backports or a new alias since the nvidia driver does not really use the nixpkgs cache anyway, so I can create a configuration snippet to build a backported driver people can use.~~
-Nevermind, the way the builder is structured makes easy overrides impossible.
+> > By default the `sourceRoot` is set to `"source"`. If you want to point to a sub-directory inside your project, you therefore need to set `sourceRoot = "source/my-sub-directory"`.
+
+What are the cases in which this default is modified?
