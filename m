@@ -1,39 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/60] black: 23.1.0 -> 23.3.0
-Date: Fri, 23 Jun 2023 03:16:20 +0000
-Message-ID: <239281.patch.7dc7ba374792@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/60] nginxMainline: 1.25.0 -> 1.25.1
+Date: Fri, 23 Jun 2023 03:16:21 +0000
+Message-ID: <239281.patch.1f2e14bf6180@nixpkgs.nixlore.dev>
 In-Reply-To: <239281@nixpkgs.nixlore.dev>
 References: <239281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/7dc7ba3747924f6cd316b8041d14bf6318676826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239281/commits/1f2e14bf6180d80c10743011abbd014c50e03636
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/black/default.nix | 4 ++--
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 7ae36bc2c549..e97fce086cfd 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index fe454d25d122..54b15ae6139c 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
  
- buildPythonPackage rec {
-   pname = "black";
--  version = "23.1.0";
-+  version = "23.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sL2XvqiQP1orpyGSV6ROPx+dAAc9bMGt1o8L7saWkqw=";
-+    hash = "sha256-HHuNYG5yikHqHMvXJkZ35JTofPYw45kmLO2S1KjayUA=";
-   };
- 
-   nativeBuildInputs = [
+ callPackage ./generic.nix args {
+-  version = "1.25.0";
+-  hash = "sha256-XtRNRZQycqTopbz0Q0I3IQ8t4xuQP8peOBwbvX7uHow=";
++  version = "1.25.1";
++  hash = "sha256-8JBxrEbg6jrcAAjvC6yiKfxrS+RTO675u7+6feKahgI=";
+ }
