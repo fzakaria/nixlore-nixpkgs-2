@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.hcloud: 1.20.0 -> 1.22.0
-Date: Fri, 23 Jun 2023 09:22:25 +0000
-Message-ID: <239295.r1494788361@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2023 09:22:30 +0000
+Message-ID: <239295.merged.1687512150@nixpkgs.nixlore.dev>
 In-Reply-To: <239295@nixpkgs.nixlore.dev>
 References: <239295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239295#pullrequestreview-1494788361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239295
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3c79c622324dd75644777ae4435bb04456bcdcff.
