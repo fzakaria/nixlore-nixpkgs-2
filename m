@@ -1,15 +1,26 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xdg-open does not work in steam-run
-Date: Fri, 23 Jun 2023 08:11:31 +0000
-Message-ID: <237581.c1603901577@nixpkgs.nixlore.dev>
-In-Reply-To: <237581@nixpkgs.nixlore.dev>
-References: <237581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
+Date: Fri, 23 Jun 2023 10:10:12 +0000
+Message-ID: <237557.rc1239638042@nixpkgs.nixlore.dev>
+In-Reply-To: <237557.patch.b9756b4de176@nixpkgs.nixlore.dev>
+References: <237557@nixpkgs.nixlore.dev> <237557.patch.b9756b4de176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237581#issuecomment-1603901577
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1239638042
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it seems like a reboot fixed the problem, but somehow we need to enable it by default and tell the user to reboot. Also, another bug in xdgOpenUsePortal made me unable to open images in dolphin, but seems like this has been solved on master so I need to upgrade my system.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -134,11 +134,6 @@ let
+>              ${if prefix == []
+>                then null  # unset => visible
+>                else "internal"} = true;
+> -            # TODO: hidden during the markdown transition to not expose downstream
+> -            # users of the docs infra to markdown if they're not ready for it.
+> -            # we don't make this visible conditionally because it can impact
+> -            # performance (https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368246192)
+> -            visible = false;
+
+Home Manager is [still not ready](https://github.com/nix-community/home-manager/issues/4142) to properly render Markdown.
