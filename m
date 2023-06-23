@@ -1,52 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] cargo-c: 0.9.13 -> 0.9.20
-Date: Fri, 23 Jun 2023 06:45:24 +0000
-Message-ID: <239304.patch.4bc9b75df61c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] gnu-efi: fix musl build
+Date: Fri, 23 Jun 2023 06:45:25 +0000
+Message-ID: <239304.patch.d5fa9726414a@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/4bc9b75df61c063587399b8c0f3d6bff2e61bec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/d5fa9726414a185463203d2c7af211cca6a89e40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gnu-efi> /build/gnu-efi-3.0.17//lib/console.c:84:68: error: passing argument 2 of ‘ConOut->OutputString’ from incompatible pointer type [8;;h
+ttps://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-pointer-types8;;]
+gnu-efi>    84 |                 uefi_call_wrapper(ConOut->OutputString, 2, ConOut, L"\b \b");
+gnu-efi>       |                                                                    ^~~~~~~~
+gnu-efi>       |                                                                    |
+gnu-efi>       |                                                                    short unsigned int *
 ---
- pkgs/development/tools/rust/cargo-c/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gnu-efi/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
-index e478f909a243..a3fb8ea57c67 100644
---- a/pkgs/development/tools/rust/cargo-c/default.nix
-+++ b/pkgs/development/tools/rust/cargo-c/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 1bdd6890ab21..e9746271ea27 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-c";
--  version = "0.9.13";
-+  version = "0.9.20";
- 
-   src = fetchCrate {
-     inherit pname;
-     # this version may need to be updated along with package version
--    version = "${version}+cargo-0.65";
--    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
-+    version = "${version}+cargo-0.71";
-+    hash = "sha256-T0/gqzeJxDSZDoi8tl4vgYEAFbJDlCoxuqoi6rnf5U4=";
-   };
- 
--  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
-+  cargoHash = "sha256-tArfCEGFRgJPERZW1HzfdDedc+FD8bpc+LX4wNwdv6Q=";
- 
-   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
-   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "A cargo subcommand to build and install C-ABI compatibile dynamic and static libraries";
-+    description = "A cargo subcommand to build and install C-ABI compatible dynamic and static libraries";
-     longDescription = ''
-       Cargo C-ABI helpers. A cargo applet that produces and installs a correct
-       pkg-config file, a static library and a dynamic library, and a C header
++  postPatch = ''
++    substituteInPlace Make.defaults \
++      --replace "-Werror" ""
++  '';
++
+   passthru.updateScript = gitUpdater {
+     # No nicer place to find latest release.
+     url = "https://git.code.sf.net/p/gnu-efi/code";
