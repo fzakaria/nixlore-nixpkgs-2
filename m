@@ -1,42 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] libopus: enable intrinsics only on supported platforms
-Date: Fri, 23 Jun 2023 06:46:56 +0000
-Message-ID: <239304.patch.6fd39f3661df@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3.pkgs.invoke: install shell completions
+Date: Fri, 23 Jun 2023 06:46:57 +0000
+Message-ID: <239304.patch.2dce714dff4c@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/6fd39f3661dfcdb0021de859b6377b0d8afce138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/2dce714dff4c30c5fce406668793da74484260eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libopus/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/invoke/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-index 6c6e55a528e4..679de601aa79 100644
---- a/pkgs/development/libraries/libopus/default.nix
-+++ b/pkgs/development/libraries/libopus/default.nix
-@@ -7,6 +7,8 @@
- , ninja
- , fixedPoint ? false
- , withCustomModes ? true
-+, withIntrinsics ? stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isx86
-+, withAsm ? false
+diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
+index 3b154063404f..e388cccf5932 100644
+--- a/pkgs/development/python-modules/invoke/default.nix
++++ b/pkgs/development/python-modules/invoke/default.nix
+@@ -2,7 +2,7 @@
+ , bash
+ , buildPythonPackage
+ , fetchPypi
+-, pythonOlder
++, stdenv
+ }:
  
- # tests
- , ffmpeg-headless
-@@ -46,7 +48,9 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     (lib.mesonBool "fixed-point" fixedPoint)
-     (lib.mesonBool "custom-modes" withCustomModes)
--    (lib.mesonEnable "asm" false)
-+    (lib.mesonEnable "intrinsics" withIntrinsics)
-+    (lib.mesonEnable "rtcd" (withIntrinsics || withAsm))
-+    (lib.mesonEnable "asm" withAsm)
-     (lib.mesonEnable "docs" false)
+ buildPythonPackage rec {
+@@ -26,6 +26,13 @@ buildPythonPackage rec {
+     "invoke"
    ];
  
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    mkdir -p $out/share/{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
++    $out/bin/inv --print-completion-script=zsh >$out/share/zsh/site-functions/_inv
++    $out/bin/inv --print-completion-script=bash >$out/share/bash-completion/completions/inv.bash
++    $out/bin/inv --print-completion-script=fish >$out/share/fish/vendor_completions.d/inv.fish
++  '';
++
+   meta = with lib; {
+     description = "Pythonic task execution";
+     homepage = "https://www.pyinvoke.org/";
