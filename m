@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apache-airflow: 2.5.1 -> 2.6.0, remove from python3Packages
-Date: Fri, 23 Jun 2023 13:41:34 +0000
-Message-ID: <235081.c1604303530@nixpkgs.nixlore.dev>
-In-Reply-To: <235081@nixpkgs.nixlore.dev>
-References: <235081@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wl-screenrec
+Date: Fri, 23 Jun 2023 19:33:04 +0000
+Message-ID: <235103.c1604781004@nixpkgs.nixlore.dev>
+In-Reply-To: <235103@nixpkgs.nixlore.dev>
+References: <235103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235081#issuecomment-1604303530
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235103#issuecomment-1604781004
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try 
-
-```nix
-  (apache-airflow.pythonPackages.apache-airflow.override {
-    enabledProviders = [ "http" ];
-  })
-```
+@Kranzes sure, that's fine, I'm going to put it in nixpkgs-wayland so I can keep an eye on it anyway.
