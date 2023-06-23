@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "devpikachu" <devpikachu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Fri, 23 Jun 2023 10:39:48 +0000
-Message-ID: <238331.c1604090579@nixpkgs.nixlore.dev>
-In-Reply-To: <238331@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
+Date: Fri, 23 Jun 2023 10:40:00 +0000
+Message-ID: <238421.c1604090774@nixpkgs.nixlore.dev>
+In-Reply-To: <238421@nixpkgs.nixlore.dev>
+References: <238421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#issuecomment-1604090579
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#issuecomment-1604090774
+X-GitHub-Login: devpikachu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please first make a PR (this one or a new one) that does not remove the functions and does not change the functions' behavior.
+  Of course, I will be looking into getting this PR ready for merge this weekend. Kind regards,Andrei Havae: ***@***.***: ***@***.*** On Fri, Jun 23, 2023 at 13:32, Lily Foster ***@***.***> wrote:  
+To be clearer about @drishal's comment, the unpackPhase this derivation has is no longer necessary after dpkg got a setup hook to automagically handle it in #225504 (and because it uses rec {} and ${src} just overriding src is not enough for overriding the derivation)
+It should be removed now, if you'd like to incorporate that change into this PR as well. Thank you for your contribution @devpikachu!
 
-I think a good compromise here would be to add the new functions, backport them to stable (which is valid because it's a purely additive change, like a package addition), and then add the deprecation warning on unstable a couple of days later.
-
-That way, maintainers of out-of-tree code that should work on both stable and unstable don't have to maintain two separate code paths, resolving the issue @roberth is worried about, without this turning into a six month long project for @amjoseph-nixpkgs.
+—Reply to this email directly, view it on GitHub, or unsubscribe.You are receiving this because you were mentioned.Message ID: ***@***.***>
