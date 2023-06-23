@@ -1,45 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] hdf5: 1.14.0 -> 1.14.1-2
-Date: Fri, 23 Jun 2023 06:45:19 +0000
-Message-ID: <239304.patch.d11f03622fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] rav1e: fix build with updated Darwin stdenv
+Date: Fri, 23 Jun 2023 06:45:20 +0000
+Message-ID: <239304.patch.98939130b9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <239304@nixpkgs.nixlore.dev>
 References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/d11f03622fa2b673dc3aa24cf43f77d9089cee05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304/commits/98939130b9f97ad4c2c7d28e36da0ce58c5de4de
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The updated Darwin stdenv uses `llvm-strip`, but that causes issues for
+rav1e when using NASM and linking it with the cctools ld64. Stripping
+the debug information instead of everything fixes the problem.
 ---
- pkgs/tools/misc/hdf5/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/video/rav1e/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 66c20078afb0..1dc0eda83f67 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -26,7 +26,7 @@ assert !cppSupport || !mpiSupport;
- let inherit (lib) optional optionals; in
+diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+index b5b66ec34751..b7ca158d2e70 100644
+--- a/pkgs/tools/video/rav1e/default.nix
++++ b/pkgs/tools/video/rav1e/default.nix
+@@ -55,6 +55,12 @@ in rustPlatform.buildRustPackage rec {
+     Security
+   ];
  
- stdenv.mkDerivation rec {
--  version = "1.14.0";
-+  version = "1.14.1-2";
-   pname = "hdf5"
-     + lib.optionalString cppSupport "-cpp"
-     + lib.optionalString fortranSupport "-fortran"
-@@ -34,8 +34,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString threadsafe "-threadsafe";
++  # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
++  # and linking it with cctools ld64.
++  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
++    substituteInPlace build.rs --replace 'cmd.arg("-x")' 'cmd.arg("-S")'
++  '';
++
+   checkType = "debug";
  
-   src = fetchurl {
--    url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${lib.versions.majorMinor version}/hdf5-${version}/src/hdf5-${version}.tar.bz2";
--    sha256 = "sha256-5OeUM0UO2uKGWkxjKBiLtFORsp10+MU47mmfCxFsK6A=";
-+    url = let
-+        majorMinor = lib.versions.majorMinor version;
-+        majorMinorPatch = with lib.versions; "${major version}.${minor version}.${patch version}";
-+      in "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
-+    sha256 = "sha256-BsoUHRo8MStdfMSCahJzcpOuExAxdIhhaJ9qLsghnb0=";
-   };
- 
-   passthru = {
+   postBuild =  ''
