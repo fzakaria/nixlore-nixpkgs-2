@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gsd: 2.8.1 -> 3.0.1
-Date: Sat, 24 Jun 2023 07:24:47 +0000
-Message-ID: <239527.patch.051916f0930b@nixpkgs.nixlore.dev>
-In-Reply-To: <239527@nixpkgs.nixlore.dev>
-References: <239527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: add a default NIX_BUILD_CORES variable
+Date: Sat, 24 Jun 2023 07:29:08 +0000
+Message-ID: <239523.c1605297770@nixpkgs.nixlore.dev>
+In-Reply-To: <239523@nixpkgs.nixlore.dev>
+References: <239523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239527/commits/051916f0930bdbfc0697866096d89da8b9e91f8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239523#issuecomment-1605297770
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm curious that under what circumstance would NIX_BUILD_CORES be undefined? There are numerous references to NIX_BUILD_CORES in nixpkgs and most of them does not seem to handle that case.
 
-diff --git a/pkgs/development/python-modules/gsd/default.nix b/pkgs/development/python-modules/gsd/default.nix
-index 338471e56dcf..8c020159574f 100644
---- a/pkgs/development/python-modules/gsd/default.nix
-+++ b/pkgs/development/python-modules/gsd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "gsd";
--  version = "2.8.1";
-+  version = "3.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "glotzerlab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6Ixy62hHbSjArlDzBICdk0e8DDKxaHShamHpHEKOqqU=";
-+    hash = "sha256-jfik8Rz4gqBNQn8cb20VcSUodupS/FNgpQJtW/DMzPY=";
-   };
- 
-   nativeBuildInputs = [
+Edit: when it is used outside of stdenv, e.g. as the standalone prefetch script.
