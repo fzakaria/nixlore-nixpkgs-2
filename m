@@ -1,27 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Licences: Add Sustainable Use License
-Date: Sat, 24 Jun 2023 09:26:29 +0000
-Message-ID: <239455.rc1240659054@nixpkgs.nixlore.dev>
-In-Reply-To: <239455.rc1240446901@nixpkgs.nixlore.dev>
-References: <239455@nixpkgs.nixlore.dev> <239455.rc1240446901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiooncue: 0.3.4 -> 0.3.5
+Date: Sat, 24 Jun 2023 09:28:06 +0000
+Message-ID: <239538.c1605332109@nixpkgs.nixlore.dev>
+In-Reply-To: <239538@nixpkgs.nixlore.dev>
+References: <239538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239455#discussion_r1240659054
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239538#issuecomment-1605332109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
-> @@ -38,12 +38,6 @@ nodePackages.n8n.override {
-> [...]
-> -    license = {
-> -      fullName = "Sustainable Use License";
-> -      url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
-> -      free = false;
-> -      # only free to redistribute "for non-commercial purposes"
-> -      redistributable = false;
-> -    };
-> +    license = lib.licences.sutainable;
+Result of `nixpkgs-review pr 239538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's not fixed.  Did you try evaluating n8n?  The license name still doesn't match what you put in licenses.nix.
+  5 packages built:
+
+- home-assistant-component-tests.oncue
+- python310Packages.aiooncue
+- python310Packages.aiooncue.dist
+- python311Packages.aiooncue
+- python311Packages.aiooncue.dist
