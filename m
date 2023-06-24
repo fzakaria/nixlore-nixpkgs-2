@@ -1,38 +1,67 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpdump: 1.8 -> 1.9, change upstream to maintained fork
-Date: Sat, 24 Jun 2023 02:55:13 +0000
-Message-ID: <239507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpdump: 1.8 -> 1.9, change upstream to maintained fork
+Date: Sat, 24 Jun 2023 02:55:14 +0000
+Message-ID: <239507.patch.990e8b42395a@nixpkgs.nixlore.dev>
+In-Reply-To: <239507@nixpkgs.nixlore.dev>
+References: <239507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239507/commits/990e8b42395a55a5ebecf40f06fe9f3604b87d75
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239507
-base-commit: ae5ea1ffa63a5edf6c96541e90871018a8333610
+ pkgs/tools/networking/dhcpdump/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcpdump/default.nix b/pkgs/tools/networking/dhcpdump/default.nix
+index 4f625d9b1377..38c8bc76967c 100644
+--- a/pkgs/tools/networking/dhcpdump/default.nix
++++ b/pkgs/tools/networking/dhcpdump/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , perl
+ , installShellFiles
+ , libpcap
+@@ -8,11 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dhcpdump";
+-  version = "1.8";
++  version = "1.9";
+ 
+-  src = fetchurl {
+-    url = "http://www.mavetju.org/download/dhcpdump-${version}.tar.gz";
+-    hash = "sha256-bV65QYFi+3OLxW5MFoLOf3OS3ZblaMyZbkTCjef3cZA=";
++  src = fetchFromGitHub {
++    owner = "bbonev";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ck6DLsLQ00unNqPLBKkxaJLDCaPFjTFJcQjTbKSq0U8=";
+   };
+ 
+   strictDeps = true;
+@@ -26,8 +28,6 @@ stdenv.mkDerivation rec {
+     libpcap
+   ];
+ 
+-  hardeningDisable = [ "fortify" ];
+-
+   installPhase = ''
+     runHook preBuild
+ 
+@@ -39,7 +39,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A tool for visualization of DHCP packets as recorded and output by tcpdump to analyze DHCP server responses";
+-    homepage = "http://www.mavetju.org/unix/dhcpdump-man.php";
++    homepage = "https://github.com/bbonev/dhcpdump";
++    changelog = "https://github.com/bbonev/dhcpdump/releases/tag/v${version}";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ nickcao ];
+     license = licenses.bsd2;
