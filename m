@@ -1,38 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flac: 1.4.2 -> 1.4.3
-Date: Sat, 24 Jun 2023 17:30:47 +0000
-Message-ID: <239620.patch.f0e6e9472c8c@nixpkgs.nixlore.dev>
-In-Reply-To: <239620@nixpkgs.nixlore.dev>
-References: <239620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.nxt-python: 3.0.1 -> 3.2.0
+Date: Sat, 24 Jun 2023 17:38:56 +0000
+Message-ID: <239618.c1605665203@nixpkgs.nixlore.dev>
+In-Reply-To: <239618@nixpkgs.nixlore.dev>
+References: <239618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239620/commits/f0e6e9472c8c2077276bce32f166dc790ead11a1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239618#issuecomment-1605665203
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://xiph.org/flac/changelog.html
----
- pkgs/applications/audio/flac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 239618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/flac/default.nix b/pkgs/applications/audio/flac/default.nix
-index be987fccd66e..cadf0c829d44 100644
---- a/pkgs/applications/audio/flac/default.nix
-+++ b/pkgs/applications/audio/flac/default.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flac";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchurl {
-     url = "http://downloads.xiph.org/releases/flac/${pname}-${version}.tar.xz";
-     # Official checksum is published at https://github.com/xiph/flac/releases/tag/${version}
--    sha256 = "sha256-4yLVih9I0j2d049DJnKGX2955zpvnMWl9X/KqD61qOQ=";
-+    hash = "sha256-bFjmnNIjSPRBuGEJK4JeWR0Lgi4QbebrDuTQXScgW3A=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- python310Packages.nxt-python
+- python310Packages.nxt-python.dist
+- python311Packages.nxt-python
+- python311Packages.nxt-python.dist
