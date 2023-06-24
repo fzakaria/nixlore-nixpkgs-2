@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] paperless-ngx: 1.16.1 -> 1.16.3, python3Packages.tika-client: 0.1.0 -> 0.1.1
-Date: Sat, 24 Jun 2023 00:38:36 +0000
-Message-ID: <239418.merged.1687567116@nixpkgs.nixlore.dev>
-In-Reply-To: <239418@nixpkgs.nixlore.dev>
-References: <239418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Move `ruff-lsp` and fix its wrapper
+Date: Sat, 24 Jun 2023 00:39:40 +0000
+Message-ID: <239476.r1496248329@nixpkgs.nixlore.dev>
+In-Reply-To: <239476@nixpkgs.nixlore.dev>
+References: <239476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239418
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239476#pullrequestreview-1496248329
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 894408b800f71b342844aa662202d058833ec324.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
