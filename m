@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamesdsp-pulse: 2.4 -> 2.5.1
-Date: Sat, 24 Jun 2023 15:33:49 +0000
-Message-ID: <239468.c1605588830@nixpkgs.nixlore.dev>
-In-Reply-To: <239468@nixpkgs.nixlore.dev>
-References: <239468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.160 -> 0.0.161
+Date: Sat, 24 Jun 2023 15:39:33 +0000
+Message-ID: <239546.merged.1687621173@nixpkgs.nixlore.dev>
+In-Reply-To: <239546@nixpkgs.nixlore.dev>
+References: <239546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239468#issuecomment-1605588830
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239546
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiled, ran and LGTM
+Merged into master as 048f77e7cb28eb534490dcabf8b352b3ebc26573.
