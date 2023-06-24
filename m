@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacer: 0.1.6 -> 0.1.7
-Date: Sat, 24 Jun 2023 02:18:13 +0000
-Message-ID: <239383.merged.1687573093@nixpkgs.nixlore.dev>
-In-Reply-To: <239383@nixpkgs.nixlore.dev>
-References: <239383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fits-cloudctl: 0.11.7 -> 0.11.8
+Date: Sat, 24 Jun 2023 02:18:36 +0000
+Message-ID: <239387.r1496298864@nixpkgs.nixlore.dev>
+In-Reply-To: <239387@nixpkgs.nixlore.dev>
+References: <239387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239387#pullrequestreview-1496298864
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b36c2496a5d4888de475f79407e0da9df66bca28.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
