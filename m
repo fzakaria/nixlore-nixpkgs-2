@@ -1,41 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nifi: 1.21.0 -> 1.22.0
-Date: Sat, 24 Jun 2023 10:25:19 +0000
-Message-ID: <239554.patch.bab7f803c813@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/servers/web-apps/nifi/default.nix
+Date: Sat, 24 Jun 2023 10:25:20 +0000
+Message-ID: <239554.patch.3f9b1469d9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <239554@nixpkgs.nixlore.dev>
 References: <239554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239554/commits/bab7f803c813c82337f3a1ee85af1bad818823ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239554/commits/3f9b1469d9ff6ce69d42f37e1441ebe2ef110333
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-34468 and CVE-2023-34212.
-Advisories: https://nifi.apache.org/security.html#1.22.0
-
-Release notes:
-https://cwiki.apache.org/confluence/display/NIFI/Release+Notes#ReleaseNotes-Version1.22.0
 ---
- pkgs/servers/web-apps/nifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/web-apps/nifi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
-index 87cfe7e21f5a..6544da740cb7 100644
+index 6544da740cb7..734ced245056 100644
 --- a/pkgs/servers/web-apps/nifi/default.nix
 +++ b/pkgs/servers/web-apps/nifi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nifi";
--  version = "1.21.0";
-+  version = "1.22.0";
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
  
    src = fetchzip {
      url = "mirror://apache/nifi/${version}/nifi-${version}-bin.zip";
--    sha256 = "sha256-AnDvZ9SV+VFdsP6KoqZIPNinAe2erT/IBY4c6i+2iTQ=";
-+    sha256 = "sha256-IzTGsD6nL7UrXuHrJc8Dt1C6r137UjT/V4vES2m/8cg=";
+-    sha256 = "sha256-IzTGsD6nL7UrXuHrJc8Dt1C6r137UjT/V4vES2m/8cg=";
++    hash = "sha256-IzTGsD6nL7UrXuHrJc8Dt1C6r137UjT/V4vES2m/8cg=";
    };
  
    nativeBuildInputs = [ makeWrapper ];
