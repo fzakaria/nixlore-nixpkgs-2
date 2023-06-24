@@ -1,40 +1,40 @@
-From: "alexmat2on" <alexmat2on@users.noreply.github.com>
+From: "alex" <alexmat2on@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafx2: rename output binary
-Date: Sat, 24 Jun 2023 16:32:51 +0000
-Message-ID: <239612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafx2: rename output binary
+Date: Sat, 24 Jun 2023 16:32:52 +0000
+Message-ID: <239612.patch.adcc9adfec23@nixpkgs.nixlore.dev>
+In-Reply-To: <239612@nixpkgs.nixlore.dev>
+References: <239612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239612/commits/adcc9adfec237a0e0823bdab23f3fa07779d91c4
 X-GitHub-Login: alexmat2on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The `grafx2.desktop` file that gets installed under `/share/applications` references `grafx2`, but the package outputs `grafx2-sdl` which results in a broken desktop entry. This change renames the binary post-install in order to fix that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239612
-base-commit: ff3da215881c039f26283d77848d0209f2695fe6
+ pkgs/applications/graphics/grafx2/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/grafx2/default.nix b/pkgs/applications/graphics/grafx2/default.nix
+index 26454897ddab..aa86516d9408 100644
+--- a/pkgs/applications/graphics/grafx2/default.nix
++++ b/pkgs/applications/graphics/grafx2/default.nix
+@@ -37,12 +37,16 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "-C src" ];
+   installFlags = [ "-C src" "PREFIX=$(out)" ];
+ 
++  postInstall = ''
++    mv $out/bin/grafx2-sdl $out/bin/grafx2
++  '';
++
+   meta = {
+     description = "Bitmap paint program inspired by the Amiga programs Deluxe Paint and Brilliance";
+     homepage = "http://pulkomandy.tk/projects/GrafX2";
+     license = lib.licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = [];
+-    mainProgram = "grafx2-sdl";
++    mainProgram = "grafx2";
+   };
+ }
