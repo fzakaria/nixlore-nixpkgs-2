@@ -1,19 +1,27 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: fix licensing information for doc-only-packages
-Date: Sat, 24 Jun 2023 20:21:48 +0000
-Message-ID: <239528.r1496793836@nixpkgs.nixlore.dev>
-In-Reply-To: <239528@nixpkgs.nixlore.dev>
-References: <239528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-trafficmanager: 1.0.0 -> 1.1.0
+Date: Sat, 24 Jun 2023 20:27:14 +0000
+Message-ID: <239459.c1605717901@nixpkgs.nixlore.dev>
+In-Reply-To: <239459@nixpkgs.nixlore.dev>
+References: <239459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239528#pullrequestreview-1496793836
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239459#issuecomment-1605717901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 239459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This fixes my problem. Thank you!
+  2 packages failed to build:
 
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+- azure-cli
+- azure-cli.dist
+
+  4 packages built:
+
+- python310Packages.azure-mgmt-trafficmanager
+- python310Packages.azure-mgmt-trafficmanager.dist
+- python311Packages.azure-mgmt-trafficmanager
+- python311Packages.azure-mgmt-trafficmanager.dist
