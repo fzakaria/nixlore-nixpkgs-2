@@ -1,150 +1,64 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] doc: build placeholder epub in its own derivation
-Date: Sat, 24 Jun 2023 20:36:02 +0000
-Message-ID: <239636.patch.a5414c29a06b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] doc-support: don't expose locationsXml
+Date: Sat, 24 Jun 2023 20:36:03 +0000
+Message-ID: <239636.patch.b521f451a3b2@nixpkgs.nixlore.dev>
 In-Reply-To: <239636@nixpkgs.nixlore.dev>
 References: <239636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/a5414c29a06be9e00d1318cdeb609a42586a976a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/b521f451a3b2dcee1c72cd11a87d14249b125ce9
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mostly to clean up the main manual build makefile and derivation a bit.
-not technically necessary, but will make life easier later.
+nothing except function docs uses this, so we need not expose it. we'll
+be reworking this entire section of the build anyway, with the target of
+breaking up doc-support as it is now.
 ---
- doc/Makefile    | 15 +----------
- doc/default.nix | 70 ++++++++++++++++++++++++++++++-------------------
- 2 files changed, 44 insertions(+), 41 deletions(-)
+ doc/doc-support/default.nix           | 4 +---
+ doc/doc-support/lib-function-docs.nix | 9 +++++++--
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/doc/Makefile b/doc/Makefile
-index d5c0eeef69e2..23b27ba15f93 100644
---- a/doc/Makefile
-+++ b/doc/Makefile
-@@ -17,7 +17,7 @@ pandoc_flags = --extract-media=$(pandoc_media_dir) \
- 	-f commonmark$(pandoc_commonmark_enabled_extensions)+smart
+diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
+index cfa7cbdc8283..b1d55c10e82b 100644
+--- a/doc/doc-support/default.nix
++++ b/doc/doc-support/default.nix
+@@ -18,8 +18,7 @@ let
+     { name = "cli"; description = "command-line serialization functions"; }
+   ];
  
- .PHONY: all
--all: validate format out/html/index.html out/epub/manual.epub
-+all: validate format out/html/index.html
+-  locationsXml = import ./lib-function-locations.nix { inherit pkgs nixpkgs libsets; };
+-  functionDocs = import ./lib-function-docs.nix { inherit locationsXml pkgs libsets; };
++  functionDocs = import ./lib-function-docs.nix { inherit pkgs nixpkgs libsets; };
+   version = pkgs.lib.version;
  
- .PHONY: render-md
- render-md: ${MD_TARGETS}
-@@ -66,19 +66,6 @@ out/html/index.html: doc-support/result manual-full.xml style.css highlightjs
- 	cp doc-support/result/xsl/docbook/images/callouts/*.svg out/html/images/callouts/
- 	chmod u+w -R out/html/
+   epub-xsl = pkgs.writeText "epub.xsl" ''
+@@ -69,7 +68,6 @@ in pkgs.runCommand "doc-support" {}
+   mkdir result
+   (
+     cd result
+-    ln -s ${locationsXml} ./function-locations.xml
+     ln -s ${functionDocs} ./function-docs
+     ln -s ${optionsDoc.optionsDocBook} ./config-options.docbook.xml
  
--out/epub/manual.epub: epub.xml
--	mkdir -p out/epub/scratch
--	xsltproc --nonet \
--		--output out/epub/scratch/ \
--		doc-support/result/epub.xsl \
--		./epub.xml
--
--	echo "application/epub+zip" > mimetype
--	zip -0Xq "out/epub/manual.epub" mimetype
--	rm mimetype
--	cd "out/epub/scratch/" && zip -Xr9D "../manual.epub" *
--	rm -rf "out/epub/scratch/"
--
- highlightjs: doc-support/result
- 	mkdir -p highlightjs
- 	cp -r doc-support/result/highlightjs/highlight.pack.js highlightjs/
-diff --git a/doc/default.nix b/doc/default.nix
-index 86b4a8d97814..485af9bd0af9 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -1,6 +1,48 @@
- { pkgs ? (import ./.. { }), nixpkgs ? { }}:
- let
-   doc-support = import ./doc-support { inherit pkgs nixpkgs; };
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index cf218fa70401..1d9a056c529f 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -1,8 +1,13 @@
+ # Generates the documentation for library functions via nixdoc.
+ 
+-{ pkgs, locationsXml, libsets }:
++{ pkgs, nixpkgs, libsets }:
+ 
+-with pkgs; stdenv.mkDerivation {
++with pkgs;
 +
-+  epub = pkgs.runCommand "manual.epub" {
-+    nativeBuildInputs = with pkgs; [ libxslt zip ];
-+
-+    epub = ''
-+      <book xmlns="http://docbook.org/ns/docbook"
-+            xmlns:xlink="http://www.w3.org/1999/xlink"
-+            version="5.0"
-+            xml:id="nixpkgs-manual">
-+        <info>
-+          <title>Nixpkgs Manual</title>
-+          <subtitle>Version ${pkgs.lib.version}</subtitle>
-+        </info>
-+        <chapter>
-+          <title>Temporarily unavailable</title>
-+          <para>
-+            The Nixpkgs manual is currently not available in EPUB format,
-+            please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
-+            instead.
-+          </para>
-+          <para>
-+            If you've used the EPUB manual in the past and it has been useful to you, please
-+            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
-+          </para>
-+        </chapter>
-+      </book>
-+    '';
-+
-+    passAsFile = [ "epub" ];
-+  } ''
-+    mkdir scratch
-+    xsltproc \
-+      --param chapter.autolabel 0 \
-+      --nonet \
-+      --output scratch/ \
-+      ${pkgs.docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
-+      $epubPath
-+
-+    echo "application/epub+zip" > mimetype
-+    zip -0Xq "$out" mimetype
-+    cd scratch && zip -Xr9D "$out" *
-+  '';
- in pkgs.stdenv.mkDerivation {
-   name = "nixpkgs-manual";
++let
++  locationsXml = import ./lib-function-locations.nix { inherit pkgs nixpkgs libsets; };
++in
++stdenv.mkDerivation {
+   name = "nixpkgs-lib-docs";
+   src = ../../lib;
  
-@@ -20,33 +62,7 @@ in pkgs.stdenv.mkDerivation {
-     ln -s ${doc-support} ./doc-support/result
-   '';
- 
--  epub = ''
--    <book xmlns="http://docbook.org/ns/docbook"
--          xmlns:xlink="http://www.w3.org/1999/xlink"
--          version="5.0"
--          xml:id="nixpkgs-manual">
--      <info>
--        <title>Nixpkgs Manual</title>
--        <subtitle>Version ${pkgs.lib.version}</subtitle>
--      </info>
--      <chapter>
--        <title>Temporarily unavailable</title>
--        <para>
--          The Nixpkgs manual is currently not available in EPUB format,
--          please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
--          instead.
--        </para>
--        <para>
--          If you've used the EPUB manual in the past and it has been useful to you, please
--          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
--        </para>
--      </chapter>
--    </book>
--  '';
--  passAsFile = [ "epub" ];
--
-   preBuild = ''
--    cp $epubPath epub.xml
-     make -j$NIX_BUILD_CORES render-md
-   '';
- 
-@@ -56,7 +72,7 @@ in pkgs.stdenv.mkDerivation {
-     mv out/html "$dest"
-     mv "$dest/index.html" "$dest/manual.html"
- 
--    mv out/epub/manual.epub "$dest/nixpkgs-manual.epub"
-+    cp ${epub} "$dest/nixpkgs-manual.epub"
- 
-     mkdir -p $out/nix-support/
-     echo "doc manual $dest manual.html" >> $out/nix-support/hydra-build-products
