@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.nxt-python: 3.0.1 -> 3.2.0
-Date: Sat, 24 Jun 2023 21:54:25 +0000
-Message-ID: <239618.merged.1687643665@nixpkgs.nixlore.dev>
-In-Reply-To: <239618@nixpkgs.nixlore.dev>
-References: <239618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.jwcrypto: 1.4.2 -> 1.5.0
+Date: Sat, 24 Jun 2023 21:54:45 +0000
+Message-ID: <239586.r1496814416@nixpkgs.nixlore.dev>
+In-Reply-To: <239586@nixpkgs.nixlore.dev>
+References: <239586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239586#pullrequestreview-1496814416
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355f0f640578eda261dbe710f6a146033bd7460c.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
