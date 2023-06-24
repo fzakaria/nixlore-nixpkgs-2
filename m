@@ -1,55 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python310Packages.bthome-ble: 2.11.3 -> 2.12.0
-Date: Sat, 24 Jun 2023 20:24:47 +0000
-Message-ID: <239634.patch.c784d47cabb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python311Packages.homeassistant-stubs: 2023.6.2 -> 2023.6.3
+Date: Sat, 24 Jun 2023 20:24:48 +0000
+Message-ID: <239634.patch.65360ec9c465@nixpkgs.nixlore.dev>
 In-Reply-To: <239634@nixpkgs.nixlore.dev>
 References: <239634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634/commits/c784d47cabb078fd5b612d61ce385e95ab48fba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634/commits/65360ec9c46541ab0ee680850805ed312b44495f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bthome-ble/blob/v2.12.0/CHANGELOG.md
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.6.3
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index d1771f97c793..6285f09ec32d 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -7,12 +7,13 @@
- , pycryptodomex
- , pytestCheckHook
- , pythonOlder
-+, pytz
- , sensor-state-data
- }:
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 5a19437fb23e..85f7cce8d3ac 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "2.11.3";
-+  version = "2.12.0";
+   pname = "homeassistant-stubs";
+-  version = "2023.6.2";
++  version = "2023.6.3";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-axumlQnD7MKGdmy1gGQNU4B/3jXffK2jTyO3BtWvp5w=";
-+    hash = "sha256-SonB0pT6sC6kpFmIMzNeASUHyuik4HOOquWx6+K05Y8=";
+   disabled = python.version != home-assistant.python.version;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-DApFCEpm+Q0UqXZkHsowPs7jFoua4UahfEoejKXEnms=";
++    hash = "sha256-Ia+y9I92XqPcoRFXfEmoAmzU2LUH5oP+A5Uu/8DdUAc=";
    };
  
    nativeBuildInputs = [
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
-     bluetooth-sensor-state-data
-     sensor-state-data
-     pycryptodomex
-+    pytz
-   ];
+@@ -30,7 +30,6 @@ buildPythonPackage rec {
+     substituteInPlace pyproject.toml --replace \
+       'homeassistant = "${version}"' \
+       'homeassistant = "~${lib.versions.majorMinor home-assistant.version}"'
+-    cat pyproject.toml
+   '';
  
-   nativeCheckInputs = [
+   pythonImportsCheck = [
