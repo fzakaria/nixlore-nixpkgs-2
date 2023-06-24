@@ -1,42 +1,93 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyenv: init at 2.3.21
-Date: Sat, 24 Jun 2023 01:47:09 +0000
-Message-ID: <239499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyenv: init at 2.3.21
+Date: Sat, 24 Jun 2023 01:47:10 +0000
+Message-ID: <239499.patch.082e33ccdea0@nixpkgs.nixlore.dev>
+In-Reply-To: <239499@nixpkgs.nixlore.dev>
+References: <239499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239499/commits/082e33ccdea0d3e6ec8a3a748d1ce55015e2cb6c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[pyenv](https://github.com/pyenv/pyenv) is a collection of bash scripts that help with managing Python versions.
-
-I have only tested some basic functionality on aarch64-darwin. Will resolve https://github.com/NixOS/nixpkgs/issues/238898.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239499
-base-commit: bf13d993e772254b933f37b78c9d7200c1f90449
+ pkgs/development/tools/pyenv/default.nix | 54 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/tools/pyenv/default.nix
+
+diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
+new file mode 100644
+index 000000000000..beeb266f70d2
+--- /dev/null
++++ b/pkgs/development/tools/pyenv/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, installShellFiles
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pyenv";
++  version = "2.3.21";
++
++  src = fetchFromGitHub {
++    owner = "pyenv";
++    repo = "pyenv";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-+rMkbrRSQBHX9qdifIpdLmQ8Uk39ott0xyJTD/mb+9w=";
++  };
++
++  postPatch = ''
++    patchShebangs --build src/configure
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  configureScript = "src/configure";
++
++  makeFlags = ["-C" "src"];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out"
++    cp -R bin "$out/bin"
++    cp -R libexec "$out/libexec"
++    cp -R plugins "$out/plugins"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    installManPage man/man1/pyenv.1
++    installShellCompletion completions/pyenv.{bash,fish,zsh}
++  '';
++
++  meta = with lib; {
++    description = "Simple Python version management";
++    homepage = "https://github.com/pyenv/pyenv";
++    changelog = "https://github.com/pyenv/pyenv/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tjni ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce8a07758aff..54a6253cbb41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5893,6 +5893,8 @@ with pkgs;
+ 
+   psrecord = python3Packages.callPackage ../tools/misc/psrecord { };
+ 
++  pyenv = callPackage ../development/tools/pyenv { };
++
+   r53-ddns = callPackage ../applications/networking/r53-ddns { };
+ 
+   rare = python3Packages.callPackage ../games/rare { };
