@@ -1,27 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
-Date: Sat, 24 Jun 2023 00:34:45 +0000
-Message-ID: <239389.rc1240545246@nixpkgs.nixlore.dev>
-In-Reply-To: <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
-References: <239389@nixpkgs.nixlore.dev> <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] paperless-ngx: 1.16.1 -> 1.16.3, python3Packages.tika-client: 0.1.0 -> 0.1.1
+Date: Sat, 24 Jun 2023 00:38:36 +0000
+Message-ID: <239418.merged.1687567116@nixpkgs.nixlore.dev>
+In-Reply-To: <239418@nixpkgs.nixlore.dev>
+References: <239418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#discussion_r1240545246
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239418
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-> @@ -65,15 +39,18 @@ in mkDerivation {
-> [...]
->      # remove empty scripts
->      rm "$out/share/sddm/scripts/Xsetup" "$out/share/sddm/scripts/Xstop"
-> +
->      for f in $out/share/sddm/themes/**/theme.conf ; do
-> -      substituteInPlace $f \
-> -        --replace 'background=' "background=$(dirname $f)/"
-> +     substituteInPlace $f \
-> +       --replace 'background=' "background=$(dirname $f)/"
-
-This indentation seems incorrect. Accidental change?
+Merged into release-23.05 as 894408b800f71b342844aa662202d058833ec324.
