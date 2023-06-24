@@ -1,43 +1,49 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmuxp: fix shell completion generation
-Date: Sat, 24 Jun 2023 00:42:31 +0000
-Message-ID: <239493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmuxp: fix shell completion generation
+Date: Sat, 24 Jun 2023 00:42:32 +0000
+Message-ID: <239493.patch.8d956d0881ec@nixpkgs.nixlore.dev>
+In-Reply-To: <239493@nixpkgs.nixlore.dev>
+References: <239493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239493/commits/8d956d0881ec74cdc1adc308382d7e576c478619
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+tmuxp 1.17+ uses shtab to generate the shell completion. This commit
+adapts the code to properly generate the shell completion module.
 
-###### Description of changes
+A side effect of use of shtab is that fish is not supported so it has
+been removed from postInstall.
 
-tmuxp 1.17+ uses shtab to generate the shell completion. This commit adapts the code to properly generate the shell completion module.
-
-A side effect of use of shtab is that fish is not supported so it has been removed from postInstall.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239493
-base-commit: 7568fbf2d48e944e38b2d667294998f229e8de75
+ pkgs/tools/misc/tmuxp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
+index b7cf5626e919..b2c67e8da6e2 100644
+--- a/pkgs/tools/misc/tmuxp/default.nix
++++ b/pkgs/tools/misc/tmuxp/default.nix
+@@ -20,6 +20,7 @@ pypkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [
+     pypkgs.poetry-core
++    pypkgs.shtab
+     installShellFiles
+   ];
+ 
+@@ -32,9 +33,8 @@ pypkgs.buildPythonApplication rec {
+ 
+   postInstall = ''
+     installShellCompletion --cmd tmuxp \
+-      --bash <(_TMUXP_COMPLETE=bash_source $out/bin/tmuxp) \
+-      --fish <(_TMUXP_COMPLETE=fish_source $out/bin/tmuxp) \
+-      --zsh <(_TMUXP_COMPLETE=zsh_source $out/bin/tmuxp)
++      --bash <(shtab --shell=bash -u tmuxp.cli.create_parser) \
++      --zsh <(shtab --shell=zsh -u tmuxp.cli.create_parser)
+   '';
+ 
+   meta = with lib; {
