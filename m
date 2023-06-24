@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.209.0 -> 0.209.1
-Date: Sat, 24 Jun 2023 22:20:59 +0000
-Message-ID: <239649.patch.72f0b8fba439@nixpkgs.nixlore.dev>
-In-Reply-To: <239649@nixpkgs.nixlore.dev>
-References: <239649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwm: 44.0.0-beta1 -> 44.3.0; enable updater
+Date: Sat, 24 Jun 2023 22:24:56 +0000
+Message-ID: <239625.rc1240958067@nixpkgs.nixlore.dev>
+In-Reply-To: <239625.patch.ef458de8571e@nixpkgs.nixlore.dev>
+References: <239625@nixpkgs.nixlore.dev> <239625.patch.ef458de8571e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239649/commits/72f0b8fba439e484fdbc0bb0e993ab03547f9a1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239625#discussion_r1240958067
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+> @@ -1,17 +1,18 @@
+> [...]
+> +  version = "44.3.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "paperwm";
+>      repo = "PaperWM";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-YRIaSD22bvzXo/wla178GeXIhvIwW6xLacjAQDC2P40=";
+> +    sha256 = "zVxsfoIMTBhd2eXI+mP3FWe68UGiCIh+5RsXBKk16jE=";
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index ee7e5935b773..63b1bfd0210b 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.209.0";
-+  version = "0.209.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-6PqDCQzK7L8ucFxNEWtJ2ExHcBz2yacxu8rbC21MywE=";
-+    sha256 = "sha256-s40gEZjtbqFfQGOVhLYG1Wd/CCyfFB1qoQpk2Huz5P0=";
-   };
- 
-   postPatch = ''
+```suggestion
+    hash = "sha256-zVxsfoIMTBhd2eXI+mP3FWe68UGiCIh+5RsXBKk16jE=";
+```
