@@ -1,15 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.typepy: 1.3.0 -> 1.3.1
-Date: Sat, 24 Jun 2023 20:28:53 +0000
-Message-ID: <239597.merged.1687638533@nixpkgs.nixlore.dev>
-In-Reply-To: <239597@nixpkgs.nixlore.dev>
-References: <239597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: misc fixes
+Date: Sat, 24 Jun 2023 20:29:26 +0000
+Message-ID: <239622.c1605720676@nixpkgs.nixlore.dev>
+In-Reply-To: <239622@nixpkgs.nixlore.dev>
+References: <239622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239597
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622#issuecomment-1605720676
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4effdb754d0ad85c330e968b2111c4233841dd92.
+Result of `nixpkgs-review pr 239622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  42 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- eventstore
+- fable
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- git-credential-manager
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- pbm
+- pinta
+- ps3-disc-dumper
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tone
+- wasabibackend
+- xivlauncher
