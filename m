@@ -1,47 +1,49 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 2.0.2 -> 2.1.0
-Date: Sat, 24 Jun 2023 09:43:12 +0000
-Message-ID: <239543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 2.0.2 -> 2.1.0
+Date: Sat, 24 Jun 2023 09:43:13 +0000
+Message-ID: <239543.patch.0a40cd1f961a@nixpkgs.nixlore.dev>
+In-Reply-To: <239543@nixpkgs.nixlore.dev>
+References: <239543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239543/commits/0a40cd1f961a515c61e5ddc67c4052913e7f9b5e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Release notes:
 https://github.com/sigstore/cosign/releases/tag/v2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cosign
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239543
-base-commit: dc5364a119f729fc69888eddb0948e5508426bfb
+ pkgs/tools/security/cosign/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+index 5193e3af4c8d..ace88ef0809e 100644
+--- a/pkgs/tools/security/cosign/default.nix
++++ b/pkgs/tools/security/cosign/default.nix
+@@ -13,13 +13,13 @@
+ }:
+ buildGoModule rec {
+   pname = "cosign";
+-  version = "2.0.2";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-jJHLCN9hEQy4ijFm6g2E9WvTT43kvPhdRW1aczvEcFs=";
++    hash = "sha256-fZIkRmQAnLTllA0UBOIlbYCfjvEQ9LTXymGJ480gtb0=";
+   };
+ 
+   buildInputs =
+@@ -28,7 +28,7 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ pkg-config installShellFiles ];
+ 
+-  vendorHash = "sha256-X5CY8U3IgxWD3zpb1f9R9Xk/25x1zxfYXkvXbelFBQc=";
++  vendorHash = "sha256-CYDhr9E8xg/mn8yUP6xy5gFl15tNEcUfGUTpmHyDGaY=";
+ 
+   subPackages = [
+     "cmd/cosign"
