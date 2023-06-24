@@ -1,15 +1,23 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zenity (cross-compilation to aarch64-linux)
-Date: Sat, 24 Jun 2023 20:32:01 +0000
-Message-ID: <238440.c1605721494@nixpkgs.nixlore.dev>
-In-Reply-To: <238440@nixpkgs.nixlore.dev>
-References: <238440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2023.3.398 -> 2023.3.470
+Date: Sat, 24 Jun 2023 20:40:02 +0000
+Message-ID: <238421.r1496799748@nixpkgs.nixlore.dev>
+In-Reply-To: <238421@nixpkgs.nixlore.dev>
+References: <238421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238440#issuecomment-1605721494
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238421#pullrequestreview-1496799748
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy  I created a  almost minimal flake to do x86_64 to aarch64 cross. https://github.com/avnik/nixpkgs-cross-build-repro.
+Approved.
+
+The diff looks good to me and it builds and runs. Since the current URL is busted and the package doesn't build as-is on master, I'll go ahead and merge this to unbreak the package
+
+If you have any more review comments @WolfangAukang, we can handle them in a follow-up PR
+
+Thank you @devpikachu and welcome to nixpkgs! :)
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
