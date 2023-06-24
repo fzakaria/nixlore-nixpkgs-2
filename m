@@ -1,43 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 9.0.4 -> 10.0.1
-Date: Sat, 24 Jun 2023 05:56:54 +0000
-Message-ID: <239519.patch.a39736aa4c56@nixpkgs.nixlore.dev>
-In-Reply-To: <239519@nixpkgs.nixlore.dev>
-References: <239519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
+Date: Sat, 24 Jun 2023 05:59:36 +0000
+Message-ID: <239389.r1496247038@nixpkgs.nixlore.dev>
+In-Reply-To: <239389@nixpkgs.nixlore.dev>
+References: <239389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239519/commits/a39736aa4c5653ea306aee08744164c23a4294d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#pullrequestreview-1496247038
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 30100317441a..23874b3ff2d2 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "9.0.4";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-FBPfsX91yagytwhMHLTjDWymM2HHEGVEKn+wclPTMsM=";
-+    hash = "sha256-UqjJVAmqITh7ixo71jfdQNZ5OLjmmmrk4b0saU2kyYo=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-4GUmzVsd8gdri0SH0eUryY857ECypxSZX6KR49lzhVE=";
-+  cargoHash = "sha256-fEDvxstvBP/e2G8KbTVQKdxafQXxz4mnqCAso16HYaY=";
- 
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
+Old configuration from 0.19.0 still works with my plasma/wayland setup.
+
+---
+
+The new introduced greeter-on-wayland requires additional `kirigami2` and `layer-shell-qt` plugins added into sddm's `buildInputs`, and the following configurations (copied from [Arch wiki](https://wiki.archlinux.org/title/SDDM#KDE_/_KWin)):
+```nix
+services.xserver.sddm.settings = {
+  General.GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
+  General.DisplayServer = "wayland";
+  General.InputMethod = "";
+  Wayland.CompositorCommand = "${pkgs.kwin}/bin/kwin_wayland --no-global-shortcuts --no-lockscreen --inputmethod maliit-keyboard --locale1";
+};
+```
+And it works for me, :tada: completely without X server! I'm also able to login into and logout from the plasma/wayland session.
+
+I'm not sure if `kirigami2` and `layer-shell-qt` should be wrapped directly into sddm, or should be retrieved from system profile. `kirigami2` is already [in systemPackages for sddm](https://github.com/NixOS/nixpkgs/blob/5cd86a0a8a210dd6f729cbaf183a5577075fbe9a/nixos/modules/services/x11/desktop-managers/plasma5.nix#L221), but cannot be not picked up by greeter-on-wayland setup. Not really sure why.
+
+Have not yet successfully make the wayland greeter work inside NixOS tests. The greeter just exited any without useful message.
