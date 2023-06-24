@@ -1,42 +1,63 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "Lord-Valen" <lord_valen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-langservers-extracted: expose vscode-eslint, switch to vscodium
-Date: Sat, 24 Jun 2023 22:27:29 +0000
-Message-ID: <239650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-langservers-extracted: expose vscode-eslint
+Date: Sat, 24 Jun 2023 22:27:30 +0000
+Message-ID: <239650.patch.6b4cf0e6c592@nixpkgs.nixlore.dev>
+In-Reply-To: <239650@nixpkgs.nixlore.dev>
+References: <239650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239650/commits/6b4cf0e6c592b3a6f1e472d66428bfb6d32dacbd
 X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds `vscode-eslint-language-server` as was planned in #234888.
-
-Closes #239425
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239650
-base-commit: d625c365634b495154feb4a67806ca569a9d8e9c
+ .../vscode-langservers-extracted/default.nix     | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
+index 723e56810e7e..f19bca0e8f84 100644
+--- a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
++++ b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
+@@ -1,5 +1,4 @@
+-{ lib, stdenv, buildNpmPackage, fetchFromGitHub, vscode }:
+-
++{ lib, stdenv, buildNpmPackage, fetchFromGitHub, vscode, vscode-extensions }:
+ buildNpmPackage rec {
+   pname = "vscode-langservers-extracted";
+   version = "4.7.0";
+@@ -11,16 +10,11 @@ buildNpmPackage rec {
+     hash = "sha256-RLRDEHfEJ2ckn0HTMu0WbMK/o9W20Xwm+XI6kCq57u8=";
+   };
+ 
+-  npmDepsHash = "sha256-QhiSj/DigsI4Bfwmk3wG4lDQOWuDDduc/sfJlXiEoGE=";
+-
+-  postPatch = ''
+-    # TODO: Add vscode-eslint as a dependency
+-    # Eliminate the vscode-eslint bin
+-    sed -i '/^\s*"vscode-eslint-language-server":.*bin\//d' package.json package-lock.json
+-  '';
++  npmDepsHash = "sha256-DhajWr+O0zgJALr7I/Nc5GmkOsa9QXfAQpZCaULV47M=";
+ 
+   buildPhase =
+     let
++      inherit (vscode-extensions.dbaeumer) vscode-eslint;
+       extensions =
+         if stdenv.isDarwin
+         then "${vscode}/Applications/Visual\\ Studio\\ Code.app/Contents/Resources/app/extensions"
+@@ -35,11 +29,13 @@ buildNpmPackage rec {
+         --out-dir lib/json-language-server/node/
+       npx babel ${extensions}/markdown-language-features/server/dist/node \
+         --out-dir lib/markdown-language-server/node/
++      cp -r ${vscode-eslint}/share/vscode/extensions/dbaeumer.vscode-eslint/server/out \
++        lib/eslint-language-server
+       mv lib/markdown-language-server/node/workerMain.js lib/markdown-language-server/node/main.js
+     '';
+ 
+   meta = with lib; {
+-    description = "HTML/CSS/JSON/ESLint language servers extracted from vscode.";
++    description = "HTML/CSS/JSON/ESLint language servers extracted from vscode";
+     homepage = "https://github.com/hrsh7th/vscode-langservers-extracted";
+     license = licenses.mit;
+     maintainers = with maintainers; [ lord-valen ];
