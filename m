@@ -1,27 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyenv: init at 2.3.21
-Date: Sat, 24 Jun 2023 15:30:22 +0000
-Message-ID: <239499.rc1240853958@nixpkgs.nixlore.dev>
-In-Reply-To: <239499.rc1240621857@nixpkgs.nixlore.dev>
-References: <239499@nixpkgs.nixlore.dev> <239499.rc1240621857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamesdsp-pulse: 2.4 -> 2.5.1
+Date: Sat, 24 Jun 2023 15:33:49 +0000
+Message-ID: <239468.c1605588830@nixpkgs.nixlore.dev>
+In-Reply-To: <239468@nixpkgs.nixlore.dev>
+References: <239468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239499#discussion_r1240853958
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239468#issuecomment-1605588830
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  makeFlags = ["-C" "src"];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out"
-> +    cp -R bin "$out/bin"
-> +    cp -R libexec "$out/libexec"
-> +    cp -R plugins "$out/plugins"
-> +  '';
-
-Done, thanks!
+Compiled, ran and LGTM
