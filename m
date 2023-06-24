@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.graphene-django: 3.1.1 -> 3.1.2
-Date: Sat, 24 Jun 2023 15:19:52 +0000
-Message-ID: <239606.patch.9e67a02a52ab@nixpkgs.nixlore.dev>
-In-Reply-To: <239606@nixpkgs.nixlore.dev>
-References: <239606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.typepy: 1.3.0 -> 1.3.1
+Date: Sat, 24 Jun 2023 15:27:20 +0000
+Message-ID: <239597.c1605586536@nixpkgs.nixlore.dev>
+In-Reply-To: <239597@nixpkgs.nixlore.dev>
+References: <239597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239606/commits/9e67a02a52abb43abf3830f9e76172bae2630a1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239597#issuecomment-1605586536
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graphene-django/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 239597` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/graphene-django/default.nix b/pkgs/development/python-modules/graphene-django/default.nix
-index 069eae162bd6..68dc792aecfb 100644
---- a/pkgs/development/python-modules/graphene-django/default.nix
-+++ b/pkgs/development/python-modules/graphene-django/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "graphene-django";
--  version = "3.1.1";
-+  version = "3.1.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "graphql-python";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xMEC2GEP39UVWqdLQMRjLOn93PY0aJWEnQRcn8YwxWo=";
-+    hash = "sha256-VQwDK9FRbHy/AFbdZKmvl5e52smSCyWTrs00DvJqVmo=";
-   };
- 
-   postPatch = ''
+  28 packages built:
+
+- python310Packages.dataproperty
+- python310Packages.dataproperty.dist
+- python310Packages.pytablewriter
+- python310Packages.pytablewriter.dist
+- python310Packages.pytest-md-report
+- python310Packages.pytest-md-report.dist
+- python310Packages.riscof
+- python310Packages.riscof.dist
+- python310Packages.riscv-isac
+- python310Packages.riscv-isac.dist
+- python310Packages.tabledata
+- python310Packages.tabledata.dist
+- python310Packages.typepy
+- python310Packages.typepy.dist
+- python311Packages.dataproperty
+- python311Packages.dataproperty.dist
+- python311Packages.pytablewriter
+- python311Packages.pytablewriter.dist
+- python311Packages.pytest-md-report
+- python311Packages.pytest-md-report.dist
+- python311Packages.riscof
+- python311Packages.riscof.dist
+- python311Packages.riscv-isac
+- python311Packages.riscv-isac.dist
+- python311Packages.tabledata
+- python311Packages.tabledata.dist
+- python311Packages.typepy
+- python311Packages.typepy.dist
