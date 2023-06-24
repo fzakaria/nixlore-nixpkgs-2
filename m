@@ -1,20 +1,17 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: misc fixes
-Date: Sat, 24 Jun 2023 20:16:09 +0000
-Message-ID: <239622.rc1240934312@nixpkgs.nixlore.dev>
-In-Reply-To: <239622.rc1240918089@nixpkgs.nixlore.dev>
-References: <239622@nixpkgs.nixlore.dev> <239622.rc1240918089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dufs: 0.34.1 -> 0.34.2
+Date: Sat, 24 Jun 2023 20:24:28 +0000
+Message-ID: <239632.r1496794325@nixpkgs.nixlore.dev>
+In-Reply-To: <239632@nixpkgs.nixlore.dev>
+References: <239632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622#discussion_r1240934312
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239632#pullrequestreview-1496794325
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-dotnet-lockfiles.nix b/maintainers/scripts/update-dotnet-lockfiles.nix
-> @@ -0,0 +1,63 @@
-> +{}:
-> +
+Approved.
 
-`{}:` declares a function with zero arguments, there's no reason to do this until we need to add arguments.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
