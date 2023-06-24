@@ -1,27 +1,17 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
-Date: Sat, 24 Jun 2023 17:03:37 +0000
-Message-ID: <237099.rc1240902632@nixpkgs.nixlore.dev>
-In-Reply-To: <237099.rc1234277836@nixpkgs.nixlore.dev>
-References: <237099@nixpkgs.nixlore.dev> <237099.rc1234277836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Refactor platformio fix ide
+Date: Sat, 24 Jun 2023 21:15:03 +0000
+Message-ID: <237313.c1605733073@nixpkgs.nixlore.dev>
+In-Reply-To: <237313@nixpkgs.nixlore.dev>
+References: <237313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1240902632
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237313#issuecomment-1605733073
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  cmakeFlags = [
-> +    "-DUSE_NICE=ON"
-> +    "-DUSE_SYSTEM_JSON=ON"
-> +    "-DUSE_SYSTEM_SRTP=ON"
-> +    "-DUSE_SYSTEM_USRSCTP=ON"
-> +  ];
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, I added a derivation with libdatachannel usrsctp version.
+https://discourse.nixos.org/t/how-to-build-patched-avr-gcc-with-patched-avr-libc/21468/2
