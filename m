@@ -1,15 +1,15 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam erorr nixos (install with home-manager)
-Date: Sat, 24 Jun 2023 13:43:10 +0000
-Message-ID: <239457.c1605508894@nixpkgs.nixlore.dev>
-In-Reply-To: <239457@nixpkgs.nixlore.dev>
-References: <239457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: 4.5.0 -> 4.5.1
+Date: Sat, 24 Jun 2023 14:04:18 +0000
+Message-ID: <239544.merged.1687615458@nixpkgs.nixlore.dev>
+In-Reply-To: <239544@nixpkgs.nixlore.dev>
+References: <239544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239457#issuecomment-1605508894
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239544
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#238101
+Merged into staging as b682b96a7f29ddc5bfb262251693fe323ea50201.
