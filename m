@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eks-node-viewer: 0.4.0 -> 0.4.1
-Date: Sat, 24 Jun 2023 14:24:12 +0000
-Message-ID: <239568.merged.1687616652@nixpkgs.nixlore.dev>
-In-Reply-To: <239568@nixpkgs.nixlore.dev>
-References: <239568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.5.1 -> 1.8.3
+Date: Sat, 24 Jun 2023 14:26:09 +0000
+Message-ID: <239569.r1496659185@nixpkgs.nixlore.dev>
+In-Reply-To: <239569@nixpkgs.nixlore.dev>
+References: <239569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239569#pullrequestreview-1496659185
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbab3b2a7563f9ed811d5d45167558ab0b48f58b.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
