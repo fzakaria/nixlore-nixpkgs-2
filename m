@@ -1,41 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfoundry-cli: 8.6.1 -> 8.7.1
-Date: Sat, 24 Jun 2023 00:19:05 +0000
-Message-ID: <239491.patch.8aec8eaaa93e@nixpkgs.nixlore.dev>
-In-Reply-To: <239491@nixpkgs.nixlore.dev>
-References: <239491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: buildDotnetModule: exclude local references in fetch-deps
+Date: Sat, 24 Jun 2023 00:20:57 +0000
+Message-ID: <239382.rc1240537430@nixpkgs.nixlore.dev>
+In-Reply-To: <239382.rc1240448165@nixpkgs.nixlore.dev>
+References: <239382@nixpkgs.nixlore.dev> <239382.rc1240448165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239491/commits/8aec8eaaa93e8faaaaad0d9ba6047fafe1890b4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239382#discussion_r1240537430
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/cloudfoundry-cli/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+> @@ -43,7 +51,12 @@ for package in *; do
+>      fi
+>  
+>      used_source="$(jq -r '.source' "$version"/.nupkg.metadata)"
+> -    for source in "${sources[@]}"; do
+> +    # This means a local source was used, which is likely in /nix/store/, so we
 
-diff --git a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-index f8543f3dc0b9..51b11d0ce9e1 100644
---- a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "cloudfoundry-cli";
--  version = "8.6.1";
-+  version = "8.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-wW2oemRz+NI/+ke+4MFc8qCIiGIBYlb1KCEHvRbhZ/U=";
-+    sha256 = "sha256-cHiT6Lz3BEn+ENn7NQY0Yw3b7WzcsBOUKVPokSmrZZ8=";
-   };
--  vendorHash = "sha256-xydewlruZvtWHm0IvVWuvv31+Z7/PLVC9gTZcQLaowk=";
-+  vendorHash = "sha256-QDJrfgVAIynLLmQ64II+ZI8rD+qL2J3O19YKMlwUi7M=";
- 
-   subPackages = [ "." ];
- 
+I'm actually running into this problem now, which is why it's still a WIP.
+
+I thought this was well defined:
+
+> For projects using the PackageReference format, NuGet uses local sources first, then sources on network shares, then HTTP sources, regardless of the order in the configuration files. NuGet always ignores the order of sources with restore operations.
+
+https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior
+
+However, it does appear to be non-deterministic as you suggested.
