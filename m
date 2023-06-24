@@ -1,40 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: 2023.6.2 -> 2023.6.3
-Date: Sat, 24 Jun 2023 20:24:42 +0000
-Message-ID: <239634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python310Packages.home-assistant-chip-core: 2023.5.3 -> 2023.6.0
+Date: Sat, 24 Jun 2023 20:24:43 +0000
+Message-ID: <239634.patch.08d8901e943f@nixpkgs.nixlore.dev>
+In-Reply-To: <239634@nixpkgs.nixlore.dev>
+References: <239634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634/commits/08d8901e943f8c98465699ddbb94254b5f2f5b1e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.6.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/home-assistant-libs/chip-wheels/releases/tag/2023.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239634
-base-commit: 61b02fcf4cee360da403a03a9085c1a8265e0e64
+ .../python-modules/home-assistant-chip-core/default.nix   | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+index 23f48886daa3..ea6dc79d51d9 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+@@ -8,6 +8,7 @@
+ , autoPatchelfHook
+ 
+ # runtime
++, libnl
+ , openssl_1_1
+ 
+ # propagates
+@@ -27,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "home-assistant-chip-core";
+-  version = "2023.5.3";
++  version = "2023.6.0";
+   format = "wheel";
+ 
+   disabled = pythonOlder "3.7";
+@@ -36,11 +37,11 @@ buildPythonPackage rec {
+     system = {
+       "aarch64-linux" = {
+         name = "aarch64";
+-        hash = "sha256-rGBlzYUydgFrt40UQTFlXMUOsEYlgGnvKrfT5WEZrAQ=";
++        hash = "sha256-fR+ea25SqOMksBJXgSjuVvv2xSBoadZmPWP0IwxpiMA=";
+       };
+       "x86_64-linux" = {
+         name = "x86_64";
+-        hash = "sha256-8F5z1PAlfJidNeaiT0PN5odyTs99WN0rirXcUpH1mP0=";
++        hash = "sha256-bRP82jTVSJS46WuO8MVWFvte+2mCOSsGFDBaXdmdPHI=";
+       };
+     }.${stdenv.system} or (throw "Unsupported system");
+   in fetchPypi {
+@@ -58,6 +59,7 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
++    libnl
+     openssl_1_1
+   ];
+ 
