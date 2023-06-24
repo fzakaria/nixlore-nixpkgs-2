@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-tui: 2.2.1 -> 2.4.0
-Date: Sat, 24 Jun 2023 08:47:03 +0000
-Message-ID: <239535.patch.115a731e5efe@nixpkgs.nixlore.dev>
-In-Reply-To: <239535@nixpkgs.nixlore.dev>
-References: <239535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a .NET maintainers team
+Date: Sat, 24 Jun 2023 08:51:03 +0000
+Message-ID: <239360.rc1240643978@nixpkgs.nixlore.dev>
+In-Reply-To: <239360.rc1239875274@nixpkgs.nixlore.dev>
+References: <239360@nixpkgs.nixlore.dev> <239360.rc1239875274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239535/commits/115a731e5efe769a24cc9072c8a610a37b9f79a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#discussion_r1240643978
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/twitch-tui/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -289,9 +289,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+> [...]
+>  
+>  # Dotnet
+> -/pkgs/build-support/dotnet          @IvarWithoutBones
+> -/pkgs/development/compilers/dotnet  @IvarWithoutBones
+> -
+> +/pkgs/build-support/dotnet          @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+> +/pkgs/development/compilers/dotnet  @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
+> +/pkgs/test/dotnet                   @IvarWithoutBones @mdarocha @corngood @raphaelr @JamieMagee
 
-diff --git a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-index 3adfe73ab62d..87d68ac5aae6 100644
---- a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "twitch-tui";
--  version = "2.2.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Xithrius";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ecPrG3zZW+tr0LSCMLgGc6w2qmqzZOTAmEB88xKJxvk=";
-+    hash = "sha256-giD26vFR+KRcPwNlZD23Km9AYS5iYUlBfhIiMpScIiE=";
-   };
- 
--  cargoHash = "sha256-SQ0anSl/MrSEyfcLbzma3RT2iDqVa0wrcYAmIMysyew=";
-+  cargoHash = "sha256-wUw11toTHtm/opa8TBIcbPK/pjOZZCUieeIXCdn4oto=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Ok, it appears I misunderstood how CODEOWNERS works. It requires write access to the repository, and from the members of the .NET team only @IvarWithoutBones has commit access I think. I removed the rest of the members so that the file stays valid.
+
+
+
+> > The top comment in CODEOWNERS mentioned issues with teams and said to define each member separately.
+> 
+> The comment says that's because most teams don't have write access. We could have a dotnet team that does, nothing speaking against that in principle.
+
+Maybe @RaitoBezarius or somebody else can shine more light on this, but I don't think any NixOS team have write access? I believe commit access is handled per-contributor.
