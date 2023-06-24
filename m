@@ -1,15 +1,21 @@
-From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/base16-schemes unstable-2022-12-16 -> unstable-2023-05-02
-Date: Sat, 24 Jun 2023 14:28:15 +0000
-Message-ID: <238995.c1605548838@nixpkgs.nixlore.dev>
-In-Reply-To: <238995@nixpkgs.nixlore.dev>
-References: <238995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prusa-slicer: 2.5.2 -> 2.6.0
+Date: Sat, 24 Jun 2023 15:21:10 +0000
+Message-ID: <238921.c1605582270@nixpkgs.nixlore.dev>
+In-Reply-To: <238921@nixpkgs.nixlore.dev>
+References: <238921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238995#issuecomment-1605548838
-X-GitHub-Login: TotalChaos05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238921#issuecomment-1605582270
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DamienCassou did that work?
+<strike>I've tested if reenabling the currently disabled tests still increases compiletime/don't work.
+
+With and without those the derivation takes about 15 minutes on my PC, so it looks like we can reenable them.
+
+I'll push the commit later, please wait before merging.</strike>
+
+I have reenabled the test in the latest version.
