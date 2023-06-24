@@ -1,32 +1,54 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vencord: fix version number patch
-Date: Sat, 24 Jun 2023 12:30:17 +0000
-Message-ID: <239578.patch.de1624865fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vencord: set standalone build mode
+Date: Sat, 24 Jun 2023 12:30:18 +0000
+Message-ID: <239578.patch.1410783ff5df@nixpkgs.nixlore.dev>
 In-Reply-To: <239578@nixpkgs.nixlore.dev>
 References: <239578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239578/commits/de1624865fb4d14df27ffd6029891136c7a43f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239578/commits/1410783ff5df4169b2a1fe468905e6c9488c688a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This tells Vencord that it is not installed using its Git installation
+method. Currently this doesn't do anything, as the only consumer of this
+value is the updater code, that has been effectively disabled using a
+patch.
+
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/misc/vencord/replace-git.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/vencord/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/vencord/replace-git.patch b/pkgs/misc/vencord/replace-git.patch
-index ca377c642f25..829321638bf2 100644
---- a/pkgs/misc/vencord/replace-git.patch
-+++ b/pkgs/misc/vencord/replace-git.patch
-@@ -7,7 +7,7 @@ index 7ff599a..85b3bfa 100644
-  export const watch = process.argv.includes("--watch");
-  export const isStandalone = JSON.stringify(process.argv.includes("--standalone"));
- -export const gitHash = execSync("git rev-parse --short HEAD", { encoding: "utf-8" }).trim();
--+export const gitHash = "@version@";
-++export const gitHash = "v@version@";
-  export const banner = {
-      js: `
-  // Vencord ${gitHash}
+diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+index f06b9af56936..38dbc1fa8f81 100644
+--- a/pkgs/misc/vencord/default.nix
++++ b/pkgs/misc/vencord/default.nix
+@@ -36,6 +36,7 @@ buildNpmPackage rec {
+   npmDepsHash = "sha256-m+hczXog03Gz81CP/blkRJPaTrEhmLQFvVtOfWKYQL4=";
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
++  npmBuildFlags = [ "--" "--standalone" ];
+ 
+   prePatch = ''
+     cp ${./package-lock.json} ./package-lock.json
+@@ -49,11 +50,12 @@ buildNpmPackage rec {
+     ./disable-updater-ui.patch
+   ];
+ 
+-  installPhase = if buildWebExtension then ''
+-    cp -r dist/chromium-unpacked/ $out
+-  '' else ''
+-    cp -r dist/ $out
+-  '';
++  installPhase =
++    if buildWebExtension then ''
++      cp -r dist/chromium-unpacked/ $out
++    '' else ''
++      cp -r dist/ $out
++    '';
+ 
+   meta = with lib; {
+     description = "Vencord web extension";
