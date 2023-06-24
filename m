@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: wgautomesh
-Date: Sat, 24 Jun 2023 14:48:36 +0000
-Message-ID: <237433.closed.1687618116@nixpkgs.nixlore.dev>
-In-Reply-To: <237433@nixpkgs.nixlore.dev>
-References: <237433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
+Date: Sat, 24 Jun 2023 17:03:37 +0000
+Message-ID: <237099.rc1240902632@nixpkgs.nixlore.dev>
+In-Reply-To: <237099.rc1234277836@nixpkgs.nixlore.dev>
+References: <237099@nixpkgs.nixlore.dev> <237099.rc1234277836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237433
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1240902632
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    "-DUSE_NICE=ON"
+> +    "-DUSE_SYSTEM_JSON=ON"
+> +    "-DUSE_SYSTEM_SRTP=ON"
+> +    "-DUSE_SYSTEM_USRSCTP=ON"
+> +  ];
+> +
+
+Thanks, I added a derivation with libdatachannel usrsctp version.
