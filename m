@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use cfg.host.pkgs
-Date: Sat, 24 Jun 2023 07:26:08 +0000
-Message-ID: <238596.r1496396690@nixpkgs.nixlore.dev>
-In-Reply-To: <238596@nixpkgs.nixlore.dev>
-References: <238596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] spotify: 1.2.9.743.g85d9593d -> 1.2.11.916.geb595a67
+Date: Sat, 24 Jun 2023 07:37:34 +0000
+Message-ID: <238676.merged.1687592254@nixpkgs.nixlore.dev>
+In-Reply-To: <238676@nixpkgs.nixlore.dev>
+References: <238676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238596#pullrequestreview-1496396690
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238676
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Nit: The commit message could explain itself a bit better.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into release-23.05 as 3b97ff6e3a60619f1f3b9a1a72d21db2668bbcb9.
