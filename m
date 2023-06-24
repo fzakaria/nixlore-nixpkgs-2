@@ -1,15 +1,17 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-relevant-history: init package at 2022-09-15
-Date: Sat, 24 Jun 2023 08:53:50 +0000
-Message-ID: <238952.r1496427067@nixpkgs.nixlore.dev>
-In-Reply-To: <238952@nixpkgs.nixlore.dev>
-References: <238952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plog: init at 1.1.9
+Date: Sat, 24 Jun 2023 09:14:59 +0000
+Message-ID: <238806.c1605327353@nixpkgs.nixlore.dev>
+In-Reply-To: <238806@nixpkgs.nixlore.dev>
+References: <238806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952#pullrequestreview-1496427067
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238806#issuecomment-1605327353
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/998
