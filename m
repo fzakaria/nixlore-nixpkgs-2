@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.spectral-cube: 0.6.0 -> 0.6.2
-Date: Sat, 24 Jun 2023 08:57:02 +0000
-Message-ID: <239307.c1605314458@nixpkgs.nixlore.dev>
-In-Reply-To: <239307@nixpkgs.nixlore.dev>
-References: <239307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 0.51.0 -> 0.51.4
+Date: Sat, 24 Jun 2023 09:00:08 +0000
+Message-ID: <239511.r1496429428@nixpkgs.nixlore.dev>
+In-Reply-To: <239511@nixpkgs.nixlore.dev>
+References: <239511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239307#issuecomment-1605314458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239511#pullrequestreview-1496429428
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
+Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>
