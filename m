@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.6.1 -> 2023.6.2
-Date: Sat, 24 Jun 2023 09:26:20 +0000
-Message-ID: <239541.patch.17052d2cbaa5@nixpkgs.nixlore.dev>
-In-Reply-To: <239541@nixpkgs.nixlore.dev>
-References: <239541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Licences: Add Sustainable Use License
+Date: Sat, 24 Jun 2023 09:26:29 +0000
+Message-ID: <239455.rc1240659054@nixpkgs.nixlore.dev>
+In-Reply-To: <239455.rc1240446901@nixpkgs.nixlore.dev>
+References: <239455@nixpkgs.nixlore.dev> <239455.rc1240446901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239541/commits/17052d2cbaa59ac126c3e40b7661df61e16606d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239455#discussion_r1240659054
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
+> @@ -38,12 +38,6 @@ nodePackages.n8n.override {
+> [...]
+> -    license = {
+> -      fullName = "Sustainable Use License";
+> -      url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
+> -      free = false;
+> -      # only free to redistribute "for non-commercial purposes"
+> -      redistributable = false;
+> -    };
+> +    license = lib.licences.sutainable;
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index d57a52f6828f..e8dda315d9d9 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.6.1";
-+  version = "2023.6.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-26oVqSNXuCyovybe0vi10rD89eSQHFYn+WHpGLMn2QA=";
-+    hash = "sha256-ne9Su7Tp0p1fWQ6ivvWPkdEskTZpqIjQvh26D3Ta4Sc=";
-   };
- 
-   postPatch = ''
+It's not fixed.  Did you try evaluating n8n?  The license name still doesn't match what you put in licenses.nix.
