@@ -1,22 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmi: init at 0.30.0
-Date: Sat, 24 Jun 2023 05:32:37 +0000
-Message-ID: <239420.rc1240604462@nixpkgs.nixlore.dev>
-In-Reply-To: <239420.rc1240133530@nixpkgs.nixlore.dev>
-References: <239420@nixpkgs.nixlore.dev> <239420.rc1240133530@nixpkgs.nixlore.dev>
+Subject: Re: Avidemux startup error, missing library (libADM_coreVideoCodec6.so)
+Date: Sat, 24 Jun 2023 05:35:14 +0000
+Message-ID: <239424.c1605275277@nixpkgs.nixlore.dev>
+In-Reply-To: <239424@nixpkgs.nixlore.dev>
+References: <239424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239420#discussion_r1240604462
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1605275277
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13723,6 +13723,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Foundation;
->    };
->  
-> +  wasmi = callPackage ../tools/misc/wasmi { };
+Tried:
+`sudo nix store repair /nix/store/4m7z30fmc4pkivr55ww84sjpqxy4gppi-avidemux-2.8.1`
+to enforce rebuild the package, and after that by override an attribute inside my configuration.nix, which let avidemux recompile completely. With the same result/error.
 
-Thanks so much :+1: .
+Grateful for any hint.
