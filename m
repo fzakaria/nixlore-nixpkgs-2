@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "3442" <3442@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gtk3_3.24.37_=E2=86=92_3.24.38?=
-Date: Sat, 24 Jun 2023 04:38:31 +0000
-Message-ID: <237452.closed.1687581511@nixpkgs.nixlore.dev>
-In-Reply-To: <237452@nixpkgs.nixlore.dev>
-References: <237452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oregano: init at 0.84.43
+Date: Sat, 24 Jun 2023 07:23:39 +0000
+Message-ID: <237470.rc1240625179@nixpkgs.nixlore.dev>
+In-Reply-To: <237470.rc1238266465@nixpkgs.nixlore.dev>
+References: <237470@nixpkgs.nixlore.dev> <237470.rc1238266465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237452
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237470#discussion_r1240625179
+X-GitHub-Login: 3442
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/science/electronics/oregano/default.nix b/pkgs/applications/science/electronics/oregano/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    gtk3
+> +    gtksourceview
+> +    intltool
+> +    libxml2
+> +    perl
+> +    pkg-config
+> +    python3
+> +  ];
+
+Done
