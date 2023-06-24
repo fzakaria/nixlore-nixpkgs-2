@@ -1,25 +1,17 @@
-From: "paladhammika" <paladhammika@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Terminal GPT (tgpt)
-Date: Sat, 24 Jun 2023 12:59:54 +0000
-Message-ID: <239583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] wasmtime: 9.0.4 -> 10.0.1
+Date: Sat, 24 Jun 2023 13:11:07 +0000
+Message-ID: <239581.r1496607499@nixpkgs.nixlore.dev>
+In-Reply-To: <239581@nixpkgs.nixlore.dev>
+References: <239581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239583
-X-GitHub-Login: paladhammika
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239581#pullrequestreview-1496607499
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Terminal GPT (tgpt)**
+Approved.
 
-tgpt is a cross-platform cli (command-line) tool that lets you use ChatGPT 3.5 in Terminal without API KEYS. It communicates with the Backend of [Bai chatbot](https://chatbot.theb.ai/). Its written in Go.
-
-**Metadata**
-
-* homepage URL:
-* source URL: https://github.com/aandrew-me/tgpt
-* license: GPLv3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239583
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
