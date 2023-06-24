@@ -1,27 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: transfer.sh
-Date: Sat, 24 Jun 2023 18:30:45 +0000
-Message-ID: <239627@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sublime4 failed to build , caused by openssl_1_1 being marked insecure
+Date: Sat, 24 Jun 2023 18:34:34 +0000
+Message-ID: <239615.c1605679876@nixpkgs.nixlore.dev>
+In-Reply-To: <239615@nixpkgs.nixlore.dev>
+References: <239615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239627
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239615#issuecomment-1605679876
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A pastebin server with everything you need to create your own instance. It provides easy and fast file sharing from the command-line and supports S3 as backend for storage
-
-EDIT: The project's upstream already provides a [flake.nix](https://github.com/dutchcoders/transfer.sh/blob/main/flake.nix) file with package and module. Might still be worth to have in nixpkgs
-
-**Metadata**
-
-* homepage URL:https://github.com/dutchcoders/transfer.sh
-* source URL:https://github.com/dutchcoders/transfer.sh
-* license: mit
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239627
+This is normal. Sublime Text currently does not work properly without OpenSSL 1.1, see https://github.com/sublimehq/sublime_text/issues/5984. Unfortunately, due to OpenSSL 1.1 support interval ending too early for NixOS, we have decided to mark it insecure prematurely. But OpenSSL 1.1 still receives security support so you can safely allow it as described in the error message.
