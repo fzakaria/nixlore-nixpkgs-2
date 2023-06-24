@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Upgrade from PHP 8.1 to 8.2 as default PHP
-Date: Sat, 24 Jun 2023 20:05:12 +0000
-Message-ID: <239449.merged.1687637112@nixpkgs.nixlore.dev>
-In-Reply-To: <239449@nixpkgs.nixlore.dev>
-References: <239449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: fix licensing information for doc-only-packages
+Date: Sat, 24 Jun 2023 20:21:48 +0000
+Message-ID: <239528.r1496793836@nixpkgs.nixlore.dev>
+In-Reply-To: <239528@nixpkgs.nixlore.dev>
+References: <239528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239449
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239528#pullrequestreview-1496793836
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b7e2ad282005a6890962e22dc303b571118f58b.
+Approved.
+
+This fixes my problem. Thank you!
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
