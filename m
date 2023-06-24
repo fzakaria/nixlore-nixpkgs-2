@@ -1,17 +1,27 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: misc fixes
-Date: Sat, 24 Jun 2023 18:30:01 +0000
-Message-ID: <239622.r1496770706@nixpkgs.nixlore.dev>
-In-Reply-To: <239622@nixpkgs.nixlore.dev>
-References: <239622@nixpkgs.nixlore.dev>
+Subject: Package request: transfer.sh
+Date: Sat, 24 Jun 2023 18:30:45 +0000
+Message-ID: <239627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622#pullrequestreview-1496770706
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239627
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
 
-LGTM, just have a couple small suggestions. I'm fine with this being one large PR, but you may consider splitting out the update script changes into a separate PR.
+A pastebin server with everything you need to create your own instance. It provides easy and fast file sharing from the command-line and supports S3 as backend for storage
+
+EDIT: The project's upstream already provides a [flake.nix](https://github.com/dutchcoders/transfer.sh/blob/main/flake.nix) file with package and module. Might still be worth to have in nixpkgs
+
+**Metadata**
+
+* homepage URL:https://github.com/dutchcoders/transfer.sh
+* source URL:https://github.com/dutchcoders/transfer.sh
+* license: mit
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239627
