@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rshim-user-space: 2.0.8 -> 2.0.9
-Date: Sat, 24 Jun 2023 12:35:51 +0000
-Message-ID: <239580.patch.3629194c33dc@nixpkgs.nixlore.dev>
-In-Reply-To: <239580@nixpkgs.nixlore.dev>
-References: <239580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wasmtime: 9.0.4 -> 10.0.1
+Date: Sat, 24 Jun 2023 12:40:20 +0000
+Message-ID: <239581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239580/commits/3629194c33dcb18bc08c23ce8fbd0269ae872114
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rshim-user-space/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #239519.
 
-diff --git a/pkgs/tools/misc/rshim-user-space/default.nix b/pkgs/tools/misc/rshim-user-space/default.nix
-index 8007e0d904fe..8c93143aef1a 100644
---- a/pkgs/tools/misc/rshim-user-space/default.nix
-+++ b/pkgs/tools/misc/rshim-user-space/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rshim-user-space";
--  version = "2.0.8";
-+  version = "2.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = pname;
-     rev = "rshim-${version}";
--    hash = "sha256-2r8zsmce1w7f4/NhqJqgb8bZlLLSxXuQVAGKL1PtvcM=";
-+    hash = "sha256-B85nhZRzcvTqwjfnVAeLNYti4Y/mprJsxBAMd+MwH84=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239581
+base-commit: bb7374804cdf0807de31eecc29b8d933a2563dce
