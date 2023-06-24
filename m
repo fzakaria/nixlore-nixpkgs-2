@@ -1,85 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jhead: 3.06.0.1 -> 3.08
-Date: Sat, 24 Jun 2023 10:06:34 +0000
-Message-ID: <239547.patch.eb77cb79fa66@nixpkgs.nixlore.dev>
-In-Reply-To: <239547@nixpkgs.nixlore.dev>
-References: <239547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell: stop special casing aarch platforms to comply with Hydra output limit
+Date: Sat, 24 Jun 2023 10:09:29 +0000
+Message-ID: <239548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239547/commits/eb77cb79fa66891366334e327c5b3edc2e52dd75
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239548
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Release notes":
-https://github.com/Matthias-Wandel/jhead/releases/tag/3.08
----
- pkgs/tools/graphics/jhead/default.nix | 40 +++------------------------
- 1 file changed, 4 insertions(+), 36 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/graphics/jhead/default.nix b/pkgs/tools/graphics/jhead/default.nix
-index 4fe1d30ed776..ad916624f6f1 100644
---- a/pkgs/tools/graphics/jhead/default.nix
-+++ b/pkgs/tools/graphics/jhead/default.nix
-@@ -1,48 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, libjpeg, fetchpatch }:
-+{ lib, stdenv, fetchFromGitHub, libjpeg }:
- 
- stdenv.mkDerivation rec {
-   pname = "jhead";
--  version = "3.06.0.1";
-+  version = "3.08";
- 
-   src = fetchFromGitHub {
-     owner = "Matthias-Wandel";
-     repo = "jhead";
-     rev = version;
--    sha256 = "0zgh36486cpcnf7xg6dwf7rhz2h4gpayqvdk8hmrx6y418b2pfyf";
-+    hash = "sha256-d1cuy4kkwY/21UcpNN6judrFxGVyEH+b+0TaZw9hP2E=";
-   };
- 
--  patches = [
--    # Just a spelling/whitespace change, but makes it easier to apply the rest.
--    (fetchpatch {
--      url = "https://github.com/Matthias-Wandel/jhead/commit/8384c6fd2ebfb8eb8bd96616343e73af0e575131.patch";
--      sha256 = "sha256-f3FOIqgFr5QPAsBjvUVAOf1CAqw8pNAVx+pZZuMjq3c=";
--      includes = [ "jhead.c" ];
--    })
--    (fetchpatch {
--      url = "https://github.com/Matthias-Wandel/jhead/commit/63aff8e9bd8c970fedf87f0ec3a1f3368bf2421e.patch";
--      sha256 = "sha256-jyhGdWuwd/eP5uuS8uLYiTJZJdxxLYdsvl0jnQC+Y5c=";
--      includes = [ "jhead.c" ];
--    })
--
--    # Fixes around CVE-2022-41751
--    (fetchpatch {
--      url = "https://github.com/Matthias-Wandel/jhead/commit/6985da52c9ad4f5f6c247269cb5508fae34a971c.patch";
--      sha256 = "sha256-8Uw0Udr9aZEMrD/0zS498MVw+rJqpFukvjb7FgzjgT4=";
--    })
--    (fetchpatch {
--      url = "https://github.com/Matthias-Wandel/jhead/commit/3fe905cf674f8dbac8a89e58cee1b4850abf9530.patch";
--      sha256 = "sha256-5995EV/pOktZc45c7fLl+oQqyutRDQJl3eNutR1JGJo=";
--    })
--    (fetchpatch {
--      url = "https://github.com/joachim-reichel/jhead/commit/ec67262b8e5a4b05d8ad6898a09f1dc3fc032062.patch";
--      sha256 = "sha256-a3KogIV45cRNthJSPygIRw1m2KBJZJSIGSWfsr7FWs4=";
--    })
--    (fetchpatch {
--      url = "https://github.com/joachim-reichel/jhead/commit/65de38cb68747c6f8397608b56b58ce15271a1fe.patch";
--      sha256 = "sha256-xf0d2hxW4rVZwffrYJVVFQ3cDMOcPoGbCdrrQKxf16M=";
--    })
--  ];
--
-   buildInputs = [ libjpeg ];
- 
-   makeFlags = [ "CPPFLAGS=" "CFLAGS=-O3" "LDFLAGS=" ];
-@@ -59,7 +27,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "http://www.sentex.net/~mwandel/jhead/";
-+    homepage = "https://www.sentex.net/~mwandel/jhead/";
-     description = "Exif Jpeg header manipulation tool";
-     license = licenses.publicDomain;
-     maintainers = with maintainers; [ rycee ];
+The output limit of Hydra has been increased a while ago. This now allows building GHC with profiling enable everywhere. Since there has been a genuine demand for this with the increasing popularity of aarch64-{darwin,linux} as an architecture to actually work on, it seems prudent to take advantage of this. Otherwise users wishing to profile their programs are forced to recompile GHC.
+
+Additionally, we can simplify bootstrapping a bit, since we no longer need to special case aarch platforms—this change is not as essential as the other one and I'm happy to discuss it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239548
+base-commit: 3fc46c59386793545cb721709036babee889e307
