@@ -1,242 +1,150 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] nixos-render-docs: add footnote support
-Date: Sat, 24 Jun 2023 20:36:01 +0000
-Message-ID: <239636.patch.538b3d1b3c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] doc: build placeholder epub in its own derivation
+Date: Sat, 24 Jun 2023 20:36:02 +0000
+Message-ID: <239636.patch.a5414c29a06b@nixpkgs.nixlore.dev>
 In-Reply-To: <239636@nixpkgs.nixlore.dev>
 References: <239636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/538b3d1b3c12cc07f00dcec374b16a469b3679ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/a5414c29a06be9e00d1318cdeb609a42586a976a
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is only used in the stdenv chapter, but footnotes could be useful
-in other places as well. since markdown-it has a plugin to parse
-footnote syntax we may as well just support them even if they're rare.
+mostly to clean up the main manual build makefile and derivation a bit.
+not technically necessary, but will make life easier later.
 ---
- .../src/nixos_render_docs/html.py             | 29 ++++++++++++
- .../src/nixos_render_docs/manual.py           |  4 ++
- .../src/nixos_render_docs/md.py               | 47 +++++++++++++++++++
- .../nixos-render-docs/src/tests/test_html.py  | 27 +++++++++++
- .../src/tests/test_plugins.py                 | 25 ++++++++++
- 5 files changed, 132 insertions(+)
+ doc/Makefile    | 15 +----------
+ doc/default.nix | 70 ++++++++++++++++++++++++++++++-------------------
+ 2 files changed, 44 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-index 2c8113339b7b..ffe64cde4d34 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-@@ -298,6 +298,35 @@ class HTMLRenderer(Renderer):
-         return f'<td align="{cast(str, token.attrs.get("style", "left")).removeprefix("text-align:")}">'
-     def td_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-         return "</td>"
-+    def footnote_ref(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        href = self._xref_targets[token.meta['target']].href()
-+        id = escape(cast(str, token.attrs["id"]), True)
-+        return (
-+            f'<a href="{href}" class="footnote" id="{id}">'
-+            f'<sup class="footnote">[{token.meta["id"] + 1}]</sup>'
-+            '</a>'
-+        )
-+    def footnote_block_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        return (
-+            '<div class="footnotes">'
-+            '<br />'
-+            '<hr style="width:100; text-align:left;margin-left: 0" />'
-+        )
-+    def footnote_block_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        return "</div>"
-+    def footnote_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        # meta id,label
-+        id = escape(self._xref_targets[token.meta["label"]].id, True)
-+        return f'<div id="{id}" class="footnote">'
-+    def footnote_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        return "</div>"
-+    def footnote_anchor(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        href = self._xref_targets[token.meta['target']].href()
-+        return (
-+            f'<a href="{href}" class="para">'
-+            f'<sup class="para">[{token.meta["id"] + 1}]</sup>'
-+            '</a>'
-+        )
+diff --git a/doc/Makefile b/doc/Makefile
+index d5c0eeef69e2..23b27ba15f93 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -17,7 +17,7 @@ pandoc_flags = --extract-media=$(pandoc_media_dir) \
+ 	-f commonmark$(pandoc_commonmark_enabled_extensions)+smart
  
-     def _make_hN(self, level: int) -> tuple[str, str]:
-         return f"h{min(6, max(1, level + self._hlevel_offset))}", ""
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-index a0ba3116fe31..03c5a5dd3960 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -618,6 +618,10 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
-                 result.append((id, 'example', tokens[i + 2], target_file, False))
-             elif bt.type == 'figure_open' and (id := cast(str, bt.attrs.get('id', ''))):
-                 result.append((id, 'figure', tokens[i + 2], target_file, False))
-+            elif bt.type == 'footnote_open' and (id := cast(str, bt.attrs.get('id', ''))):
-+                result.append(XrefTarget(id, "???", None, None, target_file))
-+            elif bt.type == 'footnote_ref' and (id := cast(str, bt.attrs.get('id', ''))):
-+                result.append(XrefTarget(id, "???", None, None, target_file))
-             elif bt.type == 'inline':
-                 assert bt.children
-                 result += self._collect_ids(bt.children, target_file, typ, False)
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-index c5efe2021a25..f754b61b4439 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-@@ -12,6 +12,7 @@ from markdown_it.token import Token
- from markdown_it.utils import OptionsDict
- from mdit_py_plugins.container import container_plugin # type: ignore[attr-defined]
- from mdit_py_plugins.deflist import deflist_plugin # type: ignore[attr-defined]
-+from mdit_py_plugins.footnote import footnote_plugin # type: ignore[attr-defined]
- from mdit_py_plugins.myst_role import myst_role_plugin # type: ignore[attr-defined]
+ .PHONY: all
+-all: validate format out/html/index.html out/epub/manual.epub
++all: validate format out/html/index.html
  
- _md_escape_table = {
-@@ -107,6 +108,12 @@ class Renderer:
-             "tbody_close": self.tbody_close,
-             "td_open": self.td_open,
-             "td_close": self.td_close,
-+            "footnote_ref": self.footnote_ref,
-+            "footnote_block_open": self.footnote_block_open,
-+            "footnote_block_close": self.footnote_block_close,
-+            "footnote_open": self.footnote_open,
-+            "footnote_close": self.footnote_close,
-+            "footnote_anchor": self.footnote_anchor,
-         }
+ .PHONY: render-md
+ render-md: ${MD_TARGETS}
+@@ -66,19 +66,6 @@ out/html/index.html: doc-support/result manual-full.xml style.css highlightjs
+ 	cp doc-support/result/xsl/docbook/images/callouts/*.svg out/html/images/callouts/
+ 	chmod u+w -R out/html/
  
-         self._admonitions = {
-@@ -276,6 +283,18 @@ class Renderer:
-         raise RuntimeError("md token not supported", token)
-     def td_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-         raise RuntimeError("md token not supported", token)
-+    def footnote_ref(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
-+    def footnote_block_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
-+    def footnote_block_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
-+    def footnote_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
-+    def footnote_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
-+    def footnote_anchor(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-+        raise RuntimeError("md token not supported", token)
- 
- def _is_escaped(src: str, pos: int) -> bool:
-     found = 0
-@@ -421,6 +440,32 @@ def _heading_ids(md: markdown_it.MarkdownIt) -> None:
- 
-     md.core.ruler.before("replacements", "heading_ids", heading_ids)
- 
-+def _footnote_ids(md: markdown_it.MarkdownIt) -> None:
-+    """generate ids for footnotes, their refs, and their backlinks. the ids we
-+       generate here are derived from the footnote label, making numeric footnote
-+       labels invalid.
-+    """
-+    def generate_ids(tokens: Sequence[Token]) -> None:
-+        for token in tokens:
-+            if token.type == 'footnote_open':
-+                if token.meta["label"][:1].isdigit():
-+                    assert token.map
-+                    raise RuntimeError(f"invalid footnote label in line {token.map[0] + 1}")
-+                token.attrs['id'] = token.meta["label"]
-+            elif token.type == 'footnote_anchor':
-+                token.meta['target'] = f'{token.meta["label"]}.__back.{token.meta["subId"]}'
-+            elif token.type == 'footnote_ref':
-+                token.attrs['id'] = f'{token.meta["label"]}.__back.{token.meta["subId"]}'
-+                token.meta['target'] = token.meta["label"]
-+            elif token.type == 'inline':
-+                assert token.children
-+                generate_ids(token.children)
+-out/epub/manual.epub: epub.xml
+-	mkdir -p out/epub/scratch
+-	xsltproc --nonet \
+-		--output out/epub/scratch/ \
+-		doc-support/result/epub.xsl \
+-		./epub.xml
+-
+-	echo "application/epub+zip" > mimetype
+-	zip -0Xq "out/epub/manual.epub" mimetype
+-	rm mimetype
+-	cd "out/epub/scratch/" && zip -Xr9D "../manual.epub" *
+-	rm -rf "out/epub/scratch/"
+-
+ highlightjs: doc-support/result
+ 	mkdir -p highlightjs
+ 	cp -r doc-support/result/highlightjs/highlight.pack.js highlightjs/
+diff --git a/doc/default.nix b/doc/default.nix
+index 86b4a8d97814..485af9bd0af9 100644
+--- a/doc/default.nix
++++ b/doc/default.nix
+@@ -1,6 +1,48 @@
+ { pkgs ? (import ./.. { }), nixpkgs ? { }}:
+ let
+   doc-support = import ./doc-support { inherit pkgs nixpkgs; };
 +
-+    def footnote_ids(state: markdown_it.rules_core.StateCore) -> None:
-+        generate_ids(state.tokens)
++  epub = pkgs.runCommand "manual.epub" {
++    nativeBuildInputs = with pkgs; [ libxslt zip ];
 +
-+    md.core.ruler.after("footnote_tail", "footnote_ids", footnote_ids)
++    epub = ''
++      <book xmlns="http://docbook.org/ns/docbook"
++            xmlns:xlink="http://www.w3.org/1999/xlink"
++            version="5.0"
++            xml:id="nixpkgs-manual">
++        <info>
++          <title>Nixpkgs Manual</title>
++          <subtitle>Version ${pkgs.lib.version}</subtitle>
++        </info>
++        <chapter>
++          <title>Temporarily unavailable</title>
++          <para>
++            The Nixpkgs manual is currently not available in EPUB format,
++            please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
++            instead.
++          </para>
++          <para>
++            If you've used the EPUB manual in the past and it has been useful to you, please
++            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
++          </para>
++        </chapter>
++      </book>
++    '';
 +
- def _compact_list_attr(md: markdown_it.MarkdownIt) -> None:
-     @dataclasses.dataclass
-     class Entry:
-@@ -549,11 +594,13 @@ class Converter(ABC, Generic[TR]):
-             validate=lambda name, *args: _parse_blockattrs(name),
-         )
-         self._md.use(deflist_plugin)
-+        self._md.use(footnote_plugin)
-         self._md.use(myst_role_plugin)
-         self._md.use(_attr_span_plugin)
-         self._md.use(_inline_comment_plugin)
-         self._md.use(_block_comment_plugin)
-         self._md.use(_heading_ids)
-+        self._md.use(_footnote_ids)
-         self._md.use(_compact_list_attr)
-         self._md.use(_block_attr)
-         self._md.use(_block_titles("example"))
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
-index ad1f7189be2c..96cf8d0b7dff 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
-@@ -119,6 +119,33 @@ def test_tables() -> None:
-       </div>
-     """)
++    passAsFile = [ "epub" ];
++  } ''
++    mkdir scratch
++    xsltproc \
++      --param chapter.autolabel 0 \
++      --nonet \
++      --output scratch/ \
++      ${pkgs.docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
++      $epubPath
++
++    echo "application/epub+zip" > mimetype
++    zip -0Xq "$out" mimetype
++    cd scratch && zip -Xr9D "$out" *
++  '';
+ in pkgs.stdenv.mkDerivation {
+   name = "nixpkgs-manual";
  
-+def test_footnotes() -> None:
-+    c = Converter({}, {
-+        "bar": nrd.manual_structure.XrefTarget("bar", "", None, None, ""),
-+        "bar.__back.0": nrd.manual_structure.XrefTarget("bar.__back.0", "", None, None, ""),
-+        "bar.__back.1": nrd.manual_structure.XrefTarget("bar.__back.1", "", None, None, ""),
-+    })
-+    assert c._render(textwrap.dedent("""
-+      foo [^bar] baz [^bar]
-+
-+      [^bar]: note
-+    """)) == unpretty("""
-+      <p>
-+       foo <a href="#bar" class="footnote" id="bar.__back.0"><sup class="footnote">[1]</sup></a>␣
-+       baz <a href="#bar" class="footnote" id="bar.__back.1"><sup class="footnote">[1]</sup></a>
-+      </p>
-+      <div class="footnotes">
-+       <br />
-+       <hr style="width:100; text-align:left;margin-left: 0" />
-+       <div id="bar" class="footnote">
-+         <p>
-+          note<a href="#bar.__back.0" class="para"><sup class="para">[1]</sup></a>
-+          <a href="#bar.__back.1" class="para"><sup class="para">[1]</sup></a>
-+         </p>
-+        </div>
-+       </div>
-+    """)
-+
- def test_full() -> None:
-     c = Converter({ 'man(1)': 'http://example.org' }, {})
-     assert c._render(sample1) == unpretty("""
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
-index fb7a4ab0117f..8564297efdd3 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
-@@ -501,3 +501,28 @@ def test_example() -> None:
-     with pytest.raises(RuntimeError) as exc:
-         c._parse("::: {.example}\n### foo\n### bar\n:::")
-     assert exc.value.args[0] == 'unexpected non-title heading in example in line 3'
-+
-+def test_footnotes() -> None:
-+    c = Converter({})
-+    assert c._parse("text [^foo]\n\n[^foo]: bar") == [
-+        Token(type='paragraph_open', tag='p', nesting=1, map=[0, 1], block=True),
-+        Token(type='inline', tag='', nesting=0, map=[0, 1], level=1, content='text [^foo]', block=True,
-+              children=[
-+                  Token(type='text', tag='', nesting=0, content='text '),
-+                  Token(type='footnote_ref', tag='', nesting=0, attrs={'id': 'foo.__back.0'},
-+                        meta={'id': 0, 'subId': 0, 'label': 'foo', 'target': 'foo'})
-+              ]),
-+        Token(type='paragraph_close', tag='p', nesting=-1, block=True),
-+        Token(type='footnote_block_open', tag='', nesting=1),
-+        Token(type='footnote_open', tag='', nesting=1, attrs={'id': 'foo'}, meta={'id': 0, 'label': 'foo'}),
-+        Token(type='paragraph_open', tag='p', nesting=1, map=[2, 3], level=1, block=True, hidden=False),
-+        Token(type='inline', tag='', nesting=0, map=[2, 3], level=2, content='bar', block=True,
-+              children=[
-+                  Token(type='text', tag='', nesting=0, content='bar')
-+              ]),
-+        Token(type='footnote_anchor', tag='', nesting=0,
-+              meta={'id': 0, 'label': 'foo', 'subId': 0, 'target': 'foo.__back.0'}),
-+        Token(type='paragraph_close', tag='p', nesting=-1, level=1, block=True),
-+        Token(type='footnote_close', tag='', nesting=-1),
-+        Token(type='footnote_block_close', tag='', nesting=-1),
-+    ]
+@@ -20,33 +62,7 @@ in pkgs.stdenv.mkDerivation {
+     ln -s ${doc-support} ./doc-support/result
+   '';
+ 
+-  epub = ''
+-    <book xmlns="http://docbook.org/ns/docbook"
+-          xmlns:xlink="http://www.w3.org/1999/xlink"
+-          version="5.0"
+-          xml:id="nixpkgs-manual">
+-      <info>
+-        <title>Nixpkgs Manual</title>
+-        <subtitle>Version ${pkgs.lib.version}</subtitle>
+-      </info>
+-      <chapter>
+-        <title>Temporarily unavailable</title>
+-        <para>
+-          The Nixpkgs manual is currently not available in EPUB format,
+-          please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
+-          instead.
+-        </para>
+-        <para>
+-          If you've used the EPUB manual in the past and it has been useful to you, please
+-          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
+-        </para>
+-      </chapter>
+-    </book>
+-  '';
+-  passAsFile = [ "epub" ];
+-
+   preBuild = ''
+-    cp $epubPath epub.xml
+     make -j$NIX_BUILD_CORES render-md
+   '';
+ 
+@@ -56,7 +72,7 @@ in pkgs.stdenv.mkDerivation {
+     mv out/html "$dest"
+     mv "$dest/index.html" "$dest/manual.html"
+ 
+-    mv out/epub/manual.epub "$dest/nixpkgs-manual.epub"
++    cp ${epub} "$dest/nixpkgs-manual.epub"
+ 
+     mkdir -p $out/nix-support/
+     echo "doc manual $dest manual.html" >> $out/nix-support/hydra-build-products
