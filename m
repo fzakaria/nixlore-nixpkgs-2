@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.6.7 -> 0.6.9
-Date: Sat, 24 Jun 2023 00:46:05 +0000
-Message-ID: <239470.merged.1687567565@nixpkgs.nixlore.dev>
-In-Reply-To: <239470@nixpkgs.nixlore.dev>
-References: <239470@nixpkgs.nixlore.dev>
+Subject: Package request: SamRewritten
+Date: Sat, 24 Jun 2023 00:46:23 +0000
+Message-ID: <239494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239470
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239494
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0af7d71618818f9a6f2b9578495b2cc0285b845.
+ **Steam Achievement Manager For Linux. Rewritten in C++.**
+
+**Metadata**
+
+* homepage URL: https://github.com/PaulCombal/SamRewritten
+* source URL: https://github.com/PaulCombal/SamRewritten
+* license: gpl3
+* platforms: linux
+
+the appimage in their release does not work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239494
