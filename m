@@ -1,17 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 2023.5.0 -> 2023.5.1
-Date: Sat, 24 Jun 2023 15:30:00 +0000
-Message-ID: <239091.r1496703784@nixpkgs.nixlore.dev>
-In-Reply-To: <239091@nixpkgs.nixlore.dev>
-References: <239091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: init at 2.3.21
+Date: Sat, 24 Jun 2023 15:30:22 +0000
+Message-ID: <239499.rc1240853958@nixpkgs.nixlore.dev>
+In-Reply-To: <239499.rc1240621857@nixpkgs.nixlore.dev>
+References: <239499@nixpkgs.nixlore.dev> <239499.rc1240621857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239091#pullrequestreview-1496703784
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239499#discussion_r1240853958
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  makeFlags = ["-C" "src"];
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out"
+> +    cp -R bin "$out/bin"
+> +    cp -R libexec "$out/libexec"
+> +    cp -R plugins "$out/plugins"
+> +  '';
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Done, thanks!
