@@ -1,46 +1,32 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] buildDotnetModule: fix indentation
-Date: Sat, 24 Jun 2023 18:00:35 +0000
-Message-ID: <239622.patch.bca3a9edfc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nuget-to-nix: set nullglob
+Date: Sat, 24 Jun 2023 18:00:36 +0000
+Message-ID: <239622.patch.f2027f496049@nixpkgs.nixlore.dev>
 In-Reply-To: <239622@nixpkgs.nixlore.dev>
 References: <239622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622/commits/bca3a9edfc51b1e29673e98151df1b6a94dc44dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622/commits/f2027f4960497d771df5ea1641f237a62fa36465
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This stops nuget-to-nix from failing when there are no packages in the
+output.
 ---
- .../hooks/dotnet-install-hook.sh                 | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-index 8035b42d0860..3f2a89c41404 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-@@ -40,15 +40,15 @@ dotnetInstallHook() {
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+index ce2a7070ea31..86bc4482088b 100755
+--- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
++++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+@@ -1,6 +1,7 @@
+ #!@runtimeShell@
  
-     dotnetPack() {
-         local -r project="${1-}"
--         env dotnet pack ${project-} \
--             -p:ContinuousIntegrationBuild=true \
--             -p:Deterministic=true \
--             --output "$out/share" \
--             --configuration "@buildType@" \
--             --no-build \
-+        env dotnet pack ${project-} \
-+            -p:ContinuousIntegrationBuild=true \
-+            -p:Deterministic=true \
-+            --output "$out/share" \
-+            --configuration "@buildType@" \
-+            --no-build \
-             --runtime "@runtimeId@" \
--             ${dotnetPackFlags[@]}  \
--             ${dotnetFlags[@]}
-+            ${dotnetPackFlags[@]}  \
-+            ${dotnetFlags[@]}
-     }
+ set -euo pipefail
++shopt -s nullglob
  
-     if (( "${#projectFile[@]}" == 0 )); then
+ export PATH="@binPath@"
+ # used for glob ordering of package names
