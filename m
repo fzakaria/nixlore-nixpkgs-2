@@ -1,136 +1,103 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] doc: pull option docs out of doc-support
-Date: Sat, 24 Jun 2023 20:36:06 +0000
-Message-ID: <239636.patch.70cbd8c6c073@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] doc: inline doc-support to main drv
+Date: Sat, 24 Jun 2023 20:36:07 +0000
+Message-ID: <239636.patch.fc1b58b593bf@nixpkgs.nixlore.dev>
 In-Reply-To: <239636@nixpkgs.nixlore.dev>
 References: <239636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/70cbd8c6c07378c7bf8b6d224d904c33a430914f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636/commits/fc1b58b593bf8257a7757e69b9a70c2ca3337e20
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this leaves doc-support as a simple wrapper around function docs. this
-wrapper will go away very soon as well.
+separating function docs out like this makes it less clear how library
+documentation is generated and integrated into the build. if in the
+future more parts of nixpkgs use nixdoc it will make sense to have all
+information about library doc generation in the same place.
 ---
- doc/default.nix                    | 26 ++++++++++++++++++++++++++
- doc/doc-support/default.nix        | 27 ---------------------------
- doc/using/configuration.chapter.md |  2 +-
- 3 files changed, 27 insertions(+), 28 deletions(-)
+ doc/default.nix             | 21 ++++++++++++++++++---
+ doc/doc-support/default.nix | 28 ----------------------------
+ 2 files changed, 18 insertions(+), 31 deletions(-)
+ delete mode 100644 doc/doc-support/default.nix
 
 diff --git a/doc/default.nix b/doc/default.nix
-index b8b25c3b4e07..2133a06e0f46 100644
+index 2133a06e0f46..5954e4495adb 100644
 --- a/doc/default.nix
 +++ b/doc/default.nix
-@@ -1,5 +1,8 @@
- { pkgs ? (import ./.. { }), nixpkgs ? { }}:
- let
-+  inherit (pkgs) lib;
-+  inherit (lib) hasPrefix removePrefix;
-+
-   doc-support = import ./doc-support { inherit pkgs nixpkgs; };
+@@ -3,7 +3,23 @@ let
+   inherit (pkgs) lib;
+   inherit (lib) hasPrefix removePrefix;
+ 
+-  doc-support = import ./doc-support { inherit pkgs nixpkgs; };
++  lib-docs = import ./doc-support/lib-function-docs.nix {
++    inherit pkgs nixpkgs;
++    libsets = [
++      { name = "asserts"; description = "assertion functions"; }
++      { name = "attrsets"; description = "attribute set functions"; }
++      { name = "strings"; description = "string manipulation functions"; }
++      { name = "versions"; description = "version string functions"; }
++      { name = "trivial"; description = "miscellaneous functions"; }
++      { name = "lists"; description = "list manipulation functions"; }
++      { name = "debug"; description = "debugging functions"; }
++      { name = "options"; description = "NixOS / nixpkgs option handling"; }
++      { name = "path"; description = "path functions"; }
++      { name = "filesystem"; description = "filesystem functions"; }
++      { name = "sources"; description = "source filtering functions"; }
++      { name = "cli"; description = "command-line serialization functions"; }
++    ];
++  };
  
    epub = pkgs.runCommand "manual.epub" {
-@@ -43,6 +46,28 @@ let
-     zip -0Xq "$out" mimetype
-     cd scratch && zip -Xr9D "$out" *
-   '';
-+
-+  # NB: This file describes the Nixpkgs manual, which happens to use module
-+  #     docs infra originally developed for NixOS.
-+  optionsDoc = pkgs.nixosOptionsDoc {
-+    inherit (pkgs.lib.evalModules {
-+      modules = [ ../pkgs/top-level/config.nix ];
-+      class = "nixpkgsConfig";
-+    }) options;
-+    documentType = "none";
-+    transformOptions = opt:
-+      opt // {
-+        declarations =
-+          map
-+            (decl:
-+              if hasPrefix (toString ../..) (toString decl)
-+              then
-+                let subpath = removePrefix "/" (removePrefix (toString ../.) (toString decl));
-+                in { url = "https://github.com/NixOS/nixpkgs/blob/master/${subpath}"; name = subpath; }
-+              else decl)
-+            opt.declarations;
-+        };
-+  };
- in pkgs.stdenv.mkDerivation {
-   name = "nixpkgs-manual";
- 
-@@ -54,6 +79,7 @@ in pkgs.stdenv.mkDerivation {
+     nativeBuildInputs = with pkgs; [ libxslt zip ];
+@@ -78,14 +94,13 @@ in pkgs.stdenv.mkDerivation {
+   src = ./.;
  
    postPatch = ''
-     ln -s ${doc-support} ./doc-support/result
-+    ln -s ${optionsDoc.optionsJSON}/share/doc/nixos/options.json ./config-options.json
+-    ln -s ${doc-support} ./doc-support/result
+     ln -s ${optionsDoc.optionsJSON}/share/doc/nixos/options.json ./config-options.json
    '';
  
    buildPhase = ''
+     cat \
+       ./functions/library.md.in \
+-      ./doc-support/result/function-docs/index.md \
++      ${lib-docs}/index.md \
+       > ./functions/library.md
+     substitute ./manual.md.in ./manual.md \
+       --replace '@MANUAL_VERSION@' '${pkgs.lib.version}'
 diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
-index 4f013c8edf9d..082b585fc937 100644
+deleted file mode 100644
+index 082b585fc937..000000000000
 --- a/doc/doc-support/default.nix
-+++ b/doc/doc-support/default.nix
-@@ -1,8 +1,5 @@
- { pkgs ? (import ../.. {}), nixpkgs ? { }}:
- let
--  inherit (pkgs) lib;
--  inherit (lib) hasPrefix removePrefix;
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ pkgs ? (import ../.. {}), nixpkgs ? { }}:
+-let
+-  libsets = [
+-    { name = "asserts"; description = "assertion functions"; }
+-    { name = "attrsets"; description = "attribute set functions"; }
+-    { name = "strings"; description = "string manipulation functions"; }
+-    { name = "versions"; description = "version string functions"; }
+-    { name = "trivial"; description = "miscellaneous functions"; }
+-    { name = "lists"; description = "list manipulation functions"; }
+-    { name = "debug"; description = "debugging functions"; }
+-    { name = "options"; description = "NixOS / nixpkgs option handling"; }
+-    { name = "path"; description = "path functions"; }
+-    { name = "filesystem"; description = "filesystem functions"; }
+-    { name = "sources"; description = "source filtering functions"; }
+-    { name = "cli"; description = "command-line serialization functions"; }
+-  ];
 -
-   libsets = [
-     { name = "asserts"; description = "assertion functions"; }
-     { name = "attrsets"; description = "attribute set functions"; }
-@@ -19,29 +16,6 @@ let
-   ];
- 
-   functionDocs = import ./lib-function-docs.nix { inherit pkgs nixpkgs libsets; };
--  version = pkgs.lib.version;
+-  functionDocs = import ./lib-function-docs.nix { inherit pkgs nixpkgs libsets; };
 -
--  # NB: This file describes the Nixpkgs manual, which happens to use module
--  #     docs infra originally developed for NixOS.
--  optionsDoc = pkgs.nixosOptionsDoc {
--    inherit (pkgs.lib.evalModules {
--      modules = [ ../../pkgs/top-level/config.nix ];
--      class = "nixpkgsConfig";
--    }) options;
--    documentType = "none";
--    transformOptions = opt:
--      opt // {
--        declarations =
--          map
--            (decl:
--              if hasPrefix (toString ../..) (toString decl)
--              then
--                let subpath = removePrefix "/" (removePrefix (toString ../..) (toString decl));
--                in { url = "https://github.com/NixOS/nixpkgs/blob/master/${subpath}"; name = subpath; }
--              else decl)
--            opt.declarations;
--        };
--  };
- 
- in pkgs.runCommand "doc-support" {}
- ''
-@@ -49,7 +23,6 @@ in pkgs.runCommand "doc-support" {}
-   (
-     cd result
-     ln -s ${functionDocs} ./function-docs
--    ln -s ${optionsDoc.optionsJSON} ./config-options.json
-   )
-   mv result $out
- ''
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index 94678887a56a..8d246b117b05 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -188,7 +188,7 @@ The following attributes can be passed in [`config`](#chap-packageconfig).
- ```{=include=} options
- id-prefix: opt-
- list-id: configuration-variable-list
--source: ../doc-support/result/config-options.json/share/doc/nixos/options.json
-+source: ../config-options.json
- ```
- 
- 
+-in pkgs.runCommand "doc-support" {}
+-''
+-  mkdir result
+-  (
+-    cd result
+-    ln -s ${functionDocs} ./function-docs
+-  )
+-  mv result $out
+-''
