@@ -1,19 +1,39 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: 5.11.0 -> 5.11.1
-Date: Sat, 24 Jun 2023 08:14:51 +0000
-Message-ID: <239529.c1605306793@nixpkgs.nixlore.dev>
-In-Reply-To: <239529@nixpkgs.nixlore.dev>
-References: <239529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.18.1 -> 2.19.0
+Date: Sat, 24 Jun 2023 08:14:55 +0000
+Message-ID: <239480.c1605306813@nixpkgs.nixlore.dev>
+In-Reply-To: <239480@nixpkgs.nixlore.dev>
+References: <239480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239529#issuecomment-1605306793
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239480#issuecomment-1605306813
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 239480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  21 packages built:
 
-- paraview
+- apptainer
+- apptainer-overriden-nixos
+- apx
+- charliecloud
+- docker (docker_20_10)
+- docker-client
+- docker-client.man
+- docker-compose
+- docker-gc
+- docker.man (docker_20_10.man)
+- fn-cli
+- nvidia-docker
+- pipework
+- python310Packages.jupyter-repo2docker
+- python310Packages.jupyter-repo2docker.dist
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
