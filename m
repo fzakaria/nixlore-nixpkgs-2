@@ -1,24 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
-Date: Sat, 24 Jun 2023 10:36:00 +0000
-Message-ID: <239389.rc1240697682@nixpkgs.nixlore.dev>
-In-Reply-To: <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
-References: <239389@nixpkgs.nixlore.dev> <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: 4.5.0 -> 4.5.1
+Date: Sat, 24 Jun 2023 10:37:43 +0000
+Message-ID: <239544.c1605377871@nixpkgs.nixlore.dev>
+In-Reply-To: <239544@nixpkgs.nixlore.dev>
+References: <239544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#discussion_r1240697682
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239544#issuecomment-1605377871
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-> @@ -69,6 +69,13 @@ let
->        Session = autoLoginSessionName;
->        Relogin = cfg.autoLogin.relogin;
->      };
-> +  } // lib.optionalAttrs cfg.enableKwinWayland {
-> +    General = {
-> +      GreeterEnvironment = "QT_PLUGIN_PATH=${pkgs.plasma5Packages.layer-shell-qt}/${pkgs.plasma5Packages.qtbase.qtPluginPrefix},QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
+> > This issue affects libtiff versions 4.x.
+> 
+> So 22.11 will need some patches backported.
 
-`QT_PLUGIN_PATH` here is not applied somehow. Don't know why.
+I took a quick look, the patches for CVE-2023-25434 (https://gitlab.com/libtiff/libtiff/-/commit/69818e2f2d246e6631ac2a2da692c3706b849c38) and CVE-2023-26965 (https://gitlab.com/libtiff/libtiff/-/commit/ec8ef90c1f573c9eb1f17d6a056aa0015f184acf) do not apply cleanly on top of the 4.4.0 used in 22.11 :/
