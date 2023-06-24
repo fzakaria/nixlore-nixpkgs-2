@@ -1,42 +1,48 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nc4nix: apply patch to fix invalid lock entries, update nextcloud packages
-Date: Sat, 24 Jun 2023 09:35:14 +0000
-Message-ID: <239542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nc4nix: apply patch to fix invalid lock entries
+Date: Sat, 24 Jun 2023 09:35:15 +0000
+Message-ID: <239542.patch.3be6cea88aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <239542@nixpkgs.nixlore.dev>
+References: <239542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239542/commits/3be6cea88aa34cabbcb2a742dda13731ac296efa
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Closes #239011
-
-See also https://github.com/helsinki-systems/nc4nix/pull/7 for more context.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239542
-base-commit: 7c70396c1de0d0e588ff226b795d54459b135227
+ pkgs/development/tools/nc4nix/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/nc4nix/default.nix b/pkgs/development/tools/nc4nix/default.nix
+index c8bddd684925..acfac70d4bc4 100644
+--- a/pkgs/development/tools/nc4nix/default.nix
++++ b/pkgs/development/tools/nc4nix/default.nix
+@@ -6,7 +6,7 @@
+ , fetchpatch
+ }:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "nc4nix";
+   version = "unstable-2023-06-06";
+ 
+@@ -25,6 +25,15 @@ buildGoModule rec {
+       sha256 = "sha256-0JxyhSQLtlgLtsMv82wMjQHGdmOoQ2dcPPNAw2cFByE=";
+       name = "switch_hash_calculation_method.patch";
+     })
++
++    # Fix invalid entries (pre-releases of apps are not to be taken into account,
++    # but if only pre-releases are compatible with a given Nextcloud version,
++    # invalid entries are generated)
++    (fetchpatch {
++      url = "https://github.com/helsinki-systems/nc4nix/commit/c48131b5ca382585fd3294d51d59acc1e92fadb1.patch";
++      sha256 = "sha256-/zc3Smjd6CksC5wUvoB6uAyTzPcIgqimb+zASIuTft0=";
++      excludes = [ "25.json" "26.json" "27.json" ];
++    })
+   ];
+ 
+   vendorSha256 = "sha256-uhINWxFny/OY7M2vV3ehFzP90J6Z8cn5IZHWOuEg91M=";
