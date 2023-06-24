@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Andrei Hava" <andrei.hava@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] cloudflare-warp: 2023.3.398 -> 2023.3.470
-Date: Sat, 24 Jun 2023 20:40:50 +0000
-Message-ID: <239637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add devpikachu
+Date: Sat, 24 Jun 2023 20:40:51 +0000
+Message-ID: <239637.patch.7deb6489e981@nixpkgs.nixlore.dev>
+In-Reply-To: <239637@nixpkgs.nixlore.dev>
+References: <239637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239637/commits/7deb6489e98160f73e630c7ee2d3378d4ea06c5c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #238421.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239637
-base-commit: 4f138cd546fd0a32c4c0b576de10b34f120b48ce
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index abe76b03720f..0dd36f76c687 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3883,6 +3883,13 @@
+     githubId = 17111639;
+     name = "Devin Singh";
+   };
++  devpikachu = {
++    email = "andrei.hava@proton.me";
++    matrix = "@andrei:matrix.detpikachu.dev";
++    github = "devpikachu";
++    githubId = 30475873;
++    name = "Andrei Hava";
++  };
+   devusb = {
+     email = "mhelton@devusb.us";
+     github = "devusb";
