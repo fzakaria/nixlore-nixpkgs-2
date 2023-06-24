@@ -1,43 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python310Packages.python-matter-server: 3.4.2 -> 3.5.2
-Date: Sat, 24 Jun 2023 20:24:45 +0000
-Message-ID: <239634.patch.6d12f3c8b73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python310Packages.ical: 4.5.3 -> 4.5.4
+Date: Sat, 24 Jun 2023 20:24:46 +0000
+Message-ID: <239634.patch.703c61886ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <239634@nixpkgs.nixlore.dev>
 References: <239634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634/commits/6d12f3c8b73a5275b66e68805a3e547c7e9a7c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239634/commits/703c61886ac887826e20248330fb281a068d91c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.0
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.1
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/3.5.2
+https://github.com/allenporter/ical/releases/tag/4.5.4
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ical/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 1f7722ec4207..422c38aa517e 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index b2d5cc0bd86c..74f444485872 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -13,12 +13,13 @@
+ , pytest-golden
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , pyyaml
+ }:
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "3.4.2";
-+  version = "3.5.2";
-   format = "pyproject";
+   pname = "ical";
+-  version = "4.5.3";
++  version = "4.5.4";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.10";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
+   disabled = pythonOlder "3.9";
+@@ -27,9 +28,17 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-C46GrCoilOYVZvuvYIOwyJM16tpJtm8cknqdAzhew7I=";
-+    hash = "sha256-sLVKhQIqJanvupfkJSLObHTiyGE+PP8UdQR2my1azUA=";
+-    hash = "sha256-CHo6khJ8Bqej/OdQBtcfa/luO1Gj8cu7h//MwPhWrMU=";
++    hash = "sha256-UcuJ23yzpRHDUFlwov692UyLXP/9Qb4F+IJIszo12/M=";
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "tzdata"
++  ];
++
+   propagatedBuildInputs = [
+     emoji
+     python-dateutil
