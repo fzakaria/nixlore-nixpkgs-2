@@ -1,21 +1,17 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "cyrinux" <cyrinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gajim 1.8
-Date: Fri, 23 Jun 2023 18:31:20 +0000
-Message-ID: <236505.c1604686393@nixpkgs.nixlore.dev>
-In-Reply-To: <236505@nixpkgs.nixlore.dev>
-References: <236505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-autoname-workspaces: init at 1.1.7
+Date: Sat, 24 Jun 2023 15:02:09 +0000
+Message-ID: <236515.r1496686450@nixpkgs.nixlore.dev>
+In-Reply-To: <236515@nixpkgs.nixlore.dev>
+References: <236515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236505#issuecomment-1604686393
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236515#pullrequestreview-1496686450
+X-GitHub-Login: cyrinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ooops sorry too used to OfBorg review-requesting correctly usually…
+Approved.
 
-No problem!
-
-> The conflict is the maintainer record, right?
-
-Yes.
+Reviewed-by: cyrinux <cyrinux@users.noreply.github.com>
