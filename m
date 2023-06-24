@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: skip OOM test
-Date: Sat, 24 Jun 2023 10:12:07 +0000
-Message-ID: <239398.merged.1687601527@nixpkgs.nixlore.dev>
-In-Reply-To: <239398@nixpkgs.nixlore.dev>
-References: <239398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] github-runner: skip OOM test
+Date: Sat, 24 Jun 2023 10:12:46 +0000
+Message-ID: <239551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239398
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6f60fd9e737dbc9d2845cd555c17df152a65bdc.
+Bot-based backport to `release-23.05`, triggered by a label in #239398.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239551
+base-commit: 4dbaf3db32b298684cc5a82f2c49a8a8436016fa
