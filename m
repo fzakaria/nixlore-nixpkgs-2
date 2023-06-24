@@ -1,15 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qalculate-qt pulls in a lot of run-time dependencies
-Date: Sat, 24 Jun 2023 00:30:31 +0000
-Message-ID: <239487.c1605186267@nixpkgs.nixlore.dev>
-In-Reply-To: <239487@nixpkgs.nixlore.dev>
-References: <239487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
+Date: Sat, 24 Jun 2023 00:34:45 +0000
+Message-ID: <239389.rc1240545246@nixpkgs.nixlore.dev>
+In-Reply-To: <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
+References: <239389@nixpkgs.nixlore.dev> <239389.patch.c0132f22e935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239487#issuecomment-1605186267
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#discussion_r1240545246
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not the maintainer for -qt (@4825764518 is), but I took a quick look at it nevertheless and it seems that `qttools` gets added to `QT_PLUGIN_PATH` in the `makeCWrapper` invocation for `$out/bin/qalculate-qt` even if it is moved to `nativeBuildInputs`. Unfortunately I don't know enough about the Qt ecosystem to tell why this is the case.
+> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+> @@ -65,15 +39,18 @@ in mkDerivation {
+> [...]
+>      # remove empty scripts
+>      rm "$out/share/sddm/scripts/Xsetup" "$out/share/sddm/scripts/Xstop"
+> +
+>      for f in $out/share/sddm/themes/**/theme.conf ; do
+> -      substituteInPlace $f \
+> -        --replace 'background=' "background=$(dirname $f)/"
+> +     substituteInPlace $f \
+> +       --replace 'background=' "background=$(dirname $f)/"
+
+This indentation seems incorrect. Accidental change?
