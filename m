@@ -1,43 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-migrate: 4.16.1 -> 4.16.2
-Date: Sat, 24 Jun 2023 08:51:43 +0000
-Message-ID: <239536.patch.367a76ef165b@nixpkgs.nixlore.dev>
-In-Reply-To: <239536@nixpkgs.nixlore.dev>
-References: <239536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Sat, 24 Jun 2023 08:53:33 +0000
+Message-ID: <239426.c1605313430@nixpkgs.nixlore.dev>
+In-Reply-To: <239426@nixpkgs.nixlore.dev>
+References: <239426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239536/commits/367a76ef165b9ea3e0724541349866b25ce3360a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426#issuecomment-1605313430
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-migrate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/go-migrate/default.nix b/pkgs/development/tools/go-migrate/default.nix
-index 45ee3203b03d..3ba928aa41ac 100644
---- a/pkgs/development/tools/go-migrate/default.nix
-+++ b/pkgs/development/tools/go-migrate/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "go-migrate";
--  version = "4.16.1";
-+  version = "4.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "golang-migrate";
-     repo = "migrate";
-     rev = "v${version}";
--    sha256 = "sha256-XpZX8a/ITFyqz5TabzjHgz4iWjP09Q7Fuy5EpYp4sKs=";
-+    sha256 = "sha256-kP9wA8LSkdICy5NfQtzxeGUrqFqf6XpzkfCBaNAP8jE=";
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-I3gOVUhzaV5gbUtrS8SwZBA9xtR/rbLwTp/56Zll3+Q=";
-+  vendorHash = "sha256-wP6nwXbxU2GUNUKv+hQptuS4eHWUyGlg8gkTouSx6Hg=";
- 
-   subPackages = [ "cmd/migrate" ];
- 
+67 packages built:
+ArchiSteamFarm BeatSaberModManager alttpr-opentracker audiobookshelf azure-functions-core-tools boogie btcpayserver btcpayserver-altcoins commitizen commitizen.dist dafny denaro depotdownloader discordchatexporter-cli dotnet-aspnetcore dotnet-aspnetcore_7 dotnet-runtime dotnet-runtime_7 dotnet-sdk dotnet-sdk_7 eventstore fable formula fsautocomplete galaxy-buds-client git-credential-manager inklecate jackett jellyfin jetbrains.rider kavita lidarr marksman mqttmultimeter msbuild nbxplorer netcoredbg nuget-to-nix omnisharp-roslyn openra opentabletdriver osu-lazer pbm pinta pre-commit pre-commit.dist prowlarr ps3-disc-dumper python310Packages.clr-loader python310Packages.clr-loader.dist python310Packages.pythonnet python310Packages.pythonnet.dist python311Packages.clr-loader python311Packages.clr-loader.dist python311Packages.pythonnet python311Packages.pythonnet.dist radarr readarr roslyn ryujinx scarab slskd space-station-14-launcher tone wasabibackend wasabiwallet xivlauncher
