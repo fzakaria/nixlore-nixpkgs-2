@@ -1,15 +1,26 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sequoia: 0.28.0 -> 0.30.1
-Date: Sat, 24 Jun 2023 11:22:45 +0000
-Message-ID: <237698.c1605401208@nixpkgs.nixlore.dev>
-In-Reply-To: <237698@nixpkgs.nixlore.dev>
-References: <237698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/doc: dedocbookify
+Date: Sat, 24 Jun 2023 12:37:34 +0000
+Message-ID: <237557.rc1240757633@nixpkgs.nixlore.dev>
+In-Reply-To: <237557.rc1239638042@nixpkgs.nixlore.dev>
+References: <237557@nixpkgs.nixlore.dev> <237557.rc1239638042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237698#issuecomment-1605401208
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237557#discussion_r1240757633
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i just amended your commit by filling `meta.description` for `pysequoia`, removing sequoia from `python2-packages.nix`, and fixing the date in the comment for sequoia in `python-aliases.nix`.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -134,11 +134,6 @@ let
+>              ${if prefix == []
+>                then null  # unset => visible
+>                else "internal"} = true;
+> -            # TODO: hidden during the markdown transition to not expose downstream
+> -            # users of the docs infra to markdown if they're not ready for it.
+> -            # we don't make this visible conditionally because it can impact
+> -            # performance (https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368246192)
+> -            visible = false;
+
+Looks like it's been taken care of :)
