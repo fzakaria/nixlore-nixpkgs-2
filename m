@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.jwcrypto: 1.4.2 -> 1.5.0
-Date: Sat, 24 Jun 2023 21:54:45 +0000
-Message-ID: <239586.r1496814416@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jun 2023 21:54:51 +0000
+Message-ID: <239586.merged.1687643691@nixpkgs.nixlore.dev>
 In-Reply-To: <239586@nixpkgs.nixlore.dev>
 References: <239586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239586#pullrequestreview-1496814416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3ecdab5d4e6188c6abd0902dcc3370a6efa75ac2.
