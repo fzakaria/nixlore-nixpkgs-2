@@ -1,44 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python3-application 3.0.4 -> 3.0.6 and unmark as broken on aarch64-linux
-Date: Sat, 24 Jun 2023 04:44:22 +0000
-Message-ID: <239513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python3-application 3.0.4 -> 3.0.6
+Date: Sat, 24 Jun 2023 04:44:23 +0000
+Message-ID: <239513.patch.b3f32568c4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <239513@nixpkgs.nixlore.dev>
+References: <239513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239513/commits/b3f32568c4c18bdcf67c8b96972810d1968f528e
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-also unmark as broken on aarch64-linux
-
-https://github.com/AGProjects/python3-application/compare/release-3.0.4...release-3.0.6
-
-for some reason they only maintain change log for debian package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239513
-base-commit: 998b322eac8d3900304554a77e43c209098b8125
+ .../python-modules/python3-application/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+index f4b162a14ab7..9170ce798115 100644
+--- a/pkgs/development/python-modules/python3-application/default.nix
++++ b/pkgs/development/python-modules/python3-application/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "python3-application";
+-  version = "3.0.4";
++  version = "3.0.6";
+ 
+   disabled = !isPy3k;
+ 
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     owner = "AGProjects";
+     repo = pname;
+     rev = "release-${version}";
+-    hash = "sha256-XXAKp/RlBVs3KmcnuiexdYfxf0zt2A/DrsJzdC9I4vA=";
++    hash = "sha256-L7KN6rKkbjNmkSoy8vdMYpXSBkWN7afNpreJO0twjq8=";
+   };
+ 
+   propagatedBuildInputs = [ zope_interface twisted ];
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "application" ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
++    broken = stdenv.isDarwin;
+     description = "A collection of modules that are useful when building python applications";
+     homepage = "https://github.com/AGProjects/python3-application";
+     license = licenses.lgpl21Plus;
