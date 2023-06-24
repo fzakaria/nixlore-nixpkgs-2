@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Python_dvc_=E2=80=98platformdirs=E2=80=99_has_no_attribute_?= =?utf-8?q?=E2=80=98site=5Fcache=5Fdir=E2=80=99?=
-Date: Fri, 23 Jun 2023 17:42:58 +0000
-Message-ID: <232790.closed.1687542178@nixpkgs.nixlore.dev>
-In-Reply-To: <232790@nixpkgs.nixlore.dev>
-References: <232790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap: point bootstrap sources to tarballs.nixos.org
+Date: Sat, 24 Jun 2023 18:09:53 +0000
+Message-ID: <232576.c1605674112@nixpkgs.nixlore.dev>
+In-Reply-To: <232576@nixpkgs.nixlore.dev>
+References: <232576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232790
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232576#issuecomment-1605674112
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am not knowledgeable about this Hydra policy tarball stuff, and @amjoseph-nixpkgs is, so I defer to him.
