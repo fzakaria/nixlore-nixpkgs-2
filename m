@@ -1,17 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "ocelik94" <ocelik94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] clang: fix crosscompilation for 16.x
-Date: Sat, 24 Jun 2023 16:08:18 +0000
-Message-ID: <239608.r1496726722@nixpkgs.nixlore.dev>
-In-Reply-To: <239608@nixpkgs.nixlore.dev>
-References: <239608@nixpkgs.nixlore.dev>
+Subject: Re: [vmware-guest] Graphical Issues in NixOS as VMware Guest Machine (mostly chromium and vscode)
+Date: Sat, 24 Jun 2023 16:26:32 +0000
+Message-ID: <239598.c1605621630@nixpkgs.nixlore.dev>
+In-Reply-To: <239598@nixpkgs.nixlore.dev>
+References: <239598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239608#pullrequestreview-1496726722
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239598#issuecomment-1605621630
+X-GitHub-Login: ocelik94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+Downgrading Linux Kernel to 5.4 seems to be a workaround. Any idea?
