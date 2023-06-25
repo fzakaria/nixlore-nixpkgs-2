@@ -1,44 +1,77 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 25 Jun 2023 11:31:03 +0000
-Message-ID: <239722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.lists.allUnique: init
+Date: Sun, 25 Jun 2023 11:31:04 +0000
+Message-ID: <239722.patch.66261e996125@nixpkgs.nixlore.dev>
+In-Reply-To: <239722@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722/commits/66261e9961254a5c8a7c096e091fd42deb988cee
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The intention is to write easier and better assert like check port-allocation, subdomains, ...
-
-there have been a suggestions in the matrix channel to expose `countValues` to other functions.
-I think this is not a good idea, because the key is converted to a string, which makes it not really reuseable.
-Except for assert messages maybe.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239722
-base-commit: a9b36a5fb3afa8b52fe8d82d86a922dc185cb03a
+ lib/default.nix    |  2 +-
+ lib/lists.nix      | 13 +++++++++++++
+ lib/tests/misc.nix |  9 +++++++++
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index fe737a125e68..80fc17985879 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -92,7 +92,7 @@ let
+       concatMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
+       reverseList listDfs toposort sort naturalSort compareLists take
+-      drop sublist last init crossLists unique intersectLists
++      drop sublist last init crossLists unique allUnique intersectLists
+       subtractLists mutuallyExclusive groupBy groupBy';
+     inherit (self.strings) concatStrings concatMapStrings concatImapStrings
+       intersperse concatStringsSep concatMapStringsSep
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 3835e3ba69cb..15047f488f4d 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -821,6 +821,19 @@ rec {
+    */
+   unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+ 
++  /* Check if list contains only unique elements. O(n^2) complexity.
++
++     Type: allUnique :: [a] -> bool
++
++     Example:
++       allUnique [ 3 2 3 4 ]
++       => false
++       allUnique [ 3 2 4 1 ]
++       => true
++   */
++  allUnique = list: (length (unique list) == length list);
++
++
+   /* Intersects list 'e' and another list. O(nm) complexity.
+ 
+      Example:
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 0d30e93aafb9..06cb5e763e2c 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -726,6 +726,15 @@ runTests {
+     expected = 7;
+   };
+ 
++  testAllUnique_true = {
++    expr = allUnique [ 3 2 4 1 ];
++    expected = true;
++  };
++  testAllUnique_false = {
++    expr = allUnique [ 3 2 3 4 ];
++    expected = false;
++  };
++
+ # ATTRSETS
+ 
+   testConcatMapAttrs = {
