@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20230522 -> 20230622
-Date: Sun, 25 Jun 2023 07:17:47 +0000
-Message-ID: <239703.patch.79d64d76df36@nixpkgs.nixlore.dev>
-In-Reply-To: <239703@nixpkgs.nixlore.dev>
-References: <239703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compressFirmwareXz: preserve meta attributes
+Date: Sun, 25 Jun 2023 07:43:58 +0000
+Message-ID: <239658.rc1241078630@nixpkgs.nixlore.dev>
+In-Reply-To: <239658.rc1241065206@nixpkgs.nixlore.dev>
+References: <239658@nixpkgs.nixlore.dev> <239658.rc1241065206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239703/commits/79d64d76df36aaa1c9b19b0b4379d25dd5a75311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239658#discussion_r1241078630
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+> @@ -1,8 +1,8 @@
+> -{ runCommand }:
+> +{ runCommand, lib }:
+>  
+>  firmware:
+>  
+> -runCommand "${firmware.name}-xz" {} ''
+> +(runCommand "${firmware.name}-xz" {} ''
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index 23c414145fb1..2a8866795cfc 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parallel";
--  version = "20230522";
-+  version = "20230622";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-GvRrdgUCOxQ2C7lohF3mQT2yS/D5UfXgII0jgDy2QgI=";
-+    sha256 = "sha256-3jokrXAhmKZCEVzrmygGJf1Jxt2IQrCGhf8FfGuEI44=";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+Looks like it, it wasn't clear from the `runCommand` doc:
+```
+Run the shell command `buildCommand' to produce a store path named
+   `name'.  The attributes in `env' are added to the environment
+   prior to running the command.
+....
+runCommand = name: env: runCommandWith
+```
