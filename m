@@ -1,15 +1,25 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snipe-it: 6.1.0 -> 6.1.1
-Date: Sun, 25 Jun 2023 07:56:03 +0000
-Message-ID: <239113.merged.1687679763@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 07:56:39 +0000
+Message-ID: <239113.c1605919237@nixpkgs.nixlore.dev>
 In-Reply-To: <239113@nixpkgs.nixlore.dev>
 References: <239113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239113
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239113#issuecomment-1605919237
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ce36ad171053b9510ea28e1dbdd9870e38568b.
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-239113-to-release-22.11 origin/release-22.11
+cd .worktree/backport-239113-to-release-22.11
+git checkout -b backport-239113-to-release-22.11
+ancref=$(git merge-base 08285c3efb441d273ae25316c26414f8bfd01540 337d9f17be37e38ec53a8979825f1efe9a621b37)
+git cherry-pick -x $ancref..337d9f17be37e38ec53a8979825f1efe9a621b37
+```
