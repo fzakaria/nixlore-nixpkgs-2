@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim frequently coredump
-Date: Sun, 25 Jun 2023 14:13:17 +0000
-Message-ID: <218939.closed.1687702397@nixpkgs.nixlore.dev>
-In-Reply-To: <218939@nixpkgs.nixlore.dev>
-References: <218939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slimserver: 7.9.2 -> 8.3.1
+Date: Sun, 25 Jun 2023 15:39:42 +0000
+Message-ID: <218674.merged.1687707582@nixpkgs.nixlore.dev>
+In-Reply-To: <218674@nixpkgs.nixlore.dev>
+References: <218674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218939
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218674
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1904886ee3480211e07f30633ea1495b12e13eb6.
