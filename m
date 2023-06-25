@@ -1,15 +1,19 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notation: init at 1.0.0-rc.7
-Date: Sun, 25 Jun 2023 15:59:28 +0000
-Message-ID: <239545.r1497121404@nixpkgs.nixlore.dev>
-In-Reply-To: <239545@nixpkgs.nixlore.dev>
-References: <239545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2.13.4 -> 2.13.5
+Date: Sun, 25 Jun 2023 16:13:49 +0000
+Message-ID: <239303.r1497124279@nixpkgs.nixlore.dev>
+In-Reply-To: <239303@nixpkgs.nixlore.dev>
+References: <239303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239545#pullrequestreview-1497121404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239303#pullrequestreview-1497124279
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+CLI seems to work fine but I don't have a Kubernetes cluster running to check if it actually works as intended.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
