@@ -1,38 +1,43 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: fix dynamic linking of gsx on darwin
-Date: Sun, 25 Jun 2023 20:21:56 +0000
-Message-ID: <239824.patch.67bf09ea95bc@nixpkgs.nixlore.dev>
-In-Reply-To: <239824@nixpkgs.nixlore.dev>
-References: <239824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python311Packages.ufmt: init at 2.1.0
+Date: Sun, 25 Jun 2023 20:22:58 +0000
+Message-ID: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239824/commits/67bf09ea95bc940bed1c80e5c70090bb1ee16ab6
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
+Safe, atomic formatting with black and usort
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index ad1f3e8e1e44..e37797d499cb 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -141,6 +141,7 @@ stdenv.mkDerivation rec {
-   dylib_version = lib.versions.majorMinor version;
-   preFixup = lib.optionalString stdenv.isDarwin ''
-     install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
-+    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gsx
-   '';
- 
-   # validate dynamic linkage
-@@ -149,6 +150,7 @@ stdenv.mkDerivation rec {
-     runHook preInstallCheck
- 
-     $out/bin/gs --version
-+    $out/bin/gsx --version
-     pushd examples
-     for f in *.{ps,eps,pdf}; do
-       echo "Rendering $f"
+https://github.com/omnilib/ufmt
+
+Fixes #239794
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239825
+base-commit: 54e9d92035ec15438a360167a1d93c0202d86f89
