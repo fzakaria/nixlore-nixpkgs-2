@@ -1,35 +1,30 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php83: init at 8.3.0alpha2
-Date: Sun, 25 Jun 2023 16:14:48 +0000
-Message-ID: <239151.c1606146945@nixpkgs.nixlore.dev>
-In-Reply-To: <239151@nixpkgs.nixlore.dev>
-References: <239151@nixpkgs.nixlore.dev>
+Subject: Re: qalculate-qt pulls in a lot of run-time dependencies
+Date: Sun, 25 Jun 2023 16:17:10 +0000
+Message-ID: <239487.c1606147602@nixpkgs.nixlore.dev>
+In-Reply-To: <239487@nixpkgs.nixlore.dev>
+References: <239487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#issuecomment-1606146945
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239487#issuecomment-1606147602
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So PHP builds fine, the FPM test works fine... However, Apache is quite
-broken.
+qttools provides a qt plugin `libqquickwidget.so`，so wrapQtAppsHook will add `qttools` to ‘QT_PLUGIN_PATH’ automatically，Unfortunately, the packaging of qttools is not subdivided, all output is almost in one package，this leads to the addition of unnecessary runtime dependencies. ( Actually even `libqquickwidget.so` may not be needed
 
-I just get this stack trace: http://ix.io/4z3v ending in a core dump. To me
-this seems like an upstream issue, however I'm not sure about that. It's
-just a hunch.
+`llvm/clang` is required by `qdoc` and `lupdate`, 
 
-On Sat, Jun 24, 2023, 18:41 Pol Dellaiera ***@***.***> wrote:
+https://wiki.qt.io/Lupdate_clang-based_c%2B%2B_parser
+https://doc.qt.io/qt-6/01-qdoc-manual.html
 
-> @GrahamcOfBorg <https://github.com/GrahamcOfBorg> build php81 php82 php83
-> @GrahamcOfBorg <https://github.com/GrahamcOfBorg> test php81 php82 php83
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/239151#issuecomment-1605632566>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AADQZEWXCZUKOJXAH56G3YLXM4KCDANCNFSM6AAAAAAZP6AMBQ>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+
+lupdate seems to be just a optional feature dependency on clang，but  `remove-references-to` is not feasible，we have to recompile to disable this feature
+```
+./result/bin/lupdate: error while loading shared libraries: libclang.so.11.1: cannot open shared object file: No such file or directory
+```
+
+Splitting into multiple packages should be a better solution，qdoc/lupdate are often used to generate documentation/translations, almost no packages runtime depends on them
+
+This pr should solve the problem of qalculate-qt：https://github.com/NixOS/nixpkgs/pull/239781 but this may cause some packages fail to find lupdate.， it‘s not an elegant solution
