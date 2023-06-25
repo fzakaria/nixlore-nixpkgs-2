@@ -1,23 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 25 Jun 2023 15:20:29 +0000
-Message-ID: <239722.rc1241219899@nixpkgs.nixlore.dev>
-In-Reply-To: <239722.rc1241186661@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev> <239722.rc1241186661@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SSVOpenHexagon (clone of "Super Hexagon", game)
+Date: Sun, 25 Jun 2023 15:24:17 +0000
+Message-ID: <239769.c1606132015@nixpkgs.nixlore.dev>
+In-Reply-To: <239769@nixpkgs.nixlore.dev>
+References: <239769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1241219899
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239769#issuecomment-1606132015
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -687,6 +687,32 @@ rec {
->     */
->    unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
->  
-> +
-> +  /* Check if list contains only unique elements. O(n) complexity.
-
-`allUniqueBy = pred: lst: (lib.foldl' (s: e: { r = s.r && e != s.last; last = e; }) { r = true; last = (dummy: 0); } (lib.sort pred lst)).r`
+Duplicate of https://github.com/NixOS/nixpkgs/issues/223292
