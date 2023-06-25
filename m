@@ -1,42 +1,66 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Sergey Kazenyuk" <kazenyuk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.2048: init at unstable-2023-02-20
-Date: Sun, 25 Jun 2023 05:22:07 +0000
-Message-ID: <239696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.2048: init at unstable-2023-02-20
+Date: Sun, 25 Jun 2023 05:22:08 +0000
+Message-ID: <239696.patch.f9e2f0ed9604@nixpkgs.nixlore.dev>
+In-Reply-To: <239696@nixpkgs.nixlore.dev>
+References: <239696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239696/commits/f9e2f0ed9604760eb569e9b3a1659a6df6478017
 X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Port of 2048 puzzle game to the libretro API: https://github.com/libretro/libretro-2048
-
-Original game: http://gabrielecirulli.github.io/2048/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239696
-base-commit: dc2afced518559f1c962b5824599b2c99c7684e3
+ pkgs/applications/emulators/retroarch/cores.nix       | 8 ++++++++
+ pkgs/applications/emulators/retroarch/hashes.json     | 6 ++++++
+ pkgs/applications/emulators/retroarch/update_cores.py | 1 +
+ 3 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 5da2ad763187..ba2699fc0304 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -970,6 +970,14 @@ in
+     };
+   };
+ 
++  twenty-fortyeight = mkLibretroCore {
++    core = "2048";
++    meta = {
++      description = "Port of 2048 puzzle game to the libretro API";
++      license = lib.licenses.unlicense;
++    };
++  };
++
+   vba-m = mkLibretroCore {
+     core = "vbam";
+     src = getCoreSrc "vba-m";
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+index e18361c0d35d..68050624a9b8 100644
+--- a/pkgs/applications/emulators/retroarch/hashes.json
++++ b/pkgs/applications/emulators/retroarch/hashes.json
+@@ -1,4 +1,10 @@
+ {
++    "2048": {
++      "owner": "libretro",
++      "repo": "libretro-2048",
++      "rev": "331c1de588ed8f8c370dcbc488e5434a3c09f0f2",
++      "sha256": "gPrAmoBnfuTnW6t699pqS43vE6t0ca3jZcqTNRaJipA="
++    },
+     "atari800": {
+         "owner": "libretro",
+         "repo": "libretro-atari800",
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+index 4ed9dbf34080..74e3f70736dd 100755
+--- a/pkgs/applications/emulators/retroarch/update_cores.py
++++ b/pkgs/applications/emulators/retroarch/update_cores.py
+@@ -12,6 +12,7 @@ SCRIPT_PATH = Path(__file__).absolute().parent
+ HASHES_PATH = SCRIPT_PATH / "hashes.json"
+ GET_REPO_THREADS = int(os.environ.get("GET_REPO_THREADS", 8))
+ CORES = {
++    "2048": {"repo": "libretro-2048"},
+     "atari800": {"repo": "libretro-atari800"},
+     "beetle-gba": {"repo": "beetle-gba-libretro"},
+     "beetle-lynx": {"repo": "beetle-lynx-libretro"},
