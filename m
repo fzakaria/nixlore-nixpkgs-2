@@ -1,40 +1,149 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services/prometheus/exporters: add scaphandre
-Date: Sun, 25 Jun 2023 18:14:29 +0000
-Message-ID: <239803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services/prometheus/exporters: add scaphandre
+Date: Sun, 25 Jun 2023 18:14:30 +0000
+Message-ID: <239803.patch.e11f06a9517b@nixpkgs.nixlore.dev>
+In-Reply-To: <239803@nixpkgs.nixlore.dev>
+References: <239803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239803/commits/e11f06a9517b306691231e8a4207365e48cc9d5c
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR add scaphandre package to prometheus exporters.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239803
-base-commit: 2ef15a4ef3fa5fdc2e78bc4f2f6eb8fc010b288a
+ .../manual/release-notes/rl-2311.section.md   |  2 ++
+ .../monitoring/prometheus/exporters.nix       | 16 +++++++++
+ .../prometheus/exporters/scaphandre.nix       | 33 +++++++++++++++++++
+ nixos/tests/prometheus-exporters.nix          | 16 +++++++++
+ pkgs/servers/scaphandre/default.nix           |  2 +-
+ 5 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 66bed591d48e..c58985132be0 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -76,6 +76,8 @@
+ 
+ - `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
+ 
++- `services.prometheus.exporters` has a new exporter to monitor electrical power consumption based on PowercapRAPL sensor called [Scaphandre](https://github.com/hubblo-org/scaphandre), see [#239803](https://github.com/NixOS/nixpkgs/pull/239803) for more details.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
+ - The `qemu-vm.nix` module by default now identifies block devices via
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 501f126e1a30..46bf7548e95e 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -65,6 +65,7 @@ let
+     "redis"
+     "rspamd"
+     "rtl_433"
++    "scaphandre"
+     "script"
+     "shelly"
+     "snmp"
+@@ -301,6 +302,21 @@ in
+         Please specify either 'services.prometheus.exporters.sql.configuration' or
+           'services.prometheus.exporters.sql.configFile'
+       '';
++    } {
++      assertion = cfg.scaphandre.enable -> (pkgs.stdenv.hostPlatform.isx86_64 == true);
++      message = ''
++        Only x86_64 host platform architecture is not supported.
++      '';
++    } {
++      assertion = cfg.scaphandre.enable -> ((lib.kernel.whenHelpers pkgs.linux.version).whenOlder "5.11" true).condition == false;
++      message = ''
++        A kernel version newer than '5.11' is required. ${pkgs.linux.version}
++      '';
++    } {
++      assertion = cfg.scaphandre.enable -> (builtins.elem "intel_rapl_common" config.boot.kernelModules);
++      message = ''
++        Please enable 'intel_rapl_common' in 'boot.kernelModules'.
++      '';
+     } ] ++ (flip map (attrNames exporterOpts) (exporter: {
+       assertion = cfg.${exporter}.firewallFilter != null -> cfg.${exporter}.openFirewall;
+       message = ''
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix b/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix
+new file mode 100644
+index 000000000000..3b6ebf65b090
+--- /dev/null
++++ b/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix
+@@ -0,0 +1,33 @@
++{ config
++, lib
++, pkgs
++, options
++}:
++
++let
++  logPrefix = "services.prometheus.exporter.scaphandre";
++  cfg = config.services.prometheus.exporters.scaphandre;
++in {
++  port = 8080;
++  extraOpts = {
++    telemetryPath = lib.mkOption {
++      type = lib.types.str;
++      default = "/metrics";
++      description = lib.mdDoc ''
++        Path under which to expose metrics.
++      '';
++    };
++  };
++
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = ''
++        ${pkgs.scaphandre}/bin/scaphandre prometheus \
++          --address ${cfg.listenAddress} \
++          --port ${toString cfg.port} \
++          --suffix ${cfg.telemetryPath} \
++          ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
++      '';
++    };
++  };
++}
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index a69f2347b54b..772067b520c8 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1085,6 +1085,22 @@ let
+       '';
+     };
+ 
++    scaphandre = {
++      exporterConfig = {
++        enable = true;
++      };
++      metricProvider = {
++        boot.kernelModules = [ "intel_rapl_common" ];
++      };
++      exporterTest = ''
++        wait_for_unit("prometheus-scaphandre-exporter.service")
++        wait_for_open_port(8080)
++        wait_until_succeeds(
++            "curl -sSf 'localhost:8080/metrics'"
++        )
++      '';
++    };
++
+     shelly = {
+       exporterConfig = {
+         enable = true;
+diff --git a/pkgs/servers/scaphandre/default.nix b/pkgs/servers/scaphandre/default.nix
+index cc01b684e9e1..7abfea74578a 100644
+--- a/pkgs/servers/scaphandre/default.nix
++++ b/pkgs/servers/scaphandre/default.nix
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Electrical power consumption metrology agent";
+     homepage = "https://github.com/hubblo-org/scaphandre";
+     license = licenses.asl20;
+-    platforms = platforms.linux;
++    platforms = with platforms; [ "x86_64-linux"];
+     maintainers = with maintainers; [ gaelreyrol ];
+   };
+ }
