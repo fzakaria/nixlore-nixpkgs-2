@@ -1,25 +1,25 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 25 Jun 2023 15:44:37 +0000
-Message-ID: <239722.rc1241225069@nixpkgs.nixlore.dev>
-In-Reply-To: <239722.rc1241186661@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev> <239722.rc1241186661@nixpkgs.nixlore.dev>
+Subject: Package request: Generals-Alpha (recreates C&C: Generals on OpenRA engine)
+Date: Sun, 25 Jun 2023 15:44:56 +0000
+Message-ID: <239778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1241225069
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239778
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -687,6 +687,32 @@ rec {
->     */
->    unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
->  
-> +
-> +  /* Check if list contains only unique elements. O(n) complexity.
+**Project description**
 
-To be honest I am not sure if I full understand your code.
+IT's an OpenRA mod that recreates the game Command & Conquer: Generals on OpenRA engine as much as possible but using Red Alert and Tiberian Dawn artworks.
 
-It seems the right direction, but what does `{ r = true; last = (dummy: 0); }` this part mean? is this some initialization before the fold?
+**Metadata**
+
+* homepage URL: https://github.com/MustaphaTR/Generals-Alpha
+* source URL: https://github.com/MustaphaTR/Generals-Alpha
+* license: [gpl3](https://github.com/MustaphaTR/Generals-Alpha/blob/master/LICENSE)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239778
