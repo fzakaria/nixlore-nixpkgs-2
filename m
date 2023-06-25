@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyro-ppl: 1.8.4 -> 1.8.5
-Date: Sun, 25 Jun 2023 06:44:20 +0000
-Message-ID: <239699.patch.f299c4a6b89a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyro-ppl: add changelog to meta
+Date: Sun, 25 Jun 2023 06:44:21 +0000
+Message-ID: <239699.patch.817377bd15ab@nixpkgs.nixlore.dev>
 In-Reply-To: <239699@nixpkgs.nixlore.dev>
 References: <239699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239699/commits/f299c4a6b89a2b11c8881891777ccb212d456a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239699/commits/817377bd15ab191caaea6bfcd665370f5608ad81
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyro-ppl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyro-ppl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-index 94e06834fe25..09223861b87e 100644
+index 09223861b87e..b036842dc166 100644
 --- a/pkgs/development/python-modules/pyro-ppl/default.nix
 +++ b/pkgs/development/python-modules/pyro-ppl/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyro-ppl";
--  version = "1.8.4";
-+  version = "1.8.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-dm+tYeUt9IiF3pbUEhPaH46MG3ns8witUxifzRXBy0E=";
-+    hash = "sha256-wqwDWZWHT0rbjQfJKqRZT+eD/94WFKWczl4uDZzxkzQ=";
+@@ -67,6 +67,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for probabilistic modeling and inference";
+     homepage = "http://pyro.ai";
++    changelog = "https://github.com/pyro-ppl/pyro/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ teh georgewhewell ];
    };
- 
-   propagatedBuildInputs = [
