@@ -1,30 +1,23 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] obs-studio-plugins.obs-vaapi: add meta.changelog
-Date: Sun, 25 Jun 2023 14:56:32 +0000
-Message-ID: <239763.patch.a430d7979471@nixpkgs.nixlore.dev>
-In-Reply-To: <239763@nixpkgs.nixlore.dev>
-References: <239763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
+Date: Sun, 25 Jun 2023 14:57:20 +0000
+Message-ID: <239722.rc1241213204@nixpkgs.nixlore.dev>
+In-Reply-To: <239722.rc1241186661@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev> <239722.rc1241186661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239763/commits/a430d7979471cbc44413574460a6d0a7e93ab160
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1241213204
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-vaapi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -687,6 +687,32 @@ rec {
+>     */
+>    unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+>  
+> +
+> +  /* Check if list contains only unique elements. O(n) complexity.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vaapi/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-vaapi/default.nix
-index 7e22aa1a17f1..37c03a6a5cbb 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vaapi/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vaapi/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "OBS Studio VAAPI support via GStreamer";
-     homepage = "https://github.com/fzwoch/obs-vaapi";
-+    changelog = "https://github.com/fzwoch/obs-vaapi/releases/tag/${version}";
-     maintainers = with maintainers; [ ahuzik pedrohlc ];
-     license = licenses.gpl2Plus;
-     platforms = [ "x86_64-linux" "i686-linux" ];
+not really, `unique` requires a sorted list and is itself `O(n²)`. folding over a list and checking whether there are any equal consecutive elements is `O(n)`, and we'd have to sort the list anyway.
