@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 2.0 -> 2.1
-Date: Sun, 25 Jun 2023 20:22:31 +0000
-Message-ID: <239217.merged.1687724551@nixpkgs.nixlore.dev>
-In-Reply-To: <239217@nixpkgs.nixlore.dev>
-References: <239217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
+Date: Sun, 25 Jun 2023 20:43:20 +0000
+Message-ID: <239389.c1606256554@nixpkgs.nixlore.dev>
+In-Reply-To: <239389@nixpkgs.nixlore.dev>
+References: <239389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#issuecomment-1606256554
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e9d92035ec15438a360167a1d93c0202d86f89.
+If it's not a regression I'm also for figuring out the virtual keyboard as a separate PR.
