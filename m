@@ -1,39 +1,71 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: init at 0.3.3
-Date: Sun, 25 Jun 2023 03:56:38 +0000
-Message-ID: <239684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-unittest: init at 0.3.3
+Date: Sun, 25 Jun 2023 03:56:39 +0000
+Message-ID: <239684.patch.c6edc5bda188@nixpkgs.nixlore.dev>
+In-Reply-To: <239684@nixpkgs.nixlore.dev>
+References: <239684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239684/commits/c6edc5bda188a14897b97952a0eba3095d4b8bc7
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add https://github.com/helm-unittest/helm-unittest
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239684
-base-commit: f316173121366298ba8e66dd3f1b64b61862c43b
+ .../cluster/helm/plugins/default.nix          |  2 ++
+ .../cluster/helm/plugins/helm-unittest.nix    | 34 +++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+index 16fceff4ee1a..1a6aa12a91e5 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/default.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+@@ -12,4 +12,6 @@
+ 
+   helm-secrets = callPackage ./helm-secrets.nix { };
+ 
++  helm-unittest = callPackage ./helm-unittest.nix { };
++
+ }
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
+new file mode 100644
+index 000000000000..9b88d99e44ac
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
+@@ -0,0 +1,34 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "helm-unittest";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-11rgARUfTbr8FkmR2lI4uoIqzi9cRuVPalUOsxsnO3E=";
++  };
++
++  vendorHash = "sha256-E9HSP8c/rGG+PLbnT8V5GflpnFItCeXyeLGiqDj4tRI=";
++
++  # NOTE: Remove the install and upgrade hooks.
++  postPatch = ''
++    sed -i '/^hooks:/,+2 d' plugin.yaml
++  '';
++
++  postInstall = ''
++    install -dm755 $out/${pname}
++    mv $out/bin/helm-unittest $out/${pname}/untt
++    rmdir $out/bin
++    install -m644 -Dt $out/${pname} plugin.yaml
++  '';
++
++  meta = with lib; {
++    description = "BDD styled unit test framework for Kubernetes Helm charts as a Helm plugin";
++    homepage = "https://github.com/helm-unittest/helm-unittest";
++    license = licenses.mit;
++    maintainers = with maintainers; [ yurrriq ];
++  };
++}
