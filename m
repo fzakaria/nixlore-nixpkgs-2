@@ -1,17 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "n3oney" <n3oney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: lemmy
-Date: Sun, 25 Jun 2023 08:20:28 +0000
-Message-ID: <101777.c1605928160@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 18:38:35 +0000
+Message-ID: <101777.c1606213434@nixpkgs.nixlore.dev>
 In-Reply-To: <101777@nixpkgs.nixlore.dev>
 References: <101777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101777#issuecomment-1605928160
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101777#issuecomment-1606213434
+X-GitHub-Login: n3oney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lemmy 0.18 is out and the fix for the migration permission error has been merged.
+> Hi, I just looked at the available options for NixOS 23.05 and noticed that there is no way of adding secret configuration options from a file to prevent them from being stored in the Nix store. Since there are passwords for email, admin and the database it would be nice if this was possible.
 
-Feel free to open a PR now and ask me for a review. I will need to merge the PR fixing the postgress url first and you will need to rebase, but we can make sure everything else is ok before that.
+`LEMMY_DATABASE_URL` can be loaded from an env variable, and I've made a pr to allow `LEMMY_SMTP_PASSWORD` too!
+
+Also, the admin pass doesn't have to be in the config, it can be in the database.
