@@ -1,34 +1,20 @@
-From: "Jason Miller" <mailings-github@millerjason.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macvim: disable broken interpreters
-Date: Sun, 25 Jun 2023 23:18:16 +0000
-Message-ID: <239842.patch.1c3371239048@nixpkgs.nixlore.dev>
-In-Reply-To: <239842@nixpkgs.nixlore.dev>
-References: <239842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] librewolf-unwrapped: 114.0.1-2 -> 114.0.2-1
+Date: Sun, 25 Jun 2023 23:18:23 +0000
+Message-ID: <239843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239842/commits/1c3371239048d81ba1c7684e186d913306a02120
-X-GitHub-Login: millerjason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239843
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/macvim.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-22.11`, triggered by a label in #239667.
 
-diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index 8440d1fd6d9c..577b903e37b9 100644
---- a/pkgs/applications/editors/vim/macvim.nix
-+++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -55,8 +55,9 @@ stdenv.mkDerivation {
-       "--enable-nls"
-       "--enable-luainterp=dynamic"
-       "--enable-python3interp=dynamic"
--      "--enable-perlinterp=dynamic"
--      "--enable-rubyinterp=dynamic"
-+      # TODO: re-add theses once dynamic language support restored
-+      # "--enable-perlinterp=dynamic"
-+      # "--enable-rubyinterp=dynamic"
-       "--enable-tclinterp=yes"
-       "--without-local-dir"
-       "--with-luajit"
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239843
+base-commit: d40cc29a1b64b47ff41f0d92633d92b089b54f8a
