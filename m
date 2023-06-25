@@ -1,19 +1,37 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "jasongodev" <jasongodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Wed, 24 May 2023 20:45:20 +0000
-Message-ID: <119362.c1561903077@nixpkgs.nixlore.dev>
-In-Reply-To: <119362@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't access system fonts and icons
+Date: Sun, 25 Jun 2023 20:59:13 +0000
+Message-ID: <119433.c1606259749@nixpkgs.nixlore.dev>
+In-Reply-To: <119433@nixpkgs.nixlore.dev>
+References: <119433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#issuecomment-1561903077
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-1606259749
+X-GitHub-Login: jasongodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Specifically, I mean that the following commands printed `OK` before this PR but now, `ERROR` is printed.
+### **One possible solution to this issue is to remove x11 fonts.** 
 
-I see. The 'correct' way of looking up documentation is via texdoc, which searches all the appropriate directories (TEXMFDIST and the likes). The fact that we only have a single TEXMFDIST, and that it used to be exposed under `$out/share/texmf`, is part historical accident and part implementation detail.
+This issue occurs mostly in Debian and openSUSE based distros with x11 fonts installed. Fedora and RHEL-based distros are usually not affected by default. Other distros may be affected if they have x11 fonts installed.
 
-Still, this is a breaking change for some people, so I am more than happy to reintroduce the symlink `$out/share/texmf` and maintain backwards compatibility. Will PR in a moment.
+The issue happens due to the following:
+
+1. When flatpak apps loads, it will prioritize the system fonts installed in the host.
+2. If the font is not found in the system, it will look at the user font configuration and font files.
+3. If the font is still not found in the user space, the aliases for fonts will kick in. As long as there is an equivalent family of the target font, it will use that font.
+
+For example, in a Wikipedia webpage, the title of the topic uses 'Linux Libertine', 'Georgia', 'Times', serif; in that order. In default Debian and openSUSE installation Linux Libertine and Georgia are not installed. The next candidate is Times which is provided by an old x11 bitmap font. In Fedora, Times as x11 font is not present, therefore it fallbacks to serif which the flatpak runtime environment provides as TeX Gyre Termes.
+
+What we need is to remove x11 fonts so we can have that fallback mechanism just like with other distros.
+
+**In Debian remove x11 fonts using:**
+```
+sudo apt remove xfonts-base xfonts-100dpi xfonts-75dpi
+```
+
+**In openSUSE based distros, use this code:**
+```
+sudo zypper remove xorg-x11-fonts xorg-x11-fonts-legacy
+```
