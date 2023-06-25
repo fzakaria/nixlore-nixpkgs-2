@@ -1,46 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi: 3.71.0 -> 3.72.2
-Date: Sun, 25 Jun 2023 16:58:43 +0000
-Message-ID: <239786.patch.7eab3292c211@nixpkgs.nixlore.dev>
-In-Reply-To: <239786@nixpkgs.nixlore.dev>
-References: <239786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.autograd: 1.5 -> 1.6.2
+Date: Sun, 25 Jun 2023 16:59:18 +0000
+Message-ID: <239642.c1606157187@nixpkgs.nixlore.dev>
+In-Reply-To: <239642@nixpkgs.nixlore.dev>
+References: <239642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239786/commits/7eab3292c211dae2550c542ddbe2dc09903402bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239642#issuecomment-1606157187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 239642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-index 13a6ad432b12..7f724d8b4c7e 100644
---- a/pkgs/tools/admin/pulumi/default.nix
-+++ b/pkgs/tools/admin/pulumi/default.nix
-@@ -14,7 +14,7 @@
- 
- buildGoModule rec {
-   pname = "pulumi";
--  version = "3.71.0";
-+  version = "3.72.2";
- 
-   # Used in pulumi-language packages, which inherit this prop
-   sdkVendorHash = "sha256-S8eb2V7ZHhQ0xas+88lwxjL50+22dbyJ0aM60dAtb5k=";
-@@ -23,12 +23,12 @@ buildGoModule rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7R44W/AFHddgTGm2FYi0sH4IsFlJkBGeQ7Vu60UjW5U=";
-+    hash = "sha256-g/8l/ebtb1Gs6TKtg0joe55TyWj1/SAiA4Ds1NHKLFI=";
-     # Some tests rely on checkout directory name
-     name = "pulumi";
-   };
- 
--  vendorHash = "sha256-wDg9XObNGIVuMWNG95vq0tjd2cRHauB+QkJ2CjM5E3w=";
-+  vendorHash = "sha256-eOxlTsvC/B+YTFlmT7MtiBBSJIntI4vogdiZ1gOkehw=";
- 
-   sourceRoot = "${src.name}/pkg";
- 
+  4 packages marked as broken and skipped:
+
+- python310Packages.graspologic
+- python310Packages.graspologic.dist
+- python310Packages.pymanopt
+- python310Packages.pymanopt.dist
+
+  18 packages built:
+
+- python310Packages.autograd
+- python310Packages.autograd-gamma
+- python310Packages.autograd-gamma.dist
+- python310Packages.autograd.dist
+- python310Packages.hyppo
+- python310Packages.hyppo.dist
+- python310Packages.lifelines
+- python310Packages.lifelines.dist
+- python310Packages.meep
+- python310Packages.pymoo
+- python310Packages.pymoo.dist
+- python311Packages.autograd
+- python311Packages.autograd-gamma
+- python311Packages.autograd-gamma.dist
+- python311Packages.autograd.dist
+- python311Packages.lifelines
+- python311Packages.lifelines.dist
+- python311Packages.meep
