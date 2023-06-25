@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: 0.13.0 -> dev-2023-05
-Date: Sun, 25 Jun 2023 11:37:03 +0000
-Message-ID: <202665.c1606050872@nixpkgs.nixlore.dev>
-In-Reply-To: <202665@nixpkgs.nixlore.dev>
-References: <202665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrplay: add support for aarch64
+Date: Sun, 25 Jun 2023 22:42:57 +0000
+Message-ID: <202798.merged.1687732977@nixpkgs.nixlore.dev>
+In-Reply-To: <202798@nixpkgs.nixlore.dev>
+References: <202798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202665#issuecomment-1606050872
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202798
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2365
+Merged into master as e1552c4f9742d74e14693bff144778c540c150e3.
