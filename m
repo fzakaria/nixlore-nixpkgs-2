@@ -1,30 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hall" <hall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyro-ppl: add changelog to meta
-Date: Sun, 25 Jun 2023 06:44:21 +0000
-Message-ID: <239699.patch.817377bd15ab@nixpkgs.nixlore.dev>
-In-Reply-To: <239699@nixpkgs.nixlore.dev>
-References: <239699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-media-player: add aarch64-linux platform
+Date: Sun, 25 Jun 2023 06:47:11 +0000
+Message-ID: <239700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239699/commits/817377bd15ab191caaea6bfcd665370f5608ad81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239700
+X-GitHub-Login: hall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyro-ppl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-index 09223861b87e..b036842dc166 100644
---- a/pkgs/development/python-modules/pyro-ppl/default.nix
-+++ b/pkgs/development/python-modules/pyro-ppl/default.nix
-@@ -67,6 +67,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for probabilistic modeling and inference";
-     homepage = "http://pyro.ai";
-+    changelog = "https://github.com/pyro-ppl/pyro/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ teh georgewhewell ];
-   };
+Added `aarch64-linux` to the list of supported platforms for Jellyfin Media Player (which [doesn't currently provide ARM builds](https://github.com/jellyfin/jellyfin-media-player/issues/357)).
+
+Built on a PinePhone Pro with the following overlay
+```nix
+final: prev:
+prev.jellyfin-media-player.overrideAttrs (p: rec {
+  meta.platforms = p.meta.platforms ++ [ "aarch64-linux" ];
+})
+```
+Basic audio and video playback are both functional.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239700
+base-commit: 307e5e304c4e8d55219d3a6a1e854b6c277a5104
