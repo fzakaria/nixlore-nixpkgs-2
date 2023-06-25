@@ -1,15 +1,25 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 25 Jun 2023 16:03:49 +0000
-Message-ID: <239722.c1606144141@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: drop unnecessary dependency on msgpack
+Date: Sun, 25 Jun 2023 16:05:52 +0000
+Message-ID: <239773.c1606144674@nixpkgs.nixlore.dev>
+In-Reply-To: <239773@nixpkgs.nixlore.dev>
+References: <239773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1606144141
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239773#issuecomment-1606144674
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must admit that I'm a bit confused by what the `allUniqueBy` function does, and its documentation didn't help me much. Also why does `allUnique` use `<`, what happens if you call it with non-numbers?
+Result of `nixpkgs-review pr 239773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- libtoxcore
+- qtox
+- ratox
+- toxic
+- toxvpn
+- tuntox
+- utox
