@@ -1,51 +1,40 @@
-From: "Dmitry Moskowski" <me@corpix.ru>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnatpmp: install natpmp_decspec.h
-Date: Sun, 25 Jun 2023 21:39:13 +0000
-Message-ID: <239835.patch.4e25fb5f0f25@nixpkgs.nixlore.dev>
-In-Reply-To: <239835@nixpkgs.nixlore.dev>
-References: <239835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [23.05] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Sun, 25 Jun 2023 21:40:19 +0000
+Message-ID: <239836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239835/commits/4e25fb5f0f2539e0a0f6b5a891ad2ebd099c4922
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239836
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which is expected by some software (like transmission) during build
----
- pkgs/development/libraries/libnatpmp/default.nix   |  1 +
- pkgs/development/libraries/libnatpmp/headers.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/libraries/libnatpmp/headers.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
-index 8841de12f9a4..b41b086bf1c3 100644
---- a/pkgs/development/libraries/libnatpmp/default.nix
-+++ b/pkgs/development/libraries/libnatpmp/default.nix
-@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-BoTtLIQGQ351GaG9IOqDeA24cbOjpddSMRuj6Inb/HA=";
-   };
- 
-+  patches = [ ./headers.patch ];
-   makeFlags = [
-     "INSTALLPREFIX=$(out)"
-     "CC:=$(CC)"
-diff --git a/pkgs/development/libraries/libnatpmp/headers.patch b/pkgs/development/libraries/libnatpmp/headers.patch
-new file mode 100644
-index 000000000000..1a47bd514670
---- /dev/null
-+++ b/pkgs/development/libraries/libnatpmp/headers.patch
-@@ -0,0 +1,12 @@
-+diff a/Makefile b/Makefile
-+--- a/Makefile
-++++ b/Makefile
-+@@ -56,7 +56,7 @@ else
-+ endif
-+ endif
-+ 
-+-HEADERS = natpmp.h
-++HEADERS = natpmp.h natpmp_declspec.h
-+ 
-+ EXECUTABLES = testgetgateway natpmpc-shared natpmpc-static
-+ 
+Backport of https://github.com/NixOS/nixpkgs/pull/239426
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239836
+base-commit: cfbfabe1ec9cdb9a6afb292a09cdf05abedb0083
