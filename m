@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: update 2023-06-24
-Date: Sun, 25 Jun 2023 01:19:07 +0000
-Message-ID: <239508.merged.1687655947@nixpkgs.nixlore.dev>
-In-Reply-To: <239508@nixpkgs.nixlore.dev>
-References: <239508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] tor-browser-bundle-bin: 12.0.7 -> 12.5
+Date: Sun, 25 Jun 2023 04:14:28 +0000
+Message-ID: <239472.merged.1687666468@nixpkgs.nixlore.dev>
+In-Reply-To: <239472@nixpkgs.nixlore.dev>
+References: <239472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239508
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239472
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19e54d7763d7de827e9d55744923f4ffab31ea58.
+Merged into release-23.05 as 2328e2b503e87bdad373663cfb541c0d799982d5.
