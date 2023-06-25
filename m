@@ -1,27 +1,16 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-relevant-history: init package at 2022-09-15
-Date: Sun, 25 Jun 2023 09:57:03 +0000
-Message-ID: <238952.rc1241117022@nixpkgs.nixlore.dev>
-In-Reply-To: <238952.rc1240644619@nixpkgs.nixlore.dev>
-References: <238952@nixpkgs.nixlore.dev> <238952.rc1240644619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.4.0 -> 0.5.0
+Date: Sun, 25 Jun 2023 10:11:29 +0000
+Message-ID: <238773.c1606005918@nixpkgs.nixlore.dev>
+In-Reply-To: <238773@nixpkgs.nixlore.dev>
+References: <238773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238952#discussion_r1241117022
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238773#issuecomment-1606005918
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-relevant-history/default.nix b/pkgs/applications/version-management/git-relevant-history/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +    repo = pname;
-> +    rev = "84552324d7cb4790db86282fc61bf98a05b7a4fd";
-> +    hash = "sha256-46a6TR1Hi3Lg2DTmOp1aV5Uhd4IukTojZkA3TVbTnRY=";
-> +  };
-> +  propagatedBuildInputs = [
-> +    git git-filter-repo
-> +    python3.pkgs.docopt
-> +  ];
-
-good point, done
+@pbek When I build the changes in this PR, the shell completion directories get created in `qc/share/` but the completion files seem to be empty.
+@Janik-Haag Can you check whether that is how it's supposed to be? I've never worked on shell completion for nixpkgs
