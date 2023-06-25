@@ -1,75 +1,118 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.volatile: init at 2.1.0
-Date: Sun, 25 Jun 2023 20:23:02 +0000
-Message-ID: <239825.patch.2b28bfdfaad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.usort: init at 1.1.0b2
+Date: Sun, 25 Jun 2023 20:23:03 +0000
+Message-ID: <239825.patch.b5843e3c6844@nixpkgs.nixlore.dev>
 In-Reply-To: <239825@nixpkgs.nixlore.dev>
 References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/2b28bfdfaad053ba0f1ce241a6c4a7ccc314b5c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/b5843e3c6844ea01cbabfb4b574033651c36a660
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/volatile/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/volatile/default.nix
+ .../python-modules/usort/default.nix          | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/usort/default.nix
 
-diff --git a/pkgs/development/python-modules/volatile/default.nix b/pkgs/development/python-modules/volatile/default.nix
+diff --git a/pkgs/development/python-modules/usort/default.nix b/pkgs/development/python-modules/usort/default.nix
 new file mode 100644
-index 000000000000..7be5989b159b
+index 000000000000..2f61e8847ac6
 --- /dev/null
-+++ b/pkgs/development/python-modules/volatile/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/usort/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
++, attrs
 +, buildPythonPackage
++, click
 +, fetchFromGitHub
-+, pytestCheckHook
++, hatch-vcs
++, hatchling
++, libcst
++, moreorless
 +, pythonOlder
++, stdlibs
++, toml
++, trailrunner
++, unittestCheckHook
++, volatile
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "volatile";
-+  version = "2.1.0";
-+  format = "setuptools";
++  pname = "usort";
++  version = "1.1.0b2";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "mbr";
-+    repo = "volatile";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-TYUvr0bscM/FaPk9oiF4Ob7HdKa2HlbpEFmaPfh4ir0=";
++    owner = "facebook";
++    repo = "usort";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-c3gQ+f/BRgM+Nwc+mEP7dcmig7ws7FqL5zwQhNJJlsI=";
 +  };
 +
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    hatch-vcs
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    click
++    libcst
++    moreorless
++    stdlibs
++    toml
++    trailrunner
++  ];
++
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    unittestCheckHook
++    volatile
 +  ];
 +
 +  pythonImportsCheck = [
-+    "volatile"
++    "usort"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A small extension for the tempfile module";
-+    homepage = "https://github.com/mbr/volatile";
++    description = "Safe, minimal import sorting for Python projects";
++    homepage = "https://github.com/facebook/usort";
++    changelog = "https://github.com/facebook/usort/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f908fb2b36f8..976e0bd275b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13623,6 +13623,8 @@ with pkgs;
+ 
+   usbmuxd2 = callPackage ../tools/misc/usbmuxd2 { };
+ 
++  usort = with python3Packages; toPythonApplication usort;
++
+   ustreamer = callPackage ../applications/video/ustreamer { };
+ 
+   usync = callPackage ../applications/misc/usync { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 398f2e7f24b3..bc3cab4eb8d5 100644
+index bc3cab4eb8d5..80be8f95b834 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12966,6 +12966,8 @@ self: super: with self; {
+@@ -12850,6 +12850,8 @@ self: super: with self; {
  
-   vobject = callPackage ../development/python-modules/vobject { };
+   ush = callPackage ../development/python-modules/ush { };
  
-+  volatile = callPackage ../development/python-modules/volatile { };
++  usort = callPackage ../development/python-modules/usort { };
 +
-   volkszaehler = callPackage ../development/python-modules/volkszaehler { };
+   utils = callPackage ../development/python-modules/utils { };
  
-   voluptuous = callPackage ../development/python-modules/voluptuous { };
+   uuid = callPackage ../development/python-modules/uuid { };
