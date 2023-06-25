@@ -1,29 +1,15 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.texlive.binaries: init
-Date: Sun, 25 Jun 2023 21:53:34 +0000
-Message-ID: <239804.rc1241297492@nixpkgs.nixlore.dev>
-In-Reply-To: <239804.patch.3b872eb4383c@nixpkgs.nixlore.dev>
-References: <239804@nixpkgs.nixlore.dev> <239804.patch.3b872eb4383c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 2.6.0 -> 2.6.2
+Date: Sun, 25 Jun 2023 22:02:10 +0000
+Message-ID: <239710.merged.1687730530@nixpkgs.nixlore.dev>
+In-Reply-To: <239710@nixpkgs.nixlore.dev>
+References: <239710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239804#discussion_r1241297492
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239710
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-> @@ -210,4 +210,113 @@
-> [...]
-> +          esac
-> +
-> +          case "$base" in
-> +            ${lib.concatStringsSep "|" (ignoreExitCode ++ noArg)})
-> +              ignoreExitCode=1 ;;
-> +          esac
-> +
-> +          if testBin ; then : ; else
-
-```suggestion
-          if ! testBin ; then
-```
+Merged into master as e3f793e5c698717833678fb2757f48dc7738dca7.
