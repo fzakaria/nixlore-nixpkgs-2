@@ -1,33 +1,15 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod: 6.1.31 -> 6.1.35
-Date: Sun, 25 Jun 2023 15:58:29 +0000
-Message-ID: <239779.patch.986c78a3819e@nixpkgs.nixlore.dev>
-In-Reply-To: <239779@nixpkgs.nixlore.dev>
-References: <239779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: enable EFI_ZBOOT for generic compression support
+Date: Sun, 25 Jun 2023 16:00:50 +0000
+Message-ID: <239721.c1606143204@nixpkgs.nixlore.dev>
+In-Reply-To: <239721@nixpkgs.nixlore.dev>
+References: <239721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239779/commits/986c78a3819e020c139ca4e11bfd29ecd61a7318
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239721#issuecomment-1606143204
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 4e00bb73f1dd..d5be2d43d2c0 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -3,8 +3,8 @@
- let
-   # These names are how they are designated in https://xanmod.org.
-   ltsVariant = {
--    version = "6.1.31";
--    hash = "sha256-quYsp6h7IV6gUT0e55FeBlS8rH9OGrqdbM1XSIYNRV4=";
-+    version = "6.1.35";
-+    hash = "sha256-CfrM2CNaGUTfkVteudL8xnAuCdZJxD5pUEC1YW9LiuU=";
-     variant = "lts";
-   };
- 
+@alyssais Were you able to measure the reduced size? I don't know if I'm holding this wrong but I cannot see anything else than `Image` being produced for aarch64 or riscv64 with the same size.
