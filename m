@@ -1,30 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers: update 2023-06-25
-Date: Sun, 25 Jun 2023 03:23:34 +0000
-Message-ID: <239680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers.opsgenie: 0.6.24 -> 0.6.25
+Date: Sun, 25 Jun 2023 03:23:35 +0000
+Message-ID: <239680.patch.30c7e7f9e0de@nixpkgs.nixlore.dev>
+In-Reply-To: <239680@nixpkgs.nixlore.dev>
+References: <239680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239680/commits/30c7e7f9e0de6ee9b91897ccfd5d3f14dcf910b8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/5367543045
-
-These providers failed to update:
-```
-terraform-provider-fortios.log
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239680
-base-commit: f742512ccc99e6ac457d6d4ddce78f283c4bbfde
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 22cf46be40b3..9f6f10bb53ce 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -873,11 +873,11 @@
+     "vendorHash": "sha256-OT6VKLCc1sCPe4r/L5lhSF9BLLYU0iNNW21fSrEF7mA="
+   },
+   "opsgenie": {
+-    "hash": "sha256-us4UaCLvWWoS+N7eXPs2/xSk9wl1zULaiG93LX45bks=",
++    "hash": "sha256-SjvFRwhWK3COj9SaehT2XnMxK5z7qA+5LvGCFHRuiiQ=",
+     "homepage": "https://registry.terraform.io/providers/opsgenie/opsgenie",
+     "owner": "opsgenie",
+     "repo": "terraform-provider-opsgenie",
+-    "rev": "v0.6.24",
++    "rev": "v0.6.25",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
