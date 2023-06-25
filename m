@@ -1,28 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing pkgsMusl.haskell.compiler.ghc927 to .ghc945: segmentation fault with hsc2hs-created executable
-Date: Sun, 25 Jun 2023 13:04:18 +0000
-Message-ID: <239357.c1606082635@nixpkgs.nixlore.dev>
-In-Reply-To: <239357@nixpkgs.nixlore.dev>
-References: <239357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: extra module mangling to prevent runtime dependence
+Date: Sun, 25 Jun 2023 13:58:48 +0000
+Message-ID: <239474.rc1241195847@nixpkgs.nixlore.dev>
+In-Reply-To: <239474.patch.a31a4c4df87b@nixpkgs.nixlore.dev>
+References: <239474@nixpkgs.nixlore.dev> <239474.patch.a31a4c4df87b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239357#issuecomment-1606082635
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239474#discussion_r1241195847
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try narrowing this down? Currently we have a lot of moving parts and so we'll have to narrow down the interaction of what parts causes this:
+> diff --git a/pkgs/development/compilers/nim/extra-mangling.patch b/pkgs/development/compilers/nim/extra-mangling.patch
+> @@ -0,0 +1,48 @@
+> [...]
+> +     let c = rel[i]
+> +     case c
+> +-    of 'a'..'z':
+> +-      result.add c
+> ++    of 'a'..'m':
+> ++      result.add char(c.uint8 + 13)
+> ++    of 'n'..'z':
+> ++      result.add char(c.uint8 - 13)
 
-* Alpine
-* Nixpkgs
-* GHC
-* Docker
-* Stack
-* Cabal
-
-What's more it seems to me you have changed two components at the same time in your comparison (Alpine 3.17.2 and GHC 9.2.7 to Alpine 3.18.2 and GHC 9.4.5).
-
-Can you try doing a comparison between the GHC versions in the same Alpine version and between Alpine versions with the same version of GHC? Additionally it'd be great if you could instead of reproducing this via stack in the dependencies (i.e. `clock`) have a dependency-less project that uses `hsc2hs` and is built *just* using cabal, reducing the amount of parts involved in this.
-
-Neither the musl GHC 9.4.5 from nixpkgs nor the one from Alpine's repos on their own can trigger the issue according to my testing.
+```suggestion
++    of 'a'..'m', 'A..M':
++      result.add char(c.uint8 + 13)
++    of 'n'..'z', 'N..Z':
++      result.add char(c.uint8 - 13)
+```
