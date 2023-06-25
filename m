@@ -1,77 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.4.0 -> unstable-2023-06-10
-Date: Sun, 25 Jun 2023 20:28:56 +0000
-Message-ID: <239826.patch.5b3a1b7c2093@nixpkgs.nixlore.dev>
-In-Reply-To: <239826@nixpkgs.nixlore.dev>
-References: <239826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tgpt: init at 1.6.11
+Date: Sun, 25 Jun 2023 20:29:08 +0000
+Message-ID: <239827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239826/commits/5b3a1b7c2093b8a33027e4a9335ed65196b2fb7f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elkowar/eww/compare/v0.4.0...25e50eda46379bccd8a7887c18ee35833e0460e8
----
- .../window-managers/eww/Cargo.lock.patch       | 11 -----------
- .../window-managers/eww/default.nix            | 18 +++++++++---------
- 2 files changed, 9 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/eww/Cargo.lock.patch
+###### Description of changes
+ChatGPT in terminal without needing API keys
 
-diff --git a/pkgs/applications/window-managers/eww/Cargo.lock.patch b/pkgs/applications/window-managers/eww/Cargo.lock.patch
-deleted file mode 100644
-index 571592b1d698..000000000000
---- a/pkgs/applications/window-managers/eww/Cargo.lock.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/Cargo.lock
--+++ b/Cargo.lock
--@@ -406,7 +406,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "eww"
---version = "0.3.0"
--+version = "0.4.0"
-- dependencies = [
--  "anyhow",
--  "bincode",
-diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
-index 4e74fcd26e77..1a728f39f8b5 100644
---- a/pkgs/applications/window-managers/eww/default.nix
-+++ b/pkgs/applications/window-managers/eww/default.nix
-@@ -11,25 +11,25 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "eww";
--  version = "0.4.0";
-+  version = "unstable-2023-06-10";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-wzgWx3QxZvCAzRKLFmo/ru8hsIQsEDNeb4cPdlEyLxE=";
-+    repo = "eww";
-+    rev = "25e50eda46379bccd8a7887c18ee35833e0460e8";
-+    hash = "sha256-8e6gHSg6FDp6nU5v89D44Tqb1lR5aQpS0lXOVqzoUS4=";
-   };
- 
--  cargoSha256 = "sha256-9RfYDF31wFYylhZv53PJpZofyCdMiUiH/nhRB2Ni/Is=";
--
--  cargoPatches = [ ./Cargo.lock.patch ];
-+  cargoHash = "sha256-dC7yVJdR7mO0n+sxWwigM1Q4tbDv5ZuOINHHlUIPdA0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ gtk3 gdk-pixbuf ] ++ lib.optional withWayland gtk-layer-shell;
- 
--  buildNoDefaultFeatures = withWayland;
--  buildFeatures = lib.optional withWayland "wayland";
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    (if withWayland then "wayland" else "x11")
-+  ];
- 
-   cargoBuildFlags = [ "--bin" "eww" ];
- 
+https://github.com/aandrew-me/tgpt
+
+Fixes #239583
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239827
+base-commit: 44f0ba620c6bc1f91bcf9b44e1ca758fdcdf2f5c
