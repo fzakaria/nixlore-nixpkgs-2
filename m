@@ -1,17 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.18.7 -> 0.18.8
-Date: Sun, 25 Jun 2023 08:08:28 +0000
-Message-ID: <239686.r1496954658@nixpkgs.nixlore.dev>
-In-Reply-To: <239686@nixpkgs.nixlore.dev>
-References: <239686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.micawber: 0.5.4 -> 0.5.5
+Date: Sun, 25 Jun 2023 08:11:11 +0000
+Message-ID: <239664.r1496955128@nixpkgs.nixlore.dev>
+In-Reply-To: <239664@nixpkgs.nixlore.dev>
+References: <239664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239686#pullrequestreview-1496954658
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239664#pullrequestreview-1496955128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
