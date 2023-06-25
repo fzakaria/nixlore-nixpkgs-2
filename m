@@ -1,17 +1,21 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.texlive.binaries: init
-Date: Sun, 25 Jun 2023 22:05:35 +0000
-Message-ID: <239804.r1497200940@nixpkgs.nixlore.dev>
-In-Reply-To: <239804@nixpkgs.nixlore.dev>
-References: <239804@nixpkgs.nixlore.dev>
+Subject: Re: Cant get pcloud appimage to work on nixos neighter from the package or the app image itself. Help!
+Date: Sun, 25 Jun 2023 22:06:32 +0000
+Message-ID: <239661.c1606283570@nixpkgs.nixlore.dev>
+In-Reply-To: <239661@nixpkgs.nixlore.dev>
+References: <239661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239804#pullrequestreview-1497200940
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239661#issuecomment-1606283570
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work!
+Disclaimer: all of these workaround are ugly hacks depending on an EOL nixpkgs release, but it's the best we have until someone figures out the patchelf issue.
 
-I think the `getopt`-hack that makes broken scripts pass the test should be removed and `ltxfileinfo`, `installfont-tl` and `ltxfileinfo` be marked as broken (or ideally the wrapper fixed) before merging, but otherwise this should be good to go. Feel free to ignore the nits remarked below.
+Oh, hmm, I didn't try this with home-manager, and that module you linked to was meant for non-flake NixOS systems.
+
+If you use flakes though, you can solve it by having a 22.11 nixpkgs input and doing mostly the same. I adapted your flake here: https://gist.github.com/R-VdP/7da32fb0ae0f9ddb6b8f5b199d1996a7
+
+I didn't test it though, so possible that you need to fix some minor things, but it should show you the idea.
