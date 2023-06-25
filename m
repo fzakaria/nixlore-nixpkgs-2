@@ -1,15 +1,15 @@
-From: "Strum355" <Strum355@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gephi: 0.9.6 -> 0.10.1
-Date: Sat, 24 Jun 2023 20:18:00 +0000
-Message-ID: <234819.closed.1687637880@nixpkgs.nixlore.dev>
-In-Reply-To: <234819@nixpkgs.nixlore.dev>
-References: <234819@nixpkgs.nixlore.dev>
+Subject: Re: `Duplicate sshd config key` failure
+Date: Sun, 25 Jun 2023 14:09:25 +0000
+Message-ID: <234683.closed.1687702165@nixpkgs.nixlore.dev>
+In-Reply-To: <234683@nixpkgs.nixlore.dev>
+References: <234683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234819
-X-GitHub-Login: Strum355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/234683
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
