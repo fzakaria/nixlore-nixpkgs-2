@@ -1,43 +1,40 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `matrix-synapse` 1.86.0 unable to launch: `sqlite3.IntegrityError: UNIQUE constraint failed: temp_user_filters.user_id`
-Date: Sun, 25 Jun 2023 21:19:20 +0000
-Message-ID: <239833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [22.11] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Sun, 25 Jun 2023 21:26:39 +0000
+Message-ID: <239834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239833
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239834
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The upgrade to matrix-synapse 1.86.0 is causing a failure when used on at least a number of systems outside of nix https://github.com/matrix-org/synapse/issues/15809
+###### Description of changes
 
-`sqlite3.IntegrityError: UNIQUE constraint failed: temp_user_filters.user_id` is the specific error
+Backport of https://github.com/NixOS/nixpkgs/pull/239426
 
-I'm having this issue as well when I did the upgrade. I have identical output to the issue above. This version has been backported to 22.11 and 23.05.
+###### Things done
 
-This is an original software error, I do not know what can be done on this end - thought it was worth reporting here in case anyone has the same error.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Upgrade from matrix-synapse 1.85.2 to the current 23.05/22.11 commits
-2. When service starts, the above issue happens causing the server to not be able to start
-
-### Expected behavior
-
-Service is able to start.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-
-I have currently locked my nix flake to commit to 4bbecb600a1c753bd04c63a6d3a237b8f9fc1949 to keep at the previous version for now.
-
-### Notify maintainers
-
-@ma27 @fadenb @mguentner @ralith @dandellion @sumnerevans
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/239833
+GitHub: https://github.com/NixOS/nixpkgs/pull/239834
+base-commit: 35ed0af9ef36873c0b6328345f26f9aefc9f4f8b
