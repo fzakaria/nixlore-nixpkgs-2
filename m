@@ -1,15 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.9.2 -> 0.9.3
-Date: Sun, 25 Jun 2023 21:53:11 +0000
-Message-ID: <239829.merged.1687729991@nixpkgs.nixlore.dev>
-In-Reply-To: <239829@nixpkgs.nixlore.dev>
-References: <239829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.texlive.binaries: init
+Date: Sun, 25 Jun 2023 21:53:34 +0000
+Message-ID: <239804.rc1241297492@nixpkgs.nixlore.dev>
+In-Reply-To: <239804.patch.3b872eb4383c@nixpkgs.nixlore.dev>
+References: <239804@nixpkgs.nixlore.dev> <239804.patch.3b872eb4383c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239829
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239804#discussion_r1241297492
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea64037df32dc59adceb57d5f12e34995b717679.
+> diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+> @@ -210,4 +210,113 @@
+> [...]
+> +          esac
+> +
+> +          case "$base" in
+> +            ${lib.concatStringsSep "|" (ignoreExitCode ++ noArg)})
+> +              ignoreExitCode=1 ;;
+> +          esac
+> +
+> +          if testBin ; then : ; else
+
+```suggestion
+          if ! testBin ; then
+```
