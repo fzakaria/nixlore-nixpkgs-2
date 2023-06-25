@@ -1,79 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.stdlibs: init at 2022.10.9
-Date: Sun, 25 Jun 2023 20:23:00 +0000
-Message-ID: <239825.patch.db1067257254@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.trailrunner: init at 1.4.0
+Date: Sun, 25 Jun 2023 20:23:01 +0000
+Message-ID: <239825.patch.fe0f51280653@nixpkgs.nixlore.dev>
 In-Reply-To: <239825@nixpkgs.nixlore.dev>
 References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/db1067257254b9e4eea3e0b940d626568f849897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/fe0f51280653081262f90f438c6b89e8f079ea6c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stdlibs/default.nix        | 40 +++++++++++++++++++
+ .../python-modules/trailrunner/default.nix    | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/stdlibs/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trailrunner/default.nix
 
-diff --git a/pkgs/development/python-modules/stdlibs/default.nix b/pkgs/development/python-modules/stdlibs/default.nix
+diff --git a/pkgs/development/python-modules/trailrunner/default.nix b/pkgs/development/python-modules/trailrunner/default.nix
 new file mode 100644
-index 000000000000..4d3398d326c3
+index 000000000000..04cf6b0c071f
 --- /dev/null
-+++ b/pkgs/development/python-modules/stdlibs/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/trailrunner/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
++, pathspec
 +, pythonOlder
++, unittestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "stdlibs";
-+  version = "2022.10.9";
++  pname = "trailrunner";
++  version = "1.4.0";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "omnilib";
-+    repo = "stdlibs";
++    repo = "trailrunner";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-HkGZw58gQGd8mHnCP4aF6JWXxlpIIfe7B//HJiHVwA4=";
++    hash = "sha256-qtEBr22yyj6WcSfyYr/4r0IuuMJ6chFFqnmb+uMfQPA=";
 +  };
 +
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  propagatedBuildInputs = [
++    pathspec
++  ];
++
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
 +
 +  pythonImportsCheck = [
-+    "stdlibs"
++    "trailrunner"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Overview of the Python stdlib";
-+    homepage = "https://github.com/omnilib/stdlibs";
-+    changelog = "https://github.com/omnilib/stdlibs/blob/${version}/CHANGELOG.md";
++    description = "Module to walk paths and run things";
++    homepage = "https://github.com/omnilib/trailrunner";
++    changelog = "https://github.com/omnilib/trailrunner/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e3da0968bf55..8c203d79007f 100644
+index 8c203d79007f..398f2e7f24b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11794,6 +11794,8 @@ self: super: with self; {
+@@ -12436,6 +12436,8 @@ self: super: with self; {
  
-   stdlib-list = callPackage ../development/python-modules/stdlib-list { };
+   trackpy = callPackage ../development/python-modules/trackpy { };
  
-+  stdlibs = callPackage ../development/python-modules/stdlibs { };
++  trailrunner = callPackage ../development/python-modules/trailrunner {};
 +
-   steamodd = callPackage ../development/python-modules/steamodd { };
+   trainer = callPackage ../development/python-modules/trainer {};
  
-   steamship = callPackage ../development/python-modules/steamship { };
+   traitlets = callPackage ../development/python-modules/traitlets { };
