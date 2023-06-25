@@ -1,19 +1,27 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
-Date: Sun, 25 Jun 2023 16:07:34 +0000
-Message-ID: <238100.c1606145190@nixpkgs.nixlore.dev>
-In-Reply-To: <238100@nixpkgs.nixlore.dev>
-References: <238100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scaphandre: init at 0.5.0
+Date: Sun, 25 Jun 2023 16:33:40 +0000
+Message-ID: <238462.rc1241234669@nixpkgs.nixlore.dev>
+In-Reply-To: <238462.patch.9656c71cf789@nixpkgs.nixlore.dev>
+References: <238462@nixpkgs.nixlore.dev> <238462.patch.9656c71cf789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#issuecomment-1606145190
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238462#discussion_r1241234669
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go 1.21 will download and run any Go toolchain built code references by default. I think this is something NixOS should disable, or at minimum communicate about. I'm not even convinced this behavior will work out of the box on NixOS since the `go` downloaded toolchains will presumably be pre-build and dynamically linked (this is conjecture).  
-See [Go Toolchains](https://tip.golang.org/doc/toolchain). The [Go toolchain selection](https://tip.golang.org/doc/toolchain#select) section should be enough for a quick overview.
+> diff --git a/pkgs/servers/scaphandre/default.nix b/pkgs/servers/scaphandre/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +, openssl
+> +, powercap
+> +, runCommand
+> +, dieHook
+> +}:
+> +
+> +let
+> +  scaphandre = rustPlatform.buildRustPackage rec {
 
-Has this been discussed? Is there a NixOS policy that applies here?  
-Has this feature been tested?
+why bothering with a let binding here?
