@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 23.3.3.52 -> 23.3.5.9
-Date: Sun, 25 Jun 2023 18:12:29 +0000
-Message-ID: <239791.c1606201612@nixpkgs.nixlore.dev>
-In-Reply-To: <239791@nixpkgs.nixlore.dev>
-References: <239791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 114.0.1-2 -> 114.0.2-1
+Date: Sun, 25 Jun 2023 18:13:28 +0000
+Message-ID: <239667.r1497156592@nixpkgs.nixlore.dev>
+In-Reply-To: <239667@nixpkgs.nixlore.dev>
+References: <239667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239791#issuecomment-1606201612
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239667#pullrequestreview-1497156592
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build clickhouse
+Approved.
+
+Basic manual browsing tests pass on NixOS x86_64-linux.
+
+Reviewed-by: squalus <squalus@users.noreply.github.com>
