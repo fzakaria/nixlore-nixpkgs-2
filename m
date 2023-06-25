@@ -1,18 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
-Date: Sun, 25 Jun 2023 15:55:27 +0000
-Message-ID: <238303.r1497120824@nixpkgs.nixlore.dev>
-In-Reply-To: <238303@nixpkgs.nixlore.dev>
-References: <238303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_21: init at 1.21rc3
+Date: Sun, 25 Jun 2023 16:07:34 +0000
+Message-ID: <238100.c1606145190@nixpkgs.nixlore.dev>
+In-Reply-To: <238100@nixpkgs.nixlore.dev>
+References: <238100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#pullrequestreview-1497120824
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238100#issuecomment-1606145190
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be two commits as far as I can tell.
-One marking textpieces broken in the newer version, and one updating blueprint-compiler.
+Go 1.21 will download and run any Go toolchain built code references by default. I think this is something NixOS should disable, or at minimum communicate about. I'm not even convinced this behavior will work out of the box on NixOS since the `go` downloaded toolchains will presumably be pre-build and dynamically linked (this is conjecture).  
+See [Go Toolchains](https://tip.golang.org/doc/toolchain). The [Go toolchain selection](https://tip.golang.org/doc/toolchain#select) section should be enough for a quick overview.
 
-Otherwise this looks good.
+Has this been discussed? Is there a NixOS policy that applies here?  
+Has this feature been tested?
