@@ -1,91 +1,38 @@
-From: "Julian Todd" <julian@goatchurch.org.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tunnelx: init at 2023-07-nix
-Date: Sun, 25 Jun 2023 13:26:32 +0000
-Message-ID: <239739.patch.35ec55c81382@nixpkgs.nixlore.dev>
-In-Reply-To: <239739@nixpkgs.nixlore.dev>
-References: <239739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunwind: mark supported on loongarch64
+Date: Sun, 25 Jun 2023 13:28:03 +0000
+Message-ID: <239740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739/commits/35ec55c81382ed0744782ec0b09d1908fd281b17
-X-GitHub-Login: goatchurchprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239740
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/tunnelx/default.nix | 52 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/gis/tunnelx/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/gis/tunnelx/default.nix b/pkgs/applications/gis/tunnelx/default.nix
-new file mode 100644
-index 000000000000..821900a9d465
---- /dev/null
-+++ b/pkgs/applications/gis/tunnelx/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, jdk
-+, jre
-+, survex
-+, makeWrapper
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tunnelx";
-+  version = "2023-07-nix";
-+
-+  src = fetchFromGitHub {
-+    owner = "CaveSurveying";
-+    repo = "tunnelx";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-H6lHqc9on/pv/KihNcaHPwbWf4JXRkeRqNoYq6yVKqM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    jdk
-+  ];
-+
-+  runtimeInputs = [
-+    survex
-+  ];
-+
-+  buildPhase = ''
-+    javac -d . src/*.java
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/java
-+    cp -r symbols Tunnel tutorials $out/java
-+    makeWrapper ${jre}/bin/java $out/bin/tunnelx \
-+      --add-flags "-cp $out/java Tunnel.MainBox" \
-+      --set SURVEX_EXECUTABLE_DIR ${survex}/bin/ \
-+      --set TUNNEL_USER_DIR $out/java/
-+  '';
-+
-+  meta = with lib; {
-+    description = "A program for drawing cave surveys in 2D";
-+    homepage = "https://github.com/CaveSurveying/tunnelx/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ goatchurchprime ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e47cf73c516..b45c56f43eeb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40202,6 +40202,8 @@ with pkgs;
- 
-   trufflehog = callPackage ../tools/security/trufflehog { };
- 
-+  tunnelx = callPackage ../applications/gis/tunnelx { };
-+
-   tvbrowser = callPackage ../applications/misc/tvbrowser { };
- 
-   tvheadend = callPackage ../servers/tvheadend { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239740
+base-commit: 32deda9ec08f550e4e0ece7708c4b674b2ca0dda
