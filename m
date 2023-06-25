@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yfinance: 0.2.20 -> 0.2.22
-Date: Sun, 25 Jun 2023 20:17:06 +0000
-Message-ID: <239823.patch.825f4e8b77b5@nixpkgs.nixlore.dev>
-In-Reply-To: <239823@nixpkgs.nixlore.dev>
-References: <239823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacer: 0.1.7 -> 0.1.8
+Date: Sun, 25 Jun 2023 20:21:33 +0000
+Message-ID: <239793.r1497184382@nixpkgs.nixlore.dev>
+In-Reply-To: <239793@nixpkgs.nixlore.dev>
+References: <239793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239823/commits/825f4e8b77b5431832ea181b3c19990deef2b214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239793#pullrequestreview-1497184382
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 935a82415293..6ab647eaaca8 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.20";
-+  version = "0.2.22";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-uFIfhu7Sq4yQAzEfegIo0xyok1Bo8M/esg6bZCIWO18=";
-+    hash = "sha256-+a972VZuNgf666VitrPSfRbcZbA49zlTIXbGWioKROc=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: marsam <marsam@users.noreply.github.com>
