@@ -1,25 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Sun, 25 Jun 2023 12:36:57 +0000
-Message-ID: <239426.c1606068066@nixpkgs.nixlore.dev>
-In-Reply-To: <239426@nixpkgs.nixlore.dev>
-References: <239426@nixpkgs.nixlore.dev>
+Subject: Re: Changing pkgsMusl.haskell.compiler.ghc927 to .ghc945: segmentation fault with hsc2hs-created executable
+Date: Sun, 25 Jun 2023 13:04:18 +0000
+Message-ID: <239357.c1606082635@nixpkgs.nixlore.dev>
+In-Reply-To: <239357@nixpkgs.nixlore.dev>
+References: <239357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239426#issuecomment-1606068066
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239357#issuecomment-1606082635
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Can you try narrowing this down? Currently we have a lot of moving parts and so we'll have to narrow down the interaction of what parts causes this:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-239426-to-release-23.05 origin/release-23.05
-cd .worktree/backport-239426-to-release-23.05
-git checkout -b backport-239426-to-release-23.05
-ancref=$(git merge-base 2fe5772bfa154c81b9792c91427ecb72f320b455 b6e0f9e050f01e8a9a0733c969926a9e01b521d5)
-git cherry-pick -x $ancref..b6e0f9e050f01e8a9a0733c969926a9e01b521d5
-```
+* Alpine
+* Nixpkgs
+* GHC
+* Docker
+* Stack
+* Cabal
+
+What's more it seems to me you have changed two components at the same time in your comparison (Alpine 3.17.2 and GHC 9.2.7 to Alpine 3.18.2 and GHC 9.4.5).
+
+Can you try doing a comparison between the GHC versions in the same Alpine version and between Alpine versions with the same version of GHC? Additionally it'd be great if you could instead of reproducing this via stack in the dependencies (i.e. `clock`) have a dependency-less project that uses `hsc2hs` and is built *just* using cabal, reducing the amount of parts involved in this.
+
+Neither the musl GHC 9.4.5 from nixpkgs nor the one from Alpine's repos on their own can trigger the issue according to my testing.
