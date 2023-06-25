@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tela-icon-theme: 2023-02-03 -> 2023-06-25
-Date: Sun, 25 Jun 2023 14:53:52 +0000
-Message-ID: <239762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tela-icon-theme: 2023-02-03 -> 2023-06-25
+Date: Sun, 25 Jun 2023 14:53:53 +0000
+Message-ID: <239762.patch.ca6f61927794@nixpkgs.nixlore.dev>
+In-Reply-To: <239762@nixpkgs.nixlore.dev>
+References: <239762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239762/commits/ca6f61927794c25e97e16bc03c5fa0b2a14e38fd
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/vinceliuice/tela-icon-theme/compare/2023-02-03...2023-06-25
 
 Changelog: https://github.com/vinceliuice/Tela-icon-theme/releases/tag/2023-06-25
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239762
-base-commit: a06cc8c85e46ba5863e669b94fb3047c1c657b43
+ pkgs/data/icons/tela-icon-theme/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/tela-icon-theme/default.nix b/pkgs/data/icons/tela-icon-theme/default.nix
+index 2b98e09eca29..f77ab73032c3 100644
+--- a/pkgs/data/icons/tela-icon-theme/default.nix
++++ b/pkgs/data/icons/tela-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "tela-icon-theme";
+-  version = "2023-02-03";
++  version = "2023-06-25";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+-    repo = pname;
++    repo = "tela-icon-theme";
+     rev = version;
+-    sha256 = "sha256-W3gGn4ioTg/iOWTa5hfwx6FWzpFilpG8IXwaO5/YAvk=";
++    hash = "sha256-tv0C4mW2A3dScUXBWa7a3lkG4lPIjZTsj5b1/oEVuiw=";
+   };
+ 
+   nativeBuildInputs = [ gtk3 jdupes ];
+@@ -35,6 +35,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = with lib; {
+     description = "A flat colorful Design icon theme";
+     homepage = "https://github.com/vinceliuice/tela-icon-theme";
++    changelog = "https://github.com/vinceliuice/Tela-icon-theme/releases/tag/${src.rev}";
+     license = licenses.gpl3Only;
+     # darwin systems use case-insensitive filesystems that cause hash mismatches
+     platforms = subtractLists platforms.darwin platforms.unix;
