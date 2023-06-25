@@ -1,17 +1,15 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: fix build on darwin
-Date: Sun, 25 Jun 2023 12:00:24 +0000
-Message-ID: <239656.r1497036731@nixpkgs.nixlore.dev>
-In-Reply-To: <239656@nixpkgs.nixlore.dev>
-References: <239656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwm: 44.0.0-beta1 -> 44.3.0; enable updater
+Date: Sun, 25 Jun 2023 12:05:59 +0000
+Message-ID: <239625.merged.1687694759@nixpkgs.nixlore.dev>
+In-Reply-To: <239625@nixpkgs.nixlore.dev>
+References: <239625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239656#pullrequestreview-1497036731
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239625
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ruixi-rebirth <Ruixi-rebirth@users.noreply.github.com>
+Merged into master as 175e9d1f00c41b49606e4eacbc1bfe396641e90f.
