@@ -1,118 +1,114 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python311Packages.usort: init at 1.1.0b2
-Date: Sun, 25 Jun 2023 20:23:03 +0000
-Message-ID: <239825.patch.b5843e3c6844@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python311Packages.ufmt: init at 2.1.0
+Date: Sun, 25 Jun 2023 20:23:04 +0000
+Message-ID: <239825.patch.b01137d267a1@nixpkgs.nixlore.dev>
 In-Reply-To: <239825@nixpkgs.nixlore.dev>
 References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/b5843e3c6844ea01cbabfb4b574033651c36a660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/b01137d267a169659e0fc45bafab6016ecd7899d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/usort/default.nix          | 65 +++++++++++++++++++
+ .../python-modules/ufmt/default.nix           | 61 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/usort/default.nix
+ 3 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ufmt/default.nix
 
-diff --git a/pkgs/development/python-modules/usort/default.nix b/pkgs/development/python-modules/usort/default.nix
+diff --git a/pkgs/development/python-modules/ufmt/default.nix b/pkgs/development/python-modules/ufmt/default.nix
 new file mode 100644
-index 000000000000..2f61e8847ac6
+index 000000000000..cc510c0fa76f
 --- /dev/null
-+++ b/pkgs/development/python-modules/usort/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/ufmt/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
-+, attrs
++, black
 +, buildPythonPackage
 +, click
 +, fetchFromGitHub
-+, hatch-vcs
-+, hatchling
++, flit-core
 +, libcst
 +, moreorless
 +, pythonOlder
-+, stdlibs
-+, toml
++, tomlkit
 +, trailrunner
++, typing-extensions
 +, unittestCheckHook
-+, volatile
++, usort
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "usort";
-+  version = "1.1.0b2";
++  pname = "ufmt";
++  version = "2.1.0";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "facebook";
-+    repo = "usort";
++    owner = "omnilib";
++    repo = "ufmt";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-c3gQ+f/BRgM+Nwc+mEP7dcmig7ws7FqL5zwQhNJJlsI=";
++    hash = "sha256-eQIbSC0Oxi6JD7/3o2y9f+KhT8GIiFiYiV4A3QBoWl0=";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
 +  nativeBuildInputs = [
-+    hatch-vcs
-+    hatchling
++    flit-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    attrs
++    black
 +    click
 +    libcst
 +    moreorless
-+    stdlibs
-+    toml
++    tomlkit
 +    trailrunner
++    typing-extensions
++    usort
 +  ];
 +
 +  nativeCheckInputs = [
 +    unittestCheckHook
-+    volatile
 +  ];
 +
 +  pythonImportsCheck = [
-+    "usort"
++    "ufmt"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Safe, minimal import sorting for Python projects";
-+    homepage = "https://github.com/facebook/usort";
-+    changelog = "https://github.com/facebook/usort/blob/${version}/CHANGELOG.md";
++    description = "Safe, atomic formatting with black and usort";
++    homepage = "https://github.com/omnilib/ufmt";
++    changelog = "https://github.com/omnilib/ufmt/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f908fb2b36f8..976e0bd275b2 100644
+index 976e0bd275b2..34eb1e3b5cce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13623,6 +13623,8 @@ with pkgs;
+@@ -14003,6 +14003,8 @@ with pkgs;
  
-   usbmuxd2 = callPackage ../tools/misc/usbmuxd2 { };
+   udunits = callPackage ../development/libraries/udunits { };
  
-+  usort = with python3Packages; toPythonApplication usort;
++  ufmt = with python3Packages; toPythonApplication ufmt;
 +
-   ustreamer = callPackage ../applications/video/ustreamer { };
+   uftp = callPackage ../servers/uftp { };
  
-   usync = callPackage ../applications/misc/usync { };
+   uhttpmock = callPackage ../development/libraries/uhttpmock { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc3cab4eb8d5..80be8f95b834 100644
+index 80be8f95b834..031620cec402 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12850,6 +12850,8 @@ self: super: with self; {
+@@ -12694,6 +12694,8 @@ self: super: with self; {
+     inherit (pkgs.xorg) libX11 libXext;
+   };
  
-   ush = callPackage ../development/python-modules/ush { };
- 
-+  usort = callPackage ../development/python-modules/usort { };
++  ufmt = callPackage ../development/python-modules/ufmt { };
 +
-   utils = callPackage ../development/python-modules/utils { };
+   ufo2ft = callPackage ../development/python-modules/ufo2ft { };
  
-   uuid = callPackage ../development/python-modules/uuid { };
+   ufoLib2 = callPackage ../development/python-modules/ufoLib2 { };
