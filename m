@@ -1,41 +1,38 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Sergey Kazenyuk" <kazenyuk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.joystick: 20.1.0 -> 20.1.9
-Date: Sun, 25 Jun 2023 03:04:59 +0000
-Message-ID: <239677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.joystick: 20.1.0 -> 20.1.9
+Date: Sun, 25 Jun 2023 03:05:00 +0000
+Message-ID: <239677.patch.d815a47e92da@nixpkgs.nixlore.dev>
+In-Reply-To: <239677@nixpkgs.nixlore.dev>
+References: <239677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239677/commits/d815a47e92da52341e8442a68e9ea32c0453b3aa
 X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/xbmc/peripheral.joystick/releases/tag/20.1.9-Nexus
-https://github.com/xbmc/peripheral.joystick/compare/20.1.0-Nexus...20.1.9-Nexus
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239677
-base-commit: f742512ccc99e6ac457d6d4ddce78f283c4bbfde
+ pkgs/applications/video/kodi/addons/joystick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/joystick/default.nix b/pkgs/applications/video/kodi/addons/joystick/default.nix
+index 506bbf5f0f12..9da9d8bb7b59 100644
+--- a/pkgs/applications/video/kodi/addons/joystick/default.nix
++++ b/pkgs/applications/video/kodi/addons/joystick/default.nix
+@@ -2,13 +2,13 @@
+ buildKodiBinaryAddon rec {
+   pname = namespace;
+   namespace = "peripheral.joystick";
+-  version = "20.1.0";
++  version = "20.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = namespace;
+     rev = "${version}-${rel}";
+-    sha256 = "sha256-LdagiN0bVanmGkAy9APbP1TW68KES7BIy5PXgUzksJQ=";
++    sha256 = "sha256-xJh9Rj+PcxrgGomEsKnQcO/yZDQCnG6gNBwfK2JGuNA=";
+   };
+ 
+   extraBuildInputs = [ tinyxml udev ];
