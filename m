@@ -1,134 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wolfssl: 5.5.4 -> 5.6.3
-Date: Sun, 25 Jun 2023 07:18:37 +0000
-Message-ID: <239027.c1605909947@nixpkgs.nixlore.dev>
-In-Reply-To: <239027@nixpkgs.nixlore.dev>
-References: <239027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine: fix gstreamer on WoW builds
+Date: Sun, 25 Jun 2023 07:26:23 +0000
+Message-ID: <238991.merged.1687677983@nixpkgs.nixlore.dev>
+In-Reply-To: <238991@nixpkgs.nixlore.dev>
+References: <238991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239027#issuecomment-1605909947
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238991
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  15 packages marked as broken and skipped:
-
-- aqemu
-- linuxKernel.packages.hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- qemu_xen
-- qemu_xen-light
-- qemu_xen-light.debug
-- qemu_xen-light.ga
-- qemu_xen.debug
-- qemu_xen.ga
-- qemu_xen_4_15
-- qemu_xen_4_15-light
-- qemu_xen_4_15-light.debug
-- qemu_xen_4_15-light.ga
-- qemu_xen_4_15.debug
-- qemu_xen_4_15.ga
-
-  28 packages failed to build:
-
-- linuxKernel.packages.linux_4_14.virtualbox
-- linuxPackages_4_14_hardened.virtualbox (linuxKernel.packages.linux_4_14_hardened.virtualbox)
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxPackages_5_15_hardened.virtualbox (linuxKernel.packages.linux_5_15_hardened.virtualbox)
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxPackages_5_4_hardened.virtualbox (linuxKernel.packages.linux_5_4_hardened.virtualbox)
-- linuxPackages.virtualbox (linuxKernel.packages.linux_6_1.virtualbox)
-- linuxPackages_hardened.virtualbox (linuxPackages_6_1_hardened.virtualbox)
-- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_3.virtualbox)
-- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
-- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
-- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
-- linuxPackages_testing_bcachefs.virtualbox (linuxKernel.packages.linux_testing_bcachefs.virtualbox)
-- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
-- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-- virtualbox
-- virtualbox.modsrc
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-
-  67 packages built:
-
-- alpine-make-vm-image
-- cloud-init
-- cloud-init.dist
-- cloud-utils
-- cloud-utils.guest
-- colima
-- cot (python310Packages.cot)
-- cot.dist (python310Packages.cot.dist)
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- gnome.gnome-boxes
-- guestfs-tools
-- libguestfs
-- libubox
-- libubox-mbedtls
-- libubox-nossl
-- libubox-wolfssl
-- lima
-- lima-bin
-- multipass
-- netifd
-- open-watcom-bin
-- open-watcom-bin-unwrapped
-- out-of-tree
-- python310Packages.guestfs
-- python310Packages.guestfs.dist
-- python311Packages.cot
-- python311Packages.cot.dist
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- qemu
-- qemu-utils
-- qemu.debug
-- qemu.ga
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- qemu_kvm
-- qemu_kvm.debug
-- qemu_kvm.ga
-- qemu_test
-- qemu_test.debug
-- qemu_test.ga
-- qtemu
-- quickemu
-- rpcs3
-- simh
-- solo5
-- solo5.debug
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- ubus
-- uci
-- uclient
-- uqmi
-- ustream-ssl
-- ustream-ssl-mbedtls
-- ustream-ssl-wolfssl
-- vagrant
-- vde2
-- wolfssl
-- wolfssl.dev
-- wolfssl.doc
-- wolfssl.lib
-- zpool-auto-expand-partitions
+Merged into master as c07741265292d6fc5b0e499072ea9f4b1124744b.
