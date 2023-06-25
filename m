@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unityhub on unstable(3.4.2) can't open Unity Editor 2019.4.39f1
-Date: Sun, 25 Jun 2023 19:11:27 +0000
-Message-ID: <236381.c1606223636@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 19:28:33 +0000
+Message-ID: <236381.c1606228831@nixpkgs.nixlore.dev>
 In-Reply-To: <236381@nixpkgs.nixlore.dev>
 References: <236381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236381#issuecomment-1606223636
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236381#issuecomment-1606228831
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been putting off actually testing locally, but since multiple people are having this problem, I'll see if I have any luck reproducing this on 2019 later today.
+I tried manually initializing a project by extracting the template from the given path under the installed Unity version. Seems like it still exits Unity on launch with the same `127` exit code.
