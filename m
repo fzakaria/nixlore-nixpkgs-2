@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.33.2 -> 0.34.3
-Date: Sun, 25 Jun 2023 22:19:05 +0000
-Message-ID: <239792.merged.1687731545@nixpkgs.nixlore.dev>
-In-Reply-To: <239792@nixpkgs.nixlore.dev>
-References: <239792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helmPlugins.helm-s3: 0.10.0 -> 0.14.0
+Date: Sun, 25 Jun 2023 22:24:49 +0000
+Message-ID: <239838.c1606287985@nixpkgs.nixlore.dev>
+In-Reply-To: <239838@nixpkgs.nixlore.dev>
+References: <239838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239792
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838#issuecomment-1606287985
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 276e0c111dcf92a687b8a7f44c6e369071d78265.
+Result of `nixpkgs-review pr 239838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubernetes-helmPlugins.helm-s3
