@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spacer: 0.1.7 -> 0.1.8
-Date: Sun, 25 Jun 2023 19:22:51 +0000
-Message-ID: <239793.rc1241268739@nixpkgs.nixlore.dev>
-In-Reply-To: <239793.patch.60beed2c8508@nixpkgs.nixlore.dev>
-References: <239793@nixpkgs.nixlore.dev> <239793.patch.60beed2c8508@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 19:24:11 +0000
+Message-ID: <239793.rc1241268982@nixpkgs.nixlore.dev>
+In-Reply-To: <239793.rc1241268739@nixpkgs.nixlore.dev>
+References: <239793@nixpkgs.nixlore.dev> <239793.rc1241268739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239793#discussion_r1241268739
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239793#discussion_r1241268982
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # Cargo.lock is outdated
 >    preConfigure = ''
 
-I think this `preConfigure` is not needed anymore. Would you mind removing it?
+good catch!
