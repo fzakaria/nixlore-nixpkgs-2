@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinygltf: 2.8.7 -> 2.8.13
-Date: Sun, 25 Jun 2023 01:30:15 +0000
-Message-ID: <239668.patch.3be62ed44c20@nixpkgs.nixlore.dev>
-In-Reply-To: <239668@nixpkgs.nixlore.dev>
-References: <239668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: misc fixes
+Date: Sun, 25 Jun 2023 01:40:18 +0000
+Message-ID: <239622.c1605815143@nixpkgs.nixlore.dev>
+In-Reply-To: <239622@nixpkgs.nixlore.dev>
+References: <239622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239668/commits/3be62ed44c20f13b85085004b97e6cb90b5c96b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239622#issuecomment-1605815143
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tinygltf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/tinygltf/default.nix b/pkgs/development/libraries/tinygltf/default.nix
-index 4f965c653850..20fef5491035 100644
---- a/pkgs/development/libraries/tinygltf/default.nix
-+++ b/pkgs/development/libraries/tinygltf/default.nix
-@@ -6,14 +6,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.8.7";
-+  version = "2.8.13";
-   pname = "tinygltf";
- 
-   src = fetchFromGitHub {
-     owner = "syoyo";
-     repo = "tinygltf";
-     rev = "v${version}";
--    hash = "sha256-uQlv+mUWnqUJIXnPf2pVuRg1akcXAfqyBIzPPmm4Np4=";
-+    hash = "sha256-eyCa52wlV4RLATp4RE3+5hLSdSNWxLgz7MjdgMqsais=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+@mdarocha, 6c639e869c1fa420c707724eeba107a5017df0d2 is where roslyn started picking up the sdk dependency.  I guess that makes sense, so I'm comfortable with removing extended-deps now.
