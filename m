@@ -1,17 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.5.0 -> 1.6.0
-Date: Sun, 25 Jun 2023 08:06:29 +0000
-Message-ID: <239662.r1496953872@nixpkgs.nixlore.dev>
-In-Reply-To: <239662@nixpkgs.nixlore.dev>
-References: <239662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyro-ppl: 1.8.4 -> 1.8.5
+Date: Sun, 25 Jun 2023 08:07:47 +0000
+Message-ID: <239699.r1496954446@nixpkgs.nixlore.dev>
+In-Reply-To: <239699@nixpkgs.nixlore.dev>
+References: <239699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239662#pullrequestreview-1496953872
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239699#pullrequestreview-1496954446
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
