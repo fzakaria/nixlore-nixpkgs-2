@@ -1,19 +1,27 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kicad-unstable: 2023-04-14 -> 2023-06-24
-Date: Sun, 25 Jun 2023 04:32:15 +0000
-Message-ID: <232600.r1496890908@nixpkgs.nixlore.dev>
-In-Reply-To: <232600@nixpkgs.nixlore.dev>
-References: <232600@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 04:49:01 +0000
+Message-ID: <232600.rc1241029585@nixpkgs.nixlore.dev>
+In-Reply-To: <232600.rc1241027575@nixpkgs.nixlore.dev>
+References: <232600@nixpkgs.nixlore.dev> <232600.rc1241027575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600#pullrequestreview-1496890908
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600#discussion_r1241029585
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    rev = "b82f0bb416f100f9105ccccf1995872b29302461";
+> +    hash = "sha256-H/UQsqyfdnlESBe7yRu6nK/0dakQkAfeFaZNwjCMvdM=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace diffimg/test.py \
+> +      --replace "from diff import diff" "from diffimg.diff import diff"
+> +  '';
 
-I'm not familiar with KiCad, but these changes look perfectly sane to me.
-
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+good point, done
