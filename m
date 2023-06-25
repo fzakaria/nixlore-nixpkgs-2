@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano-wallet: 25.0 -> 25.1
-Date: Sun, 25 Jun 2023 19:22:23 +0000
-Message-ID: <239817.patch.b8c958d270c7@nixpkgs.nixlore.dev>
-In-Reply-To: <239817@nixpkgs.nixlore.dev>
-References: <239817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacer: 0.1.7 -> 0.1.8
+Date: Sun, 25 Jun 2023 19:22:51 +0000
+Message-ID: <239793.rc1241268739@nixpkgs.nixlore.dev>
+In-Reply-To: <239793.patch.60beed2c8508@nixpkgs.nixlore.dev>
+References: <239793@nixpkgs.nixlore.dev> <239793.patch.60beed2c8508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239817/commits/b8c958d270c7bf436981617441260d1d29f4d7e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239793#discussion_r1241268739
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nano-wallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/spacer/default.nix b/pkgs/tools/misc/spacer/default.nix
+> @@ -5,16 +5,16 @@
+> [...]
+> +    hash = "sha256-F2PrBlS9uL6BQtjNNabCpl3ofavsUGlBy/Hotm42Oec=";
+>    };
+>  
+> -  cargoHash = "sha256-z7igJc8HHqpiY2an4hFWoZElwgF5NUA+TFPqxuowC/w=";
+> +  cargoHash = "sha256-aeXvqgSKRvm9W6sc5XCkwhMYUncj8pEPyQpYQr+fj7Y=";
+>  
+>    # Cargo.lock is outdated
+>    preConfigure = ''
 
-diff --git a/pkgs/applications/blockchains/nano-wallet/default.nix b/pkgs/applications/blockchains/nano-wallet/default.nix
-index c5dbb5741efd..aa5222a50e7e 100644
---- a/pkgs/applications/blockchains/nano-wallet/default.nix
-+++ b/pkgs/applications/blockchains/nano-wallet/default.nix
-@@ -4,14 +4,14 @@
- stdenv.mkDerivation rec {
- 
-   pname = "nano-wallet";
--  version = "25.0";
-+  version = "25.1";
- 
-   src = fetchFromGitHub {
-     owner = "nanocurrency";
-     repo = "nano-node";
-     rev = "V${version}";
-     fetchSubmodules = true;
--    hash = "sha256-VHefXHUj08k53+8mAAhbR31F5uDmIxBFR1hfGfrrugM=";
-+    hash = "sha256-YvYEXHC8kxviZLQwINs+pS61wITSfqfrrPmlR+zNRoE=";
-   };
- 
-   cmakeFlags = let
+I think this `preConfigure` is not needed anymore. Would you mind removing it?
