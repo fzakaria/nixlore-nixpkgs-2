@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.autograd: 1.5 -> 1.6.2
-Date: Sun, 25 Jun 2023 08:14:37 +0000
-Message-ID: <239642.r1496955770@nixpkgs.nixlore.dev>
-In-Reply-To: <239642@nixpkgs.nixlore.dev>
-References: <239642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compressFirmwareXz: preserve meta attributes
+Date: Sun, 25 Jun 2023 08:16:48 +0000
+Message-ID: <239658.rc1241086254@nixpkgs.nixlore.dev>
+In-Reply-To: <239658.rc1241065206@nixpkgs.nixlore.dev>
+References: <239658@nixpkgs.nixlore.dev> <239658.rc1241065206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239642#pullrequestreview-1496955770
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239658#discussion_r1241086254
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+> @@ -1,8 +1,8 @@
+> -{ runCommand }:
+> +{ runCommand, lib }:
+>  
+>  firmware:
+>  
+> -runCommand "${firmware.name}-xz" {} ''
+> +(runCommand "${firmware.name}-xz" {} ''
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Yeah, looks like that could use some improvement.
