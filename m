@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotdl: 4.1.10 -> 4.1.11
-Date: Sun, 25 Jun 2023 19:09:51 +0000
-Message-ID: <239813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotdl: 4.1.10 -> 4.1.11
+Date: Sun, 25 Jun 2023 19:09:52 +0000
+Message-ID: <239813.patch.275579cfe76b@nixpkgs.nixlore.dev>
+In-Reply-To: <239813@nixpkgs.nixlore.dev>
+References: <239813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239813/commits/275579cfe76b2d031b8553a1ffd70bf4b6ee314e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/spotDL/spotify-downloader/compare/refs/tags/v4.1.10...v4.1.11
 
 Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.1.10
-
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/225101216)
-
-Fixes #239733
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239813
-base-commit: 40b70178a00de554d8a38785803e0db6328550c8
+ pkgs/tools/audio/spotdl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+index cd856770f79d..abd96f56dc43 100644
+--- a/pkgs/tools/audio/spotdl/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
+@@ -20,7 +20,7 @@ let
+   };
+ in python.pkgs.buildPythonApplication rec {
+   pname = "spotdl";
+-  version = "4.1.10";
++  version = "4.1.11";
+ 
+   format = "pyproject";
+ 
+@@ -28,7 +28,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "spotDL";
+     repo = "spotify-downloader";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SmyUoMOlBJZTJH19NwTKbz/vo7Oh4tGHCQrW5DVZQWQ=";
++    hash = "sha256-I/53JapzTo6VXss82/F0qO/Etwd4i6ZP9FPjaFRHwV0=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [
+@@ -85,8 +85,8 @@ in python.pkgs.buildPythonApplication rec {
+     "test_album_from_string"
+     "test_album_from_url"
+     "test_album_length"
+-    "test_artist_from_url"
+     "test_artist_from_string"
++    "test_artist_from_url"
+     "test_convert"
+     "test_download_ffmpeg"
+     "test_download_song"
+@@ -96,6 +96,7 @@ in python.pkgs.buildPythonApplication rec {
+     "test_preload_song"
+     "test_song_from_search_term"
+     "test_song_from_url"
++    "test_yt_search"
+   ];
+ 
+   makeWrapperArgs = [
