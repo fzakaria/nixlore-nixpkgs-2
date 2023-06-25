@@ -1,23 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 25 Jun 2023 14:57:20 +0000
-Message-ID: <239722.rc1241213204@nixpkgs.nixlore.dev>
-In-Reply-To: <239722.rc1241186661@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev> <239722.rc1241186661@nixpkgs.nixlore.dev>
+Subject: Package request: OpenSA (Swarm Assault [game] remake based on OpenRA)
+Date: Sun, 25 Jun 2023 14:57:57 +0000
+Message-ID: <239764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1241213204
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239764
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -687,6 +687,32 @@ rec {
->     */
->    unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
->  
-> +
-> +  /* Check if list contains only unique elements. O(n) complexity.
+**Project description**
 
-not really, `unique` requires a sorted list and is itself `O(n²)`. folding over a list and checking whether there are any equal consecutive elements is `O(n)`, and we'd have to sort the list anyway.
+Recreated Swarm Assault game in OpenRA engine.
+
+**Metadata**
+
+* homepage URL: https://github.com/Dzierzan/OpenSA
+* source URL: https://github.com/Dzierzan/OpenSA
+* license: [gpl3](https://github.com/Dzierzan/OpenSA/blob/master/COPYING)
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239764
