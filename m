@@ -1,43 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.ufmt: init at 2.1.0
-Date: Sun, 25 Jun 2023 20:22:58 +0000
-Message-ID: <239825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.moreorless: init at 0.4.0
+Date: Sun, 25 Jun 2023 20:22:59 +0000
+Message-ID: <239825.patch.c7f52b430b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <239825@nixpkgs.nixlore.dev>
+References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/c7f52b430b7f18d6847b005749e9b7e7f56bfdef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Safe, atomic formatting with black and usort
-
-https://github.com/omnilib/ufmt
-
-Fixes #239794
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239825
-base-commit: 54e9d92035ec15438a360167a1d93c0202d86f89
+ .../python-modules/moreorless/default.nix     | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/moreorless/default.nix
+
+diff --git a/pkgs/development/python-modules/moreorless/default.nix b/pkgs/development/python-modules/moreorless/default.nix
+new file mode 100644
+index 000000000000..8f849b42f137
+--- /dev/null
++++ b/pkgs/development/python-modules/moreorless/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, click
++, fetchFromGitHub
++, parameterized
++, pytestCheckHook
++, pythonOlder
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "moreorless";
++  version = "0.4.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "thatch";
++    repo = "moreorless";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-N11iqsxMGgzwW2QYeOoHQaR/aDEuoUnnd/2Mc5culN0=";
++  };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    click
++  ];
++
++  nativeCheckInputs = [
++    parameterized
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "moreorless"
++  ];
++
++  pytestFlagsArray = [
++    "moreorless/tests/click.py"
++    "moreorless/tests/general.py"
++    "moreorless/tests/patch.py"
++  ];
++
++  meta = with lib; {
++    description = "Wrapper to make difflib.unified_diff more fun to use";
++    homepage = "https://github.com/thatch/moreorless/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a8949202ad9..e3da0968bf55 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6444,6 +6444,8 @@ self: super: with self; {
+ 
+   more-properties = callPackage ../development/python-modules/more-properties { };
+ 
++  moreorless = callPackage ../development/python-modules/moreorless { };
++
+   moretools = callPackage ../development/python-modules/moretools { };
+ 
+   morfessor = callPackage ../development/python-modules/morfessor { };
