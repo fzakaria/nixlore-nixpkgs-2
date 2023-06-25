@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: enable EFI_ZBOOT for generic compression support
-Date: Sun, 25 Jun 2023 10:58:47 +0000
-Message-ID: <239721.c1606026255@nixpkgs.nixlore.dev>
-In-Reply-To: <239721@nixpkgs.nixlore.dev>
-References: <239721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fuse: init at unstable-2023-06-23
+Date: Sun, 25 Jun 2023 11:14:42 +0000
+Message-ID: <239698.r1497026997@nixpkgs.nixlore.dev>
+In-Reply-To: <239698@nixpkgs.nixlore.dev>
+References: <239698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239721#issuecomment-1606026255
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239698#pullrequestreview-1497026997
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am testing this by cross compiling a RISCV64 kernel first.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
