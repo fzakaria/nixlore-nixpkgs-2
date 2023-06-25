@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 114.0.1-2 -> 114.0.2-1
-Date: Sun, 25 Jun 2023 23:18:41 +0000
-Message-ID: <239844.patch.cded0c9a5c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <239844@nixpkgs.nixlore.dev>
-References: <239844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.autograd: 1.5 -> 1.6.2
+Date: Sun, 25 Jun 2023 23:22:06 +0000
+Message-ID: <239642.r1497231808@nixpkgs.nixlore.dev>
+In-Reply-To: <239642@nixpkgs.nixlore.dev>
+References: <239642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239844/commits/cded0c9a5c4d57ac3ff46099b6487e7a26eaa000
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239642#pullrequestreview-1497231808
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 391d7c750418d206a3213a52d72349dbb051d336)
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 4cf598d49f3e..0208b62f414f 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "114.0.1-2",
-+  "packageVersion": "114.0.2-1",
-   "source": {
--    "rev": "114.0.1-2",
--    "sha256": "1di8kfzc27wz89cfq8xgs17lyayikpmqwn5npdzllzppp0dx0894"
-+    "rev": "114.0.2-1",
-+    "sha256": "0snwwr15kd69p6xjbwcika8w04q0qgx6qmv5gy01y9gjc0hcv10q"
-   },
-   "firefox": {
--    "version": "114.0.1",
--    "sha512": "d422982e0271a68aa8064977b3a6b6f9412a30e7261ba06385c416e00e8ba0eb488d81a8929355fc92d35469d3308ec928f00e4de7248ed6390d5d900d7bce8f"
-+    "version": "114.0.2",
-+    "sha512": "1d514d09c6b964b96c6d52d54b89a89a92d53a6fe669e16a6370346c980db4d0ac6c502fa89219c71b680566b9eb982e9b3191c21f81d7326f34f6c837c0a872"
-   }
- }
+LGTM
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
