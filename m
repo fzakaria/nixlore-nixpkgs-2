@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos/flakeAutoUpgrade: init
-Date: Sat, 24 Jun 2023 10:01:45 +0000
-Message-ID: <229085.c1605349715@nixpkgs.nixlore.dev>
-In-Reply-To: <229085@nixpkgs.nixlore.dev>
-References: <229085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.46.6 -> 1.47.0
+Date: Sun, 25 Jun 2023 13:59:14 +0000
+Message-ID: <229454.c1606104550@nixpkgs.nixlore.dev>
+In-Reply-To: <229454@nixpkgs.nixlore.dev>
+References: <229454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229085#issuecomment-1605349715
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229454#issuecomment-1606104550
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/use-nix-build-inside-of-nixos-test/29566/1
+It looks like x86_64 darwin builds are failing after this https://hydra.nixos.org/build/225290219
+[c311c7c5cc5](https://github.com/NixOS/nixpkgs/commit/c311c7c5cc53618c333609d899d2c4263d74603a)
