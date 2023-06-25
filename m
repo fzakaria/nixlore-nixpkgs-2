@@ -1,17 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamesdsp-pulse: 2.4 -> 2.5.1
-Date: Sun, 25 Jun 2023 09:30:49 +0000
-Message-ID: <239468.r1496991155@nixpkgs.nixlore.dev>
-In-Reply-To: <239468@nixpkgs.nixlore.dev>
-References: <239468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.6.5 -> 23.6.6
+Date: Sun, 25 Jun 2023 10:04:44 +0000
+Message-ID: <239375.c1606001341@nixpkgs.nixlore.dev>
+In-Reply-To: <239375@nixpkgs.nixlore.dev>
+References: <239375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239468#pullrequestreview-1496991155
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239375#issuecomment-1606001341
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 239375` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+  1 package built:
+
+- qownnotes
