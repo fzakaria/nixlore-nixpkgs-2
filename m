@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depotdownloader: 2.4.7 -> 2.5.0
-Date: Sun, 25 Jun 2023 12:01:46 +0000
-Message-ID: <239482.merged.1687694506@nixpkgs.nixlore.dev>
-In-Reply-To: <239482@nixpkgs.nixlore.dev>
-References: <239482@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Wezterm (x86-64 darwin)
+Date: Sun, 25 Jun 2023 12:02:59 +0000
+Message-ID: <239384.c1606057147@nixpkgs.nixlore.dev>
+In-Reply-To: <239384@nixpkgs.nixlore.dev>
+References: <239384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239482
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1606057147
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 319c27b74fc2f2358ba8ec9160426911970934ff.
+cc @NixOS/darwin-maintainers
