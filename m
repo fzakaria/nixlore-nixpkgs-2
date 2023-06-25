@@ -1,41 +1,73 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <bstaffin@singlestore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hddfancontrol: init at 1.5.1 (plus nixos module)
-Date: Sun, 25 Jun 2023 17:56:50 +0000
-Message-ID: <239801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hddfancontrol: init at 1.5.1
+Date: Sun, 25 Jun 2023 17:56:51 +0000
+Message-ID: <239801.patch.8deb8a1fcf0c@nixpkgs.nixlore.dev>
+In-Reply-To: <239801@nixpkgs.nixlore.dev>
+References: <239801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239801/commits/8deb8a1fcf0cb1b91696fed999425cbe22e01536
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- hddfancontrol 1.5.0: new package
-- nixos/hddfancontrol: new nixos module
-
-I would like to add a nixos test, but I don't know of a good way to emulate hard drive temperature readings via smartctl or hdparm inside a qemu VM.  Suggestions are welcome for this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239801
-base-commit: ff67dad5711efe6daf0b1a0038b17093617ae502
+ pkgs/tools/system/hddfancontrol/default.nix | 34 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/system/hddfancontrol/default.nix
+
+diff --git a/pkgs/tools/system/hddfancontrol/default.nix b/pkgs/tools/system/hddfancontrol/default.nix
+new file mode 100644
+index 000000000000..5a4aeaa3a53e
+--- /dev/null
++++ b/pkgs/tools/system/hddfancontrol/default.nix
+@@ -0,0 +1,34 @@
++{ lib, python3Packages, fetchFromGitHub, hddtemp, hdparm, smartmontools }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "hddfancontrol";
++  version = "1.5.1";
++
++  src = fetchFromGitHub {
++    owner = "desbma";
++    repo = pname;
++    rev = version;
++    sha256 = "0b2grf98qnikayn18xll01dkm5pjpcjxdffgx1nyw9s0gqig8dg0";
++  };
++
++  propagatedBuildInputs = [
++    python3Packages.python-daemon
++    hddtemp
++    hdparm
++    smartmontools
++  ];
++
++  postInstall = ''
++    mkdir -p $out/etc/systemd/system
++    substitute systemd/hddfancontrol.service $out/etc/systemd/system/hddfancontrol.service \
++        --replace /usr/bin/hddfancontrol $out/bin/hddfancontrol
++    sed -i -e '/EnvironmentFile=.*/d' $out/etc/systemd/system/hddfancontrol.service
++  '';
++
++  meta = with lib; {
++    description = "Dynamically control fan speed according to hard drive temperature on Linux";
++    homepage = "https://github.com/desbma/hddfancontrol";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ benley ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b95522184b9..f84080f328e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9032,6 +9032,8 @@ with pkgs;
+ 
+   hdaps-gl = callPackage ../tools/misc/hdaps-gl { };
+ 
++  hddfancontrol = callPackage ../tools/system/hddfancontrol { };
++
+   hddtemp = callPackage ../tools/misc/hddtemp { };
+ 
+   hdf4 = callPackage ../tools/misc/hdf4 { };
