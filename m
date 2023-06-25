@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.18.7 -> 0.18.8
-Date: Sun, 25 Jun 2023 08:27:30 +0000
-Message-ID: <239686.merged.1687681650@nixpkgs.nixlore.dev>
-In-Reply-To: <239686@nixpkgs.nixlore.dev>
-References: <239686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lemmy: 0.17.4 -> 0.18.0
+Date: Sun, 25 Jun 2023 08:28:55 +0000
+Message-ID: <239690.c1605931005@nixpkgs.nixlore.dev>
+In-Reply-To: <239690@nixpkgs.nixlore.dev>
+References: <239690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239686
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239690#issuecomment-1605931005
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9db9710cb23d60570ad4d7ab829c2d34403de3.
+It looks like we are going to have to package sharp with nix
+https://github.com/lovell/sharp/blob/main/docs/install.md
