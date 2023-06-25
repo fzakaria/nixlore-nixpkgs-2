@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated pgweb to v0.14.0
-Date: Sun, 25 Jun 2023 16:18:01 +0000
-Message-ID: <233272.merged.1687709881@nixpkgs.nixlore.dev>
-In-Reply-To: <233272@nixpkgs.nixlore.dev>
-References: <233272@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_spamassassin:_3.4.6_=E2=86=92_4.0.0?=
+Date: Sun, 25 Jun 2023 22:55:34 +0000
+Message-ID: <233282.merged.1687733734@nixpkgs.nixlore.dev>
+In-Reply-To: <233282@nixpkgs.nixlore.dev>
+References: <233282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233272
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233282
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 251213fbb68455ce1134470c6fa4a83955d0837b.
+Merged into master as cba7cd9b6d5a52402aa783f799845f8a67a17293.
