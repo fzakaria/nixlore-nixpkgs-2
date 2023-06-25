@@ -1,40 +1,72 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/avahi: Add package option
-Date: Sun, 25 Jun 2023 13:07:49 +0000
-Message-ID: <239734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/avahi: Add package option
+Date: Sun, 25 Jun 2023 13:07:50 +0000
+Message-ID: <239734.patch.51f2565c698d@nixpkgs.nixlore.dev>
+In-Reply-To: <239734@nixpkgs.nixlore.dev>
+References: <239734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239734/commits/51f2565c698dcc77eadf68d9c350b542bb034c01
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds option services.avahi.package. Allows replacing the avahi package (e.g. for debugging) without having to use an overlay, avoiding unnecessary package rebuilds.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows replacing the avahi package (e.g. for debugging) without having
+to use an overlay, avoiding unnecessary package rebuilds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239734
-base-commit: 32deda9ec08f550e4e0ece7708c4b674b2ca0dda
+ .../services/networking/avahi-daemon.nix        | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+index 3a7519c7230b..bdbf9aad9acc 100644
+--- a/nixos/modules/services/networking/avahi-daemon.nix
++++ b/nixos/modules/services/networking/avahi-daemon.nix
+@@ -56,6 +56,15 @@ in
+       '';
+     };
+ 
++    package = mkOption {
++      type = types.package;
++      default = pkgs.avahi;
++      defaultText = literalExpression "pkgs.avahi";
++      description = lib.mdDoc ''
++        The avahi package to use for running the daemon.
++      '';
++    };
++
+     hostName = mkOption {
+       type = types.str;
+       default = config.networking.hostName;
+@@ -260,7 +269,7 @@ in
+       (mkAfter [ "mdns" ]) # after dns
+     ]);
+ 
+-    environment.systemPackages = [ pkgs.avahi ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     environment.etc = (mapAttrs'
+       (n: v: nameValuePair
+@@ -286,19 +295,19 @@ in
+       # return a sensible value.
+       environment.LD_LIBRARY_PATH = config.system.nssModules.path;
+ 
+-      path = [ pkgs.coreutils pkgs.avahi ];
++      path = [ pkgs.coreutils cfg.package ];
+ 
+       serviceConfig = {
+         NotifyAccess = "main";
+         BusName = "org.freedesktop.Avahi";
+         Type = "dbus";
+-        ExecStart = "${pkgs.avahi}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf}";
++        ExecStart = "${cfg.package}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf}";
+         ConfigurationDirectory = "avahi/services";
+       };
+     };
+ 
+     services.dbus.enable = true;
+-    services.dbus.packages = [ pkgs.avahi ];
++    services.dbus.packages = [ cfg.package ];
+ 
+     networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ 5353 ];
+   };
