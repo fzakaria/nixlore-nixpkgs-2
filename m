@@ -1,64 +1,35 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtoxcore: drop unnecessary dependency on msgpack
-Date: Sun, 25 Jun 2023 15:32:49 +0000
-Message-ID: <239773.patch.9589a3cda769@nixpkgs.nixlore.dev>
-In-Reply-To: <239773@nixpkgs.nixlore.dev>
-References: <239773@nixpkgs.nixlore.dev>
+Subject: Package request: sr (statically recompile to run some DOS/Windows game executables)
+Date: Sun, 25 Jun 2023 15:38:11 +0000
+Message-ID: <239774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239773/commits/9589a3cda769694f1a0a8b21ec1d96482eaad37a
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239774
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libtoxcore/default.nix          | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
-index 63e0dae08a3f..87d6633f124e 100644
---- a/pkgs/development/libraries/libtoxcore/default.nix
-+++ b/pkgs/development/libraries/libtoxcore/default.nix
-@@ -1,5 +1,15 @@
--{ lib, stdenv, fetchurl, cmake, libsodium, ncurses, libopus, msgpack
--, libvpx, check, libconfig, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, cmake
-+, libsodium
-+, ncurses
-+, libopus
-+, libvpx
-+, check
-+, libconfig
-+, pkg-config
-+}:
- 
- let buildToxAV = !stdenv.isAarch32;
- in stdenv.mkDerivation rec {
-@@ -14,14 +24,18 @@ in stdenv.mkDerivation rec {
-       sha256 = "sha256-8pQFN5mIY1k+KLxqa19W8JZ19s2KKDJre8MbSDbAiUI=";
-     };
- 
--  cmakeFlags =
--    [ "-DBUILD_NTOX=ON" "-DDHT_BOOTSTRAP=ON" "-DBOOTSTRAP_DAEMON=ON" ]
--    ++ lib.optional buildToxAV "-DMUST_BUILD_TOXAV=ON";
-+  cmakeFlags = [
-+    "-DDHT_BOOTSTRAP=ON"
-+    "-DBOOTSTRAP_DAEMON=ON"
-+  ] ++ lib.optional buildToxAV "-DMUST_BUILD_TOXAV=ON";
- 
-   buildInputs = [
--    libsodium msgpack ncurses libconfig
-+    libsodium
-+    ncurses
-+    libconfig
-   ] ++ lib.optionals buildToxAV [
--    libopus libvpx
-+    libopus
-+    libvpx
-   ];
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+A project to [statically recompile](https://en.wikipedia.org/wiki/Binary_translation) DOS and Windows game executables to create Windows or Linux (x86 or arm) versions of the games:
+* DOS games:
+
+[Albion](https://en.wikipedia.org/wiki/Albion_(video_game))
+[X-Com: UFO Defense (UFO: Enemy Unknown)](https://en.wikipedia.org/wiki/UFO:_Enemy_Unknown)
+[X-Com: Terror from the Deep](https://en.wikipedia.org/wiki/X-COM:_Terror_from_the_Deep)
+[Warcraft: Orcs & Humans](https://en.wikipedia.org/wiki/Warcraft:_Orcs_%26_Humans)
+* Windows games:
+
+[Septerra Core: Legacy of the Creator](https://en.wikipedia.org/wiki/Septerra_Core)
+[Battle Isle 3: Shadow of the Emperor (Battle Isle 2220: Shadow of the Emperor)](https://en.wikipedia.org/wiki/Battle_Isle_2220)
+
+**Metadata**
+
+* homepage URL: https://github.com/M-HT/SR
+* source URL: https://github.com/M-HT/SR
+* license: [mit, gpl2+](https://github.com/M-HT/SR#sr)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239774
