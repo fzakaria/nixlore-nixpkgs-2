@@ -1,40 +1,54 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "Congee" <congeec@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubernetes-helmPlugins.helm-s3: 0.10.0 -> 0.14.0
-Date: Sun, 25 Jun 2023 22:08:52 +0000
-Message-ID: <239838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubernetes-helmPlugins.helm-s3: 0.10.0 -> 0.14.0
+Date: Sun, 25 Jun 2023 22:08:53 +0000
+Message-ID: <239838.patch.83b0f2c02b65@nixpkgs.nixlore.dev>
+In-Reply-To: <239838@nixpkgs.nixlore.dev>
+References: <239838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239838/commits/83b0f2c02b658b2f4133ef0593151ba323278bc8
 X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added package version to the binary executable
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239838
-base-commit: e3f793e5c698717833678fb2757f48dc7738dca7
+ .../networking/cluster/helm/plugins/helm-s3.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
+index bbfff3fd5f34..92c91e1ff50d 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
+@@ -2,25 +2,25 @@
+ 
+ buildGoModule rec {
+   pname = "helm-s3";
+-  version = "0.10.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hypnoglow";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-2BQ/qtoL+iFbuLvrJGUuxWFKg9u1sVDRcRm2/S0mgyc=";
++    sha256 = "sha256-81Rzqu2fj6xSZbKvAhHzaGnr/3ACZvqJhYe+6Vyc0qk=";
+   };
+ 
+-  vendorSha256 = "sha256-/9TiY0XdkiNxW5JYeC5WD9hqySCyYYU8lB+Ft5Vm96I=";
++  vendorSha256 = "sha256-Jvfl0sdZXV497RIgoZUJD0zK/pXK6yeAnuSdq42nky8=";
+ 
+   # NOTE: Remove the install and upgrade hooks.
+   postPatch = ''
+     sed -i '/^hooks:/,+2 d' plugin.yaml
+   '';
+ 
+-  checkPhase = ''
+-    make test-unit
+-  '';
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++
++  subPackages = [ "cmd/helm-s3" ];
+ 
+   postInstall = ''
+     install -dm755 $out/${pname}
