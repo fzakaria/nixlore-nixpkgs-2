@@ -1,24 +1,25 @@
-From: "mindtheegab" <mindtheegab@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: BambuStudio
-Date: Sun, 25 Jun 2023 15:42:31 +0000
-Message-ID: <239777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
+Date: Sun, 25 Jun 2023 15:44:37 +0000
+Message-ID: <239722.rc1241225069@nixpkgs.nixlore.dev>
+In-Reply-To: <239722.rc1241186661@nixpkgs.nixlore.dev>
+References: <239722@nixpkgs.nixlore.dev> <239722.rc1241186661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239777
-X-GitHub-Login: mindtheegab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#discussion_r1241225069
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3d printing slicer developed by bambulabs fork of prusaslicer which is available as a package
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -687,6 +687,32 @@ rec {
+>     */
+>    unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+>  
+> +
+> +  /* Check if list contains only unique elements. O(n) complexity.
 
+To be honest I am not sure if I full understand your code.
 
-**Metadata**
-
-* homepage URL: https://github.com/bambulab/BambuStudio
-* source URL: https://github.com/bambulab/BambuStudio
-* license: agpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239777
+It seems the right direction, but what does `{ r = true; last = (dummy: 0); }` this part mean? is this some initialization before the fold?
