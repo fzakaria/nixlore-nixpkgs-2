@@ -1,36 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nixos-23.05 -> spotdl
-Date: Sun, 25 Jun 2023 12:55:20 +0000
-Message-ID: <239733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] try: init at 0.1.0
+Date: Sun, 25 Jun 2023 13:02:35 +0000
+Message-ID: <239665.rc1241170815@nixpkgs.nixlore.dev>
+In-Reply-To: <239665.patch.8d089b409870@nixpkgs.nixlore.dev>
+References: <239665@nixpkgs.nixlore.dev> <239665.patch.8d089b409870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239733
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239665#discussion_r1241170815
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/tools/admin/try/default.nix b/pkgs/tools/admin/try/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenvNoCC, lib, bash, fetchFromGitHub, fuse-overlayfs, util-linux, makeWrapper }:
+> +stdenvNoCC.mkDerivation rec{
+> +  pname = "try";
+> +  version = "unstable-2023-06-25";
 
-https://hydra.nixos.org/job/nixos/release-23.05/nixpkgs.spotdl.x86_64-linux
-
-Failure happens locally as well when trying to build spotdl on the nixos-23.05 branch.
-
-### Logs:
-
-this the tail of the log:
-```
-=========================== short test summary info ============================
-FAILED tests/providers/audio/test_youtube.py::test_yt_search - spotdl.providers.audio.base.AudioProviderError: YT-DLP download error - htt...
-=========== 1 failed, 49 passed, 14 deselected, 5 warnings in 8.88s ============
-/nix/store/5wdlffjhcr4i43sfajxcvx3lvnkryh5y-stdenv-linux/setup: line 1604: pop_var_context: head of shell_variables not a function context
-```
-The last line is apparently unrelated:
-https://github.com/NixOS/nixpkgs/issues/214822
-
-### Notify maintainers
-
-@dotlambda (maintainer) @fabaff (recent bumps)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239733
+0.1.0 has just been released
