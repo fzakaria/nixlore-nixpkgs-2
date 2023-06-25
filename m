@@ -1,40 +1,75 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atomic-swap: init at 0.4.0
-Date: Sun, 25 Jun 2023 03:20:05 +0000
-Message-ID: <239678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atomic-swap: init at 0.4.0
+Date: Sun, 25 Jun 2023 03:20:06 +0000
+Message-ID: <239678.patch.5d0636de6cac@nixpkgs.nixlore.dev>
+In-Reply-To: <239678@nixpkgs.nixlore.dev>
+References: <239678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239678/commits/5d0636de6cac3e302b8c7c6520d617e2479e893e
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-first pass at adding atomic-swap. Looking to gather more feedback and later on adding a nixos module as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239678
-base-commit: f742512ccc99e6ac457d6d4ddce78f283c4bbfde
+ .../blockchains/atomic-swap/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/atomic-swap/default.nix
+
+diff --git a/pkgs/applications/blockchains/atomic-swap/default.nix b/pkgs/applications/blockchains/atomic-swap/default.nix
+new file mode 100644
+index 000000000000..3e8ebcc947a9
+--- /dev/null
++++ b/pkgs/applications/blockchains/atomic-swap/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildGoModule, fetchFromGitHub, nix-update-script }:
++
++let
++  pname = "atomic-swap";
++  version = "0.4.0";
++in
++buildGoModule {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "AthanorLabs";
++    repo = "atomic-swap";
++    rev = "v${version}";
++    hash = "sha256-wVLufTC7WcRELhzebzLgIUvIWklEY+8/C41FluPkya0=";
++  };
++
++  vendorSha256 = "sha256-igHuklt76r7MDxz8TAaFgFdQS7L3DJkMYarAMNVYTC4=";
++
++  subPackages = [
++    "cmd/swapcli"
++    "cmd/swapd"
++    "cmd/bootnode"
++  ];
++
++  # integration tests require network access
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    homepage = "https://github.com/AthanorLabs/atomic-swap";
++    description = "ETH-XMR atomic swap implementation";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa04bb841012..2353b5e30eaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -316,6 +316,8 @@ with pkgs;
+ 
+   atomic-operator = callPackage ../tools/security/atomic-operator { };
+ 
++  atomic-swap = callPackage ../applications/blockchains/atomic-swap { };
++
+   avro-tools = callPackage ../development/tools/avro-tools { };
+ 
+   bacnet-stack = callPackage ../tools/networking/bacnet-stack { };
