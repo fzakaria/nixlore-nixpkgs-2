@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: remove dotnet-specific dependencies
-Date: Sun, 25 Jun 2023 21:00:12 +0000
-Message-ID: <239236.c1606259987@nixpkgs.nixlore.dev>
-In-Reply-To: <239236@nixpkgs.nixlore.dev>
-References: <239236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openraPackages_2019: remove dependency on dotnetPackages
+Date: Sun, 25 Jun 2023 21:00:13 +0000
+Message-ID: <239235.c1606259995@nixpkgs.nixlore.dev>
+In-Reply-To: <239235@nixpkgs.nixlore.dev>
+References: <239235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239236#issuecomment-1606259987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239235#issuecomment-1606259995
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
