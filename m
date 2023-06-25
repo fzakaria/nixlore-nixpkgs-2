@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvm-libs: 22.6.2 -> 22.6.3
-Date: Sun, 25 Jun 2023 18:56:59 +0000
-Message-ID: <239808.patch.a0b91157d43c@nixpkgs.nixlore.dev>
-In-Reply-To: <239808@nixpkgs.nixlore.dev>
-References: <239808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] bind: 9.18.14 -> 9.18.16
+Date: Sun, 25 Jun 2023 18:59:25 +0000
+Message-ID: <239809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239808/commits/a0b91157d43c3ebdccf704b536bd7aa84aa06501
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239809
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gvm-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #239161.
 
-diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
-index 1da0345a2a70..6d0978442702 100644
---- a/pkgs/development/libraries/gvm-libs/default.nix
-+++ b/pkgs/development/libraries/gvm-libs/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gvm-libs";
--  version = "22.6.2";
-+  version = "22.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b7a9LD291LT28TujOQ3DE76+wtmBYeAGrXZXTM0quWw=";
-+    hash = "sha256-YxM4vss528sR6uPNoUIBVvJtRF/zIepz31YMRyQu9wU=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239809
+base-commit: 9def01bd379e3e6295be529460ad9cb2f6fecd3f
