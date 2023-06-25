@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] vault-bin: 1.13.2 -> 1.13.3
-Date: Sun, 25 Jun 2023 12:00:18 +0000
-Message-ID: <239718.merged.1687694418@nixpkgs.nixlore.dev>
-In-Reply-To: <239718@nixpkgs.nixlore.dev>
-References: <239718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: fix build on darwin
+Date: Sun, 25 Jun 2023 12:00:24 +0000
+Message-ID: <239656.r1497036731@nixpkgs.nixlore.dev>
+In-Reply-To: <239656@nixpkgs.nixlore.dev>
+References: <239656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239656#pullrequestreview-1497036731
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 9def01bd379e3e6295be529460ad9cb2f6fecd3f.
+Approved.
+
+Reviewed-by: Ruixi-rebirth <Ruixi-rebirth@users.noreply.github.com>
