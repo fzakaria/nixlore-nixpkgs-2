@@ -1,15 +1,20 @@
-From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.4.0 -> unstable-2023-06-10
-Date: Sun, 25 Jun 2023 20:46:15 +0000
-Message-ID: <239826.c1606257174@nixpkgs.nixlore.dev>
-In-Reply-To: <239826@nixpkgs.nixlore.dev>
-References: <239826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] xonotic: 0.8.5 -> 0.8.6
+Date: Sun, 25 Jun 2023 20:59:16 +0000
+Message-ID: <239830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239826#issuecomment-1606257174
-X-GitHub-Login: BattleCh1cken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239830
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested the eww-wayland package on x86_64-linux. Everything seems to work as expected.
+Bot-based backport to `release-23.05`, triggered by a label in #238817.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239830
+base-commit: cfbfabe1ec9cdb9a6afb292a09cdf05abedb0083
