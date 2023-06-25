@@ -1,95 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.moreorless: init at 0.4.0
-Date: Sun, 25 Jun 2023 20:22:59 +0000
-Message-ID: <239825.patch.c7f52b430b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.stdlibs: init at 2022.10.9
+Date: Sun, 25 Jun 2023 20:23:00 +0000
+Message-ID: <239825.patch.db1067257254@nixpkgs.nixlore.dev>
 In-Reply-To: <239825@nixpkgs.nixlore.dev>
 References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/c7f52b430b7f18d6847b005749e9b7e7f56bfdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825/commits/db1067257254b9e4eea3e0b940d626568f849897
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/moreorless/default.nix     | 56 +++++++++++++++++++
+ .../python-modules/stdlibs/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/moreorless/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stdlibs/default.nix
 
-diff --git a/pkgs/development/python-modules/moreorless/default.nix b/pkgs/development/python-modules/moreorless/default.nix
+diff --git a/pkgs/development/python-modules/stdlibs/default.nix b/pkgs/development/python-modules/stdlibs/default.nix
 new file mode 100644
-index 000000000000..8f849b42f137
+index 000000000000..4d3398d326c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/moreorless/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/stdlibs/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
-+, click
 +, fetchFromGitHub
-+, parameterized
-+, pytestCheckHook
++, flit-core
 +, pythonOlder
-+, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "moreorless";
-+  version = "0.4.0";
-+  format = "setuptools";
++  pname = "stdlibs";
++  version = "2022.10.9";
++  format = "pyproject";
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "thatch";
-+    repo = "moreorless";
++    owner = "omnilib";
++    repo = "stdlibs";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-N11iqsxMGgzwW2QYeOoHQaR/aDEuoUnnd/2Mc5culN0=";
++    hash = "sha256-HkGZw58gQGd8mHnCP4aF6JWXxlpIIfe7B//HJiHVwA4=";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
 +  nativeBuildInputs = [
-+    setuptools-scm
++    flit-core
 +  ];
 +
-+  propagatedBuildInputs = [
-+    click
-+  ];
-+
-+  nativeCheckInputs = [
-+    parameterized
-+    pytestCheckHook
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "moreorless"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "moreorless/tests/click.py"
-+    "moreorless/tests/general.py"
-+    "moreorless/tests/patch.py"
++    "stdlibs"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Wrapper to make difflib.unified_diff more fun to use";
-+    homepage = "https://github.com/thatch/moreorless/";
++    description = "Overview of the Python stdlib";
++    homepage = "https://github.com/omnilib/stdlibs";
++    changelog = "https://github.com/omnilib/stdlibs/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a8949202ad9..e3da0968bf55 100644
+index e3da0968bf55..8c203d79007f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6444,6 +6444,8 @@ self: super: with self; {
+@@ -11794,6 +11794,8 @@ self: super: with self; {
  
-   more-properties = callPackage ../development/python-modules/more-properties { };
+   stdlib-list = callPackage ../development/python-modules/stdlib-list { };
  
-+  moreorless = callPackage ../development/python-modules/moreorless { };
++  stdlibs = callPackage ../development/python-modules/stdlibs { };
 +
-   moretools = callPackage ../development/python-modules/moretools { };
+   steamodd = callPackage ../development/python-modules/steamodd { };
  
-   morfessor = callPackage ../development/python-modules/morfessor { };
+   steamship = callPackage ../development/python-modules/steamship { };
