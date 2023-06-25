@@ -1,13 +1,13 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Sun, 25 Jun 2023 06:11:37 +0000
-Message-ID: <218590.rc1241048241@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jun 2023 06:23:57 +0000
+Message-ID: <218590.rc1241050579@nixpkgs.nixlore.dev>
 In-Reply-To: <218590.rc1122721965@nixpkgs.nixlore.dev>
 References: <218590@nixpkgs.nixlore.dev> <218590.rc1122721965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1241048241
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1241050579
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-Did you ever figure this out?
+it's weird really, i tried someone else's release archive and it worked but not on this specific one. Maybe changing the version to a use a different archive could work? i  could try that
