@@ -1,15 +1,15 @@
-From: "borgstad" <borgstad@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: autobrr
-Date: Thu, 22 Jun 2023 14:56:14 +0000
-Message-ID: <224560.c1602789077@nixpkgs.nixlore.dev>
-In-Reply-To: <224560@nixpkgs.nixlore.dev>
-References: <224560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hardening flags: enable `fortify3` by default
+Date: Sun, 25 Jun 2023 10:57:41 +0000
+Message-ID: <224822.c1606025721@nixpkgs.nixlore.dev>
+In-Reply-To: <224822@nixpkgs.nixlore.dev>
+References: <224822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224560#issuecomment-1602789077
-X-GitHub-Login: borgstad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224822#issuecomment-1606025721
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zze0s would it make sense to make a PR and add a lockfile to the Autobrr project itself? Is there any good reason for not adding it?
+(just a straight rebase)
