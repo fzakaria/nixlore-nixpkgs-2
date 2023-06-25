@@ -1,31 +1,62 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] minimal-bootstrap.binutils-mes: init at 2.20.1
-Date: Sun, 25 Jun 2023 05:08:21 +0000
-Message-ID: <239694.patch.0b6f86e46a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] minimal-bootstrap.gcc2-mes: init at 2.95.3
+Date: Sun, 25 Jun 2023 05:08:22 +0000
+Message-ID: <239694.patch.bd99e56908c5@nixpkgs.nixlore.dev>
 In-Reply-To: <239694@nixpkgs.nixlore.dev>
 References: <239694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239694/commits/0b6f86e46a0884fd4f5e849c441a0b06c6809ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239694/commits/bd99e56908c5a1645d550ee432b1c584e4bdceda
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../minimal-bootstrap/binutils/default.nix    | 118 ++++++++++++++++++
- .../binutils/deterministic.patch              |  12 ++
- .../linux/minimal-bootstrap/default.nix       |  16 +++
- 3 files changed, 146 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/binutils/deterministic.patch
+ .../linux/minimal-bootstrap/default.nix       |  15 ++
+ .../linux/minimal-bootstrap/gcc/2.nix         | 140 ++++++++++++++++++
+ 2 files changed, 155 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/2.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index 1a8dd34bd481..4ae9bbb74067 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -41,6 +41,19 @@ lib.makeScope
+       tinycc = tinycc-mes;
+     };
+ 
++    gcc2 = callPackage ./gcc/2.nix {
++      bash = bash_2_05;
++      gcc = gcc2-mes;
++      binutils = binutils-mes;
++      glibc = glibc22;
++    };
++    gcc2-mes = callPackage ./gcc/2.nix {
++      bash = bash_2_05;
++      tinycc = tinycc-mes;
++      binutils = binutils-mes;
++      mesBootstrap = true;
++    };
++
+     gnugrep = callPackage ./gnugrep {
+       bash = bash_2_05;
+       tinycc = tinycc-mes;
+@@ -100,6 +113,8 @@ lib.makeScope
+       echo ${binutils-mes.tests.get-version}
+       echo ${bzip2.tests.get-version}
+       echo ${gawk.tests.get-version}
++      echo ${gcc2.tests.get-version}
++      echo ${gcc2-mes.tests.get-version}
+       echo ${gnugrep.tests.get-version}
+       echo ${gnused.tests.get-version}
+       echo ${gnutar.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/2.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/2.nix
 new file mode 100644
-index 000000000000..8722ff818297
+index 000000000000..0a79c97e75af
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
-@@ -0,0 +1,118 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/2.nix
+@@ -0,0 +1,140 @@
 +{ lib
 +, buildPlatform
 +, hostPlatform
@@ -35,53 +66,50 @@ index 000000000000..8722ff818297
 +, gnupatch
 +, gnugrep
 +, gnutar
-+, gawk
-+, bzip2
-+, sed
-+, mesBootstrap ? false, tinycc ? null
-+, gcc ? null, glibc ? null, binutils ? null, linux-headers
++, gzip
++, heirloom
++, binutils
++, mesBootstrap ? false, tinycc ? null, mes-libc
++, gcc ? null, glibc ? null, linux-headers
 +}:
 +assert mesBootstrap -> tinycc != null;
-+assert !mesBootstrap -> gcc != null && glibc != null && binutils != null;
++assert !mesBootstrap -> gcc != null && glibc != null;
 +let
-+  pname = "binutils" + lib.optionalString mesBootstrap "-mes";
-+  version = "2.20.1";
-+  rev = "a";
++  # Gcc-2.95.3 is the most recent GCC that is supported by what the Mes C
++  # Library v0.16 offers.  Gcc-3.x (and 4.x) place higher demands on a C
++  # library, such as dir.h/struct DIR/readdir, locales, signals...  Also,
++  # with gcc-2.95.3, binutils (2.14.0, 2.20.1a) and glibc-2.2.5 we found a
++  # GNU toolchain triplet "that works".
++  #   - from guix/gnu/packages/commencement.scm
++  pname = "gcc" + lib.optionalString mesBootstrap "-mes";
++  version = "2.95.3";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/binutils/binutils-${version}${rev}.tar.bz2";
-+    sha256 = "0r7dr0brfpchh5ic0z9r4yxqn4ybzmlh25sbp30cacqk8nb7rlvi";
++    url = "mirror://gnu/gcc/gcc-${version}/gcc-core-${version}.tar.gz";
++    sha256 = "1xvfy4pqhrd5v2cv8lzf63iqg92k09g6z9n2ah6ndd4h17k1x0an";
 +  };
 +
 +  patches = [
-+    # Enables building binutils using TCC and Mes C Library
++    # This patch enables building gcc-2.95.3 using TCC and Mes C Library.
++    #   * Disable building DOC
++    #   * Avoid running `fixproto'.
++    #   * Force running `fixinc'.
++    #   * Replace Makefile trickery of creating an libgcc1.a archive, then
++    #     extracting the .o files later to create a new libgcc2.a archive.
++    #     Instead, keep temporary .o files.
 +    (fetchurl {
-+      url = "https://git.savannah.gnu.org/cgit/guix.git/plain/gnu/packages/patches/binutils-boot-2.20.1a.patch?id=50249cab3a98839ade2433456fe618acc6f804a5";
-+      sha256 = "086sf6an2k56axvs4jlky5n3hs2l3rq8zq5d37h0b69cdyh7igpn";
++      url = "https://git.savannah.gnu.org/cgit/guix.git/plain/gnu/packages/patches/gcc-boot-2.95.3.patch?id=50249cab3a98839ade2433456fe618acc6f804a5";
++      sha256 = "03l3jaxch6d76mx4zkn6ky64paj58jk0biddck01qd4bnw9z8hiw";
 +    })
-+
-+    # Make binutils output deterministic by default.
-+    ./deterministic.patch
 +  ];
 +
-+  configureFlags = [
-+    "--disable-nls"
-+    "--disable-shared"
-+    "--disable-werror"
-+    "--prefix=${placeholder "out"}"
-+
-+    "--build=${buildPlatform.config}"
-+    "--host=${hostPlatform.config}"
-+
-+    # Turn on --enable-new-dtags by default to make the linker set
-+    # RUNPATH instead of RPATH on binaries.  This is important because
-+    # RUNPATH can be overridden using LD_LIBRARY_PATH at runtime.
-+    "--enable-new-dtags"
-+
-+    # By default binutils searches $libdir for libraries. This brings in
-+    # libbfd and libopcodes into a default visibility. Drop default lib
-+    # path to force users to declare their use of these libraries.
-+    "--with-lib-path=:"
++  makeFlags = [
++    "LANGUAGES=c"
++  ] ++ lib.optionals mesBootstrap [
++    "LIBGCC2_INCLUDES=\"-I ${mes-libc}/include\""
++    "BOOT_LDFLAGS=\" -B ${tinycc.libs}/lib\""
++  ] ++ lib.optionals (!mesBootstrap) [
++    "LIBGCC2_INCLUDES=\"-I ${glibc}/include -I ${linux-headers}/include\""
 +  ];
 +in
 +bash.runCommand "${pname}-${version}" {
@@ -93,106 +121,79 @@ index 000000000000..8722ff818297
 +    gnupatch
 +    gnugrep
 +    gnutar
-+    gawk
-+    bzip2
-+    sed
-+  ] ++ lib.optional (!mesBootstrap) binutils;
++    gzip
++    heirloom.sed
++    binutils
++  ];
 +
 +  passthru.tests.get-version = result:
 +    bash.runCommand "${pname}-get-version-${version}" {} ''
-+      ${result}/bin/ld --version
++      ${result}/bin/gcc --version
 +      mkdir $out
 +    '';
 +
 +  meta = with lib; {
-+    description = "Tools for manipulating binaries (linker, assembler, etc.)";
-+    homepage = "https://www.gnu.org/software/binutils";
++    description = "GNU Compiler Collection, version ${version}";
++    homepage = "https://gcc.gnu.org";
 +    license = licenses.gpl3Plus;
 +    maintainers = teams.minimal-bootstrap.members;
 +    platforms = platforms.unix;
 +  };
 +} ''
 +  # Unpack
-+  cp ${src} binutils.tar.bz2
-+  bunzip2 binutils.tar.bz2
-+  tar xf binutils.tar
-+  rm binutils.tar
-+  cd binutils-${version}
++  tar xzf ${src}
++  cd gcc-${version}
 +
 +  # Patch
 +  ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
-+  # Clear the default library search path.
-+  echo 'NATIVE_LIB_DIRS=' >> ld/configure.tgt
++  # /build/glibc-2.2.5/intl/loadmsgcat.c:334: multiple definition of `_nl_load_domain'
++  # ../intl/libintl.a(loadmsgcat.o):/build/gcc-2.95.3/texinfo/intl/loadmsgcat.c:66: first defined here
++  rm -R texinfo
++  mkdir -p texinfo
++  echo 'all:'>texinfo/Makefile.in
++  echo 'install:'>>texinfo/Makefile.in
 +
 +  # Configure
 +  ${if mesBootstrap then ''
-+    export CC="tcc -B ${tinycc.libs}/lib -D __GLIBC_MINOR__=6 -D MES_BOOTSTRAP=1"
-+    export AR="tcc -ar"
++    export CC="tcc -B ${tinycc.libs}/lib -D __GLIBC_MINOR__=6"
++    export CPP="tcc -E"
++    export ac_cv_func_setlocale=no
 +  '' else ''
-+    export CC="gcc -B ${glibc}/lib -I${glibc}/include -I${linux-headers}/include"
-+    export CPP="gcc -E -I${glibc}/include -I${linux-headers}/include"
-+    export AR="ar"
++    export CC="gcc -I${glibc}/include -I${linux-headers}/include -I${gcc}/lib/gcc-lib/${hostPlatform.config}/${version}/include"
++    export CPP="gcc -E -I${glibc}/include -I${linux-headers}/include -I${gcc}/lib/gcc-lib/${hostPlatform.config}/${version}/include"
 +    export LIBRARY_PATH="${glibc}/lib"
 +    export LIBS="-lc -lnss_files -lnss_dns -lresolv"
 +  ''}
-+  export SED=sed
-+  bash ./configure ${lib.concatStringsSep " " configureFlags}
++  export OLDCC="$CC"
++  export CC_FOR_BUILD="$CC"
++  export AR=ar
++  export RANLIB=ranlib
++  export ac_cv_c_float_format='IEEE (little-endian)'
++  bash ./configure \
++    --build=${buildPlatform.config} \
++    --host=${hostPlatform.config} \
++    --enable-static \
++    --disable-shared \
++    --disable-werror \
++    --prefix=$out
++  # no info at this stage
++  touch gcc/cpp.info gcc/gcc.info
 +
 +  # Build
-+  make
++  make ${lib.concatStringsSep " " makeFlags}
 +
 +  # Install
 +  make install
++  mkdir tmp
++  cd tmp
++  ar x ../gcc/libgcc2.a
++  ${lib.optionalString mesBootstrap "ar x ${tinycc.libs}/lib/libtcc1.a"}
++  ar r $out/lib/gcc-lib/${hostPlatform.config}/${version}/libgcc.a *.o
++  cd ..
++  ${lib.optionalString mesBootstrap ''
++    cp gcc/libgcc2.a $out/lib/libgcc2.a
++    ar x ${tinycc.libs}/lib/libtcc1.a
++    ar x ${tinycc.libs}/lib/libc.a
++    ar r $out/lib/gcc-lib/${hostPlatform.config}/${version}/libc.a libc.o libtcc1.o
++  ''}
 +''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/deterministic.patch b/pkgs/os-specific/linux/minimal-bootstrap/binutils/deterministic.patch
-new file mode 100644
-index 000000000000..736e0aca6ce1
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/deterministic.patch
-@@ -0,0 +1,12 @@
-+diff -ur orig/binutils-2.23.1/ld/ldlang.c binutils-2.23.1/ld/ldlang.c
-+--- orig/ld/ldlang.c
-++++ new/ld/ldlang.c
-+@@ -3095,6 +3095,8 @@
-+                           ldfile_output_machine))
-+     einfo (_("%P%F:%s: can not set architecture: %E\n"), name);
-+ 
-++  link_info.output_bfd->flags |= BFD_DETERMINISTIC_OUTPUT;
-++
-+   link_info.hash = bfd_link_hash_table_create (link_info.output_bfd);
-+   if (link_info.hash == NULL)
-+     einfo (_("%P%F: can not create hash table: %E\n"));
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 2b8763be01ff..1a8dd34bd481 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -15,6 +15,20 @@ lib.makeScope
- 
-     bash_2_05 = callPackage ./bash/2.nix { tinycc = tinycc-mes; };
- 
-+    binutils = callPackage ./binutils {
-+      bash = bash_2_05;
-+      gcc = gcc2;
-+      binutils = binutils-mes;
-+      glibc = glibc22;
-+      sed = heirloom.sed;
-+    };
-+    binutils-mes = callPackage ./binutils {
-+      bash = bash_2_05;
-+      tinycc = tinycc-mes;
-+      sed = heirloom.sed;
-+      mesBootstrap = true;
-+    };
-+
-     bzip2 = callPackage ./bzip2 {
-       bash = bash_2_05;
-       tinycc = tinycc-mes;
-@@ -82,6 +96,8 @@ lib.makeScope
- 
-     test = kaem.runCommand "minimal-bootstrap-test" {} ''
-       echo ${bash_2_05.tests.get-version}
-+      echo ${binutils.tests.get-version}
-+      echo ${binutils-mes.tests.get-version}
-       echo ${bzip2.tests.get-version}
-       echo ${gawk.tests.get-version}
-       echo ${gnugrep.tests.get-version}
