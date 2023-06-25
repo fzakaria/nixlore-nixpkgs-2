@@ -1,19 +1,42 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.0.1 -> 9.0.2
-Date: Sun, 25 Jun 2023 16:55:37 +0000
-Message-ID: <239735.c1606156404@nixpkgs.nixlore.dev>
-In-Reply-To: <239735@nixpkgs.nixlore.dev>
-References: <239735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neo4j: 4.4.11 -> 5.9.0
+Date: Sun, 25 Jun 2023 16:56:34 +0000
+Message-ID: <239785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239735#issuecomment-1606156404
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239785
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239735` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package built:
+[Neo4j 5 release notes](https://neo4j.com/release-notes/database/neo4j-5/)
 
-- saga
+Overrides automatic PR #212855. A few manual adjustment were necessary.
+
+I set the initial admin password to `neo4jabc` (from `neo4j`) to comply with the new 8 characters requirement. I'm not sure this is the best approach, so I'm looking for feedback how this is supposed to be handled.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239785
+base-commit: 67ebfe5a801ec6b0f2fafac2f3a42939e9804f80
