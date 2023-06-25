@@ -1,15 +1,15 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Docker Desktop
-Date: Sun, 25 Jun 2023 00:55:35 +0000
-Message-ID: <228972.c1605803275@nixpkgs.nixlore.dev>
-In-Reply-To: <228972@nixpkgs.nixlore.dev>
-References: <228972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libretranslate: init at 1.3.11
+Date: Sun, 25 Jun 2023 10:02:03 +0000
+Message-ID: <228563.merged.1687687323@nixpkgs.nixlore.dev>
+In-Reply-To: <228563@nixpkgs.nixlore.dev>
+References: <228563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228972#issuecomment-1605803275
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228563
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a good start, now let's find someone to do that dirty work for us
+Merged into master as 0e6e548e9c90f493c74cbd7ab086433eeb819c65.
