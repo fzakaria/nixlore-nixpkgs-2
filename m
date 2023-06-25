@@ -1,30 +1,19 @@
-From: "William Veal Phan" <william.veal-phan@ledger.fr>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cod: mark package as not broken on linux
-Date: Sun, 25 Jun 2023 23:15:48 +0000
-Message-ID: <239841.patch.9a6b99ec5acb@nixpkgs.nixlore.dev>
-In-Reply-To: <239841@nixpkgs.nixlore.dev>
-References: <239841@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.21.0_=E2=86=92_1.21.1?=
+Date: Sun, 25 Jun 2023 23:16:36 +0000
+Message-ID: <239807.r1497230540@nixpkgs.nixlore.dev>
+In-Reply-To: <239807@nixpkgs.nixlore.dev>
+References: <239807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239841/commits/9a6b99ec5acb7e6cb572f54dd2a92dade66680e8
-X-GitHub-Login: wahtique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239807#pullrequestreview-1497230540
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cod/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/cod/default.nix b/pkgs/tools/misc/cod/default.nix
-index 0a6a3178ece7..e80abc03a794 100644
---- a/pkgs/tools/misc/cod/default.nix
-+++ b/pkgs/tools/misc/cod/default.nix
-@@ -33,6 +33,6 @@ buildGoModule rec {
-     homepage = "https://github.com/dim-an/cod/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
--    broken = true;
-+    broken = stdenv.isDarwin;
-   };
- }
+LGTM
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
