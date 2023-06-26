@@ -1,40 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qjackctl: 0.9.10 -> 0.9.11
-Date: Mon, 26 Jun 2023 13:33:51 +0000
-Message-ID: <239932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qjackctl: 0.9.10 -> 0.9.11
+Date: Mon, 26 Jun 2023 13:33:52 +0000
+Message-ID: <239932.patch.cb8fdc49eade@nixpkgs.nixlore.dev>
+In-Reply-To: <239932@nixpkgs.nixlore.dev>
+References: <239932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239932/commits/cb8fdc49eade981922d2618e00b9c834c3c9eab8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/rncbc/qjackctl/compare/qjackctl_0_9_10...qjackctl_0_9_11
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239932
-base-commit: 8af62f76ae228009e696cac3ac41a2c3027725a9
+ pkgs/applications/audio/qjackctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
+index 140fb9fef0c5..bc384f68a676 100644
+--- a/pkgs/applications/audio/qjackctl/default.nix
++++ b/pkgs/applications/audio/qjackctl/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ mkDerivation rec {
+-  version = "0.9.10";
++  version = "0.9.11";
+   pname = "qjackctl";
+ 
+   # some dependencies such as killall have to be installed additionally
+@@ -14,7 +14,7 @@ mkDerivation rec {
+     owner = "rncbc";
+     repo = "qjackctl";
+     rev = "${pname}_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "sha256-XF5v+VgSCqqV2ft9qw1NTNzeYOv1OuhljJGdgikPLEo=";
++    sha256 = "sha256-dZW9bZ17O/1DxBr5faYSE+YkSuz7NIJSc1vqxzOOxyg=";
+   };
+ 
+   buildInputs = [
