@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] jetbrains-jdk: add JCEF support
-Date: Thu, 08 Jun 2023 02:13:09 +0000
-Message-ID: <211001.closed.1686190389@nixpkgs.nixlore.dev>
-In-Reply-To: <211001@nixpkgs.nixlore.dev>
-References: <211001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brewtarget: 2.3.1 -> 3.0.5
+Date: Mon, 26 Jun 2023 15:21:25 +0000
+Message-ID: <210782.r1498806972@nixpkgs.nixlore.dev>
+In-Reply-To: <210782@nixpkgs.nixlore.dev>
+References: <210782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211001
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210782#pullrequestreview-1498806972
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
