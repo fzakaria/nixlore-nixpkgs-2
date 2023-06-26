@@ -1,17 +1,40 @@
-From: "chadcatlett" <chadcatlett@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and Hyprland Incompatible on NixOS
-Date: Mon, 26 Jun 2023 15:33:15 +0000
-Message-ID: <239886.c1607729982@nixpkgs.nixlore.dev>
-In-Reply-To: <239886@nixpkgs.nixlore.dev>
-References: <239886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-powerlevel10k: 1.18.0 -> 1.19.0
+Date: Mon, 26 Jun 2023 15:34:45 +0000
+Message-ID: <239958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239886#issuecomment-1607729982
-X-GitHub-Login: chadcatlett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239958
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paladhammika while I don't have any suggestions to improve your issue, I will say I've encountered a multitude of issues around having multiple things in xdg.portal.extraPortals. The 30+ second hangs when launching things, 1.5 minute hangs rebooting if I use the wrong combination of displaymanager and portal, etc.
+https://github.com/romkatv/powerlevel10k/releases/tag/v1.19.0
 
-The only thing I've found to fix it is to either ensure only one portal is ever activated or once logged in kill everything related to the portal and start the correct portal for the environment I'm using. It's a pain.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239958
+base-commit: 9e4e0807d2142d17f463b26a8b796b3fe20a3011
