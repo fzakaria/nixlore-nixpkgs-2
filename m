@@ -1,15 +1,15 @@
-From: "mrjones2014" <mrjones2014@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord renders a black window on Wayland
-Date: Sun, 14 May 2023 16:55:13 +0000
-Message-ID: <159267.c1546945771@nixpkgs.nixlore.dev>
-In-Reply-To: <159267@nixpkgs.nixlore.dev>
-References: <159267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] matomo: 4.5.0 -> 4.7.1, module improvements
+Date: Mon, 26 Jun 2023 15:20:19 +0000
+Message-ID: <159509.c1607709077@nixpkgs.nixlore.dev>
+In-Reply-To: <159509@nixpkgs.nixlore.dev>
+References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1546945771
-X-GitHub-Login: mrjones2014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509#issuecomment-1607709077
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved it by downloading the icon locally and adding `icon = ./discord.png`
+@abbradar can you please rebase this like Sandro already asked you to. I can give it a try if you want me to or close the pr If you don't find time to do so or don't respond in the few weeks.
