@@ -1,59 +1,27 @@
-From: "David Knaack" <davidkna@users.noreply.github.com>
+From: "Industrial" <Industrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openai-whisper-cpp: enable CoreML support
-Date: Mon, 26 Jun 2023 09:26:22 +0000
-Message-ID: <239899.patch.44ecf1cd185c@nixpkgs.nixlore.dev>
-In-Reply-To: <239899@nixpkgs.nixlore.dev>
-References: <239899@nixpkgs.nixlore.dev>
+Subject: Package request: Javy
+Date: Mon, 26 Jun 2023 09:28:28 +0000
+Message-ID: <239900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239899/commits/44ecf1cd185ca7a6d0349d09b95e638ade605bf0
-X-GitHub-Login: davidkna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239900
+X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: wegank <9713184+wegank@users.noreply.github.com>
----
- pkgs/tools/audio/openai-whisper-cpp/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix                 | 4 ++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-index 5ebfcbec8286..c41c461acf0b 100644
---- a/pkgs/tools/audio/openai-whisper-cpp/default.nix
-+++ b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-@@ -6,6 +6,7 @@
- , wget
- , Accelerate
- , CoreGraphics
-+, CoreML
- , CoreVideo
- }:
- 
-@@ -28,8 +29,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreVideo ];
-+  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreML CoreVideo ];
- 
-+  WHISPER_COREML = lib.optionalString stdenv.isDarwin "1";
-+  WHISPER_COREML_ALLOW_FALLBACK = lib.optionalString stdenv.isDarwin "1";
-   makeFlags = [ "main" "stream" ];
- 
-   installPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff6ad9ee1159..a863ec8fcefd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19168,8 +19168,8 @@ with pkgs;
- 
-   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
- 
--  openai-whisper-cpp = callPackage ../tools/audio/openai-whisper-cpp {
--    inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-+  openai-whisper-cpp = darwin.apple_sdk_11_0.callPackage ../tools/audio/openai-whisper-cpp {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Accelerate CoreGraphics CoreML CoreVideo;
-   };
- 
-   opengrok = callPackage ../development/tools/misc/opengrok { };
+Rust package that compiles JavaScript code into WebAssembly.
+
+**Metadata**
+
+* homepage URL: https://github.com/bytecodealliance/javy
+* source URL: https://github.com/bytecodealliance/javy
+* license: Apache License 2.0
+* platforms: unix, linux, darwin, ...
+
+Here is my attempt to get it to run but it's probably not the desired approach: https://gist.github.com/Industrial/799f7e91e27c422d76b0208e240b8ecd/c1d51a127ce235cdcb665f1641bf65f05a54e0ed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239900
