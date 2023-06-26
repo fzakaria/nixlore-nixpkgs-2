@@ -1,31 +1,17 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/path/tests/prop.sh: Add --show-trace
-Date: Mon, 26 Jun 2023 10:14:47 +0000
-Message-ID: <239902.patch.e17f4dae6f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <239902@nixpkgs.nixlore.dev>
-References: <239902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnatpmp: fix install
+Date: Mon, 26 Jun 2023 10:17:07 +0000
+Message-ID: <239903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239902/commits/e17f4dae6f3c7cb176804be4c5a610ce0612dd71
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239903
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/path/tests/prop.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Import an upstream patch (which actually predates 2023-04-23!) to install natpmp_declspec.h, so that users of this library can be built.
 
-diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
-index e48c6667fa08..9fea52157783 100755
---- a/lib/path/tests/prop.sh
-+++ b/lib/path/tests/prop.sh
-@@ -71,7 +71,7 @@ fi
- 
- # Precalculate all normalisations with a single Nix call. Calling Nix for each
- # string individually would take way too long
--nix-instantiate --eval --strict --json \
-+nix-instantiate --eval --strict --json --show-trace \
-     --argstr libpath "$TEST_LIB" \
-     --argstr dir "$tmp/strings" \
-     "$SCRIPT_DIR"/prop.nix \
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239903
+base-commit: 52e5e2b29f02a3f41aa4ec4b0671d8559467c1fe
