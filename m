@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cod: mark package as not broken on linux
-Date: Mon, 26 Jun 2023 09:40:07 +0000
-Message-ID: <239841.r1498091581@nixpkgs.nixlore.dev>
-In-Reply-To: <239841@nixpkgs.nixlore.dev>
-References: <239841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel/common-config: support DFS radiations for ath(9|10)k drivers
+Date: Mon, 26 Jun 2023 09:42:11 +0000
+Message-ID: <239780.c1607095458@nixpkgs.nixlore.dev>
+In-Reply-To: <239780@nixpkgs.nixlore.dev>
+References: <239780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239841#pullrequestreview-1498091581
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239780#issuecomment-1607095458
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine locally, but ci fails for some reaosn :/
+> Should I add them as `m` in this PR?
+
+I'm not sure, since the kernel did build for you it would seem that those already get set somewhere, I just couldn't figure out where. But they are required dependencies...
