@@ -1,33 +1,60 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] xsimd: Fix cross compilation
-Date: Mon, 26 Jun 2023 16:25:36 +0000
-Message-ID: <239969.patch.959919e5a5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pip-build-hook.sh: Support $pipBuildFlags
+Date: Mon, 26 Jun 2023 16:25:37 +0000
+Message-ID: <239969.patch.f1fdb907a4d5@nixpkgs.nixlore.dev>
 In-Reply-To: <239969@nixpkgs.nixlore.dev>
 References: <239969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/959919e5a5a15402cd4a3bb199458fe80e403c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/f1fdb907a4d5555d8206262951330a455b96b64d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xsimd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ doc/languages-frameworks/python.section.md            |  2 ++
+ .../interpreters/python/hooks/pip-build-hook.sh       | 11 ++++++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index ec2d166ef580..cfaf21826860 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 26832af429bb..9d56d3481d8c 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1190,6 +1190,8 @@ following are specific to `buildPythonPackage`:
+ * `pipInstallFlags ? []`: A list of strings. Arguments to be passed to `pip
+   install`. To pass options to `python setup.py install`, use
+   `--install-option`. E.g., `pipInstallFlags=["--install-option='--cpp_implementation'"]`.
++* `pipBuildFlags ? []`: A list of strings. Arguments to be passed to `pip
++  wheel`.
+ * `pythonPath ? []`: List of packages to be added into `$PYTHONPATH`. Packages
+   in `pythonPath` are not propagated (contrary to `propagatedBuildInputs`).
+ * `preShellHook`: Hook to execute commands before `shellHook`.
+diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+index 745f02e8c9bc..9de4c7d1dd0d 100644
+--- a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+@@ -1,13 +1,22 @@
+ # Setup hook to use for pip projects
+ echo "Sourcing pip-build-hook"
  
-   nativeBuildInputs = [ cmake ];
++declare -a pipBuildFlags
++
+ pipBuildPhase() {
+     echo "Executing pipBuildPhase"
+     runHook preBuild
  
--  cmakeFlags = [ "-DBUILD_TESTS=ON" ];
-+  cmakeFlags = [
-+    "-DBUILD_TESTS=${if (doCheck && stdenv.hostPlatform == stdenv.buildPlatform) then "ON" else "OFF"}"
-+  ];
+     mkdir -p dist
+     echo "Creating a wheel..."
+-    @pythonInterpreter@ -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .
++    @pythonInterpreter@ -m pip wheel \
++       --verbose \
++       --no-index \
++       --no-deps \
++       --no-clean \
++       --no-build-isolation \
++       --wheel-dir dist \
++       $pipBuildFlags .
+     echo "Finished creating a wheel..."
  
-   doCheck = true;
-   nativeCheckInputs = [ gtest ];
+     runHook postBuild
