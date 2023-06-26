@@ -1,15 +1,19 @@
-From: "Ashe" <Ashe@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Mon, 26 Jun 2023 16:14:26 +0000
-Message-ID: <238101.c1607806376@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pixelfed: 0.11.5 -> 0.11.8
+Date: Mon, 26 Jun 2023 17:18:58 +0000
+Message-ID: <238307.r1499031580@nixpkgs.nixlore.dev>
+In-Reply-To: <238307@nixpkgs.nixlore.dev>
+References: <238307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1607806376
-X-GitHub-Login: Ashe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238307#pullrequestreview-1499031580
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short term fix: start steam with `steam -vgui` works for me
+Approved.
+
+Yep, works great on my instance
+
+Reviewed-by: wlcx <wlcx@users.noreply.github.com>
