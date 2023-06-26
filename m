@@ -1,43 +1,45 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unityhub: 3.4.2 -> 3.5.0, add dependencies for editor version 2019
-Date: Mon, 26 Jun 2023 01:47:57 +0000
-Message-ID: <239850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unityhub: add 2019 editor dependencies
+Date: Mon, 26 Jun 2023 01:47:58 +0000
+Message-ID: <239850.patch.dd2d2f33182f@nixpkgs.nixlore.dev>
+In-Reply-To: <239850@nixpkgs.nixlore.dev>
+References: <239850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239850/commits/dd2d2f33182f337049e6549d6bcc620b4a910426
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Small version bump, adds dependencies for Unity Editor 2019 that aren't required by newer version of Unity.
-
-Changelog: https://unity.com/unity-hub/release-notes#350
-
 Fixes #236381
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239850
-base-commit: 4137dbc2737384c4cc9e2b5d3c4cfc6ba6e5f0cc
+ pkgs/development/tools/unityhub/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index 6341c229999a..1ebf2c5686fd 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+       icu
+       libpulseaudio
+ 
+-      # Editor dependencies
++      # Unity Editor dependencies
+       libglvnd # provides ligbl
+       xorg.libX11
+       xorg.libXcursor
+@@ -90,6 +90,12 @@ stdenv.mkDerivation rec {
+       zlib
+       clang
+       git # for git-based packages in unity package manager
++
++      # Unity Editor 2019 specific dependencies
++      xorg.libXi
++      xorg.libXrender
++      gnome2.GConf
++      libcap
+     ] ++ extraLibs pkgs;
+   };
+ 
