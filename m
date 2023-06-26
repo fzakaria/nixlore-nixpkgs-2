@@ -1,15 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "DGollings" <DGollings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
-Date: Mon, 26 Jun 2023 12:58:24 +0000
-Message-ID: <198269.c1607416474@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 13:12:34 +0000
+Message-ID: <198269.c1607445853@nixpkgs.nixlore.dev>
 In-Reply-To: <198269@nixpkgs.nixlore.dev>
 References: <198269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#issuecomment-1607416474
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#issuecomment-1607445853
+X-GitHub-Login: DGollings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have been more thorough, sorry for that. Why are you limiting the platforms in the first place?
+Mostly due not knowing whether it'll work, I would have assumed linux and darwin cover both. Or do you mostly mean ARM?
+Could easily remove the platforms, Go is pretty cross-compatible
