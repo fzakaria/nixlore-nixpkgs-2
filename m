@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: Support darwin
-Date: Mon, 26 Jun 2023 13:52:13 +0000
-Message-ID: <239600.c1607520882@nixpkgs.nixlore.dev>
-In-Reply-To: <239600@nixpkgs.nixlore.dev>
-References: <239600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnatpmp: install natpmp_decspec.h
+Date: Mon, 26 Jun 2023 13:52:56 +0000
+Message-ID: <239835.c1607523390@nixpkgs.nixlore.dev>
+In-Reply-To: <239835@nixpkgs.nixlore.dev>
+References: <239835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239600#issuecomment-1607520882
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239835#issuecomment-1607523390
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on `13.4.1 (22F82)`, `Apple M1 Max`, and it works.
+Superseded by #239903.
