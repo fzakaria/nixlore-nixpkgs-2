@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rq: 1.15 -> 1.15.1
-Date: Mon, 26 Jun 2023 06:49:52 +0000
-Message-ID: <239867.merged.1687762192@nixpkgs.nixlore.dev>
-In-Reply-To: <239867@nixpkgs.nixlore.dev>
-References: <239867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] clickhouse: compress tarball
+Date: Mon, 26 Jun 2023 06:53:25 +0000
+Message-ID: <239873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239873
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82bdc7f205411036ec899c04582a33f707d7dd53.
+Bot-based backport to `release-23.05`, triggered by a label in #238901.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239873
+base-commit: 52ab2ecf8ea3a48df64f6a0fcc4623458ef5f150
