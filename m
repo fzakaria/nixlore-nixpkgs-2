@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad-unstable: 2023-04-14 -> 2023-06-24
-Date: Mon, 26 Jun 2023 12:15:43 +0000
-Message-ID: <232600.r1498378112@nixpkgs.nixlore.dev>
-In-Reply-To: <232600@nixpkgs.nixlore.dev>
-References: <232600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: init at 2.0.0.dev124
+Date: Mon, 26 Jun 2023 22:37:02 +0000
+Message-ID: <232557.c1608413306@nixpkgs.nixlore.dev>
+In-Reply-To: <232557@nixpkgs.nixlore.dev>
+References: <232557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232600#pullrequestreview-1498378112
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232557#issuecomment-1608413306
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@tomodachi94 what are the remaining todos before we are able to get this merged?
