@@ -1,41 +1,42 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] libjxl: 0.8.1 -> 0.8.2
-Date: Mon, 26 Jun 2023 11:10:40 +0000
-Message-ID: <239910.patch.9717ee00cd36@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] gnu-efi: fix musl build
+Date: Mon, 26 Jun 2023 11:10:41 +0000
+Message-ID: <239910.patch.3418fa1fe8cd@nixpkgs.nixlore.dev>
 In-Reply-To: <239910@nixpkgs.nixlore.dev>
 References: <239910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/9717ee00cd364a16fc8a66122c165a4212fb93bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/3418fa1fe8cd79246468a49c09a49383658b2e80
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 352629f949d1b699a9f40b7b928326839980b921)
----
- pkgs/development/libraries/libjxl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+gnu-efi> /build/gnu-efi-3.0.17//lib/console.c:84:68: error: passing argument 2 of ‘ConOut->OutputString’ from incompatible pointer type [8;;h
+ttps://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-pointer-types8;;]
+gnu-efi>    84 |                 uefi_call_wrapper(ConOut->OutputString, 2, ConOut, L"\b \b");
+gnu-efi>       |                                                                    ^~~~~~~~
+gnu-efi>       |                                                                    |
+gnu-efi>       |                                                                    short unsigned int *
 
-diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-index b62c95fa5c86..9be574e9eaa0 100644
---- a/pkgs/development/libraries/libjxl/default.nix
-+++ b/pkgs/development/libraries/libjxl/default.nix
-@@ -21,7 +21,7 @@
+(cherry picked from commit d5fa9726414a185463203d2c7af211cca6a89e40)
+---
+ pkgs/development/libraries/gnu-efi/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 1bdd6890ab21..e9746271ea27 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "libjxl";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "libjxl";
-     repo = "libjxl";
-     rev = "v${version}";
--    hash = "sha256-WWuvUTMrlR6ePbEs01ulLnuMiUqGrh4qELWFh0QMaGU=";
-+    hash = "sha256-I3PGgh0XqRkCFz7lUZ3Q4eU0+0GwaQcVb6t4Pru1kKo=";
-     # There are various submodules in `third_party/`.
-     fetchSubmodules = true;
-   };
++  postPatch = ''
++    substituteInPlace Make.defaults \
++      --replace "-Werror" ""
++  '';
++
+   passthru.updateScript = gitUpdater {
+     # No nicer place to find latest release.
+     url = "https://git.code.sf.net/p/gnu-efi/code";
