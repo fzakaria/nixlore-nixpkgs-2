@@ -1,32 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: unset SQLALCHEMY_SILENCE_UBER_WARNING
-Date: Mon, 26 Jun 2023 13:26:15 +0000
-Message-ID: <239930.patch.d5999dd34144@nixpkgs.nixlore.dev>
-In-Reply-To: <239930@nixpkgs.nixlore.dev>
-References: <239930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
+Date: Mon, 26 Jun 2023 13:26:25 +0000
+Message-ID: <239916.rc1242191702@nixpkgs.nixlore.dev>
+In-Reply-To: <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
+References: <239916@nixpkgs.nixlore.dev> <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239930/commits/d5999dd34144275cd20e0cd1d05bcb5fce04a9a1
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242191702
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/buildbot/master.nix           | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
+> @@ -0,0 +1,434 @@
+> [...]
+> +            TLS_CERT_FILE = cfg.TLS_CERT_FILE;
+> +            TLS_PRIVATE_KEY = cfg.TLS_PRIVATE_KEY;
+> +            FORCE_HTTPS = cfg.FORCE_HTTPS;
+> +          }
+> +          else { });
+> +
+> +      };
+> +      networking.firewall.allowedTCPPorts = [ cfg.LISTENER cfg.PROFILE_LISTENER ]
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-index eacf45074f4f..68b5d8ed373a 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/master.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-@@ -120,9 +120,6 @@ let
-       substituteInPlace buildbot/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
-     '';
- 
--    # Silence the depreciation warning from SqlAlchemy
--    SQLALCHEMY_SILENCE_UBER_WARNING = 1;
--
-     # TimeoutErrors on slow machines -> aarch64
-     doCheck = !stdenv.isAarch64;
- 
+Altering the firewall should be opt-in, not default behaviour.
