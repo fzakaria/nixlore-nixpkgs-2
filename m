@@ -1,46 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.jupyterhub: 1.5.0 -> 4.0.0
-Date: Mon, 26 Jun 2023 06:21:29 +0000
-Message-ID: <235828.c1606729614@nixpkgs.nixlore.dev>
-In-Reply-To: <235828@nixpkgs.nixlore.dev>
-References: <235828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osqp: fix cmake config install path for headers
+Date: Mon, 26 Jun 2023 18:17:33 +0000
+Message-ID: <235850.rc1242582428@nixpkgs.nixlore.dev>
+In-Reply-To: <235850.rc1215923569@nixpkgs.nixlore.dev>
+References: <235850@nixpkgs.nixlore.dev> <235850.rc1215923569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#issuecomment-1606729614
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235850#discussion_r1242582428
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/osqp/default.nix b/pkgs/development/libraries/science/math/osqp/default.nix
+> @@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> +  patches = [ ./fix-cmake-header-path.diff ];
 
-  28 packages built:
-
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
+@jtojnar is that fine with you? https://github.com/NixOS/nixpkgs/pull/235850#issuecomment-1575276271 if so I would go ahead and merge this.
