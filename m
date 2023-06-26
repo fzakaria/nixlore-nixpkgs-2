@@ -1,42 +1,37 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-mail: 5.1.6 -> 5.1.8
-Date: Mon, 26 Jun 2023 21:29:30 +0000
-Message-ID: <240008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-mail: 5.1.6 -> 5.1.8
+Date: Mon, 26 Jun 2023 21:29:31 +0000
+Message-ID: <240008.patch.c203643b82fc@nixpkgs.nixlore.dev>
+In-Reply-To: <240008@nixpkgs.nixlore.dev>
+References: <240008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240008/commits/c203643b82fc99785be7eb3559838e003382eb7f
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes broken login due to out-of-date client package.
-It's just a minor version update and mandatory so it should be backported to nixos-23.05.
-
-Changelog: https://github.com/vladimiry/ElectronMail/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240008
-base-commit: d409d42ce7d2f863dddbf19c12c6ccc989a637d6
+ .../networking/mailreaders/electron-mail/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+index 20f3597b1517..a7b51585e3a0 100644
+--- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "electron-mail";
+-  version = "5.1.6";
++  version = "5.1.8";
+   name = "ElectronMail-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
+-    sha256 = "sha256-lsXVsx7U43czWFWxAgwTUYTnUXSL4KPFnXLzUklieAo=";
++    sha256 = "sha256-btqlxFrQUyb728i99IE65A9jwEFNvJ5b6zji0kwwATU=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
