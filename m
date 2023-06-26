@@ -1,28 +1,25 @@
-From: "yakimant" <yakimant@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs: node-gyp fails to build due to hardcoded Xcode SDK paths in patch
-Date: Mon, 26 Jun 2023 09:53:59 +0000
-Message-ID: <239371.c1607113875@nixpkgs.nixlore.dev>
-In-Reply-To: <239371@nixpkgs.nixlore.dev>
-References: <239371@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Wezterm (x86-64 darwin)
+Date: Mon, 26 Jun 2023 10:30:08 +0000
+Message-ID: <239384.c1607175711@nixpkgs.nixlore.dev>
+In-Reply-To: <239384@nixpkgs.nixlore.dev>
+References: <239384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239371#issuecomment-1607113875
-X-GitHub-Login: yakimant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1607175711
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think smth like this should help to reproduce:
-
-1. Create `package.json`:
 ```
-{
-  "dependencies": {
-    "dtrace-provider": "^0.8.8"
-  }
-}
+ -U symbol_name
+                 Specified that it is ok for symbol_name to have no defini-
+                 tion.  With -two_levelnamespace, the resulting symbol will be
+                 marked dynamic_lookup which means dyld will search all loaded
+                 images.
 ```
-3. `nix-shell --packages nodejs yarn`
-4. `NODE_DTRACE_PROVIDER_REQUIRE=hard yarn install --verbose`
 
-Thanks for confirming the issue!
+`-two_levelnamespace` is the default so unless `-flat_namespace` is passed somewhere this should result in the dynamic lookup mentioned and I think that would work on any x86_64-darwin running macOS 11 or newer.
+
+I do believe this means SDK 10.12 is actually being used though so a real solution would require further digging.
