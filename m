@@ -1,19 +1,18 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: misc improvements
-Date: Mon, 26 Jun 2023 09:16:57 +0000
-Message-ID: <239788.c1607055958@nixpkgs.nixlore.dev>
-In-Reply-To: <239788@nixpkgs.nixlore.dev>
-References: <239788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel/common-config: support DFS radiations for ath(9|10)k drivers
+Date: Mon, 26 Jun 2023 09:18:45 +0000
+Message-ID: <239780.c1607058705@nixpkgs.nixlore.dev>
+In-Reply-To: <239780@nixpkgs.nixlore.dev>
+References: <239780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239788#issuecomment-1607055958
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239780#issuecomment-1607058705
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is `wrapQtAppsHook` needed since `libsForQt5.callPackage` is no longer used?
+> Also anecdotally, none of the 762 config file I have indexed locally (different versions of debian, gentoo, arch, kali) set this symbol, so it seems to be quite router specific. Still a good thing to have IMO.
 
-Hi @wegank , thank you very much for all reviews for Geospatial packages. 
-
-You are very welcome to join [Geospatial team](https://github.com/NixOS/nixpkgs/blob/2e7efc14f29d4f67eb479349ba2d8e4f6ec4f11f/maintainers/team-list.nix#L299).
+Yeah, I mean, OpenWRT seems to have the "monopoly" on router Linux distributions for now. :-)
+I wonder if VyOS does support it.
