@@ -1,15 +1,16 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prusa-slicer: 2.5.2 -> 2.6.0
-Date: Mon, 26 Jun 2023 05:41:59 +0000
-Message-ID: <238921.c1606689582@nixpkgs.nixlore.dev>
-In-Reply-To: <238921@nixpkgs.nixlore.dev>
-References: <238921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: compress tarball
+Date: Mon, 26 Jun 2023 06:53:26 +0000
+Message-ID: <238901.c1606808137@nixpkgs.nixlore.dev>
+In-Reply-To: <238901@nixpkgs.nixlore.dev>
+References: <238901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238921#issuecomment-1606689582
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238901#issuecomment-1606808137
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've  disabled tests in slic3r_jobs_tests.cpp as they seem to hang, not always though...
+Successfully created backport PR for `release-23.05`:
+- #239873
