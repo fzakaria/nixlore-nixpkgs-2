@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-timezone-field: 5.0 -> 5.1
-Date: Mon, 26 Jun 2023 19:55:49 +0000
-Message-ID: <239967.merged.1687809349@nixpkgs.nixlore.dev>
-In-Reply-To: <239967@nixpkgs.nixlore.dev>
-References: <239967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] firefox-beta-unwrapped: 115.0b7 -> 115.0b9
+Date: Mon, 26 Jun 2023 19:56:03 +0000
+Message-ID: <239968.merged.1687809363@nixpkgs.nixlore.dev>
+In-Reply-To: <239968@nixpkgs.nixlore.dev>
+References: <239968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239968
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e19adb09d62d24cda9abcfe74e75bcdefa53453d.
+Merged into release-23.05 as 6b6afd2c68c6ecc0fe055b8b9ea2dbbc30219836.
