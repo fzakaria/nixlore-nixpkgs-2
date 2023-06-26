@@ -1,31 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: build i915 driver
-Date: Mon, 26 Jun 2023 17:53:56 +0000
-Message-ID: <239978.patch.6802820e0624@nixpkgs.nixlore.dev>
-In-Reply-To: <239978@nixpkgs.nixlore.dev>
-References: <239978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] linux_xanmod, linux_xanmod_latest: 2023-06-25
+Date: Mon, 26 Jun 2023 17:54:01 +0000
+Message-ID: <239975.c1607954924@nixpkgs.nixlore.dev>
+In-Reply-To: <239975@nixpkgs.nixlore.dev>
+References: <239975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239978/commits/6802820e0624a66185b2d1bda2b8ba26dac0d18d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239975#issuecomment-1607954924
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out people still use those.
----
- pkgs/development/libraries/mesa/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 1bc0e1d56698..75649eabaede 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -30,6 +30,7 @@
-     ] ++ lib.optionals stdenv.hostPlatform.isx86 [
-       "iris" # new Intel, could work on non-x86 with PCIe cards, but doesn't build as of 22.3.4
-       "crocus" # Intel legacy, x86 only
-+      "i915" # Intel extra legacy, x86 only
-     ]
-   else [ "auto" ]
- , vulkanDrivers ?
+@ofBorg build linux_xanmod, linux_xanmod_latest
