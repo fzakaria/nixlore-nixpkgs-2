@@ -1,15 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_semgrep_1.15_=E2=86=92_1.24?=
-Date: Mon, 26 Jun 2023 18:46:33 +0000
-Message-ID: <235417.closed.1687805193@nixpkgs.nixlore.dev>
-In-Reply-To: <235417@nixpkgs.nixlore.dev>
-References: <235417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.15.0 -> 1.27.0
+Date: Mon, 26 Jun 2023 18:47:13 +0000
+Message-ID: <235466.c1608046747@nixpkgs.nixlore.dev>
+In-Reply-To: <235466@nixpkgs.nixlore.dev>
+References: <235466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235417
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235466#issuecomment-1608046747
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.05`:
+- #239983
