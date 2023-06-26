@@ -1,12 +1,12 @@
 From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lemmy: handle database creation better
-Date: Mon, 26 Jun 2023 18:16:12 +0000
-Message-ID: <238625.rc1242580643@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 18:16:53 +0000
+Message-ID: <238625.rc1242581769@nixpkgs.nixlore.dev>
 In-Reply-To: <238625.rc1234513056@nixpkgs.nixlore.dev>
 References: <238625@nixpkgs.nixlore.dev> <238625.rc1234513056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1242580643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238625#discussion_r1242581769
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          LEMMY_DATABASE_URL = mkIf (cfg.database.uri != null) cfg.database.uri;
 > +          LEMMY_DATABASE_URL = if cfg.database.uri != null then cfg.database.uri else (mkIf (cfg.database.createLocally) "postgres:///lemmy?host=/run/postgresql&user=lemmy");
 
-You need to set environment variable to exactly `postgres:///lemmy?host=/run/postgresql&user=lemmy` if using unix socket
+This is the culprit https://github.com/LemmyNet/lemmy/blob/50efb1d519c63a7007a07f11cc8a11487703c70d/crates/utils/src/settings/mod.rs#L52
