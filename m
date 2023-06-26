@@ -1,15 +1,23 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 21.4.0 -> 21.5.0
-Date: Mon, 26 Jun 2023 11:24:37 +0000
-Message-ID: <239585.c1607266707@nixpkgs.nixlore.dev>
-In-Reply-To: <239585@nixpkgs.nixlore.dev>
-References: <239585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gst_all_1.gst-plugins-rs: add temporary fix for cargo-c test issue
+Date: Mon, 26 Jun 2023 11:36:57 +0000
+Message-ID: <239681.rc1242058809@nixpkgs.nixlore.dev>
+In-Reply-To: <239681.rc1241090763@nixpkgs.nixlore.dev>
+References: <239681@nixpkgs.nixlore.dev> <239681.rc1241090763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239585#issuecomment-1607266707
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239681#discussion_r1242058809
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing a quick check in the [drawio changelogs](https://github.com/jgraph/drawio/blob/8ec95cb03e0a80cf908a282522ac1651306db340/ChangeLog) and according to the semver rules (that they actually look to follow), I don't really see any breaking changes.
+> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+> @@ -165,7 +166,16 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      rustc
+>      cargo
+> -    cargo-c
+> +    (cargo-c.overrideAttrs (oldAttrs: {
+
+I pushed an update to move `cargo-c'` into the `let ... in` in the derivation (derivation hash didn't change, so it should be functionally the same)
