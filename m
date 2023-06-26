@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
-Date: Sat, 24 Jun 2023 05:48:58 +0000
-Message-ID: <217536.c1605279339@nixpkgs.nixlore.dev>
-In-Reply-To: <217536@nixpkgs.nixlore.dev>
-References: <217536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
+Date: Mon, 26 Jun 2023 19:50:36 +0000
+Message-ID: <217428.rc1242687233@nixpkgs.nixlore.dev>
+In-Reply-To: <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
+References: <217428@nixpkgs.nixlore.dev> <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#issuecomment-1605279339
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1242687233
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sephii can you move the release note entry from `nixos/doc/manual/release-notes/rl-2305.section.md` to `nixos/doc/manual/release-notes/rl-2311.section.md`, please? :)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -191,24 +194,33 @@ rec {
+> [...]
+> +          then ["${pkgs.mmixware}/bin/mmix"]
+>            else null;
+> -      in {
+> +      in rec {
+>          emulatorAvailable = pkgs: (selectEmulator pkgs) != null;
+>  
+> -        emulator = pkgs:
+> +        emulatorNeeded = pkgs:
 
-We should be good to go then^^
+Unused and there's already canExecute
