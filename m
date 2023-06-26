@@ -1,39 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] xed-editor: 3.4.1 -> 3.4.2
-Date: Mon, 26 Jun 2023 14:06:18 +0000
-Message-ID: <239941.patch.4eb02eab86c8@nixpkgs.nixlore.dev>
-In-Reply-To: <239941@nixpkgs.nixlore.dev>
-References: <239941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] gnucash: 5.1 -> 5.2
+Date: Mon, 26 Jun 2023 14:08:14 +0000
+Message-ID: <239942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239941/commits/4eb02eab86c8809d8f7648d770ceb3844cd4516e
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239942
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xed/compare/3.4.1...3.4.2
----
- pkgs/applications/editors/xed-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #239864.
 
-diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
-index a1508e7a3b62..de3f1801ef9c 100644
---- a/pkgs/applications/editors/xed-editor/default.nix
-+++ b/pkgs/applications/editors/xed-editor/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xed-editor";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xed";
-     rev = version;
--    sha256 = "sha256-fBwxc6n4sNNRiKcax96Tl3cFD+Ryvmj+XizB3z2s4+Q=";
-+    sha256 = "sha256-fTrvHf7iA3qexxdebSgzLXlngAOkdraW3KiVTVYodrY=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239942
+base-commit: 09798f0dd4c11b431765275893d9d395c1e203b8
