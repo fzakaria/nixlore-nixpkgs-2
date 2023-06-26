@@ -1,20 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] linux_6_4: init at 6.4
-Date: Mon, 26 Jun 2023 20:25:34 +0000
-Message-ID: <239996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
+Date: Mon, 26 Jun 2023 20:25:35 +0000
+Message-ID: <239916.rc1242726914@nixpkgs.nixlore.dev>
+In-Reply-To: <239916.rc1242211923@nixpkgs.nixlore.dev>
+References: <239916@nixpkgs.nixlore.dev> <239916.rc1242211923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239996
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242726914
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #239944.
+> diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
+> @@ -0,0 +1,422 @@
+> [...]
+> +
+> +      LISTENER = mkOption {
+> +        description = "port to use for http";
+> +        default = 6080;
+> +        type = types.nullOr types.int;
+> +      };
+> +
+> +      PROFILE_LISTENER = mkOption {
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/239996
-base-commit: 6b6afd2c68c6ecc0fe055b8b9ea2dbbc30219836
+The settings is called like this upstream. I'd vouch for keeping it as is so the docs are consistent.
