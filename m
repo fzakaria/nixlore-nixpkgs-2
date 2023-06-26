@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: fix cross compilation to x86_64
-Date: Sun, 25 Jun 2023 21:39:26 +0000
-Message-ID: <233628.c1606271241@nixpkgs.nixlore.dev>
-In-Reply-To: <233628@nixpkgs.nixlore.dev>
-References: <233628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/librenms: init at 23.9.1
+Date: Mon, 26 Jun 2023 13:19:00 +0000
+Message-ID: <233991.c1607459039@nixpkgs.nixlore.dev>
+In-Reply-To: <233991@nixpkgs.nixlore.dev>
+References: <233991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233628#issuecomment-1606271241
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233991#issuecomment-1607459039
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-nixbsd-a-posibility/29612/3
+Are LDAP configs part of the normal settings json, or in a separate configuration file? In other words is it still possible to configure LDAP after the refactor
