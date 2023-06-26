@@ -1,48 +1,55 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pulumiPackages.pulumi-language-go: fix build
-Date: Mon, 26 Jun 2023 12:18:25 +0000
-Message-ID: <239917.patch.f2d4baf4113c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pulumiPackages.pulumi-language-nodejs: fix build
+Date: Mon, 26 Jun 2023 12:18:26 +0000
+Message-ID: <239917.patch.8f519f4c985c@nixpkgs.nixlore.dev>
 In-Reply-To: <239917@nixpkgs.nixlore.dev>
 References: <239917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239917/commits/f2d4baf4113c3bc8bcfa8f1fd3b3d024efc9c3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239917/commits/8f519f4c985c3c1c649316367889351a5174083e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../admin/pulumi-packages/pulumi-language-go.nix     | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../pulumi-packages/pulumi-language-nodejs.nix   | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
-index b43fdbe67270..7ef597201b98 100644
---- a/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
-@@ -6,19 +6,19 @@ buildGoModule rec {
-   pname = "pulumi-language-go";
-   inherit (pulumi) version src;
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
+index c5cad8f202a0..02bb86d0e8e5 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
+@@ -1,5 +1,4 @@
+-{ lib
+-, buildGoModule
++{ buildGoModule
+ , pulumi
+ , nodejs
+ }:
+@@ -8,13 +7,9 @@ buildGoModule rec {
+ 
+   pname = "pulumi-language-nodejs";
  
 -  sourceRoot = "${src.name}/sdk";
-+  sourceRoot = "${src.name}/sdk/go/pulumi-language-go";
++  sourceRoot = "${src.name}/sdk/nodejs/cmd/pulumi-language-nodejs";
  
--  vendorHash = pulumi.sdkVendorHash;
+-  vendorHash = sdkVendorHash;
 -
 -  subPackages = [
--    "go/pulumi-language-go"
+-    "nodejs/cmd/pulumi-language-nodejs"
 -  ];
-+  vendorHash = "sha256-6/umLzw7HMplP/cJknBsWmiwAnc+YM4tIz4Zl2QMTOQ=";
++  vendorHash = "sha256-3kDWb+1aebV2D+Nm5bkhKrJZMe/lD0ltFQ7p+Bfk644=";
  
    ldflags = [
      "-s"
-     "-w"
-     "-X github.com/pulumi/pulumi/sdk/v3/go/common/version.Version=${version}"
+@@ -25,9 +20,4 @@ buildGoModule rec {
+   nativeCheckInputs = [
+     nodejs
    ];
-+
-+  # go: inconsistent vendoring in ...
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Golang language host plugin for Pulumi";
-     homepage = "https://github.com/pulumi/pulumi/tree/master/sdk/go";
+-
+-  postInstall = ''
+-    cp nodejs/dist/pulumi-resource-pulumi-nodejs $out/bin
+-    cp nodejs/dist/pulumi-analyzer-policy $out/bin
+-  '';
+ }
