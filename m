@@ -1,77 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "davidkna" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zmap: 2.1.1 -> 3.0.0
-Date: Mon, 26 Jun 2023 09:22:53 +0000
-Message-ID: <239898.patch.b4071d74b14c@nixpkgs.nixlore.dev>
-In-Reply-To: <239898@nixpkgs.nixlore.dev>
-References: <239898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openai-whisper-cpp: enable CoreML support
+Date: Mon, 26 Jun 2023 09:26:21 +0000
+Message-ID: <239899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239898/commits/b4071d74b14c60c5f8c3c1517e19e049b0af6c01
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239899
+X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/zmap/zmap/releases/tag/v3.0.0
----
- pkgs/tools/security/zmap/cmake-json-0.14-fix.patch | 13 -------------
- pkgs/tools/security/zmap/default.nix               | 14 ++++----------
- 2 files changed, 4 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch b/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
-deleted file mode 100644
-index 1c132948af6a..000000000000
---- a/pkgs/tools/security/zmap/cmake-json-0.14-fix.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 8bd825f..694d9b2 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -72,6 +72,8 @@ if(WITH_JSON)
--     endif()
-- 
--     add_definitions("-DJSON")
--+    # JSON_CFLAGS is a list, i.e. semicolon-separated, convert it to space-separated
--+    string(REPLACE ";" " " JSON_CFLAGS "${JSON_CFLAGS}")
--     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${JSON_CFLAGS}")
-- endif()
-- 
-diff --git a/pkgs/tools/security/zmap/default.nix b/pkgs/tools/security/zmap/default.nix
-index 0e37b725db49..de1bc354cf62 100644
---- a/pkgs/tools/security/zmap/default.nix
-+++ b/pkgs/tools/security/zmap/default.nix
-@@ -1,28 +1,22 @@
- { lib, stdenv, fetchFromGitHub, cmake, pkg-config, libjson, json_c, gengetopt, flex, byacc, gmp
--, libpcap
-+, libpcap, libunistring
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "zmap";
--  version = "2.1.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "zmap";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yaahaiawkjk020hvsb8pndbrk8k10wxkfba1irp12a4sj6rywcs";
-+    sha256 = "sha256-OJZKcnsuBi3z/AI05RMBitgn01bhVTqx2jFYJLuIJk4=";
-   };
- 
--  patches = [
--    # fix build with json-c 0.14 https://github.com/zmap/zmap/pull/609
--    ./cmake-json-0.14-fix.patch
--  ];
--
-   cmakeFlags = [ "-DRESPECT_INSTALL_PREFIX_CONFIG=ON" ];
--  dontUseCmakeBuildDir = true;
- 
-   nativeBuildInputs = [ cmake pkg-config gengetopt flex byacc ];
--  buildInputs = [ libjson json_c gmp libpcap ];
-+  buildInputs = [ libjson json_c gmp libpcap libunistring ];
- 
-   outputs = [ "out" "man" ];
- 
+Enable CoreML-support in `openai-whisper-cpp`, which is supposed to be 3x faster. If the model-in-use does not have an accompanying CoreML-model, `failed to load Core ML model from 'MODELPATH.mlmodelc'` will be printed.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239899
+base-commit: c1c4852e8b76dbc1b1c96bc9149af12fd9a59daa
