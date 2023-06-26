@@ -1,39 +1,39 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3.pkgs.pythran: 0.11.0 -> 0.13.1
-Date: Mon, 26 Jun 2023 16:25:39 +0000
-Message-ID: <239969.patch.3aa72917f301@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3.pkgs.meson-python: 0.12.1 -> 0.13.1
+Date: Mon, 26 Jun 2023 16:25:40 +0000
+Message-ID: <239969.patch.976f3cffbcf6@nixpkgs.nixlore.dev>
 In-Reply-To: <239969@nixpkgs.nixlore.dev>
 References: <239969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/3aa72917f3010b7fd361d682a25e17d5175695bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/976f3cffbcf6354efc3ad4016b429a0a8f1543fb
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/serge-sans-paille/pythran/compare/0.11.0...0.13.1
+Changelog: https://github.com/mesonbuild/meson-python/blob/0.13.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/pythran/default.nix | 4 ++--
+ pkgs/development/python-modules/meson-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
-index ef03e7694763..7a55b2003ab7 100644
---- a/pkgs/development/python-modules/pythran/default.nix
-+++ b/pkgs/development/python-modules/pythran/default.nix
-@@ -19,13 +19,13 @@ let
+diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
+index 20008b2b5341..77e8cf65735a 100644
+--- a/pkgs/development/python-modules/meson-python/default.nix
++++ b/pkgs/development/python-modules/meson-python/default.nix
+@@ -13,13 +13,13 @@
  
- in buildPythonPackage rec {
-   pname = "pythran";
--  version = "0.11.0";
+ buildPythonPackage rec {
+   pname = "meson-python";
+-  version = "0.12.1";
 +  version = "0.13.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "serge-sans-paille";
-     repo = "pythran";
-     rev = version;
--    hash = "sha256-F9gUZOTSuiqvfGoN4yQqwUg9mnCeBntw5eHO7ZnjpzI=";
-+    hash = "sha256-baDrReJgQXbaKA8KNhHiFjr0X34yb8WK/nUJmiM9EZs=";
+   src = fetchPypi {
+     inherit version;
+     pname = "meson_python";
+-    hash = "sha256-PVs+WB1wpYqXucEWp16Xp2zEtMfnX6Blj8g5I3Hi8sI=";
++    hash = "sha256-Y7MXAAFCXEL6TP7a25BRy9KJJf+O7XxA02ugCZ48dhg=";
    };
  
-   patches = [
+   nativeBuildInputs = [
