@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-06-23
-Date: Mon, 26 Jun 2023 19:15:07 +0000
-Message-ID: <239304.merged.1687806907@nixpkgs.nixlore.dev>
-In-Reply-To: <239304@nixpkgs.nixlore.dev>
-References: <239304@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SamRewritten
+Date: Mon, 26 Jun 2023 19:53:43 +0000
+Message-ID: <239494.c1608140880@nixpkgs.nixlore.dev>
+In-Reply-To: <239494@nixpkgs.nixlore.dev>
+References: <239494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239494#issuecomment-1608140880
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90de72aacb4836e381afdd559e76daefdcf7171c.
+NGL I was extremely excited for a moment for a port of Pajama Sam. This is good too.
