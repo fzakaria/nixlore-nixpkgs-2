@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.restview: add nh3 as input for the tests
-Date: Mon, 26 Jun 2023 06:34:19 +0000
-Message-ID: <239872.patch.ee49e61bc8eb@nixpkgs.nixlore.dev>
-In-Reply-To: <239872@nixpkgs.nixlore.dev>
-References: <239872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: misc improvements
+Date: Mon, 26 Jun 2023 06:34:34 +0000
+Message-ID: <239788.c1606743071@nixpkgs.nixlore.dev>
+In-Reply-To: <239788@nixpkgs.nixlore.dev>
+References: <239788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239872/commits/ee49e61bc8ebccacb546574dcf6c7f1e2ad97fc3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239788#issuecomment-1606743071
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/restview/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Is `wrapQtAppsHook` needed since `libsForQt5.callPackage` is no longer used?
 
-diff --git a/pkgs/development/python-modules/restview/default.nix b/pkgs/development/python-modules/restview/default.nix
-index 43e877686beb..1805c3b1f428 100644
---- a/pkgs/development/python-modules/restview/default.nix
-+++ b/pkgs/development/python-modules/restview/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , docutils
-+, nh3
- , readme_renderer
- , packaging
- , pygments
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    nh3
-     pytestCheckHook
-   ];
- 
+No, saga is not a Qt app, it just uses dxflib from qt5-packages.
