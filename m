@@ -1,49 +1,46 @@
-From: "paladhammika" <paladhammika@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and Hyprland Incompatible on NixOS
-Date: Mon, 26 Jun 2023 08:45:07 +0000
-Message-ID: <239886.c1606990851@nixpkgs.nixlore.dev>
-In-Reply-To: <239886@nixpkgs.nixlore.dev>
-References: <239886@nixpkgs.nixlore.dev>
+Subject: Pipewire: No sound after connecting to Bluetooth device
+Date: Mon, 26 Jun 2023 08:48:04 +0000
+Message-ID: <239890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239886#issuecomment-1606990851
-X-GitHub-Login: paladhammika
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239890
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When attempting to open nautilus in Hyprland. The process hangs at "Connecting to..." until finally opening.
-![image](https://github.com/NixOS/nixpkgs/assets/93992898/8a2f2ffc-7aac-4092-822a-000e6664f04a)
+### Describe the bug
 
+I can connect to my Bluetooth headset but I get no sound.
+
+### Steps To Reproduce
+
+I'm not sure if you will face the same issue, but here are the steps:
+
+1. Connect Bluetooth headset.
+2. Try playing a video.
+
+### Expected behavior
+
+I should get sound.
+
+### Additional context
+
+This issue is not present if I pin `nixpkgs` to `6f95dd4fd050daf017cae2dfeb1cea1ec0e4c1a1`. However, I couldn't find the exact commit where the issue was introduced.
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.35, NixOS, 23.11 (Tapir), 23.11.20230625.07059ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos-21.11"`
+ - nixpkgs: `/nix/store/hmdjvalbmsb9x9wir7xq8y623abjl55w-source`
+```
 
 ---
-
-Often time rebuilding home-manager produces the below issue:
-
-```
-❯ home-update
-/nix/store/vvd50x0m9imrafrxp19qmpjvrwg980d1-home-manager-generation
-Starting Home Manager activation
-Activating checkFilesChanged
-Activating checkLinkTargets
-Activating writeBoundary
-Activating installPackages
-replacing old 'home-manager-path'
-installing 'home-manager-path'
-Activating dconfSettings
-Activating linkGeneration
-Cleaning up orphan links from /home/paladhammika
-No change so reusing latest profile generation 16
-Creating home file links in /home/paladhammika
-Activating onFilesChange
-Activating reloadSystemd
-The user systemd session is degraded:
-  UNIT                                LOAD   ACTIVE SUB    DESCRIPTION                             
-● xdg-desktop-portal-hyprland.service loaded failed failed Portal service (Hyprland implementation)
-
-LOAD   = Reflects whether the unit definition was properly loaded.
-ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
-SUB    = The low-level unit activation state, values depend on unit type.
-1 loaded units listed.
-Attempting to reload services anyway...
-```
+GitHub: https://github.com/NixOS/nixpkgs/issues/239890
