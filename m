@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falcoctl: 0.5.0 -> 0.5.1
-Date: Mon, 26 Jun 2023 04:24:27 +0000
-Message-ID: <239747.merged.1687753467@nixpkgs.nixlore.dev>
-In-Reply-To: <239747@nixpkgs.nixlore.dev>
-References: <239747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-vaapi: 0.2.0 -> 0.3.1
+Date: Mon, 26 Jun 2023 04:25:30 +0000
+Message-ID: <239763.r1497479912@nixpkgs.nixlore.dev>
+In-Reply-To: <239763@nixpkgs.nixlore.dev>
+References: <239763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239763#pullrequestreview-1497479912
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 310cb88ac9ceac75d98cece09e203c3eccf962a3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
