@@ -1,35 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.full: unlink qmake6
-Date: Mon, 26 Jun 2023 17:05:32 +0000
-Message-ID: <239973.patch.4f27b527b7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <239973@nixpkgs.nixlore.dev>
-References: <239973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230625 -> 20230626
+Date: Mon, 26 Jun 2023 17:06:13 +0000
+Message-ID: <239972.c1607881038@nixpkgs.nixlore.dev>
+In-Reply-To: <239972@nixpkgs.nixlore.dev>
+References: <239972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239973/commits/4f27b527b7e4188527b12d35df654326e8b96741
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239972#issuecomment-1607881038
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/qt-env.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 239972` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/qt-6/qt-env.nix b/pkgs/development/libraries/qt-6/qt-env.nix
-index 0202783a9d8e..f0bf8721074f 100644
---- a/pkgs/development/libraries/qt-6/qt-env.nix
-+++ b/pkgs/development/libraries/qt-6/qt-env.nix
-@@ -8,8 +8,10 @@ buildEnv {
-   extraOutputsToInstall = [ "out" "dev" ];
- 
-   postBuild = ''
--    rm "$out/bin/qmake"
--    cp "${qtbase}/bin/qmake" "$out/bin"
-+    for f in qmake qmake6; do
-+      rm "$out/bin/$f"
-+      cp "${qtbase}/bin/$f" "$out/bin"
-+    done
-     cat >"$out/bin/qt.conf" <<EOF
-     [Paths]
-     Prefix = $out
+  1 package built:
+
+- signalbackup-tools
