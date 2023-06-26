@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xdg-desktop-portal-xapp: 1.0.1 -> 1.0.2
-Date: Mon, 26 Jun 2023 14:06:14 +0000
-Message-ID: <239941.patch.52ae9f099cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cinnamon.nemo: 5.8.2 -> 5.8.3
+Date: Mon, 26 Jun 2023 14:06:15 +0000
+Message-ID: <239941.patch.f2dc536888b3@nixpkgs.nixlore.dev>
 In-Reply-To: <239941@nixpkgs.nixlore.dev>
 References: <239941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239941/commits/52ae9f099cfba69aa1cea2739298d15d5e48b952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239941/commits/f2dc536888b3c62f0bcb0cd95fee95ac4432a054
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.1...1.0.2
+https://github.com/linuxmint/nemo/compare/5.8.2...5.8.3
 ---
- .../development/libraries/xdg-desktop-portal-xapp/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/nemo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
-index 5b447e8b8891..ce25bd9519a8 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 18b2aff557ff..13963f386dfb 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -23,13 +23,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-xapp";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "nemo";
+-  version = "5.8.2";
++  version = "5.8.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "xdg-desktop-portal-xapp";
+     repo = pname;
      rev = version;
--    hash = "sha256-N0LVgk3VT0Fax1GTB7jzFhwzNEeAuyFHAuxXNCo2o3Y=";
-+    hash = "sha256-0qZUSo3m63kSFYbfn8GUU8JLdgBimlqfEWWrsK/k+Aw=";
+-    sha256 = "sha256-Be67TOA1gLwSYx8y2iyfvY0QCpWOFutpXMDaPiTRQGg=";
++    sha256 = "sha256-/GwtTklOkhCkbBMQLl4dKUnlZwN6FX2kqxN7cJVaVwE=";
    };
  
-   nativeBuildInputs = [
+   patches = [
