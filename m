@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Remove roy mirror
-Date: Mon, 26 Jun 2023 12:53:56 +0000
-Message-ID: <237693.c1607407783@nixpkgs.nixlore.dev>
-In-Reply-To: <237693@nixpkgs.nixlore.dev>
-References: <237693@nixpkgs.nixlore.dev>
+Subject: Re: Services keep running after main process exit
+Date: Mon, 26 Jun 2023 19:15:05 +0000
+Message-ID: <237591.closed.1687806905@nixpkgs.nixlore.dev>
+In-Reply-To: <237591@nixpkgs.nixlore.dev>
+References: <237591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237693#issuecomment-1607407783
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237591
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/the-nixos-foundations-call-to-action-s3-costs-require-community-support/28672/143
+Closed.
