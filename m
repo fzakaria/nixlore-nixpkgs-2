@@ -1,30 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eos-installer: set meta.mainProgram
-Date: Mon, 26 Jun 2023 08:08:52 +0000
-Message-ID: <239884.patch.d57a08965239@nixpkgs.nixlore.dev>
-In-Reply-To: <239884@nixpkgs.nixlore.dev>
-References: <239884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/environment: move XDG_CONFIG_DIRS to sessionVariables
+Date: Mon, 26 Jun 2023 08:14:47 +0000
+Message-ID: <239885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239884/commits/d57a08965239e9b32cdea58213ce99d699be3f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239885
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/eos-installer/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/eos-installer/default.nix b/pkgs/applications/misc/eos-installer/default.nix
-index 5200907ff0db..67e6b2bc97ad 100644
---- a/pkgs/applications/misc/eos-installer/default.nix
-+++ b/pkgs/applications/misc/eos-installer/default.nix
-@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
-     description = "Installer UI which writes images to disk";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ qyliss ];
-+    mainProgram = "gnome-image-installer";
-     platforms = platforms.linux;
-   };
- }
+Otherwise, in non-interactive contexts (e.g. systemd units), this entry (the default) won't be in the list.  Only the profile relative ones would be, since they were already using session variables.  This is clearly not the correct behavior.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239885
+base-commit: d6ad2260206b164a1d74ec2166cde7ae3b9dc343
