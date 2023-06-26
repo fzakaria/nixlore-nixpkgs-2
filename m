@@ -1,37 +1,15 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-mail: 5.1.6 -> 5.1.8
-Date: Mon, 26 Jun 2023 21:29:31 +0000
-Message-ID: <240008.patch.c203643b82fc@nixpkgs.nixlore.dev>
-In-Reply-To: <240008@nixpkgs.nixlore.dev>
-References: <240008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages: update many web3 packages
+Date: Mon, 26 Jun 2023 21:40:18 +0000
+Message-ID: <240007.c1608303706@nixpkgs.nixlore.dev>
+In-Reply-To: <240007@nixpkgs.nixlore.dev>
+References: <240007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240008/commits/c203643b82fc99785be7eb3559838e003382eb7f
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240007#issuecomment-1608303706
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/electron-mail/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-index 20f3597b1517..a7b51585e3a0 100644
---- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "electron-mail";
--  version = "5.1.6";
-+  version = "5.1.8";
-   name = "ElectronMail-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
--    sha256 = "sha256-lsXVsx7U43czWFWxAgwTUYTnUXSL4KPFnXLzUklieAo=";
-+    sha256 = "sha256-btqlxFrQUyb728i99IE65A9jwEFNvJ5b6zji0kwwATU=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit name src; };
+can this also be backported?
