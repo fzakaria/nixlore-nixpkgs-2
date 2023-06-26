@@ -1,27 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ocelik94" <ocelik94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Mon, 26 Jun 2023 15:05:41 +0000
-Message-ID: <239349.rc1242347044@nixpkgs.nixlore.dev>
-In-Reply-To: <239349.rc1239717231@nixpkgs.nixlore.dev>
-References: <239349@nixpkgs.nixlore.dev> <239349.rc1239717231@nixpkgs.nixlore.dev>
+Subject: Re: Binaries/Commands installed with package `asdf-vm` aren't quite working
+Date: Mon, 26 Jun 2023 15:12:39 +0000
+Message-ID: <239269.c1607693360@nixpkgs.nixlore.dev>
+In-Reply-To: <239269@nixpkgs.nixlore.dev>
+References: <239269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1242347044
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239269#issuecomment-1607693360
+X-GitHub-Login: ocelik94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix b/pkgs/applications/graphics/inkscape/extensions/silhouette/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  postFixup = ''
-> +    wrapPythonProgramsIn "$out/share/inkscape/extensions/" "$out $pythonPath"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An extension to drive Silhouette vinyl cutters (e.g. Cameo, Portrait, Curio series) from within inkscape.";
-> +    homepage = "https://github.com/fablabnbg/inkscape-silhouette";
-> +    license = licenses.gpl2;
+Same issue on my workstation. Installed asdf-vm and installing nodejs also works but node --version returns same error as above.
 
-This comment was marked 'resolved' but the license was not changed, right?
+Edit: Any relation to https://github.com/asdf-vm/asdf/pull/1525 ?
