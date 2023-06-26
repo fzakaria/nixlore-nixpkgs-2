@@ -1,28 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
-Date: Mon, 26 Jun 2023 21:02:31 +0000
-Message-ID: <240001.r1499429937@nixpkgs.nixlore.dev>
-In-Reply-To: <240001@nixpkgs.nixlore.dev>
-References: <240001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typos: 1.15.6 -> 1.15.7
+Date: Mon, 26 Jun 2023 21:09:57 +0000
+Message-ID: <240003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#pullrequestreview-1499429937
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240003
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally:
-```
-❯ ./result/bin/code-server 
-[2023-06-26T21:01:31.072Z] info  Wrote default config file to ~/.config/code-server/config.yaml
-[2023-06-26T21:01:31.289Z] info  code-server 4.14.1 70aa1b77226ea40e5d661103de7b354f742a76df
-[2023-06-26T21:01:31.289Z] info  Using user-data-dir ~/.local/share/code-server
-[2023-06-26T21:01:31.295Z] info  Using config file ~/.config/code-server/config.yaml
-[2023-06-26T21:01:31.295Z] info  HTTP server listening on http://127.0.0.1:8080/
-[2023-06-26T21:01:31.295Z] info    - Authentication is enabled
-[2023-06-26T21:01:31.295Z] info      - Using password from ~/.config/code-server/config.yaml
-[2023-06-26T21:01:31.295Z] info    - Not serving HTTPS
-[2023-06-26T21:01:31.295Z] info  Session server listening on /home/pol/.local/share/code-server/code-server-ipc.sock
-^C⏎                                                                                                                                                                                          ~/C/N/nixpkgs > code-server/bump-4.14.1 ❯
-```
+Diff: https://github.com/crate-ci/typos/compare/v1.15.6...v1.15.7
+
+Changelog: https://github.com/crate-ci/typos/blob/v1.15.7/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240003
+base-commit: 22b7fe3ef741bc8adff285dc289e2ea00f87c9a6
