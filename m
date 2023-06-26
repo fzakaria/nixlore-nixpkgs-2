@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ibm-plex_6.2.0_=E2=86=92_6.3.0?=
-Date: Mon, 26 Jun 2023 22:27:38 +0000
-Message-ID: <238485.closed.1687818458@nixpkgs.nixlore.dev>
-In-Reply-To: <238485@nixpkgs.nixlore.dev>
-References: <238485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blueprint-compiler: 0.6.0 -> 0.8.1
+Date: Mon, 26 Jun 2023 22:37:55 +0000
+Message-ID: <238303.r1499597146@nixpkgs.nixlore.dev>
+In-Reply-To: <238303@nixpkgs.nixlore.dev>
+References: <238303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238485
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238303#pullrequestreview-1499597146
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
