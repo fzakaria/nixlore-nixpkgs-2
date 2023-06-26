@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 13.0.0 -> 14.1.0
-Date: Mon, 26 Jun 2023 18:11:35 +0000
-Message-ID: <239907.merged.1687803095@nixpkgs.nixlore.dev>
-In-Reply-To: <239907@nixpkgs.nixlore.dev>
-References: <239907@nixpkgs.nixlore.dev>
+Subject: Re: opengl programs fail to launch (like kitty terminal)
+Date: Mon, 26 Jun 2023 18:11:41 +0000
+Message-ID: <239977.closed.1687803101@nixpkgs.nixlore.dev>
+In-Reply-To: <239977@nixpkgs.nixlore.dev>
+References: <239977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239907
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239977
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ad5c9f885ab70ed99466b72fcc0889d09e95cfe.
+Closed.
