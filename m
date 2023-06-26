@@ -1,42 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdrplay: avoid using alias libusb
-Date: Mon, 26 Jun 2023 01:55:41 +0000
-Message-ID: <239852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdrplay: avoid using alias libusb
+Date: Mon, 26 Jun 2023 01:55:42 +0000
+Message-ID: <239852.patch.db7f1ee5748e@nixpkgs.nixlore.dev>
+In-Reply-To: <239852@nixpkgs.nixlore.dev>
+References: <239852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239852/commits/db7f1ee5748edc1ab2ab48d24c7f2208138ece4c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I tested nothing other than "this does not seem to trigger a rebuild for sdrplay"
-
-/cc #202798
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239852
-base-commit: 4137dbc2737384c4cc9e2b5d3c4cfc6ba6e5f0cc
+ pkgs/applications/radio/sdrplay/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/sdrplay/default.nix b/pkgs/applications/radio/sdrplay/default.nix
+index 84fe590b38da..8e7c14ec5e24 100644
+--- a/pkgs/applications/radio/sdrplay/default.nix
++++ b/pkgs/applications/radio/sdrplay/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoPatchelfHook, udev, libusb }:
++{ stdenv, lib, fetchurl, autoPatchelfHook, udev, libusb1 }:
+ let
+   arch =
+     if stdenv.isx86_64 then "x86_64"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
+ 
+-  buildInputs = [ libusb udev stdenv.cc.cc.lib ];
++  buildInputs = [ libusb1 udev stdenv.cc.cc.lib ];
+ 
+   unpackPhase = ''
+     sh "$src" --noexec --target source
