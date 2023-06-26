@@ -1,50 +1,42 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnatpmp: fix install
-Date: Mon, 26 Jun 2023 10:17:08 +0000
-Message-ID: <239903.patch.7d7d7c754d88@nixpkgs.nixlore.dev>
-In-Reply-To: <239903@nixpkgs.nixlore.dev>
-References: <239903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.18.8 -> 0.18.9
+Date: Mon, 26 Jun 2023 10:18:15 +0000
+Message-ID: <239904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239903/commits/7d7d7c754d886369a7dbc66d34a11344f00dbc7c
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239904
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Import an upstream patch (which actually predates 2023-04-23!) to
-install natpmp_declspec.h, so that users of this library can be built.
----
- pkgs/development/libraries/libnatpmp/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Diff: https://github.com/evanw/esbuild/compare/v0.18.8...v0.18.9
 
-diff --git a/pkgs/development/libraries/libnatpmp/default.nix b/pkgs/development/libraries/libnatpmp/default.nix
-index 8841de12f9a4..49e89b97344b 100644
---- a/pkgs/development/libraries/libnatpmp/default.nix
-+++ b/pkgs/development/libraries/libnatpmp/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchurl, fixDarwinDylibNames }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, fixDarwinDylibNames
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libnatpmp";
-@@ -9,6 +14,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-BoTtLIQGQ351GaG9IOqDeA24cbOjpddSMRuj6Inb/HA=";
-   };
- 
-+  patches = [
-+    # install natpmp_declspec.h too, else nothing that uses this library will build
-+    (fetchpatch {
-+      url = "https://github.com/miniupnp/libnatpmp/commit/5f4a7c65837a56e62c133db33c28cd1ea71db662.patch";
-+      hash = "sha256-tvoGFmo5AzUgb40bIs/EzikE0ex1SFzE5peLXhktnbc=";
-+    })
-+  ];
-+
-   makeFlags = [
-     "INSTALLPREFIX=$(out)"
-     "CC:=$(CC)"
+Changelog: https://github.com/evanw/esbuild/blob/v0.18.9/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239904
+base-commit: e0e4c97cd125e4043b6562c8bb8003e168a2039e
