@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qalculate-qt pulls in a lot of run-time dependencies
-Date: Mon, 26 Jun 2023 15:53:43 +0000
-Message-ID: <239487.c1607764277@nixpkgs.nixlore.dev>
-In-Reply-To: <239487@nixpkgs.nixlore.dev>
-References: <239487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: enable running on darwin
+Date: Mon, 26 Jun 2023 15:59:43 +0000
+Message-ID: <239473.c1607778325@nixpkgs.nixlore.dev>
+In-Reply-To: <239473@nixpkgs.nixlore.dev>
+References: <239473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239487#issuecomment-1607764277
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239473#issuecomment-1607778325
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But not sure if there is a package need qttools (qt plugin `libqquickwidget.so`) as runtime dependency
+> I wan't aware that FUSE was permitted by Apple, so I was in error to close this issue. I still don't think accommodating Apple users is helpful.
 
-I checked all packages that depends on qttools, and found that most if not all of them have a runtime reference on qttools due to it being in `QT_PLUGIN_PATH`. So this problem is actually widespread, we can have the workaround in https://github.com/NixOS/nixpkgs/pull/239781 for now.
+Is your point, you don't want to maintain a Darwin-enabled erofs-utils? In that case, would someone else taking ownership of that part as a co-maintainer enough for you?
