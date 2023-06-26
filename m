@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.31 -> 2.35
-Date: Mon, 26 Jun 2023 07:11:56 +0000
-Message-ID: <239877.patch.b7abbd1a242a@nixpkgs.nixlore.dev>
-In-Reply-To: <239877@nixpkgs.nixlore.dev>
-References: <239877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: use optionalString instead of 'then ""'
+Date: Mon, 26 Jun 2023 07:12:09 +0000
+Message-ID: <239624.rc1241726829@nixpkgs.nixlore.dev>
+In-Reply-To: <239624.patch.e77073724136@nixpkgs.nixlore.dev>
+References: <239624@nixpkgs.nixlore.dev> <239624.patch.e77073724136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239877/commits/b7abbd1a242a839bfe28cd1fbcab9c8a4c40397a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239624#discussion_r1241726829
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snac2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/libreswan.nix b/nixos/modules/services/networking/libreswan.nix
+> @@ -14,8 +14,8 @@ let
+>      nonchars = filter (x : !(elem x.value chars))
+>                 (imap0 (i: v: {ind = i; value = v;}) (stringToCharacters str));
+>    in
+> -    if length nonchars == 0 then ""
+> -    else substring (head nonchars).ind (add 1 (sub (last nonchars).ind (head nonchars).ind)) str;
+> +    lib.optionalString (length nonchars != 0)
 
-diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
-index f190cda238ad..82ff542c9228 100644
---- a/pkgs/servers/snac2/default.nix
-+++ b/pkgs/servers/snac2/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snac2";
--  version = "2.31";
-+  version = "2.35";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = pname;
-     rev = version;
--    hash = "sha256-zkeoj+l82aP3/rXn7JuNS4OvAGnHaVRz+xXxPEPMEs8=";
-+    hash = "sha256-V9Q9rjinFDFCi2snQ27R0Y9KFrYD/HLElnT8KV/3bP4=";
-   };
- 
-   buildInputs = [ curl openssl ];
+```suggestion
+    lib.optionalString (nonchars != [ ])
+```
