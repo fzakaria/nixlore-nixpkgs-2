@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-vaapi: 0.2.0 -> 0.3.1
-Date: Mon, 26 Jun 2023 04:25:30 +0000
-Message-ID: <239763.r1497479912@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 04:25:37 +0000
+Message-ID: <239763.merged.1687753537@nixpkgs.nixlore.dev>
 In-Reply-To: <239763@nixpkgs.nixlore.dev>
 References: <239763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239763#pullrequestreview-1497479912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239763
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 15ef70cc087bffb7fa5524fc6cee63ef9144fd44.
