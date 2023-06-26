@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge staging-next-23.05 into staging-23.05
-Date: Mon, 26 Jun 2023 11:10:58 +0000
-Message-ID: <239910.patch.7ae4908d16ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] systemd: fix services not stopping
+Date: Mon, 26 Jun 2023 11:10:59 +0000
+Message-ID: <239910.patch.0c6d4c1856dc@nixpkgs.nixlore.dev>
 In-Reply-To: <239910@nixpkgs.nixlore.dev>
 References: <239910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/7ae4908d16eea91297c92be732783024bb9ad317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/0c6d4c1856dcddddbf878f75200bebf3b4f1ea38
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7ae4908d16eea91297c92be732783024bb9ad317 is a merge and has no patch of its own.]
+Fixes #237591
+
+(cherry picked from commit 002b6f84a6ccdce80e013d3d8e0f27926ae574af)
+---
+ pkgs/os-specific/linux/systemd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index fd5ca2df5a94..ab64c9f9c483 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -190,6 +190,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0017-core-don-t-taint-on-unmerged-usr.patch
+     ./0018-tpm2_context_init-fix-driver-name-checking.patch
+     ./0019-bootctl-also-print-efi-files-not-owned-by-systemd-in.patch
++
++    # https://github.com/systemd/systemd/pull/28000
++    (fetchpatch {
++      name = "fix-service-exit";
++      url = "https://github.com/systemd/systemd/commit/5f7f82ba625ee48d662c1f0286f44b8b0918d05d.patch";
++      sha256 = "sha256-pFRXpZjeVl5ZG/mOjHEuMg9zXq4Orwvdp+/LYTbR09I=";
++    })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
