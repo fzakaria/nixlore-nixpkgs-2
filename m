@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cinnamon.cinnamon-common: 5.8.2 -> 5.8.3
-Date: Mon, 26 Jun 2023 14:06:13 +0000
-Message-ID: <239941.patch.5e979fc0dd69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] xdg-desktop-portal-xapp: 1.0.1 -> 1.0.2
+Date: Mon, 26 Jun 2023 14:06:14 +0000
+Message-ID: <239941.patch.52ae9f099cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <239941@nixpkgs.nixlore.dev>
 References: <239941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239941/commits/5e979fc0dd693fbf7579b25d965f482a865e45e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239941/commits/52ae9f099cfba69aa1cea2739298d15d5e48b952
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/5.8.2...5.8.3
+https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.1...1.0.2
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 4 ++--
+ .../development/libraries/xdg-desktop-portal-xapp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 417cd6b717f6..e1f0009ba472 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -72,13 +72,13 @@ let
- in
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+index 5b447e8b8891..ce25bd9519a8 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-xapp/default.nix
+@@ -15,13 +15,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "5.8.2";
-+  version = "5.8.3";
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = "xdg-desktop-portal-xapp";
      rev = version;
--    hash = "sha256-KY5ctByMYKxigiZ0X/blaHJuyiAUNB6B2gpGtC/k100=";
-+    hash = "sha256-PvU5lcoIDguWiLdI+uIiJHqS1ae436Xc7TfRVytR02k=";
+-    hash = "sha256-N0LVgk3VT0Fax1GTB7jzFhwzNEeAuyFHAuxXNCo2o3Y=";
++    hash = "sha256-0qZUSo3m63kSFYbfn8GUU8JLdgBimlqfEWWrsK/k+Aw=";
    };
  
-   patches = [
+   nativeBuildInputs = [
