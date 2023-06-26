@@ -1,19 +1,32 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cod: mark package as not broken on linux
-Date: Mon, 26 Jun 2023 05:08:43 +0000
-Message-ID: <239841.c1606658710@nixpkgs.nixlore.dev>
-In-Reply-To: <239841@nixpkgs.nixlore.dev>
-References: <239841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: Support darwin
+Date: Mon, 26 Jun 2023 05:24:19 +0000
+Message-ID: <239600.c1606674682@nixpkgs.nixlore.dev>
+In-Reply-To: <239600@nixpkgs.nixlore.dev>
+References: <239600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239841#issuecomment-1606658710
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239600#issuecomment-1606674682
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greetings @wahtique ! it builds indeed
+> Builds, but I run into the following issue when I try to run it.
+> 
+> ```
+> [nix-shell:~/.../nixpkgs-review/pr-239600-1]$ moonlight 
+> Redirecting log output to /tmp/Moonlight-1687751691.log
+> Assertion failed: (NSViewIsCurrentlyBuildingLayerTreeForDisplay() != currentlyBuildingLayerTree), function NSViewSetCurrentlyBuildingLayerTreeForDisplay, file NSView.m, line 12783.
+> Trace/BPT trap: 5
+> ```
 
-can you please change merge target for this PR to `master`
+Works for me on MacBook Pro M1, macOS 13.3.1:
 
-and update commit message, to match title of this PR ( you can read more here https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md )
+```
+cd ~/src/nixpkgs
+nix build -f . moonlight-qt
+./result/bin/moonlight
+```
+
+I've previously install and uninstall Moonlight using homebrew, but I don't think it's related.
