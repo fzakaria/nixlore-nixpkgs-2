@@ -1,52 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] doc/python: Demonstrate how to override the blas implementation
-Date: Mon, 26 Jun 2023 16:25:35 +0000
-Message-ID: <239969.patch.213d0845b5ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] xsimd: Fix cross compilation
+Date: Mon, 26 Jun 2023 16:25:36 +0000
+Message-ID: <239969.patch.959919e5a5a1@nixpkgs.nixlore.dev>
 In-Reply-To: <239969@nixpkgs.nixlore.dev>
 References: <239969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/213d0845b5ce227c393142192b031832271fbe84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969/commits/959919e5a5a15402cd4a3bb199458fe80e403c46
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/python.section.md | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/development/libraries/xsimd/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 23c8526787b7..26832af429bb 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1244,6 +1244,29 @@ with import <nixpkgs> {};
- in python.withPackages(ps: [ ps.blaze ])).env
- ```
+diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
+index ec2d166ef580..cfaf21826860 100644
+--- a/pkgs/development/libraries/xsimd/default.nix
++++ b/pkgs/development/libraries/xsimd/default.nix
+@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
  
-+The next example shows a non trivial overriding of the `blas` implementation to
-+be used through out all of the Python package set:
-+
-+```nix
-+python3MyBlas = pkgs.python3.override {
-+  packageOverrides = self: super: {
-+    # We need toPythonModule for the package set to evaluate this
-+    blas = super.toPythonModule(super.pkgs.blas.override {
-+      blasProvider = super.pkgs.mkl;
-+    });
-+    lapack = super.toPythonModule(super.pkgs.lapack.override {
-+      lapackProvider = super.pkgs.mkl;
-+    });
-+  };
-+};
-+```
-+
-+This is particularly useful for numpy and scipy users who want to gain speed
-+with other blas implementations. Note that using simply `scipy =
-+super.scipy.override { blas = super.pkgs.mkl; };` will likely result in
-+compilation issues, because scipy dependencies need to use the same blas
-+implementation as well.
-+
- #### Optional extra dependencies {#python-optional-dependencies}
+   nativeBuildInputs = [ cmake ];
  
- Some packages define optional dependencies for additional features. With
+-  cmakeFlags = [ "-DBUILD_TESTS=ON" ];
++  cmakeFlags = [
++    "-DBUILD_TESTS=${if (doCheck && stdenv.hostPlatform == stdenv.buildPlatform) then "ON" else "OFF"}"
++  ];
+ 
+   doCheck = true;
+   nativeCheckInputs = [ gtest ];
