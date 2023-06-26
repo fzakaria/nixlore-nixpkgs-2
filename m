@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wavebox: does not build
-Date: Thu, 22 Jun 2023 14:22:09 +0000
-Message-ID: <203120.closed.1687443729@nixpkgs.nixlore.dev>
-In-Reply-To: <203120@nixpkgs.nixlore.dev>
-References: <203120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32cubemx: add working desktop file
+Date: Mon, 26 Jun 2023 16:00:48 +0000
+Message-ID: <203422.c1607781262@nixpkgs.nixlore.dev>
+In-Reply-To: <203422@nixpkgs.nixlore.dev>
+References: <203422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203120
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203422#issuecomment-1607781262
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@prtzl are you still interested in getting this done?
