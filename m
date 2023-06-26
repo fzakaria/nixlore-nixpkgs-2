@@ -1,23 +1,28 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pwru
-Date: Mon, 26 Jun 2023 14:35:29 +0000
-Message-ID: <239946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 3.0.7 -> 3.0.8, use msgpack-c
+Date: Mon, 26 Jun 2023 14:42:32 +0000
+Message-ID: <239945.c1607636248@nixpkgs.nixlore.dev>
+In-Reply-To: <239945@nixpkgs.nixlore.dev>
+References: <239945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239946
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239945#issuecomment-1607636248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-pwru is an [eBPF](https://ebpf.io/)-based tool for tracing network packets in the Linux kernel with advanced filtering capabilities. It allows fine-grained introspection of kernel state to facilitate debugging network connectivity issues.
+Result of `nixpkgs-review pr 239945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  10 packages built:
 
-* homepage URL: https://github.com/cilium/pwru
-* source URL: https://github.com/cilium/pwru
-* license: gpl2+
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/239946
+- postgresql11JitPackages.pgroonga
+- postgresql11Packages.pgroonga
+- postgresql12JitPackages.pgroonga
+- postgresql12Packages.pgroonga
+- postgresql13JitPackages.pgroonga
+- postgresql13Packages.pgroonga
+- postgresqlJitPackages.pgroonga (postgresql14JitPackages.pgroonga)
+- postgresql14Packages.pgroonga
+- postgresql15JitPackages.pgroonga
+- postgresql15Packages.pgroonga
