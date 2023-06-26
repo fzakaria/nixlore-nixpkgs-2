@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.71 -> 0.3.72
-Date: Mon, 26 Jun 2023 18:09:57 +0000
-Message-ID: <239979.c1607980099@nixpkgs.nixlore.dev>
-In-Reply-To: <239979@nixpkgs.nixlore.dev>
-References: <239979@nixpkgs.nixlore.dev>
+Subject: Re: opengl programs fail to launch (like kitty terminal)
+Date: Mon, 26 Jun 2023 18:11:12 +0000
+Message-ID: <239977.c1607982059@nixpkgs.nixlore.dev>
+In-Reply-To: <239977@nixpkgs.nixlore.dev>
+References: <239977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239979#issuecomment-1607980099
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239977#issuecomment-1607982059
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, I was sure we had that. Oh well.
+Duplicate of #82959 and many others
