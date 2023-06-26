@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttng-tools: 2.13.9 -> 2.13.10
-Date: Mon, 26 Jun 2023 05:49:10 +0000
-Message-ID: <239729.merged.1687758550@nixpkgs.nixlore.dev>
-In-Reply-To: <239729@nixpkgs.nixlore.dev>
-References: <239729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 4.7 -> 4.8
+Date: Mon, 26 Jun 2023 05:50:36 +0000
+Message-ID: <239736.merged.1687758636@nixpkgs.nixlore.dev>
+In-Reply-To: <239736@nixpkgs.nixlore.dev>
+References: <239736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239736
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176219e4726cb217caef671f67e1269df5e80256.
+Merged into master as c0f86e87926bf2a28a1197c425f3d56da178e1f7.
