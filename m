@@ -1,19 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/kernel/common-config: support DFS radiations for ath(9|10)k drivers
-Date: Mon, 26 Jun 2023 09:52:14 +0000
-Message-ID: <239780.c1607111144@nixpkgs.nixlore.dev>
-In-Reply-To: <239780@nixpkgs.nixlore.dev>
-References: <239780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hddfancontrol: init at 1.5.1 (plus nixos module)
+Date: Mon, 26 Jun 2023 10:01:10 +0000
+Message-ID: <239801.rc1241940094@nixpkgs.nixlore.dev>
+In-Reply-To: <239801.patch.8deb8a1fcf0c@nixpkgs.nixlore.dev>
+References: <239801@nixpkgs.nixlore.dev> <239801.patch.8deb8a1fcf0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239780#issuecomment-1607111144
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239801#discussion_r1241940094
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Should I add them as `m` in this PR?
-> 
-> I'm not sure, since the kernel did build for you it would seem that those already get set somewhere, I just couldn't figure out where. But they are required dependencies...
+> diff --git a/pkgs/tools/system/hddfancontrol/default.nix b/pkgs/tools/system/hddfancontrol/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +with { inherit (pythonPackages) buildPythonPackage; };
+> +
+> +buildPythonPackage rec {
+> +  pname = "hddfancontrol";
+> +  version = "1.5.0";
+> +
+> +  patches = [
+> +    (fetchpatch {
 
-I assume this is the magic which answers questions of the kernel and sets automatically dependencies for us. (the peeeeerl script)
+Please specify why this patch is needed using `name` or a comment.
