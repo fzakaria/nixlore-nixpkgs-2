@@ -1,38 +1,42 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnucash: 5.1 -> 5.2
-Date: Mon, 26 Jun 2023 14:08:15 +0000
-Message-ID: <239942.patch.dcd5fe1b78c7@nixpkgs.nixlore.dev>
-In-Reply-To: <239942@nixpkgs.nixlore.dev>
-References: <239942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typos: 1.15.5 -> 1.15.6
+Date: Mon, 26 Jun 2023 14:13:42 +0000
+Message-ID: <239943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239942/commits/dcd5fe1b78c7d2dae2f78358b248b0816c2bd1bb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239943
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c21bce3bf07e902c0ee048e85ba32384499f4ca1)
----
- pkgs/applications/office/gnucash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/crate-ci/typos/compare/v1.15.5...v1.15.6
 
-diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-index f80467d827d7..504cd6d0b5c5 100644
---- a/pkgs/applications/office/gnucash/default.nix
-+++ b/pkgs/applications/office/gnucash/default.nix
-@@ -26,12 +26,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnucash";
--  version = "5.1";
-+  version = "5.2";
- 
-   # raw source code doesn't work out of box; fetchFromGitHub not usable
-   src = fetchurl {
-     url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-imWB3ffHQJ22NlEGATUa9yTto2OrWbHV2o2YEDPyb3I=";
-+    hash = "sha256-SCYXa35wu4ifmcIG+v+t2JJijXhSVxXp9xKOz0ixRoA=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/crate-ci/typos/blob/v1.15.6/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/239943
+base-commit: 089fbf534b3d6fbcd3fad960bc919460ab44be21
