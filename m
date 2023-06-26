@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rose-pine-gtk: add missing gtk-4.0 files
-Date: Sun, 25 Jun 2023 22:36:47 +0000
-Message-ID: <229436.merged.1687732607@nixpkgs.nixlore.dev>
-In-Reply-To: <229436@nixpkgs.nixlore.dev>
-References: <229436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.4.0 -> 2.4.1
+Date: Mon, 26 Jun 2023 14:51:34 +0000
+Message-ID: <229168.c1607652868@nixpkgs.nixlore.dev>
+In-Reply-To: <229168@nixpkgs.nixlore.dev>
+References: <229168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229436
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229168#issuecomment-1607652868
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f33972a5842191ddd87d4d1c367fdf51620fd5a.
+Here's a PR to un-revert this #231110
