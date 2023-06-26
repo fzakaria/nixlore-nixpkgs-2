@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.robotframework: 6.0.2 -> 6.1.1
-Date: Mon, 26 Jun 2023 06:05:44 +0000
-Message-ID: <239128.c1606710049@nixpkgs.nixlore.dev>
-In-Reply-To: <239128@nixpkgs.nixlore.dev>
-References: <239128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] `nixos/nixpkgs`: Don't check when `_module.args.pkgs` is set
+Date: Mon, 26 Jun 2023 06:10:03 +0000
+Message-ID: <239417.merged.1687759803@nixpkgs.nixlore.dev>
+In-Reply-To: <239417@nixpkgs.nixlore.dev>
+References: <239417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239128#issuecomment-1606710049
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239417
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.robotframework-selenium2library
+Merged into release-23.05 as 52ab2ecf8ea3a48df64f6a0fcc4623458ef5f150.
