@@ -1,8 +1,8 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: opengl programs fail to launch (like kitty terminal)
-Date: Mon, 26 Jun 2023 18:11:41 +0000
-Message-ID: <239977.closed.1687803101@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 18:11:48 +0000
+Message-ID: <239977.closed.1687803108@nixpkgs.nixlore.dev>
 In-Reply-To: <239977@nixpkgs.nixlore.dev>
 References: <239977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
