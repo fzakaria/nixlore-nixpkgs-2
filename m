@@ -1,15 +1,22 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyedropper: 0.5.1 -> 0.6.0
-Date: Sun, 25 Jun 2023 16:50:36 +0000
-Message-ID: <218134.merged.1687711836@nixpkgs.nixlore.dev>
-In-Reply-To: <218134@nixpkgs.nixlore.dev>
-References: <218134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerdns, pdns-recursor: find config in /etc by default
+Date: Mon, 26 Jun 2023 16:25:06 +0000
+Message-ID: <218280.rc1242451874@nixpkgs.nixlore.dev>
+In-Reply-To: <218280.rc1118002768@nixpkgs.nixlore.dev>
+References: <218280@nixpkgs.nixlore.dev> <218280.rc1118002768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218280#discussion_r1242451874
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea25c08fe25636f0385106e96c92ca2a1a7b7713.
+> diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+> @@ -21,8 +21,11 @@ stdenv.mkDerivation rec {
+>    configureFlags = [
+>      "--enable-reproducible"
+>      "--enable-systemd"
+> +    "sysconfdir=/etc/powerdns-recursor"
+
+@NickCao is this a hard blocker for you? Otherwise I would like getting this merged.
