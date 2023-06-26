@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erofs-utils: enable running on darwin
-Date: Mon, 26 Jun 2023 20:15:52 +0000
-Message-ID: <239473.c1608182118@nixpkgs.nixlore.dev>
-In-Reply-To: <239473@nixpkgs.nixlore.dev>
-References: <239473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sqlalchemy: 2.0.15 -> 2.0.17
+Date: Mon, 26 Jun 2023 20:42:02 +0000
+Message-ID: <239397.merged.1687812122@nixpkgs.nixlore.dev>
+In-Reply-To: <239397@nixpkgs.nixlore.dev>
+References: <239397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239473#issuecomment-1608182118
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239397
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry made a mistake, they acknowledge it. Everything should be fine now. Can we get back on topic of the pr? If you want further discussion I suggest you to move it to matrix or discourse but a pr is not the place for this,
+Merged into staging as 2ad39d5e19451d155460bee1fa736643e62ce038.
