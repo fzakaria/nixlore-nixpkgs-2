@@ -1,36 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/path/tests: Add --show-trace
-Date: Mon, 26 Jun 2023 10:14:46 +0000
-Message-ID: <239902.patch.050e7e29aac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/path/tests/prop.sh: Add --show-trace
+Date: Mon, 26 Jun 2023 10:14:47 +0000
+Message-ID: <239902.patch.e17f4dae6f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <239902@nixpkgs.nixlore.dev>
 References: <239902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239902/commits/050e7e29aac1606a64b7a189b0affbc6a8e497df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239902/commits/e17f4dae6f3c7cb176804be4c5a610ce0612dd71
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should help troubleshoot errors.
-Fyi --eval is just a flag, not an option with a value.
 ---
- lib/path/tests/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ lib/path/tests/prop.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index 9a31e42828f4..6b8e515f4330 100644
---- a/lib/path/tests/default.nix
-+++ b/lib/path/tests/default.nix
-@@ -24,8 +24,9 @@ pkgs.runCommand "lib-path-tests" {
-   export TEST_LIB=$PWD/lib
+diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
+index e48c6667fa08..9fea52157783 100755
+--- a/lib/path/tests/prop.sh
++++ b/lib/path/tests/prop.sh
+@@ -71,7 +71,7 @@ fi
  
-   echo "Running unit tests lib/path/tests/unit.nix"
--  nix-instantiate --eval lib/path/tests/unit.nix \
--    --argstr libpath "$TEST_LIB"
-+  nix-instantiate --eval --show-trace \
-+    --argstr libpath "$TEST_LIB" \
-+    lib/path/tests/unit.nix
- 
-   echo "Running property tests lib/path/tests/prop.sh"
-   bash lib/path/tests/prop.sh ${toString seed}
+ # Precalculate all normalisations with a single Nix call. Calling Nix for each
+ # string individually would take way too long
+-nix-instantiate --eval --strict --json \
++nix-instantiate --eval --strict --json --show-trace \
+     --argstr libpath "$TEST_LIB" \
+     --argstr dir "$tmp/strings" \
+     "$SCRIPT_DIR"/prop.nix \
