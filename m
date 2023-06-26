@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
-Date: Mon, 26 Jun 2023 13:30:43 +0000
-Message-ID: <239916.rc1242198086@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 13:30:54 +0000
+Message-ID: <239916.rc1242198391@nixpkgs.nixlore.dev>
 In-Reply-To: <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 References: <239916@nixpkgs.nixlore.dev> <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242198086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242198391
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +19,9 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.nullOr types.str;
 > +      };
 > +
-> +      PROXY_PORT = mkOption {
-> +        description = "port of the proxy when the service is run behind a proxy";
+> +      GA_KEY = mkOption {
+> +        description = "google analytics key for the front end";
 > +        default = null;
-> +        type = types.nullOr types.int;
+> +        type = types.nullOr types.str;
 
-```suggestion
-        type = types.nullOr types.port;
-```
+I hope no one sets this one
