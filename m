@@ -1,42 +1,87 @@
-From: "ajs124" <git@ajs124.de>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] apparmor: 3.1.4 -> 3.1.5
-Date: Mon, 26 Jun 2023 11:10:55 +0000
-Message-ID: <239910.patch.7f50246a1458@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] cmake: 3.25.3 -> 3.26.4
+Date: Mon, 26 Jun 2023 11:10:56 +0000
+Message-ID: <239910.patch.18facf88b020@nixpkgs.nixlore.dev>
 In-Reply-To: <239910@nixpkgs.nixlore.dev>
 References: <239910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/7f50246a1458f895145990808adbc5a3c36a57ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/18facf88b02040ebd596734dded624c5d076243a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.5
-(cherry picked from commit 7eb8fc54d147bbd6a73fc24662716f4b72be8cdf)
+(cherry picked from commit 5d17f4c0f1f1b96e0c7074704e90d349ba20a0d7)
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/cmake/default.nix    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 33cdc0fb8450..f579c00eb5c9 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -22,7 +22,7 @@
- }:
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 82eafadd37a3..00715130a000 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -35,16 +35,16 @@ in
+ assert lib.subtractLists [ "ncurses" "qt5" ] uiToolkits == [];
+ # Minimal, bootstrap cmake does not have toolkits
+ assert isBootstrap -> (uiToolkits == []);
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cmake"
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.25.3";
++  version = "3.26.4";
  
- let
--  apparmor-version = "3.1.4";
-+  apparmor-version = "3.1.5";
- 
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -36,7 +36,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-YWPdIUd+2x74tqiW+YX8NKh3jxSKhD+5zdiDMjhPzpE=";
-+    hash = "sha256-nqIRs2REbSQNKglEEjAO/YSZc6r2ks128sUNq61gRWE=";
+   src = fetchurl {
+-    url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-zJlXAdWQym3rxCRemYmTkJnKUoJ91GtdNZLwk6/hkBw=";
++    url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
++    hash = "sha256-MTtogMKRvU/jHAqlHW5iZZKCpSHmlfMNXMDSWrvVwgg=";
    };
  
-   aa-teardown = writeShellScript "aa-teardown" ''
+   patches = [
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  nativeBuildInputs = setupHooks ++ [
++  nativeBuildInputs = finalAttrs.setupHooks ++ [
+     pkg-config
+   ]
+   ++ lib.optionals buildDocs [ texinfo ]
+@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "CXXFLAGS=-Wno-elaborated-enum-base"
+-    "--docdir=share/doc/${pname}${version}"
++    "--docdir=share/doc/${finalAttrs.pname}-${finalAttrs.version}"
+   ] ++ (if useSharedLibraries
+         then [ "--no-system-jsoncpp" "--system-libs" ]
+         else [ "--no-system-libs" ]) # FIXME: cleanup
+@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://cmake.org/";
+     description = "Cross-platform, open-source build system generator";
+     longDescription = ''
+@@ -164,10 +164,10 @@ stdenv.mkDerivation rec {
+       configuration files, and generate native makefiles and workspaces that can
+       be used in the compiler environment of your choice.
+     '';
+-    changelog = "https://cmake.org/cmake/help/v${lib.versions.majorMinor version}/release/${lib.versions.majorMinor version}.html";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ttuegel lnl7 AndersonTorres ];
+-    platforms = platforms.all;
++    changelog = "https://cmake.org/cmake/help/v${lib.versions.majorMinor finalAttrs.version}/release/${lib.versions.majorMinor finalAttrs.version}.html";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ttuegel lnl7 AndersonTorres ];
++    platforms = lib.platforms.all;
+     broken = (qt5UI && stdenv.isDarwin);
+   };
+-}
++})
