@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake: 3.25.3 -> 3.26.2
-Date: Sat, 24 Jun 2023 22:28:10 +0000
-Message-ID: <224368.closed.1687645690@nixpkgs.nixlore.dev>
-In-Reply-To: <224368@nixpkgs.nixlore.dev>
-References: <224368@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: split outputs
+Date: Mon, 26 Jun 2023 16:34:22 +0000
+Message-ID: <224533.c1607832955@nixpkgs.nixlore.dev>
+In-Reply-To: <224533@nixpkgs.nixlore.dev>
+References: <224533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224368
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224533#issuecomment-1607832955
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll be working on this.
+
+https://github.com/NixOS/nixpkgs/pull/229758 seems important for what we aim to do. I'll correspond with the author to see what their thoughts are.
