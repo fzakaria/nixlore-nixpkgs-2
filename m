@@ -1,17 +1,27 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
-Date: Mon, 26 Jun 2023 13:30:57 +0000
-Message-ID: <239916.r1498525191@nixpkgs.nixlore.dev>
-In-Reply-To: <239916@nixpkgs.nixlore.dev>
-References: <239916@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 13:31:13 +0000
+Message-ID: <239916.rc1242198891@nixpkgs.nixlore.dev>
+In-Reply-To: <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
+References: <239916@nixpkgs.nixlore.dev> <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#pullrequestreview-1498525191
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242198891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
+> @@ -0,0 +1,434 @@
+> [...]
+> +        type = types.nullOr types.str;
+> +      };
+> +
+> +      AWS_SECRET_KEY = mkOption {
+> +        description = "aws access key";
+> +        default = null;
+> +        type = types.nullOr types.str;
+> +      };
 
-The firewall bit is important, the rest are just style nitpicks
+This promotes setting configuration in an insecure way
