@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgbinder: 1.1.33 -> 1.1.34
-Date: Mon, 26 Jun 2023 12:20:44 +0000
-Message-ID: <239875.c1607357105@nixpkgs.nixlore.dev>
-In-Reply-To: <239875@nixpkgs.nixlore.dev>
-References: <239875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.31 -> 2.35
+Date: Mon, 26 Jun 2023 12:21:18 +0000
+Message-ID: <239877.merged.1687782078@nixpkgs.nixlore.dev>
+In-Reply-To: <239877@nixpkgs.nixlore.dev>
+References: <239877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239875#issuecomment-1607357105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239877
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libgbinder libgbinder.passthru.tests
+Merged into master as eb79b55fd821c186ba27b9daea71cf5943785251.
