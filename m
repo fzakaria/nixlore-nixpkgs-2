@@ -1,27 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lanzaboote-stub: init at 0.3.0
-Date: Sun, 25 Jun 2023 00:41:27 +0000
-Message-ID: <231951.rc1240987515@nixpkgs.nixlore.dev>
-In-Reply-To: <231951.rc1228368521@nixpkgs.nixlore.dev>
-References: <231951@nixpkgs.nixlore.dev> <231951.rc1228368521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bintools-wrapper: support `lld`'s `-flavor` argument
+Date: Mon, 26 Jun 2023 08:49:45 +0000
+Message-ID: <231960.c1607004326@nixpkgs.nixlore.dev>
+In-Reply-To: <231960@nixpkgs.nixlore.dev>
+References: <231960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231951#discussion_r1240987515
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231960#issuecomment-1607004326
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/lanzaboote/tool.nix b/pkgs/tools/system/lanzaboote/tool.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, binutils-unwrapped
-> +, sbsigntool
-> +, rustPlatform
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +let
-> +  uefiPkgs = import ../../../../. {
+> > Can't you folks just make four different `lld-${flavor}` wrappers for the four approved flavors?
+> 
+> We went down this route first but my understanding is that `rustc` makes this a little more annoying to use; i.e. you have to specify `-C linker` and `-C linker-flavor` because (AIUI) there's no way to nudge `rustc` into using `lld-link` via `-C linker-flavor` (as mentioned in the [docs Alyssa linked](https://doc.rust-lang.org/nightly/rustc/codegen-options/index.html#linker-flavor)).
 
-I'd be curious about the thoughts of @samueldr and @Ericson2314 on the matter, given their familiarity with arm64 and cross compilation triples respectively.
+I'm not quite understanding this.
+
+If that flag needs to go first, and affects all subsequent flags, then it's really part of `argv[0]` and we should just tell LLVM that the linker is this script:
+
+```bash
+#!${runtimeShell}
+exec lld -C linker-flavor=windows-slashy-flags "$@"
+```
+
+Now `lld` is guaranteed to always see `-C linker-flavor=windows-slashy-flags`  as the first two arguments if invoked via this wrapper.
+
+What goes wrong if you simply tell `rustc` that the script above is "the linker"?
