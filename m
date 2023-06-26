@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
-Date: Mon, 26 Jun 2023 07:27:33 +0000
-Message-ID: <237099.c1606867317@nixpkgs.nixlore.dev>
-In-Reply-To: <237099@nixpkgs.nixlore.dev>
-References: <237099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/logrotate: don't try to get user/group names
+Date: Mon, 26 Jun 2023 08:54:03 +0000
+Message-ID: <237414.c1607010844@nixpkgs.nixlore.dev>
+In-Reply-To: <237414@nixpkgs.nixlore.dev>
+References: <237414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#issuecomment-1606867317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237414#issuecomment-1607010844
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2368
+Is there any way around this problem? I wasn't able to build nixos-unstable-small on aarch64 for the past 1-2 weeks .-.
