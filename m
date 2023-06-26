@@ -1,27 +1,35 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rPackages: CRAN and BioC update
-Date: Mon, 26 Jun 2023 08:53:57 +0000
-Message-ID: <239891.patch.4ef0369ff285@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rPackages.torch: fix build
+Date: Mon, 26 Jun 2023 08:53:58 +0000
+Message-ID: <239891.patch.bc592fb8434a@nixpkgs.nixlore.dev>
 In-Reply-To: <239891@nixpkgs.nixlore.dev>
 References: <239891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239891/commits/4ef0369ff285de5db46cbbec68aa5aabd80cff6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239891/commits/bc592fb8434a1ff9462ef3126905dbe600e8d031
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-experiment-packages.nix    |    6 +-
- pkgs/development/r-modules/bioc-packages.nix  |  154 +-
- pkgs/development/r-modules/cran-packages.nix  | 1736 +++++++++--------
- 3 files changed, 1028 insertions(+), 868 deletions(-)
+ pkgs/development/r-modules/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-[nixlore: this patch is 1344661 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4ef0369ff285de5db46cbbec68aa5aabd80cff6a.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 3bdbf494c0b9..879824fc7467 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1341,6 +1341,12 @@ let
+     textshaping = old.textshaping.overrideAttrs (attrs: {
+       env.NIX_LDFLAGS = "-lfribidi -lharfbuzz";
+     });
++
++    torch = old.torch.overrideAttrs (attrs: {
++      preConfigure = ''
++        patchShebangs configure
++      '';
++    });
+   };
+ in
+   self
