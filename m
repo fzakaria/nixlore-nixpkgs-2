@@ -1,13 +1,13 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] try: init at 0.1.0
-Date: Mon, 26 Jun 2023 14:59:18 +0000
-Message-ID: <239665.rc1242338539@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 15:00:19 +0000
+Message-ID: <239665.rc1242339984@nixpkgs.nixlore.dev>
 In-Reply-To: <239665.rc1241170815@nixpkgs.nixlore.dev>
 References: <239665@nixpkgs.nixlore.dev> <239665.rc1241170815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239665#discussion_r1242338539
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239665#discussion_r1242339984
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "try";
 > +  version = "unstable-2023-06-25";
 
-Upstream has no git tag like "0.1.0" nor "v0.1.0"
+https://github.com/binpash/try/releases/tag/v0.1.0
