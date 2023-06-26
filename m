@@ -1,82 +1,49 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] gephi: 0.9.6 -> 0.10.1
-Date: Mon, 26 Jun 2023 11:10:21 +0000
-Message-ID: <239910.patch.a94c519211f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] mupdf: actually build and install the shared libraries version
+Date: Mon, 26 Jun 2023 11:10:22 +0000
+Message-ID: <239910.patch.8185586a98d9@nixpkgs.nixlore.dev>
 In-Reply-To: <239910@nixpkgs.nixlore.dev>
 References: <239910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/a94c519211f42c29500c687177865a532369fe99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/8185586a98d9eba12c1f2f9c783bc3c1b9514de2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* gephi requires Java 11 to run according to https://gephi.org/users/requirements/
+The current version of the derivation builds in shared libraries mode,
+but then the "shared" flag is not passed to the "make install"
+invocation. This causes "make install" to perform a whole second build
+from scratch, in static mode, and install this to $out instead.
 
-(cherry picked from commit 2c9092a37779b1350f8f3b06afff2788dac78ec2)
+Instead pass shared=yes as part of the makeFlags -- this is basically
+the only thing that the "shared" build target does anyway, and I don't
+think there is a similar target for "make install".
+
+This issue was detected because the .pc shipped with mupdf doesn't work
+with the static libraries currently shipped (it doesn't include
+recursive dependencies like zlib).
+
+(cherry picked from commit 3d4769a9e86a51117973281d8ab4328713c4c180)
 ---
- .../science/misc/gephi/default.nix             | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/mupdf/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
-index bb17fcc9c283..a5bf1a2da2b6 100644
---- a/pkgs/applications/science/misc/gephi/default.nix
-+++ b/pkgs/applications/science/misc/gephi/default.nix
-@@ -1,20 +1,20 @@
--{ lib, stdenv, fetchFromGitHub, jdk, maven, javaPackages }:
-+{ lib, stdenv, fetchFromGitHub, jdk11, maven, javaPackages }:
- 
- let
--  version = "0.9.6";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "gephi";
-     repo = "gephi";
-     rev = "v${version}";
--    sha256 = "sha256-3+tOwcE7TUeexJCugFsx9SgsKeb7ApNqbMEIi9QaKPE=";
-+    hash = "sha256-ZNSEaiD32zFfF2ISKa1CmcT9Nq6r5i2rNHooQAcVbn4=";
-   };
- 
-   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
-   deps = stdenv.mkDerivation {
-     name = "gephi-${version}-deps";
-     inherit src;
--    buildInputs = [ jdk maven ];
-+    buildInputs = [ jdk11 maven ];
-     buildPhase = ''
-       while mvn package -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
-         echo "timeout, restart maven to continue downloading"
-@@ -24,7 +24,7 @@ let
-     installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "sha256-kIPsZN0alRAgiMbckQnMWKOKtCZ37D/6MgT17VYcr+s=";
-+    outputHash = "sha256-OdW4M5nGEkYkmHpRLM4cBQtk4SJII2uqM8TXb6y4eXk=";
-   };
- in
- stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
- 
-   inherit src;
- 
--  buildInputs = [ jdk maven ];
-+  buildInputs = [ jdk11 maven ];
- 
-   buildPhase = ''
-     # 'maven.repo.local' must be writable so copy it out of nix store
-@@ -49,10 +49,10 @@ stdenv.mkDerivation {
- 
-     # use self-compiled JOGL to avoid patchelf'ing .so inside jars
-     rm $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-{jogl,gluegen}/*.jar
--    cp ${javaPackages.jogl_2_3_2}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
--    cp ${javaPackages.jogl_2_3_2}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
-+    cp ${javaPackages.jogl_2_4_0}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
-+    cp ${javaPackages.jogl_2_4_0}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
- 
--    echo "jdkhome=${jdk}" >> $out/etc/gephi.conf
-+    printf "\n\njdkhome=${jdk11}\n" >> $out/etc/gephi.conf
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 812bc9a5d76d..8afcc5abed98 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -64,11 +64,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"
    '';
  
-   meta = with lib; {
+-  # Use shared libraries to decrease size
+-  buildFlags = [ "shared" ];
+-
+   makeFlags = [
+     "prefix=$(out)"
++    "shared=yes"
+     "USE_SYSTEM_LIBS=yes"
+     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+   ] ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
