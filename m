@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notation: init at 1.0.0-rc.7
-Date: Mon, 26 Jun 2023 15:23:47 +0000
-Message-ID: <239545.rc1242371260@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 15:27:17 +0000
+Message-ID: <239545.rc1242375725@nixpkgs.nixlore.dev>
 In-Reply-To: <239545.rc1241227249@nixpkgs.nixlore.dev>
 References: <239545@nixpkgs.nixlore.dev> <239545.rc1241227249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239545#discussion_r1242371260
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239545#discussion_r1242375725
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  # Disable e2e tests
 > +  excludedPackages = [ "./test" ];
 
-I understand. I want to express that this is a Go sub-module and cannot be built directly. And it is just an e2e test suite. I don't want it to be too verbose. Any suggestions?
+maybe try ;)
+> this is a Go sub-module and cannot be built directly (e2e tests)
