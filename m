@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: make sources a non-tarballs.nixos.org FOD
-Date: Mon, 26 Jun 2023 21:53:55 +0000
-Message-ID: <238357.c1608365669@nixpkgs.nixlore.dev>
-In-Reply-To: <238357@nixpkgs.nixlore.dev>
-References: <238357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ibm-plex_6.2.0_=E2=86=92_6.3.0?=
+Date: Mon, 26 Jun 2023 22:27:38 +0000
+Message-ID: <238485.closed.1687818458@nixpkgs.nixlore.dev>
+In-Reply-To: <238485@nixpkgs.nixlore.dev>
+References: <238485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238357#issuecomment-1608365669
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238485
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh oh, did I merge to soon? the hex1 build seems to be spinning in a loop for me.
+Closed.
