@@ -1,30 +1,31 @@
-From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
+From: "code-asher" <code-asher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.py-eth-sig-utils: mark broken
-Date: Mon, 26 Jun 2023 21:24:01 +0000
-Message-ID: <240007.patch.3b29138b2545@nixpkgs.nixlore.dev>
-In-Reply-To: <240007@nixpkgs.nixlore.dev>
-References: <240007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
+Date: Mon, 26 Jun 2023 21:26:18 +0000
+Message-ID: <240001.rc1242787052@nixpkgs.nixlore.dev>
+In-Reply-To: <240001.rc1242753466@nixpkgs.nixlore.dev>
+References: <240001@nixpkgs.nixlore.dev> <240001.rc1242753466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240007/commits/3b29138b25456a8f868279ac6ce2a1b6c69fef2b
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1242787052
+X-GitHub-Login: code-asher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-eth-sig-utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -55,18 +55,19 @@ let
+>      ln -s -f ${esbuild'}/bin/esbuild ${path}/node_modules/esbuild/bin/esbuild
+>    '';
+>  
+> -  commit = "2798322b03e7f446f59c5142215c11711ed7a427";
+> +  # Todo: find a way to get this commit from `src` ?
+> +  commit = "70aa1b77226ea40e5d661103de7b354f742a76df";
 
-diff --git a/pkgs/development/python-modules/py-eth-sig-utils/default.nix b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-index 3db729884035..162b2d157069 100644
---- a/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-+++ b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-@@ -40,5 +40,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/rmeissner/py-eth-sig-utils";
-     license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-+    # TODO: upstream is stale and doesn't not work with the new `eth-abi` package any more.
-+    broken = true;
-   };
- }
+Yup pulling it from the tag is the proper way.  It should be `5c199629305a0b935b4388b7db549f77eae82b5a` I believe?
+
+```console
+λ git rev-parse v4.14.1
+5c199629305a0b935b4388b7db549f77eae82b5a
+```
+
+It would be nice if we could just run `git rev-parse` as part of the build but I assume that will not work here since whoever came up with the original expression explicitly patched that out.
