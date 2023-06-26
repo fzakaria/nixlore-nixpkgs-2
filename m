@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notation: init at 1.0.0-rc.7
-Date: Mon, 26 Jun 2023 15:34:55 +0000
-Message-ID: <239545.rc1242385336@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 15:37:56 +0000
+Message-ID: <239545.rc1242388695@nixpkgs.nixlore.dev>
 In-Reply-To: <239545.rc1241227249@nixpkgs.nixlore.dev>
 References: <239545@nixpkgs.nixlore.dev> <239545.rc1241227249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239545#discussion_r1242385336
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239545#discussion_r1242388695
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Disable e2e tests
 > +  excludedPackages = [ "./test" ];
 
-Done. Thanks.
+now the last thing to do is waiting for ci :D
