@@ -1,38 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.constantly: run tests
-Date: Mon, 26 Jun 2023 14:45:12 +0000
-Message-ID: <239947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.constantly: run tests
+Date: Mon, 26 Jun 2023 14:45:13 +0000
+Message-ID: <239947.patch.e30c15c90912@nixpkgs.nixlore.dev>
+In-Reply-To: <239947@nixpkgs.nixlore.dev>
+References: <239947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239947/commits/e30c15c90912d3a206f1672284e3540dc03d62a9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239947
-base-commit: 6ba70cf6e600d789522c54678b4a020d2bc3865b
+ .../python-modules/constantly/default.nix     | 50 ++++++++++++-------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/constantly/default.nix b/pkgs/development/python-modules/constantly/default.nix
+index b75eca716365..b88163506476 100644
+--- a/pkgs/development/python-modules/constantly/default.nix
++++ b/pkgs/development/python-modules/constantly/default.nix
+@@ -1,20 +1,36 @@
+-{ lib, buildPythonPackage, fetchPypi
+-}:
+-buildPythonPackage rec {
+-  pname = "constantly";
+-  version = "15.1.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0dgwdla5kfpqz83hfril716inm41hgn9skxskvi77605jbmp4qsq";
+-  };
++{ lib, buildPythonPackage, fetchFromGitHub, twisted }:
++
++let
++  self = buildPythonPackage rec {
++    pname = "constantly";
++    version = "15.1.0";
++
++    src = fetchFromGitHub {
++      owner = "twisted";
++      repo = "constantly";
++      rev = version;
++      hash = "sha256-0RPK5Vy0b6V4ubvm+vfNOAua7Qpa6j+G+QNExFuHgUU=";
++    };
++
++    # would create dependency loop with twisted
++    doCheck = false;
++
++    nativeCheckInputs = [ twisted ];
++
++    checkPhase = ''
++      trial constantly
++    '';
++
++    pythonImportsCheck = [ "constantly" ];
+ 
+-  pythonImportsCheck = [ "constantly" ];
++    passthru.tests.constantly = self.overrideAttrs (_: { doInstallCheck = true; });
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/twisted/constantly";
+-    description = "symbolic constant support";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    meta = with lib; {
++      homepage = "https://github.com/twisted/constantly";
++      description = "symbolic constant support";
++      license = licenses.mit;
++      maintainers = [ ];
++    };
+   };
+-}
++in
++self
