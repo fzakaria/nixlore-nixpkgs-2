@@ -1,25 +1,21 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Mon, 26 Jun 2023 08:12:51 +0000
-Message-ID: <225513.c1606942837@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 10:36:28 +0000
+Message-ID: <225513.c1607184378@nixpkgs.nixlore.dev>
 In-Reply-To: <225513@nixpkgs.nixlore.dev>
 References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1606942837
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1607184378
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fedeinthemix 
+> Can you try without any extraneous Julia depots? Plotting has always worked fine for me.
 
-> I've tried to make a simple plot, but it fails
+Given that `gksqt` doesn't find dynamic libraries (see screenshot in a previous comment) it fails anyway
 
-The fact that you have a "Precompiling Plots" line in your output makes me suspect you have a `~/.julia` folder which is affecting your results. Can you try without any extraneous Julia depots? Plotting has always worked fine for me.
+![image](https://github.com/NixOS/nixpkgs/assets/7670450/d0f78cf1-ba91-4848-bc35-d0c863d3afe4)
 
-> Can I ask why you didn't contribute to my PR instead of starting from scratch?
-
-I was not aware of this PR. FWIW I've seen `buildFHSUserEnv` solutions attempted in the past and they've never looked great. I think the concept is un-Nixy. There are also some different design goals; I didn't want to check in another big file like your `pkgs/development/julia-modules/default.nix` which inflates the Nixpkgs repo and has to be constantly updated.
-
-If anyone can provide examples of artifacts or packages that don't work with this PR's approach, I'd be happy to take a look. As far as I'm aware, the current PR provides good support for the Julia packages in the General registry.
+Are you testing running Julia in a shell or within VSCode? Note that the latter uses an FHS visible to child processes.
