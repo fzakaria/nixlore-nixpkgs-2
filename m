@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
-Date: Mon, 26 Jun 2023 13:29:44 +0000
-Message-ID: <239916.rc1242196771@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2023 13:29:57 +0000
+Message-ID: <239916.rc1242197024@nixpkgs.nixlore.dev>
 In-Reply-To: <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 References: <239916@nixpkgs.nixlore.dev> <239916.patch.19f60c1f9841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242196771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1242197024
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,9 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.nullOr types.str;
 > +      };
 > +
-> +      TLS_PRIVATE_KEY = mkOption {
-> +        description = "path to tls private key";
+> +      HTTP_AUTH_HTPASSWD = mkOption {
+> +        description = "htpasswd file path for basic http auth on upload";
 > +        default = null;
 > +        type = types.nullOr types.str;
 
-same
+this also sounds like path
