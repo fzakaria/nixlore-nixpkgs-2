@@ -1,23 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: stop special casing aarch platforms to comply with Hydra output limit
-Date: Mon, 26 Jun 2023 08:56:54 +0000
-Message-ID: <239548.r1498001535@nixpkgs.nixlore.dev>
-In-Reply-To: <239548@nixpkgs.nixlore.dev>
-References: <239548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php83: init at 8.3.0alpha2
+Date: Mon, 26 Jun 2023 09:13:08 +0000
+Message-ID: <239151.rc1241873801@nixpkgs.nixlore.dev>
+In-Reply-To: <239151.patch.f13586b7fe21@nixpkgs.nixlore.dev>
+References: <239151@nixpkgs.nixlore.dev> <239151.patch.f13586b7fe21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239548#pullrequestreview-1498001535
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239151#discussion_r1241873801
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch b/pkgs/development/interpreters/php/fix-fileinfo-ext-php83.patch
+> @@ -0,0 +1,14 @@
+> [...]
+> + */
+> +
+> ++#ifdef HAVE_CONFIG_H
+> ++#include "config.h"
+> ++#endif
+> + #include "php.h"
+> +
+> + #include "libmagic/magic.h"
 
-LGTM.
-
-Unfortunately I have not been using GHC much, and have been trying to move away from GHC-reliant software, mainly because it is a billion times faster to cross-compile my aarch64 laptop on the (x86_64) buildfarm.  Unfortunately because of template Haskell I can't build anything compiled by GHC this way, so I have sort of just been trying to eliminate anything that needs it.  Yeah, I feel guilty about that.
-
-Also, the powerpc64 GHC bootstrap no longer works for me; the ancient binaries we've been starting from (8.something) now segfault 100% of the time instead of just "most of the time".
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I would like to have a newline added here to get rid of the missing newline symbol
