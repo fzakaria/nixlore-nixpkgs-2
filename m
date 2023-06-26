@@ -1,40 +1,33 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "nyanotech" <nyanotechnology@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proxmark3-rrg: update 4.16191 -> 4.16717
-Date: Mon, 26 Jun 2023 12:22:46 +0000
-Message-ID: <239919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proxmark3-rrg: update website, license
+Date: Mon, 26 Jun 2023 12:22:47 +0000
+Message-ID: <239919.patch.1b2e5d8ad67e@nixpkgs.nixlore.dev>
+In-Reply-To: <239919@nixpkgs.nixlore.dev>
+References: <239919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239919/commits/1b2e5d8ad67eecb84f6b076929b504d88419513d
 X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, update the license field to match a relicense done about a year ago, update website
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239919
-base-commit: e9782f715dd40e35476f2723fb1b7c232288c6b7
+ pkgs/tools/security/proxmark3/proxmark3-rrg.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
+index 59b2ee8f253a..2fbdc6b083c6 100644
+--- a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
++++ b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
+@@ -78,8 +78,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Client for proxmark3, powerful general purpose RFID tool";
+-    homepage = "https://rfidresearchgroup.com/";
+-    license = licenses.gpl2Plus;
++    homepage = "https://github.com/RfidResearchGroup/proxmark3";
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ nyanotech emilytrau ];
+     platforms = platforms.unix;
+   };
