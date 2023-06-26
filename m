@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.mt-940: 4.28.0 -> 4.30.0
-Date: Mon, 26 Jun 2023 12:23:47 +0000
-Message-ID: <239866.merged.1687782227@nixpkgs.nixlore.dev>
-In-Reply-To: <239866@nixpkgs.nixlore.dev>
-References: <239866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgbinder: 1.1.33 -> 1.1.34
+Date: Mon, 26 Jun 2023 12:30:59 +0000
+Message-ID: <239875.merged.1687782659@nixpkgs.nixlore.dev>
+In-Reply-To: <239875@nixpkgs.nixlore.dev>
+References: <239875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239875
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 616d9a91e32e565ec7f03d7109639da5fa1f9525.
+Merged into master as 465f88a3eb90111cb13fd9cc4b9bdb4f13155ace.
