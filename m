@@ -1,15 +1,15 @@
-From: "MarkGhanz" <MarkGhanz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use 32-bit wine and launch some emulator games after an update
-Date: Mon, 26 Jun 2023 19:05:25 +0000
-Message-ID: <239515.closed.1687806325@nixpkgs.nixlore.dev>
-In-Reply-To: <239515@nixpkgs.nixlore.dev>
-References: <239515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-06-23
+Date: Mon, 26 Jun 2023 19:15:07 +0000
+Message-ID: <239304.merged.1687806907@nixpkgs.nixlore.dev>
+In-Reply-To: <239304@nixpkgs.nixlore.dev>
+References: <239304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239515
-X-GitHub-Login: MarkGhanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239304
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 90de72aacb4836e381afdd559e76daefdcf7171c.
