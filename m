@@ -1,34 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] libwacom-surface: 2.6.0 -> 2.7.0
-Date: Mon, 26 Jun 2023 11:10:01 +0000
-Message-ID: <239910.patch.cf84ce169feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Merge staging-next-23.05 into staging-23.05
+Date: Mon, 26 Jun 2023 11:10:02 +0000
+Message-ID: <239910.patch.5179b5f3fc30@nixpkgs.nixlore.dev>
 In-Reply-To: <239910@nixpkgs.nixlore.dev>
 References: <239910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/cf84ce169feba0a01ce5645c934445a93f2f4e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239910/commits/5179b5f3fc30499e6d34d57d13da268403feca69
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45ad7c046e3f91e1b758ef12d78112fb521d07d7)
----
- pkgs/development/libraries/libwacom/surface.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libwacom/surface.nix b/pkgs/development/libraries/libwacom/surface.nix
-index 6168686cf50b..22707a375954 100644
---- a/pkgs/development/libraries/libwacom/surface.nix
-+++ b/pkgs/development/libraries/libwacom/surface.nix
-@@ -7,8 +7,8 @@ let
-   libwacom-surface = fetchFromGitHub {
-     owner = "linux-surface";
-     repo = "libwacom-surface";
--    rev = "v2.6.0-1";
--    hash = "sha256-4UOO9LMyCJd4LkqU0uva/0Xc44fIVdIQi27tJOtNEFk=";
-+    rev = "v2.7.0-1";
-+    hash = "sha256-LgJ8YFQQN05kyd6kxBakIIiGgZ9icW27xKK3Dz6TwLs=";
-   };
- in libwacom.overrideAttrs (old: {
-   pname = "libwacom-surface";
+[nixlore: commit 5179b5f3fc30499e6d34d57d13da268403feca69 is a merge and has no patch of its own.]
