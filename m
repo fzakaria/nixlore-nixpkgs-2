@@ -1,19 +1,17 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pixelfed: 0.11.5 -> 0.11.8
-Date: Mon, 26 Jun 2023 17:18:58 +0000
-Message-ID: <238307.r1499031580@nixpkgs.nixlore.dev>
-In-Reply-To: <238307@nixpkgs.nixlore.dev>
-References: <238307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scaphandre: init at 0.5.0
+Date: Mon, 26 Jun 2023 17:41:15 +0000
+Message-ID: <238462.r1499069753@nixpkgs.nixlore.dev>
+In-Reply-To: <238462@nixpkgs.nixlore.dev>
+References: <238462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238307#pullrequestreview-1499031580
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238462#pullrequestreview-1499069753
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Yep, works great on my instance
-
-Reviewed-by: wlcx <wlcx@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
