@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.zeroconf: 0.64.0 -> 0.68.0
-Date: Sun, 25 Jun 2023 19:02:59 +0000
-Message-ID: <237111.merged.1687719779@nixpkgs.nixlore.dev>
-In-Reply-To: <237111@nixpkgs.nixlore.dev>
-References: <237111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbguard: add USBGuard dbus daemon option
+Date: Mon, 26 Jun 2023 00:12:11 +0000
+Message-ID: <237477.c1606350951@nixpkgs.nixlore.dev>
+In-Reply-To: <237477@nixpkgs.nixlore.dev>
+References: <237477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237477#issuecomment-1606350951
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bea942f26af6a9e0d0ac6ad776225c0262e8bdd.
+@tnias , based on git history, I'd assume you'd be the right person to review this?
