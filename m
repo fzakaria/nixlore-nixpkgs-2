@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling static node on aarch64-multiplatform errors with 'nodejs gyp: --disable-shared not found'
-Date: Sat, 03 Jun 2023 02:16:38 +0000
-Message-ID: <188743.c1574571417@nixpkgs.nixlore.dev>
-In-Reply-To: <188743@nixpkgs.nixlore.dev>
-References: <188743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: init at 0.8.11
+Date: Mon, 26 Jun 2023 15:59:36 +0000
+Message-ID: <188987.c1607777991@nixpkgs.nixlore.dev>
+In-Reply-To: <188987@nixpkgs.nixlore.dev>
+References: <188987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188743#issuecomment-1574571417
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#issuecomment-1607777991
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds on latest master b63c643631665264060c9bf31849dd6566e17e8f
-
-
-```
-nix-build -A pkgsCross.aarch64-multiplatform-musl.pkgsStatic.nodejs
-/nix/store/pwilbd1m05jxs2cpq6d1pgwpk9myqvg4-nodejs-static-aarch64-unknown-linux-musl-18.16.0
-
-```
+@macalinao can you comment on @sifmelcara question? In case they are right we should close this and if there is a reason for not closing please tell us so we can get this merged :D
