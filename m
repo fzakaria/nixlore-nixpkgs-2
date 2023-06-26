@@ -1,56 +1,44 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: QuteBrowser - Core Dumped
-Date: Mon, 26 Jun 2023 09:18:35 +0000
-Message-ID: <239895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat-unwrapped: fix build with missing features
+Date: Mon, 26 Jun 2023 09:20:45 +0000
+Message-ID: <239896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239895
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239896
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```bash
-[nix-shell:/tmp]$ qutebrowser
-Gtk-Message: 11:12:57.199: Failed to load module "canberra-gtk-module"
-Gtk-Message: 11:12:57.200: Failed to load module "canberra-gtk-module"
-11:12:57 WARNING: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-11:12:57 WARNING: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
-11:12:57 CRITICAL: Could not initialize GLX
-Fatal Python error: Aborted
+>   All plugins are required to build documentation.
+>   If you really want to build incomplete docs, enable this option:
+>     -DENABLE_DOC_INCOMPLETE=ON
 
-Current thread 0x00007f5271a10740 (most recent call first):
-  File "/nix/store/ai0m2b701gyk03k1fw037agbp7a1zmqd-qutebrowser-2.5.4/lib/python3.10/site-packages/qutebrowser/app.py", line 558 in __init__
-  File "/nix/store/ai0m2b701gyk03k1fw037agbp7a1zmqd-qutebrowser-2.5.4/lib/python3.10/site-packages/qutebrowser/app.py", line 95 in run
-  File "/nix/store/ai0m2b701gyk03k1fw037agbp7a1zmqd-qutebrowser-2.5.4/lib/python3.10/site-packages/qutebrowser/qutebrowser.py", line 245 in main
-  File "/nix/store/ai0m2b701gyk03k1fw037agbp7a1zmqd-qutebrowser-2.5.4/bin/.qutebrowser-wrapped", line 34 in <module>
+~(Hopefully)~ fixes the build on darwin.
 
-Extension modules: PyQt5.QtCore, PyQt5.QtGui, PyQt5.QtWidgets, markupsafe._speedups, yaml._yaml, PyQt5.QtNetwork, PyQt5.QtQml, PyQt5.QtSql, PyQt5.QtOpenGL, PyQt5.QtDBus, PyQt5.QtPrintSupport, PyQt5.QtWebEngineCore, PyQt5.QtWebChannel, PyQt5.QtWebEngineWidgets, PyQt5.QtWebEngine (total: 15)
-Aborted (core dumped)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install or init a nix-shell with `qutebrowser` (`nix-shell -p qutebrowser`)
-2. Run qutebrowser
+**Do NOT merge until ofborg is green.**
 
-### Expected behavior
-The browser should open
+###### Things done
 
-### Notify maintainers
-
-@jagajaga @rnhmjoj @ebzzry @dotlambda @nrdxp
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.12-76060006-generic, Pop!_OS, 22.04 LTS, nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0`
- - nixpkgs: `/home/kiko/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/239895
+GitHub: https://github.com/NixOS/nixpkgs/pull/239896
+base-commit: 2e7efc14f29d4f67eb479349ba2d8e4f6ec4f11f
