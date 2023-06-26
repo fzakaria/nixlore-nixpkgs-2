@@ -1,40 +1,59 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openai-whisper-cpp: enable CoreML support
-Date: Mon, 26 Jun 2023 09:26:21 +0000
-Message-ID: <239899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openai-whisper-cpp: enable CoreML support
+Date: Mon, 26 Jun 2023 09:26:22 +0000
+Message-ID: <239899.patch.44ecf1cd185c@nixpkgs.nixlore.dev>
+In-Reply-To: <239899@nixpkgs.nixlore.dev>
+References: <239899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239899/commits/44ecf1cd185ca7a6d0349d09b95e638ade605bf0
 X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enable CoreML-support in `openai-whisper-cpp`, which is supposed to be 3x faster. If the model-in-use does not have an accompanying CoreML-model, `failed to load Core ML model from 'MODELPATH.mlmodelc'` will be printed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: wegank <9713184+wegank@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/239899
-base-commit: c1c4852e8b76dbc1b1c96bc9149af12fd9a59daa
+ pkgs/tools/audio/openai-whisper-cpp/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix                 | 4 ++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+index 5ebfcbec8286..c41c461acf0b 100644
+--- a/pkgs/tools/audio/openai-whisper-cpp/default.nix
++++ b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+@@ -6,6 +6,7 @@
+ , wget
+ , Accelerate
+ , CoreGraphics
++, CoreML
+ , CoreVideo
+ }:
+ 
+@@ -28,8 +29,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreVideo ];
++  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreML CoreVideo ];
+ 
++  WHISPER_COREML = lib.optionalString stdenv.isDarwin "1";
++  WHISPER_COREML_ALLOW_FALLBACK = lib.optionalString stdenv.isDarwin "1";
+   makeFlags = [ "main" "stream" ];
+ 
+   installPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff6ad9ee1159..a863ec8fcefd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19168,8 +19168,8 @@ with pkgs;
+ 
+   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
+ 
+-  openai-whisper-cpp = callPackage ../tools/audio/openai-whisper-cpp {
+-    inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
++  openai-whisper-cpp = darwin.apple_sdk_11_0.callPackage ../tools/audio/openai-whisper-cpp {
++    inherit (darwin.apple_sdk_11_0.frameworks) Accelerate CoreGraphics CoreML CoreVideo;
+   };
+ 
+   opengrok = callPackage ../development/tools/misc/opengrok { };
