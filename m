@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: expunge functions from platforms
-Date: Mon, 26 Jun 2023 10:03:41 +0000
-Message-ID: <238331.c1607132648@nixpkgs.nixlore.dev>
-In-Reply-To: <238331@nixpkgs.nixlore.dev>
-References: <238331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Make the fsck unit depend only on FS packages.
+Date: Mon, 26 Jun 2023 11:17:03 +0000
+Message-ID: <238396.c1607255739@nixpkgs.nixlore.dev>
+In-Reply-To: <238396@nixpkgs.nixlore.dev>
+References: <238396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238331#issuecomment-1607132648
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238396#issuecomment-1607255739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you add the error, make very clear that users need to update stable to at least <commit> merged at <date>. Error messages should be actionable.
-Nonetheless I would like to postpone the breaking to later this year.
+Thanks! I was caring a similar patch in my work for a while with the same goal.
 
-> a six month long project
-
-I would recommend to use a calendar. It's like a time travel.
+If you have other PRs which reduce restarts of services please ping me in them, I am very interested in them.
