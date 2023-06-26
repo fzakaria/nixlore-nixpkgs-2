@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] firefox-beta-unwrapped: 115.0b7 -> 115.0b9
-Date: Mon, 26 Jun 2023 19:56:03 +0000
-Message-ID: <239968.merged.1687809363@nixpkgs.nixlore.dev>
-In-Reply-To: <239968@nixpkgs.nixlore.dev>
-References: <239968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 0.24.10 -> 0.24.11
+Date: Mon, 26 Jun 2023 19:59:38 +0000
+Message-ID: <239980.merged.1687809578@nixpkgs.nixlore.dev>
+In-Reply-To: <239980@nixpkgs.nixlore.dev>
+References: <239980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239968
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239980
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 6b6afd2c68c6ecc0fe055b8b9ea2dbbc30219836.
+Merged into master as a34f8c36727b8414af808f86b9aea265f841c089.
