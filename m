@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyinstrument: 4.4.0 -> 4.5.0
-Date: Mon, 26 Jun 2023 20:27:15 +0000
-Message-ID: <239997.patch.381c0848a73e@nixpkgs.nixlore.dev>
-In-Reply-To: <239997@nixpkgs.nixlore.dev>
-References: <239997@nixpkgs.nixlore.dev>
+Subject: Vivaldi: Add KDE's Plasma Browser Integration
+Date: Mon, 26 Jun 2023 20:27:48 +0000
+Message-ID: <239998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239997/commits/381c0848a73e94a995a557ad2048bc29a2f5402e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239998
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinstrument/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Vivaldi on KDE doesn't have the Plasma Browser Integration support like Firefox does.
 
-diff --git a/pkgs/development/python-modules/pyinstrument/default.nix b/pkgs/development/python-modules/pyinstrument/default.nix
-index acff1fba1c98..9dfe3b82cb55 100644
---- a/pkgs/development/python-modules/pyinstrument/default.nix
-+++ b/pkgs/development/python-modules/pyinstrument/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyinstrument";
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "joerick";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-0GbJkYBgSOIZrHSKM93SW93jXD+ieYN6A01kWoFbyvQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HvPapa3b9/Wc4ClaMOmCAIeHS7H4V9aCR9JCDol2ElE=";
-   };
- 
-   # Module import recursion
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start up Vivaldi
+2. Install Plasma Browser integration addon
+3. The addon will warn that the native messaging host wasn't not found.
+
+### Expected behavior
+The addon should load up and not show the error, allowing KDE to interact with it like normal.
+
+### Notify maintainers
+@otwieracz
+@badmutex
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.34, NixOS, 23.05 (Stoat), 23.05.20230622.ecb441f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/239998
