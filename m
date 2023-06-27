@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.msgspec: 0.15.1 -> 0.16.0
-Date: Tue, 27 Jun 2023 08:36:33 +0000
-Message-ID: <240073.r1500268550@nixpkgs.nixlore.dev>
-In-Reply-To: <240073@nixpkgs.nixlore.dev>
-References: <240073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.301 -> 2.3.303
+Date: Tue, 27 Jun 2023 08:38:07 +0000
+Message-ID: <240063.c1609049179@nixpkgs.nixlore.dev>
+In-Reply-To: <240063@nixpkgs.nixlore.dev>
+References: <240063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240073#pullrequestreview-1500268550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240063#issuecomment-1609049179
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 240063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- checkov
+- checkov.dist
