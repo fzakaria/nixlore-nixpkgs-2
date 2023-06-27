@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-devices-udev-rules: init at 0.21
-Date: Tue, 27 Jun 2023 22:03:05 +0000
-Message-ID: <239974.c1610279012@nixpkgs.nixlore.dev>
-In-Reply-To: <239974@nixpkgs.nixlore.dev>
-References: <239974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] R updates
+Date: Tue, 27 Jun 2023 22:54:55 +0000
+Message-ID: <239891.c1610326359@nixpkgs.nixlore.dev>
+In-Reply-To: <239891@nixpkgs.nixlore.dev>
+References: <239891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239974#issuecomment-1610279012
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239891#issuecomment-1610326359
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will give this a few more days so other people get a chance to review and if no one else complains merge it.
+Hydra builds look good, arrow failures should be resolved when `arrow-cpp` gets bumped to 12.0.1.
