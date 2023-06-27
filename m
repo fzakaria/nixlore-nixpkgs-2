@@ -1,38 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldendict: 2022-05-10 -> 1.5.0
-Date: Tue, 27 Jun 2023 06:33:24 +0000
-Message-ID: <240054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldendict: 2022-05-10 -> 1.5.0
+Date: Tue, 27 Jun 2023 06:33:25 +0000
+Message-ID: <240054.patch.4b521a61df7f@nixpkgs.nixlore.dev>
+In-Reply-To: <240054@nixpkgs.nixlore.dev>
+References: <240054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240054/commits/4b521a61df7f578b56015a6b70ce2e41e6d26bba
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240054
-base-commit: 03793ee9b29283442170b9240d2b5e3605e76588
+ pkgs/applications/misc/goldendict/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/goldendict/default.nix b/pkgs/applications/misc/goldendict/default.nix
+index 097dbe58ec54..1222fefab07a 100644
+--- a/pkgs/applications/misc/goldendict/default.nix
++++ b/pkgs/applications/misc/goldendict/default.nix
+@@ -1,6 +1,7 @@
+-{ lib, stdenv, mkDerivation, fetchFromGitHub, pkg-config
++{ lib, stdenv, fetchFromGitHub, pkg-config
+ , libXtst, libvorbis, hunspell, lzo, xz, bzip2, libiconv
+ , qtbase, qtsvg, qtwebkit, qtx11extras, qttools, qmake
++, wrapQtAppsHook
+ , withCC ? true, opencc
+ , withEpwing ? true, libeb
+ , withExtraTiff ? true, libtiff
+@@ -8,20 +9,19 @@
+ , withMultimedia ? true
+ , withZim ? true, zstd }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "goldendict";
+-  version = "2022-05-10";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "goldendict";
+     repo = pname;
+-    rev = "f810c6bd724e61977b4e94ca2d8abfa5bd766379";
+-    sha256 = "sha256-gNM+iahoGQy8TlNFLQx5ksITzQznv7MWMX/88QCTnL0";
++    rev = "v${version}";
++    hash = "sha256-80o8y+mbzpyMQYUGHYs/zgQT23nLVCs7Jcr8FbbXn8M=";
+   };
+ 
+   patches = [
+     ./0001-dont-check-for-updates.patch
+-  ] ++ lib.optionals stdenv.isDarwin [
+     ./0001-dont-use-maclibs.patch
+   ];
+ 
+@@ -31,7 +31,7 @@ mkDerivation rec {
+       --replace "opencc.2" "opencc"
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config qmake ];
++  nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
+   buildInputs = [
+     qtbase qtsvg qtwebkit qttools
+     libvorbis hunspell xz lzo
