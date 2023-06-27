@@ -1,55 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pantheon.switchboard-plug-applications: 6.0.1 -> 7.0.0
-Date: Tue, 27 Jun 2023 08:46:55 +0000
-Message-ID: <240077.patch.922e0902c227@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pantheon.gala: Install systemd services
+Date: Tue, 27 Jun 2023 08:46:56 +0000
+Message-ID: <240077.patch.feebb5e434b0@nixpkgs.nixlore.dev>
 In-Reply-To: <240077@nixpkgs.nixlore.dev>
 References: <240077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240077/commits/922e0902c22793b59b3527f7cf787caf9871de78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240077/commits/feebb5e434b01d7ba39b57bf28098c996ecae1a4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-applications/releases/tag/7.0.0
+They are not useful before we drop --builtin,
+though this should allow easier testing.
 ---
- .../apps/switchboard-plugs/applications/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-index 776e027cbfff..2f904768f66d 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-@@ -7,6 +7,7 @@
- , pkg-config
- , vala
- , libgee
-+, libhandy
- , granite
- , gtk3
- , switchboard
-@@ -15,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 423dcd10f4ab..d9bec11e0da4 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -21,6 +21,7 @@
+ , gnome-settings-daemon
+ , wrapGAppsHook
+ , gexiv2
++, systemd
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-applications";
--  version = "6.0.1";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "18izmzhqp6x5ivha9yl8gyz9adyrsylw7w5p0cwm1bndgqbi7yh5";
-+    sha256 = "sha256-M9JMrxhMiDC/qrrnPaBm6Kf3CAkxrhGWwJF8jVm2G5c=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
-     granite
-     gtk3
+@@ -63,12 +64,7 @@ stdenv.mkDerivation rec {
      libgee
-+    libhandy
-     switchboard
+     mesa # for libEGL
+     mutter
+-  ];
+-
+-  mesonFlags = [
+-    # TODO: enable this and remove --builtin flag from session-settings
+-    # https://github.com/NixOS/nixpkgs/pull/140429
+-    "-Dsystemd=false"
++    systemd
    ];
  
+   postPatch = ''
