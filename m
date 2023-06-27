@@ -1,25 +1,15 @@
-From: "opdavies" <opdavies@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tabnine-nvim
-Date: Tue, 27 Jun 2023 18:48:20 +0000
-Message-ID: <240176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Drawterm: 2023-03-05 -> 2023-06-27, drawterm-wayland, and audio fixes
+Date: Tue, 27 Jun 2023 18:49:37 +0000
+Message-ID: <240170.c1610046353@nixpkgs.nixlore.dev>
+In-Reply-To: <240170@nixpkgs.nixlore.dev>
+References: <240170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240176
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240170#issuecomment-1610046353
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Neovim plugin for code completion with Tabnine.
-
-**Metadata**
-
-* homepage URL: https://github.com/codota/tabnine-nvim
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/240176
+I couldn't find too much documentation on best practices for these kind of build-time target tunable's. This attaches it to an extra argument `useConfig` but if there is a more idiomatic way to do this (or if this should be another package altogether) please let me know.
