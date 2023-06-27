@@ -1,38 +1,79 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tmate, tmate-ssh-server: update and use msgpack-c instead of msgpack
-Date: Tue, 27 Jun 2023 13:22:22 +0000
-Message-ID: <240121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tmate: use msgpack-c instead of msgpack
+Date: Tue, 27 Jun 2023 13:22:23 +0000
+Message-ID: <240121.patch.46e8aa0a08a2@nixpkgs.nixlore.dev>
+In-Reply-To: <240121@nixpkgs.nixlore.dev>
+References: <240121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240121/commits/46e8aa0a08a2393472963397b7cc8da6b876d9a7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240121
-base-commit: 46114e23ffa704fb0c8f6529f4895e84db265ab6
+ pkgs/tools/misc/tmate/default.nix | 44 ++++++++++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmate/default.nix b/pkgs/tools/misc/tmate/default.nix
+index 76a2afcfb6b0..1956f25fb97f 100644
+--- a/pkgs/tools/misc/tmate/default.nix
++++ b/pkgs/tools/misc/tmate/default.nix
+@@ -1,7 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, cmake, libtool, pkg-config
+-, zlib, openssl, libevent, ncurses, ruby, msgpack, libssh }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, cmake
++, libtool
++, pkg-config
++, zlib
++, openssl
++, libevent
++, ncurses
++, ruby
++, msgpack-c
++, libssh
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "tmate";
+   version = "unstable-2022-08-07";
+ 
+@@ -12,10 +25,29 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-t96gfmAMcsjkGf8pvbEx2fNx4Sj3W6oYoQswB3Dklb8=";
+   };
+ 
+-  dontUseCmakeConfigure = true;
++  postPatch = ''
++    substituteInPlace configure.ac \
++      --replace 'msgpack >= 1.1.0' 'msgpack-c >= 1.1.0'
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    cmake
++    pkg-config
++  ];
+ 
+-  buildInputs = [ libtool zlib openssl libevent ncurses ruby msgpack libssh ];
+-  nativeBuildInputs = [ autoreconfHook cmake pkg-config ];
++  buildInputs = [
++    libtool
++    zlib
++    openssl
++    libevent
++    ncurses
++    ruby
++    msgpack-c
++    libssh
++  ];
++
++  dontUseCmakeConfigure = true;
+ 
+   meta = with lib; {
+     homepage    = "https://tmate.io/";
