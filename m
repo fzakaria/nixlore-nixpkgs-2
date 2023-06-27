@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/top-level: change extraDependencies from packages to paths
-Date: Tue, 27 Jun 2023 09:59:47 +0000
-Message-ID: <237259.c1609183833@nixpkgs.nixlore.dev>
-In-Reply-To: <237259@nixpkgs.nixlore.dev>
-References: <237259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
+Date: Tue, 27 Jun 2023 11:29:45 +0000
+Message-ID: <237099.rc1243585029@nixpkgs.nixlore.dev>
+In-Reply-To: <237099.patch.840afa1db7fc@nixpkgs.nixlore.dev>
+References: <237099@nixpkgs.nixlore.dev> <237099.patch.840afa1db7fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259#issuecomment-1609183833
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1243585029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #240088
+> diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +, srtp
+> +, usrsctp
+> +}:
+> +
+> +let
+> +  # Use usrsctp version specified at https://github.com/paullouisageneau/libdatachannel/tree/master/deps
+> +  # Older or newer usrsctp might break libdatachannel, please keep it synced with upstream.
+> +  customUsrsctp = usrsctp.overrideAttrs (finalAttrs: previousAttrs: {
+
+A more canonical name we would use would be ``usrsctp'``
