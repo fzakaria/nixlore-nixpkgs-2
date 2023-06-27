@@ -1,40 +1,53 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: allow building with experimental wow64 mode
-Date: Tue, 27 Jun 2023 06:52:56 +0000
-Message-ID: <240057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: allow building with experimental wow64 mode
+Date: Tue, 27 Jun 2023 06:52:57 +0000
+Message-ID: <240057.patch.51e69b6cafae@nixpkgs.nixlore.dev>
+In-Reply-To: <240057@nixpkgs.nixlore.dev>
+References: <240057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240057/commits/51e69b6cafaea692e3b788269a8bb262d1537a5b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows running 32-bit applications on 64-bit native Wine, with no 32-bit libs on the system. Works at least well enough to run pkgsCross.mingw32.hello.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows running 32-bit applications on 64-bit native Wine, with no 32-bit libs on the system.
+Works at least well enough to run pkgsCross.mingw32.hello.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240057
-base-commit: e426af54ff8e59a89ca34436eb245b0fd32348b4
+ pkgs/applications/emulators/wine/packages.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
+index dcdb75626de1..21e0db3e7b60 100644
+--- a/pkgs/applications/emulators/wine/packages.nix
++++ b/pkgs/applications/emulators/wine/packages.nix
+@@ -42,4 +42,15 @@ in with src; {
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "wine64";
+   };
++  wineWow64 = callPackage ./base.nix {
++    pname = "wine-wow64";
++    inherit src version supportFlags patches moltenvk;
++    pkgArches = [ pkgs ];
++    mingwGccs = with pkgsCross; [ mingw32.buildPackages.gcc mingwW64.buildPackages.gcc ];
++    geckos = [ gecko64 ];
++    monos =  [ mono ];
++    configureFlags = [ "--enable-archs=x86_64,i386" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    mainProgram = "wine";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b85950f1e450..77e2cb8d97c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40414,6 +40414,7 @@ with pkgs;
+   winePackages = recurseIntoAttrs (winePackagesFor (config.wine.build or "wine32"));
+   wine64Packages = recurseIntoAttrs (winePackagesFor "wine64");
+   wineWowPackages = recurseIntoAttrs (winePackagesFor "wineWow");
++  wineWow64Packages = recurseIntoAttrs (winePackagesFor "wineWow64");
+ 
+   wine = winePackages.full;
+   wine64 = wine64Packages.full;
