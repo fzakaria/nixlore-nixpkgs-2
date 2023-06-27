@@ -1,38 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy: add option to change optimization level, update homepage, cleanup
-Date: Tue, 27 Jun 2023 23:15:30 +0000
-Message-ID: <240216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy: add option to change optimization level, update homepage, cleanup
+Date: Tue, 27 Jun 2023 23:15:31 +0000
+Message-ID: <240216.patch.904e7ce05b23@nixpkgs.nixlore.dev>
+In-Reply-To: <240216@nixpkgs.nixlore.dev>
+References: <240216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240216/commits/904e7ce05b2366b960a7412354e31f8f9af227ab
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240216
-base-commit: 982bb05b7d1133dd1ff67219681fa04ae0d17dd7
+ .../interpreters/python/pypy/default.nix        | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 84af77bade9e..c64c65df350e 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -1,9 +1,12 @@
+ { lib, stdenv, substituteAll, fetchurl
+-, zlib ? null, zlibSupport ? true, bzip2, pkg-config, libffi, libunwind, Security
++, zlibSupport ? true, zlib
++, bzip2, pkg-config, libffi, libunwind, Security
+ , sqlite, openssl, ncurses, python, expat, tcl, tk, tix, libX11
+-, self, gdbm, db, xz
+-, python-setup-hook
++, gdbm, db, xz, python-setup-hook
++, optimizationLevel ? "jit", boehmgc
+ # For the Python package set
++, hash
++, self
+ , packageOverrides ? (self: super: {})
+ , pkgsBuildBuild
+ , pkgsBuildHost
+@@ -12,7 +15,6 @@
+ , pkgsTargetTarget
+ , sourceVersion
+ , pythonVersion
+-, hash
+ , passthruFun
+ , pythonAttr ? "pypy${lib.substring 0 1 pythonVersion}${lib.substring 2 3 pythonVersion}"
+ }:
+@@ -59,6 +61,8 @@ in with passthru; stdenv.mkDerivation rec {
+     stdenv.cc.libc
+   ] ++ lib.optionals zlibSupport [
+     zlib
++  ] ++ lib.optionals (lib.any (l: l == optimizationLevel) [ "0" "1" "2" "3"]) [
++    boehmgc
+   ] ++ lib.optionals stdenv.isDarwin [
+     libunwind Security
+   ];
+@@ -102,7 +106,7 @@ in with passthru; stdenv.mkDerivation rec {
+ 
+     ${pythonForPypy.interpreter} rpython/bin/rpython \
+       --make-jobs="$NIX_BUILD_CORES" \
+-      -Ojit \
++      -O${optimizationLevel} \
+       --batch pypy/goal/targetpypystandalone.py
+ 
+     runHook postBuild
+@@ -195,10 +199,11 @@ in with passthru; stdenv.mkDerivation rec {
+   enableParallelBuilding = true;  # almost no parallelization without STM
+ 
+   meta = with lib; {
+-    homepage = "http://pypy.org/";
++    homepage = "https://www.pypy.org/";
+     description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
+     license = licenses.mit;
+     platforms = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
++    broken = optimizationLevel == "0"; # generates invalid code
+     maintainers = with maintainers; [ andersk ];
+   };
+ }
