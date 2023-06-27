@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lemmy: 0.17.4 -> 0.18.0
-Date: Tue, 27 Jun 2023 03:47:46 +0000
-Message-ID: <239690.c1608744314@nixpkgs.nixlore.dev>
-In-Reply-To: <239690@nixpkgs.nixlore.dev>
-References: <239690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: disable broken interpreters
+Date: Tue, 27 Jun 2023 04:01:49 +0000
+Message-ID: <239842.c1608758110@nixpkgs.nixlore.dev>
+In-Reply-To: <239842@nixpkgs.nixlore.dev>
+References: <239842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239690#issuecomment-1608744314
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239842#issuecomment-1608758110
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada just happy to help, and leave all the formalities to others
+My version has an updated `preConfigure` that gets the ldflags and cppflags for all of `[ ncurses ] ++ perl.propagatedBuildInputs`, that's probably what's missing for the perl thing. As for ruby, my local version is using `ruby_3_1`, so maybe that's the fix there?
