@@ -1,37 +1,27 @@
-From: "wahtique" <williamvphan@yahoo.fr>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: 1.9.0 -> 1.9.1
-Date: Tue, 27 Jun 2023 14:39:12 +0000
-Message-ID: <240143.patch.3fffef22c308@nixpkgs.nixlore.dev>
-In-Reply-To: <240143@nixpkgs.nixlore.dev>
-References: <240143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/reviewing-contributions: Add points about patches
+Date: Tue, 27 Jun 2023 14:43:02 +0000
+Message-ID: <240136.rc1243872479@nixpkgs.nixlore.dev>
+In-Reply-To: <240136.rc1243816121@nixpkgs.nixlore.dev>
+References: <240136@nixpkgs.nixlore.dev> <240136.rc1243816121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240143/commits/3fffef22c308f2d717589a09134a9fd23615b755
-X-GitHub-Login: wahtique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240136#discussion_r1243872479
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-following release https://github.com/sbt/sbt/releases/tag/v1.9.1
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
+> @@ -62,6 +62,8 @@ Sample template for a package update review is provided below.
+>  - [ ] package build on ARCHITECTURE
+>  - [ ] executables tested on ARCHITECTURE
+>  - [ ] all depending packages build
+> +- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+> +- [ ] patches that are remotely available are fetched with `fetchpatch`
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 2678e3735dfd..c8696d75c51b 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sbt";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
--    hash = "sha256-zFWTSOr5z75s4i9omx5EDI4FtOSc1r6jmHZHd7N5SMQ=";
-+    hash = "sha256-KcylFTzJYxXW5CN3flgAuDHkVyO0dzLCB6Zu+lyk/Cs=";
-   };
- 
-   postPatch = ''
+Cool, in that case let's just not mention it explicitly for now?
+
+```suggestion
+- [ ] patches that are remotely available are fetched rather than vendored
+```
