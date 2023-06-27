@@ -1,40 +1,78 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ventoy: 1.0.91 -> 1.0.93
-Date: Tue, 27 Jun 2023 01:25:39 +0000
-Message-ID: <240027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ventoy: 1.0.91 -> 1.0.93
+Date: Tue, 27 Jun 2023 01:25:40 +0000
+Message-ID: <240027.patch.66356e1f7ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <240027@nixpkgs.nixlore.dev>
+References: <240027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240027/commits/66356e1f7ef5338d5fc37b9710245c13288c347c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Regular upstream update
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240027
-base-commit: 7ee4597f31b18e21c32c5287cfb7822629db5cf7
+ pkgs/tools/cd-dvd/ventoy/default.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/cd-dvd/ventoy/default.nix b/pkgs/tools/cd-dvd/ventoy/default.nix
+index 3c931248305c..2edf7a5fdb71 100644
+--- a/pkgs/tools/cd-dvd/ventoy/default.nix
++++ b/pkgs/tools/cd-dvd/ventoy/default.nix
+@@ -51,14 +51,16 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ventoy";
+-  version = "1.0.91";
++  version = "1.0.93";
+ 
+-  src = let
+-    inherit (finalAttrs) version;
+-  in fetchurl {
+-    url = "https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz";
+-    hash = "sha256-9vsFdOxsW1Cs06gVPvQusju2+wp4PpBwbHZUugwb3co=";
+-  };
++  src =
++    let
++      inherit (finalAttrs) version;
++    in
++    fetchurl {
++      url = "https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz";
++      hash = "sha256-oz5IVq0QsPX90N4EBold2QQ8/CY4XF+KcQ41L+TR4iI=";
++    };
+ 
+   patches = [
+     ./000-nixos-sanitization.patch
+@@ -112,7 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
+       terminal = false;
+       categories = [ "Utility" ];
+       startupNotify = true;
+-    })];
++    })
++  ];
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -183,7 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://www.ventoy.net";
+     description = "A New Bootable USB Solution";
+     longDescription = ''
+@@ -200,9 +203,9 @@ stdenv.mkDerivation (finalAttrs: {
+       800+ image files are tested.  90%+ distros in DistroWatch supported.
+     '';
+     changelog = "https://www.ventoy.net/doc_news.html";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
+     platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "mipsel-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+ })
