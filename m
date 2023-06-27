@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] fastnetmon-advanced: 2.0.337 -> 2.0.342
-Date: Tue, 27 Jun 2023 20:30:59 +0000
-Message-ID: <240191.merged.1687897859@nixpkgs.nixlore.dev>
-In-Reply-To: <240191@nixpkgs.nixlore.dev>
-References: <240191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 3.10.0 -> 3.11.0
+Date: Tue, 27 Jun 2023 20:31:55 +0000
+Message-ID: <240165.merged.1687897915@nixpkgs.nixlore.dev>
+In-Reply-To: <240165@nixpkgs.nixlore.dev>
+References: <240165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240191
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240165
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c6a74ebc8bfa168316918acaa8b91af913ef9dad.
+Merged into master as fe624ac3096d976a6592b2bd93b828f30875ca96.
