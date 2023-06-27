@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ferretdb: 1.2.1 -> 1.3.0
-Date: Tue, 27 Jun 2023 20:36:53 +0000
-Message-ID: <240192.merged.1687898213@nixpkgs.nixlore.dev>
-In-Reply-To: <240192@nixpkgs.nixlore.dev>
-References: <240192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.xknx: 2.10.0 -> 2.11.1
+Date: Tue, 27 Jun 2023 20:37:10 +0000
+Message-ID: <240180.merged.1687898230@nixpkgs.nixlore.dev>
+In-Reply-To: <240180@nixpkgs.nixlore.dev>
+References: <240180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240192
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240180
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 431197867f05ea99cbfe328b9c13bd100ecf706f.
+Merged into master as b834eb2eac63df3905a322682d5e605ead02fb0d.
