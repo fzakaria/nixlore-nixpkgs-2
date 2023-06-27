@@ -1,33 +1,42 @@
-From: "jooooscha" <57965027+jooooscha@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/services/misc/gollum.nix
-Date: Tue, 27 Jun 2023 13:50:18 +0000
-Message-ID: <240132.patch.077bf7ebbaf1@nixpkgs.nixlore.dev>
-In-Reply-To: <240132@nixpkgs.nixlore.dev>
-References: <240132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sccache: 0.5.3 -> 0.5.4
+Date: Tue, 27 Jun 2023 13:52:08 +0000
+Message-ID: <240133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240132/commits/077bf7ebbaf1a302c308c2df7c28175d9161923e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240133
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Kerstin <kerstin@erictapen.name>
-(cherry picked from commit 05885a166b4ee787693d28ce1b7f7c8ccdd79e71)
----
- nixos/modules/services/misc/gollum.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/mozilla/sccache/compare/v0.5.3...v0.5.4
 
-diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-index d0c0621fba2c..b73528abaf65 100644
---- a/nixos/modules/services/misc/gollum.nix
-+++ b/nixos/modules/services/misc/gollum.nix
-@@ -114,7 +114,7 @@ in
-       isSystemUser = true;
-     };
- 
--    users.groups.gollum = mkIf (cfg.group == "gollum") { };
-+    users.groups."${cfg.group}" = { };
- 
-     systemd.tmpfiles.rules = [
-       "d '${cfg.stateDir}' - ${config.users.users.gollum.name} ${config.users.groups.gollum.name} - -"
+Changelog: https://github.com/mozilla/sccache/releases/tag/v0.5.4
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240133
+base-commit: bc152fd1c1194099c610bce9d30f1bc9fd3cc09e
