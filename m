@@ -1,23 +1,15 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 27 Jun 2023 13:08:57 +0000
-Message-ID: <238777.rc1243707679@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.rc1243522930@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.rc1243522930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra: 5-0-745-0 -> 5-0-783-0, geogebra6: 6-0-745-0 -> 6-0-783-0
+Date: Tue, 27 Jun 2023 13:30:10 +0000
+Message-ID: <238994.c1609511446@nixpkgs.nixlore.dev>
+In-Reply-To: <238994@nixpkgs.nixlore.dev>
+References: <238994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1243707679
-X-GitHub-Login: ORichterSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238994#issuecomment-1609511446
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/esdm-es/default.nix b/pkgs/os-specific/linux/esdm-es/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchFromGitHub, kernel, kmod, esdm }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "esdm-es";
-> +  version = "0.6.0";
-
-Incorporated this change in commit https://github.com/NixOS/nixpkgs/pull/238777/commits/fdd5a583debf3198a7e994d13cb5bbced87a7db0
+cc maintainers: @sikmir @imsofi @voidIess
