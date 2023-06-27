@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
-Date: Tue, 27 Jun 2023 08:50:12 +0000
-Message-ID: <240001.rc1243374864@nixpkgs.nixlore.dev>
-In-Reply-To: <240001.rc1242753466@nixpkgs.nixlore.dev>
-References: <240001@nixpkgs.nixlore.dev> <240001.rc1242753466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.42 -> 0.0.43
+Date: Tue, 27 Jun 2023 08:54:19 +0000
+Message-ID: <240039.merged.1687856059@nixpkgs.nixlore.dev>
+In-Reply-To: <240039@nixpkgs.nixlore.dev>
+References: <240039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1243374864
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240039
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -55,18 +55,19 @@ let
->      ln -s -f ${esbuild'}/bin/esbuild ${path}/node_modules/esbuild/bin/esbuild
->    '';
->  
-> -  commit = "2798322b03e7f446f59c5142215c11711ed7a427";
-> +  # Todo: find a way to get this commit from `src` ?
-> +  commit = "70aa1b77226ea40e5d661103de7b354f742a76df";
-
-I updated the patch, it works without the need of that commit now
+Merged into master as 2d1a36ef6ed845b0982afaabe5e4490e9dddb916.
