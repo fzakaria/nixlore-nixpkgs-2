@@ -1,23 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: add qt5.qtwayland
-Date: Tue, 27 Jun 2023 14:35:53 +0000
-Message-ID: <238002.rc1243860853@nixpkgs.nixlore.dev>
-In-Reply-To: <238002.patch.50fe7ed8d635@nixpkgs.nixlore.dev>
-References: <238002@nixpkgs.nixlore.dev> <238002.patch.50fe7ed8d635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.menhirLib: 20220210 -> 20230608
+Date: Tue, 27 Jun 2023 14:45:51 +0000
+Message-ID: <238050.c1609655768@nixpkgs.nixlore.dev>
+In-Reply-To: <238050@nixpkgs.nixlore.dev>
+References: <238050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238002#discussion_r1243860853
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238050#issuecomment-1609655768
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -27,17 +28,18 @@ let packages = [
->  ] ++ lib.optionals stdenv.isLinux [ pulseaudio ];
->  
->  in
-> -python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication {
-
-Seems unused from lsp
+I took the liberty to push the LIGO patch, it didn't apply cleanly when I took it wholesale so I removed the `.opam` changes. We should be able to remove it on the next release.
