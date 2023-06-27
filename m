@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.executor-nvim: init at 2023-05-23
-Date: Tue, 27 Jun 2023 21:20:43 +0000
-Message-ID: <240038.merged.1687900843@nixpkgs.nixlore.dev>
-In-Reply-To: <240038@nixpkgs.nixlore.dev>
-References: <240038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gdlauncher: init at 1.1.30
+Date: Tue, 27 Jun 2023 21:22:47 +0000
+Message-ID: <240023.rc1244376061@nixpkgs.nixlore.dev>
+In-Reply-To: <240023.patch.3a181b6f9d04@nixpkgs.nixlore.dev>
+References: <240023@nixpkgs.nixlore.dev> <240023.patch.3a181b6f9d04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240038
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240023#discussion_r1244376061
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17fda582ac2dc0bd9261fbaa732abb1d71706bf0.
+> diff --git a/pkgs/games/gdlauncher/default.nix b/pkgs/games/gdlauncher/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +let
+> +  pname = "gdlauncher";
+> +  version = "1.1.30";
+> +  name = "${pname}-${version}";
+> +  src = pkgs.fetchurl {
+> +    url = "https://github.com/gorilla-devs/GDLauncher/releases/download/v${version}/GDLauncher-linux-setup.AppImage";
+> +    hash = "sha256-4cXT3exhoMAK6gW3Cpx1L7cm9Xm0FK912gGcRyLYPwM=";
+> +  };
+
+please use the `fetchFromGitHub` wrapper function. https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub
