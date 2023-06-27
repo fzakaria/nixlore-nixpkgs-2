@@ -1,68 +1,40 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bisq-desktop: add HiDPI launcher
-Date: Tue, 27 Jun 2023 16:23:12 +0000
-Message-ID: <240155.patch.0b81d8b9119a@nixpkgs.nixlore.dev>
-In-Reply-To: <240155@nixpkgs.nixlore.dev>
-References: <240155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-tss: 3.2.0 -> 4.0.1
+Date: Tue, 27 Jun 2023 16:25:44 +0000
+Message-ID: <240156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240155/commits/0b81d8b9119a57c9be0b4899d6f5f46a4652f9b1
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240156
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/bisq-desktop/default.nix       | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index e4458dbf9a83..af7ff35d663a 100644
---- a/pkgs/applications/blockchains/bisq-desktop/default.nix
-+++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -15,7 +15,7 @@
- }:
- 
- let
--  bisq-launcher = writeScript "bisq-launcher" ''
-+  bisq-launcher = args: writeScript "bisq-launcher" ''
-     #! ${bash}/bin/bash
- 
-     # This is just a comment to convince Nix that Tor is a
-@@ -23,7 +23,7 @@ let
-     # whereas Nix only scans for hashes in uncompressed text.
-     # ${bisq-tor}
- 
--    JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication" bisq-desktop-wrapped "$@"
-+    JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication ${args}" bisq-desktop-wrapped "$@"
-   '';
- 
-   bisq-tor = writeScript "bisq-tor" ''
-@@ -52,6 +52,15 @@ stdenv.mkDerivation rec {
-       genericName = "Decentralized bitcoin exchange";
-       categories = [ "Network" "P2P" ];
-     })
-+
-+    (makeDesktopItem {
-+      name = "Bisq-hidpi";
-+      exec = "bisq-desktop-hidpi";
-+      icon = "bisq";
-+      desktopName = "Bisq ${version} (HiDPI)";
-+      genericName = "Decentralized bitcoin exchange";
-+      categories = [ "Network" "P2P" ];
-+    })
-   ];
- 
-   unpackPhase = ''
-@@ -77,7 +86,10 @@ stdenv.mkDerivation rec {
-     makeWrapper ${openjdk11}/bin/java $out/bin/bisq-desktop-wrapped \
-       --add-flags "-jar $out/lib/desktop-${version}-all.jar bisq.desktop.app.BisqAppMain"
- 
--    makeWrapper ${bisq-launcher} $out/bin/bisq-desktop \
-+    makeWrapper ${bisq-launcher ""} $out/bin/bisq-desktop \
-+      --prefix PATH : $out/bin
-+
-+    makeWrapper ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi \
-       --prefix PATH : $out/bin
- 
-     for n in 16 24 32 48 64 96 128 256; do
+This fixes CVE-2023-22745
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240156
+base-commit: ab0ffb36a3fddb3bf5256a2eca44e52103b78114
