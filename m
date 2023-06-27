@@ -1,90 +1,42 @@
-From: "Astavie" <astavie@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: init at fd13619
-Date: Tue, 27 Jun 2023 13:56:43 +0000
-Message-ID: <240134.patch.a83d76a28743@nixpkgs.nixlore.dev>
-In-Reply-To: <240134@nixpkgs.nixlore.dev>
-References: <240134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frogmouth: 0.6.0 -> 0.7.0
+Date: Tue, 27 Jun 2023 13:57:07 +0000
+Message-ID: <240135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240134/commits/a83d76a28743d3a380c4a80c3ee3e588dc6a3fc5
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240135
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ols/default.nix | 51 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/tools/ols/default.nix
+Diff: https://github.com/Textualize/frogmouth/compare/v0.6.0...v0.7.0
 
-diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
-new file mode 100644
-index 000000000000..c9b67d0aa6a6
---- /dev/null
-+++ b/pkgs/development/tools/ols/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, fetchFromGitHub, makeBinaryWrapper, odin, lib }:
-+
-+stdenv.mkDerivation {
-+  pname = "ols";
-+  version = "nightly-2023-05-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "DanielGavin";
-+    repo = "ols";
-+    rev = "fd136199897d5e5c87f6f1fbfd076ed18e41d7b7";
-+    hash = "sha256-lRoDSc2bZSuXTam3Q5OOlSD6YAobCFKNRbtQ41Qx5EY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    odin
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs build.sh
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./build.sh
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp ols $out/bin
-+    wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Language server for the Odin programming language";
-+    homepage = "https://github.com/DanielGavin/ols";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ astavie ];
-+    platforms = odin.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c3be6463d55..9aed001f5038 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27783,6 +27783,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  ols = callPackage ../development/tools/ols { };
-+
-   openpam = callPackage ../development/libraries/openpam { };
- 
-   openbsm = callPackage ../development/libraries/openbsm { };
+Changelog: https://github.com/Textualize/frogmouth/blob/v0.7.0/ChangeLog.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240135
+base-commit: bc152fd1c1194099c610bce9d30f1bc9fd3cc09e
