@@ -1,98 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sequoia-sqop: init at 0.28.0
-Date: Tue, 27 Jun 2023 08:42:43 +0000
-Message-ID: <240076.patch.85c4c223572a@nixpkgs.nixlore.dev>
-In-Reply-To: <240076@nixpkgs.nixlore.dev>
-References: <240076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Pantheon updates 2023-06-27
+Date: Tue, 27 Jun 2023 08:46:52 +0000
+Message-ID: <240077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240076/commits/85c4c223572a50ebecdbb8dbe01e27c9afecd89d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240077
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sequoia-sqop/default.nix | 59 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/tools/security/sequoia-sqop/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/sequoia-sqop/default.nix b/pkgs/tools/security/sequoia-sqop/default.nix
-new file mode 100644
-index 000000000000..b071c82597f0
---- /dev/null
-+++ b/pkgs/tools/security/sequoia-sqop/default.nix
-@@ -0,0 +1,59 @@
-+{ stdenv
-+, fetchFromGitLab
-+, lib
-+, nettle
-+, nix-update-script
-+, installShellFiles
-+, rustPlatform
-+, pkg-config
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sequoia-sqop";
-+  version = "0.28.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "sequoia-pgp";
-+    # From some reason the repository is not sequoia-sqop - like the command
-+    # generated etc
-+    repo = "sequoia-sop";
-+    rev = "v${version}";
-+    hash = "sha256-4A0eZMXzFtojRD5cXQQUVoS32sQ2lWtFll+q6yhnwG4=";
-+  };
-+
-+  cargoHash = "sha256-gH5WM+PmciViD+eFVlp8tzdc0KdYy1WZLQi92UEWVG4=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    nettle
-+  ];
-+  buildFeatures = [ "cli" ];
-+
-+  # Install manual pages
-+  postInstall = ''
-+    mkdir -p $out/share/man
-+    cp -r man-sqop $out/share/man/man1
-+    installShellCompletion --cmd sqop \
-+      --bash target/*/release/build/sequoia-sop*/out/sqop.bash \
-+      --fish target/*/release/build/sequoia-sop*/out/sqop.fish \
-+      --zsh target/*/release/build/sequoia-sop*/out/_sqop
-+    # Also elv and powershell are generated there
-+  '';
-+
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "An implementation of the Stateless OpenPGP Command Line Interface using Sequoia";
-+    homepage = "https://docs.sequoia-pgp.org/sqop/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ doronbehar ];
-+    mainProgram = "sqop";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 28e9a166ca01..a83c5dbb05e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12449,6 +12449,8 @@ with pkgs;
- 
-   sequoia-sqv = callPackage ../tools/security/sequoia-sqv { };
- 
-+  sequoia-sqop = callPackage ../tools/security/sequoia-sqop { };
-+
-   sequoia-chameleon-gnupg = callPackage ../tools/security/sequoia-chameleon-gnupg { };
- 
-   sewer = callPackage ../tools/admin/sewer { };
+Note that some of the changes here cannot be easily tested without switchboard-plug-* bump.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240077
+base-commit: bcf8d6ed9ab526a7eabac55adf1239ec5e0a762c
