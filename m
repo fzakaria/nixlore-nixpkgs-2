@@ -1,40 +1,37 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] maptool: 1.13.0 -> 1.13.1
-Date: Tue, 27 Jun 2023 17:13:19 +0000
-Message-ID: <240163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maptool: 1.13.0 -> 1.13.1
+Date: Tue, 27 Jun 2023 17:13:20 +0000
+Message-ID: <240163.patch.fb1f1eab356f@nixpkgs.nixlore.dev>
+In-Reply-To: <240163@nixpkgs.nixlore.dev>
+References: <240163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240163/commits/fb1f1eab356f1ab7e7113f8719b882b3190c7a9c
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of #237605. Nothing fancy, just was delayed waiting for #235820.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8879a43f7a0a95aa00b0b54dfce68ffc7d68aa3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240163
-base-commit: 9897244e27e72dc383c3ce3132d9377bc2212189
+ pkgs/games/maptool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
+index 53d8d89d6920..5cba8c224704 100644
+--- a/pkgs/games/maptool/default.nix
++++ b/pkgs/games/maptool/default.nix
+@@ -12,11 +12,11 @@
+ }:
+ let
+   pname = "maptool";
+-  version = "1.13.0";
++  version = "1.13.1";
+   repoBase = "https://github.com/RPTools/${pname}";
+   src = fetchurl {
+     url = "${repoBase}/releases/download/${version}/MapTool-${version}.jar";
+-    hash = "sha256-0jiUYdr2KwMNc8VBgJsEsf4dkrzYfMGwv+jT1RLhUAg=";
++    hash = "sha256-EHisFvLaqi8VqIdygf0nxohKLL3c/yE5Y6jAcT0B2q0=";
+   };
+ 
+   icon = fetchurl {
