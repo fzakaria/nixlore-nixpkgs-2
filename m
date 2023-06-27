@@ -1,15 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Tue, 27 Jun 2023 10:34:01 +0000
-Message-ID: <238416.c1609237039@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: fix darwin
+Date: Tue, 27 Jun 2023 10:50:11 +0000
+Message-ID: <238129.c1609260505@nixpkgs.nixlore.dev>
+In-Reply-To: <238129@nixpkgs.nixlore.dev>
+References: <238129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1609237039
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129#issuecomment-1609260505
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof. I encountered the same behavior.
+@alexfmpe could you merge them into one PR?
