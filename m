@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sing-box: 1.2.7 -> 1.3.0
-Date: Tue, 27 Jun 2023 07:44:57 +0000
-Message-ID: <240046.merged.1687851897@nixpkgs.nixlore.dev>
-In-Reply-To: <240046@nixpkgs.nixlore.dev>
-References: <240046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.softlayer: 6.1.4 -> 6.1.7
+Date: Tue, 27 Jun 2023 07:46:16 +0000
+Message-ID: <240051.r1500165285@nixpkgs.nixlore.dev>
+In-Reply-To: <240051@nixpkgs.nixlore.dev>
+References: <240051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240046
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240051#pullrequestreview-1500165285
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54eaf5ee86759d8d4a13236cf7986d065b50d1a4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
