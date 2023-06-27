@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xknx: 2.10.0 -> 2.11.1
-Date: Tue, 27 Jun 2023 19:27:01 +0000
-Message-ID: <240180.patch.2489436aef1b@nixpkgs.nixlore.dev>
-In-Reply-To: <240180@nixpkgs.nixlore.dev>
-References: <240180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos-render-docs: add missing head tag to html output
+Date: Tue, 27 Jun 2023 19:41:47 +0000
+Message-ID: <240181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240180/commits/2489436aef1b3dbf4cd948108a1e62948c54d327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240181
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #239986.
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 3f5fbe9f7fb0..ba03f1bf04c2 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "2.10.0";
-+  version = "2.11.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "XKNX";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-3eSS3V1EgLRf8lB3icG4pNGq0VbXjfgwEQ91mMRKyAE=";
-+    hash = "sha256-9H5LQX6uXWr9pQ/WosNl1LrcbR+MAwVtZv8Cdb+WFvg=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240181
+base-commit: 9897244e27e72dc383c3ce3132d9377bc2212189
