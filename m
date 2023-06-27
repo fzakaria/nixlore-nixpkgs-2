@@ -1,17 +1,25 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/reviewing-contributions: Add points about patches
-Date: Tue, 27 Jun 2023 18:43:46 +0000
-Message-ID: <240136.r1501626959@nixpkgs.nixlore.dev>
-In-Reply-To: <240136@nixpkgs.nixlore.dev>
-References: <240136@nixpkgs.nixlore.dev>
+Subject: Package request: tabnine-nvim
+Date: Tue, 27 Jun 2023 18:48:20 +0000
+Message-ID: <240176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240136#pullrequestreview-1501626959
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240176
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Neovim plugin for code completion with Tabnine.
+
+**Metadata**
+
+* homepage URL: https://github.com/codota/tabnine-nvim
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/240176
