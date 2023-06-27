@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.huawei-lte-api: 1.7 -> 1.7.3
-Date: Tue, 27 Jun 2023 21:43:41 +0000
-Message-ID: <240202.c1610260784@nixpkgs.nixlore.dev>
-In-Reply-To: <240202@nixpkgs.nixlore.dev>
-References: <240202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: add WEBHOOK_URL environment variable
+Date: Tue, 27 Jun 2023 21:49:45 +0000
+Message-ID: <240189.c1610266031@nixpkgs.nixlore.dev>
+In-Reply-To: <240189@nixpkgs.nixlore.dev>
+References: <240189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240202#issuecomment-1610260784
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240189#issuecomment-1610266031
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.huawei_lte
-- python310Packages.huawei-lte-api
-- python310Packages.huawei-lte-api.dist
-- python311Packages.huawei-lte-api
-- python311Packages.huawei-lte-api.dist
+Huh, interesting. It seems like because of the unfree license it's being skipped?
