@@ -1,42 +1,32 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "William" <baduhai@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Optionally install training data with libpostal
-Date: Tue, 27 Jun 2023 19:16:37 +0000
-Message-ID: <240179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: added baduhai's matrix
+Date: Tue, 27 Jun 2023 19:16:38 +0000
+Message-ID: <240179.patch.f22814abfff1@nixpkgs.nixlore.dev>
+In-Reply-To: <240179@nixpkgs.nixlore.dev>
+References: <240179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240179/commits/f22814abfff105b26293ab70570d2f3e3d6e349e
 X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Continues the work done in PR [#179613](https://github.com/NixOS/nixpkgs/pull/179613) and fixes issue [#38024](https://github.com/NixOS/nixpkgs/issues/38024).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@Thra11 since withData is now an optional argument, closure size is only impacted when libpostalWithData is installed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240179
-base-commit: 7d053c812bb59bbb15293f9bb6087748e7c21b1a
+ maintainers/maintainer-list.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b8ff798f2f3d..b1196ddad5b3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1745,7 +1745,8 @@
+     email = "baduhai@pm.me";
+     github = "baduhai";
+     githubId = 31864305;
+-    name = "William";
++    matrix = "@baduhai:matrix.org";
++    name = "William Hai";
+   };
+   baitinq = {
+     email = "manuelpalenzuelamerino@gmail.com";
