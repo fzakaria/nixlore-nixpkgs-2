@@ -1,19 +1,21 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 5.2 -> 5.3
-Date: Tue, 27 Jun 2023 09:44:12 +0000
-Message-ID: <240078.r1500410944@nixpkgs.nixlore.dev>
-In-Reply-To: <240078@nixpkgs.nixlore.dev>
-References: <240078@nixpkgs.nixlore.dev>
+Subject: Racket doesn't build because of mesa on x86_64-darwin
+Date: Tue, 27 Jun 2023 09:45:39 +0000
+Message-ID: <240085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240078#pullrequestreview-1500410944
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240085
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+$ nix-instantiate -A racket --system x86_64-darwin
+...
+       error: Package ‘mesa-23.1.3’ in /home/domen/dev/nixpkgs/pkgs/development/libraries/mesa/default.nix:361 is marked as broken, refusing to evaluate.
+...
+```
 
-Tested on x86_64-linux. Can still open and edit my books, so should be good. :)
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/240085
