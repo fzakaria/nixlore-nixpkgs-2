@@ -1,18 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Use wrapGAppsHook
-Date: Tue, 27 Jun 2023 07:30:55 +0000
-Message-ID: <239570.c1608951366@nixpkgs.nixlore.dev>
-In-Reply-To: <239570@nixpkgs.nixlore.dev>
-References: <239570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.ufmt: init at 2.1.0
+Date: Tue, 27 Jun 2023 07:37:10 +0000
+Message-ID: <239825.merged.1687851430@nixpkgs.nixlore.dev>
+In-Reply-To: <239825@nixpkgs.nixlore.dev>
+References: <239825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239570#issuecomment-1608951366
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Right now when you launch some flutter apps, you get a warning of 
-`Gtk-Message: failed to load module "colorreload"`.~~
-
-~~(For example FluffyChat). can you check if this solves that, btw?~~
+Merged into master as 83ee67cdf45d7e7b3fa89609d4e4ec1bf6ffce68.
