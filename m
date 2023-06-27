@@ -1,40 +1,51 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildNpmPackage: add lilyinstarlight as maintainer/code owner
-Date: Tue, 27 Jun 2023 19:01:43 +0000
-Message-ID: <240178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildNpmPackage: add lilyinstarlight as maintainer/code owner
+Date: Tue, 27 Jun 2023 19:01:44 +0000
+Message-ID: <240178.patch.c9abff9027bc@nixpkgs.nixlore.dev>
+In-Reply-To: <240178@nixpkgs.nixlore.dev>
+References: <240178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240178/commits/c9abff9027bc673e71dec5ff9c083fbf004b0b38
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is long overdue, Lily has done more than me for Node.js in Nixpkgs by this point.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is long overdue, Lily has done more than me for Node.js in Nixpkgs
+by this point.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240178
-base-commit: 2ef15a4ef3fa5fdc2e78bc4f2f6eb8fc010b288a
+ .github/CODEOWNERS                                 | 6 +++---
+ pkgs/build-support/node/fetch-npm-deps/default.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 2aec0fbc6759..01a7ddf81419 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -293,9 +293,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/development/compilers/dotnet  @IvarWithoutBones
+ 
+ # Node.js
+-/pkgs/build-support/node/build-npm-package      @winterqt
+-/pkgs/build-support/node/fetch-npm-deps         @winterqt
+-/doc/languages-frameworks/javascript.section.md @winterqt
++/pkgs/build-support/node/build-npm-package      @lilyinstarlight @winterqt
++/pkgs/build-support/node/fetch-npm-deps         @lilyinstarlight @winterqt
++/doc/languages-frameworks/javascript.section.md @lilyinstarlight @winterqt
+ 
+ # OCaml
+ /pkgs/build-support/ocaml           @ulrikstrid
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+index 41cad9d12ee6..3d9928a5d19e 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
+@@ -115,7 +115,7 @@
+ 
+     meta = with lib; {
+       description = "Prefetch dependencies from npm (for use with `fetchNpmDeps`)";
+-      maintainers = with maintainers; [ winter ];
++      maintainers = with maintainers; [ lilyinstarlight winter ];
+       license = licenses.mit;
+     };
+   };
