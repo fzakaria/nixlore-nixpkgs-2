@@ -1,42 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nfpm: 2.30.1 -> 2.31.0
-Date: Tue, 27 Jun 2023 01:00:09 +0000
-Message-ID: <240022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nfpm: 2.30.1 -> 2.31.0
+Date: Tue, 27 Jun 2023 01:00:10 +0000
+Message-ID: <240022.patch.952db33c5e13@nixpkgs.nixlore.dev>
+In-Reply-To: <240022@nixpkgs.nixlore.dev>
+References: <240022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240022/commits/952db33c5e1389d6af4b6abe503caf489d205383
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 Diff: https://github.com/goreleaser/nfpm/compare/v2.30.1...v2.31.0
-
-Changelog: https://github.com/goreleaser/nfpm/releases/tag/v2.31.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240022
-base-commit: 3c1a8870dd8f4d325317685dd9b855dbde57a6e5
+ pkgs/tools/package-management/nfpm/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
+index d4f9faa9e67f..3853271ac00b 100644
+--- a/pkgs/tools/package-management/nfpm/default.nix
++++ b/pkgs/tools/package-management/nfpm/default.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "nfpm";
+-  version = "2.30.1";
++  version = "2.31.0";
+ 
+   src = fetchFromGitHub {
+     owner = "goreleaser";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-sQpFIZphZqjifqVH3okR+2Ww6IRnqImDySLNk7qYgtg=";
++    hash = "sha256-49MhTCc+LCfw1tOvLFaagMnQITeCeG+xfH5FmF4/u/c=";
+   };
+ 
+-  vendorHash = "sha256-FW39fqvoMkXrpV0C3WAAOjaEUPF0LrBS99dIC/rFtSI=";
++  vendorHash = "sha256-eHNdtK3OZRi+oujuC4yToPdNL5GyRqNu09nRRP5cYK4=";
+ 
+   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+ 
+@@ -37,6 +37,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "A simple deb and rpm packager written in Go";
+     homepage = "https://github.com/goreleaser/nfpm";
++    changelog = "https://github.com/goreleaser/nfpm/releases/tag/v${version}";
+     maintainers = with maintainers; [ marsam techknowlogick caarlos0 ];
+     license = with licenses; [ mit ];
+   };
