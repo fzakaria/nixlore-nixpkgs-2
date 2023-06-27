@@ -1,19 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.steamship: 2.17.7 -> 2.17.11
+Subject: [PATCH 2/3] python310Packages.bitbox02: add changelog to meta
 Date: Tue, 27 Jun 2023 12:55:32 +0000
-Message-ID: <240098.r1500794239@nixpkgs.nixlore.dev>
-In-Reply-To: <240098@nixpkgs.nixlore.dev>
-References: <240098@nixpkgs.nixlore.dev>
+Message-ID: <240117.patch.71f6b1eaaad9@nixpkgs.nixlore.dev>
+In-Reply-To: <240117@nixpkgs.nixlore.dev>
+References: <240117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240098#pullrequestreview-1500794239
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240117/commits/71f6b1eaaad9e91e7b40a5805d279e6929ea04a9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/python-modules/bitbox02/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-There is a mistagging, but the diffs look fine.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/bitbox02/default.nix b/pkgs/development/python-modules/bitbox02/default.nix
+index 2e2230f0b586..1adf76f5cf3a 100644
+--- a/pkgs/development/python-modules/bitbox02/default.nix
++++ b/pkgs/development/python-modules/bitbox02/default.nix
+@@ -18,6 +18,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Firmware code of the BitBox02 hardware wallet";
+     homepage = "https://github.com/digitalbitbox/bitbox02-firmware/";
++    changelog = "https://github.com/digitalbitbox/bitbox02-firmware/blob/py-bitbox02-${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+   };
