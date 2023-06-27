@@ -1,42 +1,35 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "Alistair Grant" <alistairgrant@fastmail.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add GlamorousToolkit package
-Date: Tue, 27 Jun 2023 14:08:09 +0000
-Message-ID: <240139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers-list: add akgrant43
+Date: Tue, 27 Jun 2023 14:08:10 +0000
+Message-ID: <240139.patch.0dac2c79ccab@nixpkgs.nixlore.dev>
+In-Reply-To: <240139@nixpkgs.nixlore.dev>
+References: <240139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240139/commits/0dac2c79ccab49252c1ec39ed779d774966b62a1
 X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a package for the GlamorousToolkit, a Smalltalk based, moldable development environment.
-
-See <https://gtoolkit.com/>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240139
-base-commit: bf2b51adf0a0755d1fb3a26442eb4e44ced6fe5d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e6fe5abc5b4..909b202da29c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -605,6 +605,12 @@
+     githubId = 65275785;
+     name = "Alexander Kenji Berthold";
+   };
++  akgrant43 = {
++    name = "Alistair Grant";
++    email = "akg1012@fastmail.com.au";
++    github = "akgrant43";
++    githubId = 2062166;
++  };
+   akho = {
+     name = "Alexander Khodyrev";
+     email = "a@akho.name";
