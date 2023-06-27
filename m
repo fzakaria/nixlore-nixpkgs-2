@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: simplify stringToCharacters
-Date: Tue, 27 Jun 2023 14:02:18 +0000
-Message-ID: <239255.c1609574081@nixpkgs.nixlore.dev>
-In-Reply-To: <239255@nixpkgs.nixlore.dev>
-References: <239255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] elixir_1_15: init at 1.15.0
+Date: Tue, 27 Jun 2023 14:13:24 +0000
+Message-ID: <239256.merged.1687875204@nixpkgs.nixlore.dev>
+In-Reply-To: <239256@nixpkgs.nixlore.dev>
+References: <239256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239255#issuecomment-1609574081
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239256
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2371
+Merged into release-23.05 as 47f95712770449202455aaaaa99b5797c8f3c755.
