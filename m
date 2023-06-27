@@ -1,26 +1,15 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: Support secret options
-Date: Mon, 26 Jun 2023 23:57:51 +0000
-Message-ID: <239713.rc1242954047@nixpkgs.nixlore.dev>
-In-Reply-To: <239713.rc1241838607@nixpkgs.nixlore.dev>
-References: <239713@nixpkgs.nixlore.dev> <239713.rc1241838607@nixpkgs.nixlore.dev>
+Subject: Re: Cant get pcloud appimage to work on nixos neighter from the package or the app image itself. Help!
+Date: Tue, 27 Jun 2023 00:51:17 +0000
+Message-ID: <239661.c1608540108@nixpkgs.nixlore.dev>
+In-Reply-To: <239661@nixpkgs.nixlore.dev>
+References: <239661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#discussion_r1242954047
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239661#issuecomment-1608540108
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -216,10 +224,23 @@ in
->  
->          requires = lib.optionals cfg.database.createLocally [ "postgresql.service" ];
->  
-> +        path = mkIf (cfg.secretFile != null) [ pkgs.jq ];
-> +
-> +        # merge the two configs and prevent others from reading the result
-> +        preStart = mkIf (cfg.secretFile != null) ''
-> +          set -u
-
-To make the script fail if `$CREDENTIALS_DIRECTORY` is not set instead of silently expanding to `/secretFile`, I will add a comment.
+We back! Thanks alot @R-VdP, but I found it funny that I did not need the "overrideAttrs" part at all, just pulling the package from nixpkgs_22_11 works on its own. Is it something that I'm missing about the temporary solution??
