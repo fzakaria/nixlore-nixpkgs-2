@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Wezterm (x86-64 darwin)
-Date: Tue, 27 Jun 2023 13:45:50 +0000
-Message-ID: <239384.c1609539977@nixpkgs.nixlore.dev>
-In-Reply-To: <239384@nixpkgs.nixlore.dev>
-References: <239384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: simplify stringToCharacters
+Date: Tue, 27 Jun 2023 14:02:18 +0000
+Message-ID: <239255.c1609574081@nixpkgs.nixlore.dev>
+In-Reply-To: <239255@nixpkgs.nixlore.dev>
+References: <239255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1609539977
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239255#issuecomment-1609574081
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect finished, it's 1073ea7fa621b06f0131e72ec59d9c5a71fad8f2, PR: https://github.com/NixOS/nixpkgs/pull/235250.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2371
