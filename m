@@ -1,21 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orc: 0.4.33 -> 0.4.34
-Date: Tue, 27 Jun 2023 19:16:33 +0000
-Message-ID: <239731.r1501681143@nixpkgs.nixlore.dev>
-In-Reply-To: <239731@nixpkgs.nixlore.dev>
-References: <239731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.libretro-fuse: init at 1.6.0.34
+Date: Tue, 27 Jun 2023 19:32:21 +0000
+Message-ID: <239799.merged.1687894341@nixpkgs.nixlore.dev>
+In-Reply-To: <239799@nixpkgs.nixlore.dev>
+References: <239799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239731#pullrequestreview-1501681143
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239799
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Changes look benign: https://cgit.freedesktop.org/gstreamer/orc/commit/?id=7d5bbada3f1c6cf34182abccf47a34d79b83fa97
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 6e664b0eba4859609bfbc8462a594cd7a91feceb.
