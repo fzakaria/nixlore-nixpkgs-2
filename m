@@ -1,21 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/prometheus/exporters: add scaphandre
-Date: Tue, 27 Jun 2023 18:43:54 +0000
-Message-ID: <239803.rc1244197966@nixpkgs.nixlore.dev>
-In-Reply-To: <239803.rc1244143615@nixpkgs.nixlore.dev>
-References: <239803@nixpkgs.nixlore.dev> <239803.rc1244143615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXau: 1.0.9 -> 1.0.11
+Date: Tue, 27 Jun 2023 19:04:47 +0000
+Message-ID: <239881.c1610067497@nixpkgs.nixlore.dev>
+In-Reply-To: <239881@nixpkgs.nixlore.dev>
+References: <239881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239803#discussion_r1244197966
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239881#issuecomment-1610067497
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix b/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix
-> @@ -0,0 +1,31 @@
-> +{ config, lib, pkgs, options }:
-> +
-> +with lib;
-
-Thanks for fixing it so promptly :)
+@ofborg eval
