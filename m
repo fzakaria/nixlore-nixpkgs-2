@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: allow mostly-static builds targeting Darwin
-Date: Mon, 05 Jun 2023 19:06:08 +0000
-Message-ID: <214611.c1577323682@nixpkgs.nixlore.dev>
-In-Reply-To: <214611@nixpkgs.nixlore.dev>
-References: <214611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-bin: init at 3.2.4
+Date: Tue, 27 Jun 2023 05:32:57 +0000
+Message-ID: <214869.closed.1687843977@nixpkgs.nixlore.dev>
+In-Reply-To: <214869@nixpkgs.nixlore.dev>
+References: <214869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214611#issuecomment-1577323682
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214869
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, I've only thought about it in the context of cross compiling, see https://discourse.nixos.org/t/poc-zig-based-cross-compiling/22844 for example.
+Closed without merging.
