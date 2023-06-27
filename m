@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ocamlPackages.duff: fix tarball hash
-Date: Tue, 27 Jun 2023 08:21:40 +0000
-Message-ID: <240074.r1500233476@nixpkgs.nixlore.dev>
-In-Reply-To: <240074@nixpkgs.nixlore.dev>
-References: <240074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] stratovirt: add micro_vm-allow-SYS_clock_gettime.patch
+Date: Tue, 27 Jun 2023 08:27:12 +0000
+Message-ID: <240064.merged.1687854432@nixpkgs.nixlore.dev>
+In-Reply-To: <240064@nixpkgs.nixlore.dev>
+References: <240064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240074#pullrequestreview-1500233476
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240064
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Merged into release-23.05 as 649f4381d4c8a488f17b2500b15d20209451feaa.
