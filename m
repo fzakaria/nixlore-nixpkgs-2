@@ -1,19 +1,19 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] janusgraph: use upstream binary scripts
-Date: Tue, 27 Jun 2023 10:43:30 +0000
-Message-ID: <237644.r1500533637@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 14:04:01 +0000
+Message-ID: <237644.c1609577260@nixpkgs.nixlore.dev>
 In-Reply-To: <237644@nixpkgs.nixlore.dev>
 References: <237644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237644#pullrequestreview-1500533637
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237644#issuecomment-1609577260
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+IMO it is still preferable to use upstream scripts instead of writing a custom one. In this case, the required binaries are quite common.
 
-Given that they require such nontrivial dependencies, I'm not so sure I like the upstream scripts over the one I originally generated.
+I added a test to check for missing  binaries.
 
-IMO we're better off keeping this package's run scripts manageable and moving the service semantics into a separate layer, e.g. a NixOS module with systemd.
+ If we want to add a NixOS service, we still have to create a wrapper for the script, and makes more sense to do it in the package, since we have access to the script in the `src`. Currently, the script is not part of the derivation outputs, and a future NixOS service needs to call `fetchzip` again.
