@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpx: 0.23.3 -> 0.24.1
-Date: Tue, 27 Jun 2023 13:57:39 +0000
-Message-ID: <237274.c1609565386@nixpkgs.nixlore.dev>
-In-Reply-To: <237274@nixpkgs.nixlore.dev>
-References: <237274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
+Date: Tue, 27 Jun 2023 14:04:14 +0000
+Message-ID: <237099.rc1243806984@nixpkgs.nixlore.dev>
+In-Reply-To: <237099.rc1243585029@nixpkgs.nixlore.dev>
+References: <237099@nixpkgs.nixlore.dev> <237099.rc1243585029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237274#issuecomment-1609565386
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1243806984
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#240135 updates frogmouth with updates its httpx dependency
+> diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +, srtp
+> +, usrsctp
+> +}:
+> +
+> +let
+> +  # Use usrsctp version specified at https://github.com/paullouisageneau/libdatachannel/tree/master/deps
+> +  # Older or newer usrsctp might break libdatachannel, please keep it synced with upstream.
+> +  customUsrsctp = usrsctp.overrideAttrs (finalAttrs: previousAttrs: {
+
+I can open another PR if you say this is important.
