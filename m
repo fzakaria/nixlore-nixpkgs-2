@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] cmake update
-Date: Tue, 27 Jun 2023 17:03:21 +0000
-Message-ID: <238508.c1609909509@nixpkgs.nixlore.dev>
-In-Reply-To: <238508@nixpkgs.nixlore.dev>
-References: <238508@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
+Date: Tue, 27 Jun 2023 20:49:44 +0000
+Message-ID: <238416.c1610192785@nixpkgs.nixlore.dev>
+In-Reply-To: <238416@nixpkgs.nixlore.dev>
+References: <238416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238508#issuecomment-1609909509
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1610192785
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, incompatible updates like this would've been OK before the 23.05 freeze.
+Sway, radeon, nixos-unstable
