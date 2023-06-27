@@ -1,16 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: set extraDomainNames for acme
-Date: Tue, 27 Jun 2023 16:07:24 +0000
-Message-ID: <239982.r1501361259@nixpkgs.nixlore.dev>
-In-Reply-To: <239982@nixpkgs.nixlore.dev>
-References: <239982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.64.0 -> 0.64.1
+Date: Tue, 27 Jun 2023 16:20:32 +0000
+Message-ID: <240009.r1501386509@nixpkgs.nixlore.dev>
+In-Reply-To: <240009@nixpkgs.nixlore.dev>
+References: <240009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239982#pullrequestreview-1501361259
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240009#pullrequestreview-1501386509
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- does this merge properly if you have multiple virtual hosts using the same `useACMEHost` value?
-- does this PR solve a specific problem you are having in your configuration?
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
