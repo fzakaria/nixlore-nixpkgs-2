@@ -1,17 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-mobile: init
-Date: Tue, 27 Jun 2023 02:40:09 +0000
-Message-ID: <206054.c1608640136@nixpkgs.nixlore.dev>
-In-Reply-To: <206054@nixpkgs.nixlore.dev>
-References: <206054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] syncthing: add support for untrusted devices
+Date: Tue, 27 Jun 2023 04:19:03 +0000
+Message-ID: <205653.c1608769952@nixpkgs.nixlore.dev>
+In-Reply-To: <205653@nixpkgs.nixlore.dev>
+References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206054#issuecomment-1608640136
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653#issuecomment-1608769952
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, looks like we had two parallel implementations of this package out for PR. i notice this PR's at 3.1.0, whereas upstream is at 4.0.2.
+> > Needs deep reworking after merge of #226088 pensive marking as draft
+> 
+> Any updates on this? What's the state now after that merge? what is needed in order to implement this feature?
 
-@bendlas if you have a moment, care to take a look over [here](https://github.com/NixOS/nixpkgs/pull/121356#issuecomment-1608619585) to weigh in? i just posted a patch there that gets us inline with upstream, but it's a pretty different approach than what just got merged, so i'm not sure the best way to proceed.
+we are trying to get https://github.com/NixOS/nixpkgs/pull/233386 merged, so we can continue the other PRs.
