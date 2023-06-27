@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-development: 0.0.216 -> 0.0.217
-Date: Tue, 27 Jun 2023 08:53:30 +0000
-Message-ID: <239673.merged.1687856010@nixpkgs.nixlore.dev>
-In-Reply-To: <239673@nixpkgs.nixlore.dev>
-References: <239673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix dynamic linking of gsx on darwin
+Date: Tue, 27 Jun 2023 09:05:21 +0000
+Message-ID: <239824.c1609093896@nixpkgs.nixlore.dev>
+In-Reply-To: <239824@nixpkgs.nixlore.dev>
+References: <239824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239673
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239824#issuecomment-1609093896
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d991d53f27a26a8cc941f14eaf1a9161801b3f06.
+Result of `nixpkgs-review pr 239824` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ghostscript
+- ghostscript.doc (ghostscript.doc.doc ,ghostscript.doc.man)
+- ghostscript.man (ghostscript.man.doc ,ghostscript.man.man)
