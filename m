@@ -1,19 +1,21 @@
-From: "mccurdyc" <mccurdyc@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gitrs: init at 0.3.6
-Date: Tue, 27 Jun 2023 17:21:58 +0000
-Message-ID: <238858.rc1244100564@nixpkgs.nixlore.dev>
-In-Reply-To: <238858.rc1242348612@nixpkgs.nixlore.dev>
-References: <238858@nixpkgs.nixlore.dev> <238858.rc1242348612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra: 5-0-745-0 -> 5-0-783-0, geogebra6: 6-0-745-0 -> 6-0-783-0
+Date: Tue, 27 Jun 2023 18:08:29 +0000
+Message-ID: <238994.r1501576230@nixpkgs.nixlore.dev>
+In-Reply-To: <238994@nixpkgs.nixlore.dev>
+References: <238994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858#discussion_r1244100564
-X-GitHub-Login: mccurdyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238994#pullrequestreview-1501576230
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gitrs/default.nix b/pkgs/tools/misc/gitrs/default.nix
+Approved.
 
-Ahh sorry!! @emilylange should be fixed in https://github.com/NixOS/nixpkgs/pull/238858/commits/85c55158b4b26411574995ed9377b82ef2a50cad
+While not tested extensively, i can confirm that both packages work under `x86_64-linux`. Also the change to latest electron for `geogebra6` seems to have fixed a few warnings that showed up on previous versions.
 
-Thank you for your patience!
+Sadly Darwin is still left untested, but i do not see anything that should create any new issues if this would be merged at least.
+
+Reviewed-by: soupglasses <soupglasses@users.noreply.github.com>
