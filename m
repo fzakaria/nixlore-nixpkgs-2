@@ -1,36 +1,20 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lib/tests: remove experimental-features
-Date: Tue, 27 Jun 2023 09:59:50 +0000
-Message-ID: <240088.patch.d0b1f7728b49@nixpkgs.nixlore.dev>
-In-Reply-To: <240088@nixpkgs.nixlore.dev>
-References: <240088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mesa: build i915 driver
+Date: Tue, 27 Jun 2023 10:01:18 +0000
+Message-ID: <240089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240088/commits/d0b1f7728b49cc37bdfdc7eef7bc0b6a686a7cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240089
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the lib is tested with Nix 2.3, this isn't needed any more and
-causes warnings.
+Bot-based backport to `release-23.05`, triggered by a label in #239978.
 
-(cherry picked from commit 4bdff8cbbb3ff52fc26cc74d1526617aac6ba22a)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- lib/tests/release.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index c3bf58db241f..531986025083 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -38,9 +38,6 @@ let
-       export PAGER=cat
-       cacheDir=$TEST_ROOT/binary-cache
- 
--      mkdir -p $NIX_CONF_DIR
--      echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
--
-       nix-store --init
- 
-       cp -r ${../.} lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/240089
+base-commit: b3442ff5fe393f2ac594cb76e6630daede91a625
