@@ -1,24 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
-Date: Tue, 27 Jun 2023 20:52:02 +0000
-Message-ID: <240001.rc1244338708@nixpkgs.nixlore.dev>
-In-Reply-To: <240001.rc1242753466@nixpkgs.nixlore.dev>
-References: <240001@nixpkgs.nixlore.dev> <240001.rc1242753466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: set extraDomainNames for acme
+Date: Tue, 27 Jun 2023 20:54:50 +0000
+Message-ID: <239982.c1610198608@nixpkgs.nixlore.dev>
+In-Reply-To: <239982@nixpkgs.nixlore.dev>
+References: <239982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1244338708
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239982#issuecomment-1610198608
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -55,18 +55,19 @@ let
->      ln -s -f ${esbuild'}/bin/esbuild ${path}/node_modules/esbuild/bin/esbuild
->    '';
->  
-> -  commit = "2798322b03e7f446f59c5142215c11711ed7a427";
-> +  # Todo: find a way to get this commit from `src` ?
-> +  commit = "70aa1b77226ea40e5d661103de7b354f742a76df";
+> The acme module is needed because the service FOO which uses those certs needs to get notified when the certs are renewed.
 
-Created a new PR, feel free to approve it or request changes at https://github.com/NixOS/nixpkgs/pull/240194
+Wouldn't it make sense to just have `caddy` ping your mail server when new certificates are available? It looks like @emilylange already had some thoughts and comments on that in https://github.com/caddyserver/caddy/issues/3643.
+
+Really the `useACMEHost` was added a workaround to avoid building `caddy` with plugins. I'm not sure if it is a good idea to expand it much or not 🤔
+
+What do you think @emilylange?
