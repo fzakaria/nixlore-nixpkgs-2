@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
-Date: Tue, 27 Jun 2023 18:45:38 +0000
-Message-ID: <240001.merged.1687891538@nixpkgs.nixlore.dev>
-In-Reply-To: <240001@nixpkgs.nixlore.dev>
-References: <240001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 6.3 -> 6.4
+Date: Tue, 27 Jun 2023 18:55:18 +0000
+Message-ID: <240013.c1610053576@nixpkgs.nixlore.dev>
+In-Reply-To: <240013@nixpkgs.nixlore.dev>
+References: <240013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240013#issuecomment-1610053576
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ef15a4ef3fa5fdc2e78bc4f2f6eb8fc010b288a.
+Built and ran `system` successfully. Built direct reverse dependencies. Ready to review.
