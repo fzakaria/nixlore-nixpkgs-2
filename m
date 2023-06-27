@@ -1,28 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.camel-converter: 3.0.0 -> 3.0.1
-Date: Tue, 27 Jun 2023 12:40:26 +0000
-Message-ID: <240060.rc1243669195@nixpkgs.nixlore.dev>
-In-Reply-To: <240060.patch.b297d887669e@nixpkgs.nixlore.dev>
-References: <240060@nixpkgs.nixlore.dev> <240060.patch.b297d887669e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] _1password-gui: 8.10.6 -> 8.10.7
+Date: Tue, 27 Jun 2023 12:44:01 +0000
+Message-ID: <240115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240060#discussion_r1243669195
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240115
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/camel-converter/default.nix b/pkgs/development/python-modules/camel-converter/default.nix
-> @@ -9,7 +9,7 @@
->  
->  buildPythonPackage rec {
->    pname = "camel-converter";
-> -  version = "3.0.0";
-> +  version = "3.0.1";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+Bot-based backport to `release-23.05`, triggered by a label in #235900.
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240115
+base-commit: e31ddc46e75d079aba15baafea7b80a6bb534f31
