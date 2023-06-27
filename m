@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayatana-webmail: init at 22.12.15
-Date: Tue, 27 Jun 2023 08:53:15 +0000
-Message-ID: <239033.merged.1687855995@nixpkgs.nixlore.dev>
-In-Reply-To: <239033@nixpkgs.nixlore.dev>
-References: <239033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halide: remove mesa dependency on darwin
+Date: Tue, 27 Jun 2023 09:41:11 +0000
+Message-ID: <238917.merged.1687858871@nixpkgs.nixlore.dev>
+In-Reply-To: <238917@nixpkgs.nixlore.dev>
+References: <238917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239033
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238917
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d4434139c0eb10499df994d69ed9d017a2ac7d9.
+Merged into master as 883ea1e0ba0f3bc6f1c712fffeff22db63a97274.
