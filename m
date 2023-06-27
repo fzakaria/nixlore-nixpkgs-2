@@ -1,42 +1,38 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Drawterm: 2023-03-05 -> 2023-06-27, drawterm-wayland, and audio fixes
-Date: Tue, 27 Jun 2023 18:02:39 +0000
-Message-ID: <240170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] drawterm: 2023-03-05 -> 2023-06-27
+Date: Tue, 27 Jun 2023 18:02:40 +0000
+Message-ID: <240170.patch.bf452e698747@nixpkgs.nixlore.dev>
+In-Reply-To: <240170@nixpkgs.nixlore.dev>
+References: <240170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240170/commits/bf452e698747928f076a9b884bd9aacd97239bbf
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds support for the 'linux' drawterm target which uses wayland and pipewire.
-There was some upstream issues with this build for specifically nix that have now been remediated,
-so we also bump the version up to include those upstream changes.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240170
-base-commit: 6da98d286230bdf8ca7503b962bdaab7bae591c7
+ pkgs/tools/admin/drawterm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index f75baff338fc..26f022e4827f 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -6,12 +6,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drawterm";
+-  version = "unstable-2023-03-05";
++  version = "unstable-2023-06-27";
+ 
+   src = fetchgit {
+     url = "git://git.9front.org/plan9front/drawterm";
+-    rev = "ed9cff5a4c39322744c4708699c9ae6651b7c9ab";
+-    sha256 = "LM6UnggoxKC3e6xOlHYk9VFF99Abbdmp37nuUML8RgI=";
++    rev = "36debf46ac184a22c6936345d22e4cfad995948c";
++    sha256 = "ebqw1jqeRC0FWeUIO/HaEovuwzU6+B48TjZbVJXByvA=";
+   };
+ 
+   buildInputs = [
