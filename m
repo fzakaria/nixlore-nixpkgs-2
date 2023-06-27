@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `teams` missing icon on KDE
-Date: Tue, 27 Jun 2023 08:36:03 +0000
-Message-ID: <226729.closed.1687854963@nixpkgs.nixlore.dev>
-In-Reply-To: <226729@nixpkgs.nixlore.dev>
-References: <226729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fix application icon path
+Date: Tue, 27 Jun 2023 08:38:13 +0000
+Message-ID: <226903.c1609049306@nixpkgs.nixlore.dev>
+In-Reply-To: <226903@nixpkgs.nixlore.dev>
+References: <226903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226729
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226903#issuecomment-1609049306
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm taking this as a yes :D
