@@ -1,15 +1,19 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: fix darwin
-Date: Tue, 27 Jun 2023 12:05:08 +0000
-Message-ID: <238129.c1609365717@nixpkgs.nixlore.dev>
-In-Reply-To: <238129@nixpkgs.nixlore.dev>
-References: <238129@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
+Date: Tue, 27 Jun 2023 12:41:29 +0000
+Message-ID: <238416.c1609425497@nixpkgs.nixlore.dev>
+In-Reply-To: <238416@nixpkgs.nixlore.dev>
+References: <238416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238129#issuecomment-1609365717
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1609425497
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but they're not really related AFAICT. I did the PR bumping in hopes that'd fix darwin and it didn't, so I had to dig more
+Can everyone share what Wayland compsitor they are using, what GPU driver they are using, and what NixOS channel they are using (e.g. unstable or 23.05)?
+
+I'm wondering if the behavior differs based on compositor
+
+I'm on Sway, i915, nixos-unstable
