@@ -1,17 +1,21 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.libretro-fuse: init at 1.6.0.34
-Date: Tue, 27 Jun 2023 17:52:17 +0000
-Message-ID: <239799.c1609970267@nixpkgs.nixlore.dev>
-In-Reply-To: <239799@nixpkgs.nixlore.dev>
-References: <239799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/prometheus/exporters: add scaphandre
+Date: Tue, 27 Jun 2023 17:58:38 +0000
+Message-ID: <239803.rc1244143615@nixpkgs.nixlore.dev>
+In-Reply-To: <239803.patch.e11f06a9517b@nixpkgs.nixlore.dev>
+References: <239803@nixpkgs.nixlore.dev> <239803.patch.e11f06a9517b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239799#issuecomment-1609970267
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239803#discussion_r1244143615
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please resolve conflict. Thank you!
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix b/nixos/modules/services/monitoring/prometheus/exporters/scaphandre.nix
+> @@ -0,0 +1,31 @@
+> +{ config, lib, pkgs, options }:
+> +
+> +with lib;
 
- Oops! Newly merged 2048 broke it. Good to go now
+The trend in `nixpkgs` is to remove this from modules.
