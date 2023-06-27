@@ -1,156 +1,42 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photoview: init at 2.3.13
-Date: Tue, 27 Jun 2023 21:56:09 +0000
-Message-ID: <240207.patch.d7d4f598de9d@nixpkgs.nixlore.dev>
-In-Reply-To: <240207@nixpkgs.nixlore.dev>
-References: <240207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.deezer-python: 5.12.0 -> 6.0.0
+Date: Tue, 27 Jun 2023 21:56:14 +0000
+Message-ID: <240208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240207/commits/d7d4f598de9d8ffd4f6bf3e6ae3818e3c05f522e
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/photoview/backend.nix  | 45 +++++++++++++++++++++++++
- pkgs/by-name/ph/photoview/frontend.nix | 24 ++++++++++++++
- pkgs/by-name/ph/photoview/package.nix  | 46 ++++++++++++++++++++++++++
- 3 files changed, 115 insertions(+)
- create mode 100644 pkgs/by-name/ph/photoview/backend.nix
- create mode 100644 pkgs/by-name/ph/photoview/frontend.nix
- create mode 100644 pkgs/by-name/ph/photoview/package.nix
+Diff: https://github.com/browniebroke/deezer-python/compare/refs/tags/v5.12.0...v6.0.0
 
-diff --git a/pkgs/by-name/ph/photoview/backend.nix b/pkgs/by-name/ph/photoview/backend.nix
-new file mode 100644
-index 000000000000..4c27dc95ce56
---- /dev/null
-+++ b/pkgs/by-name/ph/photoview/backend.nix
-@@ -0,0 +1,45 @@
-+{
-+  src,
-+  version,
-+  lib,
-+  buildGoModule,
-+  makeWrapper,
-+  dlib,
-+  libjpeg,
-+  libheif,
-+  blas,
-+  lapack,
-+  exiftool,
-+  pkg-config,
-+}:
-+buildGoModule {
-+  pname = "photoview-backend";
-+  inherit version;
-+
-+  src = src + "/api/";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+  buildInputs = [
-+    dlib
-+    libjpeg
-+    libheif
-+    blas
-+    lapack
-+  ];
-+
-+  vendorHash = "sha256-0SWywy9YdPtgvxRhwKhKvspPmhbnibSuhvzhsjIQvZk=";
-+
-+  postInstall = ''
-+    mkdir -p $out/share/photoview
-+    cp -R data $out/share/photoview/
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/api \
-+      --set PHOTOVIEW_FACE_RECOGNITION_MODELS_PATH $out/share/photoview/data/models \
-+      --set PATH ${lib.makeBinPath [ exiftool ]}
-+  '';
-+}
-diff --git a/pkgs/by-name/ph/photoview/frontend.nix b/pkgs/by-name/ph/photoview/frontend.nix
-new file mode 100644
-index 000000000000..6264b1ab8dab
---- /dev/null
-+++ b/pkgs/by-name/ph/photoview/frontend.nix
-@@ -0,0 +1,24 @@
-+{
-+  src,
-+  version,
-+  lib,
-+  buildNpmPackage,
-+  nodejs_20,
-+}:
-+buildNpmPackage {
-+  pname = "photoview-frontend";
-+  inherit version;
-+  nodejs = nodejs_20;
-+
-+  src = src + "/ui/";
-+
-+  npmDepsHash = "sha256-31CyjyNd85hNg4MXIWctoQ3YgorGqCMz+wDAu/K1lWo=";
-+  makeCacheWritable = true;
-+  npmPackFlags = [
-+    "--ignore-scripts"
-+    "--cache"
-+    "cache"
-+  ];
-+
-+  NODE_ENV = "production npm prune";
-+}
-diff --git a/pkgs/by-name/ph/photoview/package.nix b/pkgs/by-name/ph/photoview/package.nix
-new file mode 100644
-index 000000000000..2e311ea7bf67
---- /dev/null
-+++ b/pkgs/by-name/ph/photoview/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  fetchFromGitHub,
-+  callPackage,
-+  stdenv,
-+  makeWrapper,
-+  lib,
-+}:
-+let
-+  version = "2.3.13";
-+  pname = "photoview";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v" + version;
-+    hash = "sha256-O6k5nbiWTsuOi8YLX0rsZJ9dOIo5d6pdwjhFZrdwI0E=";
-+  };
-+  backend = callPackage ./backend.nix { inherit src version; };
-+  frontend = callPackage ./frontend.nix { inherit src version; };
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    ln -s ${backend}/bin/api $out/bin/photoview-backend
-+    wrapProgram $out/bin/photoview-backend \
-+      --set PHOTOVIEW_UI_PATH $out/lib/node_modules/photoview-ui/dist \
-+      --set PHOTOVIEW_SERVE_UI 1
-+    ln -s ${frontend}/lib $out/lib
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://photoview.github.io/";
-+    description = "Photo gallery for self-hosted personal servers";
-+    platforms = platforms.unix;
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ samw ];
-+    mainProgram = "photoview-backend";
-+  };
-+}
+Changelog: https://github.com/browniebroke/deezer-python/releases/tag/v6.0.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240208
+base-commit: dde8c4b5df4d75d79c4342e7aea2aa7388c32877
