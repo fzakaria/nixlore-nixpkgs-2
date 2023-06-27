@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.empty-files: 0.0.3 -> 0.0.4
-Date: Tue, 27 Jun 2023 11:47:35 +0000
-Message-ID: <240107.patch.646da2dca1b6@nixpkgs.nixlore.dev>
-In-Reply-To: <240107@nixpkgs.nixlore.dev>
-References: <240107@nixpkgs.nixlore.dev>
+Subject: Incorrect dependencies for cmp-related vimPlugins
+Date: Tue, 27 Jun 2023 11:55:11 +0000
+Message-ID: <240108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240107/commits/646da2dca1b6da7e661788543bb4b5878a85c42a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240108
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/empty-files/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Many cmp-* plugins have dependencies like curl, fish, tmux etc. But those are not plugins. In result those programs are added to nvim runtimepath. Looks like it was introduced by https://github.com/NixOS/nixpkgs/commit/60ba9d65d326687bfec3a68f2c734a32cbbdd038.
 
-diff --git a/pkgs/development/python-modules/empty-files/default.nix b/pkgs/development/python-modules/empty-files/default.nix
-index e539d0fea813..3c875da847a4 100644
---- a/pkgs/development/python-modules/empty-files/default.nix
-+++ b/pkgs/development/python-modules/empty-files/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "empty-files";
--  version = "0.0.3";
-+  version = "0.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "approvals";
-     repo = "EmptyFiles.Python";
--    rev = "v${version}";
--    hash = "sha256-K4rlVO1X1AWxYI3EqLsyQ5/Ist/jlwFrmOM4aMojtKU=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-sXatMH2QEGxzDGszAoFXUoPzB00rYaQIasz93vsfyz8=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build package e.g. `neovim.override {configure = {packages.myVimPackage = {start = [vimPlugins.cmp-git];};};}`
+2. vim-pack-dir now contains curl and git directories.
+
+### Expected behavior
+Binaries should not be linked to runtimepath. Paths to binaries should be replaced in plugin source code or added to nvim's PATH (does it work with propagatedBuildInputs?).
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@theHedgehog0, @figsoda, @teto
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/240108
