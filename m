@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: split outputs
-Date: Mon, 26 Jun 2023 16:34:22 +0000
-Message-ID: <224533.c1607832955@nixpkgs.nixlore.dev>
-In-Reply-To: <224533@nixpkgs.nixlore.dev>
-References: <224533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghcWithPackages: fix dylib path issues of the boot libraries for GHC 9.6.
+Date: Tue, 27 Jun 2023 10:57:37 +0000
+Message-ID: <224542.c1609270016@nixpkgs.nixlore.dev>
+In-Reply-To: <224542@nixpkgs.nixlore.dev>
+References: <224542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224533#issuecomment-1607832955
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542#issuecomment-1609270016
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be working on this.
-
-https://github.com/NixOS/nixpkgs/pull/229758 seems important for what we aim to do. I'll correspond with the author to see what their thoughts are.
+Can confirm this fixes the issue on aarch64-darwin as well for me.
