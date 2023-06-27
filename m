@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.6 -> 8.10.7
-Date: Tue, 27 Jun 2023 12:44:03 +0000
-Message-ID: <235900.c1609429686@nixpkgs.nixlore.dev>
-In-Reply-To: <235900@nixpkgs.nixlore.dev>
-References: <235900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Update packages from libimobiledevice repository
+Date: Tue, 27 Jun 2023 20:38:49 +0000
+Message-ID: <236033.c1610179853@nixpkgs.nixlore.dev>
+In-Reply-To: <236033@nixpkgs.nixlore.dev>
+References: <236033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235900#issuecomment-1609429686
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033#issuecomment-1610179853
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Any progress?
