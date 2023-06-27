@@ -1,27 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot_4: provide better version information
-Date: Sun, 25 Jun 2023 18:54:55 +0000
-Message-ID: <215829.rc1241264022@nixpkgs.nixlore.dev>
-In-Reply-To: <215829.patch.f37c9c60d2c8@nixpkgs.nixlore.dev>
-References: <215829@nixpkgs.nixlore.dev> <215829.patch.f37c9c60d2c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-leap: init at unstable-2023-05-24
+Date: Tue, 27 Jun 2023 22:23:17 +0000
+Message-ID: <216003.rc1244431175@nixpkgs.nixlore.dev>
+In-Reply-To: <216003.rc1239085277@nixpkgs.nixlore.dev>
+References: <216003@nixpkgs.nixlore.dev> <216003.rc1239085277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#discussion_r1241264022
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216003#discussion_r1244431175
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/4/default.nix b/pkgs/development/tools/godot/4/default.nix
-> @@ -59,7 +49,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +    #
-> +    # `methods.py` reads the commit hash from `.git/HEAD` and manually follows
-> +    # refs. It would suffice to write the actual version hash to `.git/HEAD`,
-> +    # maybe using `git get-tar-commit-id` on the downloaded tar file.
-> +    #
-> +    # See also 'hash' in
-> +    # https://docs.godotengine.org/en/stable/classes/class_engine.html#class-engine-method-get-version-info
-> +    leaveDotGit = true;
+> +  buildInputs = [
+> +    curl qtbase avahi
+> +    libX11 libXext libXtst libXinerama libXrandr libXdmcp libICE libSM
+> +  ] ++ lib.optionals withLibei [ libei libportal ];
+> +
+> +  cmakeFlags = [
+> +    "-DINPUTLEAP_REVISION=${builtins.substring 0 8 src.rev}"
+> +  ] ++ lib.optional (libei != null) "-DINPUTLEAP_BUILD_LIBEI=ON";
 
-If possible you should try to avoid `leaveDotGit = true;` as much as possible since it isn't really reproducible and instead use search and replace to write the version number at the correct position or write a file with the needed content at .git/HEAD as you mentioned in the comment above.
+Good catch, thanks.
