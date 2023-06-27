@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.angr: 9.2.56 -> 9.2.57
-Date: Tue, 27 Jun 2023 21:03:51 +0000
-Message-ID: <240195.patch.25505ff9de2a@nixpkgs.nixlore.dev>
-In-Reply-To: <240195@nixpkgs.nixlore.dev>
-References: <240195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: restore previous patch
+Date: Tue, 27 Jun 2023 21:04:29 +0000
+Message-ID: <240194.merged.1687899869@nixpkgs.nixlore.dev>
+In-Reply-To: <240194@nixpkgs.nixlore.dev>
+References: <240194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240195/commits/25505ff9de2ac5fabd55f19915e2453aa89bd831
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240194
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.56...v9.2.57
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 0e861a90c83d..b95b2ea5fa47 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.56";
-+  version = "9.2.57";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LjXQG5L8VwrxC5WJupBS9eqKnQ7t8gi7ug9uTG2v8W4=";
-+    hash = "sha256-s3wlTsm97hn2RNsB22eBzbPqQCl19QDeAa5E39qikL4=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as a835a56b54a03628557c333c1fbd5a7221301c61.
