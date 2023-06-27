@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.censys: 2.2.0 -> 2.2.2, python310Packages.argcomplete: 2.1.1 -> 3.1.1
-Date: Tue, 27 Jun 2023 20:40:17 +0000
-Message-ID: <230911.c1610181327@nixpkgs.nixlore.dev>
-In-Reply-To: <230911@nixpkgs.nixlore.dev>
-References: <230911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: add small blurb for first time contributors
+Date: Tue, 27 Jun 2023 22:12:02 +0000
+Message-ID: <230994.c1610287749@nixpkgs.nixlore.dev>
+In-Reply-To: <230994@nixpkgs.nixlore.dev>
+References: <230994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230911#issuecomment-1610181327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230994#issuecomment-1610287749
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.censys commitizen tockloader ruff-lsp yq
+@Lizelive do you still have time to finish the PR? I think it's a great contribution, but let's make sure it strictly improves over the current situation.
+
+I noticed that the linked section has very similar instructions. Maybe those should be moved here and linked, and that section should instead get some information on how that `lib.maintainers` is used (such as automatic notifications). The section here should instead focus on how to add yourself and what that entails.
