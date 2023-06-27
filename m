@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/static-web-server: create module which uses upstream systemd units
-Date: Mon, 26 Jun 2023 23:51:53 +0000
-Message-ID: <226977.rc1242950186@nixpkgs.nixlore.dev>
-In-Reply-To: <226977.patch.61cb4170fdd0@nixpkgs.nixlore.dev>
-References: <226977@nixpkgs.nixlore.dev> <226977.patch.61cb4170fdd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fix application icon path
+Date: Tue, 27 Jun 2023 08:24:46 +0000
+Message-ID: <226903.c1609030570@nixpkgs.nixlore.dev>
+In-Reply-To: <226903@nixpkgs.nixlore.dev>
+References: <226903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226977#discussion_r1242950186
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226903#issuecomment-1609030570
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/static-web-server.nix b/nixos/tests/web-servers/static-web-server.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      root = "/tmp/";
-> +      configuration = {
-> +        general = { directory-listing = true; };
-> +      };
-> +    };
-> +  };
-> +
-> +  testScript = ''
-
-would be nice if this also tests the files served, perhaps if we change `root` to a store path
+@drupol I think it's fine to merge this since to people say it's fixing a issue but you subjected once so I wanted to ask if its fine with you as well.
