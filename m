@@ -1,27 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] transfer-sh: init at 1.6.0
-Date: Tue, 27 Jun 2023 09:00:40 +0000
-Message-ID: <239916.rc1243388770@nixpkgs.nixlore.dev>
-In-Reply-To: <239916.rc1242194967@nixpkgs.nixlore.dev>
-References: <239916@nixpkgs.nixlore.dev> <239916.rc1242194967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: allow use of 'generate' argument
+Date: Tue, 27 Jun 2023 09:21:37 +0000
+Message-ID: <239960.c1609118717@nixpkgs.nixlore.dev>
+In-Reply-To: <239960@nixpkgs.nixlore.dev>
+References: <239960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239916#discussion_r1243388770
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239960#issuecomment-1609118717
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
-> @@ -0,0 +1,434 @@
-> [...]
-> +in
-> +{
-> +  options = {
-> +    services.transfer-sh = {
-> +
-> +      enable = mkEnableOption "transfer-sh setup";
-> +
-> +      package = mkOption {
+> It wouldn't if the parser repo does not include generated files.
 
-fixed
+I wonder how did you come to fix this, did you have a problem with a specific parser ? just trying to understand how you found the issue.
+
+The change looks ok to me but I'll let our treesitter expert @figsoda handle the review/merge
