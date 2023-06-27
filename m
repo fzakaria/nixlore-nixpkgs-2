@@ -1,40 +1,34 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy3: fix sitecustomize
-Date: Tue, 27 Jun 2023 20:08:35 +0000
-Message-ID: <240187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy3: fix sitecustomize
+Date: Tue, 27 Jun 2023 20:08:36 +0000
+Message-ID: <240187.patch.d16cbdfda9d1@nixpkgs.nixlore.dev>
+In-Reply-To: <240187@nixpkgs.nixlore.dev>
+References: <240187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240187/commits/d16cbdfda9d18cdd0a60bf9e85f4cd2be5c20af3
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a stop-gap solution for pypy3.withPackages to actually find the correct site-packages directory. This should be a workaround for #39356.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a stop-gap solution for pypy3.withPackages to actually find
+the correct site-packages directory
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240187
-base-commit: ae79d808a5ccb483d962e6812d2823a25bda9ac6
+ pkgs/development/interpreters/python/pypy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 84af77bade9e..b612b361bf29 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -123,7 +123,8 @@ in with passthru; stdenv.mkDerivation rec {
+     ln -s $out/${executable}-c/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
+ 
+     # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"}/sitecustomize.py
++    mkdir -p $out/${libPrefix}-c/${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"}
++    cp ${../sitecustomize.py} $out/${libPrefix}-c/${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"}/sitecustomize.py
+ 
+     runHook postInstall
+   '';
