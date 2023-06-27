@@ -1,27 +1,23 @@
 From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Tue, 27 Jun 2023 13:08:46 +0000
-Message-ID: <238777.rc1243707442@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.rc1243520664@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.rc1243520664@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 13:08:57 +0000
+Message-ID: <238777.rc1243707679@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1243522930@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1243522930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1243707442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1243707679
 X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/esdm/default.nix b/pkgs/os-specific/linux/esdm/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +, selinux ? false # meson build option for selinux support
-> +, drng_hash_drbg ? true  # meson build option for setting the default drng callback
-> +, drng_chacha20 ? false # meson build option for setting the default drng callback
-> +, ais2031 ? true # meson build option for setting the seeding strategy to be compliant with AIS 20/31
-> +, linux-devfiles ? true # meson build option to enable linux /dev/random and /dev/urandom support
-> +, linux-getrandom ? true # meson build option to enable linux getrandom support
-> +, es_jitterRng ? true # meson build option to enable support for the entropy source: jitter rng
-> +, es_cpu ? true # meson build option to enable support for the entropy source: cpu-based entropy
+> diff --git a/pkgs/os-specific/linux/esdm-es/default.nix b/pkgs/os-specific/linux/esdm-es/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchFromGitHub, kernel, kmod, esdm }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "esdm-es";
+> +  version = "0.6.0";
 
-The comments are now shortened down a bit to be more concise.
+Incorporated this change in commit https://github.com/NixOS/nixpkgs/pull/238777/commits/fdd5a583debf3198a7e994d13cb5bbced87a7db0
