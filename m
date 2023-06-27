@@ -1,43 +1,80 @@
-From: "gshpychka" <gshpychka@users.noreply.github.com>
+From: "Glib Shpychka" <23005347+gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: add wing
-Date: Tue, 27 Jun 2023 14:23:21 +0000
-Message-ID: <240140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars: add wing
+Date: Tue, 27 Jun 2023 14:23:22 +0000
+Message-ID: <240140.patch.a6b367eed550@nixpkgs.nixlore.dev>
+In-Reply-To: <240140@nixpkgs.nixlore.dev>
+References: <240140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240140/commits/a6b367eed550d36cdfba437959d805b7075dea0e
 X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a tree-sitter grammar for Wing
-https://github.com/winglang/wing
-
-Wing [does not publish](https://github.com/winglang/wing/blob/main/.gitignore#L31:L34) the generated tree-sitter parser files to the repo, so we set `generate = true;` in [default.nix](https://github.com/gshpychka/nixpkgs/blob/d23150600472ec571a13a58870c80d7f60831fa3/pkgs/development/tools/parsing/tree-sitter/default.nix#L76)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240140
-base-commit: 1fab0a6526d0be9e091f18b9d4ace330a726a45e
+ .../development/tools/parsing/tree-sitter/default.nix |  3 ++-
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-wing.json        | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 4 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 6579a039b70d..481dbe42d2b9 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -72,7 +72,8 @@ let
+         { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+         { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; } //
+         { tree-sitter-markdown = grammars'.tree-sitter-markdown // { location = "tree-sitter-markdown"; }; } //
+-        { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "markdown_inline"; location = "tree-sitter-markdown-inline"; }; };
++        { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
++        { tree-sitter-wing = grammars'.tree-sitter-wing // { location = "libs/tree-sitter-wing"; generate = true; }; };
+     in
+     lib.mapAttrs build (grammars);
+ 
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 828ef99a39c3..68574a248b77 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -96,6 +96,7 @@
+   tree-sitter-verilog = lib.importJSON ./tree-sitter-verilog.json;
+   tree-sitter-vim = lib.importJSON ./tree-sitter-vim.json;
+   tree-sitter-vue = lib.importJSON ./tree-sitter-vue.json;
++  tree-sitter-wing = lib.importJSON ./tree-sitter-wing.json;
+   tree-sitter-yaml = lib.importJSON ./tree-sitter-yaml.json;
+   tree-sitter-yang = lib.importJSON ./tree-sitter-yang.json;
+   tree-sitter-zig = lib.importJSON ./tree-sitter-zig.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json
+new file mode 100644
+index 000000000000..1af8d4694303
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/winglang/wing",
++  "rev": "e578973d6f60091ba3458095edceb37bae2d04e2",
++  "date": "2023-06-27T12:28:26+00:00",
++  "path": "/nix/store/ppjabjz0dgmsr3k0wm07z7391vz7m120-wing",
++  "sha256": "0089rxdzxi43qal2310dpyzw1a3zl08qbm5b8md8cgwmvycija9a",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index f9455e8b3690..39b064cf4b39 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -371,6 +371,10 @@ let
+       orga = "eonpatapon";
+       repo = "tree-sitter-cue";
+     };
++    "tree-sitter-wing" = {
++      orga = "winglang";
++      repo = "wing";
++    };
+   };
+ 
+   allGrammars =
