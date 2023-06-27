@@ -1,40 +1,89 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] projectable: init at 1.2.0
-Date: Tue, 27 Jun 2023 16:20:31 +0000
-Message-ID: <240154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] projectable: init at 1.2.0
+Date: Tue, 27 Jun 2023 16:20:32 +0000
+Message-ID: <240154.patch.d0063e10f011@nixpkgs.nixlore.dev>
+In-Reply-To: <240154@nixpkgs.nixlore.dev>
+References: <240154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240154/commits/d0063e10f0111444e55b876f24167ed5332f8501
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/dzfrias/projectable
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240154
-base-commit: 1cce3e69059173984b43befd439197ee25a9d1d0
+ .../file-managers/projectable/default.nix     | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/file-managers/projectable/default.nix
+
+diff --git a/pkgs/applications/file-managers/projectable/default.nix b/pkgs/applications/file-managers/projectable/default.nix
+new file mode 100644
+index 000000000000..7ef32c5c48af
+--- /dev/null
++++ b/pkgs/applications/file-managers/projectable/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, libgit2_1_5
++, openssl
++, zlib
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "projectable";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "dzfrias";
++    repo = "projectable";
++    rev = version;
++    hash = "sha256-mN8kqh17qGJWOwrdH9fCPApFQBbgCs6FaVg38SNJGP0=";
++  };
++
++  cargoHash = "sha256-SQ117gFkqex3GFl7RnorSfPo7e0Eefg1l3L0Vyi/tpU=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libgit2_1_5
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++  };
++
++  meta = with lib; {
++    description = "A TUI file manager built for projects";
++    homepage = "https://github.com/dzfrias/projectable";
++    changelog = "https://github.com/dzfrias/projectable/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "prj";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5282d4968775..640917d62657 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11656,6 +11656,8 @@ with pkgs;
+ 
+   profile-sync-daemon = callPackage ../tools/misc/profile-sync-daemon { };
+ 
++  projectable = callPackage ../applications/file-managers/projectable { };
++
+   projectlibre = callPackage ../applications/misc/projectlibre {
+     jre = jre8;
+     jdk = jdk8;
