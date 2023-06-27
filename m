@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: remove `promptInit` in favor of `interactiveShellInit`
-Date: Tue, 06 Jun 2023 09:16:43 +0000
-Message-ID: <133161.c1578268059@nixpkgs.nixlore.dev>
-In-Reply-To: <133161@nixpkgs.nixlore.dev>
-References: <133161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nexus: add jvm package option
+Date: Tue, 27 Jun 2023 08:12:58 +0000
+Message-ID: <133092.r1500217287@nixpkgs.nixlore.dev>
+In-Reply-To: <133092@nixpkgs.nixlore.dev>
+References: <133092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133161#issuecomment-1578268059
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133092#pullrequestreview-1500217287
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kidonng,
+Approved.
 
-Could you please give a refresh this PR so we can move forward?
+This looks good to me, @TomatoCream are you still interested in getting this merged and is this still relevant. Sorry for no one merging this earlier :( feel free to ping me in the future.
 
-Thanks!
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
