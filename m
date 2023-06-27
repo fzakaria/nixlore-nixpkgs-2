@@ -1,30 +1,31 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] paperless-ngx: add leona as maintainer
-Date: Tue, 27 Jun 2023 23:47:55 +0000
-Message-ID: <240226.patch.379ac20fdac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/paperless: add leona as maintainer
+Date: Tue, 27 Jun 2023 23:47:56 +0000
+Message-ID: <240226.patch.faa87d4f0e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <240226@nixpkgs.nixlore.dev>
 References: <240226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240226/commits/379ac20fdac4067e21320c1fbad7091c81808909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240226/commits/faa87d4f0e0caeb2a474dd81d0fd5c13ca513806
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/paperless-ngx/default.nix | 2 +-
+ nixos/modules/services/misc/paperless.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index 1993a2895e36..2f77951980f5 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -289,6 +289,6 @@ python.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v${version}";
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ lukegb gador erikarvstedt ];
-+    maintainers = with maintainers; [ lukegb gador erikarvstedt leona ];
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 4199e7713304..7d371c605289 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -91,7 +91,7 @@ let
    };
- }
+ in
+ {
+-  meta.maintainers = with maintainers; [ erikarvstedt Flakebi ];
++  meta.maintainers = with maintainers; [ erikarvstedt Flakebi leona ];
+ 
+   imports = [
+     (mkRenamedOptionModule [ "services" "paperless-ng" ] [ "services" "paperless" ])
