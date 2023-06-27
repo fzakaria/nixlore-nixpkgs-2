@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trufflehog: 3.41.0 -> 3.41.1
-Date: Tue, 27 Jun 2023 12:38:09 +0000
-Message-ID: <240068.merged.1687869489@nixpkgs.nixlore.dev>
-In-Reply-To: <240068@nixpkgs.nixlore.dev>
-References: <240068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.skodaconnect: 1.3.5 -> 1.3.6
+Date: Tue, 27 Jun 2023 12:38:46 +0000
+Message-ID: <240067.r1500758854@nixpkgs.nixlore.dev>
+In-Reply-To: <240067@nixpkgs.nixlore.dev>
+References: <240067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240067#pullrequestreview-1500758854
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bac3dcd5a637a2825ed67788d75b1a61375c185a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
