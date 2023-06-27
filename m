@@ -1,17 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
-Date: Mon, 26 Jun 2023 22:43:33 +0000
-Message-ID: <214063.c1608418497@nixpkgs.nixlore.dev>
-In-Reply-To: <214063@nixpkgs.nixlore.dev>
-References: <214063@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 07:21:29 +0000
+Message-ID: <214063.rc1243253990@nixpkgs.nixlore.dev>
+In-Reply-To: <214063.rc1158965405@nixpkgs.nixlore.dev>
+References: <214063@nixpkgs.nixlore.dev> <214063.rc1158965405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#issuecomment-1608418497
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#discussion_r1243253990
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, take your time a few days more ore less won't matter at that point. If you cant resolve it the suggested way please comment why and mark it as resolved. 
-That's a great contribution for your first one, feel free to make more :heart: 
-You can also ping me in the future for reviews and merges and also if you have any questions please ask them.
+> diff --git a/nixos/modules/services/web-apps/anuko-time-tracker.nix b/nixos/modules/services/web-apps/anuko-time-tracker.nix
+> @@ -0,0 +1,356 @@
+> [...]
+> +              fastcgi_pass unix:${config.services.phpfpm.pools.anuko-time-tracker.socket};
+> +            '';
+> +          };
+> +        };
+> +      };
+> +    };
+> +
+> +    services.mysql = lib.mkIf cfg.database.createLocally {
+
+Upstream project only supports MySQL, unfortunately.
