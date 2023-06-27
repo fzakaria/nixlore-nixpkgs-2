@@ -1,10 +1,12 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuclei: 2.9.6 -> 2.9.7
-Date: Tue, 27 Jun 2023 00:50:36 +0000
-Message-ID: <240018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuclei: 2.9.6 -> 2.9.7
+Date: Tue, 27 Jun 2023 00:50:37 +0000
+Message-ID: <240018.patch.1b83ce98d323@nixpkgs.nixlore.dev>
+In-Reply-To: <240018@nixpkgs.nixlore.dev>
+References: <240018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240018/commits/1b83ce98d323ba6f27d9bb47cc36b62ece3aca70
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +16,40 @@ Diff: https://github.com/projectdiscovery/nuclei/compare/v2.9.6...v2.9.7
 
 Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.9.7
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: figsoda <figsoda@pm.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240018
-base-commit: 613183c3014b34d04afb1206fed5e47ca826dd73
+ pkgs/tools/security/nuclei/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
+index 778f5e6ca008..2f6323bb3f79 100644
+--- a/pkgs/tools/security/nuclei/default.nix
++++ b/pkgs/tools/security/nuclei/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "nuclei";
+-  version = "2.9.6";
++  version = "2.9.7";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-hltXm+NXExmO9IuwdfuET9+PaRby9pLAE/4ac7xQqvE=";
++    hash = "sha256-w9XiXZzkDM1ZETzs/c3uMEoaRXUXKzpzn3k3RbgTXbE=";
+   };
+ 
+-  vendorHash = "sha256-geQBa0caKjDQD3AlVNhU8cmM9mFSR+Ix0HjxKKadSqE=";
++  vendorHash = "sha256-T09uSUBRZGsI732723UTd2jOT9/pYjUp+nshWthGA1k=";
+ 
+   modRoot = "./v2";
+   subPackages = [
+@@ -36,6 +36,6 @@ buildGoModule rec {
+     homepage = "https://github.com/projectdiscovery/nuclei";
+     changelog = "https://github.com/projectdiscovery/nuclei/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = with maintainers; [ fab Misaka13514 ];
+   };
+ }
