@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cursors: init at 2021-11-26
-Date: Mon, 26 Jun 2023 19:07:53 +0000
-Message-ID: <228911.merged.1687806473@nixpkgs.nixlore.dev>
-In-Reply-To: <228911@nixpkgs.nixlore.dev>
-References: <228911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.useDefaultPartitionTable`
+Date: Tue, 27 Jun 2023 22:14:36 +0000
+Message-ID: <228734.rc1244425267@nixpkgs.nixlore.dev>
+In-Reply-To: <228734.patch.84966c085e2b@nixpkgs.nixlore.dev>
+References: <228734@nixpkgs.nixlore.dev> <228734.patch.84966c085e2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228911
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228734#discussion_r1244425267
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdae7fc86f48754df56a7da9693701cc99c0625b.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -855,6 +867,21 @@ in
+> [...]
+> +          { assertion = cfg.useDefaultFilesystems -> cfg.useDefaultPartitionTable;
+> +            message =
+> +              ''
+> +                You cannot use a non-default partition table with the default filesystems.
+> +              '';
+> +          }
+> +          {
+> +            assertion = !cfg.useDefaultPartitionTable -> !cfg.useEFIBoot;
+
+This is another reason why we shouldn't (always) read the efivars from the disk image or why they shouldn't even be created in the disk image.
