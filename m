@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mullvad-browser: 12.0.7 -> 12.5
-Date: Tue, 27 Jun 2023 16:50:49 +0000
-Message-ID: <240161.reopened.1687884649@nixpkgs.nixlore.dev>
-In-Reply-To: <240161@nixpkgs.nixlore.dev>
-References: <240161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] nifi: 1.21.0 -> 1.22.0
+Date: Tue, 27 Jun 2023 16:51:28 +0000
+Message-ID: <240157.merged.1687884688@nixpkgs.nixlore.dev>
+In-Reply-To: <240157@nixpkgs.nixlore.dev>
+References: <240157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240161
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240157
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-23.05 as be4b3e30c879eeb23952c09ff74a038b18ed0184.
