@@ -1,31 +1,17 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.duff: fix tarball hash
-Date: Tue, 27 Jun 2023 06:45:44 +0000
-Message-ID: <240056.patch.022350093894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.duff: fix tarball hash
+Date: Tue, 27 Jun 2023 06:46:12 +0000
+Message-ID: <240056.r1500054728@nixpkgs.nixlore.dev>
 In-Reply-To: <240056@nixpkgs.nixlore.dev>
 References: <240056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240056/commits/022350093894c7d3eff4db1ee3673c34abbd1309
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240056#pullrequestreview-1500054728
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/duff/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
-index 99261a5b324e..21e916b55e23 100644
---- a/pkgs/development/ocaml-modules/duff/default.nix
-+++ b/pkgs/development/ocaml-modules/duff/default.nix
-@@ -17,7 +17,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/duff/releases/download/v${version}/duff-${version}.tbz";
--    sha256 = "sha256-0eqpfPWNOHYjkcjXRnZUTUFF0/L9E+TNoOqKCETN5hI=";
-+    sha256 = "sha256-+UU89Ko7aFDv6MxvE/BT6+XyER+vF3zqv7sD5dmtbt4=";
-   };
- 
-   propagatedBuildInputs = [ fmt ];
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
