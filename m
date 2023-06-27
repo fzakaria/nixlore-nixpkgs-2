@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millet: 0.11.4 -> 0.12.0
-Date: Tue, 27 Jun 2023 02:39:30 +0000
-Message-ID: <240024.merged.1687833570@nixpkgs.nixlore.dev>
-In-Reply-To: <240024@nixpkgs.nixlore.dev>
-References: <240024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfpm: 2.30.1 -> 2.31.0
+Date: Tue, 27 Jun 2023 02:41:16 +0000
+Message-ID: <240022.r1499848125@nixpkgs.nixlore.dev>
+In-Reply-To: <240022@nixpkgs.nixlore.dev>
+References: <240022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240022#pullrequestreview-1499848125
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bba6429850ac8e0f8c5d438fa3efac050938bd6a.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
