@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "psanford" <psanford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maptool: 1.13.0 -> 1.13.1
-Date: Tue, 27 Jun 2023 17:13:20 +0000
-Message-ID: <240163.patch.fb1f1eab356f@nixpkgs.nixlore.dev>
-In-Reply-To: <240163@nixpkgs.nixlore.dev>
-References: <240163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra: add aarch64-linux platform
+Date: Tue, 27 Jun 2023 17:15:30 +0000
+Message-ID: <240164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240163/commits/fb1f1eab356f1ab7e7113f8719b882b3190c7a9c
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240164
+X-GitHub-Login: psanford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8879a43f7a0a95aa00b0b54dfce68ffc7d68aa3c)
----
- pkgs/games/maptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
-index 53d8d89d6920..5cba8c224704 100644
---- a/pkgs/games/maptool/default.nix
-+++ b/pkgs/games/maptool/default.nix
-@@ -12,11 +12,11 @@
- }:
- let
-   pname = "maptool";
--  version = "1.13.0";
-+  version = "1.13.1";
-   repoBase = "https://github.com/RPTools/${pname}";
-   src = fetchurl {
-     url = "${repoBase}/releases/download/${version}/MapTool-${version}.jar";
--    hash = "sha256-0jiUYdr2KwMNc8VBgJsEsf4dkrzYfMGwv+jT1RLhUAg=";
-+    hash = "sha256-EHisFvLaqi8VqIdygf0nxohKLL3c/yE5Y6jAcT0B2q0=";
-   };
- 
-   icon = fetchurl {
+Add `aarch64-linux` platform to ghidra.
+
+I confirmed this is working on my `aarch64-linux` system.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240164
+base-commit: a565059a348422af5af9026b5174dc5c0dcefdae
