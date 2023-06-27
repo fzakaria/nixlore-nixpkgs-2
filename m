@@ -1,50 +1,54 @@
 From: "Alexis Simon" <alexis.simon@normalesup.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python310Packages.demes: init at version 0.2.3
-Date: Tue, 27 Jun 2023 19:54:49 +0000
-Message-ID: <240183.patch.70eb0c17bedb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python310Packages.demesdraw: init at version 0.4.0
+Date: Tue, 27 Jun 2023 19:54:50 +0000
+Message-ID: <240183.patch.81b55891f7d8@nixpkgs.nixlore.dev>
 In-Reply-To: <240183@nixpkgs.nixlore.dev>
 References: <240183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183/commits/70eb0c17bedb238f1adb988a8a334f17ffd09b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183/commits/81b55891f7d8e54ff42ff579f3ee2a7774276a9f
 X-GitHub-Login: alxsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
- .../python-modules/demes/default.nix          | 58 +++++++++++++++++++
+ .../python-modules/demesdraw/default.nix      | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/demes/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/demesdraw/default.nix
 
-diff --git a/pkgs/development/python-modules/demes/default.nix b/pkgs/development/python-modules/demes/default.nix
+diff --git a/pkgs/development/python-modules/demesdraw/default.nix b/pkgs/development/python-modules/demesdraw/default.nix
 new file mode 100644
-index 000000000000..986bb7f9ac9f
+index 000000000000..42e9fdc4c5f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/demes/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/demesdraw/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools-scm
-+, ruamel-yaml
-+, attrs
++, demes
++, matplotlib
++, numpy
++, scipy
 +, pythonOlder
 +, pytestCheckHook
 +, pytest-xdist
-+, numpy
++, mpmath
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "demes";
-+  version = "0.2.3";
++  pname = "demesdraw";
++  version = "0.4.0";
 +  format = "pyproject";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-nmE7ZbR126J3vKdR3h83qJ/V602Fa6J3M6IJnIqCNhc=";
++    hash = "sha256-n7dz+kYf2yyr66TBx452W6z4qT6bT81u0J4aMAYuGCc=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -52,8 +56,10 @@ index 000000000000..986bb7f9ac9f
 +  ];
 +
 +  propagatedBuildInputs = [
-+    ruamel-yaml
-+    attrs
++    demes
++    matplotlib
++    numpy
++    scipy
 +  ];
 +
 +  postPatch = ''
@@ -61,36 +67,36 @@ index 000000000000..986bb7f9ac9f
 +    sed -i '/--cov/d' setup.cfg
 +  '';
 +
++  # This variable is needed to suppress the "Trace/BPT trap: 5" error in Darwin's checkPhase.
++  # Not sure of the details, but we can avoid it by changing the matplotlib backend during testing.
++  env.MPLBACKEND = lib.optionalString stdenv.isDarwin "Agg";
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-xdist
-+    numpy
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_spec.py"
++    mpmath
 +  ];
 +
 +  pythonImportsCheck = [
-+    "demes"
++    "demesdraw"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Tools for describing and manipulating demographic models";
-+    homepage = "https://github.com/popsim-consortium/demes-python";
++    description = "Drawing functions for Demes demographic models";
++    homepage = "https://github.com/grahamgower/demesdraw";
 +    license = licenses.isc;
 +    maintainers = with maintainers; [ alxsimon ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e2540841e3d..3f57497c49bb 100644
+index 3f57497c49bb..51955d5577bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2501,6 +2501,8 @@ self: super: with self; {
+@@ -2503,6 +2503,8 @@ self: super: with self; {
  
-   deluge-client = callPackage ../development/python-modules/deluge-client { };
+   demes = callPackage ../development/python-modules/demes { };
  
-+  demes = callPackage ../development/python-modules/demes { };
++  demesdraw = callPackage ../development/python-modules/demesdraw { };
 +
    demetriek = callPackage ../development/python-modules/demetriek { };
  
