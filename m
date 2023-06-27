@@ -1,40 +1,90 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-thumbnailer: init at 0.1.0
-Date: Tue, 27 Jun 2023 21:31:43 +0000
-Message-ID: <240201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-thumbnailer: init at 0.1.0
+Date: Tue, 27 Jun 2023 21:31:44 +0000
+Message-ID: <240201.patch.f58364c9f0f8@nixpkgs.nixlore.dev>
+In-Reply-To: <240201@nixpkgs.nixlore.dev>
+References: <240201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240201/commits/f58364c9f0f81e8e7d86e6dd6005bbdca15298dd
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [go-thumbnailer](https://github.com/donovanglover/go-thumbnailer)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240201
-base-commit: dde8c4b5df4d75d79c4342e7aea2aa7388c32877
+ .../misc/go-thumbnailer/default.nix           | 40 +++++++++++++++++++
+ .../misc/go-thumbnailer/go.thumbnailer        |  3 ++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/misc/go-thumbnailer/default.nix
+ create mode 100644 pkgs/applications/misc/go-thumbnailer/go.thumbnailer
+
+diff --git a/pkgs/applications/misc/go-thumbnailer/default.nix b/pkgs/applications/misc/go-thumbnailer/default.nix
+new file mode 100644
+index 000000000000..99a8f5a510c0
+--- /dev/null
++++ b/pkgs/applications/misc/go-thumbnailer/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, pkg-config
++, vips
++}:
++
++buildGoModule rec {
++  pname = "go-thumbnailer";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "donovanglover";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-sgd5kNnDXcSesGT+OignZ+APjNSxSP0Z60dr8cWO6sU=";
++  };
++
++  buildInputs = [
++    vips
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  vendorSha256 = "sha256-4zgsoExdhEqvycGerNVxZ6LnjeRRO+f6DhJdINR5ZyI=";
++
++  postInstall = ''
++    mkdir -p $out/share/thumbnailers
++    substituteAll ${./go.thumbnailer} $out/share/thumbnailers/go.thumbnailer
++  '';
++
++  meta = with lib; {
++    description = "A cover thumbnailer written in Go for performance and reliability";
++    homepage = "https://github.com/donovanglover/go-thumbnailer";
++    license = licenses.mit;
++    maintainers = with maintainers; [ donovanglover ];
++  };
++}
+diff --git a/pkgs/applications/misc/go-thumbnailer/go.thumbnailer b/pkgs/applications/misc/go-thumbnailer/go.thumbnailer
+new file mode 100644
+index 000000000000..c105e0674d19
+--- /dev/null
++++ b/pkgs/applications/misc/go-thumbnailer/go.thumbnailer
+@@ -0,0 +1,3 @@
++[Thumbnailer Entry]
++Exec=@out@/bin/go-thumbnailer %s %i %o
++MimeType=inode/directory
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5282d4968775..e7bb42e9a858 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5163,6 +5163,8 @@ with pkgs;
+ 
+   go-neb = callPackage ../applications/networking/instant-messengers/go-neb { };
+ 
++  go-thumbnailer = callPackage ../applications/misc/go-thumbnailer { };
++
+   geckodriver = callPackage ../development/tools/geckodriver {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
