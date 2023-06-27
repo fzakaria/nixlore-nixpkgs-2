@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
-Date: Tue, 27 Jun 2023 09:34:43 +0000
-Message-ID: <237099.merged.1687858483@nixpkgs.nixlore.dev>
-In-Reply-To: <237099@nixpkgs.nixlore.dev>
-References: <237099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/top-level: change extraDependencies from packages to paths
+Date: Tue, 27 Jun 2023 09:59:06 +0000
+Message-ID: <237259.merged.1687859946@nixpkgs.nixlore.dev>
+In-Reply-To: <237259@nixpkgs.nixlore.dev>
+References: <237259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237259
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a327d55960455fb2f5ef83ed851bae16b1106b80.
+Merged into master as 3ef988ce97d3a05973eccf41c8566cdc53636771.
