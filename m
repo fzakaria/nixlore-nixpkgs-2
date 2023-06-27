@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prboom-plus: 2.6.2 -> 2.6.66
-Date: Tue, 27 Jun 2023 11:03:34 +0000
-Message-ID: <240104.patch.f510fe06494a@nixpkgs.nixlore.dev>
-In-Reply-To: <240104@nixpkgs.nixlore.dev>
-References: <240104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hello-wayland: enable debug info
+Date: Tue, 27 Jun 2023 11:15:39 +0000
+Message-ID: <240105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240104/commits/f510fe06494ab157d8793f84dd759e6d5c13d3fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240105
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/doom-ports/prboom-plus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/doom-ports/prboom-plus/default.nix b/pkgs/games/doom-ports/prboom-plus/default.nix
-index a249a4585bd8..15875296fff8 100644
---- a/pkgs/games/doom-ports/prboom-plus/default.nix
-+++ b/pkgs/games/doom-ports/prboom-plus/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "prboom-plus";
--  version = "2.6.2";
-+  version = "2.6.66";
- 
-   src = fetchFromGitHub {
-     owner = "coelckers";
-     repo = "prboom-plus";
-     rev = "v${version}";
--    sha256 = "iK70PMRLJiZHcK1jCQ2s88LgEMbcfG2pXjwCDVG7zUM=";
-+    sha256 = "sha256-moU/bZ2mS1QfKPP6HaAwWP1nRNZ4Ue5DFl9zBBrJiHw=";
-   };
- 
-   sourceRoot = "source/prboom2";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240105
+base-commit: cb60478cda33eb6b19965e55b347333bb6c3cef5
