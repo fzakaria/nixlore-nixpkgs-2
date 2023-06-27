@@ -1,48 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 2.1.0 -> 2.1.1
-Date: Tue, 27 Jun 2023 09:21:48 +0000
-Message-ID: <240081.patch.b551e5c6321a@nixpkgs.nixlore.dev>
-In-Reply-To: <240081@nixpkgs.nixlore.dev>
-References: <240081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: add perl to supported providers
+Date: Tue, 27 Jun 2023 09:22:13 +0000
+Message-ID: <240082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240081/commits/b551e5c6321a15b1b6ffd0688d5382caa1f1e7b7
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240082
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sigstore/cosign/releases/tag/v2.1.1
----
- pkgs/tools/security/cosign/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+false by default.
+I noticed checkhealth complaining about it
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index ace88ef0809e..f3e58b1e2a33 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -13,13 +13,13 @@
- }:
- buildGoModule rec {
-   pname = "cosign";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-fZIkRmQAnLTllA0UBOIlbYCfjvEQ9LTXymGJ480gtb0=";
-+    hash = "sha256-5dRrq+mV2fDGTi2WZHlCP8+GH3cBJIE8AHGuch7hv/I=";
-   };
- 
-   buildInputs =
-@@ -28,7 +28,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
- 
--  vendorHash = "sha256-CYDhr9E8xg/mn8yUP6xy5gFl15tNEcUfGUTpmHyDGaY=";
-+  vendorHash = "sha256-y9bUwyQMYw4m7JZ6RpTlcYZOiCoxaQRiWYKNmgzEXJA=";
- 
-   subPackages = [
-     "cmd/cosign"
+Which made me realize the providers ignored user config and were always using default config when generating providers (because the `args` in `generateProviderRc args` didn't contain any withXXX parameter). It's a bad bug hence the backport.
+
+neovim.tests fail because of a neovim crash so I've not added any test but plan to improve that later.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240082
+base-commit: 564e44aee9dd98999e8a5a2f52c97efdf4add452
