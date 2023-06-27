@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mill:_0.11.0_=E2=86=92_0.11.1?=
-Date: Tue, 27 Jun 2023 18:41:39 +0000
-Message-ID: <240011.merged.1687891299@nixpkgs.nixlore.dev>
-In-Reply-To: <240011@nixpkgs.nixlore.dev>
-References: <240011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: unstable-20221013 -> 1.13.1
+Date: Tue, 27 Jun 2023 18:45:11 +0000
+Message-ID: <239883.merged.1687891511@nixpkgs.nixlore.dev>
+In-Reply-To: <239883@nixpkgs.nixlore.dev>
+References: <239883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240011
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239883
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c287bba061996e26a408c02bedad56b5bdc63de8.
+Merged into master as e30b53b990354deb1a18f186dc5130c1525ef718.
