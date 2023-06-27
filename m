@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erofs-utils: enable running on darwin
-Date: Tue, 27 Jun 2023 12:36:31 +0000
-Message-ID: <239473.merged.1687869391@nixpkgs.nixlore.dev>
-In-Reply-To: <239473@nixpkgs.nixlore.dev>
-References: <239473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] elixir_1_15: init at 1.15.0
+Date: Tue, 27 Jun 2023 13:40:35 +0000
+Message-ID: <239256.c1609529739@nixpkgs.nixlore.dev>
+In-Reply-To: <239256@nixpkgs.nixlore.dev>
+References: <239256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239473
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239256#issuecomment-1609529739
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1a839f1cf5e53670e26ef26d1c5174fefb795c0.
+The warnings and the needed override are unfortunate, but I think this should be merged. This provides additional functionality and someone might find a solution down the line.
