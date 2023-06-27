@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 115.0b8 -> 115.0b9
-Date: Tue, 27 Jun 2023 08:45:58 +0000
-Message-ID: <240055.merged.1687855558@nixpkgs.nixlore.dev>
-In-Reply-To: <240055@nixpkgs.nixlore.dev>
-References: <240055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mill:_0.11.0_=E2=86=92_0.11.1?=
+Date: Tue, 27 Jun 2023 08:47:49 +0000
+Message-ID: <240011.c1609066012@nixpkgs.nixlore.dev>
+In-Reply-To: <240011@nixpkgs.nixlore.dev>
+References: <240011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240055
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240011#issuecomment-1609066012
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf8d6ed9ab526a7eabac55adf1239ec5e0a762c.
+Doesn't really matter, I think this one is fine. Just add a commit smth like: `mill: add ZenithalHourlyRate as maintainer` and I will merge this.
