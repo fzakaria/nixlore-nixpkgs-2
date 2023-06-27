@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: 4.14.0 -> 4.14.1
-Date: Tue, 27 Jun 2023 20:21:15 +0000
-Message-ID: <240001.rc1244306942@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 20:52:02 +0000
+Message-ID: <240001.rc1244338708@nixpkgs.nixlore.dev>
 In-Reply-To: <240001.rc1242753466@nixpkgs.nixlore.dev>
 References: <240001@nixpkgs.nixlore.dev> <240001.rc1242753466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1244306942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240001#discussion_r1244338708
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Todo: find a way to get this commit from `src` ?
 > +  commit = "70aa1b77226ea40e5d661103de7b354f742a76df";
 
-Right. I will create a PR fixing this immediately. Thanks for letting me know.
+Created a new PR, feel free to approve it or request changes at https://github.com/NixOS/nixpkgs/pull/240194
