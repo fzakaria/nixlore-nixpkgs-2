@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and Hyprland Incompatible on NixOS
-Date: Tue, 27 Jun 2023 17:37:29 +0000
-Message-ID: <239886.c1609953138@nixpkgs.nixlore.dev>
-In-Reply-To: <239886@nixpkgs.nixlore.dev>
-References: <239886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: unstable-20221013 -> 1.13.1
+Date: Tue, 27 Jun 2023 17:45:08 +0000
+Message-ID: <239883.c1609961767@nixpkgs.nixlore.dev>
+In-Reply-To: <239883@nixpkgs.nixlore.dev>
+References: <239883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239886#issuecomment-1609953138
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239883#issuecomment-1609961767
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never seen that, but if we can make it work, sounds good to me. I might play around with it.
+Verified with:
+- HP G5 Universal Dock
+- HP Thunderbolt Dock G4
