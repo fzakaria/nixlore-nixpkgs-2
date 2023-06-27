@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.py3status: 3.50 -> 3.51
-Date: Tue, 27 Jun 2023 12:25:21 +0000
-Message-ID: <240112.patch.3acba1d88ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <240112@nixpkgs.nixlore.dev>
-References: <240112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sing-box: set umask 0077 when generating configuration file
+Date: Tue, 27 Jun 2023 12:28:01 +0000
+Message-ID: <240072.c1609405692@nixpkgs.nixlore.dev>
+In-Reply-To: <240072@nixpkgs.nixlore.dev>
+References: <240072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240112/commits/3acba1d88ee3c8b703d25d51e7470492c160e609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240072#issuecomment-1609405692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py3status/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 10eed66a24b0..9d44aff94394 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -23,11 +23,11 @@
- 
- buildPythonPackage rec {
-   pname = "py3status";
--  version = "3.50";
-+  version = "3.51";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LUFLc7GNEoPIAsTQDhVTt0/NqhwaZHBRLoHF+2nqTUg=";
-+    hash = "sha256-x4MftAC1TyR4FEvl+ytwCYg2cm5qAG/X/MJUhJRGlkU=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg test sing-box
