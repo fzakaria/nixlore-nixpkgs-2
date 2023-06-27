@@ -1,13 +1,13 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libdatachannel: init at 0.18.5
-Date: Tue, 27 Jun 2023 14:04:14 +0000
-Message-ID: <237099.rc1243806984@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 15:53:36 +0000
+Message-ID: <237099.rc1243983510@nixpkgs.nixlore.dev>
 In-Reply-To: <237099.rc1243585029@nixpkgs.nixlore.dev>
 References: <237099@nixpkgs.nixlore.dev> <237099.rc1243585029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1243806984
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237099#discussion_r1243983510
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Older or newer usrsctp might break libdatachannel, please keep it synced with upstream.
 > +  customUsrsctp = usrsctp.overrideAttrs (finalAttrs: previousAttrs: {
 
-I can open another PR if you say this is important.
+Just keep it in mind for next time or the next change to this file
