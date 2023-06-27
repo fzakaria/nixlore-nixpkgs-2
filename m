@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: update 2023-06-27
-Date: Tue, 27 Jun 2023 05:24:43 +0000
-Message-ID: <240041.merged.1687843483@nixpkgs.nixlore.dev>
-In-Reply-To: <240041@nixpkgs.nixlore.dev>
-References: <240041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpeditor: fixup build
+Date: Tue, 27 Jun 2023 05:52:35 +0000
+Message-ID: <240037.merged.1687845155@nixpkgs.nixlore.dev>
+In-Reply-To: <240037@nixpkgs.nixlore.dev>
+References: <240037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240041
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240037
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 521ad9a6d67615506778d47bdce03da383f8d120.
+Merged into master as e426af54ff8e59a89ca34436eb245b0fd32348b4.
