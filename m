@@ -1,40 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pantheon updates 2023-06-27
-Date: Tue, 27 Jun 2023 08:46:52 +0000
-Message-ID: <240077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pantheon.gala: 7.0.3 -> 7.1.0
+Date: Tue, 27 Jun 2023 08:46:53 +0000
+Message-ID: <240077.patch.5f10b0db4156@nixpkgs.nixlore.dev>
+In-Reply-To: <240077@nixpkgs.nixlore.dev>
+References: <240077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240077/commits/5f10b0db4156e27e74c43bbaa639fb65e6f1d02a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Note that some of the changes here cannot be easily tested without switchboard-plug-* bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/gala/releases/tag/7.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240077
-base-commit: bcf8d6ed9ab526a7eabac55adf1239ec5e0a762c
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index ab54f127f7bb..423dcd10f4ab 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gala";
+-  version = "7.0.3";
++  version = "7.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-RLKPYDWVqT2WfjLPXRFPCNNvcW+fJ0OUKjSLLgPBqdw=";
++    sha256 = "sha256-x0EIah/iTluJk7P3k0g23cQldx++W58FbjnHNlF31AQ=";
+   };
+ 
+   patches = [
