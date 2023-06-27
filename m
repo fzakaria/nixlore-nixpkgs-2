@@ -1,15 +1,26 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ferretdb: 1.3.0 -> 1.4.0
-Date: Tue, 27 Jun 2023 20:39:15 +0000
-Message-ID: <240193.merged.1687898355@nixpkgs.nixlore.dev>
-In-Reply-To: <240193@nixpkgs.nixlore.dev>
-References: <240193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tago: 3.0.0 -> 3.1.1
+Date: Tue, 27 Jun 2023 20:46:31 +0000
+Message-ID: <240080.c1610187985@nixpkgs.nixlore.dev>
+In-Reply-To: <240080@nixpkgs.nixlore.dev>
+References: <240080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240193
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240080#issuecomment-1610187985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 4f412ee740a996c5de7fa034135fcdd10772b278.
+Result of `nixpkgs-review pr 240080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python310Packages.tago
+- python310Packages.tago.dist
+- python310Packages.tagoio-sdk
+- python310Packages.tagoio-sdk.dist
+- python311Packages.tago
+- python311Packages.tago.dist
+- python311Packages.tagoio-sdk
+- python311Packages.tagoio-sdk.dist
