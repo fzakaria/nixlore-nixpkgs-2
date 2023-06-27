@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwt-cli: 5.0.3 -> 6.0.0
-Date: Tue, 27 Jun 2023 21:19:23 +0000
-Message-ID: <240150.merged.1687900763@nixpkgs.nixlore.dev>
-In-Reply-To: <240150@nixpkgs.nixlore.dev>
-References: <240150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recyclarr: init at 5.1.0
+Date: Tue, 27 Jun 2023 21:19:24 +0000
+Message-ID: <240119.rc1244372586@nixpkgs.nixlore.dev>
+In-Reply-To: <240119.patch.26f2e8922c52@nixpkgs.nixlore.dev>
+References: <240119@nixpkgs.nixlore.dev> <240119.patch.26f2e8922c52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240150
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240119#discussion_r1244372586
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba786a3964a5a198a6143d1db831f0933a84fd6c.
+> diff --git a/pkgs/tools/video/recyclarr/default.nix b/pkgs/tools/video/recyclarr/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "recyclarr";
+> +  version = "5.1.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/recyclarr/recyclarr/releases/download/v${version}/recyclarr-${os}-${arch}.tar.xz";
+> +    inherit hash;
+> +  };
+
+Please use the `fetchFromGitHub` wrapper method https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub
