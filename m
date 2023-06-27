@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310.pkgs.netapp-ontap: init at 9.12.1.0
-Date: Mon, 26 Jun 2023 20:34:34 +0000
-Message-ID: <237568.merged.1687811674@nixpkgs.nixlore.dev>
-In-Reply-To: <237568@nixpkgs.nixlore.dev>
-References: <237568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sequoia: 0.28.0 -> 0.30.1
+Date: Tue, 27 Jun 2023 07:30:11 +0000
+Message-ID: <237698.merged.1687851011@nixpkgs.nixlore.dev>
+In-Reply-To: <237698@nixpkgs.nixlore.dev>
+References: <237698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237568
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237698
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ae4250b2f4ebfc8e0cf097243ed67a973357375.
+Merged into master as 01dcd2906fdef460da77bb31dcf638492833a92e.
