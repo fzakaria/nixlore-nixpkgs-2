@@ -1,43 +1,36 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bisq-desktop: 1.9.9 -> 1.9.10
-Date: Tue, 27 Jun 2023 16:23:10 +0000
-Message-ID: <240155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bisq-desktop: 1.9.9 -> 1.9.10
+Date: Tue, 27 Jun 2023 16:23:11 +0000
+Message-ID: <240155.patch.feeafd6f47f2@nixpkgs.nixlore.dev>
+In-Reply-To: <240155@nixpkgs.nixlore.dev>
+References: <240155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240155/commits/feeafd6f47f2a72a08037afdb6da8f79b44ba388
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-1. Update bisq-desktop to 1.9.10. See release notes https://github.com/bisq-network/bisq/releases/tag/v1.9.10
-2. Add HiDPI launcher and corresponding .desktop file.
-
-Replaces #229319
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240155
-base-commit: d3a2557f7c6ba2da80f919802259b7ecb6c98776
+ pkgs/applications/blockchains/bisq-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
+index 36bc0ebfb883..e4458dbf9a83 100644
+--- a/pkgs/applications/blockchains/bisq-desktop/default.nix
++++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
+@@ -34,11 +34,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bisq-desktop";
+-  version = "1.9.9";
++  version = "1.9.10";
+ 
+   src = fetchurl {
+     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
+-    sha256 = "0jisxzajsc4wfvxabvfzd0x9y1fxzg39fkhap1781q7wyi4ry9kd";
++    sha256 = "1p6hwamc3vzhfg4dgrmh0vf8cxi9s46a14pjnjdyg9zgn4dyr1nm";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick dpkg zip xz ];
