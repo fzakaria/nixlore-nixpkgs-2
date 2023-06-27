@@ -1,27 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-mobile: init
-Date: Tue, 27 Jun 2023 02:19:30 +0000
-Message-ID: <206054.rc1243061458@nixpkgs.nixlore.dev>
-In-Reply-To: <206054.rc1081908100@nixpkgs.nixlore.dev>
-References: <206054@nixpkgs.nixlore.dev> <206054.rc1081908100@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2023 02:40:09 +0000
+Message-ID: <206054.c1608640136@nixpkgs.nixlore.dev>
+In-Reply-To: <206054@nixpkgs.nixlore.dev>
+References: <206054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206054#discussion_r1243061458
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206054#issuecomment-1608640136
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/mobile-config.nix b/pkgs/applications/networking/browsers/firefox/mobile-config.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    }
-> +
-> +    defaultPref('general.useragent.override', 'Mozilla/5.0 (Android 11; Mobile; rv:96.0) Gecko/96.0 Firefox/96.0');
-> +    defaultPref('browser.urlbar.suggest.topsites', false);
-> +    defaultPref('browser.urlbar.suggest.engines', false);
-> +    defaultPref('browser.newtabpage.enabled', true);
-> +
-> +    // Enable android-style pinch-to-zoom
+hey, looks like we had two parallel implementations of this package out for PR. i notice this PR's at 3.1.0, whereas upstream is at 4.0.2.
 
-sorry to not address this before merging, if there is a good way to improve on this, please open a PR
+@bendlas if you have a moment, care to take a look over [here](https://github.com/NixOS/nixpkgs/pull/121356#issuecomment-1608619585) to weigh in? i just posted a patch there that gets us inline with upstream, but it's a pretty different approach than what just got merged, so i'm not sure the best way to proceed.
