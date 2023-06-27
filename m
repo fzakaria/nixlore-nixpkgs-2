@@ -1,31 +1,22 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.mkDriver: init
-Date: Tue, 27 Jun 2023 08:31:00 +0000
-Message-ID: <240075.patch.8ef3c5b70e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <240075@nixpkgs.nixlore.dev>
-References: <240075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.skodaconnect: 1.3.5 -> 1.3.6
+Date: Tue, 27 Jun 2023 08:32:38 +0000
+Message-ID: <240067.c1609041634@nixpkgs.nixlore.dev>
+In-Reply-To: <240067@nixpkgs.nixlore.dev>
+References: <240067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240075/commits/8ef3c5b70e8aac987594dde103da016915e0d6a8
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240067#issuecomment-1609041634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 240067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 11316d483343..517e0fff7095 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -18,6 +18,8 @@ let
-     else a;
- in
- rec {
-+  mkDriver = generic;
-+
-   # Official Unix Drivers - https://www.nvidia.com/en-us/drivers/unix/
-   # Branch/Maturity data - http://people.freedesktop.org/~aplattner/nvidia-versions.txt
- 
+  4 packages built:
+
+- python310Packages.skodaconnect
+- python310Packages.skodaconnect.dist
+- python311Packages.skodaconnect
+- python311Packages.skodaconnect.dist
