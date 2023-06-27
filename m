@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant: 1.2.2 -> 1.3.0
-Date: Tue, 27 Jun 2023 07:17:23 +0000
-Message-ID: <240047.c1608932449@nixpkgs.nixlore.dev>
-In-Reply-To: <240047@nixpkgs.nixlore.dev>
-References: <240047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Plenty of build fixes for ghc-9.6.x, particularly xmonad.
+Date: Tue, 27 Jun 2023 07:26:44 +0000
+Message-ID: <239920.merged.1687850804@nixpkgs.nixlore.dev>
+In-Reply-To: <239920@nixpkgs.nixlore.dev>
+References: <239920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240047#issuecomment-1608932449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239920
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qdrant qdrant.passthru.tests
+Merged into haskell-updates as 3f10b973145ecd37365a78e221fa8691b9b8c4c4.
