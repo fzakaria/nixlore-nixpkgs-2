@@ -1,20 +1,21 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.texlive.binaries: init
-Date: Tue, 27 Jun 2023 19:11:53 +0000
-Message-ID: <239804.c1610076369@nixpkgs.nixlore.dev>
-In-Reply-To: <239804@nixpkgs.nixlore.dev>
-References: <239804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orc: 0.4.33 -> 0.4.34
+Date: Tue, 27 Jun 2023 19:16:33 +0000
+Message-ID: <239731.r1501681143@nixpkgs.nixlore.dev>
+In-Reply-To: <239731@nixpkgs.nixlore.dev>
+References: <239731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239804#issuecomment-1610076369
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239731#pullrequestreview-1501681143
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: Looks like this is a well-known luajit issue thas has [been fixed upstream in 2020](https://github.com/LuaJIT/LuaJIT/commit/e9af1ab). But LuaJIT has't had a release or even a beta release since then and texlive vendors an older version (probably the last beta release?).
-> *sigh*
+Approved.
 
-Ok, then I'll mark luajit as broken on, uhm, everything aarch64-linux?
+LGTM
 
-We can try to backport the luajit fix later, or directly remove the luajit binary from bin.core.
+Changes look benign: https://cgit.freedesktop.org/gstreamer/orc/commit/?id=7d5bbada3f1c6cf34182abccf47a34d79b83fa97
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
