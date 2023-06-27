@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2023-06-19 -> 2023-06-26
-Date: Tue, 27 Jun 2023 12:00:46 +0000
-Message-ID: <240109.patch.d9ed65a69165@nixpkgs.nixlore.dev>
-In-Reply-To: <240109@nixpkgs.nixlore.dev>
-References: <240109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.mlt: add more modules
+Date: Tue, 27 Jun 2023 12:06:44 +0000
+Message-ID: <240106.c1609368393@nixpkgs.nixlore.dev>
+In-Reply-To: <240106@nixpkgs.nixlore.dev>
+References: <240106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240109/commits/d9ed65a691659b572e7abf12ae11b5c38803139f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240106#issuecomment-1609368393
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 240106` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 0f022fe26f32..044f19e93229 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -13,14 +13,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2023-06-19";
--  cargoSha256 = "sha256-aQZkiIRD5r5MSENjrtD2qM/h3ByYfYgOxYx62RgLX7o=";
-+  version = "2023-06-26";
-+  cargoSha256 = "sha256-ZA2FaEc2RHYhPllhf4ztpboEabglJRF2mfAJSoqLHtY=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    sha256 = "sha256-dzTROlAzRR8LIHEud2brANXDV8be1jsBV8aQynxj4UI=";
-+    sha256 = "sha256-5Jn/Nj/xgcjTT289Itng55GLUBTEIULPndl/XrGkUwQ=";
-   };
- 
-   cargoBuildFlags = [ "--bin" "rust-analyzer" "--bin" "rust-analyzer-proc-macro-srv" ];
+  2 packages built:
+
+- libsForQt5.mlt (plasma5Packages.mlt)
+- libsForQt5.mlt.dev (plasma5Packages.mlt.dev)
