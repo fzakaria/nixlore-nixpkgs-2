@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd: A volatile `/` (i.e. on a tmpfs) does not work with the systemd initrd and 9p mounts
-Date: Tue, 27 Jun 2023 20:50:10 +0000
-Message-ID: <240175.c1610193253@nixpkgs.nixlore.dev>
-In-Reply-To: <240175@nixpkgs.nixlore.dev>
-References: <240175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] maptool: 1.13.0 -> 1.13.1
+Date: Tue, 27 Jun 2023 20:50:50 +0000
+Message-ID: <240163.merged.1687899050@nixpkgs.nixlore.dev>
+In-Reply-To: <240163@nixpkgs.nixlore.dev>
+References: <240163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240175#issuecomment-1610193253
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240163
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added this to the `QEMU VM tests refactor` board because it will require a test when it is fixed.
+Merged into release-23.05 as 883a7b26331bd2162b0c01aecf41ccacd7218045.
