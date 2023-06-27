@@ -1,17 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
-Date: Tue, 27 Jun 2023 21:49:03 +0000
-Message-ID: <239739.r1501905532@nixpkgs.nixlore.dev>
-In-Reply-To: <239739@nixpkgs.nixlore.dev>
-References: <239739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: fix build of nano variant on non-ARM architectures
+Date: Tue, 27 Jun 2023 22:39:40 +0000
+Message-ID: <239561.r1501951907@nixpkgs.nixlore.dev>
+In-Reply-To: <239561@nixpkgs.nixlore.dev>
+References: <239561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739#pullrequestreview-1501905532
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239561#pullrequestreview-1501951907
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Just some small nitpicks
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
