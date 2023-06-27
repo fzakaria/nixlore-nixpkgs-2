@@ -1,15 +1,16 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
-Date: Mon, 26 Jun 2023 05:22:01 +0000
-Message-ID: <235990.merged.1687756921@nixpkgs.nixlore.dev>
-In-Reply-To: <235990@nixpkgs.nixlore.dev>
-References: <235990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.10.6 -> 8.10.7
+Date: Tue, 27 Jun 2023 12:44:02 +0000
+Message-ID: <235900.c1609429663@nixpkgs.nixlore.dev>
+In-Reply-To: <235900@nixpkgs.nixlore.dev>
+References: <235900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235900#issuecomment-1609429663
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e51b1a92e681d31a1e4013807e4164d21c9c159.
+Successfully created backport PR for `release-23.05`:
+- #240115
