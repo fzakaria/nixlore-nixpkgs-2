@@ -1,15 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Tue, 27 Jun 2023 12:52:43 +0000
-Message-ID: <238416.c1609443308@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: init at 2.3.3
+Date: Tue, 27 Jun 2023 14:35:01 +0000
+Message-ID: <238058.rc1243859098@nixpkgs.nixlore.dev>
+In-Reply-To: <238058.rc1243483821@nixpkgs.nixlore.dev>
+References: <238058@nixpkgs.nixlore.dev> <238058.rc1243483821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1609443308
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238058#discussion_r1243859098
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using [volare](https://codeberg.org/raboof/volare) (99% sway, 1% funky stuff) on nixos-unstable. TBH I don't know how to tell which GPU driver I'm using - lspci shows I have an Intel controller using the i915 kernel module and an NVIDIA 3D controller using nouveau.
+> diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    pkgs.gsl
+> +  ];
+> +  propagatedBuildInputs = [
+> +    numpy
+> +  ];
+> +
+> +  preCheck = ''
+> +    # have to move out of the source directory for some reason
+
+It seems that `cd tests` actually suffices.
