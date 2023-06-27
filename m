@@ -1,41 +1,30 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paperless-ngx: add leona as maintainer
-Date: Tue, 27 Jun 2023 23:47:54 +0000
-Message-ID: <240226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paperless-ngx: add leona as maintainer
+Date: Tue, 27 Jun 2023 23:47:55 +0000
+Message-ID: <240226.patch.379ac20fdac4@nixpkgs.nixlore.dev>
+In-Reply-To: <240226@nixpkgs.nixlore.dev>
+References: <240226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240226/commits/379ac20fdac4067e21320c1fbad7091c81808909
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Would like to speed up reviews, e.g. #232210 was open for around 2 weeks until someone reviewed
-and also contribute (more), as i'm an active paperless-ngx user.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240226
-base-commit: dde8c4b5df4d75d79c4342e7aea2aa7388c32877
+ pkgs/applications/office/paperless-ngx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index 1993a2895e36..2f77951980f5 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -289,6 +289,6 @@ python.pkgs.buildPythonApplication rec {
+     changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ lukegb gador erikarvstedt ];
++    maintainers = with maintainers; [ lukegb gador erikarvstedt leona ];
+   };
+ }
