@@ -1,42 +1,35 @@
-From: "jpts" <jpts@users.noreply.github.com>
+From: "jpts" <james@cleverley-prance.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] penelope: init at 0.9.2
-Date: Wed, 28 Jun 2023 21:55:59 +0000
-Message-ID: <240422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jpts
+Date: Wed, 28 Jun 2023 21:56:00 +0000
+Message-ID: <240422.patch.ee1c4d987ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <240422@nixpkgs.nixlore.dev>
+References: <240422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240422/commits/ee1c4d987ba2f09fca6727e1f37a6e4907248818
 X-GitHub-Login: jpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds `penelope`, a shell handler designed to be easy to use and intended to replace netcat when exploiting RCE vulnerabilities.
-
-https://github.com/brightio/penelope
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240422
-base-commit: 891a9ea22ba6261165dfbce1716ceecd965ec914
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4d54affecb36..1a63531753c9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8733,6 +8733,12 @@
+     githubId = 752510;
+     name = "Martin Potier";
+   };
++  jpts = {
++    email = "james+nixpkgs@cleverley-prance.uk";
++    github = "jpts";
++    githubId = 5352661;
++    name = "James Cleverley-Prance";
++  };
+   jqqqqqqqqqq = {
+     email = "jqqqqqqqqqq@gmail.com";
+     github = "jqqqqqqqqqq";
