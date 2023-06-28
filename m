@@ -1,19 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-npm-deps: add retry
-Date: Wed, 28 Jun 2023 12:44:48 +0000
-Message-ID: <238452.r1502998162@nixpkgs.nixlore.dev>
-In-Reply-To: <238452@nixpkgs.nixlore.dev>
-References: <238452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Wed, 28 Jun 2023 14:44:18 +0000
+Message-ID: <238177.c1611580002@nixpkgs.nixlore.dev>
+In-Reply-To: <238177@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238452#pullrequestreview-1502998162
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#issuecomment-1611580002
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I was cooking up a PR to change ureq out for minreq or isahc too, because it seemed the flakiness was mostly due to internal problems with ureq (and even with network trouble minreq did just fine where ureq didn't), but this is probably a good idea to have anyway
-
-Could you also make the hosted git URL tarball download use the same retry logic?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2373
