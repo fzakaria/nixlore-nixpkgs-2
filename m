@@ -1,38 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/haskell: FAQ entry on changing profiling settings globally
-Date: Wed, 28 Jun 2023 22:09:37 +0000
-Message-ID: <240424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/haskell: document {enable,disable}*Profiling functions
+Date: Wed, 28 Jun 2023 22:09:38 +0000
+Message-ID: <240424.patch.064b70ed59b7@nixpkgs.nixlore.dev>
+In-Reply-To: <240424@nixpkgs.nixlore.dev>
+References: <240424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240424/commits/064b70ed59b77f4b06be6c54b23e90f54b94b189
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240424
-base-commit: 7f96d460ff43de639b50fd0129781d91cd51d997
+ doc/languages-frameworks/haskell.section.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index 87da2e63663a..e478bde27b79 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -1066,6 +1066,18 @@ benchmark component.
+ `dontCoverage drv`
+ : Sets the `doCoverage` argument to `false` for `drv`.
+ 
++`enableExecutableProfiling drv`
++: Sets the `enableExecutableProfiling` argument to `true` for `drv`.
++
++`disableExecutableProfiling drv`
++: Sets the `enableExecutableProfiling` argument to `false` for `drv`.
++
++`enableLibraryProfiling drv`
++: Sets the `enableLibraryProfiling` argument to `true` for `drv`.
++
++`disableLibraryProfiling drv`
++: Sets the `enableLibraryProfiling` argument to `false` for `drv`.
++
+ #### Library functions in the Haskell package sets {#haskell-package-set-lib-functions}
+ 
+ Some library functions depend on packages from the Haskell package sets. Thus they are
