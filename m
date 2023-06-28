@@ -1,40 +1,60 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pip-build-hook.sh: Support $pipBuildFlags
-Date: Wed, 28 Jun 2023 07:05:27 +0000
-Message-ID: <240288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pip-build-hook.sh: Support $pipBuildFlags
+Date: Wed, 28 Jun 2023 07:05:28 +0000
+Message-ID: <240288.patch.e4897265734a@nixpkgs.nixlore.dev>
+In-Reply-To: <240288@nixpkgs.nixlore.dev>
+References: <240288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240288/commits/e4897265734a345ab264cf5b7ef53c2482b34e1b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See also https://github.com/NixOS/nixpkgs/pull/239969#discussion_r1244725236
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240288
-base-commit: b0a5a6b4131ef621027998d98ca2d86c9522e0fb
+ doc/languages-frameworks/python.section.md            |  2 ++
+ .../interpreters/python/hooks/pip-build-hook.sh       | 11 ++++++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index d9a13aef6e60..2b343941f3d6 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1187,6 +1187,8 @@ following are specific to `buildPythonPackage`:
+ * `pipInstallFlags ? []`: A list of strings. Arguments to be passed to `pip
+   install`. To pass options to `python setup.py install`, use
+   `--install-option`. E.g., `pipInstallFlags=["--install-option='--cpp_implementation'"]`.
++* `pipBuildFlags ? []`: A list of strings. Arguments to be passed to `pip
++  wheel`.
+ * `pythonPath ? []`: List of packages to be added into `$PYTHONPATH`. Packages
+   in `pythonPath` are not propagated (contrary to `propagatedBuildInputs`).
+ * `preShellHook`: Hook to execute commands before `shellHook`.
+diff --git a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+index 745f02e8c9bc..9de4c7d1dd0d 100644
+--- a/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pip-build-hook.sh
+@@ -1,13 +1,22 @@
+ # Setup hook to use for pip projects
+ echo "Sourcing pip-build-hook"
+ 
++declare -a pipBuildFlags
++
+ pipBuildPhase() {
+     echo "Executing pipBuildPhase"
+     runHook preBuild
+ 
+     mkdir -p dist
+     echo "Creating a wheel..."
+-    @pythonInterpreter@ -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .
++    @pythonInterpreter@ -m pip wheel \
++       --verbose \
++       --no-index \
++       --no-deps \
++       --no-clean \
++       --no-build-isolation \
++       --wheel-dir dist \
++       $pipBuildFlags .
+     echo "Finished creating a wheel..."
+ 
+     runHook postBuild
