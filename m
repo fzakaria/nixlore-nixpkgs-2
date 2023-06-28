@@ -1,77 +1,48 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] tests.haskell.shellFor: change package used in extraDependencies test
-Date: Wed, 28 Jun 2023 17:49:22 +0000
-Message-ID: <240387.patch.55b8958f7d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gitit: patch for Stackage LTS-21 compat
+Date: Wed, 28 Jun 2023 17:49:23 +0000
+Message-ID: <240387.patch.7f77b75171bd@nixpkgs.nixlore.dev>
 In-Reply-To: <240387@nixpkgs.nixlore.dev>
 References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/55b8958f7d7e76a3328e7287c8c7d7572d980f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/7f77b75171bdb36252dc3f9bfcca638e29f62a19
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit does the following two things:
-
-1.  Changes the Haskell package used in the extraDependencies test from
-    releaser to conduit.  The reason for this is that conduit is more
-    of a "core" package in Haskell, and it is more likely to always be
-    working.  (If conduit is not compiling, then large chunks of Hackage
-    won't be working.)
-
-2.  Tighten up the GHCi test to actually use the package from
-    extraDependencies.  It appears that GHCi can fail to import the
-    package from extraDependencies, and that doesn't cause GHCi to
-    return an error code, which means the test isn't actually testing
-    anything.
-
-    This new change makes it so that if the package from
-    extraDependencies is actually not included for some reason, then
-    this shellFor test should fail.
 ---
- pkgs/test/haskell/shellFor/default.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../haskell-modules/configuration-common.nix        | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/test/haskell/shellFor/default.nix b/pkgs/test/haskell/shellFor/default.nix
-index aa06ff6e52f8..83daf079cc0f 100644
---- a/pkgs/test/haskell/shellFor/default.nix
-+++ b/pkgs/test/haskell/shellFor/default.nix
-@@ -2,7 +2,11 @@
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9d2a93acc077..f9003e2739c6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1326,15 +1326,22 @@ self: super: {
+     Cabal-syntax = self.Cabal-syntax_3_10_1_0;
+   }));
  
- (haskellPackages.shellFor {
-   packages = p: [ p.constraints p.linear ];
--  extraDependencies = p: { libraryHaskellDepends = [ p.releaser ]; };
-+  # WARNING: When updating this, make sure that the libraries passed to
-+  # `extraDependencies` are not actually transitive dependencies of libraries in
-+  # `packages` above.  We explicitly want to test that it is possible to specify
-+  # `extraDependencies` that are not in the closure of `packages`.
-+  extraDependencies = p: { libraryHaskellDepends = [ p.conduit ]; };
-   nativeBuildInputs = [ cabal-install ];
-   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
-   unpackPhase = ''
-@@ -18,13 +22,19 @@
-     mkdir -p $HOME/.cabal
-     touch $HOME/.cabal/config
+-  # 2022-03-12: Pick patches from master for compat with Stackage Nightly
+-  # 2022-12-07: Lift bounds to allow dependencies shipped with LTS-20
+-  #             https://github.com/jgm/gitit/pull/683
++  # 2022-03-12: Pick patches from master for compat with Stackage LTS-21
++  # 2023-07-04: Lift bounds to allow dependencies shipped with LTS-21
++  # Both patches can be dropped when gitit-0.15.1.1 is part of nixpkgs
+   gitit = appendPatches [
+     (fetchpatch {
+       name = "gitit-fix-build-with-hoauth2-2.3.0.patch";
+       url = "https://github.com/jgm/gitit/commit/fd534c0155eef1790500c834e612ab22cf9b67b6.patch";
+       sha256 = "0hmlqkavn8hr0b4y4hxs1yyg0r79ylkzhzwy1dzbb3a2q86ydd2f";
+     })
++    (fetchpatch {
++      name = "gitit-stackage-lts-21.patch";
++      url = "https://github.com/jgm/gitit/commit/4f81022f976f3eac623748dfc67487ccdcdc1684.patch";
++      sha256 = "1a0qcw1aq9ax0a6wm35ybqc21h9i3ydv1iiq7vp3nnm5ka0ry7yh";
++      # Intermediate patches would be required to make this apply, let's use jailbreak
++      excludes = [ "gitit.cabal" "stack.yaml" ];
++    })
+   ] (doJailbreak super.gitit);
  
--    # Check extraDependencies.libraryHaskellDepends arg
-+    # Check that the extraDependencies.libraryHaskellDepends arg is correctly
-+    # picked up. This uses ghci to interpret a small Haskell program that uses
-+    # a package from extraDependencies.
-     ghci <<EOF
--    :m + Releaser.Primitives
--    :m + System.IO
--    writeFile "done" "done"
-+    :set -XOverloadedStrings
-+    :m + Conduit
-+    runResourceT $ connect (yield "done") (sinkFile "outfile")
-     EOF
--    [[ done == $(cat done) ]]
-+
-+    if [[ "done" != "$(cat outfile)" ]]; then
-+      echo "ERROR: extraDependencies appear not to be available in the environment"
-+      exit 1
-+    fi
- 
-     # Check packages arg
-     cabal v2-build --offline --verbose constraints linear --ghc-options="-O0 -j$NIX_BUILD_CORES"
+   # Test suite requires database
