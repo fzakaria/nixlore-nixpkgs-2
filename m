@@ -1,75 +1,133 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] haskellPackages.ShellCheck_0_8_0: remove
-Date: Wed, 28 Jun 2023 17:48:57 +0000
-Message-ID: <240387.patch.18ff756909d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] haskellPackages.pandoc-cli: Expose overriden dependencies
+Date: Wed, 28 Jun 2023 17:48:58 +0000
+Message-ID: <240387.patch.dbe2c9e2ba9d@nixpkgs.nixlore.dev>
 In-Reply-To: <240387@nixpkgs.nixlore.dev>
 References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/18ff756909d94a3ec1cd97da20c14eaec56b002a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/dbe2c9e2ba9df18cf2471c8cd5cd43fe16b65a6a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not needed since 049eb388ebaadc7905a7177f5df28788eed43a35
 ---
- .../configuration-hackage2nix/main.yaml       |  1 -
- .../haskell-modules/hackage-packages.nix      | 32 -------------------
- 2 files changed, 33 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 59 +++++++++++--------
+ .../configuration-hackage2nix/broken.yaml     |  2 -
+ .../haskell-modules/hackage-packages.nix      |  4 --
+ 3 files changed, 34 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f1b5d55ed534..4e002baa7909 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -134,7 +134,6 @@ extra-packages:
-   - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
-   - weeder == 2.4.*                     # 2023-02-02: preserve for GHC 9.2.*
-   - commonmark-extensions < 0.2.3.3     # 2022-12-17: required by emanote 1.0.0.0 (to avoid a bug in 0.2.3.3)
--  - ShellCheck == 0.8.0                 # 2022-12-28: required by haskell-ci 0.14.3
-   - retrie < 1.2.0.0                    # 2022-12-30: required for hls on ghc < 9.2
-   - ghc-tags == 1.5.*                   # 2023-02-18: preserve for ghc-lib == 9.2.*
-   - fourmolu == 0.10.1.0                # 2023-04-18: for hls-fourmolu-plugin 1.1.1.0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1378736d6761..d54e11f1d2f2 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1786,35 +1786,44 @@ self: super: {
+   # https://github.com/jgm/pandoc/issues/7163
+   pandoc = dontCheck super.pandoc;
+ 
+-  # This is sort of an unfortunate situation.
+-  #
+   # Since pandoc-3, the actual `pandoc` executable is in the pandoc-cli
+   # package.  It is no longer distributed in the pandoc package itself.  So for
+   # people that want to use the `pandoc` cli tool, they must use pandoc-cli.
+   #
+-  # The unfortunate thing is that LTS-21 includes pandoc-3.0, but there is no
+-  # release of pandoc-cli that supports pandoc-3.0.  The earliest release
+-  # of pandoc-cli effectively requires pandoc-3.1.  We need a bunch of
+-  # overrides to be able to build pandoc-cli with pandoc-3.0.
+-  pandoc-cli = super.pandoc-cli.overrideScope (self: super: {
+-    # pandoc-cli requires pandoc >= 3.1
+-    pandoc = self.pandoc_3_1_4;
+-
+-    # pandoc depends on crypton-connection, which requires tls >= 1.7
+-    tls = self.tls_1_7_0;
+-
+-    # pandoc depends on http-client-tls, which only starts depending
+-    # on crypton-connection in http-client-tls-0.3.6.2.
+-    http-client-tls = self.http-client-tls_0_3_6_2;
+-
+-    # pandoc requires recent versions of skylighting
+-    skylighting = self.skylighting_0_13_3;
+-    skylighting-core = self.skylighting-core_0_13_3;
+-
+-    # broken in haskellPackages
+-    pandoc-lua-engine = markUnbroken super.pandoc-lua-engine;
+-    pandoc-server = markUnbroken super.pandoc-server;
+-  });
++  # The unfortunate thing is that LTS-21 includes no possible build plan for
++  # pandoc-cli, because pandoc-cli pandoc-lua-engine are not in LTS 21.
++  # To get pandoc-lua-engine building we need either to downgrade a ton 
++  # of hslua-module-* packages from stackage or use pandoc 3.1 although
++  # LTS contains pandoc 3.0.
++  inherit (let
++    pandoc-cli-overlay = self: super: {
++      # pandoc-cli requires pandoc >= 3.1
++      pandoc = self.pandoc_3_1_4;
++
++      # pandoc depends on crypton-connection, which requires tls >= 1.7
++      tls = self.tls_1_7_0;
++
++      # pandoc depends on http-client-tls, which only starts depending
++      # on crypton-connection in http-client-tls-0.3.6.2.
++      http-client-tls = self.http-client-tls_0_3_6_2;
++
++      # pandoc requires recent versions of skylighting
++      skylighting = self.skylighting_0_13_3;
++      skylighting-core = self.skylighting-core_0_13_3;
++    };
++  in {
++    pandoc-cli = super.pandoc-cli.overrideScope pandoc-cli-overlay;
++    pandoc_3_1_4 = doDistribute (super.pandoc_3_1_4.overrideScope pandoc-cli-overlay);
++    skylighting_0_13_3 = doDistribute (super.skylighting_0_13_3.overrideScope pandoc-cli-overlay);
++    skylighting-core_0_13_3 = doDistribute (super.skylighting-core_0_13_3.overrideScope pandoc-cli-overlay);
++    pandoc-lua-engine = super.pandoc-lua-engine.overrideScope pandoc-cli-overlay;
++  })
++    pandoc-cli
++    pandoc_3_1_4
++    skylighting_0_13_3
++    skylighting-core_0_13_3
++    pandoc-lua-engine
++    ;
+ 
+   crypton-x509 =
+     lib.pipe
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 8b6a26ea0bbd..e3821947cd24 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3858,12 +3858,10 @@ broken-packages:
+   - pandoc-filter-indent
+   - pandoc-include
+   - pandoc-lens
+-  - pandoc-lua-engine
+   - pandoc-markdown-ghci-filter
+   - pandoc-placetable
+   - pandoc-plantuml-diagrams
+   - pandoc-pyplot
+-  - pandoc-server
+   - pandoc-unlit
+   - pandoc-utils
+   - pandora
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 7437ff6d085a..12b7c4334b21 100644
+index 12b7c4334b21..3d33889a46a3 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -18883,38 +18883,6 @@ self: {
-        hydraPlatforms = lib.platforms.none;
+@@ -216708,8 +216708,6 @@ self: {
+        ];
+        description = "Lua engine to power custom pandoc conversions";
+        license = lib.licenses.gpl2Plus;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
       }) {};
  
--  "ShellCheck_0_8_0" = callPackage
--    ({ mkDerivation, aeson, array, base, bytestring, containers
--     , deepseq, Diff, directory, filepath, mtl, parsec, process
--     , QuickCheck, regex-tdfa
--     }:
--     mkDerivation {
--       pname = "ShellCheck";
--       version = "0.8.0";
--       sha256 = "05jlapp4m997w36h2wszdxz9gvczdczaylypsbn14jqpb650w232";
--       revision = "1";
--       editedCabalFile = "1c942n7lz59b0acvppg25k01f87rj3icrza9pfp9mlpiwaq1y8qw";
--       isLibrary = true;
--       isExecutable = true;
--       libraryHaskellDepends = [
--         aeson array base bytestring containers deepseq Diff directory
--         filepath mtl parsec process QuickCheck regex-tdfa
--       ];
--       executableHaskellDepends = [
--         aeson array base bytestring containers deepseq Diff directory
--         filepath mtl parsec QuickCheck regex-tdfa
--       ];
--       testHaskellDepends = [
--         aeson array base bytestring containers deepseq Diff directory
--         filepath mtl parsec QuickCheck regex-tdfa
--       ];
--       description = "Shell script analysis tool";
--       license = lib.licenses.gpl3Only;
+   "pandoc-lua-marshal" = callPackage
+@@ -216907,8 +216905,6 @@ self: {
+        ];
+        description = "Pandoc document conversion as an HTTP servant-server";
+        license = lib.licenses.gpl2Plus;
 -       hydraPlatforms = lib.platforms.none;
--       mainProgram = "shellcheck";
--       maintainers = [ lib.maintainers.zowoq ];
--     }) {};
--
-   "ShellCheck" = callPackage
-     ({ mkDerivation, aeson, array, base, bytestring, containers
-      , deepseq, Diff, directory, fgl, filepath, mtl, parsec, process
+-       broken = true;
+      }) {};
+ 
+   "pandoc-sidenote" = callPackage
