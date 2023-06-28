@@ -1,28 +1,15 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2023.1.2 -> 2023.1.4
-Date: Wed, 28 Jun 2023 21:42:02 +0000
-Message-ID: <239257.c1612144980@nixpkgs.nixlore.dev>
-In-Reply-To: <239257@nixpkgs.nixlore.dev>
-References: <239257@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions.vadimcn.vscode-lldb: python interpreter fails with invalid pathname on module load
+Date: Wed, 28 Jun 2023 23:15:18 +0000
+Message-ID: <239403.c1612228094@nixpkgs.nixlore.dev>
+In-Reply-To: <239403@nixpkgs.nixlore.dev>
+References: <239403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239257#issuecomment-1612144980
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239403#issuecomment-1612228094
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- jetbrains.clion
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.phpstorm
-- jetbrains.pycharm-community
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.webstorm
+I have looked at the package and have fixed it locally (tested on nixos + neovim + dap, &str's are now deref'ed and show the underlying u8 slice), will see about sending in a pr ~~tomorrow~~ soon.
