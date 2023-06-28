@@ -1,40 +1,87 @@
-From: "samoht9277" <samoht9277@users.noreply.github.com>
+From: "samoht9277" <totobighouse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cairo-lang: init at 2.0.0
-Date: Wed, 28 Jun 2023 19:38:06 +0000
-Message-ID: <240400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added cairo-lang custom package
+Date: Wed, 28 Jun 2023 19:38:07 +0000
+Message-ID: <240400.patch.17565ba6abd4@nixpkgs.nixlore.dev>
+In-Reply-To: <240400@nixpkgs.nixlore.dev>
+References: <240400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240400/commits/17565ba6abd4c8965187051912ea27c763d3af0a
 X-GitHub-Login: samoht9277
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Custom [cairo-lang](https://cairo-by-example.com/) installer for @LambdaClass.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240400
-base-commit: 82a4b569eaddf176561ed108b10e9161583ab4c8
+ .../compilers/cairo-lang/default.nix          |  8 ++++
+ .../compilers/cairo-lang/derivation.nix       | 46 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/compilers/cairo-lang/default.nix
+ create mode 100644 pkgs/development/compilers/cairo-lang/derivation.nix
+
+diff --git a/pkgs/development/compilers/cairo-lang/default.nix b/pkgs/development/compilers/cairo-lang/default.nix
+new file mode 100644
+index 000000000000..2eb7a7af07bf
+--- /dev/null
++++ b/pkgs/development/compilers/cairo-lang/default.nix
+@@ -0,0 +1,8 @@
++{ pkgs ? import <nixpkgs> {} }:
++pkgs.mkShell {
++    name = "cairo-lang";
++    shellHook = ''
++      nix-build derivation.nix
++      PATH=$PATH:$(readlink -f ./result)/bin/
++    '';
++}
+diff --git a/pkgs/development/compilers/cairo-lang/derivation.nix b/pkgs/development/compilers/cairo-lang/derivation.nix
+new file mode 100644
+index 000000000000..e03b926c9b2e
+--- /dev/null
++++ b/pkgs/development/compilers/cairo-lang/derivation.nix
+@@ -0,0 +1,46 @@
++with import <nixpkgs> {};
++#{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "cairo-lang";
++  version = "2.0.0-rc4";
++
++  src = fetchurl {
++    url = "https://github.com/starkware-libs/cairo/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "e3dd3ce3f9ab5b69c44d01b13777d92516dcd830efb6a3d2cd46915d4f03e8a9";
++  };
++
++  buildInputs = [git rustup gcc libiconv];
++
++  configurePhase = ''
++    export HOME=$(pwd)
++    rustup override set stable
++    rustup update
++  '';
++
++  buildPhase = ''
++    export HOME=$(pwd)
++    cargo build --all --release --manifest-path ./Cargo.toml
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin/
++
++    mv "./target/release/cairo-compile" $out/bin/
++    mv "./target/release/cairo-format" $out/bin/
++    mv "./target/release/cairo-language-server" $out/bin/
++    mv "./target/release/cairo-run" $out/bin/
++    mv "./target/release/cairo-test" $out/bin/
++    mv "./target/release/sierra-compile" $out/bin/
++    mv "./target/release/starknet-compile" $out/bin/
++    mv "./target/release/starknet-sierra-compile" $out/bin/
++  '';
++
++  meta = with lib; {
++    description = "Cairo language instalation";
++    homepage = "https://cairo-by-example.com/";
++    sourceProvenance = with sourceTypes; [ fromSource ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ samoht9277 ];
++  };
++}
