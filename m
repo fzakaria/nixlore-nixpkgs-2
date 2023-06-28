@@ -1,16 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 5.6.1-59.184 -> 5.7.0-61.129
-Date: Wed, 28 Jun 2023 07:26:42 +0000
-Message-ID: <232415.c1610907324@nixpkgs.nixlore.dev>
-In-Reply-To: <232415@nixpkgs.nixlore.dev>
-References: <232415@nixpkgs.nixlore.dev>
+Subject: Re: acme: (Initial) Generation of multiple certs can be triggered concurrently, causing high system load
+Date: Wed, 28 Jun 2023 09:09:30 +0000
+Message-ID: <232505.c1611048685@nixpkgs.nixlore.dev>
+In-Reply-To: <232505@nixpkgs.nixlore.dev>
+References: <232505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232415#issuecomment-1610907324
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232505#issuecomment-1611048685
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the trouble :see_no_evil: 
-Btw @jensbin next time you don't have to split it in to two PRs, just one commit per updated package, it is fine if they are in the same PR.
+@emilazy Thanks for pointing me towards this. Unfortunately the existing PR might have a different direction right now. https://github.com/systemd/systemd/issues/28075#issuecomment-1611025617
+
+Let's wait on how this develops for a few days, depending on this I'll decide on whether to get started with a custom locking solution instead.
