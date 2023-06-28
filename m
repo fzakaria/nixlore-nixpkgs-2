@@ -1,21 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gcc: use standard builder instead of custom builder.sh
-Date: Wed, 28 Jun 2023 05:45:32 +0000
-Message-ID: <237856.c1610776361@nixpkgs.nixlore.dev>
-In-Reply-To: <237856@nixpkgs.nixlore.dev>
-References: <237856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.menhirLib: 20220210 -> 20230608
+Date: Wed, 28 Jun 2023 09:00:31 +0000
+Message-ID: <238050.rc1244912781@nixpkgs.nixlore.dev>
+In-Reply-To: <238050.rc1244298469@nixpkgs.nixlore.dev>
+References: <238050@nixpkgs.nixlore.dev> <238050.rc1244298469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237856#issuecomment-1610776361
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238050#discussion_r1244912781
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having said that `wineWowPackages.waylandFull.stdenv.cc.cc` (a dependency of `wineWowPackages.waylandFull`) somehoow fails to build for me now.
+> diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+> @@ -1,6 +1,7 @@
+>  { stdenv
+>  , lib
+>  , fetchFromGitLab
+> +, fetchpatch
 
-Yeah, I'm seeing this too.  Investigating.
-
-Note: this is `multiStdenv.cc.cc`.
-
-.. which is `gcc_multi.cc`
+Forgot to remove it, will fix
