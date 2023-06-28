@@ -1,19 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild build-vm-with-bootloader` size + hang regression
-Date: Wed, 28 Jun 2023 09:48:57 +0000
-Message-ID: <240086.c1611106118@nixpkgs.nixlore.dev>
-In-Reply-To: <240086@nixpkgs.nixlore.dev>
-References: <240086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add xfce-polkit
+Date: Wed, 28 Jun 2023 10:02:26 +0000
+Message-ID: <240110.rc1244989698@nixpkgs.nixlore.dev>
+In-Reply-To: <240110.rc1243702032@nixpkgs.nixlore.dev>
+References: <240110@nixpkgs.nixlore.dev> <240110.rc1243702032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240086#issuecomment-1611106118
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244989698
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] and LKL is definitely also a second problem in the whole thing.
+> diff --git a/pkgs/desktops/xfce/core/xfce-polkit/default.nix b/pkgs/desktops/xfce/core/xfce-polkit/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    description = "A simple PolicyKit authentication agent for XFCE";
+> +    homepage = "https://github.com/ncopa/xfce-polkit";
+> +    license = [ licenses.gpl2Plus ];
+> +    platforms = platforms.unix;
+> +    maintainers = teams.xfce.members;
 
-At least for ext4 we can use `mkfs.ext4 -d ./root-directory [...]` instead of lkl/cptofs: https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-ext4-fs.nix.
-
-(I guess ideally there would be only one "make disk image/fs" implementation, but apparently we already have multiple ones in `nixos/lib/make-*.nix`.)
+done
