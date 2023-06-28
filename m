@@ -1,56 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.traitlets: cleanup dependencies, change homepage to be more usefull
-Date: Wed, 28 Jun 2023 20:46:06 +0000
-Message-ID: <240412.patch.e13f4e9919a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.qtconsole: add missing dependency on ipython_genutils
+Date: Wed, 28 Jun 2023 20:46:07 +0000
+Message-ID: <240412.patch.20dc5d317905@nixpkgs.nixlore.dev>
 In-Reply-To: <240412@nixpkgs.nixlore.dev>
 References: <240412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240412/commits/e13f4e9919a443d585b96f0130cd884313563a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240412/commits/20dc5d3179058e6f7be4b4cf94502ab28595a92f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/traitlets/default.nix          | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/qtconsole/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/traitlets/default.nix b/pkgs/development/python-modules/traitlets/default.nix
-index e3f6f5e7bfb0..aa37946026f9 100644
---- a/pkgs/development/python-modules/traitlets/default.nix
-+++ b/pkgs/development/python-modules/traitlets/default.nix
-@@ -1,13 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, glibcLocales
--, pytest
--, mock
--, ipython_genutils
--, decorator
-+, pytestCheckHook
- , pythonOlder
--, six
- , hatchling
- }:
+diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
+index 519eb31a5b1e..57b16e254fcf 100644
+--- a/pkgs/development/python-modules/qtconsole/default.nix
++++ b/pkgs/development/python-modules/qtconsole/default.nix
+@@ -4,6 +4,7 @@
+ , ipykernel
+ , jupyter-core
+ , jupyter-client
++, ipython_genutils
+ , pygments
+ , pyqt5
+ , pytestCheckHook
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
  
-@@ -23,16 +18,12 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [ hatchling ];
--  nativeCheckInputs = [ glibcLocales pytest mock ];
--  propagatedBuildInputs = [ ipython_genutils decorator six ];
- 
--  checkPhase = ''
--    LC_ALL="en_US.UTF-8" py.test
--  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "Traitlets Python config system";
--    homepage = "https://ipython.org/";
-+    homepage = "https://github.com/ipython/traitlets";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fridh ];
-   };
+   propagatedBuildInputs = [
+     ipykernel
++    ipython_genutils
+     jupyter-core
+     jupyter-client
+     pygments
