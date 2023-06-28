@@ -1,43 +1,29 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain: 0.0.216 -> 0.0.218
-Date: Wed, 28 Jun 2023 13:53:06 +0000
-Message-ID: <240343.patch.f530044bda49@nixpkgs.nixlore.dev>
-In-Reply-To: <240343@nixpkgs.nixlore.dev>
-References: <240343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
+Date: Wed, 28 Jun 2023 13:53:18 +0000
+Message-ID: <240329.rc1245248814@nixpkgs.nixlore.dev>
+In-Reply-To: <240329.rc1245209043@nixpkgs.nixlore.dev>
+References: <240329@nixpkgs.nixlore.dev> <240329.rc1245209043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240343/commits/f530044bda49402edaeba37c8732cdde8aa2ed91
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1245248814
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.216...v0.0.218
+> diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  overrides = poetry2nix.defaultPoetryOverrides.extend (self: super: {
+> +    comtypes = super.comtypes.overridePythonAttrs
+> +      ( old: { buildInputs = (old.buildInputs or [ ]) ++ [ super.setuptools ]; });
+> +    anitopy = super.anitopy.overridePythonAttrs
+> +      ( old: { buildInputs = (old.buildInputs or [ ]) ++ [ super.setuptools ]; });
+> +    anchor-kr = super.anchor-kr.overridePythonAttrs
+> +      ( old: { buildInputs = (old.buildInputs or [ ]) ++ [ super.setuptools ]; });
+> +  });
 
-Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.218
----
- pkgs/development/python-modules/langchain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Visit https://nixos.org/manual/nixpkgs/unstable/ and search for
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 07cc537d019f..ee16723f3afd 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -77,7 +77,7 @@
- 
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.0.216";
-+  version = "0.0.218";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -86,7 +86,7 @@ buildPythonPackage rec {
-     owner = "hwchase17";
-     repo = "langchain";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-g01EMquASxXl9drLhKtTwG9+gSa17aBq0c8UXcErCjI=";
-+    hash = "sha256-8ru3Rp1bRLVivfXAFNfZYfV3DgHuHNEuCrKoqL1O0zo=";
-   };
- 
-   postPatch = ''
+> Python library packages in Nixpkgs
