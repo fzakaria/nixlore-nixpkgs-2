@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.alexapy: init at 1.26.8
-Date: Wed, 28 Jun 2023 08:08:50 +0000
-Message-ID: <240282.c1610961620@nixpkgs.nixlore.dev>
-In-Reply-To: <240282@nixpkgs.nixlore.dev>
-References: <240282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: 0.10.0 -> 0.10.1
+Date: Wed, 28 Jun 2023 08:10:53 +0000
+Message-ID: <240291.r1502528814@nixpkgs.nixlore.dev>
+In-Reply-To: <240291@nixpkgs.nixlore.dev>
+References: <240291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240282#issuecomment-1610961620
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240291#pullrequestreview-1502528814
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.alexapy
-- python310Packages.alexapy.dist
-- python311Packages.alexapy
-- python311Packages.alexapy.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
