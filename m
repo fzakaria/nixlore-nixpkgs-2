@@ -1,40 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/limesurvey: enable createLocally with postgres
-Date: Wed, 28 Jun 2023 12:47:20 +0000
-Message-ID: <240331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limesurvey: enable createLocally with postgres
+Date: Wed, 28 Jun 2023 12:47:21 +0000
+Message-ID: <240331.patch.134ff06f1d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <240331@nixpkgs.nixlore.dev>
+References: <240331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240331/commits/134ff06f1d5eb89e4790c67fef4b9ac08fc3ac9f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Just adding the option to create the database locally with postgresql as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240331
-base-commit: 3b136020134c81d3b1c920503379412f1888ec1a
+ nixos/modules/services/web-apps/limesurvey.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/limesurvey.nix b/nixos/modules/services/web-apps/limesurvey.nix
+index 920e6928ef5c..3b4e3a74b89d 100644
+--- a/nixos/modules/services/web-apps/limesurvey.nix
++++ b/nixos/modules/services/web-apps/limesurvey.nix
+@@ -171,9 +171,6 @@ in
+   config = mkIf cfg.enable {
+ 
+     assertions = [
+-      { assertion = cfg.database.createLocally -> cfg.database.type == "mysql";
+-        message = "services.limesurvey.createLocally is currently only supported for database type 'mysql'";
+-      }
+       { assertion = cfg.database.createLocally -> cfg.database.user == user;
+         message = "services.limesurvey.database.user must be set to ${user} if services.limesurvey.database.createLocally is set true";
+       }
+@@ -224,6 +221,16 @@ in
+       ];
+     };
+ 
++    services.postgresql = mkIf pgsqlLocal {
++      enable = true;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = cfg.database.user;
++          ensurePermissions = { "DATABASE ${cfg.database.name}" = "ALL PRIVILEGES"; };
++        }
++      ];
++    };
++
+     services.phpfpm.pools.limesurvey = {
+       inherit user group;
+       phpPackage = pkgs.php81;
