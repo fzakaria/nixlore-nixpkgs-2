@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kanjidraw
-Date: Wed, 28 Jun 2023 12:19:03 +0000
-Message-ID: <240103.closed.1687954743@nixpkgs.nixlore.dev>
-In-Reply-To: <240103@nixpkgs.nixlore.dev>
-References: <240103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add wing
+Date: Wed, 28 Jun 2023 12:20:23 +0000
+Message-ID: <240140.r1502955693@nixpkgs.nixlore.dev>
+In-Reply-To: <240140@nixpkgs.nixlore.dev>
+References: <240140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240103
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240140#pullrequestreview-1502955693
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
