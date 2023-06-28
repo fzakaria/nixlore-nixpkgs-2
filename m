@@ -1,40 +1,42 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix tuxedo-keyboard build on kernel >= 6.4
-Date: Wed, 28 Jun 2023 06:19:36 +0000
-Message-ID: <240276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuxedo-keyboard: 3.2.5 -> unstable-2023-06-19
+Date: Wed, 28 Jun 2023 06:19:37 +0000
+Message-ID: <240276.patch.d665da13eb81@nixpkgs.nixlore.dev>
+In-Reply-To: <240276@nixpkgs.nixlore.dev>
+References: <240276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240276/commits/d665da13eb817b26d921308a8b6c876a8d0d1f47
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix the tuxedo-keyboard build on 6.4 kernel by switching to recent master commit and adding a patch (that was also submitted as https://github.com/tuxedocomputers/tuxedo-keyboard/pull/162 to upstream some time ago).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This includes changes needed to build on kernel >= 6.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240276
-base-commit: b40eaf233717e7f8d4368f974759c2a8f151052f
+ pkgs/os-specific/linux/tuxedo-keyboard/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+index e6eccaa51d7e..e40587932c8d 100644
+--- a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+@@ -2,13 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tuxedo-keyboard-${kernel.version}";
+-  version = "3.2.5";
++  version = "unstable-2023-06-19";
++  # using unstable for now to allow building on linux kernels >= 6.4
++  # switch back to stable once a release containing 04112f65ec4099d43bca8c00acc61f3a2c0e185f is available
+ 
+   src = fetchFromGitHub {
+     owner = "tuxedocomputers";
+     repo = "tuxedo-keyboard";
+-    rev = "v${version}";
+-    hash = "sha256-pSGshUyim06Sqkp5QFzhUjeIz/N3aORvVt6DEyzQLaU=";
++    rev = "04112f65ec4099d43bca8c00acc61f3a2c0e185f";
++    hash = "sha256-SkSv9XHIMU+DplzJBegifBB88/AEGSqOf01GX7rtvXM=";
+   };
+ 
+   buildInputs = [
