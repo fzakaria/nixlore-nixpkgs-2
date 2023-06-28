@@ -1,108 +1,44 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doomrunner: init at 1.7.2
-Date: Wed, 28 Jun 2023 17:39:20 +0000
-Message-ID: <240386.patch.baf5010b3c35@nixpkgs.nixlore.dev>
-In-Reply-To: <240386@nixpkgs.nixlore.dev>
-References: <240386@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: default GHC 9.2 -> 9.4, Stackage 21 and hackage update
+Date: Wed, 28 Jun 2023 17:48:27 +0000
+Message-ID: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240386/commits/baf5010b3c35cfa92766c89784db076be905f18a
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doomrunner: fix case
+### This Merge
 
-doomrunner: implement suggestions
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-doomrunner: made suggested changes
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-doomrunner: move desktopitem
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-doomrunner: fix meta var
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
 ---
- pkgs/games/doom-ports/doomrunner/default.nix | 60 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/games/doom-ports/doomrunner/default.nix
 
-diff --git a/pkgs/games/doom-ports/doomrunner/default.nix b/pkgs/games/doom-ports/doomrunner/default.nix
-new file mode 100644
-index 000000000000..17048d57630f
---- /dev/null
-+++ b/pkgs/games/doom-ports/doomrunner/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, stdenv
-+, qtbase
-+, qmake
-+, makeDesktopItem
-+, wrapQtAppsHook
-+, imagemagick
-+, fetchFromGitHub
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "doomrunner";
-+  version = "1.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "Youda008";
-+    repo = "DoomRunner";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-a+f1L7WKdSwMlmXvvIkN+CPvW7Wh0gr4WuXsYKotfPE=";
-+  };
-+
-+  buildInputs = [ qtbase ];
-+  nativeBuildInputs = [ qmake wrapQtAppsHook imagemagick ];
-+
-+  makeFlags = [
-+    "INSTALL_ROOT=${placeholder "out"}"
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/{bin,share/applications}
-+    install -Dm755 $out/usr/bin/DoomRunner $out/bin/DoomRunner
-+
-+    for size in 16 24 32 48 64 128; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      convert -background none -resize "$size"x"$size" $PWD/Resources/DoomRunner.ico -flatten $out/share/icons/hicolor/"$size"x"$size"/apps/DoomRunner.png
-+    done;
-+
-+    install -m 444 -D "$desktopItem/share/applications/"* -t $out/share/applications/
-+    rm -rf $out/usr
-+  '';
-+
-+  desktopItem = makeDesktopItem {
-+    name = "DoomRunner";
-+    desktopName = "DoomRunner";
-+    comment = "Preset-oriented graphical launcher of ZDoom and derivatives";
-+    categories = [ "Game" ];
-+    icon = "DoomRunner";
-+    type = "Application";
-+    exec = "DoomRunner";
-+  };
-+
-+  meta = with lib; {
-+    description = "Graphical launcher of ZDoom and derivatives";
-+    homepage = "https://github.com/Youda008/DoomRunner/";
-+    changelog = "https://github.com/Youda008/DoomRunner/blob/${finalAttrs.src.rev}/changelog.txt";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ keenanweaver ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7581f2f2cda5..117cf1b9bc59 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36463,6 +36463,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
-+  doomrunner = qt5.callPackage ../games/doom-ports/doomrunner { };
-+
-   chocolate-doom = callPackage ../games/doom-ports/chocolate-doom { };
- 
-   crispy-doom = callPackage ../games/doom-ports/crispy-doom { };
+This is the follow-up to #236431. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+Closes #221165.
+Closes #243984.
+Closes #220647.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240387
+base-commit: 3a4013b30f92fe571bdc89bc04fe8331020da833
