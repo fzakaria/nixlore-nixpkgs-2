@@ -1,21 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Linux kernel updates 2023-06-28
-Date: Wed, 28 Jun 2023 22:58:59 +0000
-Message-ID: <240397.r1504331846@nixpkgs.nixlore.dev>
-In-Reply-To: <240397@nixpkgs.nixlore.dev>
-References: <240397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nose3: init at 1.3.8
+Date: Wed, 28 Jun 2023 23:04:52 +0000
+Message-ID: <240416.c1612221956@nixpkgs.nixlore.dev>
+In-Reply-To: <240416@nixpkgs.nixlore.dev>
+References: <240416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240397#pullrequestreview-1504331846
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240416#issuecomment-1612221956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Currently on 6.4, diff LGTM, no changes built/evaled.
-
-Great news on the new anthraxx/linux-hardened patchset for 6.3; thought those were some goners on none LTS releases. :3
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+@ofborg build python310Packages.nose3
