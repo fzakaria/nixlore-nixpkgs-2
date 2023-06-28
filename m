@@ -1,129 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-storage: 2.9.0 -> 2.10.0
-Date: Wed, 28 Jun 2023 10:22:33 +0000
-Message-ID: <240204.c1611151035@nixpkgs.nixlore.dev>
-In-Reply-To: <240204@nixpkgs.nixlore.dev>
-References: <240204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
+Date: Wed, 28 Jun 2023 10:34:04 +0000
+Message-ID: <240234.rc1245021614@nixpkgs.nixlore.dev>
+In-Reply-To: <240234.rc1244678800@nixpkgs.nixlore.dev>
+References: <240234@nixpkgs.nixlore.dev> <240234.rc1244678800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240204#issuecomment-1611151035
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234#discussion_r1245021614
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +, pendulum
+> +, pytest-mock
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mashumaro";
+> +  version = "3.8.1";
+> +  format = "pyproject";
 
-  2 packages marked as broken and skipped:
+I wasn't sure about this so I did some research. TLDR: I still think `pyproject` format is appropriate, and I'll explain (but I can be convinced otherwise).
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
+[PEP 518](https://peps.python.org/pep-0518/#build-system-table) defines the `build-system-table` section and specifies that, when it's missing, it should default to:
 
-  24 packages failed to build:
+```
+[build-system]
+# Minimum requirements for the build system to execute.
+requires = ["setuptools", "wheel"]  # PEP 508 specifications.
+```
 
-- openai-full
-- openai-full.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- tts
-- tts.dist
+[PEP 517](https://peps.python.org/pep-0517/) introduces the `build-backend` key that is specified in the setuptools documentation. It says:
 
-  79 packages built:
+> If the pyproject.toml file is absent, or the build-backend key is missing, the source tree is not using this specification, and tools should revert to the legacy behaviour of running setup.py (either directly, or by implicitly invoking the setuptools.build_meta:__legacy__ backend).
 
-- barman
-- barman.dist
-- baserow
-- baserow.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- mycli
-- mycli.dist
-- python310Packages.django-storages
-- python310Packages.django-storages.dist
-- python310Packages.duckdb
-- python310Packages.duckdb-engine
-- python310Packages.duckdb-engine.dist
-- python310Packages.duckdb.dist
-- python310Packages.dvc-gs
-- python310Packages.dvc-gs.dist
-- python310Packages.filedepot
-- python310Packages.filedepot.dist
-- python310Packages.fuzzytm
-- python310Packages.fuzzytm.dist
-- python310Packages.gcsfs
-- python310Packages.gcsfs.dist
-- python310Packages.gensim
-- python310Packages.gensim.dist
-- python310Packages.google-cloud-automl
-- python310Packages.google-cloud-automl.dist
-- python310Packages.google-cloud-bigquery
-- python310Packages.google-cloud-bigquery.dist
-- python310Packages.google-cloud-storage
-- python310Packages.google-cloud-storage.dist
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python310Packages.pathy
-- python310Packages.pathy.dist
-- python310Packages.ray
-- python310Packages.ray.dist
-- python310Packages.smart-open
-- python310Packages.smart-open.dist
-- python310Packages.sqlglot
-- python310Packages.sqlglot.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- snakemake
-- snakemake.dist
-- tandoor-recipes
-- wal_e
-- wal_e.dist
+What I interpret from this is that all of the tools we use in the Python ecosystem are already required to fall back to using setuptools and setup.py when build-backend is missing.
+
+Given this, I feel like the presence of pyproject.toml should be enough to trigger switching the format. Then, if upstream incorporates PEP 517, it will happen transparently.
