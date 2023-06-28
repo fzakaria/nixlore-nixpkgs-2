@@ -1,15 +1,15 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "abustany" <abustany@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Update packages from libimobiledevice repository
-Date: Tue, 27 Jun 2023 20:38:49 +0000
-Message-ID: <236033.c1610179853@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 08:27:14 +0000
+Message-ID: <236033.r1502559698@nixpkgs.nixlore.dev>
 In-Reply-To: <236033@nixpkgs.nixlore.dev>
 References: <236033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033#issuecomment-1610179853
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236033#pullrequestreview-1502559698
+X-GitHub-Login: abustany
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress?
+`ios-webkit-debug-proxy` changes look good to me :+1: I can't really comment on the other changes, I don't think they affect the debug proxy.
