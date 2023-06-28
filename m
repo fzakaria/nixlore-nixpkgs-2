@@ -1,15 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Wed, 28 Jun 2023 16:46:08 +0000
-Message-ID: <238416.c1611762409@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: init at 2.3.3
+Date: Wed, 28 Jun 2023 17:53:13 +0000
+Message-ID: <238058.rc1245572058@nixpkgs.nixlore.dev>
+In-Reply-To: <238058.rc1243484634@nixpkgs.nixlore.dev>
+References: <238058@nixpkgs.nixlore.dev> <238058.rc1243484634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1611762409
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238058#discussion_r1245572058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just experienced this reliably independent of the power profile on a new machine (which is however identical to the other one...). Running it under strace to try and work out the problem doesn't reproduce it, so +1 on my previous suspicion that it's a race condition :roll_eyes:
+> diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, pkgs
+
+Yeah, that doesn't reflect how we do things.
