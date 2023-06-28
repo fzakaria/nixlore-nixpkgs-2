@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Udisks 2.10.0
-Date: Wed, 28 Jun 2023 21:17:47 +0000
-Message-ID: <240403.rc1245782399@nixpkgs.nixlore.dev>
-In-Reply-To: <240403.rc1245780913@nixpkgs.nixlore.dev>
-References: <240403@nixpkgs.nixlore.dev> <240403.rc1245780913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] evdi: unstable-20221013 -> 1.13.1
+Date: Wed, 28 Jun 2023 21:19:44 +0000
+Message-ID: <240415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240403#discussion_r1245782399
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240415
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/udisks/fix-paths.patch b/pkgs/os-specific/linux/udisks/fix-paths.patch
-> @@ -8,109 +8,20 @@ index ca802cce..bfd1c29e 100644
-> [...]
-> ---- a/src/tests/integration-test
-> -+++ b/src/tests/integration-test
-> -@@ -299,7 +299,7 @@ class UDisksTestCase(unittest.TestCase):
-> -         if not device:
-> -             device = cls.devname(partition)
-> -         result = {}
-> --        cmd = subprocess.Popen(['blkid', '-p', '-o', 'udev', device], stdout=subprocess.PIPE)
-> -+        cmd = subprocess.Popen(['@blkid@', '-p', '-o', 'udev', device], stdout=subprocess.PIPE)
+Bot-based backport to `release-23.05`, triggered by a label in #239883.
 
-I assume this is being removed because we are not running integration tests. Might be good idea to mention the reason in commit message.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240415
+base-commit: 4e2c47f4a37eb18c5319bedc74faf0464e6a3c3e
