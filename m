@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/searx: add configuration for redis and limiter settings
-Date: Wed, 28 Jun 2023 19:21:35 +0000
-Message-ID: <240325.rc1245664831@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 19:21:44 +0000
+Message-ID: <240325.rc1245665034@nixpkgs.nixlore.dev>
 In-Reply-To: <240325.patch.0aa5adef62d9@nixpkgs.nixlore.dev>
 References: <240325@nixpkgs.nixlore.dev> <240325.patch.0aa5adef62d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240325#discussion_r1245664831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240325#discussion_r1245665034
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,9 @@ Content-Transfer-Encoding: 8bit
 >      };
 >  
 > +    services.redis.servers.searx = lib.mkIf (cfg.redisCreateLocally) {
+> +      enable = true;
 
 ```suggestion
-    services.redis.servers.searx = lib.mkIf cfg.redisCreateLocally {
+      enable = true;
+      user = "searx";
 ```
