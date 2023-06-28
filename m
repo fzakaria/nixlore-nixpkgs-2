@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sregex: init at 0.0.1
-Date: Wed, 28 Jun 2023 08:32:29 +0000
-Message-ID: <240100.rc1244878518@nixpkgs.nixlore.dev>
-In-Reply-To: <240100.rc1244841576@nixpkgs.nixlore.dev>
-References: <240100@nixpkgs.nixlore.dev> <240100.rc1244841576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-depgraph: 1.4.0 -> 1.5.0
+Date: Wed, 28 Jun 2023 08:32:51 +0000
+Message-ID: <240137.r1502569573@nixpkgs.nixlore.dev>
+In-Reply-To: <240137@nixpkgs.nixlore.dev>
+References: <240137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240100#discussion_r1244878518
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240137#pullrequestreview-1502569573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sregex/default.nix b/pkgs/development/libraries/sregex/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "openresty";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-HZ9O/3BQHHrTVLLlU0o1fLHxyRSesBhreT3IdGHnNsg=";
-> +  };
-> +
-> +  makeFlags = [ "PREFIX=$(out)" "CC=${stdenv.cc}/bin/cc" ];
+Approved.
 
-@NickCao I fixed, thanks
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
