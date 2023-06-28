@@ -1,42 +1,68 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMix: copy package.json to support phoenix builds
-Date: Wed, 28 Jun 2023 14:57:49 +0000
-Message-ID: <240354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMix: copy package.json to support phoenix builds
+Date: Wed, 28 Jun 2023 14:57:50 +0000
+Message-ID: <240354.patch.067bf78ef32a@nixpkgs.nixlore.dev>
+In-Reply-To: <240354@nixpkgs.nixlore.dev>
+References: <240354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240354/commits/067bf78ef32a3874bfc319b3bb04c3d859eb3388
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New Phoenix apps use esbuild to bundle javascript and no lock file. This is done by configuring the NODE_PATH to point to the directory with the dependencies. https://github.com/phoenixframework/phoenix/blob/cf1e2e6bc7e25b2cc179083c030c4babb55a3f2f/installer/templates/phx_single/config/config.exs#L41
-
-Without the package.json in the dependency directory, esbuild will fail to discover the necessary javascript files and fail. To avoid this, we should copy the package.json along with the built mix dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240354
-base-commit: acc0ac92ee3a350d16d41450cf63f3e6106e1938
+ pkgs/development/beam-modules/build-mix.nix   |  6 ++++++
+ pkgs/development/beam-modules/mix-release.nix | 21 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+
+diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+index f74da7b7827d..4c5ad3f6fa24 100644
+--- a/pkgs/development/beam-modules/build-mix.nix
++++ b/pkgs/development/beam-modules/build-mix.nix
+@@ -87,6 +87,12 @@ let
+         fi
+       done
+ 
++      # Copy the source so it can be used by dependent packages. For example,
++      # phoenix applications need the source of phoenix and phoenix_html to
++      # build javascript and css assets.
++      mkdir -p $out/src
++      cp -r $src/* "$out/src"
++
+       runHook postInstall
+     '';
+ 
+diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+index 0f070cce7ad3..d48dc38a4b8d 100644
+--- a/pkgs/development/beam-modules/mix-release.nix
++++ b/pkgs/development/beam-modules/mix-release.nix
+@@ -81,6 +81,27 @@ stdenv.mkDerivation (overridable // {
+     # Phoenix projects for example will need compile.phoenix
+     mix deps.compile --no-deps-check --skip-umbrella-children
+ 
++    # Symlink dependency sources. This is needed for projects that require
++    # access to the source of their dependencies. For example, Phoenix
++    # applications need javascript assets to build asset bundles.
++    ${lib.optionalString (mixNixDeps != { }) ''
++      mkdir -p deps
++
++      ${lib.concatMapStringsSep "\n" (dep: ''
++        dep_name=$(basename ${dep} | cut -d '-' -f2)
++        dep_path="deps/$dep_name"
++        if [ -d "${dep}/src" ]; then
++          ln -s ${dep}/src $dep_path
++        fi
++      '') (builtins.attrValues mixNixDeps)}
++    ''}
++
++    # Symlink deps to build root. Similar to above, but allows for mixFodDeps
++    # Phoenix projects to find javascript assets.
++    ${lib.optionalString (mixFodDeps != null) ''
++      ln -s ../deps ./
++    ''}
++
+     runHook postConfigure
+   '';
+ 
