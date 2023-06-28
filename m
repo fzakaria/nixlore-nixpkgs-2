@@ -1,40 +1,25 @@
-From: "SignalWalker" <SignalWalker@users.noreply.github.com>
+From: "duckyondiscord" <duckyondiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Waybar
-Date: Wed, 28 Jun 2023 14:51:19 +0000
-Message-ID: <240353@nixpkgs.nixlore.dev>
+Subject: Re: fftw3.dev: cmake files incomplete
+Date: Wed, 28 Jun 2023 14:57:18 +0000
+Message-ID: <240346.c1611601784@nixpkgs.nixlore.dev>
+In-Reply-To: <240346@nixpkgs.nixlore.dev>
+References: <240346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240353
-X-GitHub-Login: SignalWalker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240346#issuecomment-1611601784
+X-GitHub-Login: duckyondiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. `nix build 'github:nixos/nixpkgs/nixpkgs-unstable#waybar'`
-
-### Build log
-
-https://gist.github.com/SignalWalker/dbfa491e464c0d6c951eb90f30191d69
-
-### Notify maintainers
-
-@FlorianFranzen @minijackson @synthetica @lovesegfault @rodrgz
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+I don't know how much this helps, but I ran the command at the end, here's the result:
+ ```
  - system: `"x86_64-linux"`
- - host os: `Linux 6.3.9-zen1-1-zen, Arch Linux, noversion, rolling`
+ - host os: `Linux 6.3.9, NixOS, 23.11 (Tapir), 23.11pre499022.e18dc963075`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.14.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/240353
+(I'm the guy who had the issue in the chat, might help)
