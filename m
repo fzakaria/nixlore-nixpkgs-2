@@ -1,46 +1,105 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rc-9front: init at unstable-2022-11-01
-Date: Wed, 28 Jun 2023 00:37:59 +0000
-Message-ID: <240232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rc-9front: init at 2022-11-01
+Date: Wed, 28 Jun 2023 00:38:00 +0000
+Message-ID: <240232.patch.635fd5f1610d@nixpkgs.nixlore.dev>
+In-Reply-To: <240232@nixpkgs.nixlore.dev>
+References: <240232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240232/commits/635fd5f1610d5786e5acb27366c0172ffcc68efe
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-There exists a nixpkg already for [another lineage of the rc shell.](https://github.com/rakitzis/rc)
-The rakitzis shell is a re-implementation that has been out of the plan9 tree for quite a while now.
-
-This package provides a unix port of the current [9front](http://9front.org/) rc shell, which has been maintained, bug fixed,
-and hacked on as part of 9front.
-
-There are enough little differences in design and implementation that I thought it would be alright to purpose this as an alternative.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240232
-base-commit: 3ec53d15c63f8a339d3556d439feeb0b43e98d58
+ pkgs/shells/rc-9front/default.nix | 45 +++++++++++++++++++++++++++++++
+ pkgs/shells/rc-9front/path.patch  | 13 +++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 3 files changed, 60 insertions(+)
+ create mode 100644 pkgs/shells/rc-9front/default.nix
+ create mode 100644 pkgs/shells/rc-9front/path.patch
+
+diff --git a/pkgs/shells/rc-9front/default.nix b/pkgs/shells/rc-9front/default.nix
+new file mode 100644
+index 000000000000..9779e08885b8
+--- /dev/null
++++ b/pkgs/shells/rc-9front/default.nix
+@@ -0,0 +1,45 @@
++{
++lib
++, stdenv
++, fetchgit
++, byacc
++, installShellFiles
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rc-9front";
++  version = "unstable-2022-11-01";
++
++  src = fetchgit {
++    url = "git://shithub.us/cinap_lenrek/rc";
++    rev = "69041639483e16392e3013491fcb382efd2b9374";
++    hash = "sha256-xc+EfC4bc9ZA97jCQ6CGCzeLGf+Hx3/syl090/x4ew4=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ byacc installShellFiles ];
++  patches = [ ./path.patch ];
++
++  buildPhase = ''
++    make PREFIX=$out
++  '';
++
++  installPhase = ''
++    install -Dm755 -t $out/bin/ rc
++    installManPage rc.1
++    mkdir -p $out/lib
++    install -m644 rcmain.unix $out/lib/rcmain
++  '';
++
++  passthru.shellPath = "/bin/rc";
++
++  meta = with lib; {
++    description = "The 9front shell";
++    longDescription = "unix port of 9front rc";
++    homepage = "http://shithub.us/cinap_lenrek/rc/HEAD/info.html";
++    license = licenses.mit;
++    maintainers = with maintainers; [ moody ];
++    mainProgram = "rc";
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/shells/rc-9front/path.patch b/pkgs/shells/rc-9front/path.patch
+new file mode 100644
+index 000000000000..7deef2cebfcd
+--- /dev/null
++++ b/pkgs/shells/rc-9front/path.patch
+@@ -0,0 +1,13 @@
++diff --git a/rcmain.unix b/rcmain.unix
++index 7ccbe1b..691f493 100644
++--- a/rcmain.unix
+++++ b/rcmain.unix
++@@ -13,7 +13,7 @@ if(~ $rcname ?.out) prompt=('broken! ' '	')
++ if(flag p) path=/bin
++ if not {
++ 	finit
++-	if(~ $#path 0) path=(. /bin /usr/bin /usr/local/bin)
+++	if(~ $#path 0) path=`:{/usr/bin/env echo -n $PATH}
++ }
++ fn sigexit
++ if(! ~ $#cflag 0){
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5282d4968775..22f0573b974c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11977,6 +11977,8 @@ with pkgs;
+ 
+   rc = callPackage ../shells/rc { };
+ 
++  rc-9front = callPackage ../shells/rc-9front { };
++
+   rcon = callPackage ../tools/networking/rcon { };
+ 
+   rconc = callPackage ../tools/networking/rconc { };
