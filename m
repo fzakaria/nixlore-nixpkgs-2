@@ -1,36 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kpmcore: 23.04.1 -> 23.08.3
-Date: Wed, 28 Jun 2023 19:20:39 +0000
-Message-ID: <240396.patch.89863dcb6bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <240396@nixpkgs.nixlore.dev>
-References: <240396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.05] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Wed, 28 Jun 2023 19:20:44 +0000
+Message-ID: <240393.c1611964952@nixpkgs.nixlore.dev>
+In-Reply-To: <240393@nixpkgs.nixlore.dev>
+References: <240393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240396/commits/89863dcb6bbcecf8cc1e0a512e7860ec37febeb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240393#issuecomment-1611964952
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kpmcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 240393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/kpmcore/default.nix b/pkgs/development/libraries/kpmcore/default.nix
-index 260a94e06ade..399fc4e5a158 100644
---- a/pkgs/development/libraries/kpmcore/default.nix
-+++ b/pkgs/development/libraries/kpmcore/default.nix
-@@ -12,11 +12,11 @@
- stdenv.mkDerivation rec {
-   pname = "kpmcore";
-   # NOTE: When changing this version, also change the version of `partition-manager`.
--  version = "23.04.1";
-+  version = "23.08.3";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/release-service/${version}/src/${pname}-${version}.tar.xz";
--    hash = "sha256-NFIq8CZwYvpqDOOYLlBqoGdgfNPsyf15FkB3dToDCB8=";
-+    hash = "sha256-KKuEuaOyLId/X1wmYW2K00LD8F7CsLZkfT7fXN9qY5M=";
-   };
- 
-   patches = [
+  53 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- azure-functions-core-tools
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- commitizen
+- commitizen.dist
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_7
+- dotnet-runtime
+- dotnet-runtime_7
+- dotnet-sdk
+- dotnet-sdk_7
+- eventstore
+- formula
+- galaxy-buds-client
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.rider
+- kavita
+- lidarr
+- marksman
+- msbuild
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- radarr
+- readarr
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tone
+- wasabibackend
+- wasabiwallet
+- xivlauncher
