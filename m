@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snazy: 0.50.0 -> 0.51.2
-Date: Wed, 28 Jun 2023 15:25:42 +0000
-Message-ID: <240363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snazy: 0.50.0 -> 0.51.2
+Date: Wed, 28 Jun 2023 15:25:43 +0000
+Message-ID: <240363.patch.31dc62c3afd7@nixpkgs.nixlore.dev>
+In-Reply-To: <240363@nixpkgs.nixlore.dev>
+References: <240363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240363/commits/31dc62c3afd7cef1cd623345af9e774cf5c601d9
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/chmouel/snazy/compare/0.50.0...0.51.2
 
 Changelog: https://github.com/chmouel/snazy/releases/tag/0.51.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240363
-base-commit: 5a8deb8e1c83ce1145eb406e1cc9d91df6cd0547
+ pkgs/development/tools/snazy/default.nix | 27 ++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/snazy/default.nix b/pkgs/development/tools/snazy/default.nix
+index 4dbd230d563b..d7c5f4d7ceee 100644
+--- a/pkgs/development/tools/snazy/default.nix
++++ b/pkgs/development/tools/snazy/default.nix
+@@ -1,17 +1,32 @@
+-{ lib, rustPlatform, fetchFromGitHub, installShellFiles }:
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, fetchpatch
++, installShellFiles
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "snazy";
+-  version = "0.50.0";
++  version = "0.51.2";
+ 
+   src = fetchFromGitHub {
+     owner = "chmouel";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-wSRIJF2XPJvzmxuGbuPYPFgn9Eap3vqHT1CM/oQy8vM=";
++    hash = "sha256-k8dcALE5+5kqNKhmiLT0Ir8SRYOIp8eV3a/xYWrKpNw=";
+   };
+ 
+-  cargoSha256 = "sha256-IGZZEyy9IGqkpsbnOzLdBSFbinZ7jhH2LWub/+gP89E=";
++  cargoHash = "sha256-mBA2BhGeYR57UrqI1qtByTkTocMymjCWlWhh4+Ko8wY=";
++
++  cargoPatches = [
++    # update Cargo.toml to fix the version
++    # https://github.com/chmouel/snazy/pull/178
++    (fetchpatch {
++      name = "update-version-in-cargo-toml.patch";
++      url = "https://github.com/chmouel/snazy/commit/4fd92c7336f51d032a0baf60fd5ab8c1056ad14f.patch";
++      hash = "sha256-WT/HHB9HB+X/L5FZdvQAG8K7PrYHQD8F5aWQVaMJuIU=";
++    })
++  ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -31,13 +46,13 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/chmouel/snazy/";
+-    changelog = "https://github.com/chmouel/snazy/releases/tag/v${version}";
+     description = "A snazzy json log viewer";
+     longDescription = ''
+       Snazy is a simple tool to parse json logs and output them in a nice format
+       with nice colors.
+     '';
++    homepage = "https://github.com/chmouel/snazy/";
++    changelog = "https://github.com/chmouel/snazy/releases/tag/${src.rev}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ figsoda jk ];
+   };
