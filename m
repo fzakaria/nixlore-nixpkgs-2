@@ -1,151 +1,310 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] haskell.packages.*.cabal-install: provide correct versions of deps
-Date: Wed, 28 Jun 2023 17:49:07 +0000
-Message-ID: <240387.patch.5407503fba4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] haskellPackages: Cleanup overrides in main.yaml
+Date: Wed, 28 Jun 2023 17:49:08 +0000
+Message-ID: <240387.patch.c244ddfaa1ce@nixpkgs.nixlore.dev>
 In-Reply-To: <240387@nixpkgs.nixlore.dev>
 References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/5407503fba4bee22db41444ed2097e315e0b662d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/c244ddfaa1ce62401d066641d3bdf06093d50e33
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages cabal-install needed a certain version range (cabal-install-solver
-and resolv) have versions incompatible with these in Stackage LTS 21. We can,
-however, easily provide the necessary ones.
-
-Additionally, we clean up some old resolv related overrides that are no longer
-necessary or we no longer care about (being able to build cabal-install with
-GHC 8.6, namely).
 ---
- .../haskell-modules/configuration-common.nix         | 12 +++++++-----
- .../haskell-modules/configuration-ghc-8.6.x.nix      |  3 ---
- .../haskell-modules/configuration-ghc-9.0.x.nix      |  1 -
- .../haskell-modules/configuration-ghc-9.4.x.nix      |  1 -
- .../configuration-hackage2nix/main.yaml              |  2 +-
- .../development/haskell-modules/hackage-packages.nix | 10 ++++++----
- 6 files changed, 14 insertions(+), 15 deletions(-)
+ .../configuration-hackage2nix/main.yaml       |  15 +-
+ .../haskell-modules/hackage-packages.nix      | 170 ------------------
+ 2 files changed, 2 insertions(+), 183 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aae15f9728cb..2a67261f9ca9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -33,7 +33,12 @@ self: super: {
-     let
-       # !!! Use cself/csuper inside for the actual overrides
-       cabalInstallOverlay = cself: csuper:
--        lib.optionalAttrs (lib.versionOlder self.ghc.version "9.6") {
-+        {
-+          # Needs to be upgraded compared to Stackage LTS 21
-+          cabal-install-solver = cself.cabal-install-solver_3_10_1_0;
-+          # Needs to be downgraded compared to Stackage LTS 21
-+          resolv = cself.resolv_0_1_2_0;
-+        } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.6") {
-           Cabal = cself.Cabal_3_10_1_0;
-           Cabal-syntax = cself.Cabal-syntax_3_10_1_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.4") {
-@@ -302,7 +307,7 @@ self: super: {
- 
-   # Tests require older versions of tasty.
-   hzk = dontCheck super.hzk;
--  resolv = doJailbreak super.resolv;
-+  resolv_0_1_2_0 = doJailbreak super.resolv_0_1_2_0;
- 
-   # Tests require a Kafka broker running locally
-   haskakafka = dontCheck super.haskakafka;
-@@ -1030,9 +1035,6 @@ self: super: {
-   # jailbreak tasty < 1.2 until servant-docs > 0.11.3 is on hackage.
-   snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
- 
--  # https://github.com/haskell-hvr/resolv/pull/6
--  resolv_0_1_1_2 = dontCheck super.resolv_0_1_1_2;
--
-   # The test suite does not know how to find the 'alex' binary.
-   alex = overrideCabal (drv: {
-     testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index fa461e86e0fc..07106503a940 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -80,9 +80,6 @@ self: super: {
-   # Break out of "yaml >=0.10.4.0 && <0.11": https://github.com/commercialhaskell/stack/issues/4485
-   stack = doJailbreak super.stack;
- 
--  # Newer versions don't compile.
--  resolv = self.resolv_0_1_1_2;
--
-   # cabal2nix needs the latest version of Cabal, and the one
-   # hackage-db uses must match, so take the latest
-   cabal2nix = super.cabal2nix.overrideScope (self: super: { Cabal = self.Cabal_3_2_1_0; });
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 4b8252738ef9..90b3b9ffce39 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -80,7 +80,6 @@ self: super: {
-   lukko = doJailbreak super.lukko;
-   parallel = doJailbreak super.parallel;
-   regex-posix = doJailbreak super.regex-posix;
--  resolv = doJailbreak super.resolv;
-   singleton-bool = doJailbreak super.singleton-bool;
-   split = doJailbreak super.split;
-   tar = doJailbreak super.tar;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 8e08c86eb45c..dc50f935231a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -91,7 +91,6 @@ in {
-   path = doJailbreak super.path;
-   polyparse = overrideCabal (drv: { postPatch = "sed -i -e 's, <0.11, <0.12,' polyparse.cabal"; }) (doJailbreak super.polyparse);
-   regex-posix = doJailbreak super.regex-posix;
--  resolv = doJailbreak super.resolv;
-   singleton-bool = doJailbreak super.singleton-bool;
-   libmpd = doJailbreak super.libmpd;
-   generics-sop = doJailbreak super.generics-sop;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index c13d997e57ad..185aae38f98b 100644
+index 185aae38f98b..245b64e142dd 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -124,7 +124,7 @@ extra-packages:
+@@ -36,16 +36,6 @@ default-package-overrides:
+   # hnix < 0.17 (unreleased) needs hnix-store-* 0.5.*
+   - hnix-store-core == 0.5.0.0            # 2022-06-17: Until hnix 0.17
+   - hnix-store-remote == 0.5.0.0        # 2022-06-17: Until hnix 0.17
+-  # reflex-dom-core 0.7.0.2 has no reflex 0.9 compatible release and most likely most people will want to use them together
+-  - reflex < 0.9.0.0
+-  # required by haskell-language-server 1.9.0.0
+-  - implicit-hie < 0.1.3
+-  # needed as long as we have pandoc < 3.0, i.e. stackage lts 20
+-  - pandoc-crossref < 0.3.15.0
+-  # Needs to match hspec which is tracked in stackage
+-  - hspec-api < 2.10
+-  # 2023-04-13: latest version requires ghc-events >= 0.19 but it's not on LTS yet
+-  - eventlog2html < 0.10
+ 
+   # 2023-04-22: For dhall < 1.42 compatibility
+   - dhall-nixpkgs == 1.0.9
+@@ -58,8 +48,8 @@ default-package-overrides:
+ 
+ extra-packages:
+   - Cabal-syntax == 3.6.*               # Dummy package that ensures packages depending on Cabal-syntax can work for Cabal < 3.8
+-  - Cabal == 3.2.*
+-  - Cabal == 3.6.*
++  - Cabal == 3.2.*                      # Used for packages needing newer Cabal on ghc 8.6 and 8.8
++  - Cabal == 3.6.*                      # used for packages needing newer Cabal on ghc 8.10 and 9.0
+   - Cabal-syntax == 3.10.*              # newest version required for cabal-install and other packages
+   - cachix < 1.4                        # 2023-04-02: cachix 1.4{,.1} have known on multi-user Nix systems
+   - directory == 1.3.7.*                # required to build cabal-install 3.10.* with GHC 9.2
+@@ -123,7 +113,6 @@ extra-packages:
+   - ormolu == 0.5.*                     # 2022-04-12: For ghc 9.4
    - pantry == 0.5.2.1                   # needed for stack-2.7.3
    - path == 0.9.0                       # 2021-12-03: path version building with stackage genvalidity and GHC 9.0.2
-   - relude == 0.7.0.0                   # 2022-02-25: Needed for ema 0.6
--  - resolv == 0.1.1.2                   # required to build cabal-install-3.0.0.0 with pre ghc-8.8.x
-+  - resolv < 0.2                        # required to build cabal-install-3.10.1.0 with Stackage LTS 21
+-  - relude == 0.7.0.0                   # 2022-02-25: Needed for ema 0.6
+   - resolv < 0.2                        # required to build cabal-install-3.10.1.0 with Stackage LTS 21
    - sbv == 7.13                         # required for pkgs.petrinizer
    - stylish-haskell == 0.13.0.0         # 2022-09-19: needed for hls on ghc 8.8
-   - tasty-hspec == 1.1.6                # 2022-04-07: Needed for elm-format
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index cf7e95b68b62..33b75ccdf63a 100644
+index 33b75ccdf63a..8b8efdcbdecc 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -247648,14 +247648,16 @@ self: {
-        maintainers = [ lib.maintainers.thielema ];
+@@ -95151,32 +95151,6 @@ self: {
       }) {};
  
--  "resolv_0_1_1_2" = callPackage
-+  "resolv_0_1_2_0" = callPackage
-     ({ mkDerivation, base, base16-bytestring, binary, bytestring
-      , containers, directory, filepath, tasty, tasty-hunit
+   "eventlog2html" = callPackage
+-    ({ mkDerivation, aeson, array, attoparsec, base, blaze-html
+-     , bytestring, containers, file-embed, filepath, ghc-events
+-     , ghc-heap, githash, hashable, hashtables, hvega, mtl
+-     , optparse-applicative, semigroups, statistics-linreg, text, time
+-     , trie-simple, vector
+-     }:
+-     mkDerivation {
+-       pname = "eventlog2html";
+-       version = "0.9.3";
+-       sha256 = "1wgpqrqkk0cvyxmmgkmq04k3d1v91qdqb737xx7k51d3lb909n7l";
+-       isLibrary = true;
+-       isExecutable = true;
+-       libraryHaskellDepends = [
+-         aeson array attoparsec base blaze-html bytestring containers
+-         file-embed filepath ghc-events ghc-heap hashable hashtables hvega
+-         mtl optparse-applicative semigroups statistics-linreg text time
+-         trie-simple vector
+-       ];
+-       executableHaskellDepends = [ aeson base filepath githash text ];
+-       description = "Visualise an eventlog";
+-       license = lib.licenses.bsd3;
+-       mainProgram = "eventlog2html";
+-       maintainers = [ lib.maintainers.maralorn ];
+-     }) {};
+-
+-  "eventlog2html_0_10_0" = callPackage
+     ({ mkDerivation, aeson, array, attoparsec, base, blaze-html
+      , blaze-markup, bytestring, containers, file-embed, filepath
+      , ghc-events, ghc-heap, githash, hashable, hashtables, hvega, mtl
+@@ -95198,7 +95172,6 @@ self: {
+        executableHaskellDepends = [ aeson base filepath githash text ];
+        description = "Visualise an eventlog";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "eventlog2html";
+        maintainers = [ lib.maintainers.maralorn ];
+      }) {};
+@@ -152391,19 +152364,6 @@ self: {
+      }) {};
+ 
+   "hspec-api" = callPackage
+-    ({ mkDerivation, base, hspec, hspec-core, hspec-discover }:
+-     mkDerivation {
+-       pname = "hspec-api";
+-       version = "2.9.0";
+-       sha256 = "0a260pjz0fyj51wpdnlb5kzrrwzdam2rxr019c5xrl14gg77a007";
+-       libraryHaskellDepends = [ base hspec-core ];
+-       testHaskellDepends = [ base hspec hspec-core ];
+-       testToolDepends = [ hspec-discover ];
+-       description = "A Testing Framework for Haskell";
+-       license = lib.licenses.mit;
+-     }) {};
+-
+-  "hspec-api_2_11_1" = callPackage
+     ({ mkDerivation, base, hspec, hspec-core, hspec-discover
+      , transformers
       }:
-      mkDerivation {
-        pname = "resolv";
--       version = "0.1.1.2";
--       sha256 = "0wczdy3vmpfcfwjn1m95bygc5d83m97xxmavhdvy5ayn8c402fp4";
-+       version = "0.1.2.0";
-+       sha256 = "0wa6wsh6i52q4ah2z0hgzlks325kigch4yniz0y15nw4skxbm8l1";
-+       revision = "6";
-+       editedCabalFile = "1qhl69hrvdby2wmk1ip0mr3ghq57zqk1n06qp768bbpdanrfvxx1";
-        libraryHaskellDepends = [
-          base base16-bytestring binary bytestring containers
-        ];
-@@ -247663,7 +247665,7 @@ self: {
-          base bytestring directory filepath tasty tasty-hunit
-        ];
-        description = "Domain Name Service (DNS) lookup via the libresolv standard library routines";
--       license = lib.licenses.gpl2Only;
-+       license = lib.licenses.gpl2Plus;
-        hydraPlatforms = lib.platforms.none;
+@@ -152416,7 +152376,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "A Testing Framework for Haskell";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
       }) {};
  
+   "hspec-attoparsec" = callPackage
+@@ -161896,33 +161855,6 @@ self: {
+      }) {};
+ 
+   "implicit-hie" = callPackage
+-    ({ mkDerivation, attoparsec, base, directory, filepath, filepattern
+-     , hspec, hspec-attoparsec, text, transformers, yaml
+-     }:
+-     mkDerivation {
+-       pname = "implicit-hie";
+-       version = "0.1.2.7";
+-       sha256 = "0yb457n26455kbq6kv8g48q66pmmaxcpikmpg9gm00sd6adgq6gl";
+-       isLibrary = true;
+-       isExecutable = true;
+-       libraryHaskellDepends = [
+-         attoparsec base directory filepath filepattern text transformers
+-         yaml
+-       ];
+-       executableHaskellDepends = [
+-         attoparsec base directory filepath filepattern text transformers
+-         yaml
+-       ];
+-       testHaskellDepends = [
+-         attoparsec base directory filepath filepattern hspec
+-         hspec-attoparsec text transformers yaml
+-       ];
+-       description = "Auto generate hie-bios cradles & hie.yaml";
+-       license = lib.licenses.bsd3;
+-       mainProgram = "gen-hie";
+-     }) {};
+-
+-  "implicit-hie_0_1_4_0" = callPackage
+     ({ mkDerivation, attoparsec, base, directory, filepath, filepattern
+      , hspec, hspec-attoparsec, text, transformers, yaml
+      }:
+@@ -161946,7 +161878,6 @@ self: {
+        ];
+        description = "Auto generate hie-bios cradles & hie.yaml";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "gen-hie";
+      }) {};
+ 
+@@ -216291,42 +216222,6 @@ self: {
+      }) {};
+ 
+   "pandoc-crossref" = callPackage
+-    ({ mkDerivation, base, containers, criterion, data-default, deepseq
+-     , directory, filepath, gitrev, hspec, microlens, microlens-mtl
+-     , microlens-th, mtl, open-browser, optparse-applicative, pandoc
+-     , pandoc-types, syb, template-haskell, temporary, text, utility-ht
+-     }:
+-     mkDerivation {
+-       pname = "pandoc-crossref";
+-       version = "0.3.14.0";
+-       sha256 = "1f55xz5r7h6vjjj0dsq5glavn0zjh02imi4mja8qbwn3rvi67l86";
+-       isLibrary = true;
+-       isExecutable = true;
+-       enableSeparateDataOutput = true;
+-       libraryHaskellDepends = [
+-         base containers data-default directory filepath microlens
+-         microlens-mtl microlens-th mtl pandoc pandoc-types syb
+-         template-haskell text utility-ht
+-       ];
+-       executableHaskellDepends = [
+-         base deepseq gitrev open-browser optparse-applicative pandoc
+-         pandoc-types template-haskell temporary text
+-       ];
+-       testHaskellDepends = [
+-         base containers data-default directory filepath hspec microlens mtl
+-         pandoc pandoc-types text
+-       ];
+-       benchmarkHaskellDepends = [
+-         base criterion pandoc pandoc-types text
+-       ];
+-       doHaddock = false;
+-       description = "Pandoc filter for cross-references";
+-       license = lib.licenses.gpl2Only;
+-       mainProgram = "pandoc-crossref";
+-       maintainers = [ lib.maintainers.maralorn ];
+-     }) {};
+-
+-  "pandoc-crossref_0_3_16_0" = callPackage
+     ({ mkDerivation, base, containers, criterion, data-default, deepseq
+      , directory, filepath, gitrev, hspec, microlens, microlens-ghc
+      , microlens-mtl, microlens-th, mtl, open-browser
+@@ -216360,7 +216255,6 @@ self: {
+        doHaddock = false;
+        description = "Pandoc filter for cross-references";
+        license = lib.licenses.gpl2Only;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "pandoc-crossref";
+        maintainers = [ lib.maintainers.maralorn ];
+      }) {};
+@@ -243801,47 +243695,6 @@ self: {
+      }) {};
+ 
+   "reflex" = callPackage
+-    ({ mkDerivation, base, bifunctors, commutative-semigroups, comonad
+-     , constraints, constraints-extras, containers, criterion
+-     , data-default, deepseq, dependent-map, dependent-sum, directory
+-     , exception-transformers, filemanip, filepath, haskell-src-exts
+-     , haskell-src-meta, hlint, hspec, lens, loch-th, MemoTrie, mmorph
+-     , monad-control, monoidal-containers, mtl, patch, prim-uniq
+-     , primitive, process, proctest, profunctors, random, ref-tf
+-     , reflection, semialign, semigroupoids, split, stm, syb
+-     , template-haskell, text, these, these-lens, time, transformers
+-     , unbounded-delays, witherable
+-     }:
+-     mkDerivation {
+-       pname = "reflex";
+-       version = "0.8.2.2";
+-       sha256 = "1add5bcsyq2k02w2q0ifbyfcvcic1hmjdbgxg8ajd5riam0lhb16";
+-       libraryHaskellDepends = [
+-         base bifunctors commutative-semigroups comonad constraints
+-         constraints-extras containers data-default dependent-map
+-         dependent-sum exception-transformers haskell-src-exts
+-         haskell-src-meta lens MemoTrie mmorph monad-control
+-         monoidal-containers mtl patch prim-uniq primitive profunctors
+-         random ref-tf reflection semialign semigroupoids stm syb
+-         template-haskell these time transformers unbounded-delays
+-         witherable
+-       ];
+-       testHaskellDepends = [
+-         base bifunctors commutative-semigroups constraints
+-         constraints-extras containers deepseq dependent-map dependent-sum
+-         directory filemanip filepath hlint hspec lens monoidal-containers
+-         mtl patch proctest ref-tf semialign split text these these-lens
+-         transformers witherable
+-       ];
+-       benchmarkHaskellDepends = [
+-         base containers criterion deepseq dependent-map dependent-sum
+-         loch-th mtl primitive process ref-tf split stm time transformers
+-       ];
+-       description = "Higher-order Functional Reactive Programming";
+-       license = lib.licenses.bsd3;
+-     }) {};
+-
+-  "reflex_0_9_1_0" = callPackage
+     ({ mkDerivation, base, bifunctors, commutative-semigroups, comonad
+      , constraints, constraints-extras, containers, criterion
+      , data-default, deepseq, dependent-map, dependent-sum, directory
+@@ -243880,7 +243733,6 @@ self: {
+        ];
+        description = "Higher-order Functional Reactive Programming";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "reflex-animation" = callPackage
+@@ -246348,28 +246200,6 @@ self: {
+        license = lib.licenses.agpl3Plus;
+      }) {};
+ 
+-  "relude_0_7_0_0" = callPackage
+-    ({ mkDerivation, base, bytestring, containers, deepseq, doctest
+-     , gauge, ghc-prim, Glob, hashable, hedgehog, mtl, stm, text
+-     , transformers, unordered-containers
+-     }:
+-     mkDerivation {
+-       pname = "relude";
+-       version = "0.7.0.0";
+-       sha256 = "1gx1h3656wz80v72acqky88iv7a2shinfv6apzzyjxii8lc22jf7";
+-       libraryHaskellDepends = [
+-         base bytestring containers deepseq ghc-prim hashable mtl stm text
+-         transformers unordered-containers
+-       ];
+-       testHaskellDepends = [
+-         base bytestring containers doctest Glob hedgehog text
+-       ];
+-       benchmarkHaskellDepends = [ base gauge unordered-containers ];
+-       description = "Safe, performant, user-friendly and lightweight Haskell Standard Library";
+-       license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-     }) {};
+-
+   "relude" = callPackage
+     ({ mkDerivation, base, bytestring, containers, deepseq, doctest
+      , ghc-prim, Glob, hashable, hedgehog, mtl, stm, tasty-bench, text
