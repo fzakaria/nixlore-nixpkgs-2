@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosdepth: 0.3.3 -> 0.3.4
-Date: Wed, 28 Jun 2023 10:59:27 +0000
-Message-ID: <240318.patch.abfcd95c63b3@nixpkgs.nixlore.dev>
-In-Reply-To: <240318@nixpkgs.nixlore.dev>
-References: <240318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sparrow: 1.7.6 -> 1.7.7
+Date: Wed, 28 Jun 2023 11:05:23 +0000
+Message-ID: <240319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240318/commits/abfcd95c63b359822879b70dba999ef64cbf66bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240319
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/mosdepth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
-index fa93ab3fcdb0..13094e7484e6 100644
---- a/pkgs/applications/science/biology/mosdepth/default.nix
-+++ b/pkgs/applications/science/biology/mosdepth/default.nix
-@@ -2,14 +2,14 @@
- 
- nimPackages.buildNimPackage rec {
-   pname = "mosdepth";
--  version = "0.3.3";
-+  version = "0.3.4";
-   nimBinOnly = true;
- 
-   src = fetchFromGitHub {
-     owner = "brentp";
-     repo = "mosdepth";
-     rev = "v${version}";
--    sha256 = "sha256-de3h3SXnXlqjuLT1L66jj/1AoiTuFc3PVJYjm7s8Fj8=";
-+    sha256 = "sha256-7uteYTCbAaXedPqk0WtHpqTfUWH/+rRW8aSlFixkEko=";
-   };
- 
-   buildInputs = with nimPackages; [ docopt hts-nim pcre ];
+###### Things done
+
+1. Added JVM arguments which were added by upstream.
+2. Fixed the .desktop file, which had the wrong binary name.
+3. Version bump to 1.7.7. See https://github.com/sparrowwallet/sparrow/releases/tag/1.7.7
+
+Note: I need this backported to 23.05 because currently that release has the broken .desktop file.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240319
+base-commit: 1c851e8c92b76a00ce84167984a7ec7ba2b1f29c
