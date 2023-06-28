@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xmlunittest: init at 0.5.0
-Date: Wed, 28 Jun 2023 15:46:24 +0000
-Message-ID: <227011.closed.1687967184@nixpkgs.nixlore.dev>
-In-Reply-To: <227011@nixpkgs.nixlore.dev>
-References: <227011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins-job-builder: Fix link to documentation, use mkEnableOption
+Date: Wed, 28 Jun 2023 22:26:42 +0000
+Message-ID: <226684.c1612196874@nixpkgs.nixlore.dev>
+In-Reply-To: <226684@nixpkgs.nixlore.dev>
+References: <226684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227011
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226684#issuecomment-1612196874
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Purely documentation change that seems reasonable to me. Old link points to some directory instead of docs, and the only thing there is an outdated version of the docs. New one works.
