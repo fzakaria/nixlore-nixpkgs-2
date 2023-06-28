@@ -1,40 +1,23 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: allow optional module args
-Date: Wed, 28 Jun 2023 23:17:14 +0000
-Message-ID: <240436.patch.9e93bfebaca1@nixpkgs.nixlore.dev>
-In-Reply-To: <240436@nixpkgs.nixlore.dev>
-References: <240436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: fix c++ headers when same triplet cross compiling
+Date: Wed, 28 Jun 2023 23:28:13 +0000
+Message-ID: <240435.rc1245917008@nixpkgs.nixlore.dev>
+In-Reply-To: <240435.patch.915fccb5f713@nixpkgs.nixlore.dev>
+References: <240435@nixpkgs.nixlore.dev> <240435.patch.915fccb5f713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240436/commits/9e93bfebaca1ab149970b10f3e7ba2f12904f97f
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240435#discussion_r1245917008
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've expected this to work, but it didn't, so hopefully others won't run
-into the same issue now.
----
- lib/modules.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -135,6 +135,8 @@ let
+>        # We pick "/" path to effectively avoid sysroot offset and make it work
+>        # as a native case.
+>        "--with-build-sysroot=/"
+> +      # Same with the stdlibc++ headers embedded in the gcc output
+> +      "--with-gxx-include-dir=${placeholder "out"}/include/c++/12.3.0/"
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 0bedd28e877e..bd6059fff2d7 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -501,10 +501,11 @@ let
-       # not their values.  The values are forwarding the result of the
-       # evaluation of the option.
-       context = name: ''while evaluating the module argument `${name}' in "${key}":'';
--      extraArgs = builtins.mapAttrs (name: _:
--        builtins.addErrorContext (context name)
--          (args.${name} or config._module.args.${name})
--      ) (lib.functionArgs f);
-+      extraArgs = zipAttrsWith (_: builtins.head) (mapAttrsToList (name: optional:
-+        optionalAttrs (!optional || args?${name} || config._module.args?${name}) {
-+          ${name} = builtins.addErrorContext (context name) (args.${name} or config._module.args.${name});
-+        }
-+      ) (lib.functionArgs f));
- 
-       # Note: we append in the opposite order such that we can add an error
-       # context on the explicit arguments of "args" too. This update
+the version will change, `/${version}/` should be correct
