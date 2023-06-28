@@ -1,29 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_obs-studio-plugins.input-overlay_5.0.0_?= =?utf-8?q?=E2=86=92_5.0.4?=
-Date: Wed, 28 Jun 2023 20:17:05 +0000
-Message-ID: <240407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.05] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Wed, 28 Jun 2023 20:21:36 +0000
+Message-ID: <240393.r1503929128@nixpkgs.nixlore.dev>
+In-Reply-To: <240393@nixpkgs.nixlore.dev>
+References: <240393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240407
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240393#pullrequestreview-1503929128
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: obs-studio-plugins.input-overlay
-- Latest released version: 5.0.4
+Approved.
 
-- Current version on the unstable channel: 5.0.0
-- Current version on the stable/release channel: 5.0.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@glittershark
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/240407
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
