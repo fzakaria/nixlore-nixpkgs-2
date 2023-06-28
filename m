@@ -1,50 +1,38 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightwalletd: 0.4.10 -> 0.4.13
-Date: Wed, 28 Jun 2023 06:24:59 +0000
-Message-ID: <240280.patch.e4ed4bcef801@nixpkgs.nixlore.dev>
-In-Reply-To: <240280@nixpkgs.nixlore.dev>
-References: <240280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lndconnect: refactor
+Date: Wed, 28 Jun 2023 06:27:29 +0000
+Message-ID: <240281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240280/commits/e4ed4bcef801b772320bf9593e5b9ab39c66e2d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240281
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/lightwalletd/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/lightwalletd/default.nix b/pkgs/applications/blockchains/lightwalletd/default.nix
-index 1cfd2071e867..9c86395da1d6 100644
---- a/pkgs/applications/blockchains/lightwalletd/default.nix
-+++ b/pkgs/applications/blockchains/lightwalletd/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "lightwalletd";
--  version = "0.4.10";
-+  version = "0.4.13";
- 
-   src = fetchFromGitHub {
-     owner = "zcash";
-     repo  = "lightwalletd";
--    rev = "68789356fb1a75f62735a529b38389ef08ea7582";
--    sha256 = "sha256-7gZhr6YMarGdgoGjg+oD4nZ/SAJ5cnhEDKmA4YMqJTo=";
-+    rev = "v${version}";
-+    hash = "sha256-oFP1VHDhbx95QLGcIraHjeKSnLfvagJg4bcd3Lem+s4=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = "sha256-RojAxNU5ggjTMPDF2BuB4NyuSRG6HMe3amYTjG2PRFc=";
- 
-   ldflags = [
-     "-s" "-w"
-@@ -38,6 +38,5 @@ buildGoModule rec {
-     homepage = "https://github.com/zcash/lightwalletd";
-     maintainers = with maintainers; [ centromere ];
-     license = licenses.mit;
--    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240281
+base-commit: 91dbeebd0fb9018bc202962ca08d5760e4bebc98
