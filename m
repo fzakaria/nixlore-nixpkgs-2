@@ -1,38 +1,68 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 2.3.5 -> 2.3.6
-Date: Wed, 28 Jun 2023 17:30:38 +0000
-Message-ID: <240384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 2.3.5 -> 2.3.6
+Date: Wed, 28 Jun 2023 17:30:39 +0000
+Message-ID: <240384.patch.4ce75cd86102@nixpkgs.nixlore.dev>
+In-Reply-To: <240384@nixpkgs.nixlore.dev>
+References: <240384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240384/commits/4ce75cd86102dd37a674fdef50510173e7c2d618
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240384
-base-commit: 77486e63694b95ef083627fff080819c792d39b2
+ pkgs/development/compilers/sbcl/2.x.nix |  8 ++++----
+ pkgs/top-level/all-packages.nix         | 10 +++++-----
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
+index 9e803e6306ce..493186389f5e 100644
+--- a/pkgs/development/compilers/sbcl/2.x.nix
++++ b/pkgs/development/compilers/sbcl/2.x.nix
+@@ -22,13 +22,13 @@ let
+     # The loosely held nixpkgs convention for SBCL is to keep the last two
+     # versions.
+     # https://github.com/NixOS/nixpkgs/pull/200994#issuecomment-1315042841
+-    "2.3.4" = {
+-      sha256 = "sha256-8RtHZMbqvbJ+WpxGshcgTRG82lNOc7+XBz1Xgx0gnE4=";
+-    };
+-
+     "2.3.5" = {
+       sha256 = "sha256-ickHIM+dBdvNkNaQ44GiUUwPGAcVng1yIiIMWowtUYY=";
+     };
++
++    "2.3.6" = {
++      sha256 = "sha256-tEFMpNmnR06NiE19YyN+LynvRZ39WoSEJKnD+lUdGbk=";
++    };
+   };
+ 
+ in with versionMap.${version};
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b76008454409..e34f10c337a4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25376,17 +25376,17 @@ with pkgs;
+     pkg = callPackage ../development/compilers/sbcl/bootstrap.nix {};
+     faslExt = "fasl";
+   };
+-  sbcl_2_3_4 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.4"; };
++  sbcl_2_3_5 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.5"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl_2_3_5 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.5"; };
++  sbcl_2_3_6 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.6"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl = sbcl_2_3_5;
++  sbcl = sbcl_2_3_6;
+ 
+   sbclPackages = recurseIntoAttrs sbcl.pkgs;
+ 
