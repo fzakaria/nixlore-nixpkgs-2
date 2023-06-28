@@ -1,17 +1,31 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] sexp: init at 0.8.6
-Date: Wed, 28 Jun 2023 05:16:00 +0000
-Message-ID: <240252.r1502292776@nixpkgs.nixlore.dev>
-In-Reply-To: <240252@nixpkgs.nixlore.dev>
-References: <240252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mplhep: init at 0.3.28
+Date: Wed, 28 Jun 2023 05:16:27 +0000
+Message-ID: <240218.rc1244692807@nixpkgs.nixlore.dev>
+In-Reply-To: <240218.patch.560a07f5070b@nixpkgs.nixlore.dev>
+References: <240218@nixpkgs.nixlore.dev> <240218.patch.560a07f5070b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240252#pullrequestreview-1502292776
-X-GitHub-Login: ribose-jeffreylau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240218#discussion_r1244692807
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    matplotlib
+> +    uhi
+> +    mplhep-data
+> +  ];
+> +
+> +  checkInputs = [
 
-Reviewed-by: ribose-jeffreylau <ribose-jeffreylau@users.noreply.github.com>
+```suggestion
+  nativeCheckInputs = [
+```
+We should use `nativeCheckInputs` here.
+see, https://github.com/NixOS/nixpkgs/pull/206742
