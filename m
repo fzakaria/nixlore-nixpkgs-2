@@ -1,72 +1,20 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fftw3.dev: cmake files incomplete
-Date: Wed, 28 Jun 2023 14:07:13 +0000
-Message-ID: <240346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
+Date: Wed, 28 Jun 2023 14:08:06 +0000
+Message-ID: <240329.rc1245275499@nixpkgs.nixlore.dev>
+In-Reply-To: <240329.rc1245172556@nixpkgs.nixlore.dev>
+References: <240329@nixpkgs.nixlore.dev> <240329.rc1245172556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240346
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1245275499
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+> @@ -0,0 +1,28 @@
+> +{ fetchFromGitHub, poetry2nix, lib }:
+> +poetry2nix.mkPoetryApplication rec {
 
-It seems as if `${fftw.dev}/lib/cmake/fftw3/FFTW3Config.cmake` tries to include `${CMAKE_CURRENT_LIST_DIR}/FFTW3LibraryDepends.cmake}` (cmake syntax).
-
-This file is not pacakged, and according to `nix-locate` and a recently updated database not known in any hydra generated paths.
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#fftw^dev`
-2. inspect `result-dev/lib/cmake/fftw3/FFTW3Config.cmake` and see `include ("${CMAKE_CURRENT_LIST_DIR}/FFTW3LibraryDepends.cmake")` (at the time of writing this on line 13)
-3. inspect `result-dev/lib/cmake/fftw3` and do not find the `FFTW3LibraryDepends.cmake`
-
-Alternative repro:
-
-1. Clone https://github.com/duckyondiscord/desktop-visualizer
-2. create `shell.nix`:
-   ```nix
-   { pkgs ? import <nixpkgs> {} }:
-   pkgs.mkShell {
-     packages = with pkgs.buildPackages; [
-       gcc cmake fftw sfml inih libpulseaudio pkg-config xorg.libX11
-     ];
-   }
-   ```
-3. `nix-shell`
-4. `mkdir build; cd build; cmake ..`
-5. See error: Cmake can't find file mentioned above
-
-### Expected behavior
-
-The file exists and Cmake can succesfully include it
-
-Alternative expectation: The file exists somewhere else and the existing files are patched to find the file there
-
-### Screenshots
-
-### Additional context
-
-This problem came up in a chat. The provided `shell.nix` is not mine, but by the user having the problem building their software.
-
-### Notify maintainers
-
-Blame based ping:
-
-* @markuskowa
-* @SuperSandro2000
-* @Shawn8901
-* @Tungsten842
-* @johnae
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/240346
+Correct me if I am wrong, but buildPythonApplication appears to need a setup.py. The Animdl repository does not have that.
