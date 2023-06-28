@@ -1,15 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.awa:_0.2.0_=E2=86=92_0.3.0?=
-Date: Wed, 28 Jun 2023 07:16:51 +0000
-Message-ID: <239315.c1610896113@nixpkgs.nixlore.dev>
-In-Reply-To: <239315@nixpkgs.nixlore.dev>
-References: <239315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: extra module mangling to prevent runtime dependence
+Date: Wed, 28 Jun 2023 08:45:00 +0000
+Message-ID: <239474.rc1244893914@nixpkgs.nixlore.dev>
+In-Reply-To: <239474.rc1241195847@nixpkgs.nixlore.dev>
+References: <239474@nixpkgs.nixlore.dev> <239474.rc1241195847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239315#issuecomment-1610896113
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239474#discussion_r1244893914
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 239315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/nim/extra-mangling.patch b/pkgs/development/compilers/nim/extra-mangling.patch
+> @@ -0,0 +1,48 @@
+> [...]
+> +     let c = rel[i]
+> +     case c
+> +-    of 'a'..'z':
+> +-      result.add c
+> ++    of 'a'..'m':
+> ++      result.add char(c.uint8 + 13)
+> ++    of 'n'..'z':
+> ++      result.add char(c.uint8 - 13)
+
+Uppercase is mangled later: https://github.com/nim-lang/Nim/blob/devel/compiler/msgs.nim#L680
