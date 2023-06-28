@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Wezterm (x86-64 darwin)
-Date: Wed, 28 Jun 2023 10:29:10 +0000
-Message-ID: <239384.c1611159313@nixpkgs.nixlore.dev>
-In-Reply-To: <239384@nixpkgs.nixlore.dev>
-References: <239384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.awa:_0.2.0_=E2=86=92_0.3.0?=
+Date: Wed, 28 Jun 2023 11:27:46 +0000
+Message-ID: <239315.c1611232113@nixpkgs.nixlore.dev>
+In-Reply-To: <239315@nixpkgs.nixlore.dev>
+References: <239315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1611159313
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239315#issuecomment-1611232113
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried reverting the commit on current master, dd05e2a, and it didn't fix the build... I don't know what's going on 😂 .
+Should this be backported?
