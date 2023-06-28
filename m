@@ -1,44 +1,33 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] haskellPackages.hslua-repl: mark unbroken
-Date: Wed, 28 Jun 2023 17:48:52 +0000
-Message-ID: <240387.patch.df2e2e4de9f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] haskellPackages.string-qq: jailbreak because of too strict bounds on text in tests
+Date: Wed, 28 Jun 2023 17:48:53 +0000
+Message-ID: <240387.patch.dddbca4e22f8@nixpkgs.nixlore.dev>
 In-Reply-To: <240387@nixpkgs.nixlore.dev>
 References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/df2e2e4de9f2b00ab94666a442b7e8c0d6f86e08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/dddbca4e22f8e213b3a80eac215ee59649457f45
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5f85a0bf7336..fc6676d13328 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2513,7 +2513,6 @@ broken-packages:
-   - hslogger-template
-   - hs-logo
-   - hslua-examples
--  - hslua-repl # dependency missing in job https://hydra.nixos.org/build/214605872 at 2023-04-07
-   - hslua-typing # dependency missing in job https://hydra.nixos.org/build/214600262 at 2023-04-07
-   - hsluv-haskell
-   - hsmagick
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9e7b532e89f7..b2c5fa734277 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -152046,8 +152046,6 @@ self: {
-        ];
-        description = "Isocline-based Lua REPL";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e204febf8b9e..f98dad604082 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1236,6 +1236,10 @@ self: super: {
+   # https://github.com/erikd/hjsmin/issues/32
+   hjsmin = dontCheck super.hjsmin;
  
-   "hslua-typing" = callPackage
++  # too strict bounds on text in the test suite
++  # https://github.com/audreyt/string-qq/pull/3
++  string-qq = doJailbreak super.string-qq;
++
+   # Remove for hail > 0.2.0.0
+   hail = overrideCabal (drv: {
+     patches = [
