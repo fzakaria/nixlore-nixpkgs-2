@@ -1,38 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.crosvm: fix build
-Date: Wed, 28 Jun 2023 07:53:46 +0000
-Message-ID: <240296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.crosvm: fix build
+Date: Wed, 28 Jun 2023 07:53:47 +0000
+Message-ID: <240296.patch.088fd30b235f@nixpkgs.nixlore.dev>
+In-Reply-To: <240296@nixpkgs.nixlore.dev>
+References: <240296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240296/commits/088fd30b235f119593a8303781b087c34fc576f2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240296
-base-commit: e1b3f7b15902d1f1b7560fd610f98a24821e1759
+ pkgs/applications/virtualization/crosvm/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+index 613703b3185b..7be72b35dd22 100644
+--- a/pkgs/applications/virtualization/crosvm/default.nix
++++ b/pkgs/applications/virtualization/crosvm/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, rustPlatform, fetchgit, pkg-config, protobuf, python3, wayland-scanner
++{ lib, rustPlatform, fetchgit, fetchpatch
++, pkg-config, protobuf, python3, wayland-scanner
+ , libcap, libdrm, libepoxy, minijail, virglrenderer, wayland, wayland-protocols
+ }:
+ 
+@@ -13,6 +14,15 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Backport fix for non-Glibc.
++    (fetchpatch {
++      url = "https://chromium.googlesource.com/chromiumos/platform/crosvm/+/8afa6096aa0417ccc5de0213a241dd7ebd25ac0a%5E%21/?format=TEXT";
++      decode = "base64 -d";
++      hash = "sha256-oRwGprs/P2ZG8BM9CMzyEyM8fjuyFINQw4rjTq9rKXA=";
++    })
++  ];
++
+   separateDebugInfo = true;
+ 
+   cargoSha256 = "EhxrtCGrwCcODCjPUONjY1glPGEXbjvk6No/g2kJzI8=";
