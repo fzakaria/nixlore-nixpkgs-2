@@ -1,44 +1,34 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sparrow: 1.7.6 -> 1.7.7
-Date: Wed, 28 Jun 2023 11:05:23 +0000
-Message-ID: <240319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sparrow: add missing JVM arguments
+Date: Wed, 28 Jun 2023 11:05:24 +0000
+Message-ID: <240319.patch.25e1b2bbefca@nixpkgs.nixlore.dev>
+In-Reply-To: <240319@nixpkgs.nixlore.dev>
+References: <240319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240319/commits/25e1b2bbefcac0f0727927d7f7b5d1d4f8da582a
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-1. Added JVM arguments which were added by upstream.
-2. Fixed the .desktop file, which had the wrong binary name.
-3. Version bump to 1.7.7. See https://github.com/sparrowwallet/sparrow/releases/tag/1.7.7
-
-Note: I need this backported to 23.05 because currently that release has the broken .desktop file.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240319
-base-commit: 1c851e8c92b76a00ce84167984a7ec7ba2b1f29c
+ pkgs/applications/blockchains/sparrow/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
+index eecc313af6ec..b4c2ec720eb9 100644
+--- a/pkgs/applications/blockchains/sparrow/default.nix
++++ b/pkgs/applications/blockchains/sparrow/default.nix
+@@ -47,9 +47,11 @@ let
+       --add-opens javafx.controls/com.sun.javafx.scene.control=centerdevice.nsmenufx
+       --add-opens javafx.graphics/com.sun.javafx.menu=centerdevice.nsmenufx
+       --add-opens javafx.graphics/com.sun.glass.ui=com.sparrowwallet.sparrow
++      --add-opens=javafx.graphics/javafx.scene.input=com.sparrowwallet.sparrow
+       --add-opens javafx.graphics/com.sun.javafx.application=com.sparrowwallet.sparrow
+       --add-opens java.base/java.net=com.sparrowwallet.sparrow
+       --add-opens java.base/java.io=com.google.gson
++      --add-opens=java.smartcardio/sun.security.smartcardio=com.sparrowwallet.sparrow
+       --add-reads com.sparrowwallet.merged.module=java.desktop
+       --add-reads com.sparrowwallet.merged.module=java.sql
+       --add-reads com.sparrowwallet.merged.module=com.sparrowwallet.sparrow
