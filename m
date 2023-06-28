@@ -1,40 +1,78 @@
-From: "digtail" <digtail@users.noreply.github.com>
+From: "digital" <didev@dinid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/boot/initrd-network: add option to enable udhcpc
-Date: Wed, 28 Jun 2023 19:59:35 +0000
-Message-ID: <240406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/boot/initrd-network: add option to enable udhcpc
+Date: Wed, 28 Jun 2023 19:59:36 +0000
+Message-ID: <240406.patch.dbf10553b025@nixpkgs.nixlore.dev>
+In-Reply-To: <240406@nixpkgs.nixlore.dev>
+References: <240406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240406/commits/dbf10553b025973ac19400709d4138e84974cd34
 X-GitHub-Login: digtail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In some setups, and especially with sytemd-networkd becoming more widely used, networking.useDHCP is set to false. Despite this, it may be useful to have dhcp in the initramfs.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In some setups, and especially with sytemd-networkd becoming more widely
+used, networking.useDHCP is set to false. Despite this, it may be useful
+to have dhcp in the initramfs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240406
-base-commit: 70bd808e818e26175b4b82635e0ebaf523be3652
+ .../manual/release-notes/rl-2311.section.md   |  2 ++
+ nixos/modules/system/boot/initrd-network.nix  | 21 ++++++++++++++-----
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 5ccaa92914e1..fd9febe20af2 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -126,6 +126,8 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ - `programs.gnupg.agent.pinentryFlavor` is now set in `/etc/gnupg/gpg-agent.conf`, and will no longer take precedence over a `pinentry-program` set in `~/.gnupg/gpg-agent.conf`.
+ 
++- `boot.initrd.network.udhcp.enable` allows control over dhcp during stage 1 regardless of what `networking.useDHCP` is set to.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
+ - The `qemu-vm.nix` module by default now identifies block devices via
+diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+index e8bbf1d04032..1d95742face3 100644
+--- a/nixos/modules/system/boot/initrd-network.nix
++++ b/nixos/modules/system/boot/initrd-network.nix
+@@ -7,8 +7,8 @@ let
+   cfg = config.boot.initrd.network;
+ 
+   dhcpInterfaces = lib.attrNames (lib.filterAttrs (iface: v: v.useDHCP == true) (config.networking.interfaces or {}));
+-  doDhcp = config.networking.useDHCP || dhcpInterfaces != [];
+-  dhcpIfShellExpr = if config.networking.useDHCP
++  doDhcp = cfg.udhcpc.enable || dhcpInterfaces != [];
++  dhcpIfShellExpr = if config.networking.useDHCP || cfg.udhcpc.enable
+                       then "$(ls /sys/class/net/ | grep -v ^lo$)"
+                       else lib.concatMapStringsSep " " lib.escapeShellArg dhcpInterfaces;
+ 
+@@ -79,13 +79,24 @@ in
+       '';
+     };
+ 
++    boot.initrd.network.udhcpc.enable = mkOption {
++      default = config.networking.useDHCP;
++      defaultText = "networking.useDHCP";
++      type = types.bool;
++      description = lib.mdDoc ''
++        Enables the udhcpc service during stage 1 of the boot process. This
++        defaults to {option}`networking.useDHCP`. Therefore, this useful if
++        useDHCP is off but the initramfs should do dhcp.
++      '';
++    };
++
+     boot.initrd.network.udhcpc.extraArgs = mkOption {
+       default = [];
+       type = types.listOf types.str;
+       description = lib.mdDoc ''
+-        Additional command-line arguments passed verbatim to udhcpc if
+-        {option}`boot.initrd.network.enable` and {option}`networking.useDHCP`
+-        are enabled.
++        Additional command-line arguments passed verbatim to
++        udhcpc if {option}`boot.initrd.network.enable` and
++        {option}`boot.initrd.network.udhcpc.enable` are enabled.
+       '';
+     };
+ 
