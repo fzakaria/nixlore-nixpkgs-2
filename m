@@ -1,46 +1,113 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "Jeffrey Lau" <jeffrey.lau@ribose.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rnp: 0.16.3 -> 0.17.0
-Date: Wed, 28 Jun 2023 06:09:12 +0000
-Message-ID: <240272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rnp: 0.16.3 -> 0.17.0
+Date: Wed, 28 Jun 2023 06:09:13 +0000
+Message-ID: <240272.patch.5d3819e9448f@nixpkgs.nixlore.dev>
+In-Reply-To: <240272@nixpkgs.nixlore.dev>
+References: <240272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240272/commits/5d3819e9448ff2b94446e0a853b4e3c0748127ee
 X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- version update
-
-###### To inspect upstream changes
-
-  -  [Release on GitHub](https://github.com/rnpgp/rnp/releases/tag/v0.17.0)
-
-  -  [Compare changes on GitHub](https://github.com/rnpgp/rnp/compare/v0.16.3...v0.17.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240272
-base-commit: 23ad3c6a4ff15d35319dfa3f5249040786dcd573
+ pkgs/tools/security/rnp/default.nix         | 17 +++++----
+ pkgs/tools/security/rnp/unbundle-sexp.patch | 38 +++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/tools/security/rnp/unbundle-sexp.patch
+
+diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
+index af59729f6f22..b0a7a0f166f5 100644
+--- a/pkgs/tools/security/rnp/default.nix
++++ b/pkgs/tools/security/rnp/default.nix
+@@ -10,21 +10,24 @@
+ , json_c
+ , pkg-config
+ , python3
++, sexp
+ , zlib
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rnp";
+-  version = "0.16.3";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rnpgp";
+     repo = "rnp";
+-    rev = "v${version}";
+-    sha256 = "sha256-kM3gBc5rbLJU7UXvWz4a9c+Ahi/d0z8R9S5t0B9Fts0=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-4fB7Sl9+ATrJTRnhbNG5BoW3XLxR7IP167RK96+gxj0=";
+   };
+ 
+-  buildInputs = [ zlib bzip2 json_c botan2 ];
++  buildInputs = [ zlib bzip2 json_c botan2 sexp ];
++
++  patches = [ ./unbundle-sexp.patch ];
+ 
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
+@@ -43,7 +46,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "lib" "dev" ];
+ 
+   preConfigure = ''
+-    echo "v${version}" > version.txt
++    echo "v${finalAttrs.version}" > version.txt
+   '';
+ 
+   meta = with lib; {
+@@ -53,4 +56,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     maintainers = with maintainers; [ ribose-jeffreylau ];
+   };
+-}
++})
+diff --git a/pkgs/tools/security/rnp/unbundle-sexp.patch b/pkgs/tools/security/rnp/unbundle-sexp.patch
+new file mode 100644
+index 000000000000..dcbf92948a28
+--- /dev/null
++++ b/pkgs/tools/security/rnp/unbundle-sexp.patch
+@@ -0,0 +1,38 @@
++diff --git i/CMakeLists.txt w/CMakeLists.txt
++index bb6d40cb..30171e7c 100644
++--- i/CMakeLists.txt
+++++ w/CMakeLists.txt
++@@ -176,11 +176,6 @@ if (ENABLE_FUZZERS)
++ endif()
++ add_subdirectory(src/common)
++
++-set(WITH_SEXP_CLI OFF)
++-set(WITH_SEXP_TESTS OFF)
++-set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME development)
++-add_subdirectory(src/libsexp EXCLUDE_FROM_ALL)
++-
++ add_subdirectory(src/lib)
++ add_subdirectory(src/rnp)
++ add_subdirectory(src/rnpkeys)
++diff --git i/src/lib/CMakeLists.txt w/src/lib/CMakeLists.txt
++index 086ac57d..b219ef06 100755
++--- i/src/lib/CMakeLists.txt
+++++ w/src/lib/CMakeLists.txt
++@@ -433,7 +433,7 @@ install(TARGETS librnp
++       COMPONENT development
++   )
++
++-  install(TARGETS librnp-static sexp
+++  install(TARGETS librnp-static
++     EXPORT rnp-targets
++     ARCHIVE
++       DESTINATION  "${CMAKE_INSTALL_LIBDIR}"
++@@ -441,7 +441,7 @@ install(TARGETS librnp
++   )
++ else(BUILD_SHARED_LIBS)
++ # static libraries only
++-install(TARGETS librnp sexp
+++install(TARGETS librnp
++     EXPORT rnp-targets
++     ARCHIVE
++       DESTINATION  "${CMAKE_INSTALL_LIBDIR}"
