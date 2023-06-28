@@ -1,22 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.1.8 -> 2.1.9
-Date: Wed, 28 Jun 2023 08:12:26 +0000
-Message-ID: <240278.c1610966382@nixpkgs.nixlore.dev>
-In-Reply-To: <240278@nixpkgs.nixlore.dev>
-References: <240278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.1.9 -> 0.2.0
+Date: Wed, 28 Jun 2023 08:14:45 +0000
+Message-ID: <240277.c1610969303@nixpkgs.nixlore.dev>
+In-Reply-To: <240277@nixpkgs.nixlore.dev>
+References: <240277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240278#issuecomment-1610966382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240277#issuecomment-1610969303
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 240277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  5 packages built:
 
-- python310Packages.meshtastic
-- python310Packages.meshtastic.dist
-- python311Packages.meshtastic
-- python311Packages.meshtastic.dist
+- home-assistant-component-tests.airzone_cloud
+- python310Packages.aioairzone-cloud
+- python310Packages.aioairzone-cloud.dist
+- python311Packages.aioairzone-cloud
+- python311Packages.aioairzone-cloud.dist
