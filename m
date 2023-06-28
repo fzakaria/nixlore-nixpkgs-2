@@ -1,21 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] new python population genetics modules
-Date: Wed, 28 Jun 2023 16:25:51 +0000
-Message-ID: <240183.c1611736606@nixpkgs.nixlore.dev>
-In-Reply-To: <240183@nixpkgs.nixlore.dev>
-References: <240183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.execnet: disable tests as they randomly crash, cleanup
+Date: Wed, 28 Jun 2023 16:26:57 +0000
+Message-ID: <240131.r1503518805@nixpkgs.nixlore.dev>
+In-Reply-To: <240131@nixpkgs.nixlore.dev>
+References: <240131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#issuecomment-1611736606
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240131#pullrequestreview-1503518805
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah figure this might be an issue, thanks for your patience.
+Approved.
 
-No problem, I'm usually quite patient  as long as no one is getting rude or something :D 
-
-> At least I learned new tricks in git!
-
-hehe, I also gained most of my git experience from doing nixpkgs, For example: how to bisect to find a broken commit or how to rebase properly, etc ...
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
