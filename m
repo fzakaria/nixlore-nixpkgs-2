@@ -1,29 +1,28 @@
-From: "chanbakjsd" <chanbakjsd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_zoom-us_5.15.0.4063_=E2=86=92_5.15.2.4260?=
-Date: Wed, 28 Jun 2023 15:39:27 +0000
-Message-ID: <240367@nixpkgs.nixlore.dev>
+Subject: the jupyter package doesn't contain the "jupyter" executable
+Date: Wed, 28 Jun 2023 15:42:03 +0000
+Message-ID: <240368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240367
-X-GitHub-Login: chanbakjsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240368
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: zoom-us
-- Latest released version: 5.15.2.4260
+## Issue description
 
-- Current version on the unstable channel: 5.15.0.4063
-- Current version on the stable/release channel: 5.14.7.2928
+```
+ls $(nix-build -A jupyter)/bin
+jupyter-bundlerextension  jupyter-nbextension  jupyter-notebook  jupyter-serverextension
+```
+which I find surprising. I had to get `nix shell nixpkgs\#python3Packages.jupyter_core` to get the jupyter binary. 
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+It's not a big issue but fixing that would be nice
 
-**Notify maintainers**
-@danbst @tadfisher
+## Technical details
 
------
-
-Note for maintainers: Please tag this issue in your PR.
+unstable
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/240367
+GitHub: https://github.com/NixOS/nixpkgs/issues/240368
