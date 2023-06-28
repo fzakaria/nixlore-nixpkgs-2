@@ -1,40 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: add commonServerConfig option
-Date: Wed, 28 Jun 2023 22:41:55 +0000
-Message-ID: <240429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: add commonServerConfig option
+Date: Wed, 28 Jun 2023 22:41:56 +0000
+Message-ID: <240429.patch.000007c122b8@nixpkgs.nixlore.dev>
+In-Reply-To: <240429@nixpkgs.nixlore.dev>
+References: <240429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240429/commits/000007c122b85672b78037272c41adbbe693a1a4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-My usecase is that I want to set a common set of headers for all server without repeating them or knowing which virtual hosts exist. This basically mirrors virtualHosts.extraConfig without setting it on every virtualHost
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240429
-base-commit: 1db32903d26286740381611b6b3e93a3f06c23c4
+ nixos/modules/services/web-servers/nginx/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e87159ba99c7..4c9156a37c22 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -400,6 +400,7 @@ let
+             http3_hq ${if vhost.http3_hq then "on" else "off"};
+           ''}
+           ${acmeLocation}
++          ${cfg.commonServerConfig}
+           ${optionalString (vhost.root != null) "root ${vhost.root};"}
+           ${optionalString (vhost.globalRedirect != null) ''
+             location / {
+@@ -737,6 +738,15 @@ in
+         '';
+       };
+ 
++      commonServerConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = lib.mdDoc ''
++          Use this setting to add a common configuration snippet to every server block
++          defined in nix options.
++        '';
++      };
++
+       httpConfig = mkOption {
+         type = types.lines;
+         default = "";
