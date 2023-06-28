@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iliana" <iliana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 0.99.55 -> 0.99.56
-Date: Wed, 28 Jun 2023 03:42:31 +0000
-Message-ID: <240256.patch.76db69aa26eb@nixpkgs.nixlore.dev>
-In-Reply-To: <240256@nixpkgs.nixlore.dev>
-References: <240256@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] treewide: fix incorrect lib.licenses.apsl20 uses
+Date: Wed, 28 Jun 2023 03:44:25 +0000
+Message-ID: <240257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240256/commits/76db69aa26eb30fd4d075698146fabf613ec8207
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240257
+X-GitHub-Login: iliana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cherrytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index 4cf0d0336662..0abdb65ca03d 100644
---- a/pkgs/applications/misc/cherrytree/default.nix
-+++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cherrytree";
--  version = "0.99.55";
-+  version = "0.99.56";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     rev = version;
--    hash = "sha256-1ytph2HTwIqVTD6+a5P1gvFG+2xsfZWRkmn7RpwuwKY=";
-+    hash = "sha256-kDbUn81YfSMAX7FKcw+nDSrsNvrhOX0+NmgZUYNqCqQ=";
-   };
- 
-   nativeBuildInputs = [
+The [Apple Source Public License 2.0](https://spdx.org/licenses/APSL-2.0.html) is not the [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html), but a dozen packages misspelled `asl20` as `apsl20`.
+
+I checked all packages for `apsl20`, except for those in `pkgs/os-specific/darwin/apple-source-releases`, and corrected the license metadata where appropriate. References to licenses upstream are in the commit messages.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240257
+base-commit: 38c223f0f28689ed124ad1794cc0226eca312ab1
