@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.useDefaultPartitionTable`
-Date: Wed, 28 Jun 2023 11:13:39 +0000
-Message-ID: <228734.rc1245060980@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 11:56:33 +0000
+Message-ID: <228734.rc1245102733@nixpkgs.nixlore.dev>
 In-Reply-To: <228734.rc1244425267@nixpkgs.nixlore.dev>
 References: <228734@nixpkgs.nixlore.dev> <228734.rc1244425267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228734#discussion_r1245060980
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228734#discussion_r1245102733
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          {
 > +            assertion = !cfg.useDefaultPartitionTable -> !cfg.useEFIBoot;
 
-You mean to separate EFIVARS and disk images? I mean, I would agree, but what is the alternative?
+I think long term it might make sense to build the disk image just-in-time before starting QEMU. This enables us to compose options more easily without worrying about how they relate to each other and avoids a large derivation which needs to be cached.
+
+Short term, we should probably add an option so we don't have to always pull in the huge disk image because of how the options depend on each other.
