@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.26.0 -> 2023.30.0
-Date: Wed, 28 Jun 2023 12:21:54 +0000
-Message-ID: <239888.merged.1687954914@nixpkgs.nixlore.dev>
-In-Reply-To: <239888@nixpkgs.nixlore.dev>
-References: <239888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vet: 0.7.0 -> 0.8.0
+Date: Wed, 28 Jun 2023 12:28:34 +0000
+Message-ID: <240034.r1502970501@nixpkgs.nixlore.dev>
+In-Reply-To: <240034@nixpkgs.nixlore.dev>
+References: <240034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240034#pullrequestreview-1502970501
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7c19cb0580905daaf36f4fb659b55a008e2f9c.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
