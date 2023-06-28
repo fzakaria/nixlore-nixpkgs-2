@@ -1,23 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "alxsimon" <alxsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 3.1.41 -> 3.1.42
-Date: Wed, 28 Jun 2023 16:19:41 +0000
-Message-ID: <240227.rc1245469155@nixpkgs.nixlore.dev>
-In-Reply-To: <240227.rc1245380727@nixpkgs.nixlore.dev>
-References: <240227@nixpkgs.nixlore.dev> <240227.rc1245380727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] new python population genetics modules
+Date: Wed, 28 Jun 2023 16:20:50 +0000
+Message-ID: <240183.c1611730262@nixpkgs.nixlore.dev>
+In-Reply-To: <240183@nixpkgs.nixlore.dev>
+References: <240183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240227#discussion_r1245469155
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#issuecomment-1611730262
+X-GitHub-Login: alxsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-> @@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "emscripten-core";
->      repo = "emscripten";
-> -    sha256 = "sha256-yQZrAQfNZZd65a14AFObrLrBzePBDnK0J87oTEB1Dcw=";
-> +    sha256 = "sha256-elp/LPd9SAuVZy42Wkgb6pCbPi2GnETTfyRJqU92S0E=";
-
-Thanks @drupol. Fixed with latest force push.
+yeah figure this might be an issue, thanks for your patience. At least I learned new tricks in git!
