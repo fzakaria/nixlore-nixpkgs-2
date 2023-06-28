@@ -1,15 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix diskless VMs (round 2)
-Date: Tue, 27 Jun 2023 21:48:39 +0000
-Message-ID: <233847.c1610265155@nixpkgs.nixlore.dev>
-In-Reply-To: <233847@nixpkgs.nixlore.dev>
-References: <233847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildNpmPackage: add npmWorkspace and npmPruneFlags args
+Date: Wed, 28 Jun 2023 01:38:28 +0000
+Message-ID: <233804.rc1244559640@nixpkgs.nixlore.dev>
+In-Reply-To: <233804.patch.19e48f0da9d6@nixpkgs.nixlore.dev>
+References: <233804@nixpkgs.nixlore.dev> <233804.patch.19e48f0da9d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233847#issuecomment-1610265155
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233804#discussion_r1244559640
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be closed now after https://github.com/NixOS/nixpkgs/pull/238848 has been merged (which proves that diskless images work). Please also note that https://github.com/NixOS/nixpkgs/issues/240175 is not relevant here because the systemd initrd never worked with a volatile root. I checked that even when the option to run a diskless VM was first introduced in this commit bf41254a8add0d7255505afa3ff8068e0baf4127 it doesn't work with he systemd initrd.
+> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+> @@ -22,14 +22,18 @@
+> [...]
+>    # Flags to pass to `npm run ${npmBuildScript}`.
+>  , npmBuildFlags ? [ ]
+>    # Flags to pass to `npm pack`.
+>  , npmPackFlags ? [ ]
+> +  # Flags to pass to `npm prune`.
+> +, npmPruneFlags ? npmInstallFlags
+> +  # Value for npm `--workspace` flag and directory in which the files to be installed are found.
+> +, npmWorkspace ? null
+
+Would you mind adding these arguments to [the documentation](https://github.com/NixOS/nixpkgs/blob/3adc3587e8e8ecbe90153e7ad4e7b3b60b592289/doc/languages-frameworks/javascript.section.md#arguments-javascript-buildnpmpackage-arguments)?
+
+Besides that. LGTM
