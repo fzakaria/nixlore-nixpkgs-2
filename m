@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "baduhai" <baduhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: Add wrapper
-Date: Wed, 28 Jun 2023 17:07:16 +0000
-Message-ID: <240246.rc1245524645@nixpkgs.nixlore.dev>
-In-Reply-To: <240246.patch.0fab94a84469@nixpkgs.nixlore.dev>
-References: <240246@nixpkgs.nixlore.dev> <240246.patch.0fab94a84469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Optionally install training data with libpostal
+Date: Wed, 28 Jun 2023 17:10:34 +0000
+Message-ID: <240179.rc1245528605@nixpkgs.nixlore.dev>
+In-Reply-To: <240179.rc1245426408@nixpkgs.nixlore.dev>
+References: <240179@nixpkgs.nixlore.dev> <240179.rc1245426408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240246#discussion_r1245524645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240179#discussion_r1245528605
+X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/xonsh/wrapper.nix b/pkgs/shells/xonsh/wrapper.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +runCommand "${xonsh.pname}-${xonsh.version}"
-> +{
-> +  inherit (xonsh) pname version meta;
-> +} ''
-> +  mkdir -p $out/bin
-> +  for bin in ${lib.getBin xonsh}/bin/*; do
-> +    ln -s ${pythonEnv}/bin/$(basename "$bin") $out/bin/
-> +  done
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-```suggestion
-  lndir ${lib.getBin xonsh}/bin $out/bin
-```
-lndir is under xorg.lndir but not important just an idea
+Addressed.
