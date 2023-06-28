@@ -1,81 +1,79 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.clarifai-grpc: init at 9.5.0
-Date: Wed, 28 Jun 2023 14:01:07 +0000
-Message-ID: <240344.patch.c0957e49d1b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.clarifai: init at 9.5.2
+Date: Wed, 28 Jun 2023 14:01:08 +0000
+Message-ID: <240344.patch.4f84f7c81b78@nixpkgs.nixlore.dev>
 In-Reply-To: <240344@nixpkgs.nixlore.dev>
 References: <240344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240344/commits/c0957e49d1b4c69ce47c5e73f2a2b2cbf1bc19ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240344/commits/4f84f7c81b7813c286ac96ac9c4bc4f2f36505e1
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clarifai-grpc/default.nix  | 42 +++++++++++++++++++
+ .../python-modules/clarifai/default.nix       | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/clarifai-grpc/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clarifai/default.nix
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
+diff --git a/pkgs/development/python-modules/clarifai/default.nix b/pkgs/development/python-modules/clarifai/default.nix
 new file mode 100644
-index 000000000000..cec151526074
+index 000000000000..ffc02aa60480
 --- /dev/null
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/clarifai/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pythonOlder
-+, googleapis-common-protos
-+, grpcio
-+, protobuf
-+, requests
++, clarifai-grpc
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "clarifai-grpc";
-+  version = "9.5.0";
++  pname = "clarifai";
++  version = "9.5.2";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-amMUgRXtvcrALfWwat7W0W60FJQnEeMvHhyxxBCMqUg=";
++  src = fetchFromGitHub {
++    owner = "Clarifai";
++    repo = "clarifai-python-utils";
++    rev = "refs/tags/${version}";
++    hash = "sha256-29by0YAQ7qc0gL/3lAFOk4FLDB5Qv4X9QDyK49gfyAo=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    googleapis-common-protos
-+    grpcio
-+    protobuf
-+    requests
++    clarifai-grpc
 +  ];
 +
-+  # almost all tests require network access
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "clarifai_grpc" ];
++  pythonImportsCheck = [ "clarifai" ];
 +
 +  meta = with lib; {
-+    description = "Clarifai gRPC API Client";
-+    homepage = "https://github.com/Clarifai/clarifai-python-grpc";
-+    changelog = "https://github.com/Clarifai/clarifai-python-grpc/releases/tag/${version}";
++    description = "Clarifai Python Utilities";
++    homepage = "https://github.com/Clarifai/clarifai-python-utils";
++    changelog = "https://github.com/Clarifai/clarifai-python-utils/releases/tag/${src.rev}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05d7bde590a0..37bf0a595b1d 100644
+index 37bf0a595b1d..b33521c6729e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1861,6 +1861,8 @@ self: super: with self; {
  
    ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
  
-+  clarifai-grpc = callPackage ../development/python-modules/clarifai-grpc { };
++  clarifai = callPackage ../development/python-modules/clarifai { };
 +
-   claripy = callPackage ../development/python-modules/claripy { };
+   clarifai-grpc = callPackage ../development/python-modules/clarifai-grpc { };
  
-   classify-imports = callPackage ../development/python-modules/classify-imports { };
+   claripy = callPackage ../development/python-modules/claripy { };
