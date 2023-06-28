@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "gr4phite" <gr4phite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [DRAFT] monica: init at 3.7.0 & nixos-module
-Date: Sun, 18 Jun 2023 11:49:44 +0000
-Message-ID: <162775.closed.1687088984@nixpkgs.nixlore.dev>
-In-Reply-To: <162775@nixpkgs.nixlore.dev>
-References: <162775@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers ignore networking.nameservers, even with privateNetwork=true
+Date: Wed, 28 Jun 2023 13:41:30 +0000
+Message-ID: <162686.c1611437125@nixpkgs.nixlore.dev>
+In-Reply-To: <162686@nixpkgs.nixlore.dev>
+References: <162686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162686#issuecomment-1611437125
+X-GitHub-Login: gr4phite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I might be wrong here, but doesn't
+
+https://github.com/NixOS/nixpkgs/blob/50add64e1d90ad9bda1ebcf11dd45ea3993a1e32/nixos/modules/virtualisation/container-config.nix#L14
+
+mean that setting `networking.useHostResolvConf = mkForce false;` in the container's config fix this?
