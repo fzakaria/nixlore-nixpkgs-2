@@ -1,23 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binutils-unwrapped: add option to have gold as ld
-Date: Wed, 28 Jun 2023 20:42:48 +0000
-Message-ID: <239247.rc1245739775@nixpkgs.nixlore.dev>
-In-Reply-To: <239247.rc1238980567@nixpkgs.nixlore.dev>
-References: <239247@nixpkgs.nixlore.dev> <239247.rc1238980567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2023.1.2 -> 2023.1.4
+Date: Wed, 28 Jun 2023 21:42:02 +0000
+Message-ID: <239257.c1612144980@nixpkgs.nixlore.dev>
+In-Reply-To: <239257@nixpkgs.nixlore.dev>
+References: <239257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239247#discussion_r1245739775
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239257#issuecomment-1612144980
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18116,7 +18116,7 @@ with pkgs;
->    in     if linker == "lld"     then llvmPackages.bintools-unwrapped
->      else if linker == "cctools" then darwin.binutils-unwrapped
->      else if linker == "bfd"     then binutils-unwrapped
-> -    else if linker == "gold"    then binutils-unwrapped
-> +    else if linker == "gold"    then binutils-unwrapped.override { enableGoldDefault = true; }
+Result of `nixpkgs-review pr 239257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`aarch64-unknown-linux-gnu-stage-final-gcc> checking whether we are using gold... yes`
+  10 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
