@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-graph: init at unstable-2023-01-01
-Date: Wed, 28 Jun 2023 14:17:59 +0000
-Message-ID: <239751.merged.1687961879@nixpkgs.nixlore.dev>
-In-Reply-To: <239751@nixpkgs.nixlore.dev>
-References: <239751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
+Date: Wed, 28 Jun 2023 14:36:13 +0000
+Message-ID: <239739.rc1245329036@nixpkgs.nixlore.dev>
+In-Reply-To: <239739.patch.541797bedc0f@nixpkgs.nixlore.dev>
+References: <239739@nixpkgs.nixlore.dev> <239739.patch.541797bedc0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239751
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739#discussion_r1245329036
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f99a04968734c15e7e373ddc6724dfa2202f6b8.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5960,6 +5960,12 @@
+> [...]
+>      name = "Roman Kretschmer";
+>    };
+> +  goatchurch = {
+> +    email = "julian@goatchurch.org.uk";
+> +    github = "goatchurchprime";
+> +    githubId = 677254;
+> +    name = "Julian Todd";
+> +  };
+
+This should be it's own commit called `maintainers: add goatchurch` otherwise this looks good to me.
