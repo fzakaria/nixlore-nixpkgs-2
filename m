@@ -1,37 +1,43 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "ozkutuk" <ozkutuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.52.126 -> 1.52.129
-Date: Wed, 28 Jun 2023 19:27:33 +0000
-Message-ID: <240398.patch.c1ecfffb818e@nixpkgs.nixlore.dev>
-In-Reply-To: <240398@nixpkgs.nixlore.dev>
-References: <240398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.diagrams-{pandoc,builder,gtk,cairo}: Fix some packages in the diagrams family
+Date: Wed, 28 Jun 2023 19:29:50 +0000
+Message-ID: <240399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240398/commits/c1ecfffb818e213c8008db82c27ee079ceebd0c5
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240399
+X-GitHub-Login: ozkutuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-52-129/494007/1
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Jailbreak `diagrams-pandoc` to relax restrictive upper bounds (upstream PR pending)
+- Jailbreak `diagrams-cairo` to relax restrictive upper bounds (upstream PR pending)
+- Patch `diagrams-builder` to fix the compilation error (upstream PR pending)
+- Remove the jailbreak on `diagrams-gtk` (upstream PR already merged)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d234a1f65316..575c0c48dec2 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.52.126";
-+  version = "1.52.129";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-M/25YFqET4G89S7ihiFige047+fk/jWKpEiD8O22W74=";
-+    sha256 = "sha256-v5C8YbYv2gr2Tf+koM3+4s2xtHTabLcJcIlsQx3UxfM=";
-   };
- 
-   dontConfigure = true;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240399
+base-commit: 0dfb5782e76c3a28a91f84c3342561aec23ec6c2
