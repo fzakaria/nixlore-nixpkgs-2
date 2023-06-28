@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumppad: 0.5.27 -> 0.5.28
-Date: Wed, 28 Jun 2023 18:05:04 +0000
-Message-ID: <240364.merged.1687975504@nixpkgs.nixlore.dev>
-In-Reply-To: <240364@nixpkgs.nixlore.dev>
-References: <240364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfxreconstruct: 0.9.18 -> 1.0.0
+Date: Wed, 28 Jun 2023 18:06:46 +0000
+Message-ID: <240385.r1503690937@nixpkgs.nixlore.dev>
+In-Reply-To: <240385@nixpkgs.nixlore.dev>
+References: <240385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240364
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240385#pullrequestreview-1503690937
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cfbc74f2cb8097f5f42b016e394ce59c7daeafc.
+Approved.
+
+Builds and works.
+
+Result of `nixpkgs-review pr 240385` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gfxreconstruct
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
