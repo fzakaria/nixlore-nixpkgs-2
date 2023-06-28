@@ -1,42 +1,101 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pgvector: init at 0.1.8
-Date: Wed, 28 Jun 2023 15:15:35 +0000
-Message-ID: <240361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pgvector: init at 0.1.8
+Date: Wed, 28 Jun 2023 15:15:36 +0000
+Message-ID: <240361.patch.4733e42a5a64@nixpkgs.nixlore.dev>
+In-Reply-To: <240361@nixpkgs.nixlore.dev>
+References: <240361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240361/commits/4733e42a5a649ef70264059b5de3c9ed31e1f1d9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[pgvector](https://github.com/pgvector/pgvector) support for Python
-
-Supports [Django](https://github.com/django/django), [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy), [SQLModel](https://github.com/tiangolo/sqlmodel), [Psycopg 3](https://github.com/psycopg/psycopg), [Psycopg 2](https://github.com/psycopg/psycopg2), and [asyncpg](https://github.com/MagicStack/asyncpg)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240361
-base-commit: 864814228ecfa00b4d88c69b729f5659036401e1
+ .../python-modules/pgvector/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pgvector/default.nix
+
+diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
+new file mode 100644
+index 000000000000..9713669f159c
+--- /dev/null
++++ b/pkgs/development/python-modules/pgvector/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, asyncpg
++, buildPythonPackage
++, django
++, fetchFromGitHub
++, numpy
++, postgresql
++, postgresqlTestHook
++, psycopg
++, psycopg2
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, sqlalchemy
++}:
++
++buildPythonPackage rec {
++  pname = "pgvector";
++  version = "0.1.8";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "pgvector";
++    repo = "pgvector-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-+0daPPZGVkqfZw0gOZwIl+knL/zZki9fs5kA3dYqPpE=";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    asyncpg
++    django
++    (postgresql.withPackages (p: with p; [ pgvector ]))
++    postgresqlTestHook
++    psycopg
++    psycopg2
++    pytest-asyncio
++    pytestCheckHook
++    sqlalchemy
++  ];
++
++  env = {
++    PGDATABASE = "pgvector_python_test";
++    postgresqlEnableTCP = 1;
++    postgresqlTestUserOptions = "LOGIN SUPERUSER";
++  };
++
++  pythonImportsCheck = [ "pgvector" ];
++
++  meta = with lib; {
++    description = "Pgvector support for Python";
++    homepage = "https://github.com/pgvector/pgvector-python";
++    changelog = "https://github.com/pgvector/pgvector-python/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05d7bde590a0..d8bc60b8797c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7586,6 +7586,8 @@ self: super: with self; {
+ 
+   pgspecial = callPackage ../development/python-modules/pgspecial { };
+ 
++  pgvector = callPackage ../development/python-modules/pgvector { };
++
+   phe = callPackage ../development/python-modules/phe { };
+ 
+   phik = callPackage ../development/python-modules/phik { };
