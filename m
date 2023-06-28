@@ -1,42 +1,103 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
-Date: Wed, 28 Jun 2023 01:03:20 +0000
-Message-ID: <240234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.mashumaro: init at 3.8.1
+Date: Wed, 28 Jun 2023 01:03:21 +0000
+Message-ID: <240234.patch.ce1d041f0c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <240234@nixpkgs.nixlore.dev>
+References: <240234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234/commits/ce1d041f0c5bba580c7aad5e65118377e7b3565e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fast and well tested serialization library on top of dataclasses.
-
-https://github.com/Fatal1ty/mashumaro
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240234
-base-commit: 1d3fb62a240e74a2ac5893c89b342e24396ce196
+ .../python-modules/mashumaro/default.nix      | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mashumaro/default.nix
+
+diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
+new file mode 100644
+index 000000000000..f7c47b25401e
+--- /dev/null
++++ b/pkgs/development/python-modules/mashumaro/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, typing-extensions
++, orjson
++, msgpack
++, pyyaml
++, tomli-w
++, tomli
++, pytestCheckHook
++, ciso8601
++, pendulum
++, pytest-mock
++}:
++
++buildPythonPackage rec {
++  pname = "mashumaro";
++  version = "3.8.1";
++  format = "pyproject";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "Fatal1ty";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WDKohmcdVlQR/6AMSISN0y6UQx4tmOf1fANCPLRYiqI=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
++  passthru.optional-dependencies = {
++    orjson = [ orjson ];
++    msgpack = [ msgpack ];
++    yaml = [ pyyaml ];
++    toml = [ tomli-w ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
++  };
++
++  nativeCheckInputs = [
++    ciso8601
++    pendulum
++    pytest-mock
++    pytestCheckHook
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
++
++  pythonImportsCheck = [
++    "mashumaro"
++  ];
++
++  meta = with lib; {
++    description = "Fast and well tested serialization library on top of dataclasses";
++    homepage = "https://github.com/Fatal1ty/mashumaro";
++    changelog = "https://github.com/Fatal1ty/mashumaro/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ tjni ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05d7bde590a0..818be840184e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6113,6 +6113,8 @@ self: super: with self; {
+ 
+   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
+ 
++  mashumaro = callPackage ../development/python-modules/mashumaro { };
++
+   mask-rcnn = callPackage ../development/python-modules/mask-rcnn { };
+ 
+   masky = callPackage ../development/python-modules/masky { };
