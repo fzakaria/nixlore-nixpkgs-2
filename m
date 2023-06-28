@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.8.2 -> 3.9.0
-Date: Wed, 28 Jun 2023 14:23:35 +0000
-Message-ID: <239931.r1503233960@nixpkgs.nixlore.dev>
-In-Reply-To: <239931@nixpkgs.nixlore.dev>
-References: <239931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.parameterized: 0.8.1 -> 0.9.0
+Date: Wed, 28 Jun 2023 14:43:37 +0000
+Message-ID: <239991.c1611578495@nixpkgs.nixlore.dev>
+In-Reply-To: <239991@nixpkgs.nixlore.dev>
+References: <239991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239931#pullrequestreview-1503233960
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239991#issuecomment-1611578495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Less than 10 home-assistant outputs 🤷
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Yes, right. Not sure what I was looking at when writing that.
