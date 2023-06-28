@@ -1,19 +1,29 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230626 -> 20230628
-Date: Wed, 28 Jun 2023 17:08:50 +0000
-Message-ID: <240381.c1611790714@nixpkgs.nixlore.dev>
-In-Reply-To: <240381@nixpkgs.nixlore.dev>
-References: <240381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-bin: init at 3.3.2
+Date: Wed, 28 Jun 2023 17:10:40 +0000
+Message-ID: <240375.rc1245528720@nixpkgs.nixlore.dev>
+In-Reply-To: <240375.patch.15bcd972ccd4@nixpkgs.nixlore.dev>
+References: <240375@nixpkgs.nixlore.dev> <240375.patch.15bcd972ccd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240381#issuecomment-1611790714
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240375#discussion_r1245528720
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240381` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/tailwindcss/default.nix b/pkgs/development/tools/tailwindcss/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  dontFixup = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ${src} $out/bin/tailwindcss
+> +    chmod 755 $out/bin/tailwindcss
 
-  1 package built:
-
-- signalbackup-tools
+```suggestion
+    install ${src} -Dm 755 "$out/bin/tailwindcss"
+```
