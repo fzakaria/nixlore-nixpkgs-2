@@ -1,39 +1,20 @@
-From: "nviets" <nathan.viets@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 7.25.3 -> 7.29.0
-Date: Wed, 28 Jun 2023 04:54:01 +0000
-Message-ID: <240263.patch.e653f5ce2949@nixpkgs.nixlore.dev>
-In-Reply-To: <240263@nixpkgs.nixlore.dev>
-References: <240263@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-23.05]_LibreSSL:_3.6.2_=E2=86=92_?= =?utf-8?q?3.6.3,_3.7.2_=E2=86=92_3.7.3?=
+Date: Wed, 28 Jun 2023 05:02:23 +0000
+Message-ID: <240264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240263/commits/e653f5ce294985201d4bb7c0f4665521291f22f4
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/snakemake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #238831.
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index f38281761319..6094c8bc3f75 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "7.25.3";
-+  version = "7.29.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KrstajTocVX5Tw7aiPoJ9vxJ0nKF+jqJcYJKrJvBt0Q=";
-+    hash = "sha256-Y/z7asYSRgDyDWmvfmX4y6fOMSpp0X9uhDx327YF2TI=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240264
+base-commit: 883a7b26331bd2162b0c01aecf41ccacd7218045
