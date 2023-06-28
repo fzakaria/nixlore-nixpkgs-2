@@ -1,12 +1,12 @@
 From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] add xfce-polkit
-Date: Wed, 28 Jun 2023 10:02:26 +0000
-Message-ID: <240110.rc1244989698@nixpkgs.nixlore.dev>
-In-Reply-To: <240110.rc1243702032@nixpkgs.nixlore.dev>
-References: <240110@nixpkgs.nixlore.dev> <240110.rc1243702032@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 10:11:03 +0000
+Message-ID: <240110.rc1244998678@nixpkgs.nixlore.dev>
+In-Reply-To: <240110.rc1243695975@nixpkgs.nixlore.dev>
+References: <240110@nixpkgs.nixlore.dev> <240110.rc1243695975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244989698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244998678
 X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/desktops/xfce/core/xfce-polkit/default.nix b/pkgs/desktops/xfce/core/xfce-polkit/default.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  enableParallelBuilding = true;
 > +
-> +  meta = with lib; {
-> +    description = "A simple PolicyKit authentication agent for XFCE";
-> +    homepage = "https://github.com/ncopa/xfce-polkit";
-> +    license = [ licenses.gpl2Plus ];
-> +    platforms = platforms.unix;
-> +    maintainers = teams.xfce.members;
+> +  src = fetchurl {
+> +    url = "https://github.com/ncopa/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-Vk5WaoPC3V/CGZSB3rVoQnl/776YXU5VIZusvrVz8jo=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    glib
 
 done
