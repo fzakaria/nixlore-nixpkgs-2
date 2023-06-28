@@ -1,30 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
-Date: Wed, 28 Jun 2023 10:18:07 +0000
-Message-ID: <240234.rc1245005617@nixpkgs.nixlore.dev>
-In-Reply-To: <240234.rc1244682327@nixpkgs.nixlore.dev>
-References: <240234@nixpkgs.nixlore.dev> <240234.rc1244682327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/reviewing-contributions: Add points about patches
+Date: Wed, 28 Jun 2023 10:21:54 +0000
+Message-ID: <240136.r1502770686@nixpkgs.nixlore.dev>
+In-Reply-To: <240136@nixpkgs.nixlore.dev>
+References: <240136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234#discussion_r1245005617
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240136#pullrequestreview-1502770686
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    tomli
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "mashumaro"
-> +  ];
-> +
-> +  meta = with lib; {
+Approved.
 
-Of course, I added:
-```
-changelog = "https://github.com/Fatal1ty/mashumaro/releases/tag/v${version}";
-```
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
