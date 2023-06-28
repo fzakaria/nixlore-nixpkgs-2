@@ -1,72 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: teams_1.5.00.23861_amd64.deb, webarchive mirror too slow
-Date: Wed, 28 Jun 2023 21:40:18 +0000
-Message-ID: <240418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] prefetch-npm-deps: use isahc instead of ureq
+Date: Wed, 28 Jun 2023 21:44:07 +0000
+Message-ID: <240419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240418
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240419
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. `sudo nixos-rebuild switch`  
-2.  
- ```
-[nix@nixos:~/Documents/Repository/Docker] sudo nixos-rebuild switch  
-[sudo] password for nix: 
-building Nix...
-building the system configuration...
-these 14 derivations will be built:
-  /nix/store/r74qibn660f03vv0awsjazvlz5g5b4ap-teams_1.5.00.23861_amd64.deb.drv
-  /nix/store/7c4c7rm4f5zdx5l5m720mcs5vh0bxwl1-teams-1.5.00.23861.drv
-  /nix/store/vi690wvalpvima56dgp04kq54pvw6vyc-system-path.drv
-  /nix/store/73g7kap9ccyf8y86bwljnvhx3fic8jzr-unit-accounts-daemon.service.drv
-  /nix/store/sq3rcsb35mf0jl244iblsnzjvivlgl2c-dbus-1.drv
-  /nix/store/6gnyk8d3gl83prb839jsh4r787fizasr-X-Restart-Triggers.drv
-  /nix/store/qv49hg1fc02z3fairmkl4hp88bshdb9v-unit-dbus.service.drv
-  /nix/store/b8xhkgxhczxsch2c2rgwgz9qzbqmfxmi-X-Restart-Triggers.drv
-  /nix/store/w54571nl3hf6a90swiidkngrigg4y348-unit-polkit.service.drv
-  /nix/store/5y8ja4bdrfxi0f5gjk2wy6cnkr5mb09x-system-units.drv
-  /nix/store/s6gj3932x8p4s7pgvic47clj949nj22v-unit-dbus.service.drv
-  /nix/store/kkhjpzh4abanw0ss6hwrn7i175kn5z10-user-units.drv
-  /nix/store/xxs75sihxblg8r1b0wzsl97cfxyfy10a-etc.drv
-  /nix/store/225h1y6rsdvn31hpxi62yb8jfj85cakv-nixos-system-nixos-23.11pre499022.e18dc963075.drv
-building '/nix/store/r74qibn660f03vv0awsjazvlz5g5b4ap-teams_1.5.00.23861_amd64.deb.drv'...
+Ureq was giving us more problems than it was worth and couldn't easily support proxies or custom CA certs anyway
 
-trying https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_1.5.00.23861_amd64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0    14    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
+Isahc is based on libcurl and given we're linking it against nixpkgs curl, should support all of that with a few baked-in curl options that get set by the CLI in curl-based fetchers
 
-trying https://web.archive.org/web/20221130115842if_/https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_1.5.00.23861_amd64.deb
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
+@stasjok, could you test if this fixes your issue with fetching npm deps behind a proxy?
+  - It should work the same as other fetchers now with the same env vars
 
-curl: (56) Recv failure: Connection timed out
-error: cannot download teams_1.5.00.23861_amd64.deb from any mirror
-error: builder for '/nix/store/r74qibn660f03vv0awsjazvlz5g5b4ap-teams_1.5.00.23861_amd64.deb.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/7c4c7rm4f5zdx5l5m720mcs5vh0bxwl1-teams-1.5.00.23861.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vi690wvalpvima56dgp04kq54pvw6vyc-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/225h1y6rsdvn31hpxi62yb8jfj85cakv-nixos-system-nixos-23.11pre499022.e18dc963075.drv' failed to build
- ```
+@XYenon, could you test whether we need additional retry logic implemented by curl or if the defaults are sufficient?
+  - I've only ever seen people really have trouble with connection errors, which should be alleviated by the use of libcurl. If we genuinely need to be detecting HTTP `503` or `429` too, then I'll update this code to deal with that case
 
-### Metadata
+Fixes #239190
 
-```
-[nix@nixos:~/Documents/Repository/Cloud-init] nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.35, NixOS, 23.11 (Tapir), 23.11pre497786.1c9db9710cb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Drive-by changes included: supporting `NIX_BUILD_CORES` in rayon, updating deps, adding `env_logger`, and supporting impure proxy variables in the fetcher
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/240418
+GitHub: https://github.com/NixOS/nixpkgs/pull/240419
+base-commit: aecd4e5de22dedd36c7d1544affe1e4d92d9610c
