@@ -1,15 +1,15 @@
-From: "nephalemsec" <nephalemsec@users.noreply.github.com>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: init at 0.2.0
-Date: Wed, 28 Jun 2023 02:03:01 +0000
-Message-ID: <219005.c1610514185@nixpkgs.nixlore.dev>
-In-Reply-To: <219005@nixpkgs.nixlore.dev>
-References: <219005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
+Date: Wed, 28 Jun 2023 12:55:26 +0000
+Message-ID: <218614.c1611349295@nixpkgs.nixlore.dev>
+In-Reply-To: <218614@nixpkgs.nixlore.dev>
+References: <218614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219005#issuecomment-1610514185
-X-GitHub-Login: nephalemsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614#issuecomment-1611349295
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgive the ignorance. What is holding this PR back from being merged? I can't see details of the ofborg-eval step.
+Please revert or amend commit a8d46a2: package `pypdf2` should not be updated to version 3, it breaks `pdfposter` and probably other things.
