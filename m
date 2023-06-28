@@ -1,17 +1,17 @@
-From: "talex5" <talex5@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Wed, 28 Jun 2023 09:02:43 +0000
-Message-ID: <238416.c1611036376@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-container-registry: 3.76.0 -> 3.77.0
+Date: Wed, 28 Jun 2023 09:58:25 +0000
+Message-ID: <238555.r1502731275@nixpkgs.nixlore.dev>
+In-Reply-To: <238555@nixpkgs.nixlore.dev>
+References: <238555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1611036376
-X-GitHub-Login: talex5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238555#pullrequestreview-1502731275
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sway, amdgpu (according to `lsmod`), NixOS 23.05 for me.
+Approved.
 
-(also: I'm sure it's not related, but for completeness I should mention I have a slightly patched wlroots: see https://github.com/talex5/wayland-proxy-virtwl/issues/55#issuecomment-1564515542)
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>
