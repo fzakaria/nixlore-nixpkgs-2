@@ -1,42 +1,55 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.textnets: 0.8.8 -> 0.9.3
-Date: Wed, 28 Jun 2023 15:12:32 +0000
-Message-ID: <240359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.textnets: 0.8.8 -> 0.9.3
+Date: Wed, 28 Jun 2023 15:12:33 +0000
+Message-ID: <240359.patch.ea23b165add8@nixpkgs.nixlore.dev>
+In-Reply-To: <240359@nixpkgs.nixlore.dev>
+References: <240359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240359/commits/ea23b165add8b292bfe1b32df5346643290bc6eb
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://textnets.readthedocs.io/en/stable/history.html
-
-~~This version depends on pandas 2.0, so we will have to wait for #225662 before we can merge this. It also depends on `spacy-lookups-data` so we also have to wait for #242842.~~
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240359
-base-commit: 06e249c64dca01d8cf3de100fff2cfa4c480f197
+ pkgs/development/python-modules/textnets/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
+index a63fa00e6400..c2e46990c114 100644
+--- a/pkgs/development/python-modules/textnets/default.nix
++++ b/pkgs/development/python-modules/textnets/default.nix
+@@ -12,6 +12,7 @@
+ , scipy
+ , setuptools
+ , spacy
++, spacy-lookups-data
+ , en_core_web_sm
+ , toolz
+ , tqdm
+@@ -20,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "textnets";
+-  version = "0.8.8";
++  version = "0.9.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rjXEiaPYctrONIZz1Dd5OSDw5z8D2FPXi5TneKizFUQ=";
++    hash = "sha256-fx2S43IqpSMsfJow26jB/D27dyUFQ1PlXP1rbUIZPPQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+     pandas
+     scipy
+     spacy
++    spacy-lookups-data
+     toolz
+     tqdm
+     wasabi
