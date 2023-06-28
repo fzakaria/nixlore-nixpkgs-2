@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 1.0.100 -> 1.0.102
-Date: Wed, 28 Jun 2023 16:36:36 +0000
-Message-ID: <240377.patch.e404e0c8e01d@nixpkgs.nixlore.dev>
-In-Reply-To: <240377@nixpkgs.nixlore.dev>
-References: <240377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.alexapy: init at 1.26.8
+Date: Wed, 28 Jun 2023 16:37:59 +0000
+Message-ID: <240282.rc1245489104@nixpkgs.nixlore.dev>
+In-Reply-To: <240282.patch.df47c2b62090@nixpkgs.nixlore.dev>
+References: <240282@nixpkgs.nixlore.dev> <240282.patch.df47c2b62090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240377/commits/e404e0c8e01df74884a4a68436c2d0c9756fc13b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240282#discussion_r1245489104
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Python Package for controlling Alexa devices (echo dot, etc) programmatically";
+> +    homepage = "https://gitlab.com/keatontaylor/alexapy";
+> +    changelog = "https://gitlab.com/keatontaylor/alexapy/-/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
-index 2d44f726de84..b4f702e6e123 100644
---- a/pkgs/tools/system/automatic-timezoned/default.nix
-+++ b/pkgs/tools/system/automatic-timezoned/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "1.0.100";
-+  version = "1.0.102";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RyfUJJ4XgC8mNss4mPMxogQ4nL1uvPwDisVPtgF6+OU=";
-+    sha256 = "sha256-4iHQ6mYG6DZa5RYPHW791J9kFqMDM9W+T3ufOg43u5g=";
-   };
- 
--  cargoHash = "sha256-Dp8UUMWAOYdNAljktrMHpPxTIPDCY/VPWA33kzZNCuc=";
-+  cargoHash = "sha256-i98kWlkaijWNVycbkqrjo4GrQPz8wmZTO3vQaqukCuI=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+No desire to be a maintainer? :)
