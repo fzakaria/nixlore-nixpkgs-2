@@ -1,24 +1,42 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: use isahc instead of ureq
-Date: Wed, 28 Jun 2023 22:27:25 +0000
-Message-ID: <240419.rc1245886781@nixpkgs.nixlore.dev>
-In-Reply-To: <240419.rc1245882994@nixpkgs.nixlore.dev>
-References: <240419@nixpkgs.nixlore.dev> <240419.rc1245882994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimoji: init at 0.5.0
+Date: Wed, 28 Jun 2023 22:39:59 +0000
+Message-ID: <240427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240419#discussion_r1245886781
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240427
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-> @@ -182,6 +182,15 @@ fn main() -> anyhow::Result<()> {
->          process::exit(1);
->      }
-> 
-> +    if let Ok(jobs) = env::var("NUM_JOBS") {
+###### Description of changes
 
-~~I thought stdenv set both, and figured this was a more general-use variable (I think `buildRustPackage` stuff uses `NUM_JOBS` too, but I'd have to double check when I'm not on mobile). I'm happy to change it if you want, though, since I don't feel particularly strongly on it~~
+Init [gimoji](https://github.com/zeenix/gimoji) at 0.5.0
 
-Edit: Nope I got it backwards. Yeah I'll change this to `NIX_BUILD_CORES` when I'm back at my computer
+> A CLI tool that makes it easy to add emojis to your git commit messages.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240427
+base-commit: 59713b5555cc182545f81422c596089e871c9103
