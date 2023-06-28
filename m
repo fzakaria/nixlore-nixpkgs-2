@@ -1,40 +1,35 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <Simon-Hauser@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.bottombar: init at 1.0
-Date: Wed, 28 Jun 2023 13:24:44 +0000
-Message-ID: <240337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add conni2461
+Date: Wed, 28 Jun 2023 13:24:45 +0000
+Message-ID: <240337.patch.73833971e314@nixpkgs.nixlore.dev>
+In-Reply-To: <240337@nixpkgs.nixlore.dev>
+References: <240337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240337/commits/73833971e314fd61ca28fa14abe37381b2f1829a
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-adding outdating package because we need it to fix python3Packages.nutils which is currently broken
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240337
-base-commit: 29f5e51d58e7bccb5e00da046bcaba9894fb5d46
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eb5d8f54ec96..d378b6e64965 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3264,6 +3264,12 @@
+     name = "Changsheng Wu";
+     githubId = 2083950;
+   };
++  conni2461 = {
++    email = "simon.hauser@outlook.com";
++    github = "Conni2461";
++    name = "Simon Hauser";
++    githubId = 15233006;
++  };
+   connorbaker = {
+     email = "connor.baker@tweag.io";
+     matrix = "@connorbaker:matrix.org";
