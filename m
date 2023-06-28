@@ -1,60 +1,42 @@
-From: "0x120581f" <0x120581f@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodes: 1.3.0 -> 1.4.1
-Date: Wed, 28 Jun 2023 15:20:07 +0000
-Message-ID: <240307.rc1245394275@nixpkgs.nixlore.dev>
-In-Reply-To: <240307.rc1245110654@nixpkgs.nixlore.dev>
-References: <240307@nixpkgs.nixlore.dev> <240307.rc1245110654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snazy: 0.50.0 -> 0.51.2
+Date: Wed, 28 Jun 2023 15:25:42 +0000
+Message-ID: <240363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240307#discussion_r1245394275
-X-GitHub-Login: 0x120581f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240363
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcodes/default.nix b/pkgs/development/tools/xcodes/default.nix
-> @@ -2,11 +2,11 @@
-> [...]
->    pname = "xcodes";
-> -  version = "1.3.0";
-> +  version = "1.4.1";
->  
->    src = fetchurl {
->      url = "https://github.com/XcodesOrg/xcodes/releases/download/${finalAttrs.version}/xcodes.zip";
-> -    hash = "sha256:0cqb0gfb80xrnm4fipr46kbzqz2kicc13afhdxkbifzm4k83any5";
-> +    hash = "sha256:1ff2ayx7hig1aamqpzg72gn2rdf6vp49amsbykv4az4dxbcwbm9y";
+Diff: https://github.com/chmouel/snazy/compare/0.50.0...0.51.2
 
-That makes sense of an error message earlier:
+Changelog: https://github.com/chmouel/snazy/releases/tag/0.51.2
 
-```nix
-error: hash mismatch in fixed-output derivation '/nix/store/whl7wr2kpdczqb5qfn3fvy6p3jxknnsh-xcodes.zip.drv':
-         specified: sha256-zVs10CT1u7hmb9CpERiLU3z81zQk3+hItbkDtNwDCzM=
-            got:    sha256-PtXF2eqNfEX29EtXlcjdxrUs7BPn/YurUuFFeLpXwrk=
-error: 1 dependencies of derivation '/nix/store/r02h7pxfdkd9qwb6q8s6sdhgg39bagz0-xcodes-1.4.1.drv' failed to build
-[1] 0x120581f@macmini-C07CP0N2PJJ9> git diff                                                                                                                                                                                               ~/Developer/github/0x120f81f/nixpkgs
-diff --git a/pkgs/development/tools/xcodes/default.nix b/pkgs/development/tools/xcodes/default.nix
-index 0309e29cae6..a2607357de9 100644
---- a/pkgs/development/tools/xcodes/default.nix
-+++ b/pkgs/development/tools/xcodes/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xcodes";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/XcodesOrg/xcodes/releases/download/${finalAttrs.version}/xcodes.zip";
--    hash = "sha256:0cqb0gfb80xrnm4fipr46kbzqz2kicc13afhdxkbifzm4k83any5";
-+    hash = "sha256:0cqb0gfb80xrnm4fipr46kbzqz2kicc13afhdxkbifzm4k83anyd";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-```
-which required: 
-```nix
-nix-hash --type sha256 --to-base32 PtXF2eqNfEX29EtXlcjdxrUs7BPn/YurUuFFeLpXwrk=
-```
-to fix
+###### Description of changes
 
-fixed in: https://github.com/NixOS/nixpkgs/commit/7ea23237d1ae34e07a044e8dfc07ee53eb5ed4fa
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240363
+base-commit: 5a8deb8e1c83ce1145eb406e1cc9d91df6cd0547
