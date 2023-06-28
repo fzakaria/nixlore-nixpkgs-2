@@ -1,35 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] haskell-ci: allow lattices-2.2
-Date: Wed, 28 Jun 2023 17:49:19 +0000
-Message-ID: <240387.patch.04b987ade528@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] haskellPackages.rel8: allow hedgehog
+Date: Wed, 28 Jun 2023 17:49:20 +0000
+Message-ID: <240387.patch.9b491439e5df@nixpkgs.nixlore.dev>
 In-Reply-To: <240387@nixpkgs.nixlore.dev>
 References: <240387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/04b987ade5286c97d6877a98c5ecdedac9a5599c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387/commits/9b491439e5df0ae75c046c27dc45211acf9055ce
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1697df3d45ec..25865add52f7 100644
+index 25865add52f7..9d2a93acc077 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2108,9 +2108,10 @@ self: super: {
-   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
+@@ -295,6 +295,10 @@ self: super: {
+   # Pending a hackage revision: https://github.com/berberman/arch-web/commit/5d08afee5b25e644f9e2e2b95380a5d4f4aa81ea#commitcomment-89230555
+   arch-web = doJailbreak super.arch-web;
  
-   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
--  haskell-ci = super.haskell-ci.overrideScope (self: super: {
-+  # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
-+  haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {
-     Cabal-syntax = self.Cabal-syntax_3_10_1_0;
--  });
-+  }));
- 
-   large-hashable = lib.pipe (super.large-hashable.override {
-     # https://github.com/factisresearch/large-hashable/commit/5ec9d2c7233fc4445303564047c992b693e1155c
++  # Too strict upper bound on hedgehog
++  # https://github.com/circuithub/rel8/issues/248
++  rel8 = doJailbreak super.rel8;
++
+   # Fix test trying to access /home directory
+   shell-conduit = overrideCabal (drv: {
+     postPatch = "sed -i s/home/tmp/ test/Spec.hs";
