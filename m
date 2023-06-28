@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: Wezterm (x86-64 darwin)
-Date: Tue, 27 Jun 2023 23:56:07 +0000
-Message-ID: <239384.c1610377994@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 00:05:19 +0000
+Message-ID: <239384.c1610385790@nixpkgs.nixlore.dev>
 In-Reply-To: <239384@nixpkgs.nixlore.dev>
 References: <239384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1610377994
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239384#issuecomment-1610385790
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, no, it does get a cache hit on 3e6aebfcd2b. Maybe it's a difference between hydra and my laptop? Will try to build it on my laptop.
+My understanding is that `git bisect` can only be relied on to give fully accurate results when there is a commit such that all commits before that one pass the test and all commits after fail it. For stdenv/staging type changes that can have unrelated breakage in the middle and hide or expose problems created by other commits, that seems like an unsafe assumption. But I'd be very interested if it does somehow end up being `libxcrypt`; I looked at the nixpkgs PR and the upstream diff and can't fathom how it would have broken things :)
