@@ -1,20 +1,23 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.20.3 -> 1.20.5
-Date: Wed, 28 Jun 2023 21:37:32 +0000
-Message-ID: <240401.c1612141086@nixpkgs.nixlore.dev>
-In-Reply-To: <240401@nixpkgs.nixlore.dev>
-References: <240401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] animdl: init at 1.7.27
+Date: Wed, 28 Jun 2023 21:37:48 +0000
+Message-ID: <240329.rc1245796755@nixpkgs.nixlore.dev>
+In-Reply-To: <240329.rc1245172556@nixpkgs.nixlore.dev>
+References: <240329@nixpkgs.nixlore.dev> <240329.rc1245172556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240401#issuecomment-1612141086
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240329#discussion_r1245796755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/animdl/default.nix b/pkgs/applications/video/animdl/default.nix
+> @@ -0,0 +1,28 @@
+> +{ fetchFromGitHub, poetry2nix, lib }:
+> +poetry2nix.mkPoetryApplication rec {
 
-  2 packages built:
+They go individually into `pkgs/development/python-modules/` and are referenced from `pkgs/top-level/python-modules.nix`.
 
-- networkmanager-fortisslvpn (gnome.networkmanager-fortisslvpn)
-- openfortivpn
+1. Yes, one commit per attribute
+2. Bug the upstream to add one, otherwise it would need to be marked unfree
