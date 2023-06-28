@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: add configuration for redis and limiter settings
-Date: Wed, 28 Jun 2023 19:20:25 +0000
-Message-ID: <240325.rc1245663491@nixpkgs.nixlore.dev>
-In-Reply-To: <240325.patch.0aa5adef62d9@nixpkgs.nixlore.dev>
-References: <240325@nixpkgs.nixlore.dev> <240325.patch.0aa5adef62d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/searx: cleanup, add enableRedis option
+Date: Wed, 28 Jun 2023 19:20:28 +0000
+Message-ID: <240395.closed.1687980028@nixpkgs.nixlore.dev>
+In-Reply-To: <240395@nixpkgs.nixlore.dev>
+References: <240395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240325#discussion_r1245663491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240395
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-> @@ -65,6 +67,12 @@ in
->          '';
->        };
->  
-> +      redisCreateLocally = mkOption {
-> +        type = types.bool;
-> +        default = true;
-
-```suggestion
-        default = false;
-```
+Closed without merging.
