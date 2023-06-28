@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.awa:_0.2.0_=E2=86=92_0.3.0?=
-Date: Wed, 28 Jun 2023 11:35:15 +0000
-Message-ID: <239315.c1611241171@nixpkgs.nixlore.dev>
-In-Reply-To: <239315@nixpkgs.nixlore.dev>
-References: <239315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flite: add audiobackend option
+Date: Wed, 28 Jun 2023 12:35:54 +0000
+Message-ID: <239194.r1502982769@nixpkgs.nixlore.dev>
+In-Reply-To: <239194@nixpkgs.nixlore.dev>
+References: <239194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239315#issuecomment-1611241171
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239194#pullrequestreview-1502982769
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think so. Removing the `awa-lwt` package is a breaking change.
+Approved.
+
+Not sure if changing the backend could break any downstream packages. But changes look okay to me.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
