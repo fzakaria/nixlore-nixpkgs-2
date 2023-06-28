@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlit: 1.21.0 -> 1.24.0
-Date: Wed, 28 Jun 2023 02:55:12 +0000
-Message-ID: <240248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlit: 1.21.0 -> 1.24.0
+Date: Wed, 28 Jun 2023 02:55:13 +0000
+Message-ID: <240248.patch.85c983b1feea@nixpkgs.nixlore.dev>
+In-Reply-To: <240248@nixpkgs.nixlore.dev>
+References: <240248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240248/commits/85c983b1feeae1fdfc17d07a51aa9491081a711e
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/streamlit/streamlit/compare/1.21.0...1.24.0
 
 Changelog: https://github.com/streamlit/streamlit/releases/tag/1.24.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240248
-base-commit: 213c414144314e5f3e1aec91c4ab36878a524638
+ .../machine-learning/streamlit/default.nix       | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
+index 3db5356b4964..36b03152f787 100755
+--- a/pkgs/applications/science/machine-learning/streamlit/default.nix
++++ b/pkgs/applications/science/machine-learning/streamlit/default.nix
+@@ -17,6 +17,7 @@
+ , rich
+ , semver
+ , setuptools
++, tenacity
+ , toml
+ , tornado
+ , tzlocal
+@@ -26,12 +27,12 @@
+ 
+ buildPythonApplication rec {
+   pname = "streamlit";
+-  version = "1.21.0";
+-  format = "wheel"; # source currently requires pipenv
++  version = "1.24.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version format;
+-    hash = "sha256-BYYlmJUqkSbhZlLKpbyI7u6nsnc68lLi2szxyEzqrvQ=";
++    hash = "sha256-NSX6zpTHh5JzPFbWOja0iEUVDjume7UKGa20xZdagiU=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -51,6 +52,7 @@ buildPythonApplication rec {
+     rich
+     semver
+     setuptools
++    tenacity
+     toml
+     tornado
+     tzlocal
+@@ -58,12 +60,20 @@ buildPythonApplication rec {
+     watchdog
+   ];
+ 
++  # pypi package does not include the tests, but cannot be built with fetchFromGitHub
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "streamlit"
++  ];
++
+   postInstall = ''
+     rm $out/bin/streamlit.cmd # remove windows helper
+   '';
+ 
+   meta = with lib; {
+     homepage = "https://streamlit.io/";
++    changelog = "https://github.com/streamlit/streamlit/releases/tag/${version}";
+     description = "The fastest way to build custom ML tools";
+     maintainers = with maintainers; [ yrashk ];
+     license = licenses.asl20;
