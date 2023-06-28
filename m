@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pagmo2: 2.18.0 -> 2.19.0; python3Packages.pygmo: 2.19.0 -> 2.19.0
-Date: Tue, 06 Jun 2023 22:16:29 +0000
-Message-ID: <212468.closed.1686089789@nixpkgs.nixlore.dev>
-In-Reply-To: <212468@nixpkgs.nixlore.dev>
-References: <212468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eunomia-cc: init at 1.0.11
+Date: Wed, 28 Jun 2023 12:19:07 +0000
+Message-ID: <212119.c1611299677@nixpkgs.nixlore.dev>
+In-Reply-To: <212119@nixpkgs.nixlore.dev>
+References: <212119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212468
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#issuecomment-1611299677
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
