@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyenv: init at 2.3.21
-Date: Wed, 28 Jun 2023 03:34:47 +0000
-Message-ID: <239499.c1610634656@nixpkgs.nixlore.dev>
-In-Reply-To: <239499@nixpkgs.nixlore.dev>
-References: <239499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.awa:_0.2.0_=E2=86=92_0.3.0?=
+Date: Wed, 28 Jun 2023 07:16:51 +0000
+Message-ID: <239315.c1610896113@nixpkgs.nixlore.dev>
+In-Reply-To: <239315@nixpkgs.nixlore.dev>
+References: <239315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239499#issuecomment-1610634656
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239315#issuecomment-1610896113
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that we need to patch around the python build to actually use it on NixOS.
-However, those using NixOS probably don't need pyenv, so it's fine now.
+Result of `nixpkgs-review pr 239315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
