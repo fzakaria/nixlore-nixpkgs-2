@@ -1,21 +1,15 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "iliana" <iliana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `matrix-synapse` 1.86.0 unable to launch: `sqlite3.IntegrityError: UNIQUE constraint failed: temp_user_filters.user_id`
-Date: Wed, 28 Jun 2023 17:44:15 +0000
-Message-ID: <239833.c1611835559@nixpkgs.nixlore.dev>
-In-Reply-To: <239833@nixpkgs.nixlore.dev>
-References: <239833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pounce: also build notification binaries
+Date: Wed, 28 Jun 2023 17:53:52 +0000
+Message-ID: <239854.c1611846357@nixpkgs.nixlore.dev>
+In-Reply-To: <239854@nixpkgs.nixlore.dev>
+References: <239854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239833#issuecomment-1611835559
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239854#issuecomment-1611846357
+X-GitHub-Login: iliana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is an original software error,
-> 
-> There is an element of the packaging community failing to catch it and delivering broken software as "stable", though.
-
-Indeed. Presumably this works fine when not upgrading a database so a test for this would be tricky to implement.
-
-Either way, at least there's a workaround.
+(Found that https://github.com/NixOS/nixpkgs/pull/216222 does this with a different approach. I personally prefer enabling the extras in the package instead of adding another package, although the difference is minuscule either way.)
