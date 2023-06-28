@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.6.3 -> 0.6.4
-Date: Wed, 28 Jun 2023 07:11:56 +0000
-Message-ID: <240260.merged.1687936316@nixpkgs.nixlore.dev>
-In-Reply-To: <240260@nixpkgs.nixlore.dev>
-References: <240260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-build-hook.sh: Support $pipBuildFlags
+Date: Wed, 28 Jun 2023 07:15:06 +0000
+Message-ID: <240288.c1610894157@nixpkgs.nixlore.dev>
+In-Reply-To: <240288@nixpkgs.nixlore.dev>
+References: <240288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240260
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240288#issuecomment-1610894157
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32281c4ae8c9522ab80e2a85776d192dfd631bca.
+Since we are targeting staging both here and at #239969, maybe we can test this at #239969 as well?
