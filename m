@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mir_eval: init at 0.7, add carlthome as maintainer
-Date: Mon, 26 Jun 2023 22:41:29 +0000
-Message-ID: <231901.c1608416896@nixpkgs.nixlore.dev>
-In-Reply-To: <231901@nixpkgs.nixlore.dev>
-References: <231901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: init at unstable-2023-05-14
+Date: Wed, 28 Jun 2023 01:58:39 +0000
+Message-ID: <231984.c1610506515@nixpkgs.nixlore.dev>
+In-Reply-To: <231984@nixpkgs.nixlore.dev>
+References: <231984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231901#issuecomment-1608416896
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231984#issuecomment-1610506515
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contributions, keep them coming :D
+> Can you rebase the pr? Since no one complaint in over a month I will merge after that.
+
+Rebased.
