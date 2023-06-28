@@ -1,75 +1,40 @@
-From: "beeb" <vbersier@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] awsbck: init at 0.3.2
-Date: Wed, 28 Jun 2023 10:03:55 +0000
-Message-ID: <240312.patch.8d424b681ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <240312@nixpkgs.nixlore.dev>
-References: <240312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibm-plex: fix hash
+Date: Wed, 28 Jun 2023 10:07:18 +0000
+Message-ID: <240313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240312/commits/8d424b681ce221a726f713a42e73728e38d88cf9
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240313
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/awsbck/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  4 ++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/backup/awsbck/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
-new file mode 100644
-index 000000000000..6d4bacb7902f
---- /dev/null
-+++ b/pkgs/tools/backup/awsbck/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, installShellFiles
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "awsbck";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "beeb";
-+    repo = "awsbck";
-+    rev = "v${version}";
-+    hash = "sha256-4iFPHMCWKOfwqdjCLQqWHSs5SwXi+K2sQu75ecsolSs=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
-+
-+  cargoSha256 = "sha256-GH7ybr9ncbcvtyYCmYrG1aSA3lc+qmqivAbNVVqpMPQ=";
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Backup a folder to AWS S3, once or periodically";
-+    homepage = "https://github.com/beeb/awsbck";
-+    license = with licenses; [ mit asl20 ];
-+    maintainers = with maintainers; [ beeb ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e00f4c4ff98..c61beb04f460 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1551,6 +1551,10 @@ with pkgs;
- 
-   asleap = callPackage ../tools/networking/asleap { };
- 
-+  awsbck = callPackage ../tools/backup/awsbck {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   balena-cli = callPackage ../tools/admin/balena-cli { };
- 
-   basez = callPackage ../tools/misc/basez { };
+possibly fixes https://github.com/NixOS/nixpkgs/issues/240306
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240313
+base-commit: 1c851e8c92b76a00ce84167984a7ec7ba2b1f29c
