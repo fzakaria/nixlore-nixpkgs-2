@@ -1,15 +1,17 @@
-From: "digtail" <digtail@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into 2023-06-28-digital-udhcp-enable
-Date: Wed, 28 Jun 2023 19:59:37 +0000
-Message-ID: <240406.patch.d32d18601942@nixpkgs.nixlore.dev>
-In-Reply-To: <240406@nixpkgs.nixlore.dev>
-References: <240406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 2.7.13 -> 2.7.14
+Date: Wed, 28 Jun 2023 20:00:55 +0000
+Message-ID: <240382.r1503886739@nixpkgs.nixlore.dev>
+In-Reply-To: <240382@nixpkgs.nixlore.dev>
+References: <240382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240406/commits/d32d1860194268dfb741a81b60a3aadae16c7cb7
-X-GitHub-Login: digtail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240382#pullrequestreview-1503886739
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d32d1860194268dfb741a81b60a3aadae16c7cb7 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
