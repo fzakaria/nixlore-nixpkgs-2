@@ -1,19 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
-Date: Wed, 28 Jun 2023 14:37:16 +0000
-Message-ID: <239739.r1503283194@nixpkgs.nixlore.dev>
-In-Reply-To: <239739@nixpkgs.nixlore.dev>
-References: <239739@nixpkgs.nixlore.dev>
+Subject: Re: `matrix-synapse` 1.86.0 unable to launch: `sqlite3.IntegrityError: UNIQUE constraint failed: temp_user_filters.user_id`
+Date: Wed, 28 Jun 2023 14:56:32 +0000
+Message-ID: <239833.c1611600459@nixpkgs.nixlore.dev>
+In-Reply-To: <239833@nixpkgs.nixlore.dev>
+References: <239833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739#pullrequestreview-1503283194
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239833#issuecomment-1611600459
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ouch, this just bit me. Figured a way to roll back with `overrideAttrs`, watch out - the build will run the whole Synapse test suite.
 
-LGTM; just put the maintainer entry into it's own commit.
+>This is an original software error,
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+There is an element of the packaging community failing to catch it and delivering broken software as "stable", though.
