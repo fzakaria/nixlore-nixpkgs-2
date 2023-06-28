@@ -1,27 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
-Date: Wed, 28 Jun 2023 15:05:15 +0000
-Message-ID: <240234.rc1245374620@nixpkgs.nixlore.dev>
-In-Reply-To: <240234.rc1245226094@nixpkgs.nixlore.dev>
-References: <240234@nixpkgs.nixlore.dev> <240234.rc1245226094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.21.0 -> 1.24.0
+Date: Wed, 28 Jun 2023 15:08:39 +0000
+Message-ID: <240248.r1503359297@nixpkgs.nixlore.dev>
+In-Reply-To: <240248@nixpkgs.nixlore.dev>
+References: <240248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234#discussion_r1245374620
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240248#pullrequestreview-1503359297
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    pendulum
-> +    pytest-mock
-> +    pytestCheckHook
-> +    pyyaml
-> +    tomli-w
-> +  ] ++ lib.optionals (pythonOlder "3.11") [
-> +    tomli
-> +  ];
+Approved.
 
-Ah, that's really smart. Done.
+Reviewed-by: drupol <drupol@users.noreply.github.com>
