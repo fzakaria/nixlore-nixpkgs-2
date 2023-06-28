@@ -1,13 +1,13 @@
-From: "baronleonardo" <baronleonardo@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] add xfce-polkit
-Date: Wed, 28 Jun 2023 09:37:24 +0000
-Message-ID: <240110.rc1244957803@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 09:47:48 +0000
+Message-ID: <240110.rc1244972350@nixpkgs.nixlore.dev>
 In-Reply-To: <240110.rc1243695975@nixpkgs.nixlore.dev>
 References: <240110@nixpkgs.nixlore.dev> <240110.rc1243695975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244957803
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244972350
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    glib
 
-the project itself says that I need glib as a dependency
-https://github.com/ncopa/xfce-polkit
+Yeah we know it is a dependency. I think it should probably be moved to `buildInputs`, to have the same host (runtime) platform as the built package.
