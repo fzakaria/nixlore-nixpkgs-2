@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_LibreSSL:_3.6.2_=E2=86=92_3.6.3,_3.7.2_?= =?utf-8?q?=E2=86=92_3.7.3?=
-Date: Wed, 28 Jun 2023 07:42:21 +0000
-Message-ID: <238831.c1610925885@nixpkgs.nixlore.dev>
-In-Reply-To: <238831@nixpkgs.nixlore.dev>
-References: <238831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
+Date: Wed, 28 Jun 2023 09:53:19 +0000
+Message-ID: <238657.rc1244979476@nixpkgs.nixlore.dev>
+In-Reply-To: <238657.rc1244565232@nixpkgs.nixlore.dev>
+References: <238657@nixpkgs.nixlore.dev> <238657.rc1244565232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238831#issuecomment-1610925885
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#discussion_r1244979476
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, fetchFromGitHub
+> +, pkg-config
+> +, libtermkey
+> +, unibilium
+> +, libtool
+> +,
+> +}:
+> +stdenv.mkDerivation rec {
+
+Fixed at 3292eac39b070a6c5a8fd06a24cf8d9338adfbb2.
