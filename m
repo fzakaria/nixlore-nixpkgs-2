@@ -1,212 +1,123 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pypy: cleanup install layout, fix sysconfig paths
-Date: Wed, 28 Jun 2023 08:39:46 +0000
-Message-ID: <240301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pypy: cleanup install layout, fix sysconfig paths
+Date: Wed, 28 Jun 2023 08:39:47 +0000
+Message-ID: <240301.patch.4500a65b91f6@nixpkgs.nixlore.dev>
+In-Reply-To: <240301@nixpkgs.nixlore.dev>
+References: <240301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240301/commits/4500a65b91f665cfdf346d7e5be2b2e4c7a4798d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes the same issue as #240187 but properly
-
-Closes #39356
-Closes #240187
-
-Before:
-```
->>>> import sys
->>>> sys.prefix
-'/nix/store/dvrdpvw4j47q7snprr5xpkiqnwhsw4ck-pypy3.9-7.3.11/pypy3.9-c'
->>>> sys.exec_prefix
-'/nix/store/dvrdpvw4j47q7snprr5xpkiqnwhsw4ck-pypy3.9-7.3.11/pypy3.9-c'
-```
-```
->>>> import sysconfig; sysconfig._main()
-Platform: "linux-x86_64"
-Python version: "3.9"
-Current installation scheme: "posix_prefix"
-
-Paths:
-        data = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        include = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        platinclude = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        platlib = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/lib/pypy3.9/site-packages"
-        platstdlib = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/lib/pypy3.9"
-        purelib = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/lib/pypy3.9/site-packages"
-        scripts = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/bin"
-        stdlib = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/lib/pypy3.9"
-
-Variables:
-        ABIFLAGS = ""
-        AR = "ar"
-        ARFLAGS = "rc"
-        CC = "gcc -pthread"
-        CCSHARED = "-fPIC"
-        CFLAGS = "-DNDEBUG -O2"
-        CONFINCLUDEPY = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        CXX = "g++ -pthread"
-        EXE = ""
-        EXT_SUFFIX = ".pypy39-pp73-x86_64-linux-gnu.so"
-        GNULD = "yes"
-        INCLUDEPY = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        LDFLAGS = "-Wl,-Bsymbolic-functions"
-        LDLIBRARY = "libpypy3.9-c.so"
-        LDSHARED = "gcc -pthread -shared -Wl,-Bsymbolic-functions"
-        LDVERSION = "3.9"
-        LIBDIR = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/bin"
-        LIBRARY = ""
-        MULTIARCH = "x86_64-linux-gnu"
-        OPT = "-DNDEBUG -O2"
-        Py_DEBUG = "0"
-        Py_ENABLE_SHARED = "0"
-        SHLIB_SUFFIX = ".so"
-        SIZEOF_VOID_P = "8"
-        SO = ".pypy39-pp73-x86_64-linux-gnu.so"
-        SOABI = "pypy39-pp73"
-        TZPATH = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/share/zoneinfo:/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/lib/zoneinfo:/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/share/lib/zoneinfo:/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/../etc/zoneinfo:/usr/share/zoneinfo:/usr/lib/zoneinfo:/usr/share/lib/zoneinfo:/etc/zoneinfo"
-        VERSION = "3.9"
-        abiflags = ""
-        base = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        exec_prefix = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        implementation = "PyPy"
-        implementation_lower = "pypy"
-        installed_base = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        installed_platbase = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        platbase = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        platlibdir = "lib"
-        prefix = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9"
-        projectbase = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/bin"
-        py_version = "3.9.16"
-        py_version_nodot = "39"
-        py_version_short = "3.9"
-        srcdir = "/nix/store/nc4h7pwpn4gnlmn6ykz1x0z3rsxbamrq-pypy3.9-7.3.11/lib/pypy3.9/bin"
-        userbase = "/home/sandro/.local"
-User:
-        data = "/home/sandro/.local"
-        include = "/home/sandro/.local/include/pypy3.9"
-        platlib = "/home/sandro/.local/lib/pypy3.9/site-packages"
-        platstdlib = "/home/sandro/.local/lib/pypy3.9"
-        purelib = "/home/sandro/.local/lib/pypy3.9/site-packages"
-        scripts = "/home/sandro/.local/bin"
-        stdlib = "/home/sandro/.local/lib/pypy3.9"
-```
-What it should look like according to Debian:
-```
-Python 3.7.10 (7.3.5+dfsg-2+deb11u2, Nov 01 2022, 20:16:36)
-[PyPy 7.3.5 with GCC 10.2.1 20210110] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>>> import sys; sys.prefix; sys.exec_prefix
-'/usr/lib/pypy3'
-'/usr/lib/pypy3'
->>>> site.getsitepackages()
-['/usr/local/lib/pypy3.7/dist-packages', '/usr/lib/python3/dist-packages']
-```
-After:
-```
-$ ./result/bin/pypy3
-Python 3.9.16 (feeb267ead3e6771d3f2f49b83e1894839f64fb7, Jun 28 2023, 07:04:39)
-[PyPy 7.3.11 with GCC 12.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>>> import setuptools
->>>> import sys ; sys.prefix ; sys.exec_prefix
-'/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env'
-'/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env'
->>>> import sysconfig; sysconfig._main()
-Platform: "linux-x86_64"
-Python version: "3.9"
-Current installation scheme: "posix_prefix"
-
-Paths:
-        data = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        include = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        platinclude = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        platlib = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        platstdlib = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        purelib = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env/lib/pypy3.9/site-packages"
-        scripts = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env/bin"
-        stdlib = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9"
-
-Variables:
-        ABIFLAGS = ""
-        AR = "ar"
-        ARFLAGS = "rc"
-        CC = "cc -pthread"
-        CCSHARED = "-fPIC"
-        CFLAGS = "-DNDEBUG -O2"
-        CONFINCLUDEPY = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        CXX = "c++ -pthread"
-        EXE = ""
-        EXT_SUFFIX = ".pypy39-pp73-x86_64-linux-gnu.so"
-        INCLUDEPY = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/include/pypy3.9"
-        LDCXXSHARED = "c++ -shared"
-        LDFLAGS = "-Wl,-Bsymbolic-functions"
-        LDLIBRARY = "libpypy3.9-c.so"
-        LDSHARED = "cc -pthread -shared -Wl,-Bsymbolic-functions"
-        LDVERSION = "3.9"
-        LIBDIR = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/bin"
-        LIBRARY = ""
-        MULTIARCH = "x86_64-linux-gnu"
-        OPT = "-DNDEBUG -O2"
-        Py_DEBUG = "0"
-        Py_ENABLE_SHARED = "0"
-        SHLIB_SUFFIX = ".so"
-        SIZEOF_VOID_P = "8"
-        SO = ".pypy39-pp73-x86_64-linux-gnu.so"
-        SOABI = "pypy39-pp73"
-        TZPATH = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/share/zoneinfo:/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/lib/zoneinfo:/
-nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/share/lib/zoneinfo:/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9/../etc/zoneinfo:/usr/share/zo
-neinfo:/usr/lib/zoneinfo:/usr/share/lib/zoneinfo:/etc/zoneinfo"
-        VERSION = "3.9"
-        abiflags = ""
-        base = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        exec_prefix = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        implementation = "PyPy"
-        implementation_lower = "pypy"
-        installed_base = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9"
-        installed_platbase = "/nix/store/rjw1k8grc7y93z7g8ns6zbvg0ss128m9-pypy3.9-7.3.11/lib/pypy3.9"
-        platbase = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        platlibdir = "lib"
-        prefix = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env"
-        projectbase = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env/bin"
-        py_version = "3.9.16"
-        py_version_nodot = "39"
-        py_version_short = "3.9"
-        srcdir = "/nix/store/qnmhhfhllzn259jf4afll4nvqag679yc-pypy3.9-7.3.11-env/bin"
-        userbase = "/home/hotpi/.local"
-User:
-        data = "/home/hotpi/.local"
-        include = "/home/hotpi/.local/include/pypy3.9"
-        platlib = "/home/hotpi/.local/lib/pypy3.9/site-packages"
-        platstdlib = "/home/hotpi/.local/lib/pypy3.9"
-        purelib = "/home/hotpi/.local/lib/pypy3.9/site-packages"
-        scripts = "/home/hotpi/.local/bin"
-        stdlib = "/home/hotpi/.local/lib/pypy3.9"
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sophie Tauchert <1221984+999eagle@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240301
-base-commit: 0501bebf79b24a42827ccb905180acc6e913d62c
+ .../interpreters/python/pypy/default.nix      | 24 ++++++++++++-------
+ .../python/pypy/site-prefix.patch             | 15 ++++++++++++
+ .../python/pypy/sysconfig-paths.patch         | 17 +++++++++++++
+ 3 files changed, 47 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/pypy/site-prefix.patch
+ create mode 100644 pkgs/development/interpreters/python/pypy/sysconfig-paths.patch
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 795bceede768..14d44a73684a 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -89,6 +89,11 @@ in with passthru; stdenv.mkDerivation rec {
+       src = ./sqlite_paths.patch;
+       inherit (sqlite) out dev;
+     })
++  ] ++ lib.optionals isPy3k [
++    # fix sitepackages detection adding prefix twice
++    ./site-prefix.patch
++    # fix paths to our site-packages and similar
++    ./sysconfig-paths.patch
+   ];
+ 
+   postPatch = ''
+@@ -113,16 +118,17 @@ in with passthru; stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/{bin,include,lib,${executable}-c}
++    mkdir -p $out/{bin,include,${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"},lib/${libPrefix}/bin}
+ 
+-    cp -R {include,lib_pypy,lib-python,${executable}-c} $out/${executable}-c
++    cp -R {include,lib_pypy,lib-python} $out/lib/${libPrefix}
+     cp lib${executable}-c${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
+-    ln -s $out/${executable}-c/${executable}-c $out/bin/${executable}
++    cp -R ${executable}-c $out/lib/${libPrefix}/bin
++    ln -s $out/lib/${libPrefix}/bin/${executable}-c $out/bin/${executable}
+     ${lib.optionalString isPy39OrNewer "ln -s $out/bin/${executable} $out/bin/pypy3"}
+ 
+     # other packages expect to find stuff according to libPrefix
+-    ln -s $out/${executable}-c/include $out/include/${libPrefix}
+-    ln -s $out/${executable}-c/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
++    ln -s $out/lib/${libPrefix}/include/${libPrefix} $out/include/${libPrefix}
++    ln -s $out/lib/${libPrefix}/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
+ 
+     # Include a sitecustomize.py file
+     cp ${../sitecustomize.py} $out/${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"}/sitecustomize.py
+@@ -130,12 +136,12 @@ in with passthru; stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  preFixup = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
++  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     install_name_tool -change @rpath/lib${executable}-c.dylib $out/lib/lib${executable}-c.dylib $out/bin/${executable}
+   '' + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
+-    mkdir -p $out/${executable}-c/pypy/bin
+-    mv $out/bin/${executable} $out/${executable}-c/pypy/bin/${executable}
+-    ln -s $out/${executable}-c/pypy/bin/${executable} $out/bin/${executable}
++    mkdir -p $out/lib/${libPrefix}/pypy/bin
++    mv $out/bin/${executable} $out/lib/${libPrefix}/bin/${executable}
++    ln -s $out/lib/${libPrefix}/bin/${executable} $out/bin/${executable}
+   '';
+ 
+   setupHook = python-setup-hook sitePackages;
+diff --git a/pkgs/development/interpreters/python/pypy/site-prefix.patch b/pkgs/development/interpreters/python/pypy/site-prefix.patch
+new file mode 100644
+index 000000000000..3b1243df36c4
+--- /dev/null
++++ b/pkgs/development/interpreters/python/pypy/site-prefix.patch
+@@ -0,0 +1,15 @@
++diff --git a/lib-python/3/site.py b/lib-python/3/site.py
++index 94e8aae..c03947e 100644
++--- a/lib-python/3/site.py
+++++ b/lib-python/3/site.py
++@@ -352,9 +352,7 @@ implementation = _get_implementation().lower()
++         ver = sys.version_info
++         if os.sep == '/':
++             for libdir in libdirs:
++-                path = os.path.join(prefix, libdir,
++-                                            f"{implementation}{ver[0]}.{ver[1]}",
++-                                            "site-packages")
+++                path = os.path.join(prefix, "site-packages")
++                 sitepackages.append(path)
++         else:
++             sitepackages.append(prefix)
+diff --git a/pkgs/development/interpreters/python/pypy/sysconfig-paths.patch b/pkgs/development/interpreters/python/pypy/sysconfig-paths.patch
+new file mode 100644
+index 000000000000..3377ec2783ec
+--- /dev/null
++++ b/pkgs/development/interpreters/python/pypy/sysconfig-paths.patch
+@@ -0,0 +1,17 @@
++diff --git a/lib-python/3/sysconfig.py b/lib-python/3/sysconfig.py
++--- a/lib-python/3/sysconfig.py
+++++ b/lib-python/3/sysconfig.py
++@@ -25,10 +25,10 @@
++
++ _INSTALL_SCHEMES = {
++     'posix_prefix': {
++-        'stdlib': '{installed_base}/{platlibdir}/{implementation_lower}{py_version_short}',
++-        'platstdlib': '{platbase}/{platlibdir}/{implementation_lower}{py_version_short}',
+++        'stdlib': '{installed_base}',
+++        'platstdlib': '{platbase}',
++         'purelib': '{base}/lib/{implementation_lower}{py_version_short}/site-packages',
++-        'platlib': '{platbase}/{platlibdir}/{implementation_lower}{py_version_short}/site-packages',
+++        'platlib': '{platbase}',
++         'include':
++             '{installed_base}/include/{implementation_lower}{py_version_short}{abiflags}',
++         'platinclude':
