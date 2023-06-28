@@ -1,15 +1,23 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gdlauncher: init at 1.1.30
-Date: Wed, 28 Jun 2023 00:05:03 +0000
-Message-ID: <240023.c1610385609@nixpkgs.nixlore.dev>
-In-Reply-To: <240023@nixpkgs.nixlore.dev>
-References: <240023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxmark3-rrg: update 4.16191 -> 4.16717
+Date: Wed, 28 Jun 2023 01:04:09 +0000
+Message-ID: <239919.rc1244536801@nixpkgs.nixlore.dev>
+In-Reply-To: <239919.patch.c73ab25c0d8a@nixpkgs.nixlore.dev>
+References: <239919@nixpkgs.nixlore.dev> <239919.patch.c73ab25c0d8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240023#issuecomment-1610385609
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239919#discussion_r1244536801
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently working on an expression that will build from source instead but it's turned out to be a much bigger headache than I thought it would be. If this gets merged before I finish, I will submit a PR for that.
+> diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
+> @@ -24,13 +24,13 @@
+>  assert withBlueshark -> stdenv.hostPlatform.isLinux;
+>  stdenv.mkDerivation rec {
+>    pname = "proxmark3-rrg";
+> -  version = "4.16191";
+> +  version = "4.4.16717";
+
+Should be `"4.16717"`
