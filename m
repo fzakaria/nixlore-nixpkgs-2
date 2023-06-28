@@ -1,40 +1,97 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prometheus-php-fpm-exporter: init at 2.2.0
-Date: Wed, 28 Jun 2023 19:00:12 +0000
-Message-ID: <240394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prometheus-php-fpm-exporter: init at 2.2.0
+Date: Wed, 28 Jun 2023 19:00:13 +0000
+Message-ID: <240394.patch.28fb612abc4f@nixpkgs.nixlore.dev>
+In-Reply-To: <240394@nixpkgs.nixlore.dev>
+References: <240394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240394/commits/28fb612abc4fcc7e5c460c8e94dc03fb748b3e13
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds a new package `php-fpm_exporter` which uses PHP-FPM status page to request usage and expose it as Prometheus metrics. It includes the new package and the new exporter in `services.prometheus.exporters` module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240394
-base-commit: e5f1b02bd52e64494c61c0948fb61f70e8cfaa34
+ .../prometheus/php-fpm-exporter.nix           | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix b/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
+new file mode 100644
+index 000000000000..e9ba97d1f3f7
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, installShellFiles
++, getent
++, nix-update-script
++, testers
++, prometheus-php-fpm-exporter
++}:
++
++buildGoModule rec {
++  pname = "php-fpm_exporter";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "hipages";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-ggrFnyEdGBoZVh4dHMw+7RUm8nJ1hJXo/fownO3wvzE=";
++  };
++
++  vendorHash = "sha256-OK36tHkBtosdfEWFPYMtlbzCkh5cF35NBWYyJrb9fwg= ";
++
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
++
++  ldflags = [
++    "-X main.version=${version}"
++  ];
++
++  preFixup = ''
++    wrapProgram "$out/bin/php-fpm_exporter" \
++      --prefix PATH ":" "${lib.makeBinPath [ getent ]}"
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd php-fpm_exporter \
++      --bash <($out/bin/php-fpm_exporter completion bash) \
++      --fish <($out/bin/php-fpm_exporter completion fish) \
++      --zsh <($out/bin/php-fpm_exporter completion zsh)
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = testers.testVersion {
++      inherit version;
++      package = prometheus-php-fpm-exporter;
++      command = "php-fpm_exporter version";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/hipages/php-fpm_exporter";
++    description = "A prometheus exporter for PHP-FPM.";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ gaelreyrol ];
++    mainProgram = "php-fpm_exporter";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84869bc10e39..75e001c7e5b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26483,6 +26483,7 @@ with pkgs;
+   prometheus-nut-exporter = callPackage ../servers/monitoring/prometheus/nut-exporter.nix { };
+   prometheus-openldap-exporter = callPackage ../servers/monitoring/prometheus/openldap-exporter.nix { } ;
+   prometheus-openvpn-exporter = callPackage ../servers/monitoring/prometheus/openvpn-exporter.nix { };
++  prometheus-php-fpm-exporter = callPackage ../servers/monitoring/prometheus/php-fpm-exporter.nix { };
+   prometheus-pihole-exporter = callPackage ../servers/monitoring/prometheus/pihole-exporter.nix {  };
+   prometheus-postfix-exporter = callPackage ../servers/monitoring/prometheus/postfix-exporter.nix { };
+   prometheus-postgres-exporter = callPackage ../servers/monitoring/prometheus/postgres-exporter.nix { };
