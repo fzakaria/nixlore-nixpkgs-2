@@ -1,38 +1,16 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-timeout: remove dependency on pytest-cov
-Date: Wed, 28 Jun 2023 20:51:39 +0000
-Message-ID: <240413.patch.555555a3d24d@nixpkgs.nixlore.dev>
-In-Reply-To: <240413@nixpkgs.nixlore.dev>
-References: <240413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-php-fpm-exporter: init at 2.2.0
+Date: Wed, 28 Jun 2023 20:51:53 +0000
+Message-ID: <240394.c1612089457@nixpkgs.nixlore.dev>
+In-Reply-To: <240394@nixpkgs.nixlore.dev>
+References: <240394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240413/commits/555555a3d24d46bd04ea1815240b6a6afce31ee8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240394#issuecomment-1612089457
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-timeout/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-index 77c8c0cf226e..9cf717dad14f 100644
---- a/pkgs/development/python-modules/pytest-timeout/default.nix
-+++ b/pkgs/development/python-modules/pytest-timeout/default.nix
-@@ -4,7 +4,6 @@
- , pytest
- , pytestCheckHook
- , pexpect
--, pytest-cov
- }:
- 
- buildPythonPackage rec {
-@@ -24,7 +23,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pexpect
--    pytest-cov
-   ];
- 
-   disabledTests = [
+@GrahamcOfBorg build prometheus-php-fpm-exporter
+@GrahamcOfBorg test prometheus-exporters.php-fpm
