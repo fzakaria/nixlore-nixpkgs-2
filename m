@@ -1,62 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neovim fails to open file with spaceVim
-Date: Wed, 28 Jun 2023 18:49:01 +0000
-Message-ID: <240392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [23.05] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
+Date: Wed, 28 Jun 2023 18:53:09 +0000
+Message-ID: <240393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240392
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240393
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The team of SpaceVim says that:
-> It seems a bug of neovim package in nixos, I can not fix it, there is no file name in v:argv, btw, it use --embed which mean, neovim is running in backgroud, and a gui/tui ui is used. you need to build a native nvim yourself.
+###### Description of changes
+Backport of #239426 & #239236
+Supersedes #239836
 
-Refering to https://github.com/SpaceVim/SpaceVim/issues/4882#issue-1778012305
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use NixOS.
-2. run `sudo nixos-rebuild switch --upgrade`
-3. run `nix-shell '<nixpkgs>' -A neovim
-4. run `nix-shell '<nixpkgs>' -A gnumake
-5. install SpaceVim
-6. Apply patch https://github.com/SpaceVim/SpaceVim/issues/4845#issuecomment-1516608105
-7. run `nvim some_file`
-
-### Expected behavior
-For SpaceVim is covered here https://github.com/SpaceVim/SpaceVim/issues/4882#issue-1778012305
-For what SpaceVim Expects, check with SpaceVim developer.
-
-### Additional context
-Trying to solve an error with SpaceVim. I checked and is no directly with neovim, because the file opens correctly without SpaceVim.
-
-### Notify maintainers
-@teto
-@linsui
-@ivanbrennan
-@pacien
-@pennae
-@thiagokokada
-@ck3d
-@ncfavier
-@dasj
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.35, NixOS, 23.05 (Stoat), 23.05.1353.35130d4b4f0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05"`
- - channels(user): `"home-manager-23.05.tar.gz, release-23.05.tar.gz-23.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/240392
+GitHub: https://github.com/NixOS/nixpkgs/pull/240393
+base-commit: 58f9477b2c87380b2d8d30e3250e2e08e06774e7
