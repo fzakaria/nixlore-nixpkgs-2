@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: gobject-introspection from buildInputs to nativeBuildInputs
-Date: Wed, 28 Jun 2023 19:47:37 +0000
-Message-ID: <239191.rc1245686210@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2023 19:51:11 +0000
+Message-ID: <239191.rc1245689380@nixpkgs.nixlore.dev>
 In-Reply-To: <239191.rc1238464808@nixpkgs.nixlore.dev>
 References: <239191@nixpkgs.nixlore.dev> <239191.rc1238464808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239191#discussion_r1245686210
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239191#discussion_r1245689380
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs = [
 > -    gobject-introspection
 
-I generally prefer explicit direct dependencies over propagation since it paints a clearer picture. But cjs is not my package so I will leave it up to its maintainers.
+> because then cross would always just work
+
+if having it twice breaks a particular usecase then let's just have it in nativeBuildInputs
+
+otherwise whatever @bobby285271 prefers
