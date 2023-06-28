@@ -1,41 +1,31 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyJhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] evdi,displaylink: remove maintainer
-Date: Wed, 28 Jun 2023 06:18:29 +0000
-Message-ID: <240275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] displaylink: removed eyJhb as maintainer
+Date: Wed, 28 Jun 2023 06:18:30 +0000
+Message-ID: <240275.patch.7f966afea207@nixpkgs.nixlore.dev>
+In-Reply-To: <240275@nixpkgs.nixlore.dev>
+References: <240275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240275/commits/7f966afea20774c61cb5ccd8b67b5a468ca2becf
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Removed myself as maintainer for both evdi and displaylink, as I no longer use either, and am not able to test it anymore.
-evdi needs a new maintainer.
-@abbradar and @peterhoeg do either of you use evdi, and are you available as maintainers for it?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240275
-base-commit: 91dbeebd0fb9018bc202962ca08d5760e4bebc98
+ pkgs/os-specific/linux/displaylink/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index e8d1ff829e90..cb62fbc7e5ae 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     description = "DisplayLink DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
+     homepage = "https://www.displaylink.com/";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ abbradar peterhoeg eyjhb ];
++    maintainers = with maintainers; [ abbradar peterhoeg ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     hydraPlatforms = [];
+   };
