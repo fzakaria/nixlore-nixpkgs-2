@@ -1,44 +1,40 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: allow optional module args
-Date: Wed, 28 Jun 2023 23:17:13 +0000
-Message-ID: <240436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: allow optional module args
+Date: Wed, 28 Jun 2023 23:17:14 +0000
+Message-ID: <240436.patch.9e93bfebaca1@nixpkgs.nixlore.dev>
+In-Reply-To: <240436@nixpkgs.nixlore.dev>
+References: <240436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240436/commits/9e93bfebaca1ab149970b10f3e7ba2f12904f97f
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've expected this to work, but it didn't, so hopefully others won't run into the same issue now.
-
-###### Description of changes
-
-This allows optional module arguments in the module system. I don't think this is a particularly hot path (it gets executed once per module, sure, but that shouldn't be that much), so the performance cost should be perfectly acceptable.
-
-This is useless within NixOS, but useful for third party code to e.g. check if a certain module argument is present.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I've expected this to work, but it didn't, so hopefully others won't run
+into the same issue now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240436
-base-commit: a68e3ee900f04dc3908e00ff292137fde6f47539
+ lib/modules.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0bedd28e877e..bd6059fff2d7 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -501,10 +501,11 @@ let
+       # not their values.  The values are forwarding the result of the
+       # evaluation of the option.
+       context = name: ''while evaluating the module argument `${name}' in "${key}":'';
+-      extraArgs = builtins.mapAttrs (name: _:
+-        builtins.addErrorContext (context name)
+-          (args.${name} or config._module.args.${name})
+-      ) (lib.functionArgs f);
++      extraArgs = zipAttrsWith (_: builtins.head) (mapAttrsToList (name: optional:
++        optionalAttrs (!optional || args?${name} || config._module.args?${name}) {
++          ${name} = builtins.addErrorContext (context name) (args.${name} or config._module.args.${name});
++        }
++      ) (lib.functionArgs f));
+ 
+       # Note: we append in the opposite order such that we can add an error
+       # context on the explicit arguments of "args" too. This update
