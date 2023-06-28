@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-23.05]_LibreSSL:_3.6.2_=E2=86=92_?= =?utf-8?q?3.6.3,_3.7.2_=E2=86=92_3.7.3?=
-Date: Wed, 28 Jun 2023 05:02:23 +0000
-Message-ID: <240264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libressl_3_6: 3.6.2 -> 3.6.3
+Date: Wed, 28 Jun 2023 05:02:24 +0000
+Message-ID: <240264.patch.b5942c95fe82@nixpkgs.nixlore.dev>
+In-Reply-To: <240264@nixpkgs.nixlore.dev>
+References: <240264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240264/commits/b5942c95fe825586c9619405e2c0324294fd0be3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #238831.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5d42de4b2d2cefebdb01a61077f251f04f524c48)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240264
-base-commit: 883a7b26331bd2162b0c01aecf41ccacd7218045
+ pkgs/development/libraries/libressl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index 2ee2c0ce9f44..14aa32c103a2 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -108,8 +108,8 @@ in {
+   };
+ 
+   libressl_3_6 = generic {
+-    version = "3.6.2";
+-    hash = "sha256-S+gP/wc3Rs9QtKjlur4nlayumMaxMqngJRm0Rd+/0DM=";
++    version = "3.6.3";
++    hash = "sha256-h7G7426e7I0K5fBMg9NrLFsOWBeEx+sIFwJe0p6t6jc=";
+   };
+ 
+   libressl_3_7 = generic {
