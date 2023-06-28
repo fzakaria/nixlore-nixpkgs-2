@@ -1,33 +1,32 @@
 From: "iliana etaoin" <iliana@buttslol.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libtapi: correct license metadata
-Date: Wed, 28 Jun 2023 03:44:33 +0000
-Message-ID: <240257.patch.9fe79a86b45f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] utm: correct license metadata
+Date: Wed, 28 Jun 2023 03:44:34 +0000
+Message-ID: <240257.patch.8e669c6d1a87@nixpkgs.nixlore.dev>
 In-Reply-To: <240257@nixpkgs.nixlore.dev>
 References: <240257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240257/commits/9fe79a86b45f305bf705847a3860e83e46913c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240257/commits/8e669c6d1a87ef606d207425be2b4052bcde0095
 X-GitHub-Login: iliana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tpoechtrager/apple-libtapi/blob/664b8414f89612f2dfd35a9b679c345aa5389026/LICENSE.APPLE-LIBTAPI.txt
-https://github.com/apple-oss-distributions/tapi/blob/main/LICENSE.TXT
+https://github.com/utmapp/UTM/blob/v4.2.5/LICENSE
 ---
- pkgs/os-specific/darwin/libtapi/default.nix | 2 +-
+ pkgs/os-specific/darwin/utm/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
-index d109e0edcbd8..79c159e0635c 100644
---- a/pkgs/os-specific/darwin/libtapi/default.nix
-+++ b/pkgs/os-specific/darwin/libtapi/default.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Replaces the Mach-O Dynamic Library Stub files in Apple's SDKs to reduce the size";
-     homepage = "https://github.com/tpoechtrager/apple-libtapi";
+diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+index d763414f97c0..2a9879085b0c 100644
+--- a/pkgs/os-specific/darwin/utm/default.nix
++++ b/pkgs/os-specific/darwin/utm/default.nix
+@@ -59,7 +59,7 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://mac.getutm.app/";
+     changelog = "https://github.com/utmapp/${pname}/releases/tag/v${version}";
+     mainProgram = "UTM";
 -    license = licenses.apsl20;
-+    license = licenses.ncsa;
-     maintainers = with maintainers; [ matthewbauer ];
-   };
- }
++    license = licenses.asl20;
+     platforms = platforms.darwin; # 11.3 is the minimum supported version as of UTM 4.
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     maintainers = with maintainers; [ rrbutani ];
