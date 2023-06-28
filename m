@@ -1,15 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.9.9 -> 0.9.10
-Date: Wed, 28 Jun 2023 15:03:31 +0000
-Message-ID: <240334.merged.1687964611@nixpkgs.nixlore.dev>
-In-Reply-To: <240334@nixpkgs.nixlore.dev>
-References: <240334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awsbck: init at 0.3.2
+Date: Wed, 28 Jun 2023 15:04:54 +0000
+Message-ID: <240312.rc1245374183@nixpkgs.nixlore.dev>
+In-Reply-To: <240312.patch.8d424b681ce2@nixpkgs.nixlore.dev>
+References: <240312@nixpkgs.nixlore.dev> <240312.patch.8d424b681ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240312#discussion_r1245374183
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d3fb62a240e74a2ac5893c89b342e24396ce196.
+> diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "awsbck";
+> +  version = "0.3.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "beeb";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-4iFPHMCWKOfwqdjCLQqWHSs5SwXi+K2sQu75ecsolSs=";
+
+```suggestion
+    hash = "sha256-4iFPHMCWKOfwqdjCLQqWHSs5SwXi+K2sQu75ecsolSs=";
+```
