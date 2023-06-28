@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geph.cli: 4.7.8 -> 4.8.7
-Date: Wed, 28 Jun 2023 00:51:30 +0000
-Message-ID: <240233.patch.dcba8eae0de2@nixpkgs.nixlore.dev>
-In-Reply-To: <240233@nixpkgs.nixlore.dev>
-References: <240233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
+Date: Wed, 28 Jun 2023 01:03:20 +0000
+Message-ID: <240234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240233/commits/dcba8eae0de2c6c7271bfcb905c7ef1e0cf001a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/geph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/geph/default.nix b/pkgs/applications/networking/geph/default.nix
-index 2b7987fa1e46..550b9b5a1b6d 100644
---- a/pkgs/applications/networking/geph/default.nix
-+++ b/pkgs/applications/networking/geph/default.nix
-@@ -14,7 +14,7 @@
- }:
- 
- let
--  version = "4.7.8";
-+  version = "4.8.7";
-   geph-meta = with lib; {
-     description = "A modular Internet censorship circumvention system designed specifically to deal with national filtering.";
-     homepage = "https://geph.io";
-@@ -31,10 +31,10 @@ in
-       owner = "geph-official";
-       repo = pname;
-       rev = "v${version}";
--      hash = "sha256-DVGbLyFgraQMSIUAqDehF8DqbnvcaeWbuLVgiSQY3KE=";
-+      hash = "sha256-E65gHTNX+KqpecdZn6GvDdkpcwmy+HD/8aNwfELot8E=";
-     };
- 
--    cargoHash = "sha256-uBq6rjUnKEscwhu60HEZffLvuXcArz+AiR52org+qKw=";
-+    cargoHash = "sha256-RKSjYyhUck91lg1pk4ZGEhU0nztwcd4b7G3OFsAtx9M=";
- 
-     nativeBuildInputs = [ perl ];
- 
+Fast and well tested serialization library on top of dataclasses.
+
+https://github.com/Fatal1ty/mashumaro
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240234
+base-commit: 1d3fb62a240e74a2ac5893c89b342e24396ce196
