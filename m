@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: gobject-introspection from buildInputs to nativeBuildInputs
-Date: Wed, 28 Jun 2023 20:28:11 +0000
-Message-ID: <239191.r1503943164@nixpkgs.nixlore.dev>
-In-Reply-To: <239191@nixpkgs.nixlore.dev>
-References: <239191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binutils-unwrapped: add option to have gold as ld
+Date: Wed, 28 Jun 2023 20:42:48 +0000
+Message-ID: <239247.rc1245739775@nixpkgs.nixlore.dev>
+In-Reply-To: <239247.rc1238980567@nixpkgs.nixlore.dev>
+References: <239247@nixpkgs.nixlore.dev> <239247.rc1238980567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239191#pullrequestreview-1503943164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239247#discussion_r1245739775
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18116,7 +18116,7 @@ with pkgs;
+>    in     if linker == "lld"     then llvmPackages.bintools-unwrapped
+>      else if linker == "cctools" then darwin.binutils-unwrapped
+>      else if linker == "bfd"     then binutils-unwrapped
+> -    else if linker == "gold"    then binutils-unwrapped
+> +    else if linker == "gold"    then binutils-unwrapped.override { enableGoldDefault = true; }
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+`aarch64-unknown-linux-gnu-stage-final-gcc> checking whether we are using gold... yes`
