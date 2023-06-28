@@ -1,51 +1,90 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fiona: 1.9.1 -> 1.9.4
-Date: Tue, 27 Jun 2023 19:08:53 +0000
-Message-ID: <234234.c1610072498@nixpkgs.nixlore.dev>
-In-Reply-To: <234234@nixpkgs.nixlore.dev>
-References: <234234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartridges: init at 2.0.4
+Date: Wed, 28 Jun 2023 14:15:06 +0000
+Message-ID: <234486.rc1245285927@nixpkgs.nixlore.dev>
+In-Reply-To: <234486.patch.15259fffeb0c@nixpkgs.nixlore.dev>
+References: <234486@nixpkgs.nixlore.dev> <234486.patch.15259fffeb0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234234#issuecomment-1610072498
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486#discussion_r1245285927
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 234234` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +        You can sort and hide games or download cover art from SteamGridDB.
+> +      '';
+> +      homepage = "https://apps.gnome.org/app/hu.kramo.Cartridges/";
+> +      license = licenses.gpl3Plus;
+> +      maintainers = [maintainers.getchoo];
+> +      platforms = platforms.linux;
+> +    };
+> +  }
 
-  6 packages marked as broken and skipped:
+```suggestion
+{ blueprint-compiler
+, desktop-file-utils
+, fetchFromGitHub
+, fetchFromGitLab
+, gobject-introspection
+, lib
+, libadwaita
+, meson
+, ninja
+, python3
+, stdenv
+, testers
+, wrapGAppsHook4
+}:
+stdenv.mkDerivation (finalAttrs: {
+  pname = "cartridges";
+  version = "1.5.4";
 
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
+  src = fetchFromGitHub {
+    owner = "kra-mo";
+    repo = "cartridges";
+    rev = "v${finalAttrs.version}";
+    sha256 = "sha256-pOGsuhsBZTFcq+1xsHXtBabV8i9pQw3w6UJnVE3EihM=";
+  };
 
-  24 packages built:
+  buildInputs = [
+    gobject-introspection
+    libadwaita
+    (python3.withPackages (p: with p; [
+      pillow
+      pygobject3
+      pyyaml
+      requests
+    ]))
+  ];
 
-- python310Packages.fiona
-- python310Packages.fiona.dist
-- python310Packages.folium
-- python310Packages.folium.dist
-- python310Packages.geopandas
-- python310Packages.geopandas.dist
-- python310Packages.osmnx
-- python310Packages.osmnx.dist
-- python310Packages.plotnine
-- python310Packages.plotnine.dist
-- python310Packages.wktutils
-- python310Packages.wktutils.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
+  nativeBuildInputs = [
+    blueprint-compiler
+    desktop-file-utils
+    meson
+    ninja
+    wrapGAppsHook4
+  ];
+
+  passthru.tests.version = testers.testVersion {
+    package = finalAttrs.finalPackage;
+  };
+
+  meta = with lib; {
+    description = "A GTK4 + Libadwaita game launcher";
+    longDescription = ''
+      A simple game launcher for all of your games.
+      It has support for importing games from Steam, Lutris, Heroic
+      and more with no login necessary.
+      You can sort and hide games or download cover art from SteamGridDB.
+    '';
+    homepage = "https://apps.gnome.org/app/hu.kramo.Cartridges";
+    license = licenses.gpl3Plus;
+    maintainers = with maintainers; [ benediktbroich getchoo ];
+    platforms = platforms.unix;
+  };
+})
+```
