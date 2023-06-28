@@ -1,15 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zenity (cross-compilation to aarch64-linux)
-Date: Wed, 28 Jun 2023 15:40:01 +0000
-Message-ID: <238440.c1611668980@nixpkgs.nixlore.dev>
-In-Reply-To: <238440@nixpkgs.nixlore.dev>
-References: <238440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prefetch-npm-deps: add retry
+Date: Wed, 28 Jun 2023 16:12:32 +0000
+Message-ID: <238452.c1611718769@nixpkgs.nixlore.dev>
+In-Reply-To: <238452@nixpkgs.nixlore.dev>
+References: <238452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238440#issuecomment-1611668980
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238452#issuecomment-1611718769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy even much simpler way to reproduce `nix-build -A pkgsCross.aarch64-multiplatform.gnome.zenity` (but it build alot in process before fail)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2375
