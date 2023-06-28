@@ -1,32 +1,42 @@
-From: "iliana etaoin" <iliana@buttslol.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] zrok: correct license metadata
-Date: Wed, 28 Jun 2023 03:44:37 +0000
-Message-ID: <240257.patch.a0d6f51e9861@nixpkgs.nixlore.dev>
-In-Reply-To: <240257@nixpkgs.nixlore.dev>
-References: <240257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typescript: 5.1.3 -> 5.1.5
+Date: Wed, 28 Jun 2023 04:13:30 +0000
+Message-ID: <240259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240257/commits/a0d6f51e9861059c67f48fbaffc5044c81824da7
-X-GitHub-Login: iliana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240259
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openziti/zrok/blob/v0.3.6/LICENSE
----
- pkgs/tools/networking/zrok/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/microsoft/TypeScript/compare/v5.1.3...v5.1.5
 
-diff --git a/pkgs/tools/networking/zrok/default.nix b/pkgs/tools/networking/zrok/default.nix
-index 96c4bd89f96d..e76d05c1af13 100644
---- a/pkgs/tools/networking/zrok/default.nix
-+++ b/pkgs/tools/networking/zrok/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.bandresen ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.apsl20;
-+    license = lib.licenses.asl20;
-   };
- 
- }
+Changelog: https://github.com/microsoft/TypeScript/releases/tag/v5.1.5
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240259
+base-commit: 38c223f0f28689ed124ad1794cc0226eca312ab1
