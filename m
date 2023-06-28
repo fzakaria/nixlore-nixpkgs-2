@@ -1,27 +1,30 @@
-From: "baronleonardo" <baronleonardo@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] add xfce-polkit
-Date: Wed, 28 Jun 2023 10:11:03 +0000
-Message-ID: <240110.rc1244998678@nixpkgs.nixlore.dev>
-In-Reply-To: <240110.rc1243695975@nixpkgs.nixlore.dev>
-References: <240110@nixpkgs.nixlore.dev> <240110.rc1243695975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mashumaro: init at 3.8.1
+Date: Wed, 28 Jun 2023 10:18:07 +0000
+Message-ID: <240234.rc1245005617@nixpkgs.nixlore.dev>
+In-Reply-To: <240234.rc1244682327@nixpkgs.nixlore.dev>
+References: <240234@nixpkgs.nixlore.dev> <240234.rc1244682327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240110#discussion_r1244998678
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240234#discussion_r1245005617
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/core/xfce-polkit/default.nix b/pkgs/desktops/xfce/core/xfce-polkit/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
+> +    tomli
+> +  ];
 > +
-> +  src = fetchurl {
-> +    url = "https://github.com/ncopa/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
-> +    sha256 = "sha256-Vk5WaoPC3V/CGZSB3rVoQnl/776YXU5VIZusvrVz8jo=";
-> +  };
+> +  pythonImportsCheck = [
+> +    "mashumaro"
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    glib
+> +  meta = with lib; {
 
-done
+Of course, I added:
+```
+changelog = "https://github.com/Fatal1ty/mashumaro/releases/tag/v${version}";
+```
