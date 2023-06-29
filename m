@@ -1,38 +1,92 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] humioctl: 0.30.2 -> 0.31.1
-Date: Thu, 29 Jun 2023 02:23:22 +0000
-Message-ID: <240454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] humioctl: 0.30.2 -> 0.31.1
+Date: Thu, 29 Jun 2023 02:23:23 +0000
+Message-ID: <240454.patch.d40c08d8a121@nixpkgs.nixlore.dev>
+In-Reply-To: <240454@nixpkgs.nixlore.dev>
+References: <240454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240454/commits/d40c08d8a121eafc67ad23abe5ffe3a6e5929d92
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240454
-base-commit: 2c8591ad6a6f9d679817a94f847c59b0d1e3289e
+ .../applications/logging/humioctl/default.nix | 67 +++++++++----------
+ 1 file changed, 30 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/applications/logging/humioctl/default.nix b/pkgs/applications/logging/humioctl/default.nix
+index a1959b473dd0..c48631eefe31 100644
+--- a/pkgs/applications/logging/humioctl/default.nix
++++ b/pkgs/applications/logging/humioctl/default.nix
+@@ -1,39 +1,32 @@
+ { buildGoModule, fetchFromGitHub, installShellFiles, lib }:
+ 
+-let
+-  humioCtlVersion = "0.30.2";
+-  sha256 = "sha256-FqBS6PoEKMqK590f58re4ycYmrJScyij74Ngj+PLzLs=";
+-  vendorSha256 = "sha256-70QxW2nn6PS6HZWllmQ8O39fbUcbe4c/nKAygLnD4n0=";
+-in buildGoModule {
+-    name = "humioctl-${humioCtlVersion}";
+-    pname = "humioctl";
+-    version = humioCtlVersion;
+-
+-    vendorSha256 = vendorSha256;
+-
+-    doCheck = false;
+-
+-    src = fetchFromGitHub {
+-      owner = "humio";
+-      repo = "cli";
+-      rev = "v${humioCtlVersion}";
+-      sha256 = sha256;
+-    };
+-
+-    ldflags = [ "-X main.version=${humioCtlVersion}" ];
+-
+-    nativeBuildInputs = [ installShellFiles ];
+-
+-    postInstall = ''
+-      $out/bin/humioctl completion bash > humioctl.bash
+-      $out/bin/humioctl completion zsh > humioctl.zsh
+-      installShellCompletion humioctl.{bash,zsh}
+-    '';
+-
+-    meta = with lib; {
+-      homepage = "https://github.com/humio/cli";
+-      description = "A CLI for managing and sending data to Humio";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ lucperkins ];
+-    };
+-  }
++buildGoModule rec {
++  pname = "humioctl";
++  version = "0.31.1";
++
++  src = fetchFromGitHub {
++    owner = "humio";
++    repo = "cli";
++    rev = "v${version}";
++    hash = "sha256-L5Ttos0TL8m62Y69riwnGmB1cOVF6XIH7jMVU8NuFKI=";
++  };
++
++  vendorHash = "sha256-GTPEHw3QsID9K6DcYNZRyDJzTqfDV9lHP2Trvd2aC8Y=";
++
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd humioctl \
++      --bash <($out/bin/humioctl completion bash) \
++      --zsh <($out/bin/humioctl completion zsh)
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/humio/cli";
++    description = "A CLI for managing and sending data to Humio";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ lucperkins ];
++  };
++}
