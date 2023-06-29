@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.26.0 -> 0.27.0
-Date: Thu, 29 Jun 2023 07:58:28 +0000
-Message-ID: <240044.merged.1688025508@nixpkgs.nixlore.dev>
-In-Reply-To: <240044@nixpkgs.nixlore.dev>
-References: <240044@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 5.15.118 NPE / memory fault in amdgpu (breaks system)
+Date: Thu, 29 Jun 2023 08:00:24 +0000
+Message-ID: <240017.closed.1688025624@nixpkgs.nixlore.dev>
+In-Reply-To: <240017@nixpkgs.nixlore.dev>
+References: <240017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240044
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240017
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 094a54b458e1f771fd813d1744613487638e2eff.
+Closed.
