@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] diffutils: 3.9 -> 3.10
-Date: Wed, 28 Jun 2023 09:36:52 +0000
-Message-ID: <233306.c1611087329@nixpkgs.nixlore.dev>
-In-Reply-To: <233306@nixpkgs.nixlore.dev>
-References: <233306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] maintainers/team-list: Add team gitlab
+Date: Thu, 29 Jun 2023 11:04:07 +0000
+Message-ID: <233091.r1505051884@nixpkgs.nixlore.dev>
+In-Reply-To: <233091@nixpkgs.nixlore.dev>
+References: <233091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233306#issuecomment-1611087329
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233091#pullrequestreview-1505051884
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only on aarch64.  Probably because aarch64-musl is still using an ancient bootstrap, but I haven't investigated yet.
+Approved.
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
