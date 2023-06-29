@@ -1,27 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysubs2: init at 1.6.1
-Date: Thu, 29 Jun 2023 06:46:00 +0000
-Message-ID: <238877.rc1246183354@nixpkgs.nixlore.dev>
-In-Reply-To: <238877.patch.cc6cb7058303@nixpkgs.nixlore.dev>
-References: <238877@nixpkgs.nixlore.dev> <238877.patch.cc6cb7058303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_26: 1.26.4+k3s1 -> 1.26.5+k3s1
+Date: Thu, 29 Jun 2023 07:44:33 +0000
+Message-ID: <239030.rc1246247787@nixpkgs.nixlore.dev>
+In-Reply-To: <239030.r1504739207@nixpkgs.nixlore.dev>
+References: <239030@nixpkgs.nixlore.dev> <239030.r1504739207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238877#discussion_r1246183354
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239030#discussion_r1246247787
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysubs2/default.nix b/pkgs/development/python-modules/pysubs2/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ];
+> diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+> @@ -3,19 +3,24 @@
+>  
+>  set -x -eu -o pipefail
+>  
+> +MINOR_VERSION="${1:?Must provide a minor version number, like '26', as the only argument}"
 > +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
-> +    mypy
-> +  ];
-> +
+>  WORKDIR=$(mktemp -d)
+> -trap "rm -rf ${WORKDIR}" EXIT
+> +# trap "rm -rf ${WORKDIR}" EXIT
 
-Please add `pythonImportsCheck`.
+This seems to have been forgotten here?
