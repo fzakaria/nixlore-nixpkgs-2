@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-storage: 2.9.0 -> 2.10.0
-Date: Thu, 29 Jun 2023 09:38:16 +0000
-Message-ID: <240204.merged.1688031496@nixpkgs.nixlore.dev>
-In-Reply-To: <240204@nixpkgs.nixlore.dev>
-References: <240204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Vim plugins
+Date: Thu, 29 Jun 2023 12:14:44 +0000
+Message-ID: <240130.c1613049762@nixpkgs.nixlore.dev>
+In-Reply-To: <240130@nixpkgs.nixlore.dev>
+References: <240130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240130#issuecomment-1613049762
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 027ec6a7dd8d034d762fc78db318ba77bd926908.
+> I've gone ahead and merged #240038
+> 
+> > The reason for having two update commits was to separate background updates from the updates associated with my commits
+> 
+> Sounds good to me
+
+Now updated, and rebased with just one update operation.
