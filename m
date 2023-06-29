@@ -1,39 +1,38 @@
-From: "Nathan Ringo" <nathan@remexre.xyz>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.sedlex: 3.1 -> 3.2
-Date: Thu, 29 Jun 2023 20:08:54 +0000
-Message-ID: <240597.patch.c6bbe4e80c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <240597@nixpkgs.nixlore.dev>
-References: <240597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kord: fix darwin build
+Date: Thu, 29 Jun 2023 20:09:25 +0000
+Message-ID: <240598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240597/commits/c6bbe4e80c3c91424187fda5b3e376666cf3dd2b
-X-GitHub-Login: remexre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240598
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ocaml-community/sedlex/releases/tag/v3.2
----
- pkgs/development/ocaml-modules/sedlex/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
-index 0ce962417ed7..aaa5a275db7a 100644
---- a/pkgs/development/ocaml-modules/sedlex/default.nix
-+++ b/pkgs/development/ocaml-modules/sedlex/default.nix
-@@ -11,12 +11,9 @@
- 
- let param =
-   if lib.versionAtLeast ppxlib.version "0.26.0" then
--    if lib.versionAtLeast ocaml.version "4.14" then {
--      version = "3.1";
--      sha256 = "sha256-qG8Wxd/ATwoogeKJDyt5gkGhP5Wvc0j0mMqcoVDkeq4=";
--    } else {
--      version = "3.0";
--      sha256 = "sha256-+4ggynMznVfjviMBjXil8CXdMByq4kSmDz6P2PyEETA=";
-+    {
-+      version = "3.2";
-+      sha256 = "sha256-5Vf1LRhSotNpTPzHmRgCMRYtrpgaspLlyzv1XdGt+u8=";
-     }
-   else {
-     version = "2.5";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240598
+base-commit: 4f84d7c216763dcd719bf51e80924e7ca95e59d7
