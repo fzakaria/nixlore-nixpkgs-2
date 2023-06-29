@@ -1,30 +1,38 @@
-From: "jleightcap" <jack@leightcap.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! pandoc-rss: init at 1.0.1
-Date: Thu, 29 Jun 2023 23:07:12 +0000
-Message-ID: <240614.patch.d5c01f3f384d@nixpkgs.nixlore.dev>
-In-Reply-To: <240614@nixpkgs.nixlore.dev>
-References: <240614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefer-remote-fetch: add more fetchers which prefer local builds
+Date: Thu, 29 Jun 2023 23:09:25 +0000
+Message-ID: <240615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240614/commits/d5c01f3f384dea88ec85794ea2a750a978f8c5db
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pandoc-rss/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/pandoc-rss/default.nix b/pkgs/tools/misc/pandoc-rss/default.nix
-index d16e7703cc85..fa8752ff7e8b 100644
---- a/pkgs/tools/misc/pandoc-rss/default.nix
-+++ b/pkgs/tools/misc/pandoc-rss/default.nix
-@@ -12,5 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   doBuild = false;
-+  buildInputs = [ date ];
-+
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240615
+base-commit: b1434f14da608b9e19f56fe9cad6ee0b0d81c1cf
