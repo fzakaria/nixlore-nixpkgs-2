@@ -1,42 +1,102 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exa: 0.10.1 -> unstable-2023-03-01
-Date: Thu, 29 Jun 2023 07:47:20 +0000
-Message-ID: <240490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exa: 0.10.1 -> unstable-2023-03-01
+Date: Thu, 29 Jun 2023 07:47:21 +0000
+Message-ID: <240490.patch.f1ecc7ee4184@nixpkgs.nixlore.dev>
+In-Reply-To: <240490@nixpkgs.nixlore.dev>
+References: <240490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240490/commits/f1ecc7ee4184ac816fb8548ebc1927d76db5460d
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-same reason as last time:
-
-> exa hasn't seen a release for 2 years
-
-###### Things done
-
-- Built on platform(s)
-  - [] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240490
-base-commit: 0e6af000c4aa78ba52efe0fa7d759a39ac835f91
+ pkgs/tools/misc/exa/default.nix            | 30 ++++++++--------------
+ pkgs/tools/misc/exa/update-cargo-lock.diff | 13 ----------
+ 2 files changed, 10 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/tools/misc/exa/update-cargo-lock.diff
+
+diff --git a/pkgs/tools/misc/exa/default.nix b/pkgs/tools/misc/exa/default.nix
+index 108155b6ad6d..91d0b1c49d09 100644
+--- a/pkgs/tools/misc/exa/default.nix
++++ b/pkgs/tools/misc/exa/default.nix
+@@ -12,25 +12,18 @@
+ , installShellFiles
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "exa";
+-  version = "0.10.1";
++  version = "unstable-2023-03-01";
+ 
+   src = fetchFromGitHub {
+     owner = "ogham";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-vChsy/FrJEzTO5O+XFycPMP3jqOeea/hfsC0jJbqUVI=";
++    repo = "exa";
++    rev = "c697d066702ab81ce0684fedb4c638e0fc0473e8";
++    hash = "sha256-sSEnZLL0n7Aw72fPNJmyRxSLXCMC5uWwfTy2fpsuo6c=";
+   };
+ 
+-  # Cargo.lock is outdated
+-  cargoPatches = [ ./update-cargo-lock.diff ];
+-
+-  cargoSha256 = "sha256-ah8IjShmivS6IWL3ku/4/j+WNr/LdUnh1YJnPdaFdcM=";
+-
+-  # FIXME: LTO is broken with rustc 1.61, see https://github.com/rust-lang/rust/issues/97255
+-  # remove this with rustc 1.61.1+
+-  CARGO_PROFILE_RELEASE_LTO = "false";
++  cargoHash = "sha256-/sxiQMWix4GR12IzuvXbx56mZhbcFpd+NJ49S2N+jzw=";
+ 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
+   buildInputs = [ zlib ]
+@@ -46,14 +39,11 @@ rustPlatform.buildRustPackage rec {
+     pandoc --standalone -f markdown -t man man/exa_colors.5.md > man/exa_colors.5
+     installManPage man/exa.1 man/exa_colors.5
+     installShellCompletion \
+-      --name exa completions/completions.bash \
+-      --name exa.fish completions/completions.fish \
+-      --name _exa completions/completions.zsh
++      --bash completions/bash/exa \
++      --fish completions/fish/exa.fish \
++      --zsh completions/zsh/_exa
+   '';
+ 
+-  # Some tests fail, but Travis ensures a proper build
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "Replacement for 'ls' written in Rust";
+     longDescription = ''
+@@ -64,7 +54,7 @@ rustPlatform.buildRustPackage rec {
+       for a directory, or recursing into directories with a tree view. exa is
+       written in Rust, so it’s small, fast, and portable.
+     '';
+-    changelog = "https://github.com/ogham/exa/releases/tag/v${version}";
++    changelog = "https://github.com/ogham/exa/releases";
+     homepage = "https://the.exa.website";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ehegnes lilyball globin fortuneteller2k ];
+diff --git a/pkgs/tools/misc/exa/update-cargo-lock.diff b/pkgs/tools/misc/exa/update-cargo-lock.diff
+deleted file mode 100644
+index a4c821e4748c..000000000000
+--- a/pkgs/tools/misc/exa/update-cargo-lock.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index df94188..ed3a068 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -57,7 +57,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "exa"
+--version = "0.11.0-pre"
+-+version = "0.10.1"
+- dependencies = [
+-  "ansi_term",
+-  "datetime",
