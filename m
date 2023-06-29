@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.wsgi-intercept: 1.11.0 -> 1.12.0
-Date: Thu, 29 Jun 2023 03:06:21 +0000
-Message-ID: <240458.patch.5e1dbe8d3e41@nixpkgs.nixlore.dev>
-In-Reply-To: <240458@nixpkgs.nixlore.dev>
-References: <240458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] terraform-providers: update 2023-06-29
+Date: Thu, 29 Jun 2023 03:21:56 +0000
+Message-ID: <240459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240458/commits/5e1dbe8d3e415be64dc262bad9793febae59a56c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240459
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wsgi-intercept/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/wsgi-intercept/default.nix b/pkgs/development/python-modules/wsgi-intercept/default.nix
-index 2d6b5911d11f..0931b08d6094 100644
---- a/pkgs/development/python-modules/wsgi-intercept/default.nix
-+++ b/pkgs/development/python-modules/wsgi-intercept/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "wsgi-intercept";
--  version = "1.11.0";
-+  version = "1.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "wsgi_intercept";
-     inherit version;
--    hash = "sha256-KvrZs+EgeK7Du7ni6icKHfcF0W0RDde0W6Aj/EPZ2Hw=";
-+    hash = "sha256-9b8fvzBzBqCIQJEdNnaDnLIPaoctLxF1WvLTbZcoEhw=";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/actions/runs/5408073656
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240459
+base-commit: 296758401d5f02dc244e1d95038ebe2d8d8a1c52
