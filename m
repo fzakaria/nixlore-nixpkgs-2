@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Thu, 29 Jun 2023 22:22:21 +0000
-Message-ID: <240433.rc1247226534@nixpkgs.nixlore.dev>
-In-Reply-To: <240433.rc1246900987@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev> <240433.rc1246900987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mya: init at 1.0.0
+Date: Thu, 29 Jun 2023 22:22:44 +0000
+Message-ID: <240405.rc1247226718@nixpkgs.nixlore.dev>
+In-Reply-To: <240405.rc1246511527@nixpkgs.nixlore.dev>
+References: <240405@nixpkgs.nixlore.dev> <240405.rc1246511527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1247226534
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240405#discussion_r1247226718
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -44,26 +68,39 @@ let
+> diff --git a/pkgs/applications/misc/myanimelist-cli/default.nix b/pkgs/applications/misc/myanimelist-cli/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +        else clangRelease;
-> +    in
-> +    "${clangLib}/lib/clang/${clangVersion}/include";
-> +
-> +  commonPreHook = pkgs: lib.optionalString (pkgs.darwin.system_cmds != null) ''
-> +    # Only use a response file on older systems with a small ARG_MAX (less than 1 MiB).
-> +    export NIX_CC_USE_RESPONSE_FILE=$(( "$("${lib.getBin pkgs.darwin.system_cmds}/bin/getconf" ARG_MAX)" < 1048576 ))
-> +    export NIX_LD_USE_RESPONSE_FILE=$NIX_CC_USER_RESPONSE_FILE
+> +  # Where to one: https://myanimelist.net/apiconfig, select the type "other".
+> +  # Alternatively, set the env var MYANIMELIST_CLIENT_ID
+> +  postPatch = lib.optionalString (myanimelistClientId != null) ''
+> +    substituteInPlace src/mya.c \
+> +      --replace \
+> +        '    "YOUR TOKEN HERE"' \
+> +        '    "'${lib.escapeShellArg myanimelistClientId}'"'
+> +  '';
 
-That’s a typo. Good catch.
+I removed it, but moved the and rephrased the comment documenting the env variable to lie near the meta block.
