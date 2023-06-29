@@ -1,27 +1,27 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: Support secret options
-Date: Thu, 29 Jun 2023 03:33:57 +0000
-Message-ID: <239713.rc1246056449@nixpkgs.nixlore.dev>
-In-Reply-To: <239713.rc1243285314@nixpkgs.nixlore.dev>
-References: <239713@nixpkgs.nixlore.dev> <239713.rc1243285314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.5.6 -> 5.6.3
+Date: Thu, 29 Jun 2023 07:55:41 +0000
+Message-ID: <239582.rc1246261375@nixpkgs.nixlore.dev>
+In-Reply-To: <239582.rc1242590544@nixpkgs.nixlore.dev>
+References: <239582@nixpkgs.nixlore.dev> <239582.rc1242590544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#discussion_r1246056449
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239582#discussion_r1246261375
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -216,10 +224,24 @@ in
+> diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
+> @@ -3,12 +3,11 @@
 > [...]
-> +        path = mkIf (cfg.secretFile != null) [ pkgs.jq ];
-> +
-> +        # merge the two configs and prevent others from reading the result
-> +        # if somehow $CREDENTIALS_DIRECTORY is not set we fail
-> +        preStart = mkIf (cfg.secretFile != null) ''
-> +          set -u
-> +          umask 177
-> +          jq --slurp '.[0] * .[1]' "${configFile}" "$CREDENTIALS_DIRECTORY/secretFile" > "${mergedConfig}"
+> +  version = "5.6.3";
+>    src = fetchurl {
+> -    url = "http://homebank.free.fr/public/homebank-${version}.tar.gz";
+> -    sha256 = "sha256-Rg6OjHLkwVIDnXqzqPXA8DxqSdrh2T6V/gLBND8vx9o=";
+> +    url = "http://homebank.free.fr/public/sources/homebank-${version}.tar.gz";
+> +    sha256 = "419475f564bbd9be7f4101b1197ce53ea21e8374bcf0505391406317ed823828";
+>    };
+> -
 
-But I should use `lib.escapeShellArg`
+Any link to docu how to generated it? Wasn't able to find it
