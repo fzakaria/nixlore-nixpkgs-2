@@ -1,42 +1,146 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages: use `pkgs` fix point for package set aliases
-Date: Thu, 29 Jun 2023 09:44:39 +0000
-Message-ID: <240504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages: use `pkgs` fix point for package set aliases
+Date: Thu, 29 Jun 2023 09:44:40 +0000
+Message-ID: <240504.patch.7fb3d620d19f@nixpkgs.nixlore.dev>
+In-Reply-To: <240504@nixpkgs.nixlore.dev>
+References: <240504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240504/commits/7fb3d620d19f31204fdae04315b0f22e5941f6b6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make overriding the precisely versioned set also influence the default aliases. When overriding the aliases, still only the aliases would be changed.
-
-`packages` and `compiler` are brought into scope from the `pkgs` fix point in a let above.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This should make overriding the precisely versioned set also influence
+the default aliases. When overriding the aliases, still only the aliases
+would be changed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240504
-base-commit: 91d311b9887677def5e22211c0e2f8d24b9a1829
+ pkgs/top-level/haskell-packages.nix | 29 ++++++++++++++---------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 32e1c346a970..42867afef83d 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -80,8 +80,7 @@ in {
+ 
+   package-list = callPackage ../development/haskell-modules/package-list.nix {};
+ 
+-  compiler = rec {
+-
++  compiler = {
+     ghc865Binary = callPackage ../development/compilers/ghc/8.6.5-binary.nix {
+       llvmPackages = pkgs.llvmPackages_6;
+     };
+@@ -127,7 +126,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_7;
+       llvmPackages = pkgs.llvmPackages_7;
+     };
+-    ghc88 = ghc884;
++    ghc88 = compiler.ghc884;
+     ghc8107 = callPackage ../development/compilers/ghc/8.10.7.nix {
+       bootPkgs =
+         # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+@@ -148,7 +147,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+       llvmPackages = pkgs.llvmPackages_12;
+     };
+-    ghc810 = ghc8107;
++    ghc810 = compiler.ghc8107;
+     ghc902 = callPackage ../development/compilers/ghc/9.0.2.nix {
+       bootPkgs =
+         # aarch64 ghc8107Binary exceeds max output size on hydra
+@@ -164,7 +163,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+       llvmPackages = pkgs.llvmPackages_12;
+     };
+-    ghc90 = ghc902;
++    ghc90 = compiler.ghc902;
+     ghc924 = callPackage ../development/compilers/ghc/9.2.4.nix {
+       bootPkgs =
+         # aarch64 ghc8107Binary exceeds max output size on hydra
+@@ -250,7 +249,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+       llvmPackages = pkgs.llvmPackages_12;
+     };
+-    ghc92 = ghc928;
++    ghc92 = compiler.ghc928;
+     ghc942 = callPackage ../development/compilers/ghc/9.4.2.nix {
+       bootPkgs =
+         # Building with 9.2 is broken due to
+@@ -347,7 +346,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
+       llvmPackages = pkgs.llvmPackages_12;
+     };
+-    ghc94 = ghc945;
++    ghc94 = compiler.ghc945;
+     ghc962 = callPackage ../development/compilers/ghc/9.6.2.nix {
+       bootPkgs =
+         # For GHC 9.2 no armv7l bindists are available.
+@@ -368,7 +367,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
+       llvmPackages = pkgs.llvmPackages_15;
+     };
+-    ghc96 = ghc962;
++    ghc96 = compiler.ghc962;
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs =
+         # For GHC 9.2 no armv7l bindists are available.
+@@ -422,7 +421,7 @@ in {
+   packageOverrides = self : super : {};
+ 
+   # Always get compilers from `buildPackages`
+-  packages = let bh = buildPackages.haskell; in rec {
++  packages = let bh = buildPackages.haskell; in {
+ 
+     ghc865Binary = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc865Binary;
+@@ -471,19 +470,19 @@ in {
+       ghc = bh.compiler.ghc884;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
+     };
+-    ghc88 = ghc884;
++    ghc88 = packages.ghc884;
+     ghc8107 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc8107;
+       ghc = bh.compiler.ghc8107;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.10.x.nix { };
+     };
+-    ghc810 = ghc8107;
++    ghc810 = packages.ghc8107;
+     ghc902 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc902;
+       ghc = bh.compiler.ghc902;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.0.x.nix { };
+     };
+-    ghc90 = ghc902;
++    ghc90 = packages.ghc902;
+     ghc924 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc924;
+       ghc = bh.compiler.ghc924;
+@@ -509,7 +508,7 @@ in {
+       ghc = bh.compiler.ghc928;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.2.x.nix { };
+     };
+-    ghc92 = ghc928;
++    ghc92 = packages.ghc928;
+     ghc942 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc942;
+       ghc = bh.compiler.ghc942;
+@@ -530,13 +529,13 @@ in {
+       ghc = bh.compiler.ghc945;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.4.x.nix { };
+     };
+-    ghc94 = ghc945;
++    ghc94 = packages.ghc945;
+     ghc962 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc962;
+       ghc = bh.compiler.ghc962;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
+     };
+-    ghc96 = ghc962;
++    ghc96 = packages.ghc962;
+     ghcHEAD = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghcHEAD;
+       ghc = bh.compiler.ghcHEAD;
