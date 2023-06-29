@@ -1,21 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy.sh: remove default attachment-cache-dir
-Date: Wed, 28 Jun 2023 23:18:34 +0000
-Message-ID: <240160.c1612230494@nixpkgs.nixlore.dev>
-In-Reply-To: <240160@nixpkgs.nixlore.dev>
-References: <240160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recyclarr: init at 5.1.0
+Date: Thu, 29 Jun 2023 01:00:00 +0000
+Message-ID: <240119.c1612289017@nixpkgs.nixlore.dev>
+In-Reply-To: <240119@nixpkgs.nixlore.dev>
+References: <240119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240160#issuecomment-1612230494
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240119#issuecomment-1612289017
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-happy to do damage control.
-we have to have at minimum to your PR
-```
-      ] ++ lib.optional (cfg.settings.attachment-cache-dir != null && (lib.hasPrefix "/var/lib/ntfy-sh" cfg.settings.attachment-cache-dir)) "d ${cfg.settings.attachment-cache-dir} 0700 ${cfg.user} ${cfg.group} - -";
-```
-because otherwise if someone does start an instance with attachment-cache-dir set, it won't work at all.
-if you can add that, I'm happy to test it as well locally, I will make a follow up PR with the other changes I've talked about.
+Thanks for the reviews! Everything should be fixed in the most recent commits.
+
+Also, ran the update script through shellcheck and made some of the suggested changes.
