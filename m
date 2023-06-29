@@ -1,44 +1,34 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "Edgar B" <39066502+Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vcpkg: init at 2023-08-02
-Date: Thu, 29 Jun 2023 14:15:08 +0000
-Message-ID: <240543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add guekka
+Date: Thu, 29 Jun 2023 14:15:09 +0000
+Message-ID: <240543.patch.74e15ea39e92@nixpkgs.nixlore.dev>
+In-Reply-To: <240543@nixpkgs.nixlore.dev>
+References: <240543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543/commits/74e15ea39e927dff9db435bcda0c63e26b5662b5
 X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR packages vcpkg, [the C++ package manager](vcpkg.io/).
-Because a lot of ports assume a FHS environment, it provides a way to replace vcpkg ports with manually installed Nix packages.
-I also tried to write a NixOS test, but got stuck because of the lack of internet access.
-
-It is based on [the work of](https://discourse.nixos.org/t/installing-vcpkg-on-macos-using-nix/16852/8) @gracicot.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240543
-base-commit: d717d897135a2dc5ecb31df06ce724f09fa7cfed
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8a468301ea5d..87cfff3e5a5f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6414,6 +6414,11 @@
+     githubId = 21156405;
+     name = "GuangTao Zhang";
+   };
++  guekka = {
++    github = "Guekka";
++    githubId = 39066502;
++    name = "Guekka";
++  };
+   guibert = {
+     email = "david.guibert@gmail.com";
+     github = "dguibert";
