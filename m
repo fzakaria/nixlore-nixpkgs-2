@@ -1,39 +1,31 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] importCargoLock: fix git dep config file
-Date: Thu, 29 Jun 2023 13:49:17 +0000
-Message-ID: <240539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] importCargoLock: fix git dep config file
+Date: Thu, 29 Jun 2023 13:49:18 +0000
+Message-ID: <240539.patch.e05bacf4e83c@nixpkgs.nixlore.dev>
+In-Reply-To: <240539@nixpkgs.nixlore.dev>
+References: <240539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240539/commits/e05bacf4e83c3e42addb3f39023ce30c49dac57c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Closes https://github.com/NixOS/nixpkgs/issues/238417.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240539
-base-commit: 958ca2b0c081801d54d432be36a6bf3deda7b213
+ pkgs/build-support/rust/import-cargo-lock.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index f4daf3540531..c17b0e41cca8 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -201,7 +201,7 @@ let
+ 
+         # Set up configuration for the vendor directory.
+         cat > $out/.cargo-config <<EOF
+-        [source."${gitParts.url}"]
++        [source."${gitParts.url}${lib.optionalString (gitParts ? type) "?${gitParts.type}=${gitParts.value}"}"]
+         git = "${gitParts.url}"
+         ${lib.optionalString (gitParts ? type) "${gitParts.type} = \"${gitParts.value}\""}
+         replace-with = "vendored-sources"
