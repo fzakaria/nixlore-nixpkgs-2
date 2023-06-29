@@ -1,38 +1,62 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libepoxy: fix x11 support on darwin
-Date: Thu, 29 Jun 2023 14:32:22 +0000
-Message-ID: <240547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libepoxy: fix x11 support on darwin
+Date: Thu, 29 Jun 2023 14:32:23 +0000
+Message-ID: <240547.patch.93e319f5e43b@nixpkgs.nixlore.dev>
+In-Reply-To: <240547@nixpkgs.nixlore.dev>
+References: <240547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240547/commits/93e319f5e43beff3256c90a98c99f16a26d4f2ef
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240547
-base-commit: 3ec53d15c63f8a339d3556d439feeb0b43e98d58
+ pkgs/development/libraries/libepoxy/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+index 3eb1d47c98d1..1636d6cd6c65 100644
+--- a/pkgs/development/libraries/libepoxy/default.nix
++++ b/pkgs/development/libraries/libepoxy/default.nix
+@@ -13,10 +13,6 @@
+ , x11Support ? !stdenv.isDarwin
+ }:
+ 
+-let
+-  inherit (lib) getLib optional optionalString;
+-
+-in
+ stdenv.mkDerivation rec {
+   pname = "libepoxy";
+   version = "1.5.10";
+@@ -33,7 +29,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     patchShebangs src/*.py
+   ''
+-  + optionalString stdenv.isDarwin ''
++  + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/dispatch_common.h --replace "PLATFORM_HAS_GLX 0" "PLATFORM_HAS_GLX 1"
+   '';
+ 
+@@ -41,8 +37,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ meson ninja pkg-config utilmacros python3 ];
+ 
+-  buildInputs = lib.optionals x11Support [
++  buildInputs = lib.optionals (x11Support && !stdenv.isDarwin) [
+     libGL
++  ] ++ lib.optionals x11Support [
+     libX11
+   ] ++ lib.optionals stdenv.isDarwin [
+     Carbon
+@@ -56,7 +53,7 @@ stdenv.mkDerivation rec {
+     "-Dx11=${lib.boolToString x11Support}"
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString x11Support ''-DLIBGL_PATH="${getLib libGL}/lib"'';
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (x11Support && !stdenv.isDarwin) ''-DLIBGL_PATH="${lib.getLib libGL}/lib"'';
+ 
+   # cgl_core and cgl_epoxy_api fail in darwin sandbox and on Hydra (because it's headless?)
+   preCheck = lib.optionalString stdenv.isDarwin ''
