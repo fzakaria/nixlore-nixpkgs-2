@@ -1,269 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gcc: use hasSharedLibraries instead of isStatic
-Date: Thu, 29 Jun 2023 18:06:16 +0000
-Message-ID: <240575.patch.e41f217257cf@nixpkgs.nixlore.dev>
-In-Reply-To: <240575@nixpkgs.nixlore.dev>
-References: <240575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/jool-nat64: init
+Date: Thu, 29 Jun 2023 18:10:55 +0000
+Message-ID: <240576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240575/commits/e41f217257cf34d1328cad141cfb01c6f8093b37
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240576
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/10/default.nix    | 6 +++---
- pkgs/development/compilers/gcc/11/default.nix    | 6 +++---
- pkgs/development/compilers/gcc/12/default.nix    | 6 +++---
- pkgs/development/compilers/gcc/13/default.nix    | 6 +++---
- pkgs/development/compilers/gcc/4.8/default.nix   | 6 +++---
- pkgs/development/compilers/gcc/4.9/default.nix   | 6 +++---
- pkgs/development/compilers/gcc/6/default.nix     | 6 +++---
- pkgs/development/compilers/gcc/7/default.nix     | 6 +++---
- pkgs/development/compilers/gcc/8/default.nix     | 6 +++---
- pkgs/development/compilers/gcc/9/default.nix     | 6 +++---
- pkgs/development/compilers/gcc/common/libgcc.nix | 3 +++
- 11 files changed, 33 insertions(+), 30 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index c1f6f061f8cd..d38429899372 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -295,5 +295,5 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 47662d5002c4..14073c6a05bc 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -307,6 +307,6 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index e3ad55ae90ca..be3fde0649e1 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -353,7 +353,7 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
- 
-diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
-index b6f83f2662bf..c1834ead11ee 100644
---- a/pkgs/development/compilers/gcc/13/default.nix
-+++ b/pkgs/development/compilers/gcc/13/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -347,7 +347,7 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
- 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 27fa2160c129..36359b213c78 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -8,8 +8,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -323,5 +323,5 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 2477f53b9caa..d708d0d44244 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -8,8 +8,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -350,5 +350,5 @@ lib.pipe (stdenv.mkDerivation ({
-      '';}
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 61874359b2a3..ba8bcf5342a3 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , flex
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
-@@ -368,5 +368,5 @@ lib.pipe (stdenv.mkDerivation ({
-      '';}
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 19010a578ac4..a93d3c491b58 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -7,8 +7,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -302,5 +302,5 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index f06b60ba6df6..1f913fe57d35 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -7,8 +7,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -277,5 +277,5 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index d022349c73a1..79ca57e2f72c 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -292,5 +292,5 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- )
- ) [
--  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform crossStageStatic; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
- ]
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index 2477a6811aa1..29ec421555ed 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -7,8 +7,11 @@
- , targetPlatform
- , hostPlatform
- , crossStageStatic
-+, enableShared
- }:
- 
-+assert !stdenv.targetPlatform.hasSharedLibraries -> !enableShared;
-+
- drv: lib.pipe drv
- 
- ([
+This adds a simple nixos-module for jool-nat64 with support for multiple instances. jool-siit is not covered.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240576
+base-commit: a3cdf3186fd7e2a8dde319cea656ddf0958421bf
