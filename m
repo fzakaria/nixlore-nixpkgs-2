@@ -1,40 +1,59 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: use fmt_9
-Date: Thu, 29 Jun 2023 06:31:03 +0000
-Message-ID: <240475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: use fmt_9
+Date: Thu, 29 Jun 2023 06:31:04 +0000
+Message-ID: <240475.patch.4afc316e4272@nixpkgs.nixlore.dev>
+In-Reply-To: <240475@nixpkgs.nixlore.dev>
+References: <240475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240475/commits/4afc316e4272c34429d031e290c6b5a7ed975875
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Currently waybar is not compatible with fmt 10. Make it use fmt_9 for
+now, until this is resolved upstream.
 
-Currently waybar is not compatible with fmt 10. Make it use fmt_9 for now, until this is resolved upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240475
-base-commit: c41c6d0dd8e261243ef10dd1a594e5cbca1192af
+ pkgs/applications/misc/waybar/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix           | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 5ba7e6e013c1..e44917976ee0 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -16,6 +16,7 @@
+ , howard-hinnant-date
+ , libinotify-kqueue
+ , libxkbcommon
++, fmt
+ , cavaSupport     ? true,  alsa-lib, fftw, iniparser, ncurses, pipewire, portaudio, SDL2
+ , evdevSupport    ? true,  libevdev
+ , inputSupport    ? true,  libinput
+@@ -78,7 +79,7 @@ stdenv.mkDerivation rec {
+   strictDeps = false;
+ 
+   buildInputs = with lib;
+-    [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
++    [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon fmt ]
+     ++ optional  (!stdenv.isLinux) libinotify-kqueue
+     ++ optional  cavaSupport   alsa-lib
+     ++ optional  cavaSupport   iniparser
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e784530271dc..fe38371af4a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31878,7 +31878,9 @@ with pkgs;
+ 
+   rootbar = callPackage ../applications/misc/rootbar { };
+ 
+-  waybar = callPackage ../applications/misc/waybar { };
++  waybar = callPackage ../applications/misc/waybar {
++    fmt = fmt_9;
++  };
+ 
+   waycorner = callPackage ../applications/misc/waycorner { };
+ 
