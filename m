@@ -1,27 +1,50 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Thu, 29 Jun 2023 15:39:56 +0000
-Message-ID: <240433.rc1246814417@nixpkgs.nixlore.dev>
-In-Reply-To: <240433.r1505558421@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev> <240433.r1505558421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.generators.toINIWithGlobalSection: give sections a default
+Date: Thu, 29 Jun 2023 15:40:37 +0000
+Message-ID: <240555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1246814417
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240555
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/swift-corelibs/0004-Use-nixpkgs-icu.patch b/pkgs/os-specific/darwin/swift-corelibs/0004-Use-nixpkgs-icu.patch
-> @@ -0,0 +1,157 @@
-> [...]
-> +                 Collections.subproj/CFArray.h
-> +                 Collections.subproj/CFBag.h
-> +@@ -243,6 +245,8 @@
-> +                 Preferences.subproj/CFPreferences.c
-> +                 Preferences.subproj/CFXMLPreferencesDomain.c
-> +                 # RunLoop
-> ++                RunLoop.subproj/CFMachPort.c
-> ++                RunLoop.subproj/CFMessagePort.c
+often sections aren't needed when using globalSection
 
-Can we add a comment to explain adding these two files? I see they exist in the current upstream source code but are commented out (for some reason).
+currently one has to `sections = { }` when using only globalSection
+```
+lib.generators.toINIWithGlobalSection { } {
+  globalSection = {
+    background_color = "1d202199";
+  };
+  sections = { };
+};
+````
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240555
+base-commit: c84b82306553090ecbeeee0fe322cdc8b7e6f6b8
