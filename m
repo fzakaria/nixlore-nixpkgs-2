@@ -1,15 +1,27 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biscuit-cli: 0.2.0 -> 0.4.0
-Date: Thu, 29 Jun 2023 17:15:34 +0000
-Message-ID: <240564.c1613554662@nixpkgs.nixlore.dev>
-In-Reply-To: <240564@nixpkgs.nixlore.dev>
-References: <240564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] proxmox-backup-client: 2.4.1 -> 3.0.1, some quality-of-life improvements
+Date: Thu, 29 Jun 2023 17:15:45 +0000
+Message-ID: <240559.rc1246920590@nixpkgs.nixlore.dev>
+In-Reply-To: <240559.patch.ce105275e5c0@nixpkgs.nixlore.dev>
+References: <240559@nixpkgs.nixlore.dev> <240559.patch.ce105275e5c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240564#issuecomment-1613554662
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240559#discussion_r1246920590
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build biscuit-cli
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -37,9 +38,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +      hash = "sha256-2YZtjbpYSbRk6rmpjKJeIO+V0YN5PrKsISONXMj4RG0=";
+> +    })
+> +    (fetchpatch {
+> +      name = "0002-docs-drop-all-but-client-man-pages.patch";
+> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/0002-docs-drop-all-but-client-man-pages.patch?h=proxmox-backup-client&id=83a1f4dfcb04bd181b11954b1d9f5ddfcb72b3d0";
+> +      hash = "sha256-oJKQs4SwJvX5Zd0/l/vVr66aPO7Y4AC8byJHg9t1IhY=";
+> +    })
+> +    ./0001-docs-Add-target-path-fixup-variable.patch
+
+was there any effort made to upstream these patches?
