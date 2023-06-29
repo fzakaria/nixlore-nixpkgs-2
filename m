@@ -1,40 +1,39 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.fzf-fish: 9.7 -> 9.8
-Date: Thu, 29 Jun 2023 07:03:34 +0000
-Message-ID: <240482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.fzf-fish: 9.7 -> 9.8
+Date: Thu, 29 Jun 2023 07:03:35 +0000
+Message-ID: <240482.patch.9a3b260bef2a@nixpkgs.nixlore.dev>
+In-Reply-To: <240482@nixpkgs.nixlore.dev>
+References: <240482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240482/commits/9a3b260bef2a8be7618ce213e97770e93ab4121a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/PatrickF1/fzf.fish/compare/v9.7...v9.8
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240482
-base-commit: db0b79082867de35bacceff8e8b129d0634c7048
+ pkgs/shells/fish/plugins/fzf-fish.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
+index d20c2aeddc4c..558ade2b98bb 100644
+--- a/pkgs/shells/fish/plugins/fzf-fish.nix
++++ b/pkgs/shells/fish/plugins/fzf-fish.nix
+@@ -5,13 +5,13 @@ let
+ in
+ buildFishPlugin rec {
+   pname = "fzf.fish";
+-  version = "9.7";
++  version = "9.8";
+ 
+   src = fetchFromGitHub {
+     owner = "PatrickF1";
+     repo = "fzf.fish";
+     rev = "v${version}";
+-    sha256 = "sha256-haNSqXJzLL3JGvD4JrASVmhLJz6i9lna6/EdojXdFOo=";
++    sha256 = "sha256-xWaMd5POCDeeFTsGtHbIvsPelIp+GZPC1X1CseCo3BA=";
+   };
+ 
+   nativeCheckInputs = [ fzf fd unixtools.script procps ];
