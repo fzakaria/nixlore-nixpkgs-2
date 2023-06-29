@@ -1,22 +1,42 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CDO: 2.0.5 -> 2.2.0
-Date: Thu, 29 Jun 2023 23:33:41 +0000
-Message-ID: <240557.c1613920330@nixpkgs.nixlore.dev>
-In-Reply-To: <240557@nixpkgs.nixlore.dev>
-References: <240557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.streamly-lmdb: obtain deps from haskell fixpoint
+Date: Thu, 29 Jun 2023 23:39:30 +0000
+Message-ID: <240616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240557#issuecomment-1613920330
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240616
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your submission.
+This will make the package work in non-default haskell package sets. The issue was introduced in a1a4c4d6296ec93e72dac23df6965681e384af74.
 
-I have build the package and successfully ran `cdo --help` and `cdo --version`.
+Resolves #240512.
 
-I would like to suggest the following changes:
-- Please update the commit message to match [guidelines](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches)
-  - i.e. `cdo: 2.0.5 -> 2.2.0`
-- CDO is licensed under the 3-clause BSD License. Please update metadata field accordingly.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (ghc928, ghc927)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240616
+base-commit: 1cdf0bddc87728e9f7e54eff693f0d62e0377096
