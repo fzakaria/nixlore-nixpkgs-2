@@ -1,25 +1,26 @@
-From: "yvan-sraka" <yvan-sraka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blst: init at 0.3.10
-Date: Thu, 29 Jun 2023 10:57:35 +0000
-Message-ID: <220486.c1612887123@nixpkgs.nixlore.dev>
-In-Reply-To: <220486@nixpkgs.nixlore.dev>
-References: <220486@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 11:10:36 +0000
+Message-ID: <220486.rc1246477970@nixpkgs.nixlore.dev>
+In-Reply-To: <220486.patch.867cca0ef46e@nixpkgs.nixlore.dev>
+References: <220486@nixpkgs.nixlore.dev> <220486.patch.867cca0ef46e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#issuecomment-1612887123
-X-GitHub-Login: yvan-sraka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#discussion_r1246477970
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for implementing all the changes.
-> 
-> @iquerejeta you still need to add yourself as maintainers in the maintainer list.
-> 
-> See a similar example in here: https://github.com/NixOS/nixpkgs/pull/240312
-> 
-> Once it's done, don't forget to squash all your commits into one single commit.
-> 
-> After that I'll merge this PR immediately.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6512,6 +6512,11 @@
+>      githubId = 1817528;
+>      name = "Igor Polyakov";
+>    };
+> +  iquerejeta = {
+> +    name = "Inigo Querejeta-Azurmendi";
+> +    github = "iquerejeta"
 
-I think that would be a good idea to also add myself to the maintainer list :)
+```suggestion
+    github = "iquerejeta";
+```
