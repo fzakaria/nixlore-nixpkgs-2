@@ -1,17 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blst: init at 0.3.10
-Date: Thu, 29 Jun 2023 11:20:19 +0000
-Message-ID: <220486.c1612936063@nixpkgs.nixlore.dev>
-In-Reply-To: <220486@nixpkgs.nixlore.dev>
-References: <220486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: allow usage of advanced search feature
+Date: Thu, 29 Jun 2023 12:04:40 +0000
+Message-ID: <220325.rc1246529118@nixpkgs.nixlore.dev>
+In-Reply-To: <220325.r1505149336@nixpkgs.nixlore.dev>
+References: <220325@nixpkgs.nixlore.dev> <220325.r1505149336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#issuecomment-1612936063
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220325#discussion_r1246529118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll set this PR to `draft` until everything is done (add @yvan-sraka as maintainer and squash all your commits). Once it's done, feel free to remove it from `draft` and I'll review it once again.
+> diff --git a/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-worker/default.nix b/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-worker/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  pname = "gitlab-elasticsearch-indexer";
+> +  version = "4.3.0";
+> +  rev = "v${version}";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "gitlab-org";
+> +    repo = "gitlab-elasticsearch-indexer";
+> +    inherit rev;
 
-Thanks!
+```suggestion
+
+  src = fetchFromGitLab {
+    owner = "gitlab-org";
+    repo = "gitlab-elasticsearch-indexer";
+    rev = "v${version}";
+```
