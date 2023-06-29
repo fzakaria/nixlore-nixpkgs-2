@@ -1,23 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: change "-stage-static" to "-nolibc" and "-stage-final" to ""
-Date: Thu, 29 Jun 2023 20:06:29 +0000
-Message-ID: <240596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: change "-stage-static" to "-nolibc" and "-stage-final" to ""
+Date: Thu, 29 Jun 2023 20:06:30 +0000
+Message-ID: <240596.patch.190412587785@nixpkgs.nixlore.dev>
+In-Reply-To: <240596@nixpkgs.nixlore.dev>
+References: <240596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240596/commits/1904125877858b9013c286e2cfc7b0acf4895789
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since
+This commit changes the target suffix for the first-stage cross
+compiler from `-stage-static` to `-nolibc`, and eliminates the
+target suffix from the final-stage cross compiler (previously
+`-stage-final`).
 
-- https://github.com/NixOS/nixpkgs/pull/238154
- 
-our cross compiler bootstrap no longer has a "static only" stage.  To avoid confusion, `crossStageStatic` was renamed `gccWithoutTargetLibc`; this is just an attrname so it didn't have to go to `staging`.   Removing the `-stage-static` from the corresponding `pnames` does however have to go to `staging`.  That's what this PR does.
-
-This commit changes the target suffix for the first-stage cross compiler from `-stage-static` to `-nolibc`, and eliminates the target suffix from the final-stage cross compiler (previously `-stage-final`).
-
+Co-authored-by: Artturi <Artturin@artturin.com>
+Co-authored-by: John Ericson <git@JohnEricson.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240596
-base-commit: e6c76b75669b920714c48a1445d0416faca92114
+ pkgs/development/compilers/gcc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index 4544f3862fea..6b8d22a681b6 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -117,8 +117,8 @@ let inherit version;
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.isMinGW;
+-    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+-    crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
++    stageNameAddon = optionalString withoutTargetLibc "-nolibc";
++    crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}${stageNameAddon}-";
+ 
+     javaAwtGtk = langJava && x11Support;
+     xlibs = [
