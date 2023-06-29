@@ -1,20 +1,34 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: use isahc instead of ureq
-Date: Thu, 29 Jun 2023 11:20:57 +0000
-Message-ID: <240419.c1612937298@nixpkgs.nixlore.dev>
-In-Reply-To: <240419@nixpkgs.nixlore.dev>
-References: <240419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bcc: 0.26.0 -> 0.28.0
+Date: Thu, 29 Jun 2023 11:21:00 +0000
+Message-ID: <240520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240419#issuecomment-1612937298
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240520
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I've built npm package successfully. What I did:
+###### Description of changes
 
-* Run `nix repl github:NixOS/nixpkgs/d0ae6f88dac6573d72e796bc77a272f872760617#legacyPackages.x86_64-linux`
-* `:bl vscode-langservers-extracted.override {vscode=pkgs.vscodium;}`
+- upgrade bcc from 0.26 to 0.28. The python packaging changed a bit but it apparently just requires pulling in setuptools and fixing up PYTHONPATH like some other services did. I've renamed python to python3 just because I don't see the point of keeping it as a variable now python = python2 is dead.
+- while here upgrade the LLVM toolchain used by bcc/bpftrace to the latest llvm 16; happy to split that out if appropriate I've tested the build with both the previous llvm14 and this.
 
-Package was built successfully. SSL part (ignoring SSL certificates completely if output hash is known) also works (my proxy intercepts ssl certificates, so cacert from nixpkgs wouldn't work).
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240520
+base-commit: f338f46fff7d10dc2d799f067f99ce1f5cef331d
