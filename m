@@ -1,43 +1,42 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_2.cudatoolkit: init at 12.2.0
-Date: Thu, 29 Jun 2023 13:30:55 +0000
-Message-ID: <240457.c1613188589@nixpkgs.nixlore.dev>
-In-Reply-To: <240457@nixpkgs.nixlore.dev>
-References: <240457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.11.0 -> 2.11.1
+Date: Thu, 29 Jun 2023 13:33:09 +0000
+Message-ID: <240536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240457#issuecomment-1613188589
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240536
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! The manifests list sets of arguments to invoke  [`build-cuda-redist-package.nix`](https://github.com/NixOS/nixpkgs/blob/2d355cacaeb36af1258554496fec354f225c15a7/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix) with, and you've already found the `extension.nix` where all the things get wired together
+Diff: https://github.com/timescale/timescaledb/compare/2.11.0...2.11.1
 
+Changelog: https://github.com/timescale/timescaledb/raw/2.11.1/CHANGELOG.md
 
-#### Check-list
+###### Description of changes
 
-- [x] Verified the json:
+###### Things done
 
-```
-❯ wget https://developer.download.nvidia.com/compute/cuda/redist/redistrib_12.2.0.json -O pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.2.0.json
-❯ git diff
-pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_12.2.0.json
-│1151│}   │1151│}
-\ No newline at end of file
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-An extra `\n`?
-
-- [ ] Verifying the new package set:
-
-```
-❯ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:Dessix/nixpkgs/dev/dessix/update-cudatoolkit-12.2#cudaPackages_12_2.cuda_nvcc
-error: hash mismatch in fixed-output derivation '/nix/store/yjk6l9qaaxnhi0ii7sims8bc7xa733nn-cuda_nvcc-linux-x86_64-12.2.91-archive.tar.xz.drv':
-         specified: sha256-yJnFjQfbvjN6vq0BM3oq7HKn/UYAuVg4sEQzXIUZnGs=
-            got:    sha256-1wOvCb6jmZtAyMBAlaeOx2zPArEQlAWTAKOpwr1S7GE=
-error: 1 dependencies of derivation '/nix/store/mydj6kvjwj71i6snhyfsnnrrkw80qvh6-cuda_nvcc-12.2.91.drv' failed to build
-```
-
-Now that's odd.
-CC @kmittman we get a hash mismatch between the manifest and the actual tars
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240536
+base-commit: 53c58a239d9ab7e986f560889f13b4f4b3089267
