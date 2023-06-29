@@ -1,27 +1,16 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.thorlabspm100: init at 1.2.2
-Date: Thu, 29 Jun 2023 09:53:54 +0000
-Message-ID: <240501.rc1246406993@nixpkgs.nixlore.dev>
-In-Reply-To: <240501.patch.067aec55893b@nixpkgs.nixlore.dev>
-References: <240501@nixpkgs.nixlore.dev> <240501.patch.067aec55893b@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 09:55:16 +0000
+Message-ID: <240501.r1504902505@nixpkgs.nixlore.dev>
+In-Reply-To: <240501@nixpkgs.nixlore.dev>
+References: <240501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240501#discussion_r1246406993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240501#pullrequestreview-1504902505
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/thorlabspm100/default.nix b/pkgs/development/python-modules/thorlabspm100/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, pytest-runner
-> +, setuptools-scm
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  version = "1.2.2";
-> +  pname = "ThorlabsPM100";
-> +
-
-Please add `format = setuptools;`.
+Thanks for your contribution.
+Can you make some fixes, please?
