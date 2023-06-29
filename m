@@ -1,21 +1,20 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] NetBox: 3.5.0 -> 3.5.3
-Date: Thu, 29 Jun 2023 14:05:52 +0000
-Message-ID: <238074.c1613245190@nixpkgs.nixlore.dev>
-In-Reply-To: <238074@nixpkgs.nixlore.dev>
-References: <238074@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zenity (cross-compilation to aarch64-linux)
+Date: Thu, 29 Jun 2023 17:17:57 +0000
+Message-ID: <238440.c1613557164@nixpkgs.nixlore.dev>
+In-Reply-To: <238440@nixpkgs.nixlore.dev>
+References: <238440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238074#issuecomment-1613245190
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238440#issuecomment-1613557164
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by running this on my test NetBox instance (with quite a bit of objects in the database):
-
+Well, my research show that it pull  graphene into the build from wrong (builder) architecture
 ```
-nixos-rebuild test --override-input nixpkgs 'github:NixOS/nixpkgs/pull/238074/head'
+[avn@bulldozer:pts/2]~/work/unikie/nixpkgs (git)-[ghaf-23.05]-% file -s  /nix/store/pjrr6cbpf3pjd1jnmn797x8n7c2l94aa-graphene-1.10.8/lib/libgraphene-1.0.so.0.1000.8 
+/nix/store/pjrr6cbpf3pjd1jnmn797x8n7c2l94aa-graphene-1.10.8/lib/libgraphene-1.0.so.0.1000.8: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
 ```
-
-Migration went fine, NetBox is running fine and the tests passes. I think we're good to go.
+But have no idea how it happens
