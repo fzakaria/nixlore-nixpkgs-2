@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
-Date: Wed, 28 Jun 2023 21:55:59 +0000
-Message-ID: <238177.rc1245808791@nixpkgs.nixlore.dev>
-In-Reply-To: <238177@nixpkgs.nixlore.dev>
-References: <238177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Thu, 29 Jun 2023 02:28:01 +0000
+Message-ID: <238154.c1612348784@nixpkgs.nixlore.dev>
+In-Reply-To: <238154@nixpkgs.nixlore.dev>
+References: <238154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1245808791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1612348784
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-> @@ -32,30 +44,77 @@
-> [...]
-> +            '';
-> +          mkPlatformArtifactLinkCommand = { artifact, os, architecture, variant ? null }:
-> +            let
-> +              artifactDirectory = "${os}-${architecture}${lib.optionalString (variant != null) "-${variant}"}";
-> +            in
-> +            ''
-> +              mkdir -p $out/artifacts/engine/${artifactDirectory}
-> +              ${lndir}/bin/lndir -silent ${artifact} $out/artifacts/engine/${artifactDirectory}
-
-Please add lndir to nativeBuildInputs
+@ofborg build pkgsCross.aarch64-multiplatform.glibc.passthru.libgcc
