@@ -1,17 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "MaxMatti" <MaxMatti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.11] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Thu, 29 Jun 2023 17:58:59 +0000
-Message-ID: <239834.r1505810334@nixpkgs.nixlore.dev>
-In-Reply-To: <239834@nixpkgs.nixlore.dev>
-References: <239834@nixpkgs.nixlore.dev>
+Subject: Re: Icons in Telegram Desktop pixelated when using display scaling in KDE
+Date: Thu, 29 Jun 2023 18:31:27 +0000
+Message-ID: <239814.c1613612013@nixpkgs.nixlore.dev>
+In-Reply-To: <239814@nixpkgs.nixlore.dev>
+References: <239814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239834#pullrequestreview-1505810334
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239814#issuecomment-1613612013
+X-GitHub-Login: MaxMatti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+It's an upstream issue that NixOS is able to provide a workaround for until it's fixed upstream.
