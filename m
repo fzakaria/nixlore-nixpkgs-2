@@ -1,66 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] linux_6_3_hardened: expose package
-Date: Thu, 29 Jun 2023 18:59:53 +0000
-Message-ID: <240588.patch.f906c8acfeb6@nixpkgs.nixlore.dev>
-In-Reply-To: <240588@nixpkgs.nixlore.dev>
-References: <240588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bundler: 2.4.14 -> 2.4.15
+Date: Thu, 29 Jun 2023 19:06:30 +0000
+Message-ID: <240589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240588/commits/f906c8acfeb6809035b3f6c97827e299ead39b5f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240589
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b4e493e58bf92b9784f5c0d562489364d0733e7)
----
- nixos/tests/kernel-generic.nix   | 1 +
- pkgs/top-level/all-packages.nix  | 2 ++
- pkgs/top-level/linux-kernels.nix | 2 ++
- 3 files changed, 5 insertions(+)
+###### Description of changes
+https://github.com/rubygems/rubygems/releases/tag/bundler-v2.4.15
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 3e74554de339..82d9118c6fb1 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -31,6 +31,7 @@ let
-       linux_5_10_hardened
-       linux_5_15_hardened
-       linux_6_1_hardened
-+      linux_6_3_hardened
- 
-       linux_testing;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9a5d6d82ff7..72a48bb61b1e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27046,6 +27046,8 @@ with pkgs;
-   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
-   linuxPackages_6_1_hardened = linuxKernel.packages.linux_6_1_hardened;
-   linux_6_1_hardened = linuxKernel.kernels.linux_6_1_hardened;
-+  linuxPackages_6_3_hardened = linuxKernel.packages.linux_6_3_hardened;
-+  linux_6_3_hardened = linuxKernel.kernels.linux_6_3_hardened;
- 
-   # Hardkernel (Odroid) kernels.
-   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 38b2e901ed36..40a8ff3020c5 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -271,6 +271,7 @@ in {
-     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
-     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
-     linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
-+    linux_6_3_hardened = hardenedKernelFor kernels.linux_6_3 { };
- 
-   } // lib.optionalAttrs config.allowAliases {
-     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11";
-@@ -625,6 +626,7 @@ in {
-     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
-     linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
-     linux_6_1_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_1 { });
-+    linux_6_3_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_3_hardened);
- 
-     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
-     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240589
+base-commit: ad3b8c822a24c29b73598635c77874d0ae697f9e
