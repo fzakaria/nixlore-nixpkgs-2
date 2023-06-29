@@ -1,31 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3.pkgs.scipy: 1.10.1 -> 1.11.1 & more
-Date: Thu, 29 Jun 2023 10:53:49 +0000
-Message-ID: <239969.rc1246463284@nixpkgs.nixlore.dev>
-In-Reply-To: <239969.rc1244919121@nixpkgs.nixlore.dev>
-References: <239969@nixpkgs.nixlore.dev> <239969.rc1244919121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-devices-udev-rules: init at 0.21
+Date: Thu, 29 Jun 2023 11:07:47 +0000
+Message-ID: <239974.rc1246475496@nixpkgs.nixlore.dev>
+In-Reply-To: <239974.rc1246087215@nixpkgs.nixlore.dev>
+References: <239974@nixpkgs.nixlore.dev> <239974.rc1246087215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239969#discussion_r1246463284
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239974#discussion_r1246475496
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -17,46 +22,140 @@
+> diff --git a/pkgs/os-specific/linux/game-devices-udev-rules/default.nix b/pkgs/os-specific/linux/game-devices-udev-rules/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +    echo "Running meson setup"
-> +    mkdir -p build
-> +    meson setup \
-> +      --cross-file=${crossFile} \
-> +      -Dblas=${blasName} \
-> +      -Dlapack=${lapackName} \
-> +      build
-> +  '';
+> +    install -D 71-personal_communication_systems_inc-controllers.rules $out/lib/udev/rules.d/71-personal_communication_systems_inc-controllers.rules
+> +    install -D 71-powera-controllers.rules $out/lib/udev/rules.d/71-powera-controllers.rules
+> +    install -D 71-razer-controllers.rules $out/lib/udev/rules.d/71-razer-controllers.rules
+> +    install -D 71-sony-controllers.rules $out/lib/udev/rules.d/71-sony-controllers.rules
+> +    install -D 71-sony-vr.rules $out/lib/udev/rules.d/71-sony-vr.rules
+> +    install -D 71-valve-controllers.rules $out/lib/udev/rules.d/71-valve-controllers.rules
+> +    install -D 71-valve-vr.rules $out/lib/udev/rules.d/71-valve-vr.rules
+> +    install -D 71-zeroplus_technology_corporation-controllers.rules $out/lib/udev/rules.d/71-zeroplus_technology_corporation-controllers.rules
 
-Linking @FRidh's comment regarding the status of updating pip:
-
-https://github.com/NixOS/nixpkgs/issues/227364#issuecomment-1612787304
-
-Considering this pip update seems too far, I think it'd be reasonable to keep things as are - with the comment mentioning the need of a higher pip version.
+Yep, that's certainly **way** better than mine! The reason I separated them was for anyone who didn't want a particular rule they could overlay it out, but I think they could just create their own rule that precedes these ones instead.
