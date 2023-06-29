@@ -1,83 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/87] libtiff: 4.5.0 -> 4.5.1
-Date: Thu, 29 Jun 2023 20:49:52 +0000
-Message-ID: <240603.patch.b682b96a7f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/87] flac: 1.4.2 -> 1.4.3
+Date: Thu, 29 Jun 2023 20:49:53 +0000
+Message-ID: <240603.patch.f0e6e9472c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/b682b96a7f29ddc5bfb262251693fe323ea50201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/f0e6e9472c8c2077276bce32f166dc790ead11a1
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-25434 and CVE-2023-26965.
-
-Changelog:
-https://gitlab.com/libtiff/libtiff/-/blob/v4.5.1/ChangeLog?ref_type=tags
+Changes: https://xiph.org/flac/changelog.html
 ---
- .../development/libraries/libtiff/default.nix | 31 ++-----------------
- 1 file changed, 2 insertions(+), 29 deletions(-)
+ pkgs/applications/audio/flac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 06dc76d92328..4fc6449230dc 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch
- , nix-update-script
- 
- , autoreconfHook
-@@ -25,13 +24,13 @@
+diff --git a/pkgs/applications/audio/flac/default.nix b/pkgs/applications/audio/flac/default.nix
+index be987fccd66e..cadf0c829d44 100644
+--- a/pkgs/applications/audio/flac/default.nix
++++ b/pkgs/applications/audio/flac/default.nix
+@@ -10,12 +10,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "libtiff";
--  version = "4.5.0";
-+  version = "4.5.1";
+   pname = "flac";
+-  version = "1.4.2";
++  version = "1.4.3";
  
-   src = fetchFromGitLab {
-     owner = "libtiff";
-     repo = "libtiff";
-     rev = "v${version}";
--    hash = "sha256-KG6rB940JMjFUTAgtkzg+Zh75gylPY6Q7/4gEbL0Hcs=";
-+    hash = "sha256-qQEthy6YhNAQmdDMyoCIvK8f3Tx25MgqhJZW74CB93E=";
+   src = fetchurl {
+     url = "http://downloads.xiph.org/releases/flac/${pname}-${version}.tar.xz";
+     # Official checksum is published at https://github.com/xiph/flac/releases/tag/${version}
+-    sha256 = "sha256-4yLVih9I0j2d049DJnKGX2955zpvnMWl9X/KqD61qOQ=";
++    hash = "sha256-bFjmnNIjSPRBuGEJK4JeWR0Lgi4QbebrDuTQXScgW3A=";
    };
  
-   patches = [
-@@ -40,32 +39,6 @@ stdenv.mkDerivation rec {
-     # libc++abi 11 has an `#include <version>`, this picks up files name
-     # `version` in the project's include paths
-     ./rename-version.patch
--    (fetchpatch {
--      name = "CVE-2022-48281.patch";
--      url = "https://gitlab.com/libtiff/libtiff/-/commit/d1b6b9c1b3cae2d9e37754506c1ad8f4f7b646b5.diff";
--      sha256 = "sha256-FWUlyJyHXac6fuM5f9PG33kcF5Bm4fyFmYnaDal46iM=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-0800.CVE-2023-0801.CVE-2023-0802.CVE-2023-0803.CVE-2023-0804.patch";
--      url = "https://gitlab.com/libtiff/libtiff/-/commit/33aee1275d9d1384791d2206776eb8152d397f00.patch";
--      sha256 = "sha256-wNSa1D9EWObTs331utjIKgo9p9PUWqTM54qG+1Hhm1A=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-0795.CVE-2023-0796.CVE-2023-0797.CVE-2023-0798.CVE-2023-0799.prerequisite-0.patch";
--      url = "https://gitlab.com/libtiff/libtiff/-/commit/9c22495e5eeeae9e00a1596720c969656bb8d678.patch";
--      sha256 = "sha256-NTs+dCUweKddQDzJLqbdIdvNbaSweGG0cSVt57tntoI=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-0795.CVE-2023-0796.CVE-2023-0797.CVE-2023-0798.CVE-2023-0799.prerequisite-1.patch";
--      url = "https://gitlab.com/libtiff/libtiff/-/commit/d63de61b1ec3385f6383ef9a1f453e4b8b11d536.patch";
--      includes = [ "tools/tiffcrop.c" ];
--      sha256 = "sha256-VHg5aAcHKwRkDFDyC1rLjCjj1rMzcq/2SUR/r1fQubQ=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-0795.CVE-2023-0796.CVE-2023-0797.CVE-2023-0798.CVE-2023-0799.patch";
--      url = "https://gitlab.com/libtiff/libtiff/-/commit/afaabc3e50d4e5d80a94143f7e3c997e7e410f68.patch";
--      sha256 = "sha256-9+oXKVJEeaIuMBdtvhNlUBNpw9uzg31s+zxt4GJo6Lo=";
--    })
-   ];
- 
-   postPatch = ''
+   nativeBuildInputs = [
