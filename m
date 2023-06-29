@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: fix c++ headers when same triplet cross compiling
-Date: Thu, 29 Jun 2023 01:46:35 +0000
-Message-ID: <240435.c1612314470@nixpkgs.nixlore.dev>
-In-Reply-To: <240435@nixpkgs.nixlore.dev>
-References: <240435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nng: 1.6.0-prerelease update for rPackages.nanonext
+Date: Thu, 29 Jun 2023 01:55:02 +0000
+Message-ID: <240442.c1612319296@nixpkgs.nixlore.dev>
+In-Reply-To: <240442@nixpkgs.nixlore.dev>
+References: <240442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240435#issuecomment-1612314470
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240442#issuecomment-1612319296
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the issue: https://github.com/NixOS/nixpkgs/issues/213453
+Result of `nixpkgs-review pr 240442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nng
