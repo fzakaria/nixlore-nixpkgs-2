@@ -1,27 +1,23 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teyjus: unstable-2019-07-26 -> 2.1.1
-Date: Thu, 29 Jun 2023 19:53:44 +0000
-Message-ID: <240562.rc1247103965@nixpkgs.nixlore.dev>
-In-Reply-To: <240562.rc1247033973@nixpkgs.nixlore.dev>
-References: <240562@nixpkgs.nixlore.dev> <240562.rc1247033973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: change "-stage-static" to "-nolibc" and "-stage-final" to ""
+Date: Thu, 29 Jun 2023 20:06:29 +0000
+Message-ID: <240596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240562#discussion_r1247103965
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240596
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/teyjus/default.nix b/pkgs/development/compilers/teyjus/default.nix
-> @@ -1,42 +1,31 @@
-> [...]
->  
-> -stdenv.mkDerivation rec {
-> +buildDunePackage rec {
->    pname = "teyjus";
-> -  version = "unstable-2019-07-26";
-> +  version = "2.1.1";
-> +
-> +  minimalOCamlVersion = "4.05";
+Since
 
-Good point, removed.
+- https://github.com/NixOS/nixpkgs/pull/238154
+ 
+our cross compiler bootstrap no longer has a "static only" stage.  To avoid confusion, `crossStageStatic` was renamed `gccWithoutTargetLibc`; this is just an attrname so it didn't have to go to `staging`.   Removing the `-stage-static` from the corresponding `pnames` does however have to go to `staging`.  That's what this PR does.
+
+This commit changes the target suffix for the first-stage cross compiler from `-stage-static` to `-nolibc`, and eliminates the target suffix from the final-stage cross compiler (previously `-stage-final`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240596
+base-commit: e6c76b75669b920714c48a1445d0416faca92114
