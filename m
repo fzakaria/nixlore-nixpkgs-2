@@ -1,15 +1,25 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio5: init at 5.0
-Date: Thu, 29 Jun 2023 22:25:25 +0000
-Message-ID: <240537.c1613877360@nixpkgs.nixlore.dev>
-In-Reply-To: <240537@nixpkgs.nixlore.dev>
-References: <240537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Thu, 29 Jun 2023 23:08:32 +0000
+Message-ID: <240445.rc1247248236@nixpkgs.nixlore.dev>
+In-Reply-To: <240445.rc1246185674@nixpkgs.nixlore.dev>
+References: <240445@nixpkgs.nixlore.dev> <240445.rc1246185674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240537#issuecomment-1613877360
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240445#discussion_r1247248236
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, yeah every project worked, but actual "saving as" was broken. I had to add a few dependencies to solve this (pango, atk, harfbuzz).
+> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+> @@ -106,7 +106,9 @@ in stdenv.mkDerivation {
+>  
+>      mkdir -p $ext/{adapter,formatters}
+>      mv -t $ext vsix-extracted/extension/*
+> -    cp -t $ext/adapter ${adapter}/{bin,lib}/* ../adapter/*.py
+> +    cp -t $ext/adapter ${adapter}/{bin,lib}/*
+> +    cp -r ../adapter/scripts $ext/adapter
+> +    rm $ext/adapter/CMakeLists.txt
+
+Good eye, will fix shortly.
