@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetbrains: add plugin support
-Date: Thu, 29 Jun 2023 13:03:47 +0000
-Message-ID: <240521.rc1246592115@nixpkgs.nixlore.dev>
-In-Reply-To: <240521.patch.72991ff74733@nixpkgs.nixlore.dev>
-References: <240521@nixpkgs.nixlore.dev> <240521.patch.72991ff74733@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 13:08:04 +0000
+Message-ID: <240521.rc1246596809@nixpkgs.nixlore.dev>
+In-Reply-To: <240521.rc1246592115@nixpkgs.nixlore.dev>
+References: <240521@nixpkgs.nixlore.dev> <240521.rc1246592115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#discussion_r1246592115
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#discussion_r1246596809
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            --replace-needed libssl.so.10 libssl.so \
 > +            --replace-needed libcrypto.so.10 libcrypto.so
 
-can you add a comment back in explaining why you are doing this?
+I think its because they add a couple of patches so some integration works better? I don't remember at all
