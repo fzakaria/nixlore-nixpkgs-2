@@ -1,41 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/87] rust-bindgen: 0.66.0 -> 0.66.1
-Date: Thu, 29 Jun 2023 20:50:13 +0000
-Message-ID: <240603.patch.212a283707cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/87] Merge master into staging-next
+Date: Thu, 29 Jun 2023 20:50:14 +0000
+Message-ID: <240603.patch.52d31b517be3@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/212a283707cd9135ad79663c5c47d5c09fd76907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/52d31b517be3d20d5137ed504b1e300df2e12a99
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index 95c220e2d4d9..a6aeb9854697 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -7,15 +7,15 @@ let
-   rustfmt-nightly = rustfmt.override { asNightly = true; };
- in rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.66.0";
-+  version = "0.66.1";
- 
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    sha256 = "sha256-Or5gaYXqfRcxAzBf4nOjmM9CQMvfwb8KbpD8hDJJQ4o=";
-+    sha256 = "sha256-xVTVC3dNGIJeFm/v3swekzuJ2RQOe+wSh05vuWYTDRs=";
-   };
- 
--  cargoHash = "sha256-rsowGeBSuqHyz90qozeCi5dXsH4EHKhIUQbDaNJKabI=";
-+  cargoHash = "sha256-eIvl0RSKErNPip0r6iz7JVHm5YvuY3ke/6aMgkryRcI=";
- 
-   buildInputs = [ clang.cc.lib ];
- 
+[nixlore: commit 52d31b517be3d20d5137ed504b1e300df2e12a99 is a merge and has no patch of its own.]
