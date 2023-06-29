@@ -1,22 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rinetd: init at 0.73
-Date: Wed, 28 Jun 2023 21:42:16 +0000
-Message-ID: <234520.c1612145181@nixpkgs.nixlore.dev>
-In-Reply-To: <234520@nixpkgs.nixlore.dev>
-References: <234520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cartridges: init at 2.0.4
+Date: Thu, 29 Jun 2023 14:09:36 +0000
+Message-ID: <234486.rc1246676604@nixpkgs.nixlore.dev>
+In-Reply-To: <234486.patch.15259fffeb0c@nixpkgs.nixlore.dev>
+References: <234486@nixpkgs.nixlore.dev> <234486.patch.15259fffeb0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234520#issuecomment-1612145181
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234486#discussion_r1246676604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs could you not link to issues, that are watched by so many people.
-And your suggestion to self merge could be a trap or a honest suggestion, I'm not sure what is worse.
+> diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +      owner = "kra-mo";
+> +      repo = "cartridges";
+> +      rev = "v${version}";
+> +      sha256 = "sha256-pOGsuhsBZTFcq+1xsHXtBabV8i9pQw3w6UJnVE3EihM=";
+> +    };
+> +
+> +    buildInputs = [
+> +      gobject-introspection
 
-@Janik-Haag you could have some sanity checks with `passthru.tests.version` utilising `testers.testVersion`.
-```
-Cannot nix-instantiate `rinetd.passthru.tests' because:
-error: attribute 'tests' in selection path 'rinetd.passthru.tests' not found
-```
+That goes to nativeBuildInputs
