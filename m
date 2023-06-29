@@ -1,48 +1,89 @@
-From: "tomassedovic" <tomassedovic@users.noreply.github.com>
+From: "Tomas Sedovic" <tomas@sedovic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciidoctor: add the tilt gem
-Date: Thu, 29 Jun 2023 08:44:23 +0000
-Message-ID: <240499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciidoctor: add the tilt gem
+Date: Thu, 29 Jun 2023 08:44:24 +0000
+Message-ID: <240499.patch.809f8c3d7abf@nixpkgs.nixlore.dev>
+In-Reply-To: <240499@nixpkgs.nixlore.dev>
+References: <240499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240499/commits/809f8c3d7abf4b173832dbb90eae004a409100fe
 X-GitHub-Login: tomassedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This will enable the Asciidoctor's templating feature:
 
 https://docs.asciidoctor.org/asciidoctor/latest/convert/templates/
 
-The ERB templates will work out-of-the box, any other templates (such as Haml or Slim) would need additional gems installed:
+The ERB templates will work out-of-the box, any other templates (such as Haml
+or Slim) would need additional gems installed:
 
 https://github.com/rtomayko/tilt#readme
 
 Fixes: #104815
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240499
-base-commit: 089f26b5e2aa88d01c166ea2e9c9e7c5c44cb15b
+ pkgs/tools/typesetting/asciidoctor/Gemfile    |  1 +
+ .../typesetting/asciidoctor/Gemfile.lock      |  4 +++-
+ pkgs/tools/typesetting/asciidoctor/gemset.nix | 20 +++++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile b/pkgs/tools/typesetting/asciidoctor/Gemfile
+index 32e18b53aa65..a485cb2e12c3 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile
+@@ -4,3 +4,4 @@ gem 'asciidoctor-pdf'
+ gem 'coderay'
+ gem 'pygments.rb'
+ gem 'rouge'
++gem 'tilt'
+diff --git a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+index e7b6b5c4644b..efcee15a4823 100644
+--- a/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
++++ b/pkgs/tools/typesetting/asciidoctor/Gemfile.lock
+@@ -49,6 +49,8 @@ GEM
+     rexml (3.2.5)
+     rouge (4.0.0)
+     ruby-rc4 (0.1.5)
++    temple (0.10.2)
++    thor (1.2.2)
+     treetop (1.6.11)
+       polyglot (~> 0.3)
+     ttfunk (1.7.0)
+@@ -64,4 +66,4 @@ DEPENDENCIES
+   rouge
+ 
+ BUNDLED WITH
+-   2.3.22
++   2.4.13
+diff --git a/pkgs/tools/typesetting/asciidoctor/gemset.nix b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+index 9c0f96a0b847..533bcdf7e2f4 100644
+--- a/pkgs/tools/typesetting/asciidoctor/gemset.nix
++++ b/pkgs/tools/typesetting/asciidoctor/gemset.nix
+@@ -238,6 +238,26 @@
+     };
+     version = "0.1.5";
+   };
++  temple = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "09p32vp94sa1mbr0if0adf02yzc4ns00lsmpwns2xbkncwpzrqm4";
++      type = "gem";
++    };
++    version = "0.10.2";
++  };
++  thor = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0k7j2wn14h1pl4smibasw0bp66kg626drxb59z7rzflch99cd4rg";
++      type = "gem";
++    };
++    version = "1.2.2";
++  };
+   treetop = {
+     dependencies = ["polyglot"];
+     groups = ["default"];
