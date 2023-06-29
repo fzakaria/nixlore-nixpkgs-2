@@ -1,12 +1,12 @@
 From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libimobiledevice: switch to OpenSSL
-Date: Thu, 29 Jun 2023 11:56:57 +0000
-Message-ID: <235806.c1613009800@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 13:51:42 +0000
+Message-ID: <235806.c1613221805@nixpkgs.nixlore.dev>
 In-Reply-To: <235806@nixpkgs.nixlore.dev>
 References: <235806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235806#issuecomment-1613009800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235806#issuecomment-1613221805
 X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,12 +21,7 @@ Result of `nixpkgs-review pr 235806` run on x86_64-linux [1](https://github.com/
 - mailnagWithPlugins.dist
 - xmonad_log_applet
 
-  2 packages failed to build:
-
-- power-profiles-daemon
-- power-profiles-daemon.devdoc
-
-  204 packages built:
+  206 packages built:
 
 - adapta-gtk-theme
 - almanah
@@ -63,10 +58,10 @@ Result of `nixpkgs-review pr 235806` run on x86_64-linux [1](https://github.com/
 - endeavour
 - eolie
 - evolution
-- evolution-data-server
+- evolution-data-server (gnome.evolution-data-server)
 - evolution-data-server-gtk4
 - evolution-data-server-gtk4.dev
-- evolution-data-server.dev
+- evolution-data-server.dev (gnome.evolution-data-server.dev)
 - evolution-ews
 - evolutionWithPlugins
 - folks
@@ -112,7 +107,7 @@ Result of `nixpkgs-review pr 235806` run on x86_64-linux [1](https://github.com/
 - gnome.gnome-session.debug
 - gnome.gnome-session.sessions
 - gnome.gnome-settings-daemon
-- gnome.gnome-settings-daemon43
+- gnome.gnome-settings-daemon43 (pantheon.gnome-settings-daemon)
 - gnome.gnome-shell
 - gnome.gnome-shell.debug
 - gnome.gnome-shell.devdoc
@@ -126,11 +121,11 @@ Result of `nixpkgs-review pr 235806` run on x86_64-linux [1](https://github.com/
 - gnome.mutter.dev
 - gnome.mutter.devdoc
 - gnome.mutter.man
-- gnome.mutter43
-- gnome.mutter43.debug
-- gnome.mutter43.dev
-- gnome.mutter43.devdoc
-- gnome.mutter43.man
+- gnome.mutter43 (pantheon.mutter)
+- gnome.mutter43.debug (pantheon.mutter.debug)
+- gnome.mutter43.dev (pantheon.mutter.dev)
+- gnome.mutter43.devdoc (pantheon.mutter.devdoc)
+- gnome.mutter43.man (pantheon.mutter.man)
 - gnome.nautilus
 - gnome.nautilus-python
 - gnome.nautilus-python.dev
@@ -206,6 +201,8 @@ Result of `nixpkgs-review pr 235806` run on x86_64-linux [1](https://github.com/
 - phosh
 - phosh-mobile-settings
 - planify
+- power-profiles-daemon
+- power-profiles-daemon.devdoc
 - rabbitvcs
 - rabbitvcs.cli
 - rabbitvcs.dist
