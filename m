@@ -1,45 +1,56 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin.core-big: fix luajittex on aarch64-linux
-Date: Thu, 29 Jun 2023 18:20:18 +0000
-Message-ID: <240577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.core-big: fix luajittex on aarch64-linux
+Date: Thu, 29 Jun 2023 18:20:19 +0000
+Message-ID: <240577.patch.43a13ee9e177@nixpkgs.nixlore.dev>
+In-Reply-To: <240577@nixpkgs.nixlore.dev>
+References: <240577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240577/commits/43a13ee9e177d0d172638faaee40fa2239c37e26
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should fix the luajittex crashes on aarch64-linux unveiled by @xworld21's systematic testing.
-
-At least it works on my machine!
-@ofborg build tests.texlive
-
-I did some mild testing with the patches. `contexjit` appears to work fine and the plain format at least builds `hello \bye` -- there no longer is a latex format for luajittex, so I haven't tested anything else.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (first time I've crossed that off!)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240577
-base-commit: f782b652f3667eac87ed6c64bc4d9f64b5cad327
+ pkgs/test/texlive/default.nix              |  5 +----
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+index cea3e621ebf7..ae0e913a7600 100644
+--- a/pkgs/test/texlive/default.nix
++++ b/pkgs/test/texlive/default.nix
+@@ -222,10 +222,7 @@
+         "convertgls2bib" "ctan-o-mat" "ctanify" "ctanupload" "dtxgen" "ebong" "epspdftk" "exceltex" "gsx" "htcontext"
+         "installfont-tl" "kanji-fontmap-creator" "ketcindy" "latex-git-log" "latex2nemeth" "ltxfileinfo" "match_parens"
+         "pdfannotextractor" "purifyeps" "pythontex" "svn-multi" "texexec" "texosquery" "texosquery-jre5"
+-        "texosquery-jre8" "texplate" "tlcockpit" "tlmgr" "tlshell" "ulqda" "xhlatex" ]
+-        # texluajitc is seemingly outdated and broken on native Linux aarch64
+-        # some info at https://github.com/NixOS/nixpkgs/pull/239804#issuecomment-1609832232
+-        ++ lib.optional (with stdenv; isAarch64 && isLinux) "texluajitc";
++        "texosquery-jre8" "texplate" "tlcockpit" "tlmgr" "tlshell" "ulqda" "xhlatex" ];
+       # (1) binaries requiring -v
+       shortVersion = [ "devnag" "diadia" "pmxchords" "ptex2pdf" "simpdftex" "ttf2afm" ];
+       # (1) binaries requiring --help or -h
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index c66a776cccc3..c62b1165bba5 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -214,6 +214,16 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+       excludes = [  "build.sh" ];
+       stripLen = 1;
+     })
++    # Fixes texluajitc crashes on aarch64, backport of the upstream fix
++    # https://github.com/LuaJIT/LuaJIT/commit/e9af1abec542e6f9851ff2368e7f196b6382a44c
++    # to the version vendored by texlive (2.1.0-beta3)
++    (fetchpatch {
++      name = "luajit-fix-aarch64-linux.patch";
++      url = "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/LuaJIT/patches/e9af1abec542e6f9851ff2368e7f196b6382a44c.patch";
++      hash = "sha256-ysSZmfpfCFMukfHmIqwofAZux1e2kEq/37lfqp7HoWo=";
++      stripLen = 1;
++      extraPrefix = "libs/luajit/LuaJIT-src/";
++    })
+   ];
+ 
+   hardeningDisable = [ "format" ];
