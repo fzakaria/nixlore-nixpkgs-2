@@ -1,40 +1,84 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/languages-frameworks/python: don't use full `pkgs` in attrs
-Date: Thu, 29 Jun 2023 19:45:00 +0000
-Message-ID: <240593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/languages-frameworks/python: don't use full `pkgs` in attrs
+Date: Thu, 29 Jun 2023 19:45:01 +0000
+Message-ID: <240593.patch.906102c9115b@nixpkgs.nixlore.dev>
+In-Reply-To: <240593@nixpkgs.nixlore.dev>
+References: <240593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240593/commits/906102c9115bc350ee95e1d5bc3c4c171c1a3af1
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Motivated by https://github.com/NixOS/nixpkgs/pull/238058#discussion_r1243492399
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240593
-base-commit: 2efbe2e3d9bcfdba7882768c812343c8c99bab08
+ doc/languages-frameworks/python.section.md | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index d9a13aef6e60..23c8526787b7 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -512,9 +512,10 @@ when building the bindings and are therefore added as `buildInputs`.
+ 
+ ```nix
+ { lib
+-, pkgs
+ , buildPythonPackage
+ , fetchPypi
++, libxml2
++, libxslt
+ }:
+ 
+ buildPythonPackage rec {
+@@ -528,8 +529,8 @@ buildPythonPackage rec {
+   };
+ 
+   buildInputs = [
+-    pkgs.libxml2
+-    pkgs.libxslt
++    libxml2
++    libxslt
+   ];
+ 
+   meta = with lib; {
+@@ -554,11 +555,13 @@ therefore we have to set `LDFLAGS` and `CFLAGS`.
+ 
+ ```nix
+ { lib
+-, pkgs
+ , buildPythonPackage
+ , fetchPypi
+ 
+ # dependencies
++, fftw
++, fftwFloat
++, fftwLongDouble
+ , numpy
+ , scipy
+ }:
+@@ -574,9 +577,9 @@ buildPythonPackage rec {
+   };
+ 
+   buildInputs = [
+-    pkgs.fftw
+-    pkgs.fftwFloat
+-    pkgs.fftwLongDouble
++    fftw
++    fftwFloat
++    fftwLongDouble
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -585,8 +588,8 @@ buildPythonPackage rec {
+   ];
+ 
+   preConfigure = ''
+-    export LDFLAGS="-L${pkgs.fftw.dev}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
+-    export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
++    export LDFLAGS="-L${fftw.dev}/lib -L${fftwFloat.out}/lib -L${fftwLongDouble.out}/lib"
++    export CFLAGS="-I${fftw.dev}/include -I${fftwFloat.dev}/include -I${fftwLongDouble.dev}/include"
+   '';
+ 
+   # Tests cannot import pyfftw. pyfftw works fine though.
