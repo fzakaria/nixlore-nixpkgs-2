@@ -1,39 +1,33 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "Isa" <hi@f2k1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongodb-6_0: 6.0.6 -> 6.0.7
-Date: Thu, 29 Jun 2023 09:48:25 +0000
-Message-ID: <240507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongodb-6_0: 6.0.6 -> 6.0.7
+Date: Thu, 29 Jun 2023 09:48:26 +0000
+Message-ID: <240507.patch.2ac1da889bfd@nixpkgs.nixlore.dev>
+In-Reply-To: <240507@nixpkgs.nixlore.dev>
+References: <240507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240507/commits/2ac1da889bfd305acee7f77083b74f65fb5b6008
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://www.mongodb.com/docs/manual/release-notes/6.0-changelog/#6.0.7-changelog
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240507
-base-commit: 027ec6a7dd8d034d762fc78db318ba77bd926908
+ pkgs/servers/nosql/mongodb/6.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/mongodb/6.0.nix b/pkgs/servers/nosql/mongodb/6.0.nix
+index d3ecadb049d1..b1ec7a98f66a 100644
+--- a/pkgs/servers/nosql/mongodb/6.0.nix
++++ b/pkgs/servers/nosql/mongodb/6.0.nix
+@@ -6,8 +6,8 @@ let
+   };
+ in
+ buildMongoDB {
+-  version = "6.0.6";
+-  sha256 = "sha256-/AUe87fCM/BFJy3sPSuRBrOWMoE8zHIGhKYf/5NNCjc=";
++  version = "6.0.7";
++  sha256 = "sha256-Mva0rVYaUZ2gtqAwBk8BHrrhqjb4/K7NQQ1LYGzY78U=";
+   patches = [
+     (fetchpatch {
+       name = "mongodb-6.1.0-rc-more-specific-cache-alignment-types.patch";
