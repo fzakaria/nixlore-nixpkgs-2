@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] evdi,displaylink: remove maintainer
-Date: Thu, 29 Jun 2023 07:29:40 +0000
-Message-ID: <240275.merged.1688023780@nixpkgs.nixlore.dev>
-In-Reply-To: <240275@nixpkgs.nixlore.dev>
-References: <240275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmex: 1.6.3 -> 1.6.4
+Date: Thu, 29 Jun 2023 07:29:48 +0000
+Message-ID: <240469.c1612552216@nixpkgs.nixlore.dev>
+In-Reply-To: <240469@nixpkgs.nixlore.dev>
+References: <240469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240275
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240469#issuecomment-1612552216
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f268a311fd47999aa91121f47d383c4665ea7e7f.
+Wrong tag, see https://github.com/moneymanagerex/moneymanagerex/issues/6046 😕
