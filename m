@@ -1,38 +1,41 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/87] ghostscript: fix dynamic linking of gsx on darwin
-Date: Thu, 29 Jun 2023 20:50:12 +0000
-Message-ID: <240603.patch.67bf09ea95bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/87] rust-bindgen: 0.66.0 -> 0.66.1
+Date: Thu, 29 Jun 2023 20:50:13 +0000
+Message-ID: <240603.patch.212a283707cd@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/67bf09ea95bc940bed1c80e5c70090bb1ee16ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/212a283707cd9135ad79663c5c47d5c09fd76907
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/ghostscript/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index ad1f3e8e1e44..e37797d499cb 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -141,6 +141,7 @@ stdenv.mkDerivation rec {
-   dylib_version = lib.versions.majorMinor version;
-   preFixup = lib.optionalString stdenv.isDarwin ''
-     install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
-+    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gsx
-   '';
+diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+index 95c220e2d4d9..a6aeb9854697 100644
+--- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
++++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+@@ -7,15 +7,15 @@ let
+   rustfmt-nightly = rustfmt.override { asNightly = true; };
+ in rustPlatform.buildRustPackage rec {
+   pname = "rust-bindgen-unwrapped";
+-  version = "0.66.0";
++  version = "0.66.1";
  
-   # validate dynamic linkage
-@@ -149,6 +150,7 @@ stdenv.mkDerivation rec {
-     runHook preInstallCheck
+   src = fetchCrate {
+     pname = "bindgen-cli";
+     inherit version;
+-    sha256 = "sha256-Or5gaYXqfRcxAzBf4nOjmM9CQMvfwb8KbpD8hDJJQ4o=";
++    sha256 = "sha256-xVTVC3dNGIJeFm/v3swekzuJ2RQOe+wSh05vuWYTDRs=";
+   };
  
-     $out/bin/gs --version
-+    $out/bin/gsx --version
-     pushd examples
-     for f in *.{ps,eps,pdf}; do
-       echo "Rendering $f"
+-  cargoHash = "sha256-rsowGeBSuqHyz90qozeCi5dXsH4EHKhIUQbDaNJKabI=";
++  cargoHash = "sha256-eIvl0RSKErNPip0r6iz7JVHm5YvuY3ke/6aMgkryRcI=";
+ 
+   buildInputs = [ clang.cc.lib ];
+ 
