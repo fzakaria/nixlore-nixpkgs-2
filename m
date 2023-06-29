@@ -1,42 +1,72 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus/exporters: adjust scaphandre assertions
-Date: Thu, 29 Jun 2023 17:38:03 +0000
-Message-ID: <240571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scaphandre: add passthru updateScript & testVersion
+Date: Thu, 29 Jun 2023 17:38:04 +0000
+Message-ID: <240571.patch.4c0e06a9fda5@nixpkgs.nixlore.dev>
+In-Reply-To: <240571@nixpkgs.nixlore.dev>
+References: <240571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240571/commits/4c0e06a9fda5384bf7f7c1c97bbd969c0fb5a750
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A few changes suggested from https://github.com/NixOS/nixpkgs/pull/239803 post merge.
-
-I also provided an `updateScript` and add a `testVersion` on the package itself.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240571
-base-commit: 37e60e78c8dcbc9d047dd7bed04b45b70aa20387
+ pkgs/servers/scaphandre/default.nix | 33 +++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/scaphandre/default.nix b/pkgs/servers/scaphandre/default.nix
+index 7abfea74578a..04a3c7fee169 100644
+--- a/pkgs/servers/scaphandre/default.nix
++++ b/pkgs/servers/scaphandre/default.nix
+@@ -5,9 +5,12 @@
+ , pkg-config
+ , openssl
+ , powercap
++, nix-update-script
+ , runCommand
+ , dieHook
+ , nixosTests
++, testers
++, scaphandre
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -38,17 +41,25 @@ rustPlatform.buildRustPackage rec {
+     runHook postCheck
+   '';
+ 
+-  passthru.tests = {
+-    stdout = self: runCommand "${pname}-test" {
+-      buildInputs = [
+-        self
+-        dieHook
+-      ];
+-    } ''
+-      ${self}/bin/scaphandre stdout -t 4 > $out  || die "Scaphandre failed to measure consumption"
+-      [ -s $out ]
+-    '';
+-    vm = nixosTests.scaphandre;
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      stdout = self: runCommand "${pname}-test" {
++        buildInputs = [
++          self
++          dieHook
++        ];
++      } ''
++        ${self}/bin/scaphandre stdout -t 4 > $out  || die "Scaphandre failed to measure consumption"
++        [ -s $out ]
++      '';
++      vm = nixosTests.scaphandre;
++      version = testers.testVersion {
++        inherit version;
++        package = scaphandre;
++        command = "scaphandre --version";
++      };
++    };
+   };
+ 
+   meta = with lib; {
