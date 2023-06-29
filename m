@@ -1,27 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
-Date: Thu, 29 Jun 2023 09:52:32 +0000
-Message-ID: <238177.rc1246405671@nixpkgs.nixlore.dev>
-In-Reply-To: <238177.rc1245808531@nixpkgs.nixlore.dev>
-References: <238177@nixpkgs.nixlore.dev> <238177.rc1245808531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-container-registry: 3.76.0 -> 3.77.0
+Date: Thu, 29 Jun 2023 11:18:02 +0000
+Message-ID: <238555.merged.1688037482@nixpkgs.nixlore.dev>
+In-Reply-To: <238555@nixpkgs.nixlore.dev>
+References: <238555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1246405671
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238555
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-> @@ -32,30 +44,77 @@
-> [...]
-> +            ''
-> +              mkdir -p $out/artifacts/engine/common
-> +              ${lndir}/bin/lndir -silent ${artifact} $out/artifacts/engine/common
-> +            '';
-> +          mkPlatformArtifactLinkCommand = { artifact, os, architecture, variant ? null }:
-> +            let
-> +              artifactDirectory = "${os}-${architecture}${lib.optionalString (variant != null) "-${variant}"}";
-> +            in
-
-I am intrigued. Why?
+Merged into master as 7fd06ae3e93acaa8ba9eb5743af8bc405b409aea.
