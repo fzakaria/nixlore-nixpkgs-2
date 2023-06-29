@@ -1,15 +1,19 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildNpmPackage fails to build git dependencies
-Date: Thu, 29 Jun 2023 01:15:39 +0000
-Message-ID: <240243.c1612297740@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 01:19:32 +0000
+Message-ID: <240243.c1612299836@nixpkgs.nixlore.dev>
 In-Reply-To: <240243@nixpkgs.nixlore.dev>
 References: <240243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240243#issuecomment-1612297740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240243#issuecomment-1612299836
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at it, I think your best options here are to either 1) bug upstream at https://github.com/isaacs/cliui to add a package-lock.json, 2) bug upstream to publish to npm registry (so that way it can be downloaded as a dep pre-built), or 3) patch out the build scripts from cliui package and manually run `tsc` yourself on that dep
+Unfortunately this isn't (yet) something we can do anything about
+
+I have some questionably bad ideas to deal with specific cases of dependencies that lack integrity hashes and/or resolved URLs in lockfiles that could be generalized to this kind of problem for transitive dev deps too, but I doubt it would work well and it'll be a bit before I have the stuff together to make even that work (I'm having to rewrite lockfile fixup)
+
+Really if every dependency is not locked, there's not much we can do about it that isn't a major hack in the end
