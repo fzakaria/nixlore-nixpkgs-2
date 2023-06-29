@@ -1,35 +1,40 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.streamly-lmdb: obtain deps from haskell fixpoint
+Subject: [PATCH 1/1] python310Packages.psd-tools: 1.9.26 -> 1.9.27
 Date: Thu, 29 Jun 2023 23:39:31 +0000
-Message-ID: <240616.patch.1c9d518cb689@nixpkgs.nixlore.dev>
-In-Reply-To: <240616@nixpkgs.nixlore.dev>
-References: <240616@nixpkgs.nixlore.dev>
+Message-ID: <240617.patch.1908685b0871@nixpkgs.nixlore.dev>
+In-Reply-To: <240617@nixpkgs.nixlore.dev>
+References: <240617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240616/commits/1c9d518cb68960748e7784d655f75d3b89337597
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240617/commits/1908685b0871fb9d29589dd09ac4a8b364ee275c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make the package work in non-default haskell package sets. The
-issue was introduced in a1a4c4d6296ec93e72dac23df6965681e384af74.
-
-Resolves #240512.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/psd-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d8e391dfd7b7..da53fc3c4a5a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -366,7 +366,7 @@ self: super: {
-   streamly-lmdb = super.streamly-lmdb.override {
-     streamly =
-       assert (builtins.compareVersions pkgs.haskellPackages.streamly.version "0.9.0" < 0);
--        pkgs.haskellPackages.streamly_0_9_0;
-+        self.streamly_0_9_0;
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
+index c700302f9d3c..10850c94860c 100644
+--- a/pkgs/development/python-modules/psd-tools/default.nix
++++ b/pkgs/development/python-modules/psd-tools/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "psd-tools";
+-  version = "1.9.26";
++  version = "1.9.27";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "psd-tools";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fwUFBqr397l6vLBc4xF78EdnXzc83Gqn5nu/9M19ZW8=";
++    hash = "sha256-kF9L1n9QjGvUKGyAbIypZlnoYCHNz5kSxgquteCmFas=";
    };
  
-   # base bound
+   nativeBuildInputs = [
