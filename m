@@ -1,15 +1,17 @@
-From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: python interpreter fails with invalid pathname on module load
-Date: Wed, 28 Jun 2023 23:15:18 +0000
-Message-ID: <239403.c1612228094@nixpkgs.nixlore.dev>
-In-Reply-To: <239403@nixpkgs.nixlore.dev>
-References: <239403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s_1_27: 1.27.1+k3s1 -> 1.27.2+k3s1
+Date: Thu, 29 Jun 2023 07:46:59 +0000
+Message-ID: <239204.r1504742780@nixpkgs.nixlore.dev>
+In-Reply-To: <239204@nixpkgs.nixlore.dev>
+References: <239204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239403#issuecomment-1612228094
-X-GitHub-Login: MichaelPachec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239204#pullrequestreview-1504742780
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have looked at the package and have fixed it locally (tested on nixos + neovim + dap, &str's are now deref'ed and show the underlying u8 slice), will see about sending in a pr ~~tomorrow~~ soon.
+Approved.
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>
