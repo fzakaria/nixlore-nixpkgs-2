@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.spacy: 3.5.3 -> 3.5.4
-Date: Thu, 29 Jun 2023 21:59:36 +0000
-Message-ID: <240608.patch.aa85ee889f29@nixpkgs.nixlore.dev>
-In-Reply-To: <240608@nixpkgs.nixlore.dev>
-References: <240608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: introduce hasSharedLibraries
+Date: Thu, 29 Jun 2023 22:07:14 +0000
+Message-ID: <240575.c1613864293@nixpkgs.nixlore.dev>
+In-Reply-To: <240575@nixpkgs.nixlore.dev>
+References: <240575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240608/commits/aa85ee889f29a0e99e7368f80dc389f8145370ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240575#issuecomment-1613864293
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR causes a rebuild of `arm-none-eabi` because it adds an explicit `--disable-shared` flag to the `./configure` invocation for that platform instead of letting `gcc` figure that out on its own.
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index 30e7cbfa1cc0..a3cf5a63cf50 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.5.3";
-+  version = "3.5.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NZcdZyFXZTjWxCPGagnOAL9m4Q5AcmpXt6gZkxgMJIw=";
-+    hash = "sha256-mpwWfp3Ov++sx12sNKjnK+y+NI60W78GpsBSOuBaxCU=";
-   };
- 
-   pythonRelaxDeps = [
+These 48 packages are rebuilt:
+<pre>
+aarch64-linux	ubootPine64LTS
+aarch64-linux	spike
+x86_64-linux	nixos-install-tools
+aarch64-linux	qmk
+x86_64-linux	simavr
+aarch64-linux	armTrustedFirmwareRK3328
+aarch64-linux	ubootOrangePiZeroPlus2H5
+aarch64-linux	ubootOdroidC2
+aarch64-linux	ubootOlimexA64Olinuxino
+aarch64-darwin	qmk
+aarch64-linux	gnuk
+aarch64-linux	ubootNanoPCT4
+aarch64-linux	armTrustedFirmwareAllwinner
+x86_64-linux	klipper-firmware
+x86_64-linux	armTrustedFirmwareTools
+aarch64-darwin	simavr
+aarch64-linux	ubootRockPro64
+x86_64-linux	tinygo
+aarch64-linux	ubootROCPCRK3399
+aarch64-linux	klipper-firmware
+aarch64-linux	armTrustedFirmwareAllwinnerH616
+aarch64-linux	ubootPinebook
+x86_64-darwin	tinygo
+x86_64-linux	tests.nixos-functions.nixos-test
+aarch64-linux	ubootSopine
+aarch64-linux	ubootOrangePiZero2
+aarch64-linux	ubootPine64
+aarch64-linux	armTrustedFirmwareS905
+x86_64-linux	gnuk
+x86_64-darwin	qmk
+aarch64-linux	ubootOrangePi3
+x86_64-linux	klipper-genconf
+aarch64-linux	ubootPinebookPro
+aarch64-linux	nixos-install-tools
+aarch64-linux	tinygo
+aarch64-linux	ubootBananaPim64
+aarch64-linux	armTrustedFirmwareAllwinnerH6
+aarch64-linux	ubootRock64
+x86_64-linux	spike
+aarch64-linux	armTrustedFirmwareRK3399
+x86_64-darwin	simavr
+aarch64-linux	armTrustedFirmwareQemu
+x86_64-linux	fusee-launcher
+aarch64-linux	ubootRockPi4
+aarch64-linux	simavr
+x86_64-linux	qmk
+x86_64-linux	klipper-flash
+aarch64-darwin	tinygo
+</pre>
