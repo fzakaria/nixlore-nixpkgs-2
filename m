@@ -1,25 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blst: init at 0.3.10
-Date: Thu, 29 Jun 2023 10:23:09 +0000
-Message-ID: <220486.r1504998108@nixpkgs.nixlore.dev>
-In-Reply-To: <220486@nixpkgs.nixlore.dev>
-References: <220486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: allow usage of advanced search feature
+Date: Thu, 29 Jun 2023 10:25:08 +0000
+Message-ID: <220325.rc1246438163@nixpkgs.nixlore.dev>
+In-Reply-To: <220325.patch.e977a4f8a0e2@nixpkgs.nixlore.dev>
+References: <220325@nixpkgs.nixlore.dev> <220325.patch.e977a4f8a0e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#pullrequestreview-1504998108
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220325#discussion_r1246438163
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+> @@ -201,6 +201,16 @@ def update_gitlab_workhorse():
+> [...]
+> +@cli.command('update-gitlab-elasticsearch-worker')
+> +def update_gitlab_elasticsearch_worker():
+> +    """Update gitlab-elasticsearch-worker"""
+> +    data = _get_data_json()
+> +    gitlab_elasticsearch_worker_version = data['passthru']['GITLAB_ELASTICSEARCH_INDEXER_VERSION']
+> +    _call_nix_update('gitlab-elasticsearch-worker', gitlab_elasticsearch_worker_version)
+> +
+> +    subprocess.check_output(['./update-vendorHash.sh'], cwd='gitlab-elasticsearch-worker')
 
-Thanks for implementing all the changes.
-
-@iquerejeta you still need to add yourself as maintainers in the maintainer list.
-
-See a similar example in here: https://github.com/NixOS/nixpkgs/pull/240312
-
-Once it's done, don't forget to squash all your commits into one single commit.
-
-After that I'll merge this PR immediately.
+[nix-update](https://github.com/Mic92/nix-update) already takes care of updating the vendor hash according to their [README](https://github.com/Mic92/nix-update/blob/master/README.md#features).
