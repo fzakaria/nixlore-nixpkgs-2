@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerbv: 2.9.7 -> 2.9.8
-Date: Thu, 29 Jun 2023 06:53:56 +0000
-Message-ID: <240479.patch.c7231acb833f@nixpkgs.nixlore.dev>
-In-Reply-To: <240479@nixpkgs.nixlore.dev>
-References: <240479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: use fmt_9
+Date: Thu, 29 Jun 2023 06:56:54 +0000
+Message-ID: <240475.c1612519176@nixpkgs.nixlore.dev>
+In-Reply-To: <240475@nixpkgs.nixlore.dev>
+References: <240475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240479/commits/c7231acb833fdb6e68e55d43f85344997d531929
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240475#issuecomment-1612519176
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/gerbv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/electronics/gerbv/default.nix b/pkgs/applications/science/electronics/gerbv/default.nix
-index 963a78bf06ff..14cfac4c1e6e 100644
---- a/pkgs/applications/science/electronics/gerbv/default.nix
-+++ b/pkgs/applications/science/electronics/gerbv/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gerbv";
--  version = "2.9.7";
-+  version = "2.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "gerbv";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KxKNMWhWwmlIpueDOSWAWADEHFha8axywPJ6rRz0jIg=";
-+    hash = "sha256-6r9C5qDOXsQoLsYMSCuIS01gI0ijH7WDoepcowo1yQw=";
-   };
- 
-   postPatch = ''
+I think it was fixed by https://github.com/NixOS/nixpkgs/pull/240270, I can build waybar on 32c86661b76371973d825eedd19a159458686ace
