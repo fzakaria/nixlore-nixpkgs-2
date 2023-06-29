@@ -1,19 +1,20 @@
-From: "Dessix" <Dessix@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_2.cudatoolkit: init at 12.2.0
-Date: Thu, 29 Jun 2023 09:09:54 +0000
-Message-ID: <240457.c1612679681@nixpkgs.nixlore.dev>
-In-Reply-To: <240457@nixpkgs.nixlore.dev>
-References: <240457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] python3Packages.scikit-optimize: mark broken
+Date: Thu, 29 Jun 2023 09:14:19 +0000
+Message-ID: <240502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240457#issuecomment-1612679681
-X-GitHub-Login: Dessix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240502
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I'll follow up shortly with pointers on where to find the missing stuff)
+Bot-based backport to `release-23.05`, triggered by a label in #235003.
 
-I believe I found some of it; I hadn't yet seen your comment and stumbled across the manifest files while browsing around the filesystem. I've added that, but I'm not sure what else may be missing.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-For what it's worth, this PR is open to maintainer edits, so feel free to change whatever you need, if it's easier than commenting.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240502
+base-commit: 27b9dd46c8996640ee7f3bd7f6ad1fcd0d367f3f
