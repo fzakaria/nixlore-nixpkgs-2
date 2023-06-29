@@ -1,17 +1,19 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bottombar: init at 1.0
-Date: Thu, 29 Jun 2023 12:14:05 +0000
-Message-ID: <240337.c1613048428@nixpkgs.nixlore.dev>
-In-Reply-To: <240337@nixpkgs.nixlore.dev>
-References: <240337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Udisks 2.10.0
+Date: Thu, 29 Jun 2023 12:19:29 +0000
+Message-ID: <240403.r1505171115@nixpkgs.nixlore.dev>
+In-Reply-To: <240403@nixpkgs.nixlore.dev>
+References: <240403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240337#issuecomment-1613048428
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240403#pullrequestreview-1505171115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+Approved.
 
-do you mean the capital I -> lowercase i?
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
