@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.alexapy: init at 1.26.8
-Date: Thu, 29 Jun 2023 18:00:44 +0000
-Message-ID: <240282.merged.1688061644@nixpkgs.nixlore.dev>
-In-Reply-To: <240282@nixpkgs.nixlore.dev>
-References: <240282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: add plugin support
+Date: Thu, 29 Jun 2023 18:19:46 +0000
+Message-ID: <240521.rc1246960408@nixpkgs.nixlore.dev>
+In-Reply-To: <240521.rc1246592115@nixpkgs.nixlore.dev>
+References: <240521@nixpkgs.nixlore.dev> <240521.rc1246592115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240282
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#discussion_r1246960408
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f782b652f3667eac87ed6c64bc4d9f64b5cad327.
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -57,29 +64,26 @@ let
+> [...]
+> -          ln -s ${cmake} bin/cmake/linux
+> -          # bundled gdb does not find libcrypto 10
+> -          rm -rf bin/gdb/linux
+> -          ln -s ${gdb} bin/gdb/linux
+> +          ls -d $PWD/bin/gdb/linux/x64/lib/python3.8/lib-dynload/* |
+> +          xargs patchelf \
+> +            --replace-needed libssl.so.10 libssl.so \
+> +            --replace-needed libcrypto.so.10 libcrypto.so
+
+done
