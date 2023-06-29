@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] doc/haskell: FAQ entry on changing profiling settings globally
-Date: Thu, 29 Jun 2023 23:53:22 +0000
-Message-ID: <240619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/haskell: document {enable,disable}*Profiling functions
+Date: Thu, 29 Jun 2023 23:53:23 +0000
+Message-ID: <240619.patch.1552ddf0a2a6@nixpkgs.nixlore.dev>
+In-Reply-To: <240619@nixpkgs.nixlore.dev>
+References: <240619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240619/commits/1552ddf0a2a6c949f9c36ea2bee0139e72dde64b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #240424.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 064b70ed59b77f4b06be6c54b23e90f54b94b189)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240619
-base-commit: 38bdefae7a266f8dffae80fd407204b6dc4a4e82
+ doc/languages-frameworks/haskell.section.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index a36843c97c61..d0d5fe4cb424 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -998,6 +998,18 @@ benchmark component.
+ `dontCoverage drv`
+ : Sets the `doCoverage` argument to `false` for `drv`.
+ 
++`enableExecutableProfiling drv`
++: Sets the `enableExecutableProfiling` argument to `true` for `drv`.
++
++`disableExecutableProfiling drv`
++: Sets the `enableExecutableProfiling` argument to `false` for `drv`.
++
++`enableLibraryProfiling drv`
++: Sets the `enableLibraryProfiling` argument to `true` for `drv`.
++
++`disableLibraryProfiling drv`
++: Sets the `enableLibraryProfiling` argument to `false` for `drv`.
++
+ #### Library functions in the Haskell package sets {#haskell-package-set-lib-functions}
+ 
+ Some library functions depend on packages from the Haskell package sets. Thus they are
