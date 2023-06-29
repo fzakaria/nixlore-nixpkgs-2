@@ -1,103 +1,136 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.correctionlib: init at 2.2.2
-Date: Thu, 29 Jun 2023 21:04:47 +0000
-Message-ID: <240605.patch.e7c7d9284503@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.coffea: init at 2023.6.0.rc1
+Date: Thu, 29 Jun 2023 21:04:48 +0000
+Message-ID: <240605.patch.0937381495f2@nixpkgs.nixlore.dev>
 In-Reply-To: <240605@nixpkgs.nixlore.dev>
 References: <240605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240605/commits/e7c7d9284503e20de502572aa8ff0ac5a72599a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240605/commits/0937381495f2cbb16b7ed719546a1cbdaf6ed51d
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/correctionlib/default.nix  | 64 +++++++++++++++++++
+ .../python-modules/coffea/default.nix         | 97 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/correctionlib/default.nix
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coffea/default.nix
 
-diff --git a/pkgs/development/python-modules/correctionlib/default.nix b/pkgs/development/python-modules/correctionlib/default.nix
+diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
 new file mode 100644
-index 000000000000..41ac4a8f8f36
+index 000000000000..ac0c293e29ab
 --- /dev/null
-+++ b/pkgs/development/python-modules/correctionlib/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/coffea/default.nix
+@@ -0,0 +1,97 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, cmake
++, fetchFromGitHub
++, hatchling
++, hatch-vcs
++, awkward
++, uproot
++, dask
++, dask-awkward
++, dask-histogram
++, correctionlib
++, pyarrow
++, fsspec
++, matplotlib
++, numba
 +, numpy
-+, scikit-build
-+, setuptools
-+, setuptools-scm
-+, pybind11
-+, pydantic
-+, pytestCheckHook
-+, rich
 +, scipy
-+, zlib
++, tqdm
++, lz4
++, cloudpickle
++, toml
++, mplhep
++, packaging
++, pandas
++, hist
++, cachetools
++, distributed
++, pyinstrument
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "correctionlib";
-+  version = "2.2.2";
++  pname = "coffea";
++  version = "2023.6.0.rc1";
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-h3eggtPLSF/8ShQ5xzowZW1KSlcI/YBsPu3lsSyzHkw=";
++  src = fetchFromGitHub {
++    owner = "CoffeaTeam";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-TEtQ2KnwcylQbprlRtgHv7HIFg7roDWD4TihrQE4icU=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    numpy
-+    scikit-build
-+    setuptools
-+    setuptools-scm
-+    pybind11
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "numba>=0.57.0" "numba"
++  '';
 +
-+  buildInputs = [
-+    zlib
++  nativeBuildInputs = [
++    hatchling
++    hatch-vcs
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pydantic
-+    rich
++    awkward
++    uproot
++    dask
++    dask.optional-dependencies.array
++    dask-awkward
++    dask-histogram
++    correctionlib
++    pyarrow
++    fsspec
++    matplotlib
++    numba
++    numpy
++    scipy
++    tqdm
++    lz4
++    cloudpickle
++    toml
++    mplhep
++    packaging
++    pandas
++    hist
++    cachetools
 +  ];
-+
-+  dontUseCmakeConfigure = true;
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  nativeCheckInputs = [
++    distributed
++    pyinstrument
 +    pytestCheckHook
-+    scipy
 +  ];
 +
 +  pythonImportsCheck = [
-+    "correctionlib"
++    "coffea"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Provides a well-structured JSON data format for a wide variety of ad-hoc correction factors encountered in a typical HEP analysis";
-+    homepage = "https://cms-nanoaod.github.io/correctionlib/";
++    description = "Basic tools and wrappers for enabling not-too-alien syntax when running columnar Collider HEP analysis";
++    homepage = "https://github.com/CoffeaTeam/coffea";
 +    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63bff8760544..338753baf120 100644
+index 338753baf120..63377230e2fb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1719,6 +1719,8 @@ self: super: with self; {
+@@ -1707,6 +1707,8 @@ self: super: with self; {
  
-   connio = callPackage ../development/python-modules/connio { };
+   cexprtk = callPackage ../development/python-modules/cexprtk { };
  
-+  correctionlib = callPackage ../development/python-modules/correctionlib { };
++  coffea = callPackage ../development/python-modules/coffea { };
 +
-   coqpit = callPackage ../development/python-modules/coqpit { };
+   cohere = callPackage ../development/python-modules/cohere { };
  
-   cepa = callPackage ../development/python-modules/cepa { };
+   coincurve = callPackage ../development/python-modules/coincurve {
