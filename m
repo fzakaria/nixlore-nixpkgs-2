@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psd-tools: 1.9.26 -> 1.9.27
-Date: Thu, 29 Jun 2023 23:39:31 +0000
-Message-ID: <240617.patch.1908685b0871@nixpkgs.nixlore.dev>
-In-Reply-To: <240617@nixpkgs.nixlore.dev>
-References: <240617@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.streamly-lmdb: drop obsolete override
+Date: Thu, 29 Jun 2023 23:39:32 +0000
+Message-ID: <240616.patch.f413132a8737@nixpkgs.nixlore.dev>
+In-Reply-To: <240616@nixpkgs.nixlore.dev>
+References: <240616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240617/commits/1908685b0871fb9d29589dd09ac4a8b364ee275c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240616/commits/f413132a8737af2c40d47b0c8ddcbe458e502f55
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cabal2nix can figure this connection out by itself.
 ---
- pkgs/development/python-modules/psd-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
-index c700302f9d3c..10850c94860c 100644
---- a/pkgs/development/python-modules/psd-tools/default.nix
-+++ b/pkgs/development/python-modules/psd-tools/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index ef1fa745116f..395926d8a9e5 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -900,9 +900,6 @@ self: super: builtins.intersectAttrs super {
+   # Pass the correct libarchive into the package.
+   streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
  
- buildPythonPackage rec {
-   pname = "psd-tools";
--  version = "1.9.26";
-+  version = "1.9.27";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "psd-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fwUFBqr397l6vLBc4xF78EdnXzc83Gqn5nu/9M19ZW8=";
-+    hash = "sha256-kF9L1n9QjGvUKGyAbIypZlnoYCHNz5kSxgquteCmFas=";
-   };
- 
-   nativeBuildInputs = [
+-  # Pass the correct lmdb into the package.
+-  streamly-lmdb = super.streamly-lmdb.override { lmdb = pkgs.lmdb; };
+-
+   hlint = overrideCabal (drv: {
+     postInstall = ''
+       install -Dm644 data/hlint.1 -t "$out/share/man/man1"
