@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pachyderm: 2.6.3 -> 2.6.4
-Date: Thu, 29 Jun 2023 06:16:46 +0000
-Message-ID: <240473.patch.14e917507da5@nixpkgs.nixlore.dev>
-In-Reply-To: <240473@nixpkgs.nixlore.dev>
-References: <240473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
+Date: Thu, 29 Jun 2023 06:24:06 +0000
+Message-ID: <240467.c1612492166@nixpkgs.nixlore.dev>
+In-Reply-To: <240467@nixpkgs.nixlore.dev>
+References: <240467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240473/commits/14e917507da5a3685877e0854dba5977bd200360
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#issuecomment-1612492166
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pachyderm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 240467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/pachyderm/default.nix b/pkgs/applications/networking/cluster/pachyderm/default.nix
-index 9fd167f6ebe8..b48caf0253b9 100644
---- a/pkgs/applications/networking/cluster/pachyderm/default.nix
-+++ b/pkgs/applications/networking/cluster/pachyderm/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pachyderm";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "pachyderm";
-     repo = "pachyderm";
-     rev = "v${version}";
--    hash = "sha256-e/pdNS3GOTKknh4Qbfc9Uf5uK2Zjsev8RkSg4QIxM8Y=";
-+    hash = "sha256-V8N7KaNlpDTOmUdfx3otC7ady57lkXHFcZ1LO8VMnFU=";
-   };
- 
-   vendorHash = "sha256-3EG9d4ERaWuHaKFt0KFCOKIgTdrL7HZTO+GSi2RROKY=";
+  37 packages built:
+
+- deepin.dde-app-services
+- deepin.dde-calendar
+- deepin.dde-clipboard
+- deepin.dde-control-center
+- deepin.dde-daemon
+- deepin.dde-device-formatter
+- deepin.dde-dock
+- deepin.dde-dock.dev
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.dde-launcher
+- deepin.dde-network-core
+- deepin.dde-polkit-agent
+- deepin.dde-session-shell
+- deepin.dde-session-ui
+- deepin.deepin-album
+- deepin.deepin-calculator
+- deepin.deepin-camera
+- deepin.deepin-clone
+- deepin.deepin-compressor
+- deepin.deepin-draw
+- deepin.deepin-editor
+- deepin.deepin-image-viewer
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- deepin.deepin-music
+- deepin.deepin-reader
+- deepin.deepin-screen-recorder
+- deepin.deepin-shortcut-viewer
+- deepin.deepin-system-monitor
+- deepin.deepin-terminal
+- deepin.deepin-voice-note
+- deepin.dpa-ext-gnomekeyring
+- deepin.qt5integration
+- deepin.qt5platform-plugins
+- deepin.startdde
+- deepin.util-dfm
