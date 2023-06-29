@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
-Date: Thu, 29 Jun 2023 18:06:47 +0000
-Message-ID: <238154.c1613589718@nixpkgs.nixlore.dev>
-In-Reply-To: <238154@nixpkgs.nixlore.dev>
-References: <238154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: init at 2.3.3
+Date: Thu, 29 Jun 2023 19:28:16 +0000
+Message-ID: <238058.c1613683980@nixpkgs.nixlore.dev>
+In-Reply-To: <238058@nixpkgs.nixlore.dev>
+References: <238058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1613589718
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238058#issuecomment-1613683980
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out https://github.com/NixOS/nixpkgs/pull/240575
+@ofborg build python3Packages.pygsl
