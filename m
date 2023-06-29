@@ -1,38 +1,86 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "Florian Agbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.thorlabspm100: init at 1.2.2
-Date: Thu, 29 Jun 2023 08:17:35 +0000
-Message-ID: <240497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.thorlabspm100: init at 1.2.2
+Date: Thu, 29 Jun 2023 08:17:36 +0000
+Message-ID: <240497.patch.ea42d7ed2fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <240497@nixpkgs.nixlore.dev>
+References: <240497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240497/commits/ea42d7ed2fb3649bee37d748821ff96242352f6b
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240497
-base-commit: 089f26b5e2aa88d01c166ea2e9c9e7c5c44cb15b
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../python-modules/thorlabspm100/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/thorlabspm100/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 97e7c4ffed62..0dc182dbce99 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5617,6 +5617,12 @@
+     githubId = 134872;
+     name = "Sergei Lukianov";
+   };
++  fsagbuya = {
++    email = "fa@m-labs.ph";
++    github = "fsagbuya";
++    githubId = 77672306;
++    name = "Florian Agbuya";
++  };
+   fstamour = {
+     email = "fr.st-amour@gmail.com";
+     github = "fstamour";
+diff --git a/pkgs/development/python-modules/thorlabspm100/default.nix b/pkgs/development/python-modules/thorlabspm100/default.nix
+new file mode 100644
+index 000000000000..7159389c3399
+--- /dev/null
++++ b/pkgs/development/python-modules/thorlabspm100/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pytest-runner
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  version = "1.2.2";
++  pname = "ThorlabsPM100";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "881cec8149b17c77d4af0097ee3fdb40eaeb618c876d49f1bc42c87611737967";
++  };
++
++  propagatedBuildInputs = [
++    setuptools-scm
++    pytest-runner
++  ];
++
++  meta = with lib; {
++    description = "Interface to the PM100A/D power meter from Thorlabs";
++    homepage = "https://github.com/clade/ThorlabsPM100/";
++    license = licenses.bsd1;
++    maintainers = with maintainers; [ fsagbuya ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71b66cd0b074..40fea6b76c12 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12244,6 +12244,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreFoundation CoreGraphics CoreVideo;
+   };
+ 
++  thorlabspm100 = callPackage ../development/python-modules/thorlabspm100 { };
++
+   threadloop = callPackage ../development/python-modules/threadloop { };
+ 
+   threadpool = callPackage ../development/python-modules/threadpool { };
