@@ -1,94 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.google-ai-generativelanguage: init at 0.3.0
-Date: Thu, 29 Jun 2023 18:31:41 +0000
-Message-ID: <240580.patch.665f414a220d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.google-generativeai: init at 0.1.0
+Date: Thu, 29 Jun 2023 18:31:42 +0000
+Message-ID: <240580.patch.a31849c980a4@nixpkgs.nixlore.dev>
 In-Reply-To: <240580@nixpkgs.nixlore.dev>
 References: <240580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240580/commits/665f414a220d3cdb9cc6bd92f2482964d83f4681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240580/commits/a31849c980a4dfbf0264e2bebb6e1cc1411b3697
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-ai-generativelanguage/default.nix  | 55 +++++++++++++++++++
+ .../google-generativeai/default.nix           | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-ai-generativelanguage/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-generativeai/default.nix
 
-diff --git a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
+diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
 new file mode 100644
-index 000000000000..f6532efc79f3
+index 000000000000..ffab9af49802
 --- /dev/null
-+++ b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/google-generativeai/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, google-api-core
-+, google-cloud-testutils
-+, grpcio
-+, grpcio-status
-+, mock
-+, proto-plus
-+, protobuf
-+, pytest-asyncio
-+, pytestCheckHook
++, fetchFromGitHub
++, google-ai-generativelanguage
 +, pythonOlder
++, pythonRelaxDepsHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-ai-generativelanguage";
-+  version = "0.3.0";
++  pname = "google-generativeai";
++  version = "0.1.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-EIQruf8+/VFIlRBU9sI7bT4Xk3blFmSLhxJnMw1E4oA=";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "generative-ai-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-caFq7BZKRuNU7fKJWeWSbbDFNpav7OrIET4OQSHkPz4=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    google-api-core
-+    grpcio
-+    grpcio-status
-+    proto-plus
-+    protobuf
++  pythonRelaxDeps = [
++    "google-ai-generativelanguage"
 +  ];
 +
-+  nativeCheckInputs = [
-+    google-cloud-testutils
-+    mock
-+    pytest-asyncio
-+    pytestCheckHook
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
 +  ];
++
++  propagatedBuildInputs = [
++    google-ai-generativelanguage
++  ];
++
++  # Issue with the google.ai module. Check with the next release
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "google.ai.generativelanguage"
-+    "google.ai.generativelanguage_v1beta2"
++    "google.generativeai"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Google Ai Generativelanguage API client library";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-ai-generativelanguage";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-ai-generativelanguage-v${version}/packages/google-ai-generativelanguage/CHANGELOG.md";
++    description = "Python client library for Google's large language model PaLM API";
++    homepage = "https://github.com/google/generative-ai-python";
++    changelog = "https://github.com/google/generative-ai-python/releases/tag/v${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2375a2711fe..8468e89b4bb9 100644
+index 8468e89b4bb9..ffa4fc488df4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4183,6 +4183,8 @@ self: super: with self; {
+@@ -4295,6 +4295,8 @@ self: super: with self; {
+     inherit (pkgs) crc32c;
+   };
  
-   goodwe = callPackage ../development/python-modules/goodwe { };
- 
-+  google-ai-generativelanguage = callPackage ../development/python-modules/google-ai-generativelanguage { };
++  google-generativeai = callPackage ../development/python-modules/google-generativeai { };
 +
-   google-api-core = callPackage ../development/python-modules/google-api-core { };
+   google-i18n-address = callPackage ../development/python-modules/google-i18n-address { };
  
-   google-api-python-client = callPackage ../development/python-modules/google-api-python-client { };
+   google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
