@@ -1,101 +1,41 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-hookshot: 4.3.0 -> 4.4.0
-Date: Thu, 29 Jun 2023 07:33:38 +0000
-Message-ID: <240487.patch.65e5b3366790@nixpkgs.nixlore.dev>
-In-Reply-To: <240487@nixpkgs.nixlore.dev>
-References: <240487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ocrmypdf: 14.2.1 -> 14.3.0
+Date: Thu, 29 Jun 2023 07:33:41 +0000
+Message-ID: <240488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240487/commits/65e5b3366790f90229f1a655bbdad8f7a042fb9b
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240488
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-hookshot/releases/tag/4.4.0
----
- pkgs/servers/matrix-synapse/matrix-hookshot/default.nix  | 5 +++++
- pkgs/servers/matrix-synapse/matrix-hookshot/package.json | 8 ++++----
- pkgs/servers/matrix-synapse/matrix-hookshot/pin.json     | 8 ++++----
- 3 files changed, 13 insertions(+), 8 deletions(-)
+###### Description of changes
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v14.2.1...v14.3.0
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix b/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
-index 1a7e233c6e89..d6d42472ba6b 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/default.nix
-@@ -10,7 +10,9 @@
- , rustPlatform
- , rustc
- , napi-rs-cli
-+, pkg-config
- , nodejs
-+, openssl
- }:
- 
- let
-@@ -44,8 +46,11 @@ mkYarnPackage rec {
-     "@matrix-org/matrix-sdk-crypto-nodejs" = "${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs";
-   };
- 
-+  extraBuildInputs = [ openssl ];
-+
-   nativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-+    pkg-config
-     cargo
-     rustc
-     napi-rs-cli
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-index 4d1acc779dff..2ae23cb09a3a 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-hookshot",
--  "version": "4.3.0",
-+  "version": "4.4.0",
-   "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
-   "main": "lib/app.js",
-   "repository": "https://github.com/matrix-org/matrix-hookshot",
-@@ -64,7 +64,7 @@
-     "node-emoji": "^1.11.0",
-     "nyc": "^15.1.0",
-     "p-queue": "^6.6.2",
--    "prom-client": "^14.0.1",
-+    "prom-client": "^14.2.0",
-     "reflect-metadata": "^0.1.13",
-     "source-map-support": "^0.5.21",
-     "string-argv": "^0.3.1",
-@@ -76,7 +76,7 @@
-   },
-   "devDependencies": {
-     "@codemirror/lang-javascript": "^6.0.2",
--    "@napi-rs/cli": "^2.2.0",
-+    "@napi-rs/cli": "^2.13.2",
-     "@preact/preset-vite": "^2.2.0",
-     "@tsconfig/node18": "^2.0.0",
-     "@types/ajv": "^1.0.0",
-@@ -105,7 +105,7 @@
-     "rimraf": "^3.0.2",
-     "sass": "^1.51.0",
-     "ts-node": "^10.9.1",
--    "typescript": "^5.0.4",
-+    "typescript": "^5.1.3",
-     "vite": "^4.1.5",
-     "vite-svg-loader": "^4.0.0"
-   }
-diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-index 159c66645923..008bbe5ab50e 100644
---- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-+++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "4.3.0",
--  "srcHash": "7iBQkTY1K05M3EiEP+IXziztyL0+Wrlz/ezlWwWE1iw=",
--  "yarnHash": "0p543f11wi6m0h29jmd8w3idqp9qacmxksj1njll7z51gjh52qjl",
--  "cargoHash": "eDWZSbTS9V5MzLkbnhhPEObP1QFeTZLWCymapaDc1Lo="
-+  "version": "4.4.0",
-+  "srcHash": "mPLDdAVIMb5d2LPGtIfm/ofRs42081S3+QTsvqkfp3s=",
-+  "yarnHash": "0qd3h870mk3a2lzm0r7kyh07ykw86h9xwai9h205gnv1w0d59z6i",
-+  "cargoHash": "NGcnRKasYE4dleQLq+E4cM6C04Rfu4AsenDznGyC2Nk="
- }
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v14.3.0/docs/release_notes.rst
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240488
+base-commit: 662bb79df7d362634fe3bf423bace08c41846bde
