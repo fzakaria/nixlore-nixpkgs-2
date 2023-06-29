@@ -1,12 +1,12 @@
 From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lemmy: Support secret options
-Date: Thu, 29 Jun 2023 03:24:53 +0000
-Message-ID: <239713.rc1246051966@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 03:33:57 +0000
+Message-ID: <239713.rc1246056449@nixpkgs.nixlore.dev>
 In-Reply-To: <239713.rc1243285314@nixpkgs.nixlore.dev>
 References: <239713@nixpkgs.nixlore.dev> <239713.rc1243285314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#discussion_r1246051966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#discussion_r1246056449
 X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          umask 177
 > +          jq --slurp '.[0] * .[1]' "${configFile}" "$CREDENTIALS_DIRECTORY/secretFile" > "${mergedConfig}"
 
-While using this function can increase maintainability it makes it harder to run lemmy as  a dynamic user since we can't use `LoadCredential=` since we don't know which files will be included (unless we scan the config and search for includes, but I think this is a bit much just for using that util function).
+But I should use `lib.escapeShellArg`
