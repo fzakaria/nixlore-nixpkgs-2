@@ -1,127 +1,15 @@
-From: "Yuu Yin" <yuu@anche.no>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] davinci-resolve: add missing dependencies to 18.1.4
-Date: Thu, 29 Jun 2023 14:56:32 +0000
-Message-ID: <240549.patch.e0d25a052885@nixpkgs.nixlore.dev>
-In-Reply-To: <240549@nixpkgs.nixlore.dev>
-References: <240549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio5: init at 5.0
+Date: Thu, 29 Jun 2023 14:57:23 +0000
+Message-ID: <240537.c1613332253@nixpkgs.nixlore.dev>
+In-Reply-To: <240537@nixpkgs.nixlore.dev>
+References: <240537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240549/commits/e0d25a052885fe5e3dc31b8e9212ba967b5c2260
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240537#issuecomment-1613332253
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dependencies according with given Salman Abuhaimed's gist.
-Resorted dependencies alphabetically.
-
-References:
-- https://github.com/NixOS/nixpkgs/issues/238026#issuecomment-1597664788
-- https://gist.github.com/BKSalman/53dc4a4bd3eb3989f88ce25b66d82853
-
-Co-authored-by: Salman Abuhaimed <85521119+BKSalman@users.noreply.github.com>
----
- .../video/davinci-resolve/default.nix         | 67 ++++++++++++-------
- 1 file changed, 43 insertions(+), 24 deletions(-)
-
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index fe196812c52c..459208f411cc 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -18,7 +18,7 @@
- , glib
- , libarchive
- , libxcrypt
--, python311
-+, python3
- , aprutil
- , makeDesktopItem
- , copyDesktopItems
-@@ -31,10 +31,10 @@ let
-       version = "18.1.4";
- 
-       nativeBuildInputs = [
--        unzip
-         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
-         addOpenGLRunpath
-         copyDesktopItems
-+        unzip
-       ];
- 
-       # Pretty sure, there are missing dependencies ...
-@@ -166,34 +166,53 @@ in
- buildFHSEnv {
-   name = "davinci-resolve";
-   targetPkgs = pkgs: with pkgs; [
--    librsvg
--    libGLU
--    libGL
--    dbus
--    xorg.libICE
--    xorg.libSM
--    xorg.libXxf86vm
--    xorg.libxcb
--    udev
--    opencl-headers
-     alsa-lib
--    xorg.libX11
--    xorg.libXext
--    expat
--    zlib
--    libuuid
-+    aprutil
-     bzip2
--    libtool
--    ocl-icd
-+    davinci
-+    dbus
-+    expat
-+    fontconfig
-+    freetype
-     glib
-+    libGL
-+    libGLU
-     libarchive
-+    libcap
-+    librsvg
-+    libtool
-+    libuuid
-     libxcrypt # provides libcrypt.so.1
-+    libxkbcommon
-+    nspr
-+    ocl-icd
-+    opencl-headers
-+    python3
-+    python3.pkgs.numpy
-+    udev
-     xdg-utils # xdg-open needed to open URLs
--    # python2
--    # currently they want python 3.6 which is EOL
--    python311
--    python311.pkgs.numpy
--    aprutil
-+    xorg.libICE
-+    xorg.libSM
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXcursor
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXinerama
-+    xorg.libXrandr
-+    xorg.libXrender
-+    xorg.libXtst
-+    xorg.libXxf86vm
-+    xorg.libxcb
-+    xorg.xcbutil
-+    xorg.xcbutilimage
-+    xorg.xcbutilkeysyms
-+    xorg.xcbutilrenderutil
-+    xorg.xcbutilwm
-+    xorg.xkeyboardconfig
-+    zlib
-   ];
- 
-   runScript = "${bash}/bin/bash ${
+Thank you, tested and works. Lgtm modulo the listing consistency of Bitwig versions in all-packages.nix :+1:
