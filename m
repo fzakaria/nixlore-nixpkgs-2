@@ -1,45 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.15.7 -> 1.15.8
-Date: Thu, 29 Jun 2023 16:18:12 +0000
-Message-ID: <240561.patch.e1140d100269@nixpkgs.nixlore.dev>
-In-Reply-To: <240561@nixpkgs.nixlore.dev>
-References: <240561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teyjus: unstable-2019-07-26 -> 2.1.1
+Date: Thu, 29 Jun 2023 16:22:44 +0000
+Message-ID: <240562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240561/commits/e1140d1002692e8ecf1e3d0fe1d9d04f7fd248ea
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240562
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.15.7...v1.15.8
+###### Description of changes
 
-Changelog: https://github.com/crate-ci/typos/blob/v1.15.8/CHANGELOG.md
+Routine update; cleanup; convert from unstable to stable version; omake -> dune conversion; added changelog.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index f99257fee592..77ead21545bd 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.15.7";
-+  version = "1.15.8";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-x4ydM6xDls/7otR8toDEZVk/dKBGHB1+3K1RdRGg9eI=";
-+    hash = "sha256-yF3uvh7iM5Pqjp1VbgHAcVL4RC/GWlqc8Hc957RhAYw=";
-   };
- 
--  cargoHash = "sha256-tc0Bf5n4pKwAExps84kSgI0rP2BwvuMRdFEqU0qlDdg=";
-+  cargoHash = "sha256-WT2pEcEst6KfHLg/9xeAA/oViDMGwzRsux1FvEHddyk=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+GitHub: https://github.com/NixOS/nixpkgs/pull/240562
+base-commit: 2efbe2e3d9bcfdba7882768c812343c8c99bab08
