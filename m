@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages: Build failure on ghc927 but not ghc928
-Date: Thu, 29 Jun 2023 23:42:38 +0000
-Message-ID: <240512.c1613925337@nixpkgs.nixlore.dev>
-In-Reply-To: <240512@nixpkgs.nixlore.dev>
-References: <240512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: 0.50.0 -> 0.51.2
+Date: Thu, 29 Jun 2023 23:51:48 +0000
+Message-ID: <240363.c1613930108@nixpkgs.nixlore.dev>
+In-Reply-To: <240363@nixpkgs.nixlore.dev>
+References: <240363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240512#issuecomment-1613925337
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240363#issuecomment-1613930108
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the bug was of your own making: a1a4c4d6296ec93e72dac23df6965681e384af74. Fix at #240616.
+Result of `nixpkgs-review pr 240363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For the future, please try reducing the reproducer first—for reproducing the issue it is enough to build `haskell.packages.ghc928.streamly` for the nixpkgs commit given for you. Your reproducer includes `callCabal2nix`, flake-utils, `shellFor`, a custom overlay and all sorts of things that need to be untangled first before the issue is pinned down. The log already gives a solid hint where that is.
+  1 package built:
+
+- snazy
