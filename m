@@ -1,51 +1,66 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] linux_5_15: apply patch to fix amdgpu
-Date: Thu, 29 Jun 2023 19:45:37 +0000
-Message-ID: <240594.patch.d9ce196bd57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] linux_6_3_hardened: expose package
+Date: Thu, 29 Jun 2023 19:45:38 +0000
+Message-ID: <240594.patch.041f0afeb918@nixpkgs.nixlore.dev>
 In-Reply-To: <240594@nixpkgs.nixlore.dev>
 References: <240594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240594/commits/d9ce196bd57deadc51372b0185a6e49e6f380aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240594/commits/041f0afeb9184abbe91f75624d8a121e7a15fc36
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #240017
-
-(cherry picked from commit f193e0b8207e36fb3c6cc647fd441c11c6d22b98)
+(cherry picked from commit 0b4e493e58bf92b9784f5c0d562489364d0733e7)
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 8 ++++++++
- pkgs/top-level/linux-kernels.nix          | 1 +
- 2 files changed, 9 insertions(+)
+ nixos/tests/kernel-generic.nix   | 1 +
+ pkgs/top-level/all-packages.nix  | 2 ++
+ pkgs/top-level/linux-kernels.nix | 2 ++
+ 3 files changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index f2225096dd5c..9de4fc22aa8b 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -71,4 +71,12 @@
-       hash = "sha256-DYPWgraXPNeFkjtuDYkFXHnCJ4yDewrukM2CCAqC2BE=";
-     };
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 3e74554de339..82d9118c6fb1 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -31,6 +31,7 @@ let
+       linux_5_10_hardened
+       linux_5_15_hardened
+       linux_6_1_hardened
++      linux_6_3_hardened
+ 
+       linux_testing;
    };
-+
-+  fix-amdgpu-5_15 = {
-+    name = "fix-amdgpu-crash";
-+    patch = fetchpatch {
-+      url = "https://lore.kernel.org/stable/20230628111636.23300-1-mario.limonciello@amd.com/raw";
-+      sha256 = "sha256-eAzy+bMiOJwzssOuvrMu7gmmV3PZezaDuVwwx7zNt6M=";
-+    };
-+  };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 685f198628d9..3181b44455e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25382,6 +25382,8 @@ with pkgs;
+   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
+   linuxPackages_6_1_hardened = linuxKernel.packages.linux_6_1_hardened;
+   linux_6_1_hardened = linuxKernel.kernels.linux_6_1_hardened;
++  linuxPackages_6_3_hardened = linuxKernel.packages.linux_6_3_hardened;
++  linux_6_3_hardened = linuxKernel.kernels.linux_6_3_hardened;
+ 
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index f050bd294809..1f0e5680cf18 100644
+index 1f0e5680cf18..9dfb1d27f0e1 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -151,6 +151,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.fix-em-ice-bonding
-+        kernelPatches.fix-amdgpu-5_15
-       ];
-     };
+@@ -251,6 +251,7 @@ in {
+     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
+     linux_6_0_hardened = throw "linux 6.0 was removed because it has reached its end of life upstream";
+     linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
++    linux_6_3_hardened = hardenedKernelFor kernels.linux_6_3 { };
  
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
+@@ -579,6 +580,7 @@ in {
+     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
+     linux_6_0_hardened = throw "linux 6.0 was removed because it has reached its end of life upstream";
+     linux_6_1_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_1 { });
++    linux_6_3_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_3 { });
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
