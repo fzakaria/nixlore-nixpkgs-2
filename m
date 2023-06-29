@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.dagger-io: init at 0.6.1
-Date: Thu, 29 Jun 2023 12:43:08 +0000
-Message-ID: <236916.r1505212880@nixpkgs.nixlore.dev>
-In-Reply-To: <236916@nixpkgs.nixlore.dev>
-References: <236916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mariadb: 10.11.4, 10.10.5, 10.6.14, 10.5.21 & 10.4.30
+Date: Thu, 29 Jun 2023 13:35:11 +0000
+Message-ID: <236845.r1505313653@nixpkgs.nixlore.dev>
+In-Reply-To: <236845@nixpkgs.nixlore.dev>
+References: <236845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916#pullrequestreview-1505212880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236845#pullrequestreview-1505313653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
