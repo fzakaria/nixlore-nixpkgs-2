@@ -1,26 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
-Date: Thu, 29 Jun 2023 06:48:31 +0000
-Message-ID: <240445.rc1246185674@nixpkgs.nixlore.dev>
-In-Reply-To: <240445.patch.ca7381d5e279@nixpkgs.nixlore.dev>
-References: <240445@nixpkgs.nixlore.dev> <240445.patch.ca7381d5e279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cf-vault: 0.0.13 -> 0.0.15
+Date: Thu, 29 Jun 2023 06:51:25 +0000
+Message-ID: <240478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240445#discussion_r1246185674
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240478
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-> @@ -106,7 +106,9 @@ in stdenv.mkDerivation {
->  
->      mkdir -p $ext/{adapter,formatters}
->      mv -t $ext vsix-extracted/extension/*
-> -    cp -t $ext/adapter ${adapter}/{bin,lib}/* ../adapter/*.py
-> +    cp -t $ext/adapter ${adapter}/{bin,lib}/*
-> +    cp -r ../adapter/scripts $ext/adapter
-> +    rm $ext/adapter/CMakeLists.txt
+###### Description of changes
 
-This file does not seem to exist.
-https://github.com/NixOS/nixpkgs/pull/240445/checks?check_run_id=14641969218
+Update to support new features.
+
+Marking for backport - it's backwards compatible and supports some permissions which were missing before.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240478
+base-commit: 32c86661b76371973d825eedd19a159458686ace
