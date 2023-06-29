@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 16.1.0 -> 16.1.1
-Date: Thu, 29 Jun 2023 11:18:31 +0000
-Message-ID: <240503.merged.1688037511@nixpkgs.nixlore.dev>
-In-Reply-To: <240503@nixpkgs.nixlore.dev>
-References: <240503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] gitlab-container-registry: 3.76.0 -> 3.77.0
+Date: Thu, 29 Jun 2023 11:18:38 +0000
+Message-ID: <240518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240503
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240518
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5619360467972b38b361a6d784a6c2025ca46ef3.
+Bot-based backport to `release-23.05`, triggered by a label in #238555.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240518
+base-commit: a8951cba3838131e49985e627f8179293fd6225f
