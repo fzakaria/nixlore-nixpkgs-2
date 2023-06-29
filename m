@@ -1,22 +1,26 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
-Date: Thu, 29 Jun 2023 06:45:08 +0000
-Message-ID: <240467.c1612509014@nixpkgs.nixlore.dev>
-In-Reply-To: <240467@nixpkgs.nixlore.dev>
-References: <240467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Thu, 29 Jun 2023 06:48:31 +0000
+Message-ID: <240445.rc1246185674@nixpkgs.nixlore.dev>
+In-Reply-To: <240445.patch.ca7381d5e279@nixpkgs.nixlore.dev>
+References: <240445@nixpkgs.nixlore.dev> <240445.patch.ca7381d5e279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#issuecomment-1612509014
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240445#discussion_r1246185674
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks very much for your contribution
+> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+> @@ -106,7 +106,9 @@ in stdenv.mkDerivation {
+>  
+>      mkdir -p $ext/{adapter,formatters}
+>      mv -t $ext vsix-extracted/extension/*
+> -    cp -t $ext/adapter ${adapter}/{bin,lib}/* ../adapter/*.py
+> +    cp -t $ext/adapter ${adapter}/{bin,lib}/*
+> +    cp -r ../adapter/scripts $ext/adapter
+> +    rm $ext/adapter/CMakeLists.txt
 
-qt5integration and qt5platform-plugins are part of the dtk development suite， they should be upgraded together and try to keep the same version.
-
-
- I upgraded dtk to 5.6.12 on `dde-nixos flake`  https://github.com/linuxdeepin/dde-nixos/commit/4d32aaebabada661ae6385697dcd64fdfc23b2a6
-
-At present, the DDE v23 version is basically available, but there are still some bugs, and a lot of unstable(git) version software is used. it has not been synchronized to nixpkgs for the time being
+This file does not seem to exist.
+https://github.com/NixOS/nixpkgs/pull/240445/checks?check_run_id=14641969218
