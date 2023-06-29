@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: fix build by using fmt_9
-Date: Thu, 29 Jun 2023 13:26:51 +0000
-Message-ID: <240338.merged.1688045211@nixpkgs.nixlore.dev>
-In-Reply-To: <240338@nixpkgs.nixlore.dev>
-References: <240338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.4554 -> 1.7.4658
+Date: Thu, 29 Jun 2023 13:29:24 +0000
+Message-ID: <240328.merged.1688045364@nixpkgs.nixlore.dev>
+In-Reply-To: <240328@nixpkgs.nixlore.dev>
+References: <240328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240338
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6103a665f4e7ed3856934d571c50a7b19844b6a9.
+Merged into master as 53c58a239d9ab7e986f560889f13b4f4b3089267.
