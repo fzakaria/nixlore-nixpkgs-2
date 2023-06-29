@@ -1,27 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: add plugin support
-Date: Thu, 29 Jun 2023 17:00:43 +0000
-Message-ID: <240521.rc1246906729@nixpkgs.nixlore.dev>
-In-Reply-To: <240521.rc1246592115@nixpkgs.nixlore.dev>
-References: <240521@nixpkgs.nixlore.dev> <240521.rc1246592115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Thu, 29 Jun 2023 17:00:59 +0000
+Message-ID: <240433.r1505558421@nixpkgs.nixlore.dev>
+In-Reply-To: <240433@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#discussion_r1246906729
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#pullrequestreview-1505558421
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -57,29 +64,26 @@ let
-> [...]
-> -          ln -s ${cmake} bin/cmake/linux
-> -          # bundled gdb does not find libcrypto 10
-> -          rm -rf bin/gdb/linux
-> -          ln -s ${gdb} bin/gdb/linux
-> +          ls -d $PWD/bin/gdb/linux/x64/lib/python3.8/lib-dynload/* |
-> +          xargs patchelf \
-> +            --replace-needed libssl.so.10 libssl.so \
-> +            --replace-needed libcrypto.so.10 libcrypto.so
+I'm also a cheerleader and looking forward to learning a lot from this.
 
-that's the reason why I would like a comment there :D
+As such, I started reading through this and have a few comments, mostly questions around how things work that I think can be answered as comments in the code or commit message. When I have more time, I plan to read through more (and probably ask more questions).
