@@ -1,40 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-11 -> 7.1.1-12
-Date: Thu, 29 Jun 2023 12:45:11 +0000
-Message-ID: <240530.patch.0651be6689d8@nixpkgs.nixlore.dev>
-In-Reply-To: <240530@nixpkgs.nixlore.dev>
-References: <240530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Thu, 29 Jun 2023 12:48:01 +0000
+Message-ID: <240433.c1613121711@nixpkgs.nixlore.dev>
+In-Reply-To: <240433@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240530/commits/0651be6689d85aaa97f11a30812143db7c331a6d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#issuecomment-1613121711
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-11...7.1.1-12
-(cherry picked from commit e0334495f78fd862cbb6985b25b41dd197bb462c)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > @emilazy The CF changes should also address the issue you reported in #238791. As part of the CF changes, I switched the build system to use cmake instead of using `build.py`. I’m not sure why it makes a difference, but I get the expected outputs when linking against the new CF. Please let me know if this works for you.
+> 
+> Yep, works fine :)
+> 
+> I'm unqualified to review this but I want to thank you for the immense amount of work you've put into this to ease Darwin maintenance and bring it in line with the Linux stdenv structure!
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index abad3927b2dc..3f8bf8428223 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-11";
-+  version = "7.1.1-12";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-/CZRnNy/p87sEcH94RkRYgYXexFSU0Bm809pcvDFdV4=";
-+    hash = "sha256-URwSufiTcLGWRFNOJidJyEcIPxWUSdN7yHaCiFh7GEI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Seconded! Not only a great amount of work, but also very thorough documentation of said work. It's a pleasure to follow down here from the peanut gallery.
