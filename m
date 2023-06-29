@@ -1,15 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Wed, 28 Jun 2023 23:56:43 +0000
-Message-ID: <240433.r1504383828@nixpkgs.nixlore.dev>
-In-Reply-To: <240433@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: 0.8.6 -> 0.8.7
+Date: Thu, 29 Jun 2023 00:03:49 +0000
+Message-ID: <240431.c1612255867@nixpkgs.nixlore.dev>
+In-Reply-To: <240431@nixpkgs.nixlore.dev>
+References: <240431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#pullrequestreview-1504383828
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240431#issuecomment-1612255867
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've counted 9 stages. By any chance, do you know: Is this slower or faster to bootstrap?
+Result of `nixpkgs-review pr 240431` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- martin
+```sh
+$ results/martin/bin/martin -V
+martin 0.8.7
+$ results/martin/bin/mbtiles -V
+mbtiles 0.2.2
+```
