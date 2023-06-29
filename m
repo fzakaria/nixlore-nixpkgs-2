@@ -1,15 +1,27 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/base16-schemes unstable-2022-12-16 -> unstable-2023-05-02
-Date: Thu, 29 Jun 2023 06:31:21 +0000
-Message-ID: <238995.c1612497853@nixpkgs.nixlore.dev>
-In-Reply-To: <238995@nixpkgs.nixlore.dev>
-References: <238995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysubs2: init at 1.6.1
+Date: Thu, 29 Jun 2023 06:45:30 +0000
+Message-ID: <238877.rc1246182882@nixpkgs.nixlore.dev>
+In-Reply-To: <238877.patch.cc6cb7058303@nixpkgs.nixlore.dev>
+References: <238877@nixpkgs.nixlore.dev> <238877.patch.cc6cb7058303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238995#issuecomment-1612497853
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238877#discussion_r1246182882
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TotalChaos05: There is nothing to be sorry about. Thank you for your work. Your next PR will be much easier to get merged! :-)
+> diff --git a/pkgs/development/python-modules/pysubs2/default.nix b/pkgs/development/python-modules/pysubs2/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    setuptools
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+> +    mypy
+
+mypy is a linter, is it needed to test?
