@@ -1,32 +1,31 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-optimize: mark broken
-Date: Thu, 29 Jun 2023 10:36:50 +0000
-Message-ID: <240513.patch.84a3e097c973@nixpkgs.nixlore.dev>
-In-Reply-To: <240513@nixpkgs.nixlore.dev>
-References: <240513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrscan: init at 0.1.9
+Date: Thu, 29 Jun 2023 10:38:47 +0000
+Message-ID: <240496.rc1246450103@nixpkgs.nixlore.dev>
+In-Reply-To: <240496.patch.ee5bca381eb0@nixpkgs.nixlore.dev>
+References: <240496@nixpkgs.nixlore.dev> <240496.patch.ee5bca381eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240513/commits/84a3e097c973a5ddf8d7be4f3246da8c3c973a3e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240496#discussion_r1246450103
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library has not been updated since Oct 12, 2021 and has not kept up with numpy updates.
+> diff --git a/pkgs/tools/misc/qrscan/default.nix b/pkgs/tools/misc/qrscan/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  cargoPatches = [
+> +    # half 2.3.1 requires rustc 1.70 or newer, but we're using 1.69
+> +    ./cargo.lock.patch
+> +  ];
+> +
+> +  cargoHash = "sha256-tjv6BzVeMIFC8+9CKxJ8ZpFGvMRCdfVKt4KcCkwQ04U=";
 
-(cherry picked from commit 172f721a57b5235b828d1f4cfee546ce3ecc7627)
----
- pkgs/development/python-modules/scikit-optimize/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+rustc v1.70 is landed in nixos-unstable, so this isn't needed anymore :)
 
-diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
-index 5e87c585116a..eb859c207487 100644
---- a/pkgs/development/python-modules/scikit-optimize/default.nix
-+++ b/pkgs/development/python-modules/scikit-optimize/default.nix
-@@ -39,5 +39,6 @@ buildPythonPackage rec {
-     homepage = "https://scikit-optimize.github.io/";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true; # It will fix by https://github.com/scikit-optimize/scikit-optimize/pull/1123
-   };
- }
+```suggestion
+  cargoHash = "sha256-P40IwFRtEQp6BGRgmt1x3UXtAKtWaMjR3kqhYq+p7wQ=";
+```
