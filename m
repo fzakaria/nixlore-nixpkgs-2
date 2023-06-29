@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sparrow-unwrapped: 1.7.6 -> 1.7.7
-Date: Thu, 29 Jun 2023 06:44:26 +0000
-Message-ID: <240477.patch.41f57cba1f78@nixpkgs.nixlore.dev>
-In-Reply-To: <240477@nixpkgs.nixlore.dev>
-References: <240477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
+Date: Thu, 29 Jun 2023 06:45:08 +0000
+Message-ID: <240467.c1612509014@nixpkgs.nixlore.dev>
+In-Reply-To: <240467@nixpkgs.nixlore.dev>
+References: <240467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240477/commits/41f57cba1f78f07c69d03f6d6b6d8dfeb71c306a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#issuecomment-1612509014
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/sparrow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks very much for your contribution
 
-diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
-index eecc313af6ec..d956c8dfdb42 100644
---- a/pkgs/applications/blockchains/sparrow/default.nix
-+++ b/pkgs/applications/blockchains/sparrow/default.nix
-@@ -21,11 +21,11 @@
- 
- let
-   pname = "sparrow";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchurl {
-     url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}-x86_64.tar.gz";
--    sha256 = "01ksl790i8swvj8nvl2r27bbd8kad80shsbw3di39925841dp8z3";
-+    sha256 = "07mgh6xjj8i4d2pvwldl2y586y4fw9ir0rzxr97bh379fdcfqfxa";
-   };
- 
-   launcher = writeScript "sparrow" ''
+qt5integration and qt5platform-plugins are part of the dtk development suite， they should be upgraded together and try to keep the same version.
+
+
+ I upgraded dtk to 5.6.12 on `dde-nixos flake`  https://github.com/linuxdeepin/dde-nixos/commit/4d32aaebabada661ae6385697dcd64fdfc23b2a6
+
+At present, the DDE v23 version is basically available, but there are still some bugs, and a lot of unstable(git) version software is used. it has not been synchronized to nixpkgs for the time being
