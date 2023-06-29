@@ -1,41 +1,56 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "Goetz" <goetz-dev@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CDO: 2.0.5 -> 2.2.0
-Date: Thu, 29 Jun 2023 15:59:47 +0000
-Message-ID: <240557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdo: 2.0.5 -> 2.2.0
+Date: Thu, 29 Jun 2023 15:59:48 +0000
+Message-ID: <240557.patch.b8e19af5dd30@nixpkgs.nixlore.dev>
+In-Reply-To: <240557@nixpkgs.nixlore.dev>
+References: <240557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240557/commits/b8e19af5dd30283355522c3cd14884099255391c
 X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://code.mpimet.mpg.de/news/527).
-
-Python3 is a new dependency of CDO.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240557
-base-commit: 8ba36832a7a566fe5e3240c5615a83586e317aec
+ pkgs/development/libraries/cdo/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/cdo/default.nix b/pkgs/development/libraries/cdo/default.nix
+index ece7ab2f6921..8bece077f8c5 100644
+--- a/pkgs/development/libraries/cdo/default.nix
++++ b/pkgs/development/libraries/cdo/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, curl, hdf5, netcdf, eccodes
++{ lib, stdenv, fetchurl, curl, hdf5, netcdf, eccodes, python3
+ , # build, install and link to a CDI library [default=no]
+   enable_cdi_lib ? false
+ , # build a completely statically linked CDO binary
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cdo";
+-  version = "2.0.5";
++  version = "2.2.0";
+ 
+   # Dependencies
+-  buildInputs = [ curl netcdf hdf5 ];
++  buildInputs = [ curl netcdf hdf5 python3 ];
+ 
+   src = fetchurl {
+-    url = "https://code.mpimet.mpg.de/attachments/download/26823/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-7e678cOxofDGQtrmvIx2JODFS6vkYQZNxcfaykpbDc4=";
++    url = "https://code.mpimet.mpg.de/attachments/download/28013/${pname}-${version}.tar.gz";
++    sha256 = "sha256-Z5yNEFcGyv/LoJYOxd3EoTMsG0DFL4LDk3NWmZ2PrfI=";
+   };
+ 
+  configureFlags = [
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+       There are more than 600 operators available.
+     '';
+     homepage = "https://code.mpimet.mpg.de/projects/cdo/";
+-    license = licenses.gpl2;
++    license = licenses.bsd3;
+     maintainers = [ maintainers.ltavard ];
+     platforms = with platforms; linux ++ darwin;
+   };
