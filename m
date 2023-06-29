@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmap: 7.93 -> 7.94
-Date: Thu, 29 Jun 2023 00:11:10 +0000
-Message-ID: <238960.c1612260296@nixpkgs.nixlore.dev>
-In-Reply-To: <238960@nixpkgs.nixlore.dev>
-References: <238960@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+Date: Thu, 29 Jun 2023 04:03:51 +0000
+Message-ID: <238820.c1612400912@nixpkgs.nixlore.dev>
+In-Reply-To: <238820@nixpkgs.nixlore.dev>
+References: <238820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238960#issuecomment-1612260296
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238820#issuecomment-1612400912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz please see <https://github.com/NixOS/nixpkgs/pull/240440> for the cross compilation fix. also consider linking or inlining upstream changelogs into future PRs: it makes it easier for reviewers to spot this sort of thing (dependency changes/mismatches) in advance.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-run-ida-free-with-steam-run-could-not-load-the-qt-platform-plugin-xcb-in/29783/1
