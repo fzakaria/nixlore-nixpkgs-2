@@ -1,37 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ruby.rubygems: 3.4.14 -> 3.4.15
-Date: Thu, 29 Jun 2023 19:06:32 +0000
-Message-ID: <240589.patch.4e00c6cee416@nixpkgs.nixlore.dev>
-In-Reply-To: <240589@nixpkgs.nixlore.dev>
-References: <240589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-generativeai: init at 0.1.0
+Date: Thu, 29 Jun 2023 19:11:05 +0000
+Message-ID: <240580.c1613663797@nixpkgs.nixlore.dev>
+In-Reply-To: <240580@nixpkgs.nixlore.dev>
+References: <240580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240589/commits/4e00c6cee416e3aa236c447bd8ac0ec4a391c5aa
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240580#issuecomment-1613663797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rubygems/rubygems/blob/v3.4.15/CHANGELOG.md
----
- pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 240580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index 4eef42a15149..35a09019d2b1 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rubygems";
--  version = "3.4.14";
-+  version = "3.4.15";
- 
-   src = fetchurl {
-     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    hash = "sha256-l5sYQoSKOb5NkO/J05nClKygtuZ9RfgAsmyTzCLQOYM=";
-+    hash = "sha256-OCjoZbz3En8ERq41T+bykHeoKkOGvMVVDX21kKYypKw=";
-   };
- 
-   patches = [
+  9 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python310Packages.google-ai-generativelanguage
+- python310Packages.google-ai-generativelanguage.dist
+- python310Packages.google-generativeai
+- python310Packages.google-generativeai.dist
+- python311Packages.google-ai-generativelanguage
+- python311Packages.google-ai-generativelanguage.dist
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
