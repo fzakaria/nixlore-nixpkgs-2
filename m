@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pentestgpt: init at unstable-2023-06-27
-Date: Thu, 29 Jun 2023 12:59:19 +0000
-Message-ID: <240483.rc1246587212@nixpkgs.nixlore.dev>
-In-Reply-To: <240483.patch.059e9e432c7e@nixpkgs.nixlore.dev>
-References: <240483@nixpkgs.nixlore.dev> <240483.patch.059e9e432c7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: add plugin support
+Date: Thu, 29 Jun 2023 13:00:53 +0000
+Message-ID: <240521.c1613145509@nixpkgs.nixlore.dev>
+In-Reply-To: <240521@nixpkgs.nixlore.dev>
+References: <240521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240483#discussion_r1246587212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240521#issuecomment-1613145509
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pentestgpt/default.nix b/pkgs/tools/security/pentestgpt/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    google
-> +    langchain
-> +    loguru
-> +    openai
-> +    playwright
-> +    prompt-toolkit
-> +    pycookiecheat
-> +    pytest
+> This time ofborg actually succeeded with out build failure.
 
-```suggestion
-```
+My nixpkgs-review too!
