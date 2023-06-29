@@ -1,27 +1,20 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dessix" <Dessix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcc: 0.26.0 -> 0.28.0
-Date: Thu, 29 Jun 2023 17:49:20 +0000
-Message-ID: <240520.rc1246946303@nixpkgs.nixlore.dev>
-In-Reply-To: <240520.rc1246513534@nixpkgs.nixlore.dev>
-References: <240520@nixpkgs.nixlore.dev> <240520.rc1246513534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_2.cudatoolkit: init at 12.2.0
+Date: Thu, 29 Jun 2023 17:53:39 +0000
+Message-ID: <240457.c1613586007@nixpkgs.nixlore.dev>
+In-Reply-To: <240457@nixpkgs.nixlore.dev>
+References: <240457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240520#discussion_r1246946303
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240457#issuecomment-1613586007
+X-GitHub-Login: Dessix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-> @@ -31,8 +31,11 @@ python.pkgs.buildPythonApplication rec {
-> [...]
->    ];
->  
-> -  propagatedBuildInputs = [ python.pkgs.netaddr ];
-> -  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ];
-> +  propagatedBuildInputs = [ python3.pkgs.netaddr ];
-> +  nativeBuildInputs = [
-> +    makeWrapper cmake flex bison llvmPackages.llvm.dev zip
-> +    python3.pkgs.setuptools
+@SomeoneSerge 
+> > As for the hash failures on manifest-referenced content, I have no idea.
+> 
+> Let's wait for upstream to comment
 
-done, also sorted the file's input even if I'm not sure what's standard for this
+Interestingly, the md5 for that file *does* match (`b3b07d9b0b874c09a0cafadfc32b8760`), but the sha256 does not. I wonder how that happened.
