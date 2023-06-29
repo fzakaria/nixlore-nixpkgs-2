@@ -1,86 +1,18 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages: split outputs
-Date: Thu, 29 Jun 2023 08:26:40 +0000
-Message-ID: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
-In-Reply-To: <240498@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_2.cudatoolkit: init at 12.2.0
+Date: Thu, 29 Jun 2023 08:27:22 +0000
+Message-ID: <240457.c1612623549@nixpkgs.nixlore.dev>
+In-Reply-To: <240457@nixpkgs.nixlore.dev>
+References: <240457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498/commits/d5e5246e76a54522a3bf2ff472b2205773f922b2
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240457#issuecomment-1612623549
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change which involves creating multiple outputs for CUDA
-redistributable packages.
+Hi! This PR currently adds a run-file based `cudaPackages_12_2.cudatoolkit` (which we're trying to phase out) but not the redist packages like `cudaPackages_12_2.cuda_nvcc`.
+We'd have to add the redist bit prior to merging at least because changing the default 12=12.1 to 12.2 effectively "removes" `cudaPackages_12.cuda_nvcc` that used to come from 12.0
 
-We use a script to find out, ahead of time, the outputs each redist
-package provides. From that, we are able to create multiple outputs for
-supported redist packages, allowing users to specify exactly which
-components they require.
-
-Beyond the script which finds outputs ahead of time, there is some custom
-code involved in making this happen. For example, the way Nixpkgs
-typically handles multiple outputs involves making `dev` the default
-output when available, and adding `out` to `dev`'s
-`propagatedBuildInputs`.
-
-Instead, we make each output independent of the others. If a user wants
-only to include the headers found in a redist package, they can do so by
-choosing the `dev` output. If they want to include dynamic libraries,
-they can do so by specifying the `lib` output, or `static` for static
-libraries.
-
-To avoid breakages, we continue to provide the `out` output, which
-becomes the union of all other outputs, effectively making the split
-outputs opt-in.
----
- doc/languages-frameworks/cuda.section.md      |   62 +
- .../cudatoolkit/hooks/nvcc-setup-hook.sh      |    2 +-
- .../cudatoolkit/hooks/setup-cuda-hook.sh      |    2 +-
- .../redist/build-cuda-redist-package.nix      |  146 +-
- .../cudatoolkit/redist/extension.nix          |  156 +-
- .../manifests/redistrib_features_11.4.4.json  | 1518 ++++++++++++
- .../manifests/redistrib_features_11.5.2.json  | 1536 ++++++++++++
- .../manifests/redistrib_features_11.6.2.json  | 1546 +++++++++++++
- .../manifests/redistrib_features_11.7.0.json  | 1565 +++++++++++++
- .../manifests/redistrib_features_11.8.0.json  | 1938 ++++++++++++++++
- .../manifests/redistrib_features_12.0.1.json  | 2050 +++++++++++++++++
- .../manifests/redistrib_features_12.1.1.json  | 2050 +++++++++++++++++
- .../manifests/redistrib_features_12.2.0.json  | 2030 ++++++++++++++++
- .../cudatoolkit/redist/overrides.nix          |  104 +-
- .../libraries/science/math/cudnn/generic.nix  |   76 +-
- .../libraries/science/math/magma/generic.nix  |   14 +-
- .../python-modules/torch/default.nix          |    5 +-
- 17 files changed, 14691 insertions(+), 109 deletions(-)
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
-
-[nixlore: this patch is 326014 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/extension.nix b/pkgs/development/compilers/cudatoolkit/redist/extension.nix
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d5e5246e76a54522a3bf2ff472b2205773f922b2.patch
+(I'll follow up shortly with pointers on where to find the missing stuff)
