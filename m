@@ -1,55 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
-Date: Thu, 29 Jun 2023 06:24:06 +0000
-Message-ID: <240467.c1612492166@nixpkgs.nixlore.dev>
-In-Reply-To: <240467@nixpkgs.nixlore.dev>
-References: <240467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/haskell: FAQ entry on changing profiling settings globally
+Date: Thu, 29 Jun 2023 06:26:02 +0000
+Message-ID: <240424.r1504625109@nixpkgs.nixlore.dev>
+In-Reply-To: <240424@nixpkgs.nixlore.dev>
+References: <240424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#issuecomment-1612492166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240424#pullrequestreview-1504625109
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  37 packages built:
+This was enormously useful, thank you! I was trying to figure out how to get profiling with GHC to work on aarch64-darwin. Looking forward to seeing #239548 merged.
 
-- deepin.dde-app-services
-- deepin.dde-calendar
-- deepin.dde-clipboard
-- deepin.dde-control-center
-- deepin.dde-daemon
-- deepin.dde-device-formatter
-- deepin.dde-dock
-- deepin.dde-dock.dev
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- deepin.dde-launcher
-- deepin.dde-network-core
-- deepin.dde-polkit-agent
-- deepin.dde-session-shell
-- deepin.dde-session-ui
-- deepin.deepin-album
-- deepin.deepin-calculator
-- deepin.deepin-camera
-- deepin.deepin-clone
-- deepin.deepin-compressor
-- deepin.deepin-draw
-- deepin.deepin-editor
-- deepin.deepin-image-viewer
-- deepin.deepin-movie-reborn
-- deepin.deepin-movie-reborn.dev
-- deepin.deepin-music
-- deepin.deepin-reader
-- deepin.deepin-screen-recorder
-- deepin.deepin-shortcut-viewer
-- deepin.deepin-system-monitor
-- deepin.deepin-terminal
-- deepin.deepin-voice-note
-- deepin.dpa-ext-gnomekeyring
-- deepin.qt5integration
-- deepin.qt5platform-plugins
-- deepin.startdde
-- deepin.util-dfm
+Reviewed-by: siraben <siraben@users.noreply.github.com>
