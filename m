@@ -1,15 +1,30 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/87] Merge staging-next into staging
-Date: Thu, 29 Jun 2023 20:50:01 +0000
-Message-ID: <240603.patch.c2bf547662b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/87] orc: add changelog to meta
+Date: Thu, 29 Jun 2023 20:50:02 +0000
+Message-ID: <240603.patch.c368a898f8f5@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/c2bf547662b863ab0339841cb2442342334fd104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/c368a898f8f5d3fdae717fa0d40bffb534c8f7d0
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c2bf547662b863ab0339841cb2442342334fd104 is a merge and has no patch of its own.]
+---
+ pkgs/development/compilers/orc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
+index c6dbb22b5bf1..dd1ce9d14672 100644
+--- a/pkgs/development/compilers/orc/default.nix
++++ b/pkgs/development/compilers/orc/default.nix
+@@ -58,6 +58,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "The Oil Runtime Compiler";
+     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
++    changelog = "https://cgit.freedesktop.org/gstreamer/orc/plain/RELEASE?h=${version}";
+     # The source code implementing the Marsenne Twister algorithm is licensed
+     # under the 3-clause BSD license. The rest is 2-clause BSD license.
+     license = with licenses; [ bsd3 bsd2 ];
