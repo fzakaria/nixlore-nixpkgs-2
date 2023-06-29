@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.thorlabspm100: init at 1.2.2
-Date: Thu, 29 Jun 2023 09:32:43 +0000
-Message-ID: <240501.rc1246382221@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 09:33:28 +0000
+Message-ID: <240501.rc1246383139@nixpkgs.nixlore.dev>
 In-Reply-To: <240501.patch.067aec55893b@nixpkgs.nixlore.dev>
 References: <240501@nixpkgs.nixlore.dev> <240501.patch.067aec55893b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240501#discussion_r1246382221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240501#discussion_r1246383139
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,29 @@
 > [...]
 > +
-> +buildPythonPackage rec {
-> +  version = "1.2.2";
-> +  pname = "ThorlabsPM100";
-> +
 > +  src = fetchPypi {
 > +    inherit pname version;
 > +    sha256 = "881cec8149b17c77d4af0097ee3fdb40eaeb618c876d49f1bc42c87611737967";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools-scm
 
-```suggestion
-    hash = "";
-```
-Would you please use SRI hash here?
+`setuptools-scm` should be in `nativeBuildInputs`.
