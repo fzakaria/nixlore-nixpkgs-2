@@ -1,52 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/87] python310Packages.sqlalchemy: 2.0.15 -> 2.0.17
-Date: Thu, 29 Jun 2023 20:49:43 +0000
-Message-ID: <240603.patch.ad242e48376b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/87] Merge pull request #239358 from helsinki-systems/nss_esr_latest
+Date: Thu, 29 Jun 2023 20:49:44 +0000
+Message-ID: <240603.patch.041400a99b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/ad242e48376b3578b98dae8459ca9a97e44d4d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/041400a99b7fa2f9497737f65a5f6e010c0decd2
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_16
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_17
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index a65eec40d9ef..9b15ae3ddf34 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "2.0.15";
-+  version = "2.0.17";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-05GhFearTA9At8MgmEfeXfbS3MAZ0Rmx8jER18q7fmI=";
-+    hash = "sha256-thwPqyxhojyHZpo7LK6nl69Z1B1Z6+WR1dAdlVrgiaY=";
-   };
- 
-   nativeBuildInputs =[
-@@ -113,6 +113,9 @@ buildPythonPackage rec {
-     postgresql_psycopg = [
-       psycopg
-     ];
-+    postgresql_psycopgbinary = [
-+      psycopg
-+    ];
-     pymysql = [
-       pymysql
-     ];
+[nixlore: commit 041400a99b7fa2f9497737f65a5f6e010c0decd2 is a merge and has no patch of its own.]
