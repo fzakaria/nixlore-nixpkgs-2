@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tunnelx: init at 2023-07-nix
-Date: Thu, 29 Jun 2023 11:49:34 +0000
-Message-ID: <239739.r1505123481@nixpkgs.nixlore.dev>
-In-Reply-To: <239739@nixpkgs.nixlore.dev>
-References: <239739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/prometheus/exporters: add scaphandre
+Date: Thu, 29 Jun 2023 13:24:33 +0000
+Message-ID: <239803.rc1246617166@nixpkgs.nixlore.dev>
+In-Reply-To: <239803.patch.e11f06a9517b@nixpkgs.nixlore.dev>
+References: <239803@nixpkgs.nixlore.dev> <239803.patch.e11f06a9517b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239739#pullrequestreview-1505123481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239803#discussion_r1246617166
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+> @@ -301,6 +302,21 @@ in
+>          Please specify either 'services.prometheus.exporters.sql.configuration' or
+>            'services.prometheus.exporters.sql.configFile'
+>        '';
+> +    } {
+> +      assertion = cfg.scaphandre.enable -> (pkgs.stdenv.hostPlatform.isx86_64 == true);
+> +      message = ''
+> +        Only x86_64 host platform architecture is not supported.
 
-Also please update the commit message
+I think you meant
+
+```suggestion
+        Only x86_64 host platform architecture is supported.
+```
