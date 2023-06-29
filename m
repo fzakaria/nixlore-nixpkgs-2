@@ -1,39 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-11 -> 7.1.1-12
-Date: Thu, 29 Jun 2023 06:35:48 +0000
-Message-ID: <240476.patch.e0334495f78f@nixpkgs.nixlore.dev>
-In-Reply-To: <240476@nixpkgs.nixlore.dev>
-References: <240476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfposter: move out of python-modules fix build pin pypdf2
+Date: Thu, 29 Jun 2023 06:36:11 +0000
+Message-ID: <240414.rc1246174840@nixpkgs.nixlore.dev>
+In-Reply-To: <240414.patch.39e70ab2a60a@nixpkgs.nixlore.dev>
+References: <240414@nixpkgs.nixlore.dev> <240414.patch.39e70ab2a60a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240476/commits/e0334495f78fd862cbb6985b25b41dd197bb462c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240414#discussion_r1246174840
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-11...7.1.1-12
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/pdfposter/default.nix b/pkgs/applications/misc/pdfposter/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib, python3, fetchPypi }:
+> +let
+> +  localPython = python3.override {
+> +    self = localPython;
+> +    packageOverrides = self: super: {
+> +      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index abad3927b2dc..3f8bf8428223 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-11";
-+  version = "7.1.1-12";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-/CZRnNy/p87sEcH94RkRYgYXexFSU0Bm809pcvDFdV4=";
-+    hash = "sha256-URwSufiTcLGWRFNOJidJyEcIPxWUSdN7yHaCiFh7GEI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+please put a link to the upstream merge request in a comment here
