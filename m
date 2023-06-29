@@ -1,19 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNpmPackage fails to build git dependencies
-Date: Thu, 29 Jun 2023 01:19:32 +0000
-Message-ID: <240243.c1612299836@nixpkgs.nixlore.dev>
-In-Reply-To: <240243@nixpkgs.nixlore.dev>
-References: <240243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craftos-pc: support for darwin
+Date: Thu, 29 Jun 2023 02:31:24 +0000
+Message-ID: <240092.c1612350649@nixpkgs.nixlore.dev>
+In-Reply-To: <240092@nixpkgs.nixlore.dev>
+References: <240092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240243#issuecomment-1612299836
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240092#issuecomment-1612350649
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this isn't (yet) something we can do anything about
+@siraben upon further inspection, CPC has a custom fork of liblua specifically for improved compatibility with the game itself. I don't think that replacing the custom patched Lua for a prebuilt one would work very well with the emulator.
 
-I have some questionably bad ideas to deal with specific cases of dependencies that lack integrity hashes and/or resolved URLs in lockfiles that could be generalized to this kind of problem for transitive dev deps too, but I doubt it would work well and it'll be a bit before I have the stuff together to make even that work (I'm having to rewrite lockfile fixup)
+(~~Maybe the custom Lua should get split out into its own package, `liblua-craftos` or similar?~~)
 
-Really if every dependency is not locked, there's not much we can do about it that isn't a major hack in the end
+Also, if you rebase onto master, there should be some working tests that ensure this PR's changes work properly on all platforms.
