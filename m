@@ -1,17 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Thu, 29 Jun 2023 17:00:59 +0000
-Message-ID: <240433.r1505558421@nixpkgs.nixlore.dev>
-In-Reply-To: <240433@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.20.1 -> 2.20.3
+Date: Thu, 29 Jun 2023 17:13:12 +0000
+Message-ID: <240550.c1613551999@nixpkgs.nixlore.dev>
+In-Reply-To: <240550@nixpkgs.nixlore.dev>
+References: <240550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#pullrequestreview-1505558421
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240550#issuecomment-1613551999
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also a cheerleader and looking forward to learning a lot from this.
+Result of `nixpkgs-review pr 240550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As such, I started reading through this and have a few comments, mostly questions around how things work that I think can be answered as comments in the code or commit message. When I have more time, I plan to read through more (and probably ask more questions).
+  1 package built:
+
+- spicetify-cli
