@@ -1,18 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] new python population genetics modules
-Date: Thu, 29 Jun 2023 06:36:28 +0000
-Message-ID: <240183.c1612501782@nixpkgs.nixlore.dev>
-In-Reply-To: <240183@nixpkgs.nixlore.dev>
-References: <240183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 1.16.3 -> 1.16.5, python3Packages.tika-client: 0.1.1 -> 0.2.0
+Date: Thu, 29 Jun 2023 06:56:08 +0000
+Message-ID: <240225.r1504661385@nixpkgs.nixlore.dev>
+In-Reply-To: <240225@nixpkgs.nixlore.dev>
+References: <240225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#issuecomment-1612501782
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240225#pullrequestreview-1504661385
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please add `pytestCheckHook`, etc. to `nativeCheckInputs`, as the tests may not run?
+Approved.
 
-Then the commit message should be `python310Packages.xxx` for ofborg to build it properly.
-see, https://github.com/NixOS/nixpkgs/pull/240343
+- [x] `nixosTests.paperless` succeeds on `x86_64-linux`.
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
