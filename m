@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bottombar: init at 1.0
-Date: Thu, 29 Jun 2023 11:15:46 +0000
-Message-ID: <240337.rc1246482370@nixpkgs.nixlore.dev>
-In-Reply-To: <240337.rc1246481947@nixpkgs.nixlore.dev>
-References: <240337@nixpkgs.nixlore.dev> <240337.rc1246481947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.1.0 -> 16.1.1
+Date: Thu, 29 Jun 2023 11:18:31 +0000
+Message-ID: <240503.merged.1688037511@nixpkgs.nixlore.dev>
+In-Reply-To: <240503@nixpkgs.nixlore.dev>
+References: <240503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240337#discussion_r1246482370
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240503
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nutils/default.nix b/pkgs/development/python-modules/nutils/default.nix
-> @@ -44,6 +51,7 @@ buildPythonPackage rec {
->  
->    meta = with lib; {
->      description = "Numerical Utilities for Finite Element Analysis";
-> +    changelog = "https://github.com/evalf/bottombar/releases/tag/v${version}";
->      homepage = "https://www.nutils.org/";
->      license = licenses.mit;
->      broken = stdenv.hostPlatform.isAarch64;
-
-And the changelog linked is wrong.
+Merged into master as 5619360467972b38b361a6d784a6c2025ca46ef3.
