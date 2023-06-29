@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Linux kernel updates 2023-06-28
-Date: Thu, 29 Jun 2023 08:01:19 +0000
-Message-ID: <240397.c1612591533@nixpkgs.nixlore.dev>
-In-Reply-To: <240397@nixpkgs.nixlore.dev>
-References: <240397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] brave: 1.52.126 -> 1.52.129
+Date: Thu, 29 Jun 2023 08:08:00 +0000
+Message-ID: <240493.merged.1688026080@nixpkgs.nixlore.dev>
+In-Reply-To: <240493@nixpkgs.nixlore.dev>
+References: <240493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240397#issuecomment-1612591533
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240493
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-240397-to-release-23.05 origin/release-23.05
-cd .worktree/backport-240397-to-release-23.05
-git checkout -b backport-240397-to-release-23.05
-ancref=$(git merge-base 82a4b569eaddf176561ed108b10e9161583ab4c8 0b4e493e58bf92b9784f5c0d562489364d0733e7)
-git cherry-pick -x $ancref..0b4e493e58bf92b9784f5c0d562489364d0733e7
-```
+Merged into release-23.05 as 9cafd95ff154b7c4497d0e3a9f8a19de2c370385.
