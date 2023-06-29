@@ -1,51 +1,66 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] linux_5_15: apply patch to fix amdgpu
-Date: Thu, 29 Jun 2023 18:59:52 +0000
-Message-ID: <240588.patch.bbce10106f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] linux_6_3_hardened: expose package
+Date: Thu, 29 Jun 2023 18:59:53 +0000
+Message-ID: <240588.patch.f906c8acfeb6@nixpkgs.nixlore.dev>
 In-Reply-To: <240588@nixpkgs.nixlore.dev>
 References: <240588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240588/commits/bbce10106f1be853b59bb7dcd017468de8c74e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240588/commits/f906c8acfeb6809035b3f6c97827e299ead39b5f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #240017
-
-(cherry picked from commit f193e0b8207e36fb3c6cc647fd441c11c6d22b98)
+(cherry picked from commit 0b4e493e58bf92b9784f5c0d562489364d0733e7)
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 8 ++++++++
- pkgs/top-level/linux-kernels.nix          | 1 +
- 2 files changed, 9 insertions(+)
+ nixos/tests/kernel-generic.nix   | 1 +
+ pkgs/top-level/all-packages.nix  | 2 ++
+ pkgs/top-level/linux-kernels.nix | 2 ++
+ 3 files changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 972235c7f852..2b46be2199a8 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -66,4 +66,12 @@
-       hash = "sha256-DYPWgraXPNeFkjtuDYkFXHnCJ4yDewrukM2CCAqC2BE=";
-     };
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 3e74554de339..82d9118c6fb1 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -31,6 +31,7 @@ let
+       linux_5_10_hardened
+       linux_5_15_hardened
+       linux_6_1_hardened
++      linux_6_3_hardened
+ 
+       linux_testing;
    };
-+
-+  fix-amdgpu-5_15 = {
-+    name = "fix-amdgpu-crash";
-+    patch = fetchpatch {
-+      url = "https://lore.kernel.org/stable/20230628111636.23300-1-mario.limonciello@amd.com/raw";
-+      sha256 = "sha256-eAzy+bMiOJwzssOuvrMu7gmmV3PZezaDuVwwx7zNt6M=";
-+    };
-+  };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9a5d6d82ff7..72a48bb61b1e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27046,6 +27046,8 @@ with pkgs;
+   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
+   linuxPackages_6_1_hardened = linuxKernel.packages.linux_6_1_hardened;
+   linux_6_1_hardened = linuxKernel.kernels.linux_6_1_hardened;
++  linuxPackages_6_3_hardened = linuxKernel.packages.linux_6_3_hardened;
++  linux_6_3_hardened = linuxKernel.kernels.linux_6_3_hardened;
+ 
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 217859245c81..38b2e901ed36 100644
+index 38b2e901ed36..40a8ff3020c5 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -154,6 +154,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.fix-amdgpu-5_15
-       ];
-     };
+@@ -271,6 +271,7 @@ in {
+     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
+     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
+     linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
++    linux_6_3_hardened = hardenedKernelFor kernels.linux_6_3 { };
  
+   } // lib.optionalAttrs config.allowAliases {
+     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11";
+@@ -625,6 +626,7 @@ in {
+     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
+     linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
+     linux_6_1_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_1 { });
++    linux_6_3_hardened = recurseIntoAttrs (packagesFor kernels.linux_6_3_hardened);
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
