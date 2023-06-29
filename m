@@ -1,83 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.encodec: init at 0.1.1
-Date: Thu, 29 Jun 2023 01:28:42 +0000
-Message-ID: <240450.patch.36af4adf9d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.wandb: disable timing sensitive test
+Date: Thu, 29 Jun 2023 01:28:43 +0000
+Message-ID: <240450.patch.cb39db122479@nixpkgs.nixlore.dev>
 In-Reply-To: <240450@nixpkgs.nixlore.dev>
 References: <240450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240450/commits/36af4adf9d7dbc862cdf4fc2dbab0295ac28da07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240450/commits/cb39db1224796fd17a8e5ca12a0349166178377c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EnCodec: High Fidelity Neural Audio Compression
+wandb> ______________________________ test_login_timeout ______________________________
+wandb> [gw3] linux -- Python 3.10.12 /nix/store/1r6n7v2wam7gkr18gxccpg7p5ywgw551-python3-3.10.12/bin/python3.10
+wandb>
+wandb> mock_tty = <function mock_tty.<locals>.setup_fn at 0x7ffe258248b0>
+wandb>
+wandb>     def test_login_timeout(mock_tty):
+wandb>         mock_tty("junk\nmore\n")
+wandb>         start_time = time.time()
+wandb>         ret = wandb.login(timeout=4)
+wandb>         elapsed = time.time() - start_time
+wandb> >       assert 2 < elapsed < 15
+wandb> E       assert 15.33935809135437 < 15
+wandb>
+wandb> /build/source/tests/pytest_tests/unit_tests/test_wandb_login.py:78: AssertionError
 ---
- .../python-modules/encodec/default.nix        | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/encodec/default.nix
+ pkgs/development/python-modules/wandb/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/encodec/default.nix b/pkgs/development/python-modules/encodec/default.nix
-new file mode 100644
-index 000000000000..930878782f60
---- /dev/null
-+++ b/pkgs/development/python-modules/encodec/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# dependencies
-+, einops
-+, numpy
-+, torch-bin
-+, torchaudio-bin
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "encodec";
-+  version = "0.1.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "facebookresearch";
-+    repo = "encodec";
-+    rev = "v${version}";
-+    hash = "sha256-+iJZkX1HoyuNFu9VRxMO6aAzNQybkH9lrQJ5Ao9+/CY=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    einops
-+    numpy
-+    torch-bin
-+    torchaudio-bin
-+  ];
-+
-+  pythonImportsCheck = [ "encodec" ];
-+
-+  # requires model data from the internet
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "State-of-the-art deep learning based audio codec supporting both mono 24 kHz audio and stereo 48 kHz audio";
-+    homepage = "https://github.com/facebookresearch/encodec";
-+    changelog = "https://github.com/facebookresearch/encodec/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71b66cd0b074..66df6cf075e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3260,6 +3260,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index aeeece5151a3..9ccb68067b72 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -256,9 +256,12 @@ buildPythonPackage rec {
+     "tests/pytest_tests/unit_tests/test_lib/test_filesystem.py"
+   ];
  
-   enamlx = callPackage ../development/python-modules/enamlx { };
+-  # Disable test that fails on darwin due to issue with python3Packages.psutil:
+-  # https://github.com/giampaolo/psutil/issues/1219
+-  disabledTests = lib.optionals stdenv.isDarwin [
++  disabledTests = [
++    # Timing sensitive
++    "test_login_timeout"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Disable test that fails on darwin due to issue with python3Packages.psutil:
++    # https://github.com/giampaolo/psutil/issues/1219
+     "test_tpu_system_stats"
+   ];
  
-+  encodec = callPackage ../development/python-modules/encodec { };
-+
-   energyflip-client = callPackage ../development/python-modules/energyflip-client { };
- 
-   energyflow = callPackage ../development/python-modules/energyflow { };
