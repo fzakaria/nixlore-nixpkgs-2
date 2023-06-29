@@ -1,40 +1,55 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <me@ankhers.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.31.0 -> 0.32.3
-Date: Thu, 29 Jun 2023 17:33:04 +0000
-Message-ID: <240570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.31.0 -> 0.32.3
+Date: Thu, 29 Jun 2023 17:33:05 +0000
+Message-ID: <240570.patch.8e367709d427@nixpkgs.nixlore.dev>
+In-Reply-To: <240570@nixpkgs.nixlore.dev>
+References: <240570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240570/commits/8e367709d4276631fcf41e8219864605f7765830
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://community.anytype.io/t/anytype-desktop-0-32-0-released/9468
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240570
-base-commit: 9f6b9f0864ec231188cc79e3a994c6826e247dfb
+ pkgs/applications/misc/anytype/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index fd0efc3f29f5..00728866d554 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "anytype";
+-  version = "0.31.0";
++  version = "0.32.3";
+   name = "Anytype-${version}";
+   nameExecutable = pname;
+   src = fetchurl {
+-    url = "https://at9412003.fra1.digitaloceanspaces.com/Anytype-${version}.AppImage";
++    url = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-${version}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-s8al0R9G478A+PymQcdcdRpw6tpKkG+WIZsXZYEvf/o=";
++    sha256 = "sha256-usRGwQuYNETQu+a23UeW384tOFXLfsjO6Tc+57utCvk=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in
+@@ -20,11 +20,11 @@ appimageTools.wrapType2 {
+ 
+   extraInstallCommands = ''
+     mv $out/bin/${name} $out/bin/${pname}
+-    install -m 444 -D ${appimageContents}/anytype2.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/anytype2.desktop \
++    install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/anytype.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/anytype2.png \
+-      $out/share/icons/hicolor/512x512/apps/anytype2.png
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/anytype.png \
++      $out/share/icons/hicolor/512x512/apps/anytype.png
+   '';
+ 
+   meta = with lib; {
