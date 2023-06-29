@@ -1,16 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 16.1.0 -> 16.1.1
-Date: Thu, 29 Jun 2023 11:19:11 +0000
-Message-ID: <240503.c1612933859@nixpkgs.nixlore.dev>
-In-Reply-To: <240503@nixpkgs.nixlore.dev>
-References: <240503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prefetch-npm-deps: use isahc instead of ureq
+Date: Thu, 29 Jun 2023 11:20:57 +0000
+Message-ID: <240419.c1612937298@nixpkgs.nixlore.dev>
+In-Reply-To: <240419@nixpkgs.nixlore.dev>
+References: <240419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240503#issuecomment-1612933859
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240419#issuecomment-1612937298
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #240519
+OK. I've built npm package successfully. What I did:
+
+* Run `nix repl github:NixOS/nixpkgs/d0ae6f88dac6573d72e796bc77a272f872760617#legacyPackages.x86_64-linux`
+* `:bl vscode-langservers-extracted.override {vscode=pkgs.vscodium;}`
+
+Package was built successfully. SSL part (ignoring SSL certificates completely if output hash is known) also works (my proxy intercepts ssl certificates, so cacert from nixpkgs wouldn't work).
