@@ -1,28 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pgvector: init at 0.1.8
-Date: Thu, 29 Jun 2023 13:36:50 +0000
-Message-ID: <240361.rc1246633478@nixpkgs.nixlore.dev>
-In-Reply-To: <240361.rc1246456708@nixpkgs.nixlore.dev>
-References: <240361@nixpkgs.nixlore.dev> <240361.rc1246456708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aranet4: 2.2.0 -> 2.2.2
+Date: Thu, 29 Jun 2023 13:37:10 +0000
+Message-ID: <240525.c1613198290@nixpkgs.nixlore.dev>
+In-Reply-To: <240525@nixpkgs.nixlore.dev>
+References: <240525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240361#discussion_r1246633478
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240525#issuecomment-1613198290
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgvector/default.nix b/pkgs/development/python-modules/pgvector/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    asyncpg
-> +    django
-> +    (postgresql.withPackages (p: with p; [ pgvector ]))
-> +    postgresqlTestHook
-> +    psycopg
-> +    psycopg2
-> +    pytestCheckHook
+Result of `nixpkgs-review pr 240525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good catch!
-I added it.
+  5 packages built:
+
+- home-assistant-component-tests.aranet
+- python310Packages.aranet4
+- python310Packages.aranet4.dist
+- python311Packages.aranet4
+- python311Packages.aranet4.dist
