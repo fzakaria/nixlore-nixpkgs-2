@@ -1,15 +1,29 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Rust docs: Compiling a single workspace member
-Date: Thu, 29 Jun 2023 16:34:53 +0000
-Message-ID: <180322.c1613504512@nixpkgs.nixlore.dev>
-In-Reply-To: <180322@nixpkgs.nixlore.dev>
-References: <180322@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2023 16:36:01 +0000
+Message-ID: <180322.rc1246878878@nixpkgs.nixlore.dev>
+In-Reply-To: <180322.patch.aaca0aa11ede@nixpkgs.nixlore.dev>
+References: <180322@nixpkgs.nixlore.dev> <180322.patch.aaca0aa11ede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322#issuecomment-1613504512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322#discussion_r1246878878
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @NixOS/documentation-team for review
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -213,6 +213,36 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +
+> +  buildAndTestSubdir = "bar/baz";
+> +  
+> +  # ...
+> +}
+> +```
+> +
+> +
+
+```suggestion
+```
+there is one new line too much
