@@ -1,15 +1,15 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/87] Merge pull request #239978 from K900/let-there-be-i915
-Date: Thu, 29 Jun 2023 20:50:23 +0000
-Message-ID: <240603.patch.43a04c965df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/87] Merge pull request #240006 from 999eagle/fix/pypy-cryptography
+Date: Thu, 29 Jun 2023 20:50:24 +0000
+Message-ID: <240603.patch.0fa11bf12ded@nixpkgs.nixlore.dev>
 In-Reply-To: <240603@nixpkgs.nixlore.dev>
 References: <240603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/43a04c965df04d967587c774ddbffb9f14943001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240603/commits/0fa11bf12ded26548fb07df3c84b62d4649571ff
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43a04c965df04d967587c774ddbffb9f14943001 is a merge and has no patch of its own.]
+[nixlore: commit 0fa11bf12ded26548fb07df3c84b62d4649571ff is a merge and has no patch of its own.]
