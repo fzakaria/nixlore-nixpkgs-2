@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.strenum: 0.4.10 -> 0.4.15
-Date: Fri, 30 Jun 2023 08:46:14 +0000
-Message-ID: <240674.c1614336030@nixpkgs.nixlore.dev>
-In-Reply-To: <240674@nixpkgs.nixlore.dev>
-References: <240674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
+Date: Fri, 30 Jun 2023 08:47:09 +0000
+Message-ID: <240683.rc1247610281@nixpkgs.nixlore.dev>
+In-Reply-To: <240683@nixpkgs.nixlore.dev>
+References: <240683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240674#issuecomment-1614336030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#discussion_r1247610281
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
+> @@ -1,70 +1,52 @@
+> [...]
+> -  inherit nativeBuildInputs buildInputs;
+> +  # For several reasons building cockroach from source has become
+> +  # nearly imposible. See https://github.com/NixOS/nixpkgs/pull/152626
+> +  # Therefore we use the pre-build release binary and wrap it with buildFHSUserEnv to
+> +  # work on nix.
+> +  # You can generate the hashes with
+> +  # nix-prefetch-url --type sha256 --unpack ...
+> +  src = fetchTarball (lib.getAttr stdenv.system {
 
-  13 packages built:
-
-- libei
-- python310Packages.limiter
-- python310Packages.limiter.dist
-- python310Packages.spyse-python
-- python310Packages.spyse-python.dist
-- python310Packages.strenum
-- python310Packages.strenum.dist
-- python311Packages.limiter
-- python311Packages.limiter.dist
-- python311Packages.spyse-python
-- python311Packages.spyse-python.dist
-- python311Packages.strenum
-- python311Packages.strenum.dist
+`fetchTarball` is forbidden in restricted mode. Use `fetchurl` instead.
