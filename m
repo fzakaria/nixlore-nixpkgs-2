@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Pantheon updates 2023-06-30
-Date: Fri, 30 Jun 2023 08:07:15 +0000
-Message-ID: <240631.c1614289546@nixpkgs.nixlore.dev>
-In-Reply-To: <240631@nixpkgs.nixlore.dev>
-References: <240631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
+Date: Fri, 30 Jun 2023 08:09:01 +0000
+Message-ID: <240683.c1614291544@nixpkgs.nixlore.dev>
+In-Reply-To: <240683@nixpkgs.nixlore.dev>
+References: <240683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240631#issuecomment-1614289546
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#issuecomment-1614291544
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+@ofborg build cockroachdb
