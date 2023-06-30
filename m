@@ -1,27 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roomeqwizard: 5.20.5 -> 5.20.13
-Date: Fri, 30 Jun 2023 10:04:14 +0000
-Message-ID: <239267.rc1247693457@nixpkgs.nixlore.dev>
-In-Reply-To: <239267.rc1247636617@nixpkgs.nixlore.dev>
-References: <239267@nixpkgs.nixlore.dev> <239267.rc1247636617@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 10:05:09 +0000
+Message-ID: <239267.r1506907986@nixpkgs.nixlore.dev>
+In-Reply-To: <239267@nixpkgs.nixlore.dev>
+References: <239267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239267#discussion_r1247693457
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239267#pullrequestreview-1506907986
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
-> @@ -69,13 +71,17 @@ stdenv.mkDerivation rec {
-> [...]
->      runHook preInstall
->  
->      mkdir -p $out/bin $out/lib/udev/rules.d $out/share/icons/hicolor/256x256/apps
->      makeWrapper $out/share/roomeqwizard/roomeqwizard $out/bin/roomeqwizard \
->        --set INSTALL4J_JAVA_HOME_OVERRIDE ${jdk8} \
-> -      --prefix PATH : ${lib.makeBinPath [ coreutils gnused gawk ]}
-> +      --prefix PATH : ${lib.makeBinPath [ coreutils gnused gawk ]} \
-> +      --prefix GTK_PATH : "${gnome-themes-extra}/lib/gtk-2.0"
+Approved.
 
-fair point, removing the "cosmetic" commits (that don't affect the cosmetics xD)
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
