@@ -1,62 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlto: fix build with clang 16
-Date: Fri, 30 Jun 2023 03:38:26 +0000
-Message-ID: <240644.patch.75f431fb84e4@nixpkgs.nixlore.dev>
-In-Reply-To: <240644@nixpkgs.nixlore.dev>
-References: <240644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensp: fix build with clang 16
+Date: Fri, 30 Jun 2023 03:40:25 +0000
+Message-ID: <240645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240644/commits/75f431fb84e45c4830b803dbd6dd75f6baf4db1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240645
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix implicit `int` on `main` and `static` declarations. Clang 16 reports
-these as errors.
----
- pkgs/tools/typesetting/xmlto/default.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
-index 5c34ff7554d3..09597be8540d 100644
---- a/pkgs/tools/typesetting/xmlto/default.nix
-+++ b/pkgs/tools/typesetting/xmlto/default.nix
-@@ -1,5 +1,5 @@
--{ fetchurl, lib, stdenv, libxml2, libxslt
--, docbook_xml_dtd_45, docbook_xsl, w3m
-+{ fetchurl, fetchpatch, lib, stdenv, libxml2, libxslt
-+, docbook_xml_dtd_45, docbook_xsl, flex, w3m
- , bash, getopt, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-@@ -10,6 +10,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0xhj8b2pwp4vhl9y16v3dpxpsakkflfamr191mprzsspg4xdyc0i";
-   };
- 
-+  # Note: These patches modify `xmlif/xmlif.l`, which requires `flex` to be rerun.
-+  patches = [
-+    # Fixes implicit `int` on `main`, which is an error with clang 16.
-+    (fetchpatch {
-+      url = "https://pagure.io/xmlto/c/8e34f087bf410bcc5fe445933d6ad9bae54f24b5.patch";
-+      hash = "sha256-z5riDBZBVuFeBcjI++dAl3nTIgOPau4Gag0MJbYt+cc=";
-+    })
-+    # Fixes implicit `int` on `ifsense`, which is also an error with clang 16.
-+    (fetchpatch {
-+      url = "https://pagure.io/xmlto/c/1375e2df75530cd198bd16ac3de38e2b0d126276.patch";
-+      hash = "sha256-fM6ZdTigrcC9cbXiKu6oa5Hs71mrREockB1wRlw6nDk=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs xmlif/test/run-test
- 
-@@ -23,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   # `libxml2' provides `xmllint', needed at build-time and run-time.
-   # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
--  nativeBuildInputs = [ makeWrapper getopt ];
-+  nativeBuildInputs = [ makeWrapper flex getopt ];
-   buildInputs = [ libxml2 libxslt docbook_xml_dtd_45 docbook_xsl ];
- 
-   postInstall = ''
+There are two issues preventing a build with clang 16:
+* The configure scripts are too old and generate invalid `config.h`. This is fixed by using `autoreconfHook` with clang.
+* Use of the `register` storage class specifier, which is not allowed in C++17 (the default when building with clang 16). This is fixed by removing that usage.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240645
+base-commit: f6242f9557d49887bdd5cf881f8f9472e13d5890
