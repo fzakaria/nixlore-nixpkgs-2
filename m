@@ -1,44 +1,78 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: Make configurePlatforms control env vars instead
-Date: Fri, 30 Jun 2023 02:49:34 +0000
-Message-ID: <240637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: Make `configurePlatforms` control env vars instead
+Date: Fri, 30 Jun 2023 02:49:35 +0000
+Message-ID: <240637.patch.82c1eb845285@nixpkgs.nixlore.dev>
+In-Reply-To: <240637@nixpkgs.nixlore.dev>
+References: <240637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240637/commits/82c1eb8452858db74e978f60a23fe2669ecbe730
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and slightly modified (no configurePlatforms change) https://github.com/NixOS/nixpkgs/pull/60166
-
-I have no particular use for this, just helping out @Ericson2314
+Then we don't run the risk of stomping over non-autotools.
 
 Co-authored-by: Artturin <Artturin@artturin.com>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240637
-base-commit: f6242f9557d49887bdd5cf881f8f9472e13d5890
+ pkgs/stdenv/generic/make-derivation.nix | 30 +++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 232ba2f8a8ac..5fb402238fca 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -118,6 +118,11 @@ let
+   configurePlatforms ? lib.optionals
+     (stdenv.hostPlatform != stdenv.buildPlatform || config.configurePlatformsByDefault)
+     [ "build" "host" ]
++, # By default we use env var, since this works for autoconf and won't mess
++  # up other build systems. But some of those other build systems also accept
++  # `--build` and `--host`, and those alone, and so we still have the
++  # `configureFlags` method too.
++  configurePlatformsMethod ? "env-vars"
+ 
+ # TODO(@Ericson2314): Make unconditional / resolve #33599
+ # Check phase
+@@ -357,12 +362,14 @@ else let
+       propagatedBuildInputs       = lib.elemAt (lib.elemAt propagatedDependencies 1) 1;
+       depsTargetTargetPropagated  = lib.elemAt (lib.elemAt propagatedDependencies 2) 0;
+ 
+-      # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
++       # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+       configureFlags = let inherit (lib) optional elem; in
+         configureFlags
+-        ++ optional (elem "build"  configurePlatforms) "--build=${stdenv.buildPlatform.config}"
+-        ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+-        ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
++        ++ lib.optionals (configurePlatformsMethod == "configure-flags") (lib.concatLists [
++          (optional (elem "build" configurePlatforms) "--build=${stdenv.buildPlatform.config}")
++          (optional (elem "host" configurePlatforms) "--host=${stdenv.hostPlatform.config}")
++          (optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}")
++        ]);
+ 
+       cmakeFlags =
+         cmakeFlags
+@@ -411,6 +418,21 @@ else let
+       inherit doCheck doInstallCheck;
+ 
+       inherit outputs;
++    } // lib.optionalAttrs (configurePlatformsMethod == "env-var") {
++      # We use autoconf-style env vars not `--{build,host,arget}` configure
++      # flags to avoid interfering with packages that don't accept those.
++      build_alias =
++        if lib.elem "build" configurePlatforms
++        then stdenv.buildPlatform.config
++        else null;
++      host_alias =
++        if lib.elem "host" configurePlatforms
++        then stdenv.hostPlatform.config
++        else null;
++      target_alias =
++        if lib.elem "target" configurePlatforms
++        then stdenv.targetPlatform.config
++        else null;
+     } // lib.optionalAttrs (__contentAddressed) {
+       inherit __contentAddressed;
+       # Provide default values for outputHashMode and outputHashAlgo because
