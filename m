@@ -1,40 +1,82 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "StepBroBD" <Hi@StepBroBD.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coconutbattery: init at 3.9.12
-Date: Fri, 30 Jun 2023 00:28:04 +0000
-Message-ID: <240621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coconutbattery: init at 3.9.12
+Date: Fri, 30 Jun 2023 00:28:05 +0000
+Message-ID: <240621.patch.271969a12e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <240621@nixpkgs.nixlore.dev>
+References: <240621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240621/commits/271969a12e4bbab47fc31b3541604a5b9bf5fb08
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-added new darwin only package, coconutbattery https://www.coconut-flavour.com/coconutbattery
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240621
-base-commit: 4ffc4dc91838df228c8214162c106c24ec8fe03f
+ .../darwin/coconutbattery/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/coconutbattery/default.nix
+
+diff --git a/pkgs/os-specific/darwin/coconutbattery/default.nix b/pkgs/os-specific/darwin/coconutbattery/default.nix
+new file mode 100644
+index 000000000000..69302baa92eb
+--- /dev/null
++++ b/pkgs/os-specific/darwin/coconutbattery/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenvNoCC
++, fetchzip
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "coconutbattery";
++  version = "3.9.12";
++
++  src = fetchzip {
++    url = "https://coconut-flavour.com/downloads/coconutBattery_${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}.zip";
++    hash = "sha256-8WxGjZbxUqchSIfvpK2RLifn7/TD5nau5hgMzLUiV2o=";
++  };
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications/coconutBattery.app
++    cp -R . $out/Applications/coconutBattery.app
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "The standard for battery reading since 2005";
++    longDescription = ''
++      With coconutBattery you are always aware of your current battery health.
++      It shows you live information about the battery quality in your Mac, iPhone and iPad.
++    '';
++    homepage = "https://www.coconut-flavour.com/coconutbattery";
++    license = with licenses; [ unfree ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ stepbrobd ];
++    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b940d883ff73..14ca6d0cb972 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27039,6 +27039,8 @@ with pkgs;
+ 
+   cockroachdb = callPackage ../servers/sql/cockroachdb { };
+ 
++  coconutbattery = callPackage ../os-specific/darwin/coconutbattery { };
++
+   conky = callPackage ../os-specific/linux/conky ({
+     lua = lua5_3_compat;
+     inherit (linuxPackages.nvidia_x11.settings) libXNVCtrl;
