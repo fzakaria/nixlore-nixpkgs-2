@@ -1,30 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coconutbattery: init at 3.9.12
-Date: Fri, 30 Jun 2023 00:58:58 +0000
-Message-ID: <240621.rc1247296273@nixpkgs.nixlore.dev>
-In-Reply-To: <240621.patch.271969a12e4b@nixpkgs.nixlore.dev>
-References: <240621@nixpkgs.nixlore.dev> <240621.patch.271969a12e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: unset QT_SCREEN_SCALE_FACTORS in wrapper
+Date: Fri, 30 Jun 2023 01:05:01 +0000
+Message-ID: <240623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240621#discussion_r1247296273
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240623
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/coconutbattery/default.nix b/pkgs/os-specific/darwin/coconutbattery/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +}:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "coconutbattery";
-> +  version = "3.9.12";
-> +
-> +  src = fetchzip {
-> +    url = "https://coconut-flavour.com/downloads/coconutBattery_${lib.strings.stringAsChars (x: if x == "." then "" else x) version}.zip";
+Fixes https://github.com/NixOS/nixpkgs/issues/239814 Icons in Telegram Desktop pixelated when using display scaling in KDE
 
-```suggestion
-    url = "https://coconut-flavour.com/downloads/coconutBattery_${builtins.replaceStrings [ "." ] [ "" ] version}.zip";
-```
-I think `builtins.replaceStrings` is often used for such replacements.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240623
+base-commit: 0e6af000c4aa78ba52efe0fa7d759a39ac835f91
