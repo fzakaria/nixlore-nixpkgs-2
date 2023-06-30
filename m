@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/gnome: Document how python nautilus extensions work
-Date: Fri, 30 Jun 2023 19:10:33 +0000
-Message-ID: <240780.rc1248207137@nixpkgs.nixlore.dev>
-In-Reply-To: <240780.patch.ba5c50be49fd@nixpkgs.nixlore.dev>
-References: <240780@nixpkgs.nixlore.dev> <240780.patch.ba5c50be49fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: fix `_PYTHON_SYSCONFIGDATA_NAME` on armv7l with musl
+Date: Fri, 30 Jun 2023 19:10:43 +0000
+Message-ID: <240770.c1615092300@nixpkgs.nixlore.dev>
+In-Reply-To: <240770@nixpkgs.nixlore.dev>
+References: <240770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240780#discussion_r1248207137
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240770#issuecomment-1615092300
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.md b/nixos/modules/services/x11/desktop-managers/gnome.md
-> @@ -116,6 +116,37 @@ Unfortunately, we lack a way for these to be managed in a completely declarative
-> [...]
-> +  nautilus-open-any-terminal
-> +];
-> +services.xserver.desktopManager.gnome.extraGSettingsOverridePackages = with pkgs; [
-> +  nautilus-open-any-terminal
-> +];
-> +```
-> +
-> +In fact, any package that includes a python script at `/share/nautilus-python/extensions`, will provide a nautilus Python extension. Other examples include:
-
-Maybe we should also have a `nautilus-python` module that adds this to `pathsToLink`.
+Do you want this PR to be backported?
