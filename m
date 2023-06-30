@@ -1,27 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
-Date: Fri, 30 Jun 2023 08:45:09 +0000
-Message-ID: <240683.rc1247608057@nixpkgs.nixlore.dev>
-In-Reply-To: <240683@nixpkgs.nixlore.dev>
-References: <240683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.html-sanitizer: 1.9.3 -> 2.1
+Date: Fri, 30 Jun 2023 08:45:41 +0000
+Message-ID: <240675.c1614335287@nixpkgs.nixlore.dev>
+In-Reply-To: <240675@nixpkgs.nixlore.dev>
+References: <240675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#discussion_r1247608057
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240675#issuecomment-1614335287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
-> @@ -1,70 +1,52 @@
-> [...]
-> +    x86_64-darwin = {
-> +      name = "cockroach-release-${version}";
-> +      url = "https://binaries.cockroachdb.com/cockroach-v${version}.darwin-10.9-amd64.tgz";
-> +      sha256 = "0k8q8aszik437x7if4y3z19rwdkb0mra9w5gip00v0y673hsajpf";
-> +    };
-> +    aarch64-darwin = {
-> +      name = "cockroach-release-${version}";
-> +      url = "https://binaries.cockroachdb.com/cockroach-v${version}.darwin-11.0-arm64.tgz";
+Result of `nixpkgs-review pr 240675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Any reason why these are different darwin versions?
+  5 packages built:
+
+- mirage-im
+- python310Packages.html-sanitizer
+- python310Packages.html-sanitizer.dist
+- python311Packages.html-sanitizer
+- python311Packages.html-sanitizer.dist
