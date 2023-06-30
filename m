@@ -1,15 +1,28 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{sshd,thelounge,ttyd,proxmox-image}: fix example rendering
-Date: Fri, 30 Jun 2023 18:24:43 +0000
-Message-ID: <240754.merged.1688149483@nixpkgs.nixlore.dev>
-In-Reply-To: <240754@nixpkgs.nixlore.dev>
-References: <240754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mss: 7.0.1 -> 9.0.1
+Date: Fri, 30 Jun 2023 18:25:43 +0000
+Message-ID: <240772.c1615033168@nixpkgs.nixlore.dev>
+In-Reply-To: <240772@nixpkgs.nixlore.dev>
+References: <240772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240754
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240772#issuecomment-1615033168
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05b84a2b837d772b6c2b1218f7e6df91fe4dd7f0.
+Result of `nixpkgs-review pr 240772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- python310Packages.mss
+- python310Packages.mss.dist
+- python310Packages.pyscreenshot
+- python310Packages.pyscreenshot.dist
+- python311Packages.mss
+- python311Packages.mss.dist
+- python311Packages.pyscreenshot
+- python311Packages.pyscreenshot.dist
+- yubioath-flutter
+- yubioath-flutter.debug
