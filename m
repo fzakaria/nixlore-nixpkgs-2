@@ -1,51 +1,46 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "terrorbyte" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbst: 0.1.5 -> 0.2.1
-Date: Fri, 30 Jun 2023 02:37:42 +0000
-Message-ID: <240633.patch.a8e7b9684f1a@nixpkgs.nixlore.dev>
-In-Reply-To: <240633@nixpkgs.nixlore.dev>
-References: <240633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwmblocks-async: init at 2773129
+Date: Fri, 30 Jun 2023 02:39:03 +0000
+Message-ID: <240634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240633/commits/a8e7b9684f1ad62fc200eb0ce3ad11308cb91802
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240634
+X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kbst/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/kbst/default.nix b/pkgs/applications/networking/cluster/kbst/default.nix
-index 9a949bc8c800..30207b07457f 100644
---- a/pkgs/applications/networking/cluster/kbst/default.nix
-+++ b/pkgs/applications/networking/cluster/kbst/default.nix
-@@ -2,15 +2,17 @@
- 
- buildGoModule rec {
-   pname = "kbst";
--  version = "0.1.5";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub{
-     owner = "kbst";
-     repo = "kbst";
-     rev = "v${version}";
--    sha256 = "0cz327fl6cqj9rdi8zw6xrazzigjymhn1hsbjr9xxvfvfnn67xz2";
-+    hash = "sha256-tbSYNJp/gzEz+wEAe3bvIiZL5axZvW+bxqTOBkYSpMY=";
-   };
- 
-+  vendorHash = "sha256-+FY6KGX606CfTVKM1HeHxCm9PkaqfnT5XeOEXUX3Q5I=";
-+
-   ldflags =
-     let package_url = "github.com/kbst/kbst"; in
-     [
-@@ -22,8 +24,6 @@ buildGoModule rec {
-       "-X ${package_url}.gitTreeState=clean"
-     ];
- 
--  vendorSha256 = "sha256-DZ47Bj8aFfBnxU9+e1jZiTMF75rCJtcj4yUfZRJWCic=";
--
-   doCheck = false;
- 
-   doPostInstallCheck = true;
+This package adds the `dwmblocks-async` dwm status bar management program that utilizes a async signaling design for responsive interaction and updating. It additionally can handle mouse clicks with dwm patches and [the upstream developer has a set of example usage scripts here.](https://github.com/UtkarshVerma/dotfiles/tree/main/.local/bin/statusbar).
+
+A couple of things of note, this project doesn't utilize the `config.def.h` style structure that is common in suckless-esque repositories and instead opts for having users directly patch the `config.h` and `config.c`, so this PR needs to be patch compatible (which I did test). If this isn't seen as acceptable I will happily add function arguments for `configFile` and `configHeaderFile` to inline replace vs patch.
+
+For actual use with dwm click actions and colors the upstream dev [provided a list of required patches for dwm](https://github.com/UtkarshVerma/dwmblocks-async#clickable-blocks).
+
+Project Repo: [https://github.com/UtkarshVerma/dwmblocks-async](https://github.com/UtkarshVerma/dwmblocks-async)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240634
+base-commit: d37f585a546c35cf800840c96f690fdb351a7a91
