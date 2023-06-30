@@ -1,23 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bartender: init at 4.2.21
-Date: Thu, 29 Jun 2023 23:55:12 +0000
-Message-ID: <240618.c1613931972@nixpkgs.nixlore.dev>
-In-Reply-To: <240618@nixpkgs.nixlore.dev>
-References: <240618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.streamly-lmdb: obtain deps from haskell fixpoint
+Date: Fri, 30 Jun 2023 00:19:07 +0000
+Message-ID: <240616.merged.1688084347@nixpkgs.nixlore.dev>
+In-Reply-To: <240616@nixpkgs.nixlore.dev>
+References: <240616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240618#issuecomment-1613931972
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240616
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On aarch64-darwin and x86_64-darwin:
-
-```shell
-$ nix run nixpkgs#nixpkgs-review -- pr 240618
-1 package added:
-bartender (init at 4.2.21)
-1 package built:
-bartender
-```
+Merged into master as d7a27f31892896029919f71f1d2353bc5147c433.
