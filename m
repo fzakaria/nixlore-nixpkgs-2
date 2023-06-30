@@ -1,13 +1,13 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Ocamlformat 0 25 1
-Date: Fri, 30 Jun 2023 07:44:52 +0000
-Message-ID: <227229.rc1247547548@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 12:35:04 +0000
+Message-ID: <227229.rc1247813501@nixpkgs.nixlore.dev>
 In-Reply-To: <227229.rc1247174172@nixpkgs.nixlore.dev>
 References: <227229@nixpkgs.nixlore.dev> <227229.rc1247174172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#discussion_r1247547548
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#discussion_r1247813501
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +with ocaml-ng.ocamlPackages;
 
-OCamlformat is not in `ocamlPackages`, it's at the root of nixpkgs. It has to build against the "main" version of ocaml (the one exposed in the root of nixpkgs).
+This is a good point though, because while ocamlformat is a tool and the version of OCaml it was build with doesn't matter, the new library should be part of ocamlPackages, just like ocamlformat-rpc-lib is.
