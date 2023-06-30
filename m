@@ -1,42 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: 17.4.3 -> 18.1.4
-Date: Fri, 30 Jun 2023 11:58:06 +0000
-Message-ID: <240549.r1507059679@nixpkgs.nixlore.dev>
-In-Reply-To: <240549@nixpkgs.nixlore.dev>
-References: <240549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Fri, 30 Jun 2023 12:06:07 +0000
+Message-ID: <240433.rc1247789346@nixpkgs.nixlore.dev>
+In-Reply-To: <240433.rc1247736056@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev> <240433.rc1247736056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240549#pullrequestreview-1507059679
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1247789346
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -80,122 +117,95 @@ rec {
+> [...]
+> -        '' + ''
+> -          ${commonPreHook}
+> -          ${extraPreHook}
+> -        '';
+> +        extraBuildInputs = [ prevStage.darwin.CF ];
+> +
+> +        preHook =
+> +          ''
 
-Change looks good
-
-Builds, runs
-
-AMD GPU with OpenCL detected
-
-![Screenshot from 2023-06-30 13-41-47](https://github.com/NixOS/nixpkgs/assets/91113/a6f4b339-b311-47fb-9d5b-2e0114c0517d)
-
-Can someone test a Nvidia GPU with CUDA?
-
-No issue found with function
-
-Tested:
-
-- Create a new project
-- Load existing projects
-- Playback project timeline
-- Cut video
-- Apply color correction
-- Apply effects
-- Apply transition
-- Render projects
-
-Thanks for your efforts! :sparkles:
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+I pushed an update that fixes the formatting here.
