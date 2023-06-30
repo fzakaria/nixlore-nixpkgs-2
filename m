@@ -1,13 +1,13 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: append ccid as a plugin
-Date: Fri, 30 Jun 2023 15:54:53 +0000
-Message-ID: <240744.rc1248025837@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 15:55:55 +0000
+Message-ID: <240744.rc1248027575@nixpkgs.nixlore.dev>
 In-Reply-To: <240744.rc1248023643@nixpkgs.nixlore.dev>
 References: <240744@nixpkgs.nixlore.dev> <240744.rc1248023643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240744#discussion_r1248025837
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240744#discussion_r1248027575
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    services.pcscd.plugins = [ pkgs.ccid ];
 
-Lists are merged only at the same priority list.
+Ah I understand better your PR message now :)
