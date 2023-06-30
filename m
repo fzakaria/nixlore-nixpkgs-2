@@ -1,22 +1,16 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blst: init at 0.3.10
-Date: Fri, 30 Jun 2023 15:47:45 +0000
-Message-ID: <220486.rc1248018178@nixpkgs.nixlore.dev>
-In-Reply-To: <220486.rc1248017807@nixpkgs.nixlore.dev>
-References: <220486@nixpkgs.nixlore.dev> <220486.rc1248017807@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 17:53:45 +0000
+Message-ID: <220486.c1614986711@nixpkgs.nixlore.dev>
+In-Reply-To: <220486@nixpkgs.nixlore.dev>
+References: <220486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#discussion_r1248018178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220486#issuecomment-1614986711
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17987,6 +17992,16 @@
->        fingerprint = "9F19 3AE8 AA25 647F FC31  46B5 416F 303B 43C2 0AC3";
->      }];
->    };
-> +  yvan = {
-
-This is the reason why `eval` is broken
+@GrahamcOfBorg build blst
+@GrahamcOfBorg test blst
