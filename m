@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spdlog: reformat expression arguments, and comment about fmt_9
-Date: Fri, 30 Jun 2023 15:50:46 +0000
-Message-ID: <240730.c1614847079@nixpkgs.nixlore.dev>
-In-Reply-To: <240730@nixpkgs.nixlore.dev>
-References: <240730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: init at 3.9.12
+Date: Fri, 30 Jun 2023 15:51:32 +0000
+Message-ID: <240621.r1507455294@nixpkgs.nixlore.dev>
+In-Reply-To: <240621@nixpkgs.nixlore.dev>
+References: <240621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240730#issuecomment-1614847079
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240621#pullrequestreview-1507455294
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz I'm ccing you although ofborg did not detect any real changes to the derivation - it is just a reformatting and arguments renaming PR.
+Changes requested.
+
+LGTM now, could you please test it and don't forget to squash all your commits so you only have 1 single commit ?
