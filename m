@@ -1,56 +1,32 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpython: fix _PYTHON_SYSCONFIGDATA_NAME on armv7l with musl
-Date: Fri, 30 Jun 2023 18:01:40 +0000
-Message-ID: <240770.patch.3cda304ceecf@nixpkgs.nixlore.dev>
-In-Reply-To: <240770@nixpkgs.nixlore.dev>
-References: <240770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Make configurePlatforms control env vars instead
+Date: Fri, 30 Jun 2023 18:04:19 +0000
+Message-ID: <240637.c1614997407@nixpkgs.nixlore.dev>
+In-Reply-To: <240637@nixpkgs.nixlore.dev>
+References: <240637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240770/commits/3cda304ceecfe96647c998bec653a29de451c546
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240637#issuecomment-1614997407
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python always uses "gnu" prefixed ABI names, and this patch handles this by
-doing a musl->gnu string replacement.
+```
+error: builder for '/nix/store/n00w6vwvzvmfq146mrwd5z0fa6jjvgad-x86_64-unknown-linux-musl-binutils-2.40.drv' failed with exit code 1;
+       last 10 log lines:
+       >   else true; \
+       >   fi; \
+       > done
+       > make[5]: Leaving directory '/build/binutils-2.40/binutils'
+       > make[4]: Leaving directory '/build/binutils-2.40/binutils'
+       > make[3]: Leaving directory '/build/binutils-2.40/binutils'
+       > make[2]: Leaving directory '/build/binutils-2.40/binutils'
+       > make[1]: Leaving directory '/build/binutils-2.40'
+       > ln: failed to create symbolic link './include': File exists
+       > /nix/store/pa69wwdcick3jgsi5mhx0x04x04z96cm-stdenv-linux/setup: line 144: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/n00w6vwvzvmfq146mrwd5z0fa6jjvgad-x86_64-unknown-linux-musl-binutils-2.40.drv'.
+```
 
-With pkgsCross.armv7l-hf-multiplatform.pkgsStatic, the previous name was:
-_sysconfigdata__linux_arm-linux-gnu
-Now, the corrected name is:
-_sysconfigdata__linux_arm-linux-gnueabihf
----
- pkgs/development/interpreters/python/cpython/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index ff103373a10f..6904be122d81 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -184,6 +184,8 @@ let
-         if parsed.cpu.significantByte.name == "littleEndian" then "arm" else "armeb"
-       else if isx86_32 then "i386"
-       else parsed.cpu.name;
-+    # Python doesn't distinguish musl and glibc and always prefixes with "gnu"
-+    gnuAbiName = replaceStrings [ "musl" ] [ "gnu" ] parsed.abi.name;
-     pythonAbiName =
-       # python's build doesn't support every gnu<extension>, and doesn't
-       # differentiate between musl and glibc, so we list those supported in
-@@ -191,7 +193,7 @@ let
-       # https://github.com/python/cpython/blob/e488e300f5c01289c10906c2e53a8e43d6de32d8/configure.ac#L724
-       # Note: this is an approximation, as it doesn't take into account the CPU
-       # family, or the nixpkgs abi naming conventions.
--      if elem parsed.abi.name [
-+      if elem gnuAbiName [
-         "gnux32"
-         "gnueabihf"
-         "gnueabi"
-@@ -199,7 +201,7 @@ let
-         "gnuabi64"
-         "gnuspe"
-       ]
--      then parsed.abi.name
-+      then gnuAbiName
-       else "gnu";
-     multiarch =
-       if isDarwin then "darwin"
+`pkgsMusl.binutils` gives a bison build failure
