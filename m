@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.5.1 -> 1.5.2
-Date: Fri, 30 Jun 2023 16:45:44 +0000
-Message-ID: <240388.c1614912833@nixpkgs.nixlore.dev>
-In-Reply-To: <240388@nixpkgs.nixlore.dev>
-References: <240388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Fri, 30 Jun 2023 17:06:43 +0000
+Message-ID: <240433.rc1248097403@nixpkgs.nixlore.dev>
+In-Reply-To: <240433.patch.ebc1bcf409aa@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev> <240433.patch.ebc1bcf409aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240388#issuecomment-1614912833
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248097403
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #240756
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -205,94 +214,139 @@ rec {
+> [...]
+> +      ccWrapperStdenv = self.stdenv;
+> +
+> +      coreutils = bootstrapTools;
+> +      gnugrep = bootstrapTools;
+> +
+> +      pbzx = bootstrapTools;
+> +      cpio = self.stdenv.mkDerivation {
+> +        name = "bootstrap-stage0-cpio";
+
+Do you know why other tools can be set equal to `bootstrapTools` but `cpio` requires this symlink?
