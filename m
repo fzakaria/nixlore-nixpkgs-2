@@ -1,17 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prusa-slicer: 2.5.2 -> 2.6.0
-Date: Fri, 30 Jun 2023 19:05:53 +0000
-Message-ID: <238921.c1615086941@nixpkgs.nixlore.dev>
-In-Reply-To: <238921@nixpkgs.nixlore.dev>
-References: <238921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: let overrideAttrs accept attrset OR function
+Date: Fri, 30 Jun 2023 20:46:01 +0000
+Message-ID: <239005.rc1248272329@nixpkgs.nixlore.dev>
+In-Reply-To: <239005.patch.0c9fb905cbaf@nixpkgs.nixlore.dev>
+References: <239005@nixpkgs.nixlore.dev> <239005.patch.0c9fb905cbaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238921#issuecomment-1615086941
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239005#discussion_r1248272329
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are we good to merge here?
+> diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+> @@ -36,22 +42,30 @@ In the first example, `pkgs.foo` is the result of a function call with some defa
+> [...]
+>  
+> +```nix
+> +helloWithDebug = pkgs.hello.overrideAttrs {
+> +  separateDebugInfo = true;
+> +};
+> +```
+> +
+> +In the above example, the `separateDebugInfo` attribute is overridden to be true, thus building debug info for `helloWithDebug`. Function arguments can be omitted if there is no need to access previousAttrs or finalAttrs.
 
-I think after a rebuild with the latest changes we can merge. They shouldn't have changed anything functional.
+doc added
