@@ -1,42 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boost{175,176,177,178,179,180}: clang 16 and libc++ 15 fixes
-Date: Fri, 30 Jun 2023 03:34:57 +0000
-Message-ID: <240642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boost{175,176,177,178,179,180}: fix build with libc++ 15+
+Date: Fri, 30 Jun 2023 03:34:58 +0000
+Message-ID: <240642.patch.e3323ac20c3f@nixpkgs.nixlore.dev>
+In-Reply-To: <240642@nixpkgs.nixlore.dev>
+References: <240642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240642/commits/e3323ac20c3f0744f3f6128a5464652121eb8d4f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+libc++ 15 dropped support for `std::unary_function` and
+`std::binary_function` in C++17 and C++20. C++17 is the default for
+clang 16, but clang 15 is also affected in those language modes.
 
-These fixes are upstream in the latest version. These commits cherry pick the patches back to the currently provided boost packages in nixpkgs to allow them to build with clang 16 and libc++ 15+ once the Darwin stdenv is updated.
-
-Compilation of all boost packages was tested. Builds were tested with packages that had boost as a dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This incompatibility is fixed in Boost 1.81, but the late patch for
+Boost 1.80 applies to earlier versions and allows those versions to
+build with clang 16 (and clang 15 in the affected modes).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240642
-base-commit: f6242f9557d49887bdd5cf881f8f9472e13d5890
+ pkgs/development/libraries/boost/generic.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 3b7aa4e464b2..09160bdcc8d2 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -109,7 +109,16 @@ stdenv.mkDerivation {
+     url = "https://github.com/boostorg/math/commit/7d482f6ebc356e6ec455ccb5f51a23971bf6ce5b.patch";
+     relative = "include";
+     sha256 = "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
+-  });
++  })
++  ++ lib.optionals (lib.versionOlder version "1.81") [
++    # libc++ 15 dropped support for `std::unary_function` and `std::binary_function` in C++17+.
++    # C++17 is the default for clang 16, but clang 15 is also affected in that language mode.
++    # This patch is for Boost 1.80, but it also applies to earlier versions.
++    (fetchpatch {
++      url = "https://www.boost.org/patches/1_80_0/0005-config-libcpp15.patch";
++      hash = "sha256-ULFMzKphv70unvPZ3o4vSP/01/xbSM9a2TlIV67eXDQ=";
++    })
++  ];
+ 
+   meta = with lib; {
+     homepage = "http://boost.org/";
