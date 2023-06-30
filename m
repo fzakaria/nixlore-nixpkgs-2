@@ -1,19 +1,21 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
-Date: Fri, 30 Jun 2023 02:24:16 +0000
-Message-ID: <240467.c1614025240@nixpkgs.nixlore.dev>
-In-Reply-To: <240467@nixpkgs.nixlore.dev>
-References: <240467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Fri, 30 Jun 2023 02:25:40 +0000
+Message-ID: <240445.c1614026008@nixpkgs.nixlore.dev>
+In-Reply-To: <240445@nixpkgs.nixlore.dev>
+References: <240445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#issuecomment-1614025240
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240445#issuecomment-1614026008
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can cherry-pick `qt5integration` and `qt5platform-plugins` to a new pr and upgrade dtk together, but I am not sure whether the new dtk suite is compatible with DDE 20 software
+> Builds without errors except for a `Cannot find module 'json-pointer'`, which also happens during the build in current nixos-unstable and does not hinder the build as a whole, though it might be worth taking a look at that. 
 
-`util-dfm` is generally updated together with `dde-file-manager ` and should also be in a separate pr
+Saw that too but I figured that would be out of scope for this patch; I might take a look into that later on. There is another possible bug in the package (lldb-argdumper is a bad symlink, or at least that how its reported by ls) that I also fixed locally (Albeit not in the way I would like, I was not able to fix the symlink so I made a copy of it instead and that worked). But that is also out of scope for this PR.
 
-We can focus on other commits first, they should be merged smoothly
+> Tested with VSCodium from nixos-unstable just now and the python interpreter works, debugging in general also works, and objects are once again being pretty-printed :D Thanks a lot for the PR
+
+Thanks so much for making sure that the PR works on your setup as it does for me (been too lazy to properly setup vscode/vscodium here).
