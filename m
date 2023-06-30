@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Fri, 30 Jun 2023 03:03:37 +0000
-Message-ID: <240433.c1614050961@nixpkgs.nixlore.dev>
-In-Reply-To: <240433@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
+Date: Fri, 30 Jun 2023 03:10:53 +0000
+Message-ID: <240467.r1506405985@nixpkgs.nixlore.dev>
+In-Reply-To: <240467@nixpkgs.nixlore.dev>
+References: <240467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#issuecomment-1614050961
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467#pullrequestreview-1506405985
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/darwin-again/29331/65
+Reviewed-by: wineee <wineee@users.noreply.github.com>
