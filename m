@@ -1,50 +1,108 @@
 From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/networkd: Fix typo in BridgeVLAN options
-Date: Fri, 30 Jun 2023 22:20:20 +0000
-Message-ID: <240809.patch.3c4ca79e4bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] systemd-networkd: add bridge VLANs to DHCP server test
+Date: Fri, 30 Jun 2023 22:20:21 +0000
+Message-ID: <240809.patch.6552c0c63f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <240809@nixpkgs.nixlore.dev>
 References: <240809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240809/commits/3c4ca79e4bd323c2815f18eb83d2333c5c6451fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240809/commits/6552c0c63f3e82653275c522d5e9382584eae338
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad7b199d5dd9dbe008b926c622e4099e8eca6719)
+(cherry picked from commit 5ac6839d72e66016dd74611022348ea3476b3739)
 ---
- nixos/modules/system/boot/networkd.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ nixos/tests/systemd-networkd-dhcpserver.nix | 55 ++++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 07f51f43184d..e4ba956d3b5b 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1895,7 +1895,7 @@ let
- 
-   bridgeVLANOptions = {
-     options = {
--      bridgeMDBConfig = mkOption {
-+      bridgeVLANConfig = mkOption {
-         default = {};
-         example = { VLAN = 20; };
-         type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridgeVLAN;
-@@ -2386,17 +2386,6 @@ let
-       '';
-     };
- 
--    bridgeVLANConfig = mkOption {
--      default = {};
--      example = { VLAN = "10-20"; };
--      type = types.addCheck (types.attrsOf unitOption) check.network.sectionBridgeVLAN;
--      description = lib.mdDoc ''
--        Each attribute in this set specifies an option in the
--        `[BridgeVLAN]` section of the unit.  See
--        {manpage}`systemd.network(5)` for details.
--      '';
--    };
--
-     bridgeVLANs = mkOption {
-       default = [];
-       example = [ { bridgeVLANConfig = { VLAN = "10-20"; }; } ];
+diff --git a/nixos/tests/systemd-networkd-dhcpserver.nix b/nixos/tests/systemd-networkd-dhcpserver.nix
+index b52c1499718b..a016f059456e 100644
+--- a/nixos/tests/systemd-networkd-dhcpserver.nix
++++ b/nixos/tests/systemd-networkd-dhcpserver.nix
+@@ -1,6 +1,12 @@
+ # This test predominantly tests systemd-networkd DHCP server, by
+ # setting up a DHCP server and client, and ensuring they are mutually
+ # reachable via the DHCP allocated address.
++# Two DHCP servers are set up on bridge VLANs, testing to make sure that
++# bridge VLAN settings are correctly applied.
++#
++# br0 ----untagged---v
++#                    +---PVID 1+VLAN 2---[bridge]---PVID 2---eth1
++# vlan2 ---VLAN 2----^
+ import ./make-test-python.nix ({pkgs, ...}: {
+   name = "systemd-networkd-dhcpserver";
+   meta = with pkgs.lib.maintainers; {
+@@ -16,6 +22,28 @@ import ./make-test-python.nix ({pkgs, ...}: {
+         firewall.enable = false;
+       };
+       systemd.network = {
++        netdevs = {
++          br0 = {
++            enable = true;
++            netdevConfig = {
++              Name = "br0";
++              Kind = "bridge";
++            };
++            extraConfig = ''
++              [Bridge]
++              VLANFiltering=yes
++              DefaultPVID=none
++            '';
++          };
++          vlan2 = {
++            enable = true;
++            netdevConfig = {
++              Name = "vlan2";
++              Kind = "vlan";
++            };
++            vlanConfig.Id = 2;
++          };
++        };
+         networks = {
+           # systemd-networkd will load the first network unit file
+           # that matches, ordered lexiographically by filename.
+@@ -24,9 +52,32 @@ import ./make-test-python.nix ({pkgs, ...}: {
+           # however, hence why this network is named such.
+           "01-eth1" = {
+             name = "eth1";
++            networkConfig.Bridge = "br0";
++            bridgeVLANs = [
++              { bridgeVLANConfig = { PVID = 2; EgressUntagged = 2; }; }
++            ];
++          };
++          "02-br0" = {
++            name = "br0";
+             networkConfig = {
+               DHCPServer = true;
+               Address = "10.0.0.1/24";
++              VLAN = ["vlan2"];
++            };
++            dhcpServerConfig = {
++              PoolOffset = 100;
++              PoolSize = 1;
++            };
++            bridgeVLANs = [
++              { bridgeVLANConfig = { PVID = 1; EgressUntagged = 1; }; }
++              { bridgeVLANConfig = { VLAN = 2; }; }
++            ];
++          };
++          "02-vlan2" = {
++            name = "vlan2";
++            networkConfig = {
++              DHCPServer = true;
++              Address = "10.0.2.1/24";
+             };
+             dhcpServerConfig = {
+               PoolOffset = 100;
+@@ -52,7 +103,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
+     start_all()
+     router.wait_for_unit("systemd-networkd-wait-online.service")
+     client.wait_for_unit("systemd-networkd-wait-online.service")
+-    client.wait_until_succeeds("ping -c 5 10.0.0.1")
+-    router.wait_until_succeeds("ping -c 5 10.0.0.100")
++    client.wait_until_succeeds("ping -c 5 10.0.2.1")
++    router.wait_until_succeeds("ping -c 5 10.0.2.100")
+   '';
+ })
