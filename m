@@ -1,30 +1,17 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers.openstack: remove emilytrau
-Date: Fri, 30 Jun 2023 23:55:34 +0000
-Message-ID: <240824.patch.8e8cd4ef411b@nixpkgs.nixlore.dev>
-In-Reply-To: <240824@nixpkgs.nixlore.dev>
-References: <240824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: 1.1.0 -> 1.1.1
+Date: Fri, 30 Jun 2023 23:56:20 +0000
+Message-ID: <240814.r1507982855@nixpkgs.nixlore.dev>
+In-Reply-To: <240814@nixpkgs.nixlore.dev>
+References: <240814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240824/commits/8e8cd4ef411b22d9f1efaffea9fddab20622861b
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240814#pullrequestreview-1507982855
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 249d39ef2fde..ceb7989ed14e 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -632,7 +632,6 @@ with lib.maintainers; {
- 
-   openstack = {
-     members = [
--      emilytrau
-       SuperSandro2000
-     ];
-     scope = "Maintain the ecosystem around OpenStack";
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
