@@ -1,53 +1,46 @@
-From: "seh" <seh@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow use of "mac" as a pinentry flavor
-Date: Fri, 30 Jun 2023 23:26:07 +0000
-Message-ID: <240819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lkl: Let `mount` find `lklfuse` mount helper
+Date: Fri, 30 Jun 2023 23:29:42 +0000
+Message-ID: <240820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240819
-X-GitHub-Login: seh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240820
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-At present, the _pkgs/tools/security/pinentry/default.nix_ file defines six supported flavors:
-- _curses_
-- _emacs_
-- _gnome3_
-- _gtk2_
-- _tty_
-- _qt_
 
-The sibling _mac.nix_ file allows use of the _pinentry-mac_ program, but it doesn't enroll it as a supported flavor. Configuration options such as `services.gpg-agent.pinentryFlavor` then don't work correctly with _pinentry-mac_.
+###### Description of changes
 
-### Steps To Reproduce
-1. Add "pinentry_mac" to the `home.packages` configuration option.
-2. Set the `services.gpg-agent.pinentryFlavor` to "mac".
-3. Observe that this configuration is not valid, making it difficult to set the "pinentry-program" option for _gpg-agent_.
+This enables mount to find lklfuse when mounting with the type "fuse.lklfuse". With this fix, lklfuse can be used to mount filesystems with NixOS filesystem options.
 
-### Expected behavior
-If the the current operating system is Darwin, and perhaps if the "pinentry_mac" package was loaded, [add "mac" as an enabled pinentry flavor](https://github.com/NixOS/nixpkgs/blob/9790f3242da2152d5aa1976e3e4b8b414f4dd206/pkgs/tools/security/pinentry/default.nix#L5-L7).
+This is the same fix as has been applied to bindfs, mergerfs, and apfs-fuse:
+https://github.com/NixOS/nixpkgs/pull/14302
+https://github.com/NixOS/nixpkgs/pull/60196
+https://github.com/NixOS/nixpkgs/pull/84997
 
-### Additional context
-I'm not sure what will happen if I try to set the "pinentry-program" option myself. I can see that I can set `services.gpg-agent.pinentryFlavor` to null, and that will disable the automatic writing the "pinentry-program" option. However, that's less convenient than the "flavor" system already in place.
+###### Things done
 
-### Notify maintainers
-@ttuegel
-@fpletz
-@Steven0351
-@midchildan
-
-### Metadata
-```console
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.5.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.16.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/qb3dg4cx5jzk3pa8szzi0ziwnqy33p50-source`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/240819
+GitHub: https://github.com/NixOS/nixpkgs/pull/240820
+base-commit: d782c02583ba1dd7ab017c421d1089704b5967bb
