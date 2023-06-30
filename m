@@ -1,38 +1,98 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.meson-python: 0.12.1 -> 0.13.2, python311Packages.python-rtmidi: 1.4.9 -> 1.5.4, ledfx: 2.0.67 -> 2.0.69
-Date: Fri, 30 Jun 2023 20:14:33 +0000
-Message-ID: <240791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.meson-python: 0.12.1 -> 0.13.2
+Date: Fri, 30 Jun 2023 20:14:34 +0000
+Message-ID: <240791.patch.54966a82a2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <240791@nixpkgs.nixlore.dev>
+References: <240791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240791/commits/54966a82a2a1abe9dcf45711b7d7949983d3defb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/mesonbuild/meson-python/blob/0.13.2/CHANGELOG.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240791
-base-commit: 2844d7f41cbaa35267d8befdd7a627614f5c600e
+ .../python-modules/meson-python/default.nix   | 43 +++++++++++++------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
+index 20008b2b5341..ebde8ba8cb31 100644
+--- a/pkgs/development/python-modules/meson-python/default.nix
++++ b/pkgs/development/python-modules/meson-python/default.nix
+@@ -1,25 +1,32 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
+-, fetchPypi
+ , colorama
++, cython
++, fetchPypi
++, git
+ , meson
+ , ninja
+ , pyproject-metadata
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
+ , tomli
+ , typing-extensions
+-, pythonOlder
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "meson-python";
+-  version = "0.12.1";
++  version = "0.13.2";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit version;
+     pname = "meson_python";
+-    hash = "sha256-PVs+WB1wpYqXucEWp16Xp2zEtMfnX6Blj8g5I3Hi8sI=";
++    hash = "sha256-gLyd6Jis0260uUWvqveitMoAGJxRhw1TXjKXYZEM+Oo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,18 +47,28 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  # Ugly work-around. Drop ninja dependency.
+-  # We already have ninja, but it comes without METADATA.
+-  # Building ninja-python-distributions is the way to go.
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace "'ninja'," ""
+-  '';
++  nativeCheckInputs = [
++    cython
++    git
++    pytest-mock
++    pytestCheckHook
++    wheel
++  ];
++
++  pythonImportsCheck = [
++    "mesonpy"
++  ];
++
++  disabledTestPaths = [
++    # Issue with subprocess
++    "tests/test_pep518.py"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     changelog = "https://github.com/mesonbuild/meson-python/blob/${version}/CHANGELOG.rst";
+     description = "Meson Python build backend (PEP 517)";
+     homepage = "https://github.com/mesonbuild/meson-python";
+-    license = [ lib.licenses.mit ];
+-    maintainers = [ lib.maintainers.fridh ];
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fridh ];
+   };
+ }
