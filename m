@@ -1,36 +1,15 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 6.21.0 -> 6.22.0
-Date: Fri, 30 Jun 2023 07:21:17 +0000
-Message-ID: <240672.patch.c85b190a7a89@nixpkgs.nixlore.dev>
-In-Reply-To: <240672@nixpkgs.nixlore.dev>
-References: <240672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcef: 114.2.11 -> 114.2.12
+Date: Fri, 30 Jun 2023 07:29:11 +0000
+Message-ID: <240628.merged.1688110151@nixpkgs.nixlore.dev>
+In-Reply-To: <240628@nixpkgs.nixlore.dev>
+References: <240628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240672/commits/c85b190a7a89068a491afa6b885355690d71a816
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240628
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index f24c4432dd5b..1e90b17eced4 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "6.21.0";
-+  version = "6.22.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gGgXnJbGbp6uK9tFK6wqHBKf+zWidF5u5wI2lclrJGk=";
-+    hash = "sha256-TBXdEf6MBP64heY6uAaVJtZc+SnhF4BNJghcCuTopUc=";
-   };
- 
-   # https://sources.debian.org/patches/calibre/${finalAttrs.version}+dfsg-1
+Merged into master as 7329df303e38a62f747fd460d1664101f69830a8.
