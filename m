@@ -1,47 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/thelounge: fix example rendering
-Date: Fri, 30 Jun 2023 16:15:41 +0000
-Message-ID: <240754.patch.000004d123ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/ttyd: fix example rendering
+Date: Fri, 30 Jun 2023 16:15:42 +0000
+Message-ID: <240754.patch.0000004f8092@nixpkgs.nixlore.dev>
 In-Reply-To: <240754@nixpkgs.nixlore.dev>
 References: <240754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240754/commits/000004d123ec74e7a443d7190eac550d2d914c25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240754/commits/0000004f80927e7a92630218c5716ab57e10577f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/thelounge.nix  | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ nixos/modules/services/web-servers/ttyd.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
-index 2c4c32bc7cf3..321e46fb5d4d 100644
---- a/nixos/modules/services/networking/thelounge.nix
-+++ b/nixos/modules/services/networking/thelounge.nix
-@@ -48,14 +48,16 @@ in
-     extraConfig = mkOption {
-       default = { };
-       type = types.attrs;
--      example = literalExpression ''{
--        reverseProxy = true;
--        defaults = {
--          name = "Your Network";
--          host = "localhost";
--          port = 6697;
--        };
--      }'';
-+      example = literalExpression ''
-+        {
-+          reverseProxy = true;
-+          defaults = {
-+            name = "Your Network";
-+            host = "localhost";
-+            port = 6697;
-+          };
-+        }
-+      '';
-       description = lib.mdDoc ''
-         The Lounge's {file}`config.js` contents as attribute set (will be
-         converted to JSON to generate the configuration file).
+diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+index e0a8b5179e06..3b1d87ccb483 100644
+--- a/nixos/modules/services/web-servers/ttyd.nix
++++ b/nixos/modules/services/web-servers/ttyd.nix
+@@ -78,11 +78,12 @@ in
+       clientOptions = mkOption {
+         type = types.attrsOf types.str;
+         default = {};
+-        example = literalExpression ''{
+-          fontSize = "16";
+-          fontFamily = "Fira Code";
+-
+-        }'';
++        example = literalExpression ''
++          {
++            fontSize = "16";
++            fontFamily = "Fira Code";
++          }
++        '';
+         description = lib.mdDoc ''
+           Attribute set of client options for xtermjs.
+           <https://xtermjs.org/docs/api/terminal/interfaces/iterminaloptions/>
