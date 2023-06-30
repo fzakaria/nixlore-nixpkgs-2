@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: 3.2.0 -> 4.0.1
-Date: Fri, 30 Jun 2023 10:47:37 +0000
-Message-ID: <240156.merged.1688122057@nixpkgs.nixlore.dev>
-In-Reply-To: <240156@nixpkgs.nixlore.dev>
-References: <240156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: Add wrapper
+Date: Fri, 30 Jun 2023 12:14:57 +0000
+Message-ID: <240246.rc1247796371@nixpkgs.nixlore.dev>
+In-Reply-To: <240246.rc1246953798@nixpkgs.nixlore.dev>
+References: <240246@nixpkgs.nixlore.dev> <240246.rc1246953798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240156
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240246#discussion_r1247796371
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c428554e6705126634b6b76699886718a92007c8.
+> diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+> @@ -90,5 +77,6 @@ python3Packages.buildPythonApplication rec {
+>  
+>    passthru = {
+>      shellPath = "/bin/xonsh";
+
+I forgot to push the change that I had made locally! Doh!
