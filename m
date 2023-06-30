@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [22.11] Linux kernel updates 2023-06-28
-Date: Fri, 30 Jun 2023 09:39:07 +0000
-Message-ID: <240594.merged.1688117947@nixpkgs.nixlore.dev>
-In-Reply-To: <240594@nixpkgs.nixlore.dev>
-References: <240594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] lieer: 1.3 -> 1.4
+Date: Fri, 30 Jun 2023 09:45:45 +0000
+Message-ID: <240693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240594
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240693
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 2039c98a8afec8ff3273a3ac34b9e3864174ed94.
+Bot-based backport to `release-23.05`, triggered by a label in #225725.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240693
+base-commit: 8e7fc1a6566f8b256def18df65d56cf2841c7eec
