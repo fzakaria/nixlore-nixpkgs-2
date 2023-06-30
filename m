@@ -1,18 +1,27 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyper has missing libraries
-Date: Wed, 26 Apr 2023 18:47:51 +0000
-Message-ID: <105961.c1523889152@nixpkgs.nixlore.dev>
-In-Reply-To: <105961@nixpkgs.nixlore.dev>
-References: <105961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Fri, 30 Jun 2023 19:35:31 +0000
+Message-ID: <105910.rc1248223632@nixpkgs.nixlore.dev>
+In-Reply-To: <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev> <105910.patch.487a3e98a06e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105961#issuecomment-1523889152
-X-GitHub-Login: jankaifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#discussion_r1248223632
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround: I just use stable version for now:
-https://github.com/JanKaifer/nixos/blob/9ff30a858aa9f7642d46b9c3e43c4c3a64264ad2/modules/gui.nix#L4-L9
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -507,11 +520,97 @@ if [ "$action" = dry-build ]; then
+> [...]
+> +  \"configurationRevision\": $configurationRevision, \
+> +  \"current\": $current_generation_tag\
+> +}"
+> +        fi
+> +    }
+> +
+> +    find "$(dirname "$profile")" -regex "$profile-[0-9]+-link" |
+> +        sort -rg |
 
-EDIT: my config contains pinned commit. So it still works for me.
+FIXME: I thought the `-g` would take care of 1 < 2 < 10, but it is just ordered by first digit.
