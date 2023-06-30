@@ -1,42 +1,167 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxd: add wrapper
-Date: Fri, 30 Jun 2023 03:00:29 +0000
-Message-ID: <240639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxd: add wrapper
+Date: Fri, 30 Jun 2023 03:00:30 +0000
+Message-ID: <240639.patch.dd9849546b37@nixpkgs.nixlore.dev>
+In-Reply-To: <240639@nixpkgs.nixlore.dev>
+References: <240639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639/commits/dd9849546b370d98a3716329fc3336e7b47727cb
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add wrapper to lxd. I'd like to improve the lxd feature support (VMs, buckets, etc) and this reduces build churn when updating the wrapper.
-
-(re-submit #206016 since GH won't let me reopen)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240639
-base-commit: a4f7840e1813bc389995083fac2b3bcd0ca6823d
+ pkgs/tools/admin/lxd/default.nix | 29 ++-------------
+ pkgs/tools/admin/lxd/wrapper.nix | 60 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  3 +-
+ 3 files changed, 64 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/tools/admin/lxd/wrapper.nix
+
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index 07de124f79ce..417c17cdb8e1 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -4,35 +4,19 @@
+ , lxc
+ , buildGoModule
+ , fetchurl
+-, makeWrapper
+ , acl
+-, rsync
+-, gnutar
+-, xz
+-, btrfs-progs
+-, gzip
+-, dnsmasq
+-, attr
+-, squashfsTools
+-, iproute2
+-, iptables
+ , libcap
+ , dqlite
+ , raft-canonical
+ , sqlite
+ , udev
+-, writeShellScriptBin
+-, apparmor-profiles
+-, apparmor-parser
+-, criu
+-, bash
+ , installShellFiles
+ , nixosTests
+ , gitUpdater
+ }:
+ 
+ buildGoModule rec {
+-  pname = "lxd";
++  pname = "lxd-unwrapped";
+   version = "5.15";
+ 
+   src = fetchurl {
+@@ -52,7 +36,7 @@ buildGoModule rec {
+ 
+   excludedPackages = [ "test" "lxd/db/generate" ];
+ 
+-  nativeBuildInputs = [ installShellFiles pkg-config makeWrapper ];
++  nativeBuildInputs = [ installShellFiles pkg-config ];
+   buildInputs = [
+     lxc
+     acl
+@@ -85,15 +69,6 @@ buildGoModule rec {
+     '';
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/lxd --prefix PATH : ${lib.makeBinPath (
+-      [ iptables ]
+-      ++ [ acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute2 bash criu attr ]
+-      ++ [ (writeShellScriptBin "apparmor_parser" ''
+-             exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
+-           '') ]
+-      )
+-    }
+-
+     installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
+   '';
+ 
+diff --git a/pkgs/tools/admin/lxd/wrapper.nix b/pkgs/tools/admin/lxd/wrapper.nix
+new file mode 100644
+index 000000000000..55b721ed24b3
+--- /dev/null
++++ b/pkgs/tools/admin/lxd/wrapper.nix
+@@ -0,0 +1,60 @@
++{ lib
++, lxd-unwrapped
++, makeWrapper
++, symlinkJoin
++, writeShellScriptBin
++, acl
++, apparmor-parser
++, apparmor-profiles
++, attr
++, bash
++, btrfs-progs
++, criu
++, dnsmasq
++, gnutar
++, gzip
++, iproute2
++, iptables
++, rsync
++, squashfsTools
++, xz
++,
++}:
++let
++  binPath = lib.makeBinPath [
++    acl
++    attr
++    bash
++    btrfs-progs
++    criu
++    dnsmasq
++    gnutar
++    gzip
++    iproute2
++    iptables
++    rsync
++    squashfsTools
++    xz
++
++    (writeShellScriptBin "apparmor_parser" ''
++      exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
++    '')
++  ];
++in
++symlinkJoin {
++  name = "lxd-${lxd-unwrapped.version}";
++
++  paths = [ lxd-unwrapped ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postBuild = ''
++    wrapProgram $out/bin/lxd --prefix PATH : ${lib.escapeShellArg binPath}
++  '';
++
++  passthru = {
++    inherit (lxd-unwrapped) tests;
++  };
++
++  inherit (lxd-unwrapped) meta pname version;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f996c0c00e13..3bbe4ba7e79b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10126,7 +10126,8 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
+   lxcfs = callPackage ../os-specific/linux/lxcfs { };
+-  lxd = callPackage ../tools/admin/lxd { };
++  lxd = callPackage ../tools/admin/lxd/wrapper.nix { };
++  lxd-unwrapped = callPackage ../tools/admin/lxd { };
+ 
+   lxd-image-server = callPackage ../tools/virtualization/lxd-image-server { };
+ 
