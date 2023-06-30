@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.requests-unixsocket: patch to make compatible with urllib3 2+
-Date: Fri, 30 Jun 2023 19:24:33 +0000
-Message-ID: <240785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.requests-unixsocket: patch to make compatible with urllib3 2+
+Date: Fri, 30 Jun 2023 19:24:34 +0000
+Message-ID: <240785.patch.831a625b9542@nixpkgs.nixlore.dev>
+In-Reply-To: <240785@nixpkgs.nixlore.dev>
+References: <240785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240785/commits/831a625b9542b3d26eb387c4d78732d80dae2e29
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Please refer to https://github.com/msabramo/requests-unixsocket/pull/69 for context. It's currently not broken but will be if we are able to update `urllib3` soon.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240785
-base-commit: 68b3d3225096da1bc66ba8e65f69fa8d19248358
+ .../python-modules/requests-unixsocket/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/requests-unixsocket/default.nix b/pkgs/development/python-modules/requests-unixsocket/default.nix
+index 4e32c712e180..58ecce446c21 100644
+--- a/pkgs/development/python-modules/requests-unixsocket/default.nix
++++ b/pkgs/development/python-modules/requests-unixsocket/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , pbr
+ , requests
+ , pytestCheckHook
+@@ -17,6 +18,15 @@ buildPythonPackage rec {
+     hash = "sha256-KDBCg+qTV9Rf/1itWxHkdwjPv1gGgXqlmyo2Mijulx4=";
+   };
+ 
++  patches = [
++    # https://github.com/msabramo/requests-unixsocket/pull/69
++    (fetchpatch {
++      name = "urllib3-2-compatibility.patch";
++      url = "https://github.com/msabramo/requests-unixsocket/commit/39b9c64847a52ddc8c6d14ff414a6a7a3f6358d9.patch";
++      hash = "sha256-DFtjhk33JLCu7FW6XI7uf2klNmwzvh2QNwxUb4W223Q=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pbr
+   ];
