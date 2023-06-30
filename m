@@ -1,12 +1,12 @@
 From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Fri, 30 Jun 2023 14:35:46 +0000
-Message-ID: <218590.rc1247942075@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 14:57:43 +0000
+Message-ID: <218590.rc1247965207@nixpkgs.nixlore.dev>
 In-Reply-To: <218590.rc1245859884@nixpkgs.nixlore.dev>
 References: <218590@nixpkgs.nixlore.dev> <218590.rc1245859884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1247942075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1247965207
 X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoLock = {
 
-ofcourse, I'll get right to it
+Done!
