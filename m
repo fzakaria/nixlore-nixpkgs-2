@@ -1,59 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.heatshrink2: add format
-Date: Fri, 30 Jun 2023 18:44:55 +0000
-Message-ID: <240777.patch.b5eac33a5990@nixpkgs.nixlore.dev>
-In-Reply-To: <240777@nixpkgs.nixlore.dev>
-References: <240777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.hexbytes: 0.3.0 -> 0.3.1
+Date: Fri, 30 Jun 2023 18:45:09 +0000
+Message-ID: <240776.c1615062329@nixpkgs.nixlore.dev>
+In-Reply-To: <240776@nixpkgs.nixlore.dev>
+References: <240776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240777/commits/b5eac33a5990d6f91c3686dff561a85b258d98f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240776#issuecomment-1615062329
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- .../python-modules/heatshrink2/default.nix       | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 240776` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/heatshrink2/default.nix b/pkgs/development/python-modules/heatshrink2/default.nix
-index db469ff784f5..dd37c7c0c0ad 100644
---- a/pkgs/development/python-modules/heatshrink2/default.nix
-+++ b/pkgs/development/python-modules/heatshrink2/default.nix
-@@ -1,24 +1,30 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchFromGitHub
--, lib
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "heatshrink2";
-   version = "0.12.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "eerimoq";
-     repo = "pyheatshrink";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     fetchSubmodules = true;
-     hash = "sha256-JthHYq78SYr49+sTNtLZ8GjtrHcr1dzXcPskTrb4M3o=";
-   };
- 
--  pythonImportsCheck = [ "heatshrink2" ];
-+  pythonImportsCheck = [
-+    "heatshrink2"
-+  ];
- 
-   meta = with lib; {
--    description = "Compression using the Heatshrink algorithm in Python 3.";
-+    description = "Compression using the Heatshrink algorithm";
-     homepage = "https://github.com/eerimoq/pyheatshrink";
-     license = licenses.isc;
-     maintainers = with maintainers; [ prusnak ];
+  20 packages built:
+
+- python310Packages.cairo-lang
+- python310Packages.cairo-lang.dist
+- python310Packages.eth-account
+- python310Packages.eth-account.dist
+- python310Packages.eth-rlp
+- python310Packages.eth-rlp.dist
+- python310Packages.hexbytes
+- python310Packages.hexbytes.dist
+- python310Packages.web3
+- python310Packages.web3.dist
+- python311Packages.cairo-lang
+- python311Packages.cairo-lang.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.eth-rlp
+- python311Packages.eth-rlp.dist
+- python311Packages.hexbytes
+- python311Packages.hexbytes.dist
+- python311Packages.web3
+- python311Packages.web3.dist
