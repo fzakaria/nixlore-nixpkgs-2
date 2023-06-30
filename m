@@ -1,24 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfposter: move out of python-modules fix build pin pypdf2
-Date: Fri, 30 Jun 2023 21:21:55 +0000
-Message-ID: <240414.rc1248293534@nixpkgs.nixlore.dev>
-In-Reply-To: <240414.rc1246174840@nixpkgs.nixlore.dev>
-References: <240414@nixpkgs.nixlore.dev> <240414.rc1246174840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Fri, 30 Jun 2023 21:23:07 +0000
+Message-ID: <240433.rc1248294507@nixpkgs.nixlore.dev>
+In-Reply-To: <240433.rc1248124796@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev> <240433.rc1248124796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240414#discussion_r1248293534
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248294507
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfposter/default.nix b/pkgs/applications/misc/pdfposter/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib, python3, fetchPypi }:
-> +let
-> +  localPython = python3.override {
-> +    self = localPython;
-> +    packageOverrides = self: super: {
-> +      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -314,495 +368,1016 @@ rec {
+> [...]
+> +      libxml2 = super.libxml2.override { pythonSupport = false; };
+> +
+> +      ninja = super.ninja.override { buildDocs = false; };
+> +
+> +      python3 = super.python3Minimal;
+> +
+> +      darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
+> +        inherit (prevStage.darwin) system_cmds;
 
-yep, makes sense, done
+`prevStage` is the package set produced by the previous stage in the bootstrap. It is used when the bootstrap needs to propagate a package from a previous stage.
+
+`superDarwin` refers to the darwin scope before the `overrideScope` is applied. Its packages are from the current stage. It is usually used to modify a package for rebuild.
