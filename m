@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/gnome: Document how python nautilus extensions work
-Date: Fri, 30 Jun 2023 21:05:17 +0000
-Message-ID: <240780.r1507873633@nixpkgs.nixlore.dev>
-In-Reply-To: <240780@nixpkgs.nixlore.dev>
-References: <240780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools-port: fix build with clang 16 on x86_64-darwin
+Date: Fri, 30 Jun 2023 21:11:57 +0000
+Message-ID: <240654.rc1248288630@nixpkgs.nixlore.dev>
+In-Reply-To: <240654.rc1247920276@nixpkgs.nixlore.dev>
+References: <240654@nixpkgs.nixlore.dev> <240654.rc1247920276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240780#pullrequestreview-1507873633
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240654#discussion_r1248288630
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @jtojnar. Regarding many of your comments that prospect about improving the module - I really think they are good ideas, but in the meantime the current behavior is not documented so maybe we can postpone them to a later time? Perhaps after this PR, users will read the current state of things and will consider improving the situation via a `nautilus` wrapper and a module, and `dconf` module.
+> diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+> @@ -37,9 +37,12 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = [ autoconf automake libtool autoreconfHook installShellFiles ];
+>    buildInputs = [ libuuid ]
+> +    ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [ memstream ]
+
+I can do that. Since the hook also supplies the header, I’ve changed the patch to unconditionally use `open_memstream`. I’ll be pushing an updated commit once I’ve confirmed that it builds and works.
