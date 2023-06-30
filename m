@@ -1,21 +1,15 @@
-From: "lcuevastodoit" <lcuevastodoit@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mlt glaxnimate missing from Kdenlive
-Date: Sat, 24 Jun 2023 02:04:42 +0000
-Message-ID: <209923.c1605232808@nixpkgs.nixlore.dev>
-In-Reply-To: <209923@nixpkgs.nixlore.dev>
-References: <209923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: improve ABI name detection
+Date: Fri, 30 Jun 2023 18:02:07 +0000
+Message-ID: <210035.c1614995108@nixpkgs.nixlore.dev>
+In-Reply-To: <210035@nixpkgs.nixlore.dev>
+References: <210035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209923#issuecomment-1605232808
-X-GitHub-Login: lcuevastodoit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210035#issuecomment-1614995108
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW on Ubuntu Jammy 22.04
-You can install mediainfo like this using apt
-`sudo apt install mediainfo`
-You can install glaxnimate via snap using snap at the same time
-`snap install glaxnimate`
-And always you can have the kdenlive ppa optional
-sudo add-apt-repository ppa:kdenlive/kdenlive-stable -y
+This breaks in the case of musl on armv7l, because `parsed.abi.name` is `musleabihf`, which needs to be mapped to `gnueabihf`.
