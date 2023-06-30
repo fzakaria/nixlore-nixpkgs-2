@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: make many outputs that contain zip files reproducible
-Date: Fri, 30 Jun 2023 17:31:57 +0000
-Message-ID: <236976.c1614964148@nixpkgs.nixlore.dev>
-In-Reply-To: <236976@nixpkgs.nixlore.dev>
-References: <236976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pamela: 1.0.0 -> 1.1.0
+Date: Fri, 30 Jun 2023 20:20:29 +0000
+Message-ID: <236783.merged.1688156429@nixpkgs.nixlore.dev>
+In-Reply-To: <236783@nixpkgs.nixlore.dev>
+References: <236783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976#issuecomment-1614964148
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can use something like https://github.com/timo-reymann/deterministic-zip. Unfortunately it is licensed under a weird, non-free license.
+Merged into master as 9a9e5fb244ef5b5825bbe26b59f46d3cd6794f05.
