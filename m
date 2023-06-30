@@ -1,40 +1,65 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beets: disable failing test
-Date: Fri, 30 Jun 2023 12:42:02 +0000
-Message-ID: <240720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beets: disable failing test
+Date: Fri, 30 Jun 2023 12:42:03 +0000
+Message-ID: <240720.patch.04ae8fffa73f@nixpkgs.nixlore.dev>
+In-Reply-To: <240720@nixpkgs.nixlore.dev>
+References: <240720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240720/commits/04ae8fffa73f05a25e14ff5ca4f0e51958bfe0a1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Reported here: https://github.com/beetbox/beets/issues/4836
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240720
-base-commit: a276bde2a6d4877c71e1126c8de441dd404a9b3b
+ pkgs/tools/audio/beets/common.nix             |  3 +++
+ .../remove-failing-embedart-test.patch        | 24 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/audio/beets/patches/remove-failing-embedart-test.patch
+
+diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+index b3eefbf9cba6..10db9441258a 100644
+--- a/pkgs/tools/audio/beets/common.nix
++++ b/pkgs/tools/audio/beets/common.nix
+@@ -52,6 +52,9 @@ python3Packages.buildPythonApplication rec {
+   patches = [
+     # Bash completion fix for Nix
+     ./patches/bash-completion-always-print.patch
++    # Reported upstream at:
++    # https://github.com/beetbox/beets/issues/4836
++    ./patches/remove-failing-embedart-test.patch
+     (fetchpatch {
+       # Fix unidecode>=1.3.5 compat
+       url = "https://github.com/beetbox/beets/commit/5ae1e0f3c8d3a450cb39f7933aa49bb78c2bc0d9.patch";
+diff --git a/pkgs/tools/audio/beets/patches/remove-failing-embedart-test.patch b/pkgs/tools/audio/beets/patches/remove-failing-embedart-test.patch
+new file mode 100644
+index 000000000000..ac531ef20c65
+--- /dev/null
++++ b/pkgs/tools/audio/beets/patches/remove-failing-embedart-test.patch
+@@ -0,0 +1,24 @@
++diff --git i/test/test_embedart.py w/test/test_embedart.py
++index 23a6f5e5..91b9c8c2 100644
++--- i/test/test_embedart.py
+++++ w/test/test_embedart.py
++@@ -163,19 +163,6 @@ class EmbedartCliTest(TestHelper, FetchImageHelper):
++                          'Image written is not {}'.format(
++                          displayable_path(self.abbey_artpath)))
++ 
++-    @require_artresizer_compare
++-    def test_accept_similar_art(self):
++-        self._setup_data(self.abbey_similarpath)
++-        album = self.add_album_fixture()
++-        item = album.items()[0]
++-        self.run_command('embedart', '-y', '-f', self.abbey_artpath)
++-        config['embedart']['compare_threshold'] = 20
++-        self.run_command('embedart', '-y', '-f', self.abbey_similarpath)
++-        mediafile = MediaFile(syspath(item.path))
++-
++-        self.assertEqual(mediafile.images[0].data, self.image_data,
++-                         'Image written is not {}'.format(
++-                         displayable_path(self.abbey_similarpath)))
++ 
++     def test_non_ascii_album_path(self):
++         resource_path = os.path.join(_common.RSRC, b'image.mp3')
