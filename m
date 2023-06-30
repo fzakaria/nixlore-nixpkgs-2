@@ -1,28 +1,19 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Rust docs: Compiling a single workspace member
-Date: Fri, 30 Jun 2023 15:17:22 +0000
-Message-ID: <180322.rc1247986676@nixpkgs.nixlore.dev>
-In-Reply-To: <180322.patch.aaca0aa11ede@nixpkgs.nixlore.dev>
-References: <180322@nixpkgs.nixlore.dev> <180322.patch.aaca0aa11ede@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 15:20:20 +0000
+Message-ID: <180322.r1507395683@nixpkgs.nixlore.dev>
+In-Reply-To: <180322@nixpkgs.nixlore.dev>
+References: <180322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322#discussion_r1247986676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180322#pullrequestreview-1507395683
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -213,6 +213,36 @@ rustPlatform.buildRustPackage rec {
->  }
->  ```
->  
-> +### Cargo Workspaces {#workspaces}
+Approved.
 
+Should be fine modulo possibly the anchor. What's really weird is that the entire section doesn't have a complete listing documenting all the parameters. But that's not your fault.
 
-```suggestion
-### Cargo Workspaces {#cargo-workspaces}
-```
-
-
-Almost sure the anchors are global. @pennae?
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
