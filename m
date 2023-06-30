@@ -1,19 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvc: add pythonImportsCheck
-Date: Fri, 30 Jun 2023 09:04:13 +0000
-Message-ID: <240595.r1506816698@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 09:05:30 +0000
+Message-ID: <240595.c1614362926@nixpkgs.nixlore.dev>
 In-Reply-To: <240595@nixpkgs.nixlore.dev>
 References: <240595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240595#pullrequestreview-1506816698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240595#issuecomment-1614362926
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 240595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages failed to build:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+
+  6 packages built:
+
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
