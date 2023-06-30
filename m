@@ -1,17 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowgger: init at 0.3.1
-Date: Fri, 30 Jun 2023 16:26:52 +0000
-Message-ID: <240629.r1507517995@nixpkgs.nixlore.dev>
-In-Reply-To: <240629@nixpkgs.nixlore.dev>
-References: <240629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: append ccid as a plugin
+Date: Fri, 30 Jun 2023 16:29:13 +0000
+Message-ID: <240744.r1507520982@nixpkgs.nixlore.dev>
+In-Reply-To: <240744@nixpkgs.nixlore.dev>
+References: <240744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629#pullrequestreview-1507517995
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240744#pullrequestreview-1507520982
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+LGTM :)
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
