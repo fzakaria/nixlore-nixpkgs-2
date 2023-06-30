@@ -1,46 +1,39 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "Archit Gupta" <archit@accelbread.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lkl: Let `mount` find `lklfuse` mount helper
-Date: Fri, 30 Jun 2023 23:29:42 +0000
-Message-ID: <240820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lkl: Let `mount` find `lklfuse` mount helper
+Date: Fri, 30 Jun 2023 23:29:43 +0000
+Message-ID: <240820.patch.2efcf8291e11@nixpkgs.nixlore.dev>
+In-Reply-To: <240820@nixpkgs.nixlore.dev>
+References: <240820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240820/commits/2efcf8291e11b45c9549c8b45a371e033f1c8eb6
 X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This enables mount to find lklfuse when mounting with the type
+"fuse.lklfuse". With this fix, lklfuse can be used to mount filesystems
+with NixOS filesystem options.
 
-###### Description of changes
-
-This enables mount to find lklfuse when mounting with the type "fuse.lklfuse". With this fix, lklfuse can be used to mount filesystems with NixOS filesystem options.
-
-This is the same fix as has been applied to bindfs, mergerfs, and apfs-fuse:
-https://github.com/NixOS/nixpkgs/pull/14302
-https://github.com/NixOS/nixpkgs/pull/60196
-https://github.com/NixOS/nixpkgs/pull/84997
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is the same fix as has been applied to bindfs, mergerfs, and
+apfs-fuse.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240820
-base-commit: d782c02583ba1dd7ab017c421d1089704b5967bb
+ pkgs/applications/virtualization/lkl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+index 9f7814538392..9bdb21dffd26 100644
+--- a/pkgs/applications/virtualization/lkl/default.nix
++++ b/pkgs/applications/virtualization/lkl/default.nix
+@@ -56,6 +56,10 @@ stdenv.mkDerivation rec {
+        tools/lkl/lib/hijack/liblkl-hijack.so $lib/lib
+   '';
+ 
++  postFixup = ''
++    ln -s $out/bin/lklfuse $out/bin/mount.fuse.lklfuse
++  '';
++
+   # We turn off format and fortify because of these errors (fortify implies -O2, which breaks the jitter entropy code):
+   #   fs/xfs/xfs_log_recover.c:2575:3: error: format not a string literal and no format arguments [-Werror=format-security]
+   #   crypto/jitterentropy.c:54:3: error: #error "The CPU Jitter random number generator must not be compiled with optimizations. See documentation. Use the compiler switch -O0 for compiling jitterentropy.c."
