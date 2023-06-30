@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: 382 -> 383
-Date: Fri, 30 Jun 2023 08:50:26 +0000
-Message-ID: <240687.patch.7272366a522e@nixpkgs.nixlore.dev>
-In-Reply-To: <240687@nixpkgs.nixlore.dev>
-References: <240687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.strenum: 0.4.10 -> 0.4.15
+Date: Fri, 30 Jun 2023 08:52:36 +0000
+Message-ID: <240674.r1506790952@nixpkgs.nixlore.dev>
+In-Reply-To: <240674@nixpkgs.nixlore.dev>
+References: <240674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240687/commits/7272366a522ea55ab0c5e37c586d09e6942df6e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240674#pullrequestreview-1506790952
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index 958f87a6c311..f037867aee43 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "382";
-+  version = "383";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    hash = "sha256-DNC889CqdGqEDqPxNm6imnQmNpTVNbXHd/J+tl1/zu0=";
-+    hash = "sha256-oGYTvNpQjCob/21CMIldp0p5h5mi45ojusggide5qZg=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
