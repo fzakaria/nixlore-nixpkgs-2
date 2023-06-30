@@ -1,40 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] configd: fix build with clang 16
-Date: Fri, 30 Jun 2023 12:55:29 +0000
-Message-ID: <240724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] configd: fix build with clang 16
+Date: Fri, 30 Jun 2023 12:55:30 +0000
+Message-ID: <240724.patch.550137e330eb@nixpkgs.nixlore.dev>
+In-Reply-To: <240724@nixpkgs.nixlore.dev>
+References: <240724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240724/commits/550137e330ebb5e0d7b114f8af2e0d244e07dcb7
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is an additional fix for clang 16, which fails due to an undeclared symbol. Adding `_DNS_SD_LIBDISPATCH` makes the symbol visible in `dns_sd.h`, allowing the build to complete successfully.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is an additional fix for clang 16, which fails due to an undeclared
+symbol. Adding `_DNS_SD_LIBDISPATCH` makes the symbol visible in
+`dns_sd.h`, allowing the build to complete successfully.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240724
-base-commit: 36acc4f99bf1f222a4f0adb7ff3fbc9328af80a2
+ .../os-specific/darwin/apple-source-releases/configd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
+index d17db5a345a8..38b13f784a32 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
+@@ -13,6 +13,7 @@ appleDerivation' stdenv {
+     NIX_CFLAGS_COMPILE = toString [
+       "-ISystemConfiguration.framework/Headers"
+       "-I${xnu}/Library/Frameworks/System.framework/Versions/B/PrivateHeaders"
++      "-D_DNS_SD_LIBDISPATCH" # Needed for DNSServiceSetDispatchQueue to be available
+     ];
+   };
+ 
