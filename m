@@ -1,40 +1,121 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owntracks-recorder: init at 0.9.3
-Date: Fri, 30 Jun 2023 14:20:08 +0000
-Message-ID: <240732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owntracks-recorder: init at 0.9.3
+Date: Fri, 30 Jun 2023 14:20:09 +0000
+Message-ID: <240732.patch.744ddf36185d@nixpkgs.nixlore.dev>
+In-Reply-To: <240732@nixpkgs.nixlore.dev>
+References: <240732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240732/commits/744ddf36185d85719c5f50f7d1d9e4a46908e82c
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the package [owntracks-recorder](https://github.com/owntracks/recorder) at its latest version 0.9.3.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240732
-base-commit: c18610aaa21e6dc2c9ec39ef771bcf9841652c6e
+ pkgs/servers/owntracks-recorder/default.nix | 82 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/servers/owntracks-recorder/default.nix
+
+diff --git a/pkgs/servers/owntracks-recorder/default.nix b/pkgs/servers/owntracks-recorder/default.nix
+new file mode 100644
+index 000000000000..47b3b696fd4c
+--- /dev/null
++++ b/pkgs/servers/owntracks-recorder/default.nix
+@@ -0,0 +1,82 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, mosquitto
++, curl
++, openssl
++, lmdb
++, lua
++, libsodium
++, libuuid
++, libconfig
++, testers
++, owntracks-recorder
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "owntracks-recorder";
++  version = "0.9.3";
++
++  src = fetchFromGitHub {
++    owner = "owntracks";
++    repo = "recorder";
++    rev = finalAttrs.version;
++    hash = "sha256-w0wk69hERGz6fs6uXBYiomcVlQeeTGCfTICu2q7ryNg=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    (lib.getDev curl)
++    (lib.getLib libconfig)
++    (lib.getDev openssl)
++    (lib.getDev lmdb)
++    (lib.getDev mosquitto)
++    (lib.getDev libuuid)
++    (lib.getDev lua)
++    (lib.getDev libsodium)
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp config.mk.in config.mk
++
++    substituteInPlace config.mk \
++      --replace "INSTALLDIR = /usr/local" "INSTALLDIR = $out" \
++      --replace "WITH_LUA ?= no" "WITH_LUA ?= yes" \
++      --replace "WITH_ENCRYPT ?= no" "WITH_ENCRYPT ?= yes"
++
++    runHook postConfigure
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++
++    install -m 0755 ot-recorder $out/bin
++    install -m 0755 ocat $out/bin
++
++    runHook postInstall
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = owntracks-recorder;
++    command = "ocat --version";
++    version = finalAttrs.version;
++  };
++
++  meta = with lib; {
++    description = "Store and access data published by OwnTracks apps";
++    homepage = "https://github.com/owntracks/recorder";
++    changelog = "https://github.com/owntracks/recorder/blob/master/Changelog";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gaelreyrol ];
++    mainProgram = "ot-recorder";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21b83d86d6d1..c44703a6a899 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11119,6 +11119,8 @@ with pkgs;
+ 
+   owncast = callPackage ../servers/owncast { };
+ 
++  owntracks-recorder = callPackage ../servers/owntracks-recorder { };
++
+   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
+ 
+   update-nix-fetchgit = haskell.lib.compose.justStaticExecutables haskellPackages.update-nix-fetchgit;
