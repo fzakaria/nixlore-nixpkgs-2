@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airbuddy: init at 2.6.3
-Date: Fri, 30 Jun 2023 17:23:01 +0000
-Message-ID: <240625.merged.1688145781@nixpkgs.nixlore.dev>
-In-Reply-To: <240625@nixpkgs.nixlore.dev>
-References: <240625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: init at 4.2.21
+Date: Fri, 30 Jun 2023 17:23:10 +0000
+Message-ID: <240618.merged.1688145790@nixpkgs.nixlore.dev>
+In-Reply-To: <240618@nixpkgs.nixlore.dev>
+References: <240618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240618
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 633ca94304d9413b228cfdc8efd56af72b248ee8.
+Merged into master as a6f7d46ce4f0aef79b60362ffcfbb286bcf211ff.
