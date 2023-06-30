@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Fri, 30 Jun 2023 11:44:49 +0000
-Message-ID: <238777.rc1247772624@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.rc1246404291@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.rc1246404291@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 12:27:26 +0000
+Message-ID: <238777.rc1247806925@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1237005579@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1237005579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247772624
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247806925
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/esdm/default.nix b/pkgs/os-specific/linux/esdm/default.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
+> @@ -0,0 +1,137 @@
 > [...]
-> +, es_jitterRng ? true # enable support for the entropy source: jitter rng
-> +, es_cpu ? true # enable support for the entropy source: cpu-based entropy
-> +, es_kernel ? true # enable support for the entropy source: kernel-based entropy
-> +, es_irq ? true # enable support for the entropy source: interrupt-based entropy
-> +, es_sched ? true # enable support for the entropy source: scheduler-based entropy
-> +, es_hwrand ? true # enable support for the entropy source: /dev/hwrng
-> +, hash_sha512 ? false # set the conditioning hash: SHA2-512
-> +, hash_sha3_512 ? true # set the conditioning hash: SHA3-512
+> +      description = lib.mdDoc ''
+> +        hash configration of the kernel module esdm_es
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable (
+> +    lib.mkMerge [
 
-I'd say let's go for camelCase then. "highly recommended" is good enough :D. Maybe we can nudge the documentation team that this convention should be integrated into the manual too (I couldn't find anything about this in there).
+I also think the aforementioned manual section supports keeping this line. Also these lines (63 and 64) are used in several other files (e.g. kbfs.nix https://github.com/NixOS/nixpkgs/blob/f723f2694e66769bb90286055584f455fbd9f959/nixos/modules/services/network-filesystems/kbfs.nix#L55C38-L55C38). If anyone else experiences the same error as @SuperSandro2000, i would like to hear about it though.
