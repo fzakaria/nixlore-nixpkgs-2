@@ -1,27 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baloo: patch to support btrfs better
-Date: Fri, 30 Jun 2023 02:42:05 +0000
-Message-ID: <238872.c1614036192@nixpkgs.nixlore.dev>
-In-Reply-To: <238872@nixpkgs.nixlore.dev>
-References: <238872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
+Date: Fri, 30 Jun 2023 10:27:07 +0000
+Message-ID: <238777.rc1247712903@nixpkgs.nixlore.dev>
+In-Reply-To: <238777.rc1246404291@nixpkgs.nixlore.dev>
+References: <238777@nixpkgs.nixlore.dev> <238777.rc1246404291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238872#issuecomment-1614036192
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247712903
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @NixOS/qt-kde 
+> diff --git a/pkgs/os-specific/linux/esdm/default.nix b/pkgs/os-specific/linux/esdm/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, es_jitterRng ? true # enable support for the entropy source: jitter rng
+> +, es_cpu ? true # enable support for the entropy source: cpu-based entropy
+> +, es_kernel ? true # enable support for the entropy source: kernel-based entropy
+> +, es_irq ? true # enable support for the entropy source: interrupt-based entropy
+> +, es_sched ? true # enable support for the entropy source: scheduler-based entropy
+> +, es_hwrand ? true # enable support for the entropy source: /dev/hwrng
+> +, hash_sha512 ? false # set the conditioning hash: SHA2-512
+> +, hash_sha3_512 ? true # set the conditioning hash: SHA3-512
 
-Just to add a little context (and because I'm tired of waiting for a number of KDE bits to recompile on updates), I think we should move ahead with merging this despite it not being upstream yet.
-
-Pros - the experience out of the box for users on btrfs is *much* better:
- - no constant reindexing 
- - no duplicate results
- - no phantom results left behind after the file is deleted
-
-Cons:
- - there might be some corner cases where baloo isn't indexing. One example given is mounting 2 file system images with similar FS id. I would argue that that is so niche so as to not matter
-
-In conclusion, this is a definite quality of life improvement.
+@RaitoBezarius by styling you mean the variables should be `camelCase`? Is there maybe value in keeping them close to their upstream styling or is this so firmly part of the Nix interface that it should use Nix styling?
