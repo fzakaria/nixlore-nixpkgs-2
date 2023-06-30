@@ -1,17 +1,15 @@
-From: "ic4-y" <ic4-y@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: 17.4.3 -> 18.1.4
-Date: Fri, 30 Jun 2023 06:59:02 +0000
-Message-ID: <240549.c1614217421@nixpkgs.nixlore.dev>
-In-Reply-To: <240549@nixpkgs.nixlore.dev>
-References: <240549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/searx: add configuration for redis and limiter settings
+Date: Fri, 30 Jun 2023 07:27:06 +0000
+Message-ID: <240325.c1614245538@nixpkgs.nixlore.dev>
+In-Reply-To: <240325@nixpkgs.nixlore.dev>
+References: <240325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240549#issuecomment-1614217421
-X-GitHub-Login: ic4-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240325#issuecomment-1614245538
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuuyins thanks for your work, :rocket:   
-
-I just came back to my computer to see you've been working relentlessly on this the past couple of hours! :smile:
+@GrahamcOfBorg test searx
