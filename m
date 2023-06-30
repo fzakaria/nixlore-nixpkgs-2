@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.5.0 -> 0.6.0
-Date: Fri, 30 Jun 2023 16:34:48 +0000
-Message-ID: <240741.merged.1688142888@nixpkgs.nixlore.dev>
-In-Reply-To: <240741@nixpkgs.nixlore.dev>
-References: <240741@nixpkgs.nixlore.dev>
+Subject: Re: makeSetupHook broken in __structuredAttrs __bootPackages
+Date: Fri, 30 Jun 2023 16:35:22 +0000
+Message-ID: <240753.c1614902499@nixpkgs.nixlore.dev>
+In-Reply-To: <240753@nixpkgs.nixlore.dev>
+References: <240753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240741
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240753#issuecomment-1614902499
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0fd86580bff587d81f6d2563edaebc80ac11e01.
+ok good the issue is not actually that complicated since it happens in `nix build --impure --expr "with import ./. { }; updateAutotoolsGnuConfigScriptsHook.overrideAttrs (_: { __structuredAttrs = true; })"` too, so it's just a issue of substitutions not being in env attrset
