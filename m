@@ -1,17 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnupg: fix gpg-agent when pinentryFlavor is null
-Date: Fri, 30 Jun 2023 12:31:20 +0000
-Message-ID: <240708.c1614586185@nixpkgs.nixlore.dev>
-In-Reply-To: <240708@nixpkgs.nixlore.dev>
-References: <240708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations #2
+Date: Fri, 30 Jun 2023 12:33:54 +0000
+Message-ID: <240715.c1614588820@nixpkgs.nixlore.dev>
+In-Reply-To: <240715@nixpkgs.nixlore.dev>
+References: <240715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240708#issuecomment-1614586185
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240715#issuecomment-1614588820
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what is the point of `pinentryFlavor = null`. The option default is already picking an appropriate package depending on the DE. Can't we just make the option non-nullable?
+CC @hacker1024 @gilice @SuperSandro2000 
 
-I set `pinentry-program` in my user's `gnupg.conf` to a script in my `~/.bin/` that I manage non decoratively. Hence I don't want `/etc/gnupg/gnupg.conf` to set it to anything, though I still want to use the systemd services NixOS provides.
+---
+
+> Please add lndir to nativeBuildInputs
+
+Done
+
+---
+
+> Can you try to reduce the nested let ins here? Having more variables in a higher scope would be probably preferable.
+
+Done. I reduced most of the let ins.
+
+---
+
+> Can we move this out of the `?`? otherwise changing one value here requires copying all of this.
+
+I'm not sure where to move the default value to.
+And like @hacker1024 said:
+> I don't think it's such a big deal. Someone who chooses to configure this will probably not need half of these defaults anyway and simply choose exactly what they need without complex conditionals.
+
+you would usually edit `supportsLinuxDesktop` or `supportsAndroid`. If you need more control over the artifacts, you edit `includedEngineArtifacts`
