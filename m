@@ -1,27 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
-Date: Fri, 30 Jun 2023 08:48:19 +0000
-Message-ID: <240683.rc1247611467@nixpkgs.nixlore.dev>
-In-Reply-To: <240683@nixpkgs.nixlore.dev>
-References: <240683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cyclonedx-python-lib: 4.0.0 -> 4.0.1
+Date: Fri, 30 Jun 2023 08:48:36 +0000
+Message-ID: <240671.c1614338911@nixpkgs.nixlore.dev>
+In-Reply-To: <240671@nixpkgs.nixlore.dev>
+References: <240671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#discussion_r1247611467
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240671#issuecomment-1614338911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
-> @@ -1,70 +1,52 @@
-> [...]
-> +  # work on nix.
-> +  # You can generate the hashes with
-> +  # nix-prefetch-url --type sha256 --unpack ...
-> +  src = fetchTarball (lib.getAttr stdenv.system {
-> +    x86_64-linux = {
-> +      name = "cockroach-release-${version}";
-> +      url = "https://binaries.cockroachdb.com/cockroach-v${version}.linux-amd64.tgz";
-> +      sha256 = "1ra2l02psy449hay89nh87qwh3rspfcfb5i9r9gasd0qx8ybnbpc";
+Result of `nixpkgs-review pr 240671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-SRI hashes, please.
+  4 packages built:
+
+- python310Packages.cyclonedx-python-lib
+- python310Packages.cyclonedx-python-lib.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
