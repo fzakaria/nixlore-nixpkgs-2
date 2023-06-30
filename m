@@ -1,54 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jq: fix build with clang 16 on Darwin
-Date: Fri, 30 Jun 2023 03:21:15 +0000
-Message-ID: <240640.patch.4f67734e2b75@nixpkgs.nixlore.dev>
-In-Reply-To: <240640@nixpkgs.nixlore.dev>
-References: <240640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.114.1 -> 0.115.0
+Date: Fri, 30 Jun 2023 03:29:05 +0000
+Message-ID: <240641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240640/commits/4f67734e2b75afe8d42adf1b5c088150254db02d
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240641
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configure script for jq 1.6 does not define certain symbols required
-on Darwin to make `drem`, `significand`, and `lgamma_r` available. This
-works fine on clang 11 but fails with clang 16.
+###### Description of changes
 
-This is fixed upstream. It can be removed once #217345 is merged or jq
-is released and updated to 1.7.
+https://github.com/gohugoio/hugo/releases/tag/v0.115.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/jq/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index 6b41cc9862b9..9c3d3c09ea5f 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , autoreconfHook
-+, bison
- , onigurumaSupport ? true
- , oniguruma
- }:
-@@ -38,7 +39,16 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = lib.optionals onigurumaSupport [ oniguruma ];
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook bison ];
-+
-+  # Darwin requires _REENTRANT be defined to use functions like `lgamma_r`.
-+  # Otherwise, configure will detect that they’re in libm, but the build will fail
-+  # with clang 16+ due to calls to undeclared functions.
-+  # This is fixed upstream and can be removed once jq is updated (to 1.7 or an unstable release).
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin (toString [
-+    "-D_REENTRANT=1"
-+    "-D_DARWIN_C_SOURCE=1"
-+  ]);
- 
-   configureFlags = [
-     "--bindir=\${bin}/bin"
+GitHub: https://github.com/NixOS/nixpkgs/pull/240641
+base-commit: 0e6af000c4aa78ba52efe0fa7d759a39ac835f91
