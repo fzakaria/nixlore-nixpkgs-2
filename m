@@ -1,27 +1,27 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Fri, 30 Jun 2023 12:27:26 +0000
-Message-ID: <238777.rc1247806925@nixpkgs.nixlore.dev>
-In-Reply-To: <238777.rc1237005579@nixpkgs.nixlore.dev>
-References: <238777@nixpkgs.nixlore.dev> <238777.rc1237005579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prusa-slicer: 2.5.2 -> 2.6.0
+Date: Fri, 30 Jun 2023 13:20:16 +0000
+Message-ID: <238921.rc1247858190@nixpkgs.nixlore.dev>
+In-Reply-To: <238921.patch.d782cb621916@nixpkgs.nixlore.dev>
+References: <238921@nixpkgs.nixlore.dev> <238921.patch.d782cb621916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247806925
-X-GitHub-Login: ORichterSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238921#discussion_r1247858190
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
-> @@ -0,0 +1,137 @@
+> diff --git a/pkgs/development/libraries/nanosvg/default.nix b/pkgs/development/libraries/nanosvg/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +      description = lib.mdDoc ''
-> +        hash configration of the kernel module esdm_es
-> +      '';
-> +    };
+> +    rev = "9da543e8329fdd81b64eb48742d8ccb09377aed1";
+> +    hash = "sha256-VOiN6583DtzGYPRkl19VG2QvSzl4T9HaynBuNcvZf94=";
 > +  };
 > +
-> +  config = lib.mkIf cfg.enable (
-> +    lib.mkMerge [
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with lib; {
+> +    description = "Simple stupid SVG parser ";
 
-I also think the aforementioned manual section supports keeping this line. Also these lines (63 and 64) are used in several other files (e.g. kbfs.nix https://github.com/NixOS/nixpkgs/blob/f723f2694e66769bb90286055584f455fbd9f959/nixos/modules/services/network-filesystems/kbfs.nix#L55C38-L55C38). If anyone else experiences the same error as @SuperSandro2000, i would like to hear about it though.
+trailing space here, apparently because their github description has that xD
