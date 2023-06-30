@@ -1,36 +1,93 @@
-From: "Luabee" <Luabee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multiple-outputs.sh: Install static libraries into `$static->$dev->$out`
-Date: Thu, 29 Jun 2023 18:43:12 +0000
-Message-ID: <229758.c1613625127@nixpkgs.nixlore.dev>
-In-Reply-To: <229758@nixpkgs.nixlore.dev>
-References: <229758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.vivisect: 1.1.0 -> 1.1.1, python311Packages.viv-utils: 0.7.7 -> 0.7.9
+Date: Fri, 30 Jun 2023 06:55:30 +0000
+Message-ID: <229997.c1614214071@nixpkgs.nixlore.dev>
+In-Reply-To: <229997@nixpkgs.nixlore.dev>
+References: <229997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229758#issuecomment-1613625127
-X-GitHub-Login: Luabee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229997#issuecomment-1614214071
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @Luabee -- the CUDA maintainer team sees this as a very useful feature for automatically splitting out static libraries from CUDA redistributable. A number of the redistributables we use include static and dynamic libraries and approach a gigabyte in size. Being able to split out static copies of the library would allow us to shave hundreds of megabytes!
-> 
-> What are your thoughts on the status of this PR? Do you see additional places for testing or improvement? I'd love to help if I can!
+Result of `nixpkgs-review pr 229997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-At this point all the functional changes are in place. I'm just blocked on a confusing build error in an instance of gcc which I'm not familiar with. `x86_64-unknown-linux-musl-stage-final-gcc-12.2.0.drv` Is failing to build with a strange error related to libatomic? See here: 
+  5 packages marked as broken and skipped:
 
-```error: builder for '/nix/store/j5dc89g78iw9p1la31i6wqv08ls5pryy-x86_64-unknown-linux-musl-stage-final-gcc-12.2.0.drv' failed with exit code 2;
-       last 10 log lines:
-       > checking for __atomic_fetch_op for size 2... yes
-       > checking for __atomic_fetch_op for size 4... yes
-       > checking for __atomic_fetch_op for size 8... yes
-       > checking for __atomic_fetch_op for size 16... no
-       > checking whether byte ordering is bigendian... no
-       > checking for the word size... 8
-       > configure: error: Pthreads are required to build libatomic
-       > make[1]: *** [Makefile:17005: configure-target-libatomic] Error 1
-       > make[1]: Leaving directory '/build/build'
-       > make: *** [Makefile:1034: all] Error 2
-       For full logs, run 'nix log /nix/store/j5dc89g78iw9p1la31i6wqv08ls5pryy-x86_64-unknown-linux-musl-stage-final-gcc-12.2.0.drv'.
-error: 1 dependencies of derivation '/nix/store/42hik4yb79bxlh8ddsnz3aavs84qpp80-x86_64-unknown-linux-musl-stage-final-gcc-wrapper-12.2.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2imh1444hs2yjy7izyr9fvivp2j0vz0b-stdenv-linux.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/i4hf20pisp5vv3vvxdinl7k734211w7r-busybox-static-x86_64-unknown-linux-musl-1.36.0.drv' failed to build```
+- peering-manager
+- python310Packages.django-cacheops
+- python310Packages.django-cacheops.dist
+- python311Packages.django-cacheops
+- python311Packages.django-cacheops.dist
+
+  2 packages failed to build:
+
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+
+  62 packages built:
+
+- boofuzz
+- boofuzz.dist
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- flare-floss
+- flare-floss.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.dvc-http
+- python310Packages.dvc-http.dist
+- python310Packages.dvc-objects
+- python310Packages.dvc-objects.dist
+- python310Packages.dvc-render
+- python310Packages.dvc-render.dist
+- python310Packages.dvc-s3
+- python310Packages.dvc-s3.dist
+- python310Packages.dvc-ssh
+- python310Packages.dvc-ssh.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.funcy
+- python310Packages.funcy.dist
+- python310Packages.scmrepo
+- python310Packages.scmrepo.dist
+- python310Packages.viv-utils
+- python310Packages.viv-utils.dist
+- python310Packages.vivisect
+- python310Packages.vivisect.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.dvc-http
+- python311Packages.dvc-http.dist
+- python311Packages.dvc-objects
+- python311Packages.dvc-objects.dist
+- python311Packages.dvc-render
+- python311Packages.dvc-render.dist
+- python311Packages.dvc-s3
+- python311Packages.dvc-s3.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.funcy
+- python311Packages.funcy.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist
+- python311Packages.viv-utils
+- python311Packages.viv-utils.dist
+- python311Packages.vivisect
+- python311Packages.vivisect.dist
+- vivisect
+- vivisect.dist
