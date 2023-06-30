@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Fri, 30 Jun 2023 10:27:07 +0000
-Message-ID: <238777.rc1247712903@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 10:43:44 +0000
+Message-ID: <238777.rc1247725815@nixpkgs.nixlore.dev>
 In-Reply-To: <238777.rc1246404291@nixpkgs.nixlore.dev>
 References: <238777@nixpkgs.nixlore.dev> <238777.rc1246404291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247712903
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#discussion_r1247725815
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, hash_sha512 ? false # set the conditioning hash: SHA2-512
 > +, hash_sha3_512 ? true # set the conditioning hash: SHA3-512
 
-@RaitoBezarius by styling you mean the variables should be `camelCase`? Is there maybe value in keeping them close to their upstream styling or is this so firmly part of the Nix interface that it should use Nix styling?
+It depends highly on the objective: if you want to read some file with as-is upstream config and load it in the override, then, I'd not be surprised of keeping this style, but add a comment to mention this usecase, if not, conversion to camelCase is highly recommended but not mandatory.
