@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] terraform: 1.5.1 -> 1.5.2
-Date: Fri, 30 Jun 2023 17:05:18 +0000
-Message-ID: <240756.merged.1688144718@nixpkgs.nixlore.dev>
-In-Reply-To: <240756@nixpkgs.nixlore.dev>
-References: <240756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeSetupHook: unbreak structuredAttrsByDefault
+Date: Fri, 30 Jun 2023 17:08:32 +0000
+Message-ID: <240759.r1507575634@nixpkgs.nixlore.dev>
+In-Reply-To: <240759@nixpkgs.nixlore.dev>
+References: <240759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240756
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240759#pullrequestreview-1507575634
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 410b18d29db2aa07b822f31e0482667eb3cebe2a.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
