@@ -1,82 +1,72 @@
 From: "gabriel-doriath-dohler" <gabriel.doriath.dohler@ens.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.nbtlib: init at 2.0.4
-Date: Fri, 30 Jun 2023 15:16:43 +0000
-Message-ID: <240742.patch.3afa21632fd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.litemapy: init at 0.7.2b0
+Date: Fri, 30 Jun 2023 15:16:44 +0000
+Message-ID: <240742.patch.d0837b6bdfeb@nixpkgs.nixlore.dev>
 In-Reply-To: <240742@nixpkgs.nixlore.dev>
 References: <240742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240742/commits/3afa21632fd510afe4cd9646e317b082c153bc3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240742/commits/d0837b6bdfebabe4964d3b3b7a501737a07c0a41
 X-GitHub-Login: gabriel-doriath-dohler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ryan Lahfa <masterancpp@gmail.com>
 ---
- .../python-modules/nbtlib/default.nix         | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/nbtlib/default.nix
+ .../python-modules/litemapy/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/litemapy/default.nix
 
-diff --git a/pkgs/development/python-modules/nbtlib/default.nix b/pkgs/development/python-modules/nbtlib/default.nix
+diff --git a/pkgs/development/python-modules/litemapy/default.nix b/pkgs/development/python-modules/litemapy/default.nix
 new file mode 100644
-index 000000000000..b70259c9c76d
+index 000000000000..6040cb1f47f1
 --- /dev/null
-+++ b/pkgs/development/python-modules/nbtlib/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/litemapy/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, numpy
++, nbtlib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nbtlib";
-+  version = "2.0.4";
-+  format = "pyproject";
++  pname = "litemapy";
++  version = "0.7.2b0";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "vberlier";
-+    repo = "nbtlib";
++    owner = "SmylerMC";
++    repo = "litemapy";
 +    rev = "v${version}";
-+    hash = "sha256-L8eX6/0qiQ4UxbmDicLedzj+oBjYmlK96NpljE/A3eI=";
++    hash = "sha256-VfEo/JLeU17bEkvc8oZYfq19RsHl6QvKv0sGZYQjYhE=";
 +  };
 +
-+  prePatch = ''
-+      substituteInPlace pyproject.toml \
-+      --replace "poetry>=0.12" "poetry-core" \
-+      --replace "poetry.masonry" "poetry.core.masonry"
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  propagatedBuildInputs = [
-+    numpy
++    nbtlib
 +  ];
 +
-+  pythonImportsCheck = [ "nbtlib" ];
++  pythonImportsCheck = [ "litemapy" ];
 +
 +  meta = with lib; {
-+    description = "A python library to read and edit nbt data";
-+    homepage = "https://github.com/vberlier/nbtlib";
-+    changelog = "https://github.com/vberlier/nbtlib/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "A Python library to read and edit Litematica's schematic file format";
++    homepage = "https://github.com/SmylerMC/litemapy";
++    changelog = "https://github.com/SmylerMC/litemapy/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ gdd ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13ccbd69bffd..3ca984e77a1d 100644
+index 3ca984e77a1d..e3dc32f9d554 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6724,6 +6724,8 @@ self: super: with self; {
+@@ -5892,6 +5892,8 @@ self: super: with self; {
  
-   nbsphinx = callPackage ../development/python-modules/nbsphinx { };
+   lit = callPackage ../development/python-modules/lit { };
  
-+  nbtlib = callPackage ../development/python-modules/nbtlib { };
++  litemapy = callPackage ../development/python-modules/litemapy { };
 +
-   nbval = callPackage ../development/python-modules/nbval { };
+   littleutils = callPackage ../development/python-modules/littleutils { };
  
-   nbxmpp = callPackage ../development/python-modules/nbxmpp { };
+   livelossplot = callPackage ../development/python-modules/livelossplot { };
