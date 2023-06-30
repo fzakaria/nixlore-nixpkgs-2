@@ -1,72 +1,42 @@
-From: "gabriel-doriath-dohler" <gabriel.doriath.dohler@ens.fr>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.litemapy: init at 0.7.2b0
-Date: Fri, 30 Jun 2023 15:16:44 +0000
-Message-ID: <240742.patch.d0837b6bdfeb@nixpkgs.nixlore.dev>
-In-Reply-To: <240742@nixpkgs.nixlore.dev>
-References: <240742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rclone: 1.62.2 -> 1.63.0
+Date: Fri, 30 Jun 2023 15:22:01 +0000
+Message-ID: <240743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240742/commits/d0837b6bdfebabe4964d3b3b7a501737a07c0a41
-X-GitHub-Login: gabriel-doriath-dohler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240743
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ryan Lahfa <masterancpp@gmail.com>
----
- .../python-modules/litemapy/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/litemapy/default.nix
+Diff: https://github.com/rclone/rclone/compare/v1.62.2...v1.63.0
 
-diff --git a/pkgs/development/python-modules/litemapy/default.nix b/pkgs/development/python-modules/litemapy/default.nix
-new file mode 100644
-index 000000000000..6040cb1f47f1
---- /dev/null
-+++ b/pkgs/development/python-modules/litemapy/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, nbtlib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "litemapy";
-+  version = "0.7.2b0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "SmylerMC";
-+    repo = "litemapy";
-+    rev = "v${version}";
-+    hash = "sha256-VfEo/JLeU17bEkvc8oZYfq19RsHl6QvKv0sGZYQjYhE=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    nbtlib
-+  ];
-+
-+  pythonImportsCheck = [ "litemapy" ];
-+
-+  meta = with lib; {
-+    description = "A Python library to read and edit Litematica's schematic file format";
-+    homepage = "https://github.com/SmylerMC/litemapy";
-+    changelog = "https://github.com/SmylerMC/litemapy/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ gdd ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ca984e77a1d..e3dc32f9d554 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5892,6 +5892,8 @@ self: super: with self; {
- 
-   lit = callPackage ../development/python-modules/lit { };
- 
-+  litemapy = callPackage ../development/python-modules/litemapy { };
-+
-   littleutils = callPackage ../development/python-modules/littleutils { };
- 
-   livelossplot = callPackage ../development/python-modules/livelossplot { };
+Changelog: https://github.com/rclone/rclone/blob/v1.63.0/docs/content/changelog.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240743
+base-commit: a55ae76040581f6a69aeb2c63e4878b306c2b9ac
