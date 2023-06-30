@@ -1,26 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ansible-runner: 2.3.1 -> 2.3.3
-Date: Fri, 30 Jun 2023 23:30:37 +0000
-Message-ID: <240818.c1615274742@nixpkgs.nixlore.dev>
-In-Reply-To: <240818@nixpkgs.nixlore.dev>
-References: <240818@nixpkgs.nixlore.dev>
+Subject: Re: Allow use of "mac" as a pinentry flavor
+Date: Fri, 30 Jun 2023 23:34:50 +0000
+Message-ID: <240819.c1615276409@nixpkgs.nixlore.dev>
+In-Reply-To: <240819@nixpkgs.nixlore.dev>
+References: <240819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240818#issuecomment-1615274742
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240819#issuecomment-1615276409
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240818` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
+Only now did I realize that [`services.gpg-agent` is not supported on macOS](https://github.com/nix-community/home-manager/blob/0f71012724b151aa02c8f05f2dc0e121e7a4371e/modules/services/gpg-agent.nix#L266-L268). It uses _systemd_, which won't work there. Issues nix-community/home-manager#91 and nix-community/home-manager#3864 are pertinent.
