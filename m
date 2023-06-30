@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: add configuration for redis and limiter settings
-Date: Fri, 30 Jun 2023 07:27:06 +0000
-Message-ID: <240325.c1614245538@nixpkgs.nixlore.dev>
-In-Reply-To: <240325@nixpkgs.nixlore.dev>
-References: <240325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbv: 2.9.7 -> 2.9.8
+Date: Fri, 30 Jun 2023 07:29:54 +0000
+Message-ID: <240479.merged.1688110194@nixpkgs.nixlore.dev>
+In-Reply-To: <240479@nixpkgs.nixlore.dev>
+References: <240479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240325#issuecomment-1614245538
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test searx
+Merged into master as 3b743dd6b6aa06269c6d75c343697fc886994798.
