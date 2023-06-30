@@ -1,45 +1,31 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.4.30 -> 0.4.31
-Date: Fri, 30 Jun 2023 06:13:04 +0000
-Message-ID: <240661.patch.ac1c6209f5f9@nixpkgs.nixlore.dev>
-In-Reply-To: <240661@nixpkgs.nixlore.dev>
-References: <240661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: init at 4.2.21
+Date: Fri, 30 Jun 2023 06:13:13 +0000
+Message-ID: <240618.rc1247475970@nixpkgs.nixlore.dev>
+In-Reply-To: <240618.patch.6482536377fb@nixpkgs.nixlore.dev>
+References: <240618@nixpkgs.nixlore.dev> <240618.patch.6482536377fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240661/commits/ac1c6209f5f95209475041b6bdc76ca435331d51
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240618#discussion_r1247475970
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rust-lang/mdBook/compare/refs/tags/v0.4.30...v0.4.31
+> diff --git a/pkgs/os-specific/darwin/bartender/default.nix b/pkgs/os-specific/darwin/bartender/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchurl
+> +, undmg
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
 
-Changelog: https://github.com/rust-lang/mdBook/blob/v0.4.31/CHANGELOG.md
----
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think we should use the `finalAttrs` pattern here.
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 4c53b36640be..14d5635243d8 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.30";
-+  version = "0.4.31";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-AKGvU8yEgUcLRaf+fPet1kv84m95qrO25P4izP1w9lg=";
-+    sha256 = "sha256-OUhZ94bW1+tmUPm/NLlL+Ummm2rtkJTBnNZ00hsTO5I=";
-   };
- 
--  cargoHash = "sha256-Jg/+LAxgyGlVcqUdiHnZpwmTrtApWLXFhy0bNcNs0hM=";
-+  cargoHash = "sha256-u8764RKgC35Z18KHw4AAxETPlACrMnVyz4/Aa2HQyEw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+Let me share a couple of useful links regarding this:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
