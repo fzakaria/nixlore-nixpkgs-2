@@ -1,41 +1,60 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] global: 6.6.7 -> 6.6.10
-Date: Fri, 30 Jun 2023 21:59:21 +0000
-Message-ID: <240804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] global: 6.6.7 -> 6.6.10
+Date: Fri, 30 Jun 2023 21:59:22 +0000
+Message-ID: <240804.patch.b9b078309ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <240804@nixpkgs.nixlore.dev>
+References: <240804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240804/commits/b9b078309ae4d0d4b7b30c3c7553a5739ef9666a
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 ChangeLog: https://cvs.savannah.gnu.org/viewvc/global/global/NEWS?view=markup&pathrev=VERSION-6_6_10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes (or backporting 23.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240804
-base-commit: dfd81cd425330a7be503992fd994297c8e0f2048
+ pkgs/development/tools/misc/global/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
+index 70ec9278ae13..ed0596fef8a0 100644
+--- a/pkgs/development/tools/misc/global/default.nix
++++ b/pkgs/development/tools/misc/global/default.nix
+@@ -6,24 +6,24 @@ let
+   pygments = python3Packages.pygments;
+ in stdenv.mkDerivation rec {
+   pname = "global";
+-  version = "6.6.7";
++  version = "6.6.10";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/global/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-aaD3f1OCfFVoF2wdOCFm3zYedCY6BH8LMFiqLyrVijw=";
++    hash = "sha256-LdHmqUXpPAE5D7lBpOaU9McbvXVp1kFJwE6Se79NzOg=";
+   };
+ 
+   nativeBuildInputs = [ libtool makeWrapper ];
+ 
+-  buildInputs = [ ncurses ];
++  buildInputs = [ ncurses sqlite ];
+ 
+   propagatedBuildInputs = [ pygments ];
+ 
+   configureFlags = [
+     "--with-ltdl-include=${libtool}/include"
+     "--with-ltdl-lib=${libtool.lib}/lib"
+-    "--with-ncurses=${ncurses.dev}"
+-    "--with-sqlite3=${sqlite.dev}"
++    "--with-ncurses=${ncurses}"
++    "--with-sqlite3"
+     "--with-exuberant-ctags=${ctags}/bin/ctags"
+     "--with-universal-ctags=${universal-ctags}/bin/ctags"
+     "--with-posix-sort=${coreutils}/bin/sort"
+@@ -57,5 +57,6 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ pSub peterhoeg ];
+     platforms = platforms.unix;
++    changelog = "https://cvs.savannah.gnu.org/viewvc/global/global/NEWS?view=markup&pathrev=VERSION-${lib.replaceStrings [ "." ] [ "_" ] version}";
+   };
+ }
