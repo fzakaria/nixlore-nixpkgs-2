@@ -1,41 +1,81 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "Erik Skytthe" <ers@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apacheKafka: 3.5.0, 3.4.1, 3.3.1 -> 3.3.2
-Date: Fri, 30 Jun 2023 13:14:57 +0000
-Message-ID: <240725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheKafka: 3.5.0, 3.4.1, 3.3.1 -> 3.3.2
+Date: Fri, 30 Jun 2023 13:14:58 +0000
+Message-ID: <240725.patch.c09a0a837a75@nixpkgs.nixlore.dev>
+In-Reply-To: <240725@nixpkgs.nixlore.dev>
+References: <240725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240725/commits/c09a0a837a75b91a580587d15c6f9e8fcfada834
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Making apacheKafka ver. 3.5.0, 3.4.1 and  3.3.2 available. (Lots of bug fixes)
-- Change "default" version from 3.3 to 3.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240725
-base-commit: c097b146a5dba93c473201adc218747d642c2269
+ nixos/tests/kafka.nix                 |  2 ++
+ pkgs/servers/apache-kafka/default.nix | 16 ++++++++++++++--
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 3 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
+index 79af02710c32..864253fd8c73 100644
+--- a/nixos/tests/kafka.nix
++++ b/nixos/tests/kafka.nix
+@@ -72,5 +72,7 @@ in with pkgs; {
+   kafka_3_1  = makeKafkaTest "kafka_3_1"  apacheKafka_3_1;
+   kafka_3_2  = makeKafkaTest "kafka_3_2"  apacheKafka_3_2;
+   kafka_3_3  = makeKafkaTest "kafka_3_3"  apacheKafka_3_3;
++  kafka_3_4  = makeKafkaTest "kafka_3_4"  apacheKafka_3_4;
++  kafka_3_5  = makeKafkaTest "kafka_3_5"  apacheKafka_3_5;
+   kafka  = makeKafkaTest "kafka"  apacheKafka;
+ }
+diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
+index cb3691460bd7..114a0ce96f0e 100644
+--- a/pkgs/servers/apache-kafka/default.nix
++++ b/pkgs/servers/apache-kafka/default.nix
+@@ -3,10 +3,22 @@
+ 
+ let
+   versionMap = {
++    "3.5" = {
++      kafkaVersion = "3.5.0";
++      scalaVersion = "2.13";
++      sha256 = "sha256-KjpGjgab5XDxbWEqgZbC96kge36shlvpNNIM4SUusvg=";
++      jre = jdk17_headless;
++    };
++    "3.4" = {
++      kafkaVersion = "3.4.1";
++      scalaVersion = "2.13";
++      sha256 = "sha256-p28XpSuPLNMd4RVx/zZqcUggtuTgKJOwFZ0J2w7a+Zg=";
++      jre = jdk17_headless;
++    };
+     "3.3" = {
+-      kafkaVersion = "3.3.1";
++      kafkaVersion = "3.3.2";
+       scalaVersion = "2.13";
+-      sha256 = "sha256-GK2KNl+xEd4knTu4vzyWzRrwYOyPs+PR/Ep64Q2QQt4=";
++      sha256 = "sha256-Gv5XrpXnEajH8fSbcfIfURz+QPcqTrJ1oe3SGXYLNRc=";
+       jre = jdk17_headless;
+     };
+     "3.2" = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41438b17e46f..ded8cdc81a18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18014,12 +18014,14 @@ with pkgs;
+   apacheAnt_1_9 = callPackage ../development/tools/build-managers/apache-ant/1.9.nix { };
+   ant = apacheAnt;
+ 
+-  apacheKafka = apacheKafka_3_3;
++  apacheKafka = apacheKafka_3_5;
+   apacheKafka_2_8 = callPackage ../servers/apache-kafka { majorVersion = "2.8"; };
+   apacheKafka_3_0 = callPackage ../servers/apache-kafka { majorVersion = "3.0"; };
+   apacheKafka_3_1 = callPackage ../servers/apache-kafka { majorVersion = "3.1"; };
+   apacheKafka_3_2 = callPackage ../servers/apache-kafka { majorVersion = "3.2"; };
+   apacheKafka_3_3 = callPackage ../servers/apache-kafka { majorVersion = "3.3"; };
++  apacheKafka_3_4 = callPackage ../servers/apache-kafka { majorVersion = "3.4"; };
++  apacheKafka_3_5 = callPackage ../servers/apache-kafka { majorVersion = "3.5"; };
+ 
+   kt = callPackage ../tools/misc/kt { };
+ 
