@@ -1,27 +1,21 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.succulent: init at 0.2.3
-Date: Fri, 30 Jun 2023 08:09:48 +0000
-Message-ID: <240097.rc1247572662@nixpkgs.nixlore.dev>
-In-Reply-To: <240097.rc1244224870@nixpkgs.nixlore.dev>
-References: <240097@nixpkgs.nixlore.dev> <240097.rc1244224870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy.sh: remove default attachment-cache-dir
+Date: Fri, 30 Jun 2023 08:46:07 +0000
+Message-ID: <240160.c1614335894@nixpkgs.nixlore.dev>
+In-Reply-To: <240160@nixpkgs.nixlore.dev>
+References: <240160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240097#discussion_r1247572662
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240160#issuecomment-1614335894
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/succulent/default.nix b/pkgs/development/python-modules/succulent/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    pyyaml
-> +  ];
-> +
-> +  # create flask and pandas versions consistent
-> +  preBuild = ''
-> +    toml-adapt -path pyproject.toml -a change -dep flask -ver X
-> +    toml-adapt -path pyproject.toml -a change -dep pandas -ver X
-> +  '';
+I see, I instead made base-url a required option.
 
-Thanks. Fixed now.
+IMHO the other settings whose default is provided
+should be done so as well so that they show up
+in the documentation.  Since some explaination
+behind the defaults is needed and you should know them
+better than me, having setting them up, I'll leave it to you.
