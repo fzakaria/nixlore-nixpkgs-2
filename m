@@ -1,29 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Fri, 30 Jun 2023 17:51:34 +0000
-Message-ID: <240433.rc1248131792@nixpkgs.nixlore.dev>
-In-Reply-To: <240433.rc1247733469@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev> <240433.rc1247733469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doomrunner: init at 1.7.2
+Date: Fri, 30 Jun 2023 17:55:48 +0000
+Message-ID: <240386.rc1248134947@nixpkgs.nixlore.dev>
+In-Reply-To: <240386@nixpkgs.nixlore.dev>
+References: <240386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248131792
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240386#discussion_r1248134947
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -1,10 +1,34 @@
+> diff --git a/pkgs/games/doom-ports/DoomRunner/default.nix b/pkgs/games/doom-ports/DoomRunner/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +#    has announced a release schedule of patch updates, wait until those are in nixpkgs. Otherwise,
-> +#    the LLVM updates will have to go through staging instead of being merged into master; and
-> +# 2. Fix the resulting breakage. Most things break due to additional warnings being turned into
-> +#    errors or additional strictness applied by LLVM. Fixes may come in the form of disabling those
-> +#    new warnings or by fixing the actual source (e.g., with a patch or update upstream). If the
-> +#    fix is trivial (e.g., adding a missing int to an implicit declaration), it is better to fix
-> +#    the problem instead of silencing the warning.
+> +  buildInputs = [ qtbase ];
+> +  nativeBuildInputs = [ wrapQtAppsHook ];
 > +
+> +  buildPhase = ''
+> +    qmake . -spec linux-g++ "CONFIG+=release"
+> +    make
+> +    make install INSTALL_ROOT=$out
+> +  '';
 
-I'd be in favour of a "proper" doc in that case too ;)
+```suggestion
+```
+Is it possible to remove this buildPhase if qmake is added to the nativeBuildInputs?
 
-Pointing to it is certainly necessary.
+I think the line, `make install INSTALL_ROOT=$out`, should go to installPhase.
