@@ -1,13 +1,13 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkscape/silhouette: init at 1.28
-Date: Fri, 30 Jun 2023 07:21:10 +0000
-Message-ID: <239349.rc1247525832@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 07:25:04 +0000
+Message-ID: <239349.rc1247529368@nixpkgs.nixlore.dev>
 In-Reply-To: <239349.rc1239717231@nixpkgs.nixlore.dev>
 References: <239349@nixpkgs.nixlore.dev> <239349.rc1239717231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1247525832
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239349#discussion_r1247529368
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/fablabnbg/inkscape-silhouette";
 > +    license = licenses.gpl2;
 
-I don't know much about software licenses, but I got this from here https://github.com/fablabnbg/inkscape-silhouette/blob/a1941b6f740466a20dfa116415dd599b1e496302/LICENSE#L298-L299:
-
-> either version 2 of the License, or (at your option) any later version.
+That section is part of the "How to Apply These Terms to Your New Programs" documentation for the license, but I don't see the project actually _do_ that AFAICS
