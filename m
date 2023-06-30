@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-lightning: 2.0.2 -> 2.0.4
-Date: Fri, 30 Jun 2023 20:22:48 +0000
-Message-ID: <236938.merged.1688156568@nixpkgs.nixlore.dev>
-In-Reply-To: <236938@nixpkgs.nixlore.dev>
-References: <236938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: make many outputs that contain zip files reproducible
+Date: Fri, 30 Jun 2023 23:23:52 +0000
+Message-ID: <236976.c1615271788@nixpkgs.nixlore.dev>
+In-Reply-To: <236976@nixpkgs.nixlore.dev>
+References: <236976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236938
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236976#issuecomment-1615271788
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c20d88588cd56f5b576e1c40f270307ba3c7b7fc.
+@linsui I’m certainly open to something like that, and did explore a few options but they all had some issue (weird license, unclear maintenance, incomplete, etc.).
