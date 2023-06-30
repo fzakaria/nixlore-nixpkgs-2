@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Fri, 30 Jun 2023 00:56:44 +0000
-Message-ID: <240433.c1613971446@nixpkgs.nixlore.dev>
-In-Reply-To: <240433@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bpftune: init at unstable-2023-07-14, nixos/bpftune: init
+Date: Fri, 30 Jun 2023 01:07:26 +0000
+Message-ID: <240452.rc1247300154@nixpkgs.nixlore.dev>
+In-Reply-To: <240452.rc1246650357@nixpkgs.nixlore.dev>
+References: <240452@nixpkgs.nixlore.dev> <240452.rc1246650357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#issuecomment-1613971446
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240452#discussion_r1247300154
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tjni I split the CF changes up into logical commits along with the related patches. I also included comments in the patch explaining the change `CoreFoundation.h` header change and the addition of those two files.
+> diff --git a/pkgs/os-specific/linux/bpftune/default.nix b/pkgs/os-specific/linux/bpftune/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      --replace /usr/sbin/bpftune "$out/bin/bpftune"
+> +    substituteInPlace include/bpftune/libbpftune.h \
+> +      --replace /usr/lib64/bpftune/       "$out/lib/bpftune/" \
+> +      --replace /usr/local/lib64/bpftune/ "$out/lib/bpftune/"
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    clang
+
+clang is only used for compiling the eBPF programs, I think this might not worth it?
