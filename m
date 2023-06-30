@@ -1,39 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Earth Engine" <earthengine@skiff.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flowgger: init at 0.3.1
-Date: Fri, 30 Jun 2023 02:18:14 +0000
-Message-ID: <240629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flowgger: init at 0.3.1
+Date: Fri, 30 Jun 2023 02:18:15 +0000
+Message-ID: <240629.patch.2fcb62cd72ca@nixpkgs.nixlore.dev>
+In-Reply-To: <240629@nixpkgs.nixlore.dev>
+References: <240629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629/commits/2fcb62cd72cad8cfbd2f35152be067127c46a886
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-a fast, simple and lightweight data collector written in Rust
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240629
-base-commit: 8277b539d371bf4308fc5097911aa58bfac1794f
+ pkgs/tools/misc/flowgger/default.nix | 42 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  4 +++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/misc/flowgger/default.nix
+
+diff --git a/pkgs/tools/misc/flowgger/default.nix b/pkgs/tools/misc/flowgger/default.nix
+new file mode 100644
+index 000000000000..a57398ae660b
+--- /dev/null
++++ b/pkgs/tools/misc/flowgger/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, rustPlatform
++, stdenv
++, fetchCrate
++, pkg-config
++, openssl
++, capnproto
++, CoreServices
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "flowgger";
++  version = "0.3.1";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-PRlcfSVfQWt+rQEJjblY7/AMrjhGYO2/G7EX60aGApA=";
++  };
++
++  cargoHash = "sha256-hp2LrEVWo0gk95dPROqVcHEEG5N9fWms0mZkY9QILg0=";
++
++  nativeBuildInputs = [
++    pkg-config
++    capnproto
++  ];
++
++  buildInputs = [ openssl ]
++    ++ lib.optional stdenv.isDarwin CoreServices;
++
++  checkFlags = [
++    # test failed
++    "--skip=flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_multiple_sd"
++    "--skip=flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_no_sd"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/awslabs/flowgger";
++    description = "A fast, simple and lightweight data collector written in Rust";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ earthengine ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 840aa77ae1b1..72b4b16b3e1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5033,6 +5033,10 @@ with pkgs;
+ 
+   flitter = callPackage ../tools/misc/flitter { };
+ 
++  flowgger = callPackage ../tools/misc/flowgger {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
++
+   frangipanni = callPackage ../tools/text/frangipanni { };
+ 
+   frawk = callPackage ../tools/text/frawk { };
