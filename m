@@ -1,28 +1,40 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Large binaries in the dev output of the linux kernel
-Date: Fri, 30 Jun 2023 17:47:24 +0000
-Message-ID: <240765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sox: use fetchgit instead of sourceforge unreliable snapshot url
+Date: Fri, 30 Jun 2023 17:52:15 +0000
+Message-ID: <240766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240765
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240766
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When building the linux kernel, a dev output is automatically created, which contains a very large binary vmlinux (around 450MB in my case).
-It seems that it is intentionally kept (see https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/os-specific/linux/kernel/manual-config.nix#L333 )
-Is there any reason to keep such a large file in the closure ?
+###### Description of changes
 
-### Steps To Reproduce
-Build a linux kernel
+The sourceforge snapshot url is dead - see also discussion at https://github.com/NixOS/nixpkgs/pull/239140#discussion_r1248079360 .
 
-### Expected behavior
-To ship only necessary kernel features and headers, without a 450MB file in the closure.
+###### Things done
 
-### Notify maintainers
-@RaitoBezarius
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/240765
+GitHub: https://github.com/NixOS/nixpkgs/pull/240766
+base-commit: 394e69c18634c6b5e06f11bae4d6415d130ece01
