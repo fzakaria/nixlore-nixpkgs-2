@@ -1,71 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.11 -> 1.0.12
-Date: Fri, 30 Jun 2023 04:50:52 +0000
-Message-ID: <240653.patch.be82b8b8035d@nixpkgs.nixlore.dev>
-In-Reply-To: <240653@nixpkgs.nixlore.dev>
-References: <240653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cctools-port: fix build with clang 16 on x86_64-darwin
+Date: Fri, 30 Jun 2023 04:55:03 +0000
+Message-ID: <240654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240653/commits/be82b8b8035d0c77b83369bd8d39b874e9a7e77a
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240654
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/strukturag/libde265/compare/v1.0.11...v1.0.12
----
- .../libraries/libde265/default.nix            | 22 ++++---------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index c7a5a85ae6b6..9c1a10f9f5b1 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -1,13 +1,12 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , autoreconfHook
- , pkg-config
- 
- , callPackage
- 
--# for passthru.tests
-+  # for passthru.tests
- , imagemagick
- , libheif
- , imlib2Full
-@@ -15,29 +14,16 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: rec {
--  version = "1.0.11";
-+  version = "1.0.12";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
--    rev = "v${version}";
--    sha256 = "sha256-0aRUh5h49fnjBjy42A5fWYHnhnQ4CFoeSIXZilZewW8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-pl1r3n4T4FcJ4My/wCE54R2fmTdrlJOvgb2U0MZf1BI=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-27102.patch";
--      url = "https://github.com/strukturag/libde265/commit/0b1752abff97cb542941d317a0d18aa50cb199b1.patch";
--      sha256 = "sha256-q0NKuk2r5RQT9MJpRO3CTPj6VqYRBnffs9yZ+GM+lNc=";
--    })
--    (fetchpatch {
--      name = "CVE-2023-27103.patch";
--      url = "https://github.com/strukturag/libde265/commit/d6bf73e765b7a23627bfd7a8645c143fd9097995.patch";
--      sha256 = "sha256-vxciVzSuVCVDpdz+TKg2tMWp2ArubYji5GLaR9VP4F0=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   enableParallelBuilding = true;
+Clang 16 fails to build even with `open_memstream` disabled. Just use the memstream package to provide an implementation.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240654
+base-commit: 1f219a2d352ffb1a88b98b16d8b7329695afe913
