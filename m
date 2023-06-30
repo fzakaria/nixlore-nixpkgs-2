@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mariadb: 10.11.4, 10.10.5, 10.6.14, 10.5.21 & 10.4.30
-Date: Thu, 29 Jun 2023 13:38:01 +0000
-Message-ID: <236845.c1613199634@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 10:26:08 +0000
+Message-ID: <236845.c1614457011@nixpkgs.nixlore.dev>
 In-Reply-To: <236845@nixpkgs.nixlore.dev>
 References: <236845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236845#issuecomment-1613199634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236845#issuecomment-1614457011
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
