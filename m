@@ -1,23 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: append ccid as a plugin
-Date: Fri, 30 Jun 2023 16:00:12 +0000
-Message-ID: <240744.rc1248040071@nixpkgs.nixlore.dev>
-In-Reply-To: <240744.rc1248029391@nixpkgs.nixlore.dev>
-References: <240744@nixpkgs.nixlore.dev> <240744.rc1248029391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] proxmox-backup-client: 2.4.1 -> 3.0.1, some quality-of-life improvements
+Date: Fri, 30 Jun 2023 16:01:24 +0000
+Message-ID: <240559.r1507482522@nixpkgs.nixlore.dev>
+In-Reply-To: <240559@nixpkgs.nixlore.dev>
+References: <240559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240744#discussion_r1248040071
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240559#pullrequestreview-1507482522
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-> @@ -24,7 +24,6 @@ in
->  
->      plugins = mkOption {
->        type = types.listOf types.package;
-> -      default = [ pkgs.ccid ];
->        defaultText = literalExpression "[ pkgs.ccid ]";
+Approved.
 
-I don't know any better way to communicate to the options list what is the default :/
+LGTM; Maybe add some comments to the patches
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
