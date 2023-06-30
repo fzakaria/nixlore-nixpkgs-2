@@ -1,18 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfstoneextract: init at 1.2
-Date: Fri, 30 Jun 2023 02:29:48 +0000
-Message-ID: <240583.c1614028668@nixpkgs.nixlore.dev>
-In-Reply-To: <240583@nixpkgs.nixlore.dev>
-References: <240583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: init at 3.9.12
+Date: Fri, 30 Jun 2023 02:32:40 +0000
+Message-ID: <240621.c1614030293@nixpkgs.nixlore.dev>
+In-Reply-To: <240621@nixpkgs.nixlore.dev>
+References: <240621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240583#issuecomment-1614028668
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240621#issuecomment-1614030293
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please rebase it to take in the maintainer's information?
-I think the ofborg error will disappear now that #239974 has been merged.
-
-Then please use `nixpkgs-fmt` as a formatter for now.
+Thanks for the review! Could you also take a look at these?
+- https://github.com/NixOS/nixpkgs/pull/240618
+- https://github.com/NixOS/nixpkgs/pull/240625
