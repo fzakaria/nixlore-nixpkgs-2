@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Fri, 30 Jun 2023 12:06:07 +0000
-Message-ID: <240433.rc1247789346@nixpkgs.nixlore.dev>
-In-Reply-To: <240433.rc1247736056@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev> <240433.rc1247736056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdlog: use fmt 9
+Date: Fri, 30 Jun 2023 12:10:06 +0000
+Message-ID: <240270.c1614562744@nixpkgs.nixlore.dev>
+In-Reply-To: <240270@nixpkgs.nixlore.dev>
+References: <240270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1247789346
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240270#issuecomment-1614562744
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -80,122 +117,95 @@ rec {
-> [...]
-> -        '' + ''
-> -          ${commonPreHook}
-> -          ${extraPreHook}
-> -        '';
-> +        extraBuildInputs = [ prevStage.darwin.CF ];
-> +
-> +        preHook =
-> +          ''
-
-I pushed an update that fixes the formatting here.
+Follow up PR (better comment and formatting): https://github.com/NixOS/nixpkgs/pull/240714 .
