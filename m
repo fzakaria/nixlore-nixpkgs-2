@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.deep-translator: 1.11.1 -> 1.11.4
-Date: Fri, 30 Jun 2023 08:34:41 +0000
-Message-ID: <240668.merged.1688114081@nixpkgs.nixlore.dev>
-In-Reply-To: <240668@nixpkgs.nixlore.dev>
-References: <240668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cockroachdb-bin: init at 23.1.7
+Date: Fri, 30 Jun 2023 08:35:03 +0000
+Message-ID: <240683.c1614322534@nixpkgs.nixlore.dev>
+In-Reply-To: <240683@nixpkgs.nixlore.dev>
+References: <240683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240668
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240683#issuecomment-1614322534
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bf802dcf0e9f412afe3343f170736fe2c6ecc3d.
+Is there a way to build unfree packages with ofborg?
