@@ -1,30 +1,35 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] github-backup: add changelog to meta
-Date: Fri, 30 Jun 2023 07:51:40 +0000
-Message-ID: <240682.patch.2915aa911887@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] github-backup: add format
+Date: Fri, 30 Jun 2023 07:51:41 +0000
+Message-ID: <240682.patch.0b6f6e184eb4@nixpkgs.nixlore.dev>
 In-Reply-To: <240682@nixpkgs.nixlore.dev>
 References: <240682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240682/commits/2915aa91188739c90bbcb5d0fbba886c78f38b8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240682/commits/0b6f6e184eb40e67a53746af4cd3c24c995441ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/github-backup/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/github-backup/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/github-backup/default.nix b/pkgs/tools/misc/github-backup/default.nix
-index 29d00fff4046..28a70852ad85 100644
+index 28a70852ad85..a753eaf93742 100644
 --- a/pkgs/tools/misc/github-backup/default.nix
 +++ b/pkgs/tools/misc/github-backup/default.nix
-@@ -24,6 +24,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Backup a github user or organization";
-     homepage = "https://github.com/josegonzalez/python-github-backup";
-+    changelog = "https://github.com/josegonzalez/python-github-backup/blob/${version}/CHANGES.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
+@@ -8,10 +8,11 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "github-backup";
+   version = "0.43.1";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-S0674oTUsXftXlbP8fbF09FIWnWwq/Mgbv960tg3FNg=";
++    hash = "sha256-S0674oTUsXftXlbP8fbF09FIWnWwq/Mgbv960tg3FNg=";
    };
+ 
+   makeWrapperArgs = [
