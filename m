@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add alderlake support
-Date: Thu, 29 Jun 2023 09:53:14 +0000
-Message-ID: <237167.c1612741467@nixpkgs.nixlore.dev>
-In-Reply-To: <237167@nixpkgs.nixlore.dev>
-References: <237167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbguard: add USBGuard dbus daemon option
+Date: Fri, 30 Jun 2023 20:34:21 +0000
+Message-ID: <237477.c1615168598@nixpkgs.nixlore.dev>
+In-Reply-To: <237477@nixpkgs.nixlore.dev>
+References: <237477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237167#issuecomment-1612741467
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237477#issuecomment-1615168598
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those could be certainly mistakes...
+If it helps, its pretty much the same as from Arch wiki, except wheel swapped out for cfg.IPCAllowedGroups.
 
-And the code you pointed at is also the only usecase for that function.
+https://wiki.archlinux.org/title/USBGuard
