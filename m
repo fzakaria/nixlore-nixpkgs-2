@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
-Date: Fri, 30 Jun 2023 21:41:28 +0000
-Message-ID: <240433.rc1248303287@nixpkgs.nixlore.dev>
-In-Reply-To: <240433.rc1248131584@nixpkgs.nixlore.dev>
-References: <240433@nixpkgs.nixlore.dev> <240433.rc1248131584@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2023 21:50:27 +0000
+Message-ID: <240433.rc1248306918@nixpkgs.nixlore.dev>
+In-Reply-To: <240433.rc1248151449@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev> <240433.rc1248151449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248303287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248306918
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
 > @@ -314,495 +368,1016 @@ rec {
 > [...]
-> +
-> +        cctools = selfDarwin.cctools-port;
-> +      });
-> +
-> +      llvmPackages = super.llvmPackages // (
-> +        let
-> +          tools = super.llvmPackages.tools.extend (_: _: {
-> +            inherit (prevStage.llvmPackages) clang-unwrapped libclang libllvm llvm;
+> +  #  - sigtool is too old and does not accept the `--sign` argument;
+> +  #  - sigtool is new enough to accept the `--sign` argument, but it aborts when it is invoked on a
+> +  #    binary that is already signed; or
+> +  #  - compiler-rt attempts to invoke `codesign` on x86_64-darwin, but `sigtool` is not currently
+> +  #    part of the x86_64-darwin bootstrap tools.
+> +  #
+> +  # This stage also builds CF and Libsystem to simplify assertions and assumptions for later by
+> +  # making sure both packages are present on x86_64-darwin and aarch64-darwin.
 
-`self` and `super` have their usual meanings in an overlay, referring to the current stage’s package set. `prevStage` is the previous stage’s package set. The pattern in the bootstrap is to overlay some of the packages from the previous stage to use them to build the packages in the current stage.
+One of the goals of the rework is to be decoupled from what’s in the bootstrap, so I’d say no. Even if the bootstrap tools are updated with the latest versions, it seems like it would be better to stay decoupled to allow future updates to be made independently of what’s in the bootstrap tools.
 
-In this particular case, the bootstrap is using the llvmPackages from the bootstrap tools to build the first set of packages in stage 1. If it didn’t do that, it would cause an infinite recursion (because nix would try to build the compiler, which needs a stdenv, which needs a compiler, etc).
+Regarding rebuilds, if something is not specified in the overlay, it will be rebuilt (as needed due to lazy evaluation).
