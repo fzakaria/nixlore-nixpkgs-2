@@ -1,37 +1,15 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations #2
-Date: Fri, 30 Jun 2023 12:33:54 +0000
-Message-ID: <240715.c1614588820@nixpkgs.nixlore.dev>
-In-Reply-To: <240715@nixpkgs.nixlore.dev>
-References: <240715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regctl: 0.4.8 -> 0.5.0
+Date: Fri, 30 Jun 2023 12:35:05 +0000
+Message-ID: <240690.merged.1688128505@nixpkgs.nixlore.dev>
+In-Reply-To: <240690@nixpkgs.nixlore.dev>
+References: <240690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240715#issuecomment-1614588820
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240690
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @hacker1024 @gilice @SuperSandro2000 
-
----
-
-> Please add lndir to nativeBuildInputs
-
-Done
-
----
-
-> Can you try to reduce the nested let ins here? Having more variables in a higher scope would be probably preferable.
-
-Done. I reduced most of the let ins.
-
----
-
-> Can we move this out of the `?`? otherwise changing one value here requires copying all of this.
-
-I'm not sure where to move the default value to.
-And like @hacker1024 said:
-> I don't think it's such a big deal. Someone who chooses to configure this will probably not need half of these defaults anyway and simply choose exactly what they need without complex conditionals.
-
-you would usually edit `supportsLinuxDesktop` or `supportsAndroid`. If you need more control over the artifacts, you edit `includedEngineArtifacts`
+Merged into master as a276bde2a6d4877c71e1126c8de441dd404a9b3b.
