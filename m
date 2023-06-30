@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME and Hyprland Incompatible on NixOS
-Date: Fri, 30 Jun 2023 07:33:41 +0000
-Message-ID: <239886.c1614252313@nixpkgs.nixlore.dev>
-In-Reply-To: <239886@nixpkgs.nixlore.dev>
-References: <239886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages: update many web3 packages
+Date: Fri, 30 Jun 2023 12:24:47 +0000
+Message-ID: <240007.c1614579238@nixpkgs.nixlore.dev>
+In-Reply-To: <240007@nixpkgs.nixlore.dev>
+References: <240007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239886#issuecomment-1614252313
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240007#issuecomment-1614579238
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The runtime check is now in place, it will land in Nixpkgs with the next Hyprland version. By that time, I hope to also figure out a build-time check at least, and hopefully implement @berbiche's idea.
+The update of eth-abi is the culprit, it has a breaking change for many packages affected.
+
+This is unscalable way of updating these packages, need the batch updates/staging pythong-updates back!
