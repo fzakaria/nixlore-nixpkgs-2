@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: nomad_1_4 -> nomad_1_5
-Date: Fri, 30 Jun 2023 09:51:07 +0000
-Message-ID: <240506.merged.1688118667@nixpkgs.nixlore.dev>
-In-Reply-To: <240506@nixpkgs.nixlore.dev>
-References: <240506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deepin: some trivial updates, upstream changes reviewed
+Date: Fri, 30 Jun 2023 10:07:36 +0000
+Message-ID: <240467.merged.1688119656@nixpkgs.nixlore.dev>
+In-Reply-To: <240467@nixpkgs.nixlore.dev>
+References: <240467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240506
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240467
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdf6148999746311eeb6ec073f0c9e22a020e4cd.
+Merged into master as 3cf96bff20759927c99a53e66540e7301e81f1aa.
