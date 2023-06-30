@@ -1,52 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boost{175,176,177,178,179,180}: fix build with clang 16
-Date: Fri, 30 Jun 2023 03:34:59 +0000
-Message-ID: <240642.patch.cec7b5e87ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <240642@nixpkgs.nixlore.dev>
-References: <240642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 3.7.3 -> 3.7.5
+Date: Fri, 30 Jun 2023 03:36:40 +0000
+Message-ID: <240643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240642/commits/cec7b5e87ce04a19e9b26366cf9cd6f5139a6870
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240643
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang 16 began diagnosing ill-formed constant expressions for values
-outside the range of enums without a fixed underlying type. While the
-error can be suppressed, it will become a hard error in clang 17.
----
- pkgs/development/libraries/boost/generic.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 09160bdcc8d2..b5df2a7e4c69 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -110,6 +110,13 @@ stdenv.mkDerivation {
-     relative = "include";
-     sha256 = "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
-   })
-+  # This fixes another issue regarding ill-formed constant expressions, which is a default error
-+  # in clang 16 and will be a hard error in clang 17.
-+  ++ lib.optional (lib.versionOlder version "1.80") (fetchpatch {
-+    url = "https://github.com/boostorg/log/commit/77f1e20bd69c2e7a9e25e6a9818ae6105f7d070c.patch";
-+    relative = "include";
-+    hash = "sha256-6qOiGJASm33XzwoxVZfKJd7sTlQ5yd+MMFQzegXm5RI=";
-+  })
-   ++ lib.optionals (lib.versionOlder version "1.81") [
-     # libc++ 15 dropped support for `std::unary_function` and `std::binary_function` in C++17+.
-     # C++17 is the default for clang 16, but clang 15 is also affected in that language mode.
-@@ -118,6 +125,12 @@ stdenv.mkDerivation {
-       url = "https://www.boost.org/patches/1_80_0/0005-config-libcpp15.patch";
-       hash = "sha256-ULFMzKphv70unvPZ3o4vSP/01/xbSM9a2TlIV67eXDQ=";
-     })
-+    # This fixes another ill-formed contant expressions issue flagged by clang 16.
-+    (fetchpatch {
-+      url = "https://github.com/boostorg/numeric_conversion/commit/50a1eae942effb0a9b90724323ef8f2a67e7984a.patch";
-+      relative = "include";
-+      hash = "sha256-dq4SVgxkPJSC7Fvr59VGnXkM4Lb09kYDaBksCHo9C0s=";
-+    })
-   ];
- 
-   meta = with lib; {
+https://github.com/scalameta/scalafmt/releases/tag/v3.7.5
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240643
+base-commit: 0e6af000c4aa78ba52efe0fa7d759a39ac835f91
