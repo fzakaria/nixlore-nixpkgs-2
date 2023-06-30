@@ -1,17 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
-Date: Fri, 30 Jun 2023 10:39:31 +0000
-Message-ID: <238416.c1614470763@nixpkgs.nixlore.dev>
-In-Reply-To: <238416@nixpkgs.nixlore.dev>
-References: <238416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: Separate cache and unwrapped derivations
+Date: Fri, 30 Jun 2023 11:01:16 +0000
+Message-ID: <238177.rc1247739217@nixpkgs.nixlore.dev>
+In-Reply-To: <238177.rc1245808384@nixpkgs.nixlore.dev>
+References: <238177@nixpkgs.nixlore.dev> <238177.rc1245808384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1614470763
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238177#discussion_r1247739217
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem that making a sway window rule to float Element (and also removing the `window-state.json` file to reset it) lets it work again, but as soon as I make it tiled it crashes
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -4,7 +4,19 @@
+>  , flutter
+>  , supportsLinuxDesktop ? stdenv.hostPlatform.isLinux
+>  , supportsAndroid ? stdenv.hostPlatform.isx86_64
+> -, includedEngineArtifacts ? null
+> +, includedEngineArtifacts ? {
 
-It also seems Element isn't the only app affected by this, so it's definitely an upstream Electron issue (it's always an Electron issue...)
+i'm not sure to where
+where do you think I should move the default value to?
