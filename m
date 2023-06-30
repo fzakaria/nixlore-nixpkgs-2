@@ -1,15 +1,17 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.13.6 -> 0.15.0
-Date: Thu, 29 Jun 2023 16:50:56 +0000
-Message-ID: <239995.c1613524747@nixpkgs.nixlore.dev>
-In-Reply-To: <239995@nixpkgs.nixlore.dev>
-References: <239995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-devices-udev-rules: init at 0.21
+Date: Fri, 30 Jun 2023 01:06:40 +0000
+Message-ID: <239974.r1506307979@nixpkgs.nixlore.dev>
+In-Reply-To: <239974@nixpkgs.nixlore.dev>
+References: <239974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239995#issuecomment-1613524747
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239974#pullrequestreview-1506307979
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build sozu
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
