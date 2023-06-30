@@ -1,40 +1,108 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gusb: 0.3.10 -> 0.4.6
-Date: Fri, 30 Jun 2023 05:37:34 +0000
-Message-ID: <240658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gusb: 0.3.10 -> 0.4.6
+Date: Fri, 30 Jun 2023 05:37:35 +0000
+Message-ID: <240658.patch.25ed414b2be0@nixpkgs.nixlore.dev>
+In-Reply-To: <240658@nixpkgs.nixlore.dev>
+References: <240658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240658/commits/25ed414b2be0e7b9a5adbacc07a198653a72b019
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/hughsie/libgusb/compare/0.3.10...0.4.6
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240658
-base-commit: 3c614fbc76fc152f3e1bc4b2263da6d90adf80fb
+ pkgs/development/libraries/gusb/default.nix | 59 +++++++++++++++------
+ 1 file changed, 44 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
+index 4d6546f0e5be..2b625d43cffc 100644
+--- a/pkgs/development/libraries/gusb/default.nix
++++ b/pkgs/development/libraries/gusb/default.nix
+@@ -1,22 +1,37 @@
+-{ lib, stdenv, fetchurl, substituteAll, meson, ninja, pkg-config, gettext, gobject-introspection
+-, gtk-doc, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_44, python3
+-, glib, libusb1, vala, hwdata
++{ lib
++, stdenv
++, fetchFromGitHub
++, substituteAll
++, meson
++, ninja
++, pkg-config
++, gobject-introspection
++, gi-docgen
++, python3
++, glib
++, libusb1
++, json-glib
++, vala
++, hwdata
++, umockdev
+ }:
+ 
+ let
+-  pythonEnv = python3.pythonForBuild.withPackages(ps: with ps; [
++  pythonEnv = python3.pythonForBuild.withPackages (ps: with ps; [
+     setuptools
+   ]);
+ in
+ stdenv.mkDerivation rec {
+   pname = "gusb";
+-  version = "0.3.10";
++  version = "0.4.6";
+ 
+-  outputs = [ "bin" "out" "dev" "devdoc" ];
++  outputs = [ "bin" "out" "dev" ];
+ 
+-  src = fetchurl {
+-    url = "https://people.freedesktop.org/~hughsient/releases/libgusb-${version}.tar.xz";
+-    sha256 = "sha256-DrC5qw+LugxZYxyAnDe2Fu806zyOAAsLm3HPEeSTG9w=";
++  src = fetchFromGitHub {
++    owner = "hughsie";
++    repo = "libgusb";
++    rev = "refs/tags/${version}";
++    hash = "sha256-CtB9+5dDs+l05NyIFkKJpS1x3zHSykhLW3HiIM0RUWY=";
+   };
+ 
+   patches = [
+@@ -26,17 +41,31 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+-    meson ninja pkg-config gettext pythonEnv
+-    gtk-doc docbook_xsl docbook_xml_dtd_412 docbook_xml_dtd_44
+-    gobject-introspection vala
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    gi-docgen
++    vala
+   ];
+-  buildInputs = [ glib ];
+ 
+-  propagatedBuildInputs = [ libusb1 ];
++  # all required in gusb.pc
++  propagatedBuildInputs = [
++    glib
++    libusb1
++    json-glib
++  ];
+ 
+   mesonFlags = [
+-    "-Dusb_ids=${hwdata}/share/hwdata/usb.ids"
++    (lib.mesonBool "tests" doCheck)
++    (lib.mesonOption "usb_ids" "${hwdata}/share/hwdata/usb.ids")
++  ];
++
++  checkInputs = [
++    umockdev
+   ];
+ 
+   doCheck = false; # tests try to access USB
