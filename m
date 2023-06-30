@@ -1,134 +1,47 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libeatmydata: 105 -> 131
-Date: Fri, 30 Jun 2023 05:04:37 +0000
-Message-ID: <240655.patch.5d5ff000209b@nixpkgs.nixlore.dev>
-In-Reply-To: <240655@nixpkgs.nixlore.dev>
-References: <240655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowgger: init at 0.3.1
+Date: Fri, 30 Jun 2023 05:10:30 +0000
+Message-ID: <240629.rc1247442552@nixpkgs.nixlore.dev>
+In-Reply-To: <240629.rc1247353071@nixpkgs.nixlore.dev>
+References: <240629@nixpkgs.nixlore.dev> <240629.rc1247353071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240655/commits/5d5ff000209bc15bdd23fbc50afe52be48208818
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629#discussion_r1247442552
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stewartsmith/libeatmydata/compare/libeatmydata-105...v131
----
- .../libraries/libeatmydata/default.nix        | 40 ++++++++++---------
- .../libeatmydata/find-shell-lib.patch         | 20 ----------
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 22 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/development/libraries/libeatmydata/find-shell-lib.patch
+> diff --git a/pkgs/tools/misc/flowgger/default.nix b/pkgs/tools/misc/flowgger/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    capnproto
+> +  ];
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  # test failed
 
-diff --git a/pkgs/development/libraries/libeatmydata/default.nix b/pkgs/development/libraries/libeatmydata/default.nix
-index bec3bba51e6e..7be484538ab1 100644
---- a/pkgs/development/libraries/libeatmydata/default.nix
-+++ b/pkgs/development/libraries/libeatmydata/default.nix
-@@ -1,45 +1,47 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, strace, which }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch2
-+, autoreconfHook
-+, strace
-+, which
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libeatmydata";
--  version = "105";
-+  version = "131";
- 
-   src = fetchFromGitHub {
-     owner = "stewartsmith";
-     repo = pname;
--    rev = "${pname}-${version}";
--    sha256 = "0sx803h46i81h67xbpd3c7ky0nhaw4gij214nsx4lqig70223v9r";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-0lrYDW51/KSr809whGwg9FYhzcLRfmoxipIgrK1zFCc=";
-   };
- 
-   patches = [
--    ./find-shell-lib.patch
--
-     # Fixes "error: redefinition of 'open'" on musl
--    (fetchpatch {
-+    (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/void-linux/void-packages/861ac185a6b60134292ff93d40e40b5391d0aa8e/srcpkgs/libeatmydata/patches/musl.patch";
--      stripLen = 1;
--      sha256 = "sha256-yfMfISbYL7r/R2C9hYPjvGcpUB553QSiW0rMrxG11Oo=";
-+      hash = "sha256-MZfTgf2Qn94UpPlYNRM2zK99iKQorKQrlbU5/1WJhJM=";
-     })
-   ];
- 
--  patchFlags = [ "-p0" ];
--
-   postPatch = ''
--    substituteInPlace eatmydata.in \
--      --replace NIX_OUT_DIR $out
--
-     patchShebangs .
-   '';
- 
-   nativeBuildInputs = [
-     autoreconfHook
--  ] ++ lib.optionals doCheck [ strace which ];
-+  ];
-+
-+  nativeCheckInputs = [
-+    strace
-+    which
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
--  # while we can *build* in parallel, the tests also run in parallel which does
--  # not work with v105. Later versions (unreleased) have a fix for that. The
--  # problem is that on hydra we cannot use strace, so the tests don't run there.
-   enableParallelBuilding = true;
--  doCheck = false;
- 
-   meta = with lib; {
-     description = "Small LD_PRELOAD library to disable fsync and friends";
-diff --git a/pkgs/development/libraries/libeatmydata/find-shell-lib.patch b/pkgs/development/libraries/libeatmydata/find-shell-lib.patch
-deleted file mode 100644
-index a6320edda29d..000000000000
---- a/pkgs/development/libraries/libeatmydata/find-shell-lib.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- eatmydata.in	2020-02-01 18:10:59.618679823 -0800
--+++ eatmydata.in.new	2020-02-01 18:08:25.092620247 -0800
--@@ -15,15 +15,8 @@
-- # You should have received a copy of the GNU General Public License
-- # along with this program.  If not, see <http://www.gnu.org/licenses/>.
-- 
---export `dpkg-architecture|grep DEB_BUILD_MULTIARCH`
---
---shlib="/usr/lib/$DEB_BUILD_MULTIARCH/eatmydata.sh"
---if [ -f "$shlib" ]; then
---    . "$shlib"
---else
---    echo "Unable to locate eatmydata shell library, it was not enabled" >&2
---    exec "$@"
---fi
--+shlib="NIX_OUT_DIR/libexec/eatmydata.sh"
--+. "$shlib"
-- 
-- usage()
-- {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b940d883ff73..f9d14823ebe7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22091,9 +22091,7 @@ with pkgs;
- 
-   libe57format = callPackage ../development/libraries/libe57format { };
- 
--  libeatmydata = callPackage ../development/libraries/libeatmydata {
--    autoreconfHook = buildPackages.autoreconfHook269;
--  };
-+  libeatmydata = callPackage ../development/libraries/libeatmydata { };
- 
-   libeb = callPackage ../development/libraries/libeb { };
- 
+This is the error message.
+```
+failures:
+
+---- flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_multiple_sd stdout ----
+thread 'flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_multiple_sd' panicked at 'assertion failed: `(left == right)`
+  left: `"a:b\tc:123456\ta2:b2\tc2:123456\thost:testhostname\ttime:1691320524\tmessage:some test message\tfull_message:<23>Aug  6 11:15:24 testhostname appname[69]: 42 [someid a=\"b\" c=\"123456\"][someid2 a2=\"b2\" c2=\"123456\"] some test message\tlevel:7\tfacility:2\tappname:appname\tprocid:69\tmsgid:42"`,
+ right: `"a:b\tc:123456\ta2:b2\tc2:123456\thost:testhostname\ttime:1659784524\tmessage:some test message\tfull_message:<23>Aug  6 11:15:24 testhostname appname[69]: 42 [someid a=\"b\" c=\"123456\"][someid2 a2=\"b2\" c2=\"123456\"] some test message\tlevel:7\tfacility:2\tappname:appname\tprocid:69\tmsgid:42"`', src/flowgger/encoder/ltsv_encoder.rs:196:5
+
+---- flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_no_sd stdout ----
+thread 'flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_no_sd' panicked at 'assertion failed: `(left == right)`
+  left: `"host:testhostname\ttime:1691320524\tmessage:some test message\tfull_message:<23>Aug  6 11:15:24 testhostname appname[69]: 42 - some test message\tlevel:7\tfacility:2\tappname:appname\tprocid:69\tmsgid:42"`,
+ right: `"host:testhostname\ttime:1659784524\tmessage:some test message\tfull_message:<23>Aug  6 11:15:24 testhostname appname[69]: 42 - some test message\tlevel:7\tfacility:2\tappname:appname\tprocid:69\tmsgid:42"`', src/flowgger/encoder/ltsv_encoder.rs:156:5
+
+
+failures:
+    flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_multiple_sd
+    flowgger::encoder::ltsv_encoder::test_ltsv_full_encode_no_sd
+
+test result: FAILED(B. 87 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+```
