@@ -1,28 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: init at 1.7.2
-Date: Fri, 30 Jun 2023 17:58:59 +0000
-Message-ID: <240386.rc1248137313@nixpkgs.nixlore.dev>
-In-Reply-To: <240386@nixpkgs.nixlore.dev>
-References: <240386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Fri, 30 Jun 2023 18:13:04 +0000
+Message-ID: <240433.rc1248151449@nixpkgs.nixlore.dev>
+In-Reply-To: <240433.patch.ebc1bcf409aa@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev> <240433.patch.ebc1bcf409aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240386#discussion_r1248137313
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#discussion_r1248151449
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/doom-ports/DoomRunner/default.nix b/pkgs/games/doom-ports/DoomRunner/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -314,495 +368,1016 @@ rec {
 > [...]
-> +
-> +    mkdir -p $out/{bin,share/applications}
-> +    install -Dm755 $out/usr/bin/DoomRunner $out/bin/DoomRunner
-> +    install -Dm644 "${icon}" $out/share/icons/hicolor/128x128/apps/DoomRunner.png
-> +    rm -rf $out/usr
-> +    cp ${desktopItem}/share/applications/* $out/share/applications/
-> +
-> +    runHook postInstall
+> +  #  - sigtool is too old and does not accept the `--sign` argument;
+> +  #  - sigtool is new enough to accept the `--sign` argument, but it aborts when it is invoked on a
+> +  #    binary that is already signed; or
+> +  #  - compiler-rt attempts to invoke `codesign` on x86_64-darwin, but `sigtool` is not currently
+> +  #    part of the x86_64-darwin bootstrap tools.
+> +  #
+> +  # This stage also builds CF and Libsystem to simplify assertions and assumptions for later by
+> +  # making sure both packages are present on x86_64-darwin and aarch64-darwin.
 
-```suggestion
-```
+I appreciate the context from this detailed comment, which is the only reason I can ask these follow up questions:
+
+1. Does this mean we can remove a rebuild of the linker if bootstrap tools can be updated one day to use a recent enough linker (or is the recency check a moving target so we should always keep this here)?
+
+2. It's not obvious to me how CF and Libsystem are being built in this stage (I guess it's because I don't see any obvious references to either in the code).
