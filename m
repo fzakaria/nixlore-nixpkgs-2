@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.161 -> 0.0.162
-Date: Sat, 01 Jul 2023 10:21:24 +0000
-Message-ID: <240890.patch.7bb9292bcbaf@nixpkgs.nixlore.dev>
-In-Reply-To: <240890@nixpkgs.nixlore.dev>
-References: <240890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] secretscanner: 20210214-42a38f9 -> 1.2.0
+Date: Sat, 01 Jul 2023 10:22:52 +0000
+Message-ID: <240885.c1615834136@nixpkgs.nixlore.dev>
+In-Reply-To: <240885@nixpkgs.nixlore.dev>
+References: <240885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240890/commits/7bb9292bcbafc89a7bd95c23b2a2c64faa75b5b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240885#issuecomment-1615834136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 240885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index db408e10b0f9..e6d237ee5817 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,7 +3,7 @@ let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.27";
-     ptb = "0.0.43";
--    canary = "0.0.161";
-+    canary = "0.0.162";
-     development = "0.0.217";
-   } else {
-     stable = "0.0.273";
-@@ -24,7 +24,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        sha256 = "sha256-jX7+tDACTzDqDIzL2VuQPHcdMBth6wbHJ4zfVJJmJ68=";
-+        sha256 = "sha256-eSWcwSw46hKJmDLxHtolBZgKrIS2QnTbVoYe0EI4Njs=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+  1 package built:
+
+- secretscanner
