@@ -1,90 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.rpds-py: init at 0.7.1
-Date: Sat, 01 Jul 2023 21:40:39 +0000
-Message-ID: <240978.patch.c58d788284e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.referencing: init at 0.29.0
+Date: Sat, 01 Jul 2023 21:40:40 +0000
+Message-ID: <240978.patch.5e24dfe3ff50@nixpkgs.nixlore.dev>
 In-Reply-To: <240978@nixpkgs.nixlore.dev>
 References: <240978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240978/commits/c58d788284e046403dac33d12e54613247799379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240978/commits/5e24dfe3ff50432078479a06144efb65503b5899
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rpds-py/default.nix        | 51 +++++++++++++++++++
+ .../python-modules/referencing/default.nix    | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/rpds-py/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/referencing/default.nix
 
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
 new file mode 100644
-index 000000000000..f07a4341aed9
+index 000000000000..571d512c336b
 --- /dev/null
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/referencing/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
++, attrs
 +, buildPythonPackage
-+, cargo
-+, fetchPypi
++, fetchFromGitHub
++, hatch-vcs
++, hatchling
++, jsonschema
++, pytest-subtests
 +, pytestCheckHook
 +, pythonOlder
-+, rustc
-+, rustPlatform
++, rpds-py
++, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rpds-py";
-+  version = "0.7.1";
++  pname = "referencing";
++  version = "0.29.0";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    pname = "rpds_py";
-+    inherit version;
-+    hash = "sha256-2UC1ZE8U5JscbnkCueyKDHWEEJ+/OA+hgRWDGmQZJ8g=";
++  src = fetchFromGitHub {
++    owner = "python-jsonschema";
++    repo = "referencing";
++    rev = "refs/tags/v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-+wPNPYu2/0gBmHFJ8aAeZ3dFDC7uFV6Ww3RAbri26Mc=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-BAoE0oRQGf5ze/8uAH6gsFP77lPvOvYy8W9iDrqUn3Q=";
-+  };
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  postPatch = ''
++    sed -i "/Topic/d" pyproject.toml
++  '';
 +
 +  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    cargo
-+    rustc
++    hatch-vcs
++    hatchling
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    rpds-py
 +  ];
 +
 +  nativeCheckInputs = [
++    jsonschema
++    pytest-subtests
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "rpds"
++    "referencing"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python bindings to Rust's persistent data structures (rpds";
-+    homepage = "https://pypi.org/project/rpds-py/";
++    description = "Cross-specification JSON referencing";
++    homepage = "https://github.com/python-jsonschema/referencing";
++    changelog = "https://github.com/python-jsonschema/referencing/blob/${version}/CHANGELOG.rst";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 143ef142c98c..e590cf4aa295 100644
+index e590cf4aa295..e05b25e5e828 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10883,6 +10883,8 @@ self: super: with self; {
+@@ -10619,6 +10619,8 @@ self: super: with self; {
  
-   rpdb = callPackage ../development/python-modules/rpdb { };
+   reedsolo = callPackage ../development/python-modules/reedsolo { };
  
-+  rpds-py = callPackage ../development/python-modules/rpds-py { };
++  referencing = callPackage ../development/python-modules/referencing { };
 +
-   rpi-bad-power = callPackage ../development/python-modules/rpi-bad-power { };
+   reflink = callPackage ../development/python-modules/reflink { };
  
-   rpi-gpio = callPackage ../development/python-modules/rpi-gpio { };
+   regenmaschine = callPackage ../development/python-modules/regenmaschine { };
