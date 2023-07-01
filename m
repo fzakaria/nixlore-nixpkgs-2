@@ -1,45 +1,17 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 6.21.0 -> 6.23.0, signal-desktop-beta: 6.22.0-beta.3
-Date: Sat, 01 Jul 2023 23:01:21 +0000
-Message-ID: <240986.patch.9e641e3fcb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <240986@nixpkgs.nixlore.dev>
-References: <240986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord: 4.2.0 -> 4.3.0, add updateScript
+Date: Sat, 01 Jul 2023 23:03:13 +0000
+Message-ID: <240974.c1616173227@nixpkgs.nixlore.dev>
+In-Reply-To: <240974@nixpkgs.nixlore.dev>
+References: <240974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240986/commits/9e641e3fcb1f6e033e5f9d3147d662c9fce9f6fa
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240974#issuecomment-1616173227
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--> 6.24.0-beta.1
+> Hm yeah if this webcord package works with electron 25 on wayland, but not webcord-vencord, then overriding it might be the best option. Should I include that in this PR?
 
-https://github.com/signalapp/Signal-Desktop/releases/tag/v6.22.0
-https://github.com/signalapp/Signal-Desktop/releases/tag/v6.23.0
-
-https://github.com/signalapp/Signal-Desktop/releases/tag/v6.24.0-beta.1
----
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index bccb2b504c7c..b150c2f9fbbf 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.21.0";
--    hash = "sha256-MDjh2slEmGCMn0Q4YsIzVQO2I7ZE5XUJX5qH4OYFFxw=";
-+    version = "6.23.0";
-+    hash = "sha256-WZe1fJ6H+h7QcXn+gR7OJ+KSOgd9NxTDLMs7UOFeq70=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.22.0-beta.3";
--    hash = "sha256-Obc7JHfsFrkJkcgm/i9/6hDsoHczqz7txg4W+u/Jems=";
-+    version = "6.24.0-beta.1";
-+    hash = "sha256-tA1xsgtAeOn0c0HcZutj+Pqrsr0JV5bQOnknH4t/QkY=";
-   };
- }
+I'm not sure whether to include the override in this PR. But I guess it makes sense to include it, otherwise webcord-vencord breaks until another PR is made and merged, which I believe is less preferable.
