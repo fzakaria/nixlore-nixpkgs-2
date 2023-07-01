@@ -1,40 +1,46 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-compressor: 4.3.1 -> 4.4
-Date: Sat, 01 Jul 2023 14:23:01 +0000
-Message-ID: <240917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-compressor: 4.3.1 -> 4.4
+Date: Sat, 01 Jul 2023 14:23:02 +0000
+Message-ID: <240917.patch.223e8ed5b5cf@nixpkgs.nixlore.dev>
+In-Reply-To: <240917@nixpkgs.nixlore.dev>
+References: <240917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240917/commits/223e8ed5b5cfed020da404f5a2d6a69c5a2ade9e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changes https://github.com/django-compressor/django-compressor/compare/4.3.1...4.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240917
-base-commit: cd99c2b3c9f160cd004318e0697f90bbd5960825
+ .../python-modules/django-compressor/default.nix       | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-compressor/default.nix b/pkgs/development/python-modules/django-compressor/default.nix
+index 0df2ebc96239..795d9c89e5ad 100644
+--- a/pkgs/development/python-modules/django-compressor/default.nix
++++ b/pkgs/development/python-modules/django-compressor/default.nix
+@@ -11,21 +11,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-compressor";
+-  version = "4.3.1";
++  version = "4.4";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     pname = "django_compressor";
+     inherit version;
+-    hash = "sha256-aIWMDabMCZzCmgIthsO6iu0RTanXCe7OsNe4GBtfiUI=";
++    hash = "sha256-GwrMnPup9pvDjnxB2psNcKILyVWHtkP/75YJz0YGT2c=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "rcssmin == 1.1.0" "rcssmin>=1.1.0" \
+-      --replace "rjsmin == 1.2.0" "rjsmin>=1.2.0"
+-  '';
+-
+   propagatedBuildInputs = [
+     rcssmin
+     rjsmin
