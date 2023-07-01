@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] doc: dedocbookify nixpkgs manual
-Date: Sat, 01 Jul 2023 17:08:01 +0000
-Message-ID: <239636.rc1248898381@nixpkgs.nixlore.dev>
-In-Reply-To: <239636@nixpkgs.nixlore.dev>
-References: <239636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: Support secret options
+Date: Sat, 01 Jul 2023 17:16:36 +0000
+Message-ID: <239713.c1616008216@nixpkgs.nixlore.dev>
+In-Reply-To: <239713@nixpkgs.nixlore.dev>
+References: <239713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636#discussion_r1248898381
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#issuecomment-1616008216
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/library.md b/doc/functions/library.md
-> @@ -0,0 +1,5 @@
-> +# Nixpkgs Library Functions {#sec-functions-library}
-
-Same here.
+I don't plan other changes.
