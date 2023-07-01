@@ -1,19 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: 1.3.0 -> 1.3.1
-Date: Sat, 01 Jul 2023 15:13:31 +0000
-Message-ID: <240893.rc1248867947@nixpkgs.nixlore.dev>
-In-Reply-To: <240893.rc1248842660@nixpkgs.nixlore.dev>
-References: <240893@nixpkgs.nixlore.dev> <240893.rc1248842660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.31.2 -> 1.32.0
+Date: Sat, 01 Jul 2023 15:17:41 +0000
+Message-ID: <240896.c1615956451@nixpkgs.nixlore.dev>
+In-Reply-To: <240896@nixpkgs.nixlore.dev>
+References: <240896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240893#discussion_r1248867947
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240896#issuecomment-1615956451
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-> @@ -37,15 +36,6 @@ stdenv.mkDerivation rec {
->      hash   = "sha256-nhXkq+qKpaa75YQB/W/cRozslTIFPdXeqj1y6emQeHk=";
+Result of `nixpkgs-review pr 240896` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oops
+  1 package built:
+
+- zigbee2mqtt
