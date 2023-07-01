@@ -1,50 +1,51 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.qudida: init at 0.0.4
-Date: Sat, 01 Jul 2023 02:05:07 +0000
-Message-ID: <240836.patch.7d75710547ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.albumentations: init at 1.3.1
+Date: Sat, 01 Jul 2023 02:05:08 +0000
+Message-ID: <240836.patch.a624ca4b94c3@nixpkgs.nixlore.dev>
 In-Reply-To: <240836@nixpkgs.nixlore.dev>
 References: <240836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240836/commits/7d75710547bafd69e49f7423a9e332847e29ee6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240836/commits/a624ca4b94c3bd9c3d5783b41265f765732f427b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qudida/default.nix         | 50 +++++++++++++++++++
+ .../python-modules/albumentations/default.nix | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/qudida/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/albumentations/default.nix
 
-diff --git a/pkgs/development/python-modules/qudida/default.nix b/pkgs/development/python-modules/qudida/default.nix
+diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
 new file mode 100644
-index 000000000000..4030d935c0d0
+index 000000000000..a54a6da1781b
 --- /dev/null
-+++ b/pkgs/development/python-modules/qudida/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/albumentations/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, imgaug
 +, numpy
 +, opencv4
-+, pythonOlder
++, pyyaml
++, qudida
++, scikit-image
++, scipy
++, pytestCheckHook
 +, pythonRelaxDepsHook
-+, scikit-learn
-+, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qudida";
-+  version = "0.0.4";
++  pname = "albumentations";
++  version = "1.3.1";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-2xmOKIerDJqgAj5WWvv/Qd+3azYfhf1eE/eA11uhjMg=";
++    hash = "sha256-pqODiP5UbFaAcejIL0FEmOhsntA8CLWOeoizHPeiRMY=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -58,32 +59,46 @@ index 000000000000..4030d935c0d0
 +  propagatedBuildInputs = [
 +    numpy
 +    opencv4
-+    scikit-learn
-+    typing-extensions
++    pyyaml
++    qudida
++    scikit-image
++    scipy
 +  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  passthru.optional-dependencies = {
++    imgaug = [
++      imgaug
++    ];
++  };
 +
-+  pythonImportsCheck = [ "qudida" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # this test hangs up
++    "test_transforms"
++  ];
++
++  pythonImportsCheck = [ "albumentations" ];
 +
 +  meta = with lib; {
-+    description = "QUick and DIrty Domain Adaptation";
-+    homepage = "https://pypi.org/project/qudida/";
++    description = "Fast image augmentation library and easy to use wrapper around other libraries";
++    homepage = "https://pypi.org/project/albumentations/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad48d07ba5d8..25791f97e2df 100644
+index 25791f97e2df..3b1144c8815c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10478,6 +10478,8 @@ self: super: with self; {
+@@ -406,6 +406,8 @@ self: super: with self; {
  
-   quart-cors = callPackage ../development/python-modules/quart-cors { };
+   alarmdecoder = callPackage ../development/python-modules/alarmdecoder { };
  
-+  qudida = callPackage ../development/python-modules/qudida { };
++  albumentations = callPackage ../development/python-modules/albumentations { };
 +
-   querystring_parser = callPackage ../development/python-modules/querystring-parser { };
+   ale-py = callPackage ../development/python-modules/ale-py { };
  
-   questionary = callPackage ../development/python-modules/questionary { };
+   alectryon = callPackage ../development/python-modules/alectryon { };
