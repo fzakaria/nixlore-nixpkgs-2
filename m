@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1password-gui doesn't support PAM
-Date: Sat, 01 Jul 2023 10:04:13 +0000
-Message-ID: <240810.closed.1688205853@nixpkgs.nixlore.dev>
-In-Reply-To: <240810@nixpkgs.nixlore.dev>
-References: <240810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: disable failing test
+Date: Sat, 01 Jul 2023 10:04:16 +0000
+Message-ID: <240720.c1615824589@nixpkgs.nixlore.dev>
+In-Reply-To: <240720@nixpkgs.nixlore.dev>
+References: <240720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240810
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240720#issuecomment-1615824589
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I bisected this and found NixOS/nixpkgs#240476 to be at fault.
