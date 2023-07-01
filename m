@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.4.14 -> 2.4.15
-Date: Sat, 01 Jul 2023 05:46:34 +0000
-Message-ID: <240589.merged.1688190394@nixpkgs.nixlore.dev>
-In-Reply-To: <240589@nixpkgs.nixlore.dev>
-References: <240589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowgger: init at 0.3.1
+Date: Sat, 01 Jul 2023 05:55:43 +0000
+Message-ID: <240629.rc1248536530@nixpkgs.nixlore.dev>
+In-Reply-To: <240629.rc1248493299@nixpkgs.nixlore.dev>
+References: <240629@nixpkgs.nixlore.dev> <240629.rc1248493299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240589
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629#discussion_r1248536530
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as da6c993ffc84fca4f2807db946181bb8c58329ad.
+> diff --git a/pkgs/tools/misc/flowgger/default.nix b/pkgs/tools/misc/flowgger/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, CoreServices
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "flowgger";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitHub {
+
+It is a good idea. I changed source file
