@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vaultwarden: Bind to localhost by default
-Date: Sat, 01 Jul 2023 13:35:45 +0000
-Message-ID: <188644.rc1248842940@nixpkgs.nixlore.dev>
-In-Reply-To: <188644.rc956760378@nixpkgs.nixlore.dev>
-References: <188644@nixpkgs.nixlore.dev> <188644.rc956760378@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2023 13:35:57 +0000
+Message-ID: <188644.rc1248842952@nixpkgs.nixlore.dev>
+In-Reply-To: <188644.rc957750048@nixpkgs.nixlore.dev>
+References: <188644@nixpkgs.nixlore.dev> <188644.rc957750048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188644#discussion_r1248842940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188644#discussion_r1248842952
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      default = {
 > +        config = {
 > +          # Default to localhost, see e.g.: https://github.com/NixOS/nixpkgs/issues/100192
-> +          ROCKET_ADDRESS = "127.0.0.1";
 
 Done.
