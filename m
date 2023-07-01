@@ -1,23 +1,28 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlto: fix build with clang 16
-Date: Sat, 01 Jul 2023 04:58:40 +0000
-Message-ID: <240644.rc1248490669@nixpkgs.nixlore.dev>
-In-Reply-To: <240644.rc1247960946@nixpkgs.nixlore.dev>
-References: <240644@nixpkgs.nixlore.dev> <240644.rc1247960946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowgger: init at 0.3.1
+Date: Sat, 01 Jul 2023 05:03:34 +0000
+Message-ID: <240629.rc1248493299@nixpkgs.nixlore.dev>
+In-Reply-To: <240629.patch.2fcb62cd72ca@nixpkgs.nixlore.dev>
+References: <240629@nixpkgs.nixlore.dev> <240629.patch.2fcb62cd72ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240644#discussion_r1248490669
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240629#discussion_r1248493299
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
-> @@ -23,7 +26,7 @@ stdenv.mkDerivation rec {
->  
->    # `libxml2' provides `xmllint', needed at build-time and run-time.
->    # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
-> -  nativeBuildInputs = [ makeWrapper getopt ];
-> +  nativeBuildInputs = [ makeWrapper flex getopt ];
+> diff --git a/pkgs/tools/misc/flowgger/default.nix b/pkgs/tools/misc/flowgger/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, CoreServices
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "flowgger";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitHub {
 
-I also added a comment explaining why `flex` is required.
+How about using `fetchCrate` here?
+I don't think we need to maintain Cargo.lock ourselves with using it.
