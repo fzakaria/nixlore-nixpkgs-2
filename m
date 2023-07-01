@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.graphtage: 0.2.8 -> 0.2.9
-Date: Sat, 01 Jul 2023 04:50:10 +0000
-Message-ID: <240839.merged.1688187010@nixpkgs.nixlore.dev>
-In-Reply-To: <240839@nixpkgs.nixlore.dev>
-References: <240839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlto: fix build with clang 16
+Date: Sat, 01 Jul 2023 04:58:40 +0000
+Message-ID: <240644.rc1248490669@nixpkgs.nixlore.dev>
+In-Reply-To: <240644.rc1247960946@nixpkgs.nixlore.dev>
+References: <240644@nixpkgs.nixlore.dev> <240644.rc1247960946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240839
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240644#discussion_r1248490669
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68496ecdc4d2758a7e667f8e76258849ae0b27b2.
+> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+> @@ -23,7 +26,7 @@ stdenv.mkDerivation rec {
+>  
+>    # `libxml2' provides `xmllint', needed at build-time and run-time.
+>    # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
+> -  nativeBuildInputs = [ makeWrapper getopt ];
+> +  nativeBuildInputs = [ makeWrapper flex getopt ];
+
+I also added a comment explaining why `flex` is required.
