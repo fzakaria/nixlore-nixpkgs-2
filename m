@@ -1,40 +1,66 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/networkmanager: default firewallBackend to nftables, remove firewallBackend
-Date: Sat, 01 Jul 2023 14:24:57 +0000
-Message-ID: <240918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/networkmanager: cleanup, fix example rendering
+Date: Sat, 01 Jul 2023 14:24:58 +0000
+Message-ID: <240918.patch.ad0ca163e133@nixpkgs.nixlore.dev>
+In-Reply-To: <240918@nixpkgs.nixlore.dev>
+References: <240918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918/commits/ad0ca163e1338f37201f221075167d4e1797bca6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-see #161428
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240918
-base-commit: 44479f34e6e40e971f98d543b1c7346ffdcad3e3
+ .../services/networking/networkmanager.nix    | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 6bc46a9a90e4..72f544c60525 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -30,8 +30,7 @@ let
+   configFile = pkgs.writeText "NetworkManager.conf" (lib.concatStringsSep "\n" [
+     (mkSection "main" {
+       plugins = "keyfile";
+-      dhcp = cfg.dhcp;
+-      dns = cfg.dns;
++      inherit (cfg) dhcp dns;
+       # If resolvconf is disabled that means that resolv.conf is managed by some other module.
+       rc-manager =
+         if config.networking.resolvconf.enable then "resolvconf"
+@@ -340,20 +339,20 @@ in
+         default = [ ];
+         example = literalExpression ''
+           [ {
+-                source = pkgs.writeText "upHook" '''
+-
+-                  if [ "$2" != "up" ]; then
+-                      logger "exit: event $2 != up"
+-                      exit
+-                  fi
+-
+-                  # coreutils and iproute are in PATH too
+-                  logger "Device $DEVICE_IFACE coming up"
+-              ''';
+-              type = "basic";
+-          } ]'';
++            source = pkgs.writeText "upHook" '''
++              if [ "$2" != "up" ]; then
++                logger "exit: event $2 != up"
++                exit
++              fi
++
++              # coreutils and iproute are in PATH too
++              logger "Device $DEVICE_IFACE coming up"
++            ''';
++            type = "basic";
++          } ]
++        '';
+         description = lib.mdDoc ''
+-          A list of scripts which will be executed in response to  network  events.
++          A list of scripts which will be executed in response to network events.
+         '';
+       };
+ 
