@@ -1,41 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.rpds-py: init at 0.7.1, python311Packages.referencing: init at 0.29.0, python311Packages.jsonschema-spec: 0.1.4 -> 0.2.2
-Date: Sat, 01 Jul 2023 19:27:20 +0000
-Message-ID: <240966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.rpds-py: init at 0.7.1
+Date: Sat, 01 Jul 2023 19:27:21 +0000
+Message-ID: <240966.patch.d7db55fe1b35@nixpkgs.nixlore.dev>
+In-Reply-To: <240966@nixpkgs.nixlore.dev>
+References: <240966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240966/commits/d7db55fe1b35e4899c83f9e440c505d680644ebb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Diff: https://github.com/p1c2u/jsonschema-spec/compare/refs/tags/0.1.4...0.2.2
-
-Changelog: https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240966
-base-commit: 9edfe6dfc69d5995c024dc219187042c5de5c5e8
+ .../python-modules/rpds-py/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rpds-py/default.nix
+
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+new file mode 100644
+index 000000000000..f07a4341aed9
+--- /dev/null
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, cargo
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, rustc
++, rustPlatform
++}:
++
++buildPythonPackage rec {
++  pname = "rpds-py";
++  version = "0.7.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "rpds_py";
++    inherit version;
++    hash = "sha256-2UC1ZE8U5JscbnkCueyKDHWEEJ+/OA+hgRWDGmQZJ8g=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-BAoE0oRQGf5ze/8uAH6gsFP77lPvOvYy8W9iDrqUn3Q=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    cargo
++    rustc
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "rpds"
++  ];
++
++  meta = with lib; {
++    description = "Python bindings to Rust's persistent data structures (rpds";
++    homepage = "https://pypi.org/project/rpds-py/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 143ef142c98c..e590cf4aa295 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10883,6 +10883,8 @@ self: super: with self; {
+ 
+   rpdb = callPackage ../development/python-modules/rpdb { };
+ 
++  rpds-py = callPackage ../development/python-modules/rpds-py { };
++
+   rpi-bad-power = callPackage ../development/python-modules/rpi-bad-power { };
+ 
+   rpi-gpio = callPackage ../development/python-modules/rpi-gpio { };
