@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rabbitmq-server: 3.12.0 -> 3.12.1
-Date: Sat, 01 Jul 2023 09:34:34 +0000
-Message-ID: <240881.patch.5975e6d734e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rabbitmq-server: add changelog to meta
+Date: Sat, 01 Jul 2023 09:34:35 +0000
+Message-ID: <240881.patch.ce525957545a@nixpkgs.nixlore.dev>
 In-Reply-To: <240881@nixpkgs.nixlore.dev>
 References: <240881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240881/commits/5975e6d734e0b207c94e936ffaa8ac8f252da1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240881/commits/ce525957545a0d307856b1ab8816b589871d65fa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/amqp/rabbitmq-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/amqp/rabbitmq-server/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index f0687e7987af..84a3f6a93e98 100644
+index 84a3f6a93e98..d6ae074ced95 100644
 --- a/pkgs/servers/amqp/rabbitmq-server/default.nix
 +++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -38,12 +38,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "rabbitmq-server";
--  version = "3.12.0";
-+  version = "3.12.1";
- 
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-XHiFiKO4vi+gD2Cw6QnRCu5YHDKJviLETadmj1Vzr/Y=";
-+    hash = "sha256-n++vqJlRH0C4WdZEswoaJxkuvghbu9MYhBUqFhbhISA=";
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ unzip xmlto docbook_xml_dtd_45 docbook_xsl zip rsync python3 ];
++
+   buildInputs = [ erlang elixir libxml2 libxslt glibcLocales ]
+     ++ lib.optionals stdenv.isDarwin [ AppKit Carbon Cocoa ];
+ 
+@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
+     "PREFIX=${placeholder "out"}"
+     "RMQ_ERLAPP_DIR=${placeholder "out"}"
+   ];
++
+   installTargets = [ "install" "install-man" ];
+ 
+   preBuild = ''
+@@ -86,6 +88,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.rabbitmq.com/";
+     description = "An implementation of the AMQP messaging protocol";
++    changelog = "https://github.com/rabbitmq/rabbitmq-server/releases/tag/v${version}";
+     license = licenses.mpl20;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ turion ];
