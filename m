@@ -1,19 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] secretscanner: 20210214-42a38f9 -> 1.2.0
-Date: Sat, 01 Jul 2023 10:22:52 +0000
-Message-ID: <240885.c1615834136@nixpkgs.nixlore.dev>
-In-Reply-To: <240885@nixpkgs.nixlore.dev>
-References: <240885@nixpkgs.nixlore.dev>
+Subject: Re: gtklock package does not set up PAM config, making it impossible to unlock the screen
+Date: Sat, 01 Jul 2023 10:24:54 +0000
+Message-ID: <240886.c1615835815@nixpkgs.nixlore.dev>
+In-Reply-To: <240886@nixpkgs.nixlore.dev>
+References: <240886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240885#issuecomment-1615834136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240886#issuecomment-1615835815
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- secretscanner
+I guess the best solution would be to create a module (like suggested in the expected behavior).
+The module would also add the required PAM settings if enabled. That's also how other programs do that, if additional setup is neeeded
