@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustypaste{,-cli}: update
-Date: Sat, 01 Jul 2023 21:20:24 +0000
-Message-ID: <240906.merged.1688246424@nixpkgs.nixlore.dev>
-In-Reply-To: <240906@nixpkgs.nixlore.dev>
-References: <240906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME updates 2023-07-01
+Date: Sat, 01 Jul 2023 21:21:07 +0000
+Message-ID: <240927.merged.1688246467@nixpkgs.nixlore.dev>
+In-Reply-To: <240927@nixpkgs.nixlore.dev>
+References: <240927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240906
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240927
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3aca351d4cd9b28c1f72429de3998e63a2231e5.
+Merged into master as 82a308407fcde838b07a1c7746dc63c811c82562.
