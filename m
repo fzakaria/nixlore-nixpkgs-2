@@ -1,26 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.perfplot: fix build
-Date: Sat, 01 Jul 2023 04:45:41 +0000
-Message-ID: <240848.c1615478593@nixpkgs.nixlore.dev>
-In-Reply-To: <240848@nixpkgs.nixlore.dev>
-References: <240848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeclarity: 2.18.1 -> 2.19.0
+Date: Sat, 01 Jul 2023 04:46:33 +0000
+Message-ID: <240842.r1508212489@nixpkgs.nixlore.dev>
+In-Reply-To: <240842@nixpkgs.nixlore.dev>
+References: <240842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240848#issuecomment-1615478593
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240842#pullrequestreview-1508212489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- python310Packages.accupy
-- python310Packages.accupy.dist
-- python310Packages.perfplot
-- python310Packages.perfplot.dist
-- python311Packages.accupy
-- python311Packages.accupy.dist
-- python311Packages.perfplot
-- python311Packages.perfplot.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
