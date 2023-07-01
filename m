@@ -1,25 +1,15 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/vaultwarden: Bind to localhost by default
-Date: Sat, 01 Jul 2023 13:35:57 +0000
-Message-ID: <188644.rc1248842952@nixpkgs.nixlore.dev>
-In-Reply-To: <188644.rc957750048@nixpkgs.nixlore.dev>
-References: <188644@nixpkgs.nixlore.dev> <188644.rc957750048@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2023 13:37:54 +0000
+Message-ID: <188644.c1615918609@nixpkgs.nixlore.dev>
+In-Reply-To: <188644@nixpkgs.nixlore.dev>
+References: <188644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188644#discussion_r1248842952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188644#issuecomment-1615918609
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-> @@ -59,7 +59,13 @@ in {
->  
->      config = mkOption {
->        type = attrsOf (nullOr (oneOf [ bool int str ]));
-> -      default = {};
-> +      default = {
-> +        config = {
-> +          # Default to localhost, see e.g.: https://github.com/NixOS/nixpkgs/issues/100192
-
-Done.
+I rebased and did the suggested changes, merging.
