@@ -1,19 +1,23 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configd: fix build with clang 16
-Date: Sat, 01 Jul 2023 09:20:35 +0000
-Message-ID: <240724.r1508484029@nixpkgs.nixlore.dev>
-In-Reply-To: <240724@nixpkgs.nixlore.dev>
-References: <240724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymazda: 0.3.8 -> 0.3.9
+Date: Sat, 01 Jul 2023 09:22:05 +0000
+Message-ID: <240871.c1615773402@nixpkgs.nixlore.dev>
+In-Reply-To: <240871@nixpkgs.nixlore.dev>
+References: <240871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240724#pullrequestreview-1508484029
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240871#issuecomment-1615773402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 240871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Makes sense (surprising it doesn't fail in older versions).
+  5 packages built:
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+- home-assistant-component-tests.mazda
+- python310Packages.pymazda
+- python310Packages.pymazda.dist
+- python311Packages.pymazda
+- python311Packages.pymazda.dist
