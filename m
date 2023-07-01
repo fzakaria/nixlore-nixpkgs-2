@@ -1,24 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] doc: dedocbookify nixpkgs manual
-Date: Sat, 01 Jul 2023 14:18:23 +0000
-Message-ID: <239636.rc1248859171@nixpkgs.nixlore.dev>
-In-Reply-To: <239636.patch.538b3d1b3c12@nixpkgs.nixlore.dev>
-References: <239636@nixpkgs.nixlore.dev> <239636.patch.538b3d1b3c12@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2023 14:21:04 +0000
+Message-ID: <239636.rc1248859616@nixpkgs.nixlore.dev>
+In-Reply-To: <239636.patch.be4d19ff1a9a@nixpkgs.nixlore.dev>
+References: <239636@nixpkgs.nixlore.dev> <239636.patch.be4d19ff1a9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636#discussion_r1248859171
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636#discussion_r1248859616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-> @@ -67,7 +67,8 @@ def link_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
->              if tokens[i + 1].type == 'link_close':
->                  tag, text = "xref", xref.title_html
->              if xref.title:
-> -                title = f'title="{escape(xref.title, True)}"'
-> +                # titles are already html, so we only need to make them attribute-safe
-> +                title = 'title="{}"'.format(xref.title.replace('"', '&quot;'))
+> diff --git a/pkgs/tools/nix/nixdoc/default.nix b/pkgs/tools/nix/nixdoc/default.nix
+> @@ -2,38 +2,24 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "nixdoc";
+> -  version = "1.0.1";
+> +  version = "2.2.0-git+61f63fab";
 
-Should not we strip tags instead then? Those do not make sense in HTML `title`.
+```suggestion
+  version = "unstable-2023-07-01";
+```
