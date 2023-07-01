@@ -1,15 +1,170 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: clarify videoDrivers breakage in release notes
-Date: Sat, 01 Jul 2023 12:01:13 +0000
-Message-ID: <240898.merged.1688212873@nixpkgs.nixlore.dev>
-In-Reply-To: <240898@nixpkgs.nixlore.dev>
-References: <240898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.jaraco_collections: 3.8.0 -> 4.3.0
+Date: Sat, 01 Jul 2023 12:19:56 +0000
+Message-ID: <240861.c1615882781@nixpkgs.nixlore.dev>
+In-Reply-To: <240861@nixpkgs.nixlore.dev>
+References: <240861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240898
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240861#issuecomment-1615882781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd38202cbc3eb3407239992c86347bc76b9f7250.
+Result of `nixpkgs-review pr 240861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- hackneyed
+- python310Packages.mapbox
+- python310Packages.mapbox.dist
+- spring
+- springLobby
+
+  1 package failed to build:
+
+- frigate
+
+  140 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- capitaine-cursors
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- cwltool
+- cwltool.dist
+- dblatexFull
+- disorderfs
+- emojione
+- errbot
+- errbot.dist
+- fim
+- flexget
+- flexget.dist
+- gnomecast
+- gnomecast.dist
+- heisenbridge
+- heisenbridge.dist
+- hikounomizu
+- inkscape
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- luksmeta
+- mate.mate-utils
+- mnemosyne
+- mnemosyne.dist
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pdm
+- pdm.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- python310Packages.cachecontrol
+- python310Packages.cachecontrol.dist
+- python310Packages.cacheyou
+- python310Packages.cacheyou.dist
+- python310Packages.cherrypy
+- python310Packages.cherrypy.dist
+- python310Packages.cssutils
+- python310Packages.cssutils.dist
+- python310Packages.cwl-upgrader
+- python310Packages.cwl-upgrader.dist
+- python310Packages.cwl-utils
+- python310Packages.cwl-utils.dist
+- python310Packages.diagrams
+- python310Packages.diagrams.dist
+- python310Packages.inlinestyler
+- python310Packages.inlinestyler.dist
+- python310Packages.irc
+- python310Packages.irc.dist
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+- python310Packages.jaraco-email
+- python310Packages.jaraco-email.dist
+- python310Packages.jaraco-net
+- python310Packages.jaraco-net.dist
+- python310Packages.jaraco-test
+- python310Packages.jaraco-test.dist
+- python310Packages.jaraco_collections
+- python310Packages.jaraco_collections.dist
+- python310Packages.premailer
+- python310Packages.premailer.dist
+- python310Packages.pyalgotrade
+- python310Packages.pyalgotrade.dist
+- python310Packages.pycaption
+- python310Packages.pycaption.dist
+- python310Packages.pylxd
+- python310Packages.pylxd.dist
+- python310Packages.schema-salad
+- python310Packages.schema-salad.dist
+- python310Packages.scikit-bio
+- python310Packages.scikit-bio.dist
+- python310Packages.tinycss
+- python310Packages.tinycss.dist
+- python310Packages.ws4py
+- python310Packages.ws4py.dist
+- python311Packages.cssutils
+- python311Packages.cssutils.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.inlinestyler
+- python311Packages.inlinestyler.dist
+- python311Packages.irc
+- python311Packages.irc.dist
+- python311Packages.jaraco-email
+- python311Packages.jaraco-email.dist
+- python311Packages.jaraco-test
+- python311Packages.jaraco-test.dist
+- python311Packages.jaraco_collections
+- python311Packages.jaraco_collections.dist
+- python311Packages.premailer
+- python311Packages.premailer.dist
+- python311Packages.pycaption
+- python311Packages.pycaption.dist
+- python311Packages.tinycss
+- python311Packages.tinycss.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- sabnzbd
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- tang
+- tang.man
+- tebreak
+- tebreak.dist
+- tribler
+- volantes-cursors
+- wpa_supplicant_gui
