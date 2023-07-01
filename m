@@ -1,13 +1,13 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
-Date: Sat, 01 Jul 2023 16:43:19 +0000
-Message-ID: <239389.rc1248894674@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2023 16:44:52 +0000
+Message-ID: <239389.rc1248894787@nixpkgs.nixlore.dev>
 In-Reply-To: <239389.rc1240697682@nixpkgs.nixlore.dev>
 References: <239389@nixpkgs.nixlore.dev> <239389.rc1240697682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#discussion_r1248894674
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#discussion_r1248894787
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    General = {
 > +      GreeterEnvironment = "QT_PLUGIN_PATH=${pkgs.plasma5Packages.layer-shell-qt}/${pkgs.plasma5Packages.qtbase.qtPluginPrefix},QT_WAYLAND_SHELL_INTEGRATION=layer-shell";
 
-Is there an easy way to apply this PR (and don't rebuild half of my system due to the plasma-framework/kwin changes)? I'd like to experiment with SDDM on Wayland, the current SDDM is driving me nuts.
+You can remove the Plasma change locally and add kirigami directly to SDDM's build inputs instead.
