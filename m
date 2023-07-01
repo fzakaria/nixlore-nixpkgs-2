@@ -1,66 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.crc: disable on unsupported Python releases
-Date: Sat, 01 Jul 2023 15:39:37 +0000
-Message-ID: <240932.patch.96ac17cf98a3@nixpkgs.nixlore.dev>
-In-Reply-To: <240932@nixpkgs.nixlore.dev>
-References: <240932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-public-api: add curl dependency
+Date: Sat, 01 Jul 2023 15:47:33 +0000
+Message-ID: <240933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240932/commits/96ac17cf98a3b150f4c2ce58faad250241615731
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240933
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update ordering
----
- .../python-modules/crc/default.nix            | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
-index 16f04f180e45..eee1f058366f 100644
---- a/pkgs/development/python-modules/crc/default.nix
-+++ b/pkgs/development/python-modules/crc/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , poetry-core
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -10,6 +11,8 @@ buildPythonPackage rec {
-   version = "4.3.0";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "Nicoretti";
-     repo = pname;
-@@ -17,13 +20,21 @@ buildPythonPackage rec {
-     hash = "sha256-rH/jc6/gxww3NSCYrhu+InZX1HTTdJFfa52ioU8AclY=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
--  pythonImportsCheck = [ "crc" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [
-+    "crc"
-+  ];
- 
--  disabledTestPaths = [ "test/bench" ];
-+  disabledTestPaths = [
-+    "test/bench"
-+  ];
- 
-   meta = with lib; {
-     changelog = "https://github.com/Nicoretti/crc/releases/tag/${version}";
+In v0.31.2, https://github.com/Enselic/cargo-public-api/pull/439 adds the `curl` dependency. On macOS, `curl` needs to be added as an input or else it cannot be found. On Linux, it also needs to be an input or else a vendored version is built and used.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240933
+base-commit: b3c538427c39cabaf60192a4470b185c0734e7e6
