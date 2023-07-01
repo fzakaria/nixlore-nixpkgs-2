@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdbusmenu: require glib-2.0 in pkg-config
-Date: Thu, 29 Jun 2023 14:00:46 +0000
-Message-ID: <229404.rc1246665268@nixpkgs.nixlore.dev>
-In-Reply-To: <229404.patch.3fe4a8820c73@nixpkgs.nixlore.dev>
-References: <229404@nixpkgs.nixlore.dev> <229404.patch.3fe4a8820c73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nixos/flakeAutoUpgrade: init
+Date: Sat, 01 Jul 2023 11:49:09 +0000
+Message-ID: <229085.rc1248784287@nixpkgs.nixlore.dev>
+In-Reply-To: <229085.patch.fbb32d1e3e94@nixpkgs.nixlore.dev>
+References: <229085@nixpkgs.nixlore.dev> <229085.patch.fbb32d1e3e94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229404#discussion_r1246665268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229085#discussion_r1248784287
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdbusmenu/default.nix b/pkgs/development/libraries/libdbusmenu/default.nix
-> @@ -27,6 +27,22 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/tasks/flake-auto-upgrade.nix b/nixos/modules/tasks/flake-auto-upgrade.nix
+> @@ -0,0 +1,306 @@
 > [...]
-> +
-> +       Cflags: -I''${includedir}/libdbusmenu-glib-0.4
-> +      -Requires:
-> +      +Requires: glib-2.0
-> +       Libs: -L''${libdir} -ldbusmenu-glib
-> +
-> +       Name: libdbusmenu-glib
-> +    '')
+> +          HOME = "/var/lib/${name}";
+> +        }
+> +      ];
+> +      path =
+> +        mkMerge [ (mkIf cfg.gitCrypt.enable [ pkgs.git-crypt ]) [ pkgs.git ] ];
+> +      serviceConfig = mkMerge [
+> +        {
+> +          type = "oneshot";
 
-Please move into a file
+`type` should be outside of `serviceConfig`
