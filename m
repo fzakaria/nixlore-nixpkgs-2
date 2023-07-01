@@ -1,42 +1,103 @@
 From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stone-kingdoms: init at 0.5.0
-Date: Sat, 01 Jul 2023 21:23:00 +0000
-Message-ID: <240975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stone-kingdoms: init at 0.5.0
+Date: Sat, 01 Jul 2023 21:23:01 +0000
+Message-ID: <240975.patch.20755b90dc1e@nixpkgs.nixlore.dev>
+In-Reply-To: <240975@nixpkgs.nixlore.dev>
+References: <240975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240975/commits/20755b90dc1e4eb8a742d2bd010ed1101bcddd62
 X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.com/stone-kingdoms/stone-kingdoms
-
-A real-time strategy game made with LÖVE based on the original Stronghold by Firefly studios.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.com/stone-kingdoms/stone-kingdoms/-/tags/0.5.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240975
-base-commit: 6be2f33d26c761a68c536ab8573f97b3e0cf3a9c
+ pkgs/games/stone-kingdoms/default.nix | 63 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/games/stone-kingdoms/default.nix
+
+diff --git a/pkgs/games/stone-kingdoms/default.nix b/pkgs/games/stone-kingdoms/default.nix
+new file mode 100644
+index 000000000000..e49db727b9e8
+--- /dev/null
++++ b/pkgs/games/stone-kingdoms/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitLab
++, copyDesktopItems
++, love
++, makeDesktopItem
++, makeWrapper
++, strip-nondeterminism
++, zip
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "stone-kingdoms";
++  version = "0.5.0";
++
++  src = fetchFromGitLab {
++    owner = "stone-kingdoms";
++    repo = pname;
++    rev = version;
++    hash = "sha256-FQrg/1/nfFC/irCWSLbnb9GYSUv//ovvcjzvIg94oEI=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++    strip-nondeterminism
++    zip
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      comment = "A real-time strategy game made with LÖVE based on the original Stronghold by Firefly studios";
++      desktopName = "Stone Kingdoms";
++      genericName = pname;
++      categories = [ "Game" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    zip -9 -r stone-kingdoms.love ./*
++    strip-nondeterminism --type zip stone-kingdoms.love
++    install -Dm755 -t $out/share/games/lovegames/ stone-kingdoms.love
++    install -Dm644 assets/other/icon.png $out/share/icons/hicolor/256x256/apps/stone-kingdoms.png
++    makeWrapper ${love}/bin/love $out/bin/stone-kingdoms \
++      --add-flags $out/share/games/lovegames/stone-kingdoms.love
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A real-time strategy game made with LÖVE based on the original Stronghold by Firefly studios";
++    homepage = "https://gitlab.com/stone-kingdoms/stone-kingdoms";
++    platforms = platforms.linux;
++    license = with licenses; [
++      asl20 # engine
++      unfree # game assets
++    ];
++    maintainers = with maintainers; [ hulr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index faa09a9732f4..ba006d06ccdc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37578,6 +37578,8 @@ with pkgs;
+ 
+   stepmania = callPackage ../games/stepmania { };
+ 
++  stone-kingdoms = callPackage ../games/stone-kingdoms { };
++
+   streamlit = python3Packages.callPackage ../applications/science/machine-learning/streamlit { };
+ 
+   stt = callPackage ../tools/audio/stt { };
