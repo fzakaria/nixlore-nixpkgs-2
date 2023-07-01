@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colloid-icon-theme: 2023-03-28 -> 2023-07-01
-Date: Sat, 01 Jul 2023 19:08:39 +0000
-Message-ID: <240965.patch.24b2fd66f88e@nixpkgs.nixlore.dev>
-In-Reply-To: <240965@nixpkgs.nixlore.dev>
-References: <240965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME updates 2023-07-01
+Date: Sat, 01 Jul 2023 19:16:53 +0000
+Message-ID: <240927.r1508875589@nixpkgs.nixlore.dev>
+In-Reply-To: <240927@nixpkgs.nixlore.dev>
+References: <240927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240965/commits/24b2fd66f88e129b85df152c5c8edb3b853273c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240927#pullrequestreview-1508875589
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/colloid-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/data/icons/colloid-icon-theme/default.nix b/pkgs/data/icons/colloid-icon-theme/default.nix
-index 8384b924a983..7806f3e814ad 100644
---- a/pkgs/data/icons/colloid-icon-theme/default.nix
-+++ b/pkgs/data/icons/colloid-icon-theme/default.nix
-@@ -18,13 +18,13 @@ lib.checkListOfEnum "${pname}: color variants" [ "default" "purple" "pink" "red"
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2023-03-28";
-+  version = "2023-07-01";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-R7QKxZdcKUeTD6E9gj02Tu5tYv9JyqyH2sCsdOk9zTM=";
-+    hash = "sha256-2J6LmDV/Y2+x+nK3mO+t4MnmZCbVwDLX0tDG6BmLgqo=";
-   };
- 
-   nativeBuildInputs = [
+Read NEWS and skimmed upstream diffs, changes look okay.
+
+- Verified that changing Preferences in an installed web app no longer overwrites the symlink in `~/.local/share/applications`, where it did before. (https://gitlab.gnome.org/GNOME/epiphany/-/commit/828cb9e92878633b6f36e9b238a6081759ad96db)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
