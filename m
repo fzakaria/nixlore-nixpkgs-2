@@ -1,38 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gping: 1.3.2 -> 1.12.0
-Date: Sat, 01 Jul 2023 13:40:57 +0000
-Message-ID: <240911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gping: 1.3.2 -> 1.12.0
+Date: Sat, 01 Jul 2023 13:40:58 +0000
+Message-ID: <240911.patch.ab10439c5113@nixpkgs.nixlore.dev>
+In-Reply-To: <240911@nixpkgs.nixlore.dev>
+References: <240911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240911/commits/ab10439c511348d01c305f4f28256a845cd7cb9e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240911
-base-commit: 3c79393a8fc8e31876efd93202f33c23c782410f
+ pkgs/tools/networking/gping/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
+index 4d320779b600..2994112a2910 100644
+--- a/pkgs/tools/networking/gping/default.nix
++++ b/pkgs/tools/networking/gping/default.nix
+@@ -4,23 +4,26 @@
+ , fetchFromGitHub
+ , libiconv
+ , Security
++, iputils
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gping";
+-  version = "1.3.2";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "orf";
+     repo = "gping";
+     rev = "gping-v${version}";
+-    sha256 = "sha256-hAUmRUMhP3rD1k6UhIN94/Kt+OjaytUTM3XIcrvasco=";
++    hash = "sha256-0+qSBnWewWg+PE5y9tTLLaB/uxUy+9uQkR1dnsk7MIY=";
+   };
+ 
+-  cargoSha256 = "sha256-SqQsKTS3psF/xfwyBRQB9c3/KIZU1fpyqVy9fh4Rqkk=";
++  cargoHash = "sha256-N2V6Wwb2YB2YlBjyHZrh73RujTAmgsFOBLiN/SILP1k=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
++  nativeCheckInputs = [ iputils ];
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     $out/bin/gping --version | grep "${version}"
+@@ -29,6 +32,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Ping, but with a graph";
+     homepage = "https://github.com/orf/gping";
++    changelog = "https://github.com/orf/gping/releases/tag/gping-v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ andrew-d ];
+   };
