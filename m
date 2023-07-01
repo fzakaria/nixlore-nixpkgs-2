@@ -1,103 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.referencing: init at 0.29.0
-Date: Sat, 01 Jul 2023 19:27:22 +0000
-Message-ID: <240966.patch.b81734a571d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.jsonschema-spec: 0.1.4 -> 0.2.2
+Date: Sat, 01 Jul 2023 19:27:23 +0000
+Message-ID: <240966.patch.951abff89b47@nixpkgs.nixlore.dev>
 In-Reply-To: <240966@nixpkgs.nixlore.dev>
 References: <240966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240966/commits/b81734a571d817d2fd4ddfc5fe5e0fcb4c7e2d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240966/commits/951abff89b470af4c449835732b9e61fdfa16fbc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/referencing/default.nix    | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/referencing/default.nix
+Diff: https://github.com/p1c2u/jsonschema-spec/compare/refs/tags/0.1.4...0.2.2
 
-diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
-new file mode 100644
-index 000000000000..571d512c336b
---- /dev/null
-+++ b/pkgs/development/python-modules/referencing/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, attrs
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatch-vcs
-+, hatchling
-+, jsonschema
-+, pytest-subtests
+Changelog: https://github.com/p1c2u/jsonschema-spec/releases/tag/0.2.2
+---
+ .../jsonschema-spec/default.nix               | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonschema-spec/default.nix b/pkgs/development/python-modules/jsonschema-spec/default.nix
+index 2d7d82fd6e46..b0f5f52a2c65 100644
+--- a/pkgs/development/python-modules/jsonschema-spec/default.nix
++++ b/pkgs/development/python-modules/jsonschema-spec/default.nix
+@@ -1,18 +1,21 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pythonOlder
+-, poetry-core
+ , jsonschema
+ , pathable
++, poetry-core
 +, pytestCheckHook
 +, pythonOlder
-+, rpds-py
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "referencing";
-+  version = "0.29.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "python-jsonschema";
-+    repo = "referencing";
-+    rev = "refs/tags/v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-+wPNPYu2/0gBmHFJ8aAeZ3dFDC7uFV6Ww3RAbri26Mc=";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  postPatch = ''
-+    sed -i "/Topic/d" pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    hatch-vcs
-+    hatchling
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrs
-+    rpds-py
-+  ];
-+
-+  nativeCheckInputs = [
-+    jsonschema
-+    pytest-subtests
-+    pytestCheckHook
-+  ];
-+
+ , pyyaml
++, referencing
++, requests
++, responses
+ , typing-extensions
+-, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jsonschema-spec";
+-  version = "0.1.4";
++  version = "0.2.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,7 +23,7 @@ buildPythonPackage rec {
+     owner = "p1c2u";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-kLCV9WPWGrVgpbueafMVqtGmj3ifrBzTChE2kyxpyZk=";
++    hash = "sha256-cPGORXGOZK5JRhlSAOcvhC955PZj0Zr+EpCy/yQBaAU=";
+   };
+ 
+   postPatch = ''
+@@ -35,13 +38,20 @@ buildPythonPackage rec {
+     jsonschema
+     pathable
+     pyyaml
++    referencing
++    requests
+     typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
++    responses
+     pytestCheckHook
+   ];
+ 
 +  pythonImportsCheck = [
-+    "referencing"
++    "jsonschema_spec"
 +  ];
 +
-+  meta = with lib; {
-+    description = "Cross-specification JSON referencing";
-+    homepage = "https://github.com/python-jsonschema/referencing";
-+    changelog = "https://github.com/python-jsonschema/referencing/blob/${version}/CHANGELOG.rst";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e590cf4aa295..e05b25e5e828 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10619,6 +10619,8 @@ self: super: with self; {
- 
-   reedsolo = callPackage ../development/python-modules/reedsolo { };
- 
-+  referencing = callPackage ../development/python-modules/referencing { };
-+
-   reflink = callPackage ../development/python-modules/reflink { };
- 
-   regenmaschine = callPackage ../development/python-modules/regenmaschine { };
+   meta = with lib; {
+     changelog = "https://github.com/p1c2u/jsonschema-spec/releases/tag/${version}";
+     description = "JSONSchema Spec with object-oriented paths";
