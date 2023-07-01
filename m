@@ -1,16 +1,15 @@
-From: "kayhide" <kayhide@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xcrysden: 1.6.2
-Date: Thu, 29 Jun 2023 12:49:43 +0000
-Message-ID: <218239.c1613125255@nixpkgs.nixlore.dev>
-In-Reply-To: <218239@nixpkgs.nixlore.dev>
-References: <218239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerdns, pdns-recursor: find config in /etc by default
+Date: Sat, 01 Jul 2023 11:02:00 +0000
+Message-ID: <218280.c1615850199@nixpkgs.nixlore.dev>
+In-Reply-To: <218280@nixpkgs.nixlore.dev>
+References: <218280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218239#issuecomment-1613125255
-X-GitHub-Login: kayhide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218280#issuecomment-1615850199
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol Sorry for my late response.
-I will take a look when I have time.
+Forgive me for taking over, but I think we've blocked this for too long.
