@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.90 -> 3.91
-Date: Sat, 01 Jul 2023 11:06:10 +0000
-Message-ID: <240702.merged.1688209570@nixpkgs.nixlore.dev>
-In-Reply-To: <240702@nixpkgs.nixlore.dev>
-References: <240702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next-23.05] Revert "cmake: 3.25.3 -> 3.26.4"
+Date: Sat, 01 Jul 2023 11:06:38 +0000
+Message-ID: <240892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240702
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240892
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa0fd79fb050e60adeff762432f2edd04323c8b7.
+Reverts NixOS/nixpkgs#238508
+
+There was no meaningful reason for this backport, and instead it
+violated our policy on backportin breaking changes into our stable
+release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240892
+base-commit: 115cbe461dc80d029b236e6d8d89086e43491aaf
