@@ -1,15 +1,19 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: 2.06 -> unstable-2023-07-03
-Date: Sat, 01 Jul 2023 11:13:43 +0000
-Message-ID: <240887.c1615854241@nixpkgs.nixlore.dev>
-In-Reply-To: <240887@nixpkgs.nixlore.dev>
-References: <240887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] global: 6.6.7 -> 6.6.10
+Date: Sat, 01 Jul 2023 11:15:28 +0000
+Message-ID: <240804.c1615854656@nixpkgs.nixlore.dev>
+In-Reply-To: <240804@nixpkgs.nixlore.dev>
+References: <240804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240887#issuecomment-1615854241
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240804#issuecomment-1615854656
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fuse3 could then be used ?
+Result of `nixpkgs-review pr 240804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- global
