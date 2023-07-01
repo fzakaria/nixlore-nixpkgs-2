@@ -1,104 +1,61 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.albumentations: init at 1.3.1
-Date: Sat, 01 Jul 2023 02:05:08 +0000
-Message-ID: <240836.patch.a624ca4b94c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pywick: fix build
+Date: Sat, 01 Jul 2023 02:05:09 +0000
+Message-ID: <240836.patch.bfda2c988f59@nixpkgs.nixlore.dev>
 In-Reply-To: <240836@nixpkgs.nixlore.dev>
 References: <240836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240836/commits/a624ca4b94c3bd9c3d5783b41265f765732f427b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240836/commits/bfda2c988f593beff203ed3118bc7af4c2c41929
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/albumentations/default.nix | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/albumentations/default.nix
+ pkgs/development/python-modules/pywick/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-new file mode 100644
-index 000000000000..a54a6da1781b
---- /dev/null
-+++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, imgaug
-+, numpy
-+, opencv4
-+, pyyaml
-+, qudida
-+, scikit-image
-+, scipy
-+, pytestCheckHook
-+, pythonRelaxDepsHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "albumentations";
-+  version = "1.3.1";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-pqODiP5UbFaAcejIL0FEmOhsntA8CLWOeoizHPeiRMY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRemoveDeps = [
-+    "opencv-python"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    opencv4
-+    pyyaml
-+    qudida
-+    scikit-image
-+    scipy
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    imgaug = [
-+      imgaug
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # this test hangs up
-+    "test_transforms"
-+  ];
-+
-+  pythonImportsCheck = [ "albumentations" ];
-+
-+  meta = with lib; {
-+    description = "Fast image augmentation library and easy to use wrapper around other libraries";
-+    homepage = "https://pypi.org/project/albumentations/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25791f97e2df..3b1144c8815c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -406,6 +406,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pywick/default.nix b/pkgs/development/python-modules/pywick/default.nix
+index 5d685d2496e6..df7d300c484b 100644
+--- a/pkgs/development/python-modules/pywick/default.nix
++++ b/pkgs/development/python-modules/pywick/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , pytestCheckHook
++, albumentations
+ , dill
+ , h5py
+ , hickle
+@@ -9,6 +10,7 @@
+ , opencv4
+ , pandas
+ , pillow
++, prodict
+ , pycm
+ , pyyaml
+ , scipy
+@@ -41,6 +43,7 @@ buildPythonPackage rec {
+   '';
  
-   alarmdecoder = callPackage ../development/python-modules/alarmdecoder { };
- 
-+  albumentations = callPackage ../development/python-modules/albumentations { };
-+
-   ale-py = callPackage ../development/python-modules/ale-py { };
- 
-   alectryon = callPackage ../development/python-modules/alectryon { };
+   propagatedBuildInputs = [
++    albumentations
+     dill
+     h5py
+     hickle
+@@ -48,6 +51,7 @@ buildPythonPackage rec {
+     opencv4
+     pandas
+     pillow
++    prodict
+     pycm
+     pyyaml
+     scipy
+@@ -68,6 +72,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/achaiah/pywick";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+-    broken = true;  # Nixpkgs missing `albumentations` and `prodict`
+   };
+ }
