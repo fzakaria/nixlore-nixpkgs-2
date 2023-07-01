@@ -1,31 +1,19 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/networking/sipexer/default.nix
-Date: Sat, 01 Jul 2023 15:12:41 +0000
-Message-ID: <240929.patch.82eda52d2a04@nixpkgs.nixlore.dev>
-In-Reply-To: <240929@nixpkgs.nixlore.dev>
-References: <240929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebp: 1.3.0 -> 1.3.1
+Date: Sat, 01 Jul 2023 15:13:31 +0000
+Message-ID: <240893.rc1248867947@nixpkgs.nixlore.dev>
+In-Reply-To: <240893.rc1248842660@nixpkgs.nixlore.dev>
+References: <240893@nixpkgs.nixlore.dev> <240893.rc1248842660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240929/commits/82eda52d2a04668e73de064c0ad7d13866ade3d4
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240893#discussion_r1248867947
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sipexer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+> @@ -37,15 +36,6 @@ stdenv.mkDerivation rec {
+>      hash   = "sha256-nhXkq+qKpaa75YQB/W/cRozslTIFPdXeqj1y6emQeHk=";
 
-diff --git a/pkgs/tools/networking/sipexer/default.nix b/pkgs/tools/networking/sipexer/default.nix
-index cca9091cf405..61f2d51d938b 100644
---- a/pkgs/tools/networking/sipexer/default.nix
-+++ b/pkgs/tools/networking/sipexer/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     owner = "miconda";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/AVOC8Tx5XMDiKmLBq2xUiJaA3K3TnWVXPE+Vzx862I=";
-+    hash = "sha256-/AVOC8Tx5XMDiKmLBq2xUiJaA3K3TnWVXPE+Vzx862I=";
-   };
- 
-   vendorSha256 = "sha256-q2uNqKZc6Zye7YimPDrg40o68Fo4ux4fygjVjJdhqQU=";
+oops
