@@ -1,18 +1,17 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord: 4.2.0 -> 4.3.0, add updateScript
-Date: Sat, 01 Jul 2023 22:40:26 +0000
-Message-ID: <240974.c1616167671@nixpkgs.nixlore.dev>
-In-Reply-To: <240974@nixpkgs.nixlore.dev>
-References: <240974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncpamixer: 1.3.3.3 -> 1.3.3.4
+Date: Sat, 01 Jul 2023 22:41:45 +0000
+Message-ID: <240948.r1509248054@nixpkgs.nixlore.dev>
+In-Reply-To: <240948@nixpkgs.nixlore.dev>
+References: <240948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240974#issuecomment-1616167671
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240948#pullrequestreview-1509248054
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Webcord from this PR works for me.
+Approved.
 
-But the switch to electron 25 makes `webcord-vencord` crash(segfault) on launch in Wayland.
-Should we override electron_25 to electron_24 for the `webcord-vencord` package?
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
