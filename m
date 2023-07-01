@@ -1,15 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: add CUDA support
-Date: Sat, 01 Jul 2023 08:59:10 +0000
-Message-ID: <240735.merged.1688201950@nixpkgs.nixlore.dev>
-In-Reply-To: <240735@nixpkgs.nixlore.dev>
-References: <240735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230617 -> 0.10.0.20230701
+Date: Sat, 01 Jul 2023 09:04:08 +0000
+Message-ID: <240872.c1615748786@nixpkgs.nixlore.dev>
+In-Reply-To: <240872@nixpkgs.nixlore.dev>
+References: <240872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240735
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240872#issuecomment-1615748786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54769c6fa1c6a984d5923d746b57e5461a0c2bba.
+Result of `nixpkgs-review pr 240872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.publicsuffixlist
+- python310Packages.publicsuffixlist.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
