@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.qutip: 4.7.1 -> 4.7.2
-Date: Sat, 01 Jul 2023 06:48:38 +0000
-Message-ID: <240859.patch.1af3bc22aed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.qutip: add changelog to meta
+Date: Sat, 01 Jul 2023 06:48:39 +0000
+Message-ID: <240859.patch.7c083c0df195@nixpkgs.nixlore.dev>
 In-Reply-To: <240859@nixpkgs.nixlore.dev>
 References: <240859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240859/commits/1af3bc22aed6856492dcfa4b6528565b3c22f3dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240859/commits/7c083c0df195cd894aaa1b7e9d20c9db8b0474ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qutip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/qutip/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-index 0357cfec22cd..00884692c421 100644
+index 00884692c421..43f3b9d8cfa6 100644
 --- a/pkgs/development/python-modules/qutip/default.nix
 +++ b/pkgs/development/python-modules/qutip/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "qutip";
--  version = "4.7.1";
-+  version = "4.7.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-W5iqRWAB6D1Dnxz0Iyl7ZmP3yrXvLyV7BdBdIgFCiQY=";
-+    hash = "sha256-qItj+MSiFKBgRiz/1+AWsmMzdaQs6rFT1FWWHbReudY=";
+@@ -87,6 +87,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Open-source software for simulating the dynamics of closed and open quantum systems";
+     homepage = "https://qutip.org/";
++    changelog = "https://github.com/qutip/qutip/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fabiangd ];
    };
- 
-   nativeBuildInputs = [
