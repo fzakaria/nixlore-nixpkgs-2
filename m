@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ledfx: add openrgb-python
-Date: Sat, 01 Jul 2023 21:44:28 +0000
-Message-ID: <240979.patch.9faaa2a3e2f5@nixpkgs.nixlore.dev>
-In-Reply-To: <240979@nixpkgs.nixlore.dev>
-References: <240979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamailio: init at 5.7.1
+Date: Sat, 01 Jul 2023 21:44:43 +0000
+Message-ID: <240944.rc1248985815@nixpkgs.nixlore.dev>
+In-Reply-To: <240944.rc1248976811@nixpkgs.nixlore.dev>
+References: <240944@nixpkgs.nixlore.dev> <240944.rc1248976811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240979/commits/9faaa2a3e2f51e7212e6801796529244c4ffc005
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240944#discussion_r1248985815
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ledfx/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    license = lib.licenses.gpl2Only;
+> +    maintainers = with lib.maintainers; [ mawis ];
+> +    platforms = lib.platforms.linux;
+> +  };
+> +
+> +  src = fetchurl {
+> +    url = "https://www.kamailio.org/pub/kamailio/5.7.1/src/kamailio-${version}_src.tar.gz";
+> +    sha256 = "sha256-TkrAj5ohwzJ959UvXNwaMmcIwTRowUitP9/UNQ8D1zw=";
 
-diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
-index 0bec6eefb63e..b536de637acf 100644
---- a/pkgs/applications/audio/ledfx/default.nix
-+++ b/pkgs/applications/audio/ledfx/default.nix
-@@ -15,7 +15,6 @@ python3.pkgs.buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace '"openrgb-python~=0.2.10",' "" \
-       --replace "'rpi-ws281x>=4.3.0; platform_system == \"Linux\"'," "" \
-       --replace '"sentry-sdk==1.14.0",' "" \
-       --replace "~=" ">="
-@@ -31,7 +30,7 @@ python3.pkgs.buildPythonPackage rec {
-     icmplib
-     multidict
-     numpy
--    # openrgb-python # not packaged
-+    openrgb-python
-     paho-mqtt
-     pillow
-     psutil
+Thanks, haven't seen that before. I guess I did to much copying from other packages ;)
