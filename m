@@ -1,63 +1,55 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] scarab: extract and install icons with icoutils
-Date: Sat, 01 Jul 2023 21:27:37 +0000
-Message-ID: <240976.patch.54817dd19569@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] scarab: add custom updateScript
+Date: Sat, 01 Jul 2023 21:27:38 +0000
+Message-ID: <240976.patch.c8def49591b8@nixpkgs.nixlore.dev>
 In-Reply-To: <240976@nixpkgs.nixlore.dev>
 References: <240976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240976/commits/54817dd19569fce29cc67ad8bc960fc18f5d3c18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240976/commits/c8def49591b86c54374b315470909e4ed22a116d
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/games/scarab/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/tools/games/scarab/default.nix |  2 ++
+ pkgs/tools/games/scarab/update.sh   | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100755 pkgs/tools/games/scarab/update.sh
 
 diff --git a/pkgs/tools/games/scarab/default.nix b/pkgs/tools/games/scarab/default.nix
-index 7cdac9e51146..604213ba1a2f 100644
+index 604213ba1a2f..774d936ea57a 100644
 --- a/pkgs/tools/games/scarab/default.nix
 +++ b/pkgs/tools/games/scarab/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildDotnetModule
- , fetchFromGitHub
--, dotnetCorePackages
- , glibc
- , zlib
- , libX11
-@@ -10,7 +9,7 @@
- , fontconfig
- , gtk3
- , copyDesktopItems
--, graphicsmagick
-+, icoutils
- , wrapGAppsHook
- , makeDesktopItem
- }:
-@@ -46,14 +45,19 @@ buildDotnetModule rec {
+@@ -70,6 +70,8 @@ buildDotnetModule rec {
+     categories = [ "Game" ];
+   })];
  
-   nativeBuildInputs = [
-     copyDesktopItems
--    graphicsmagick
-+    icoutils
-     wrapGAppsHook
-   ];
- 
-   postFixup = ''
--    # Icon for the desktop file
--    mkdir -p $out/share/icons/hicolor/256x256/apps/
--    gm convert $src/Scarab/Assets/omegamaggotprime.ico $out/share/icons/hicolor/256x256/apps/scarab.png
-+    # Icons for the desktop file
-+    icotool -x $src/Scarab/Assets/omegamaggotprime.ico
++  passthru.updateScript = ./update.sh;
 +
-+    sizes=(256 128 64 48 32 16)
-+    for i in ''${!sizes[@]}; do
-+      size=''${sizes[$i]}x''${sizes[$i]}
-+      install -D omegamaggotprime_''$((i+1))_''${size}x32.png $out/share/icons/hicolor/$size/apps/scarab.png
-+    done
-   '';
- 
-   desktopItems = [(makeDesktopItem {
+   meta = with lib; {
+     description = "Hollow Knight mod installer and manager";
+     homepage = "https://github.com/fifty-six/Scarab";
+diff --git a/pkgs/tools/games/scarab/update.sh b/pkgs/tools/games/scarab/update.sh
+new file mode 100755
+index 000000000000..9ec65acfe47c
+--- /dev/null
++++ b/pkgs/tools/games/scarab/update.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts
++set -euo pipefail
++
++new_version="$(curl -s "https://api.github.com/repos/fifty-six/Scarab/releases?per_page=1" | jq -r '.[0].name')"
++new_version=${new_version#"v"}
++old_version="$(sed -nE 's/^\s*version = "([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)";$/\1/p' ./default.nix)"
++
++if [[ "$new_version" == "$old_version" ]]; then
++    echo "Up to date"
++    exit 0
++fi
++
++update-source-version scarab "$new_version"
++
++$(nix-build . -A scarab.fetch-deps --no-out-link)
