@@ -1,48 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.90 -> 3.91
-Date: Sat, 01 Jul 2023 11:18:23 +0000
-Message-ID: <240894.patch.2525e32eb000@nixpkgs.nixlore.dev>
-In-Reply-To: <240894@nixpkgs.nixlore.dev>
-References: <240894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support: Add fetchpijul function.
+Date: Sat, 01 Jul 2023 11:20:28 +0000
+Message-ID: <240808.rc1248774726@nixpkgs.nixlore.dev>
+In-Reply-To: <240808.rc1248335038@nixpkgs.nixlore.dev>
+References: <240808@nixpkgs.nixlore.dev> <240808.rc1248335038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240894/commits/2525e32eb00069623cf41c2a9822113d2d8991dd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240808#discussion_r1248774726
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/i-wiqdBIjMI
+> diff --git a/pkgs/build-support/fetchpijul/default.nix b/pkgs/build-support/fetchpijul/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenvNoCC, pijul, lib }:
+> +
+> +lib.makeOverridable (
+> +{ url
+> +, sha256 ? ""
 
-(cherry picked from commit fa93045a5b843395f510e7739197badf9a42004e)
----
- pkgs/development/libraries/nss/generic.nix | 2 +-
- pkgs/development/libraries/nss/latest.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 13ce24f24e59..04f0924bd3a3 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-       ./85_security_load_3.85+.patch
-     )
-     ./fix-cross-compilation.patch
--  ] ++ lib.optionals (lib.versionAtLeast version "3.90") [
-+  ] ++ lib.optionals (lib.versionAtLeast version "3.90" && lib.versionOlder version "3.91") [
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1836925
-     # https://phabricator.services.mozilla.com/D180068
-     ./remove-c25519-support.patch
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 9434ccf1b3e9..4be20ad1ff77 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.90";
--  hash = "sha256-ms1lNMQdjq0Z/Kb8s//+0vnwnEN8PXn+5qTuZoqqk7Y=";
-+  version = "3.91";
-+  hash = "sha256-hL1GN23xcRjFX21z0w/ZOgryEpbGbnaQRxVH5YmPxLM=";
- }
+Ah, I was inspired by `fetchfossil` which only supports sha256, but fair enough, I'll add that
