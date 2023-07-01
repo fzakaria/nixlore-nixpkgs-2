@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dparse: 0.6.2 -> 0.6.3
-Date: Sat, 01 Jul 2023 08:33:32 +0000
-Message-ID: <240838.r1508440011@nixpkgs.nixlore.dev>
-In-Reply-To: <240838@nixpkgs.nixlore.dev>
-References: <240838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.22 -> 6.3.23
+Date: Sat, 01 Jul 2023 08:35:11 +0000
+Message-ID: <240863.c1615694901@nixpkgs.nixlore.dev>
+In-Reply-To: <240863@nixpkgs.nixlore.dev>
+References: <240863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240838#pullrequestreview-1508440011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240863#issuecomment-1615694901
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 240863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  3 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- metasploit
+- msfpc
+- social-engineer-toolkit
