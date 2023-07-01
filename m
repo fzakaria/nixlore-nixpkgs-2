@@ -1,15 +1,38 @@
-From: "milogert" <milogert@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] beekeeper-studio: 3.6.2 -> 3.9.9, ultimate edition, linux-aarch64 platform
-Date: Fri, 30 Jun 2023 21:07:33 +0000
-Message-ID: <231313.c1615196809@nixpkgs.nixlore.dev>
-In-Reply-To: <231313@nixpkgs.nixlore.dev>
-References: <231313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.{shiny, rsconnect_*}: init
+Date: Sat, 01 Jul 2023 04:10:46 +0000
+Message-ID: <231189.c1615455430@nixpkgs.nixlore.dev>
+In-Reply-To: <231189@nixpkgs.nixlore.dev>
+References: <231189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231313#issuecomment-1615196809
-X-GitHub-Login: milogert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231189#issuecomment-1615455430
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Alexnortung Do you think you'd be able to review this? If not, could you point me to who to ask for a review?
+Result of `nixpkgs-review pr 231189` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- python310Packages.contextvars
+- python310Packages.contextvars.dist
+- python310Packages.htmltools
+- python310Packages.htmltools.dist
+- python310Packages.rsconnect-jupyter
+- python310Packages.rsconnect-jupyter.dist
+- python310Packages.rsconnect-python
+- python310Packages.rsconnect-python.dist
+- python310Packages.shiny
+- python310Packages.shiny.dist
+- python310Packages.shinywidgets
+- python310Packages.shinywidgets.dist
+- python311Packages.contextvars
+- python311Packages.contextvars.dist
+- python311Packages.htmltools
+- python311Packages.htmltools.dist
+- python311Packages.rsconnect-jupyter
+- python311Packages.rsconnect-jupyter.dist
+- python311Packages.rsconnect-python
+- python311Packages.rsconnect-python.dist
