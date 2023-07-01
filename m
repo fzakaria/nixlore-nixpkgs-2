@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] stdenv: Allow exceptions to blocklisted-licenses to be specified
-Date: Fri, 30 Jun 2023 10:42:06 +0000
-Message-ID: <178891.c1614473391@nixpkgs.nixlore.dev>
-In-Reply-To: <178891@nixpkgs.nixlore.dev>
-References: <178891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headless: Don't use deprecated vesa.
+Date: Sat, 01 Jul 2023 08:16:52 +0000
+Message-ID: <178610.c1615664533@nixpkgs.nixlore.dev>
+In-Reply-To: <178610@nixpkgs.nixlore.dev>
+References: <178610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178891#issuecomment-1614473391
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178610#issuecomment-1615664533
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that https://github.com/NixOS/rfcs/pull/127 is on the brink of being merged, I'd like to postpone any additional complexity to the current ignore infrastructure until it after RFC 127 has been implemented.
+Yeah the test fails on master with the same error. And the one test importing this module runs successfully (`nixos/tests/amazon-init-shell.nix`) 
+
+I will merge this since it looks good to me, is approved by another person as well.
