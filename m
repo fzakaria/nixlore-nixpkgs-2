@@ -1,36 +1,27 @@
-From: "MatcraftouOff" <MatcraftouOff@users.noreply.github.com>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: fastfetch
-Date: Sat, 01 Jul 2023 15:29:29 +0000
-Message-ID: <240931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.21.0 -> 1.23.1
+Date: Sat, 01 Jul 2023 15:29:46 +0000
+Message-ID: <240849.c1615962575@nixpkgs.nixlore.dev>
+In-Reply-To: <240849@nixpkgs.nixlore.dev>
+References: <240849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240931
-X-GitHub-Login: MatcraftouOff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240849#issuecomment-1615962575
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduction:
+Result of `nixpkgs-review pr 240849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Since neofetch is no longer developped, another developper made fastfetch, it is an up-to-date alternative to neofetch that is faster because it is developped in C instead of Shell
+  2 packages marked as broken and skipped:
 
-----------------------------------------------------------------------------------------------------------------
+- discourse
+- discourseAllPlugins
 
-Project description:
-Like neofetch, but much faster because written in C. 
+  4 packages built:
 
-----------------------------------------------------------------------------------------------------------------
-
-Metadata:
-
-* homepage URL: none
-* source URL: https://github.com/fastfetch-cli/fastfetch
-* license: mit
-* platforms: unix, linux, android, windows, macos....
-
-----------------------------------------------------------------------------------------------------------------
-
-*_Have a good day_*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/240931
+- buf
+- dart-sass
+- dart-sass-embedded
+- shopware-cli
