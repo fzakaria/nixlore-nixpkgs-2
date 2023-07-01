@@ -1,67 +1,53 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "slg-developer" <slg-developer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.platforms.mips{,64}-embedded: init
-Date: Sat, 01 Jul 2023 00:21:24 +0000
-Message-ID: <240825.patch.c8ae88d97b35@nixpkgs.nixlore.dev>
-In-Reply-To: <240825@nixpkgs.nixlore.dev>
-References: <240825@nixpkgs.nixlore.dev>
+Subject: mozillavpn fails to launch with libGL error after upgrade to nixos-23.05
+Date: Sat, 01 Jul 2023 00:45:09 +0000
+Message-ID: <240826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240825/commits/c8ae88d97b35ba575e27f8b72663783118bc329b
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240826
+X-GitHub-Login: slg-developer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/doubles.nix  |  2 +-
- lib/systems/examples.nix | 10 ++++++++++
- lib/tests/systems.nix    |  2 +-
- 3 files changed, 12 insertions(+), 2 deletions(-)
+### Describe the bug
+After upgrading from nixos-22.11 to nixos-23.05, mozillavpn fails to launch.  Seems like a similar issue to the following
+https://github.com/NixOS/nixpkgs/issues/95806
+https://github.com/NixOS/nixpkgs/issues/221250
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 66bf3d872bee..13f029ee1f40 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -41,7 +41,7 @@ let
- 
-     # none
-     "aarch64_be-none" "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none"
--    "microblaze-none" "microblazeel-none" "msp430-none" "or1k-none" "m68k-none"
-+    "microblaze-none" "microblazeel-none" "mips-none" "mips64-none" "msp430-none" "or1k-none" "m68k-none"
-     "powerpc-none" "powerpcle-none" "riscv32-none" "riscv64-none" "rx-none"
-     "s390-none" "s390x-none" "vc4-none" "x86_64-none"
- 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 45b95c150fce..9ad7c3e422d8 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -129,6 +129,16 @@ rec {
-     libc = "newlib";
-   };
- 
-+  mips64-embedded = {
-+    config = "mips64-none-elf";
-+    libc = "newlib";
-+  };
-+
-+  mips-embedded = {
-+    config = "mips-none-elf";
-+    libc = "newlib";
-+  };
-+
-   loongarch64-linux = {
-     config = "loongarch64-unknown-linux-gnu";
-   };
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index fe4657c9dee6..e142ff307fbd 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -41,7 +41,7 @@ lib.runTests (
-   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
-   testarmv7 = mseteq armv7 [ "armv7a-darwin" "armv7a-linux" "armv7l-linux" "armv7a-netbsd" "armv7l-netbsd" ];
-   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd13" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
--  testmips = mseteq mips [ "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
-+  testmips = mseteq mips [ "mips-none" "mips64-none" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
-   testmmix = mseteq mmix [ "mmix-mmixware" ];
-   testpower = mseteq power [ "powerpc-netbsd" "powerpc-none" "powerpc64-linux" "powerpc64le-linux" "powerpcle-none" ];
-   testriscv = mseteq riscv [ "riscv32-linux" "riscv64-linux" "riscv32-netbsd" "riscv64-netbsd" "riscv32-none" "riscv64-none" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add nix channel :  nix-channel --add https://channels.nixos.org/nixos-23.05 nixos
+2. Upgrade:  sudo nixos-rebuild switch --upgrade
+3. Login to KDE Plasma / Wayland
+4. Use the launcher to start MozillaVPN.  The application window opens and then immediately disappears.
+5. Launch mozillavpn from a terminal window.  Here's the output:
+
+libGL error: MESA-LOADER: failed to open iris: /nix/store/9xfad3b5z4y00mzmk2wnn4900q0qmxns-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5zzbdhg945bafahn0x9xwsx8rm1f615d-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+libGL error: failed to load driver: iris
+libGL error: MESA-LOADER: failed to open swrast: /nix/store/9xfad3b5z4y00mzmk2wnn4900q0qmxns-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5zzbdhg945bafahn0x9xwsx8rm1f615d-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+libGL error: failed to load driver: swrast
+Aborted
+
+### Expected behavior
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+ @andersk 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.35, NixOS, 23.05 (Stoat), 23.05.1471.b72aa95f7f0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/240826
