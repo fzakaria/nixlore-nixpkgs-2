@@ -1,40 +1,64 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-types: init at 0.17.0
-Date: Sat, 01 Jul 2023 08:50:29 +0000
-Message-ID: <240874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-types: init at 0.17.0
+Date: Sat, 01 Jul 2023 08:50:30 +0000
+Message-ID: <240874.patch.f5244e48fa9b@nixpkgs.nixlore.dev>
+In-Reply-To: <240874@nixpkgs.nixlore.dev>
+References: <240874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240874/commits/f5244e48fa9bd5d9c84d3515788c32608f848e18
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add new package `django-types`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240874
-base-commit: 54769c6fa1c6a984d5923d746b57e5461a0c2bba
+ .../python-modules/django-types/default.nix   | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-types/default.nix
+
+diff --git a/pkgs/development/python-modules/django-types/default.nix b/pkgs/development/python-modules/django-types/default.nix
+new file mode 100644
+index 000000000000..71542f2f9b4f
+--- /dev/null
++++ b/pkgs/development/python-modules/django-types/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, poetry-core
++}:
++
++buildPythonPackage rec {
++  pname = "django-types";
++  version = "0.17.0";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-wcQqt4h2xXxyg0LVqwYHJas3H8jcg7uFuuC+BoRqrXA=";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++
++  meta = with lib; {
++    description = "Type stubs for Django";
++    homepage = "https://pypi.org/project/django-types";
++    license = licenses.mit;
++    maintainers = with maintainers; [ thubrecht ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ea87c051748..3b4c516ae931 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2905,6 +2905,8 @@ self: super: with self; {
+ 
+   django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };
+ 
++  django-types = callPackage ../development/python-modules/django-types { };
++
+   django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield { };
+ 
+   django-vite = callPackage ../development/python-modules/django-vite { };
