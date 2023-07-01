@@ -1,45 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 6.0.9 -> 7.0.0
-Date: Sat, 01 Jul 2023 13:00:04 +0000
-Message-ID: <240905.patch.f86dfc576c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <240905@nixpkgs.nixlore.dev>
-References: <240905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustypaste{,-cli}: update
+Date: Sat, 01 Jul 2023 13:11:10 +0000
+Message-ID: <240906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240905/commits/f86dfc576c8fd01a1c99878edb69802b61149000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240906
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yamafaktory/jql/compare/jql-v6.0.9...jql-v7.0.0
+###### Description of changes
 
-Changelog: https://github.com/yamafaktory/jql/releases/tag/jql-v7.0.0
+    Diff: https://github.com/orhun/rustypaste/compare/v0.10.1...v0.11.1
+
+    Changelog: https://github.com/orhun/rustypaste/blob/v0.11.1/CHANGELOG.md
+
+    Diff: https://github.com/orhun/rustypaste-cli/compare/v0.4.0...v0.5.0
+
+    Changelog: https://github.com/orhun/rustypaste-cli/blob/v0.5.0/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index df8a50bc91d8..2c69423dded5 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "6.0.9";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-2CCbDhZQpefsiHS+b9ZYY1oFcBMZqxSkNKbvhkBdL64=";
-+    hash = "sha256-D1L7C7oKvKtsphqOTEuJ7i6/xTg2nN6VwcUjSFb3hz0=";
-   };
- 
--  cargoHash = "sha256-Vu0QFyz+kyI28pGAArwu4bBTPieB5GjGXFCPiW/sbi4=";
-+  cargoHash = "sha256-CHltLd7uj6ZFJ3uq+NRxOTLyMtkP9a+dAyhfBlqjoAY=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+GitHub: https://github.com/NixOS/nixpkgs/pull/240906
+base-commit: b3c538427c39cabaf60192a4470b185c0734e7e6
