@@ -1,12 +1,12 @@
 From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sox: Use fetchgit instead of SourceForge code snapshot
-Date: Sat, 01 Jul 2023 08:22:48 +0000
-Message-ID: <240866.patch.8d7b9bdd85d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] enblend-enfuse: Use fetchhg instead of SourceForge code snapshot
+Date: Sat, 01 Jul 2023 08:22:49 +0000
+Message-ID: <240866.patch.1da97b05603e@nixpkgs.nixlore.dev>
 In-Reply-To: <240866@nixpkgs.nixlore.dev>
 References: <240866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240866/commits/8d7b9bdd85d9537efa3a66c845b4e05db7d9a553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240866/commits/1da97b05603e0d072bfb5ae6f9cc8fa856ceeb48
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +15,31 @@ Content-Transfer-Encoding: 8bit
 Snapshots from https://sourceforge.net/code-snapshots are not
 long-lived, so we fetch from a source which will always exist.
 ---
- pkgs/applications/misc/audio/sox/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/enblend-enfuse/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
-index 59af845e2948..7f57aaa43505 100644
---- a/pkgs/applications/misc/audio/sox/default.nix
-+++ b/pkgs/applications/misc/audio/sox/default.nix
-@@ -1,7 +1,7 @@
- { config
- , lib
- , stdenv
--, fetchzip
-+, fetchgit
+diff --git a/pkgs/tools/graphics/enblend-enfuse/default.nix b/pkgs/tools/graphics/enblend-enfuse/default.nix
+index 4cf5970c5a69..ff90800cc79b 100644
+--- a/pkgs/tools/graphics/enblend-enfuse/default.nix
++++ b/pkgs/tools/graphics/enblend-enfuse/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchzip
++{ lib, stdenv, fetchhg
  , autoreconfHook
- , autoconf-archive
- , pkg-config
-@@ -39,8 +39,9 @@ stdenv.mkDerivation rec {
-   pname = "sox";
-   version = "unstable-2021-05-09";
+ , boost
+ , freeglut
+@@ -20,10 +20,10 @@ stdenv.mkDerivation rec {
+   pname = "enblend-enfuse";
+   version = "unstable-2022-03-06";
  
 -  src = fetchzip {
--    url = "https://sourceforge.net/code-snapshots/git/s/so/sox/code.git/sox-code-42b3557e13e0fe01a83465b672d89faddbe65f49.zip";
-+  src = fetchgit {
-+    url = "https://git.code.sf.net/p/sox/code";
-+    rev = "42b3557e13e0fe01a83465b672d89faddbe65f49";
-     hash = "sha256-9cpOwio69GvzVeDq79BSmJgds9WU5kA/KUlAkHcpN5c=";
+-    url = "https://sourceforge.net/code-snapshots/hg/e/en/enblend/code/enblend-code-0f423c72e51872698fe2985ca3bd453961ffe4e0.zip";
+-    sha256 = "sha256-0gCUSdg3HR3YeIbOByEBCZh2zGlYur6DeCOzUM53fdc=";
+-    stripRoot = true;
++  src = fetchhg {
++    url = "http://hg.code.sf.net/p/enblend/code";
++    rev = "0f423c72e51872698fe2985ca3bd453961ffe4e0";
++    hash = "sha256-0gCUSdg3HR3YeIbOByEBCZh2zGlYur6DeCOzUM53fdc=";
    };
  
+   buildInputs = [ boost freeglut glew gsl lcms2 libpng libtiff libGLU libGL vigra ];
