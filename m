@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-23.05] nss_latest: 3.90 -> 3.91
-Date: Sat, 01 Jul 2023 11:18:22 +0000
-Message-ID: <240894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss_latest: 3.90 -> 3.91
+Date: Sat, 01 Jul 2023 11:18:23 +0000
+Message-ID: <240894.patch.2525e32eb000@nixpkgs.nixlore.dev>
+In-Reply-To: <240894@nixpkgs.nixlore.dev>
+References: <240894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240894/commits/2525e32eb00069623cf41c2a9822113d2d8991dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,34 @@ Content-Transfer-Encoding: 8bit
 https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/i-wiqdBIjMI
 
 (cherry picked from commit fa93045a5b843395f510e7739197badf9a42004e)
-
-Backport of #240702
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240894
-base-commit: c44b651a0fa1c275b4f33e32cebf45d6766273cc
+ pkgs/development/libraries/nss/generic.nix | 2 +-
+ pkgs/development/libraries/nss/latest.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 13ce24f24e59..04f0924bd3a3 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+       ./85_security_load_3.85+.patch
+     )
+     ./fix-cross-compilation.patch
+-  ] ++ lib.optionals (lib.versionAtLeast version "3.90") [
++  ] ++ lib.optionals (lib.versionAtLeast version "3.90" && lib.versionOlder version "3.91") [
+     # https://bugzilla.mozilla.org/show_bug.cgi?id=1836925
+     # https://phabricator.services.mozilla.com/D180068
+     ./remove-c25519-support.patch
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 9434ccf1b3e9..4be20ad1ff77 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+ 
+ import ./generic.nix {
+-  version = "3.90";
+-  hash = "sha256-ms1lNMQdjq0Z/Kb8s//+0vnwnEN8PXn+5qTuZoqqk7Y=";
++  version = "3.91";
++  hash = "sha256-hL1GN23xcRjFX21z0w/ZOgryEpbGbnaQRxVH5YmPxLM=";
+ }
