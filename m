@@ -1,49 +1,54 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turbovnc: 3.0.1 -> 3.0.3
-Date: Sat, 01 Jul 2023 15:04:47 +0000
-Message-ID: <240928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turbovnc: 3.0.1 -> 3.0.3
+Date: Sat, 01 Jul 2023 15:04:48 +0000
+Message-ID: <240928.patch.3041dd828168@nixpkgs.nixlore.dev>
+In-Reply-To: <240928@nixpkgs.nixlore.dev>
+References: <240928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240928/commits/3041dd82816807116b6f0c947b6ed365f4f4bd8d
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream changelogs look good:
-
-* https://github.com/TurboVNC/turbovnc/releases/tag/3.0.3
-* https://github.com/TurboVNC/turbovnc/releases/tag/3.0.2
-
-`pkg-config` is newly required.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Further
-
-- [x] I've tested that the 3D application `meshlab` works correctly under headless `turbovnc`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240928
-base-commit: 41074a9bce0538fc43f3d21865dc7660e48e55dc
+ pkgs/tools/admin/turbovnc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
+index 9204d54ab129..f027aee0999a 100644
+--- a/pkgs/tools/admin/turbovnc/default.nix
++++ b/pkgs/tools/admin/turbovnc/default.nix
+@@ -17,6 +17,7 @@
+ , openssl
+ , pam
+ , perl
++, pkg-config
+ , python3
+ , which
+ , xkbcomp
+@@ -28,13 +29,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "turbovnc";
+-  version = "3.0.1";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "TurboVNC";
+     repo = "turbovnc";
+     rev = version;
+-    sha256 = "sha256-GRY6aW6Kvy5sDQRiOVz2cUgKEG0IMveh80S26/rGWdM=";
++    sha256 = "sha256-akkkbDb5ZHTG5GEEeDm1ns60GedQ+DnFXgVMZumRQHc=";
+   };
+ 
+   # TODO:
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+     cmake
+     makeWrapper
+     openjdk_headless
++    pkg-config
+     python3
+   ];
+ 
