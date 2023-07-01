@@ -1,43 +1,125 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pywick: remove
-Date: Sat, 01 Jul 2023 04:17:31 +0000
-Message-ID: <240847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pywick: remove
+Date: Sat, 01 Jul 2023 04:17:32 +0000
+Message-ID: <240847.patch.2bdae3edec2b@nixpkgs.nixlore.dev>
+In-Reply-To: <240847@nixpkgs.nixlore.dev>
+References: <240847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240847/commits/2bdae3edec2b51491eb4c2a85cfbd459f57dffda
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[pywick](https://github.com/achaiah/pywick) has not been maintained in almost 2 years.
-
-Since no other packages depend on it, I removed it by the following comments.
-https://github.com/NixOS/nixpkgs/pull/240836#discussion_r1248402396
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240847
-base-commit: 1353de5923daba8462cfc3624d8c2d70cbafafcd
+ .../python-modules/pywick/default.nix         | 73 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 75 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pywick/default.nix
+
+diff --git a/pkgs/development/python-modules/pywick/default.nix b/pkgs/development/python-modules/pywick/default.nix
+deleted file mode 100644
+index 5d685d2496e6..000000000000
+--- a/pkgs/development/python-modules/pywick/default.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{ buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, pytestCheckHook
+-, dill
+-, h5py
+-, hickle
+-, numpy
+-, opencv4
+-, pandas
+-, pillow
+-, pycm
+-, pyyaml
+-, scipy
+-, requests
+-, scikit-image
+-, six
+-, tabulate
+-, torch
+-, torchvision
+-, tqdm
+-, yacs
+-, lib
+-}:
+-
+-buildPythonPackage rec {
+-  pname   = "pywick";
+-  version = "0.6.5";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "achaiah";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0wnijdvqgdpzfdsy1cga3bsr0n7zzsl8hp4dskqwxx087g5h1r84";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "opencv-python-headless" "opencv"
+-  '';
+-
+-  propagatedBuildInputs = [
+-    dill
+-    h5py
+-    hickle
+-    numpy
+-    opencv4
+-    pandas
+-    pillow
+-    pycm
+-    pyyaml
+-    scipy
+-    requests
+-    scikit-image
+-    tabulate
+-    torch
+-    torchvision
+-    tqdm
+-    six
+-    yacs
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  meta = {
+-    description = "High-level training framework for Pytorch";
+-    homepage = "https://github.com/achaiah/pywick";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ bcdarwin ];
+-    broken = true;  # Nixpkgs missing `albumentations` and `prodict`
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 5d4a015ff530..ba7eacfaccec 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -280,6 +280,7 @@ mapAliases ({
+   pytwitchapi = twitchapi; # added 2022-03-07
+   pyvcf = throw "pyvcf has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-05-19
+   PyVirtualDisplay = pyvirtualdisplay; # added 2023-02-19
++  pywick = throw "pywick has been removed, since it is no longer maintained"; # added 2023-07-01
+   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
+   Quandl = quandl; # added 2023-02-19
+   qiskit-aqua = throw "qiskit-aqua has been removed due to deprecation, with its functionality moved to different qiskit packages";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d36f88d764a..b4d7c1732676 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10347,8 +10347,6 @@ self: super: with self; {
+ 
+   pywerview = callPackage ../development/python-modules/pywerview { };
+ 
+-  pywick = callPackage ../development/python-modules/pywick { };
+-
+   pywilight = callPackage ../development/python-modules/pywilight { };
+ 
+   pywinrm = callPackage ../development/python-modules/pywinrm { };
