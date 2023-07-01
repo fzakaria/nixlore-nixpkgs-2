@@ -1,21 +1,29 @@
-From: "rollcat" <rollcat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtklock package does not set up PAM config, making it impossible to unlock the screen
-Date: Sat, 01 Jul 2023 10:34:28 +0000
-Message-ID: <240886.c1615839465@nixpkgs.nixlore.dev>
-In-Reply-To: <240886@nixpkgs.nixlore.dev>
-References: <240886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zdns: 2022-03-14-unstable -> 2023-04-09-unstable
+Date: Sat, 01 Jul 2023 10:35:35 +0000
+Message-ID: <240879.r1508542434@nixpkgs.nixlore.dev>
+In-Reply-To: <240879@nixpkgs.nixlore.dev>
+References: <240879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240886#issuecomment-1615839465
-X-GitHub-Login: rollcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240879#pullrequestreview-1508542434
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The workaround is mentioned in the package's longDescription field -
-> [...]
-> I am not sure what would be a better solution?
+Approved.
 
-You're correct! I totally overlooked that. I usually go looking for `programs.*.enable`, which I think would be the most user-friendly way to install the package and have a minimal working setup.
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/240879#issuecomment-1615838965)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-Having `programs.gtklock.plugins = []` would also be a nice way to enable extra plugins, or specify other configuration (the program is already searching `$XDG_CONFIG_DIRS`).
+```bash
+...ew/pr-240879]$ echo "nixos.org" | ./results/zdns/bin/zdns A
+{"data":{"answers":[{"answer":"3.72.140.173","class":"IN","name":"nixos.org","ttl":20,"type":"A"},{"answer":"34.159.132.250","class":"IN","name":"nixos.org","ttl":20,"type":"A"}],"protocol":"udp","resolver":"192.168.1.1:53"},"name":"nixos.org","status":"NOERROR","timestamp":"2023-07-01T12:34:27+02:00"}
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
