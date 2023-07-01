@@ -1,15 +1,17 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: Support secret options
-Date: Sat, 01 Jul 2023 17:16:36 +0000
-Message-ID: <239713.c1616008216@nixpkgs.nixlore.dev>
-In-Reply-To: <239713@nixpkgs.nixlore.dev>
-References: <239713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] doc: dedocbookify nixpkgs manual
+Date: Sat, 01 Jul 2023 17:17:06 +0000
+Message-ID: <239636.rc1248903109@nixpkgs.nixlore.dev>
+In-Reply-To: <239636.patch.f397309f4e6c@nixpkgs.nixlore.dev>
+References: <239636@nixpkgs.nixlore.dev> <239636.patch.f397309f4e6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239713#issuecomment-1616008216
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239636#discussion_r1248903109
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't plan other changes.
+> diff --git a/doc/build-aux/pandoc-filters/link-manpages.nix b/doc/build-aux/pandoc-filters/link-manpages.nix
+
+Some of these are still used by nixos-search. Can we remove them now @ncfavier, or should we wait?
