@@ -1,84 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.natsort: 8.3.1 -> 8.4.0
-Date: Sat, 01 Jul 2023 20:52:22 +0000
-Message-ID: <240963.c1616109875@nixpkgs.nixlore.dev>
-In-Reply-To: <240963@nixpkgs.nixlore.dev>
-References: <240963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] webcord: 4.2.0 -> 4.3.0, add updateScript
+Date: Sat, 01 Jul 2023 20:55:08 +0000
+Message-ID: <240974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240963#issuecomment-1616109875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240974
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Update to latest minor version, includes an electron version bump. Adds a default `nix-update-script` as `passthru.updateScript`
 
-  66 packages built:
+###### Things done
 
-- agda-pkg
-- agda-pkg.dist
-- ceph-client
-- ceph-csi
-- ceph-dev
-- ceph-dev.dev
-- ceph-dev.doc
-- libceph (ceph-dev.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph-dev.man
-- cum
-- cum.dist
-- i3-resurrect
-- i3-resurrect.dist
-- komikku
-- pandoc-include
-- pandoc-include.dist
-- paperwork
-- paperwork.dist
-- playonlinux
-- pynitrokey
-- pynitrokey.dist
-- pyocd (python310Packages.pyocd)
-- pyocd.dist (python310Packages.pyocd.dist)
-- python310Packages.natsort
-- python310Packages.natsort.dist
-- python310Packages.nikola
-- python310Packages.nikola.dist
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-backend.dist
-- python310Packages.paperwork-shell
-- python310Packages.paperwork-shell.dist
-- python310Packages.scikit-bio
-- python310Packages.scikit-bio.dist
-- python310Packages.seedir
-- python310Packages.seedir.dist
-- python310Packages.spsdk
-- python310Packages.spsdk.dist
-- python311Packages.natsort
-- python311Packages.natsort.dist
-- python311Packages.nikola
-- python311Packages.nikola.dist
-- python311Packages.paperwork-backend
-- python311Packages.paperwork-backend.dist
-- python311Packages.paperwork-shell
-- python311Packages.paperwork-shell.dist
-- python311Packages.pyocd
-- python311Packages.pyocd.dist
-- python311Packages.seedir
-- python311Packages.seedir.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
-- sigal
-- sigal.dist
-- skytemple
-- skytemple.dist
-- stig
-- stig.dist
-- tauon
-- tebreak
-- tebreak.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240974
+base-commit: 186edce0a02576574fc9b8ae598f973db4493b33
