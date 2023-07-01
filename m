@@ -1,22 +1,19 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avidemux startup error, missing library (libADM_coreVideoCodec6.so)
-Date: Sat, 01 Jul 2023 12:10:36 +0000
-Message-ID: <239424.c1615876261@nixpkgs.nixlore.dev>
-In-Reply-To: <239424@nixpkgs.nixlore.dev>
-References: <239424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linthesia: use latest SDL2_ttf; SDL2_ttf_2_0_15: remove
+Date: Sat, 01 Jul 2023 13:56:40 +0000
+Message-ID: <239186.c1615928290@nixpkgs.nixlore.dev>
+In-Reply-To: <239186@nixpkgs.nixlore.dev>
+References: <239186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239424#issuecomment-1615876261
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239186#issuecomment-1615928290
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short summary, because in the meanwhile I know that other people have the same issue with unstable:
-`$ nix run nixpkgs#avidemux`
-/nix/store/jdzg2ghp71gg07yn3cvwdp66fgc5z8pd-avidemux-2.8.1/bin/avidemux: error while loading shared libraries: libADM_coreVideoCodec6.so: cannot open shared object file: No such file or directory
+Thank you.
 
-But stable (23.05) works like a charm:
-`$ nix run nixpkgs/nixos-23.05#avidemux`
+Could we perhaps update to an unstable commit? Looks like some other minor things changed; [[compare]](https://github.com/linthesia/linthesia/compare/0.8.0..1f2701241f8865c2f5c14a97b81ae64884cf0396).
 
-If someone is searching for a workaround...
+(Also, I need to add myself to maintainers for this soon, probably in another PR, sorry if I was a bit hard to track down.)
