@@ -1,38 +1,67 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.platforms.mips{,64}-embedded: init
-Date: Sat, 01 Jul 2023 00:21:23 +0000
-Message-ID: <240825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.platforms.mips{,64}-embedded: init
+Date: Sat, 01 Jul 2023 00:21:24 +0000
+Message-ID: <240825.patch.c8ae88d97b35@nixpkgs.nixlore.dev>
+In-Reply-To: <240825@nixpkgs.nixlore.dev>
+References: <240825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240825/commits/c8ae88d97b35ba575e27f8b72663783118bc329b
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240825
-base-commit: f51a92af2fbb82541f7daae65314e7240e3cc2f5
+ lib/systems/doubles.nix  |  2 +-
+ lib/systems/examples.nix | 10 ++++++++++
+ lib/tests/systems.nix    |  2 +-
+ 3 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 66bf3d872bee..13f029ee1f40 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -41,7 +41,7 @@ let
+ 
+     # none
+     "aarch64_be-none" "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none"
+-    "microblaze-none" "microblazeel-none" "msp430-none" "or1k-none" "m68k-none"
++    "microblaze-none" "microblazeel-none" "mips-none" "mips64-none" "msp430-none" "or1k-none" "m68k-none"
+     "powerpc-none" "powerpcle-none" "riscv32-none" "riscv64-none" "rx-none"
+     "s390-none" "s390x-none" "vc4-none" "x86_64-none"
+ 
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 45b95c150fce..9ad7c3e422d8 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -129,6 +129,16 @@ rec {
+     libc = "newlib";
+   };
+ 
++  mips64-embedded = {
++    config = "mips64-none-elf";
++    libc = "newlib";
++  };
++
++  mips-embedded = {
++    config = "mips-none-elf";
++    libc = "newlib";
++  };
++
+   loongarch64-linux = {
+     config = "loongarch64-unknown-linux-gnu";
+   };
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index fe4657c9dee6..e142ff307fbd 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -41,7 +41,7 @@ lib.runTests (
+   testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
+   testarmv7 = mseteq armv7 [ "armv7a-darwin" "armv7a-linux" "armv7l-linux" "armv7a-netbsd" "armv7l-netbsd" ];
+   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd13" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
+-  testmips = mseteq mips [ "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
++  testmips = mseteq mips [ "mips-none" "mips64-none" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "mipsel-netbsd" ];
+   testmmix = mseteq mmix [ "mmix-mmixware" ];
+   testpower = mseteq power [ "powerpc-netbsd" "powerpc-none" "powerpc64-linux" "powerpc64le-linux" "powerpcle-none" ];
+   testriscv = mseteq riscv [ "riscv32-linux" "riscv64-linux" "riscv32-netbsd" "riscv64-netbsd" "riscv32-none" "riscv64-none" ];
