@@ -1,82 +1,65 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] notmuch: add support for sexp queries
-Date: Sat, 01 Jul 2023 16:15:14 +0000
-Message-ID: <240941.patch.7656e2149d4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] notmuch: install notmuch-git
+Date: Sat, 01 Jul 2023 16:15:15 +0000
+Message-ID: <240941.patch.3ca8559625a6@nixpkgs.nixlore.dev>
 In-Reply-To: <240941@nixpkgs.nixlore.dev>
 References: <240941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240941/commits/7656e2149d4d3618c301f97d7e7b2dc33c7d6a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240941/commits/3ca8559625a626309023f9928db13227184a5577
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds support for queries using s-expressions like
-`notmuch search --query=sexp -- '(and (from foo) (subject bar))'`.
+the notmuch repository contains a tool notmuch-git. It's documentation is
+available at https://notmuchmail.org/doc/latest/man1/notmuch-git.html
+notmuch-git makes use of notmuch's s-expression query syntax.
 
-Adding git to `nativeCheckInputs` and patching the shebang of notmuch-git is
-neccessary to make the test `T850-git.sh` pass. This test was previously skipped
-because notmuch-git requires the s-expression feature.
+This change installs notmuch-git if sexp-queries are available.
 ---
- .../mailreaders/notmuch/default.nix           | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../networking/mailreaders/notmuch/default.nix      | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 125b781512e7..4ef0dd046d29 100644
+index 4ef0dd046d29..743f8eaa9f20 100644
 --- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
 +++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -1,15 +1,16 @@
- { fetchurl, lib, stdenv
+@@ -1,4 +1,4 @@
+-{ fetchurl, lib, stdenv
++{ fetchurl, lib, stdenv, makeWrapper
  , pkg-config, gnupg
--, xapian, gmime3, talloc, zlib
-+, xapian, gmime3, sfsexp, talloc, zlib
+ , xapian, gmime3, sfsexp, talloc, zlib
  , doxygen, perl, texinfo
- , notmuch
- , pythonPackages
- , emacs
- , ruby
- , testers
--, which, dtach, openssl, bash, gdb, man
-+, which, dtach, openssl, bash, gdb, man, git
+@@ -10,7 +10,7 @@
+ , which, dtach, openssl, bash, gdb, man, git
  , withEmacs ? true
  , withRuby ? true
-+, withSfsexp ? true
+-, withSfsexp ? true
++, withSfsexp ? true # also installs notmuch-git, which requires sexp-support
  }:
  
  stdenv.mkDerivation rec {
-@@ -35,7 +36,8 @@ stdenv.mkDerivation rec {
-     xapian gmime3 talloc zlib  # dependencies described in INSTALL
-     perl
-     pythonPackages.python
--  ] ++ lib.optional withRuby ruby;
-+  ] ++ lib.optional withRuby ruby
-+    ++ lib.optional withSfsexp sfsexp;
+@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
+     texinfo                   # (optional) documentation -> doc/INSTALL
+     pythonPackages.cffi
+   ] ++ lib.optional withEmacs emacs
+-    ++ lib.optional withRuby ruby;
++    ++ lib.optional withRuby ruby
++    ++ lib.optional withSfsexp makeWrapper;
  
-   postPatch = ''
-     patchShebangs configure test/
-@@ -75,6 +77,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optional withEmacs "emacs"
-     ++ lib.optional withRuby "ruby";
+   buildInputs = [
+     gnupg                     # undefined dependencies
+@@ -117,6 +118,12 @@ stdenv.mkDerivation rec {
+       SHELL=$SHELL \
+       $makeFlags "''${makeFlagsArray[@]}" \
+       $installFlags "''${installFlagsArray[@]}"
++  ''
++  # notmuch-git (https://notmuchmail.org/doc/latest/man1/notmuch-git.html) does not work without
++  # sexp-support, so there is no point in installing if we're building without it.
++  + lib.optionalString withSfsexp ''
++    cp notmuch-git $out/bin/notmuch-git
++    wrapProgram $out/bin/notmuch-git --prefix PATH : $out/bin:${lib.getBin git}/bin
+   '';
  
-+  # if notmuch is built with s-expression support, the testsuite (T-850.sh) only
-+  # passes if notmuch-git can be executed, so we need to patch its shebang.
-+  postBuild = lib.optionalString withSfsexp ''
-+    patchShebangs notmuch-git
-+  '';
-+
-   preCheck = let
-     test-database = fetchurl {
-       url = "https://notmuchmail.org/releases/test-databases/database-v1.tar.xz";
-@@ -94,7 +102,10 @@ stdenv.mkDerivation rec {
-   nativeCheckInputs = [
-     which dtach openssl bash
-     gdb man emacs
--  ];
-+  ]
-+  # for the test T-850.sh for notmuch-git, which is skipped when notmuch is
-+  # built without sexp-support
-+  ++ lib.optional withSfsexp git;
- 
-   installTargets = [ "install" "install-man" "install-info" ];
- 
+   passthru = {
