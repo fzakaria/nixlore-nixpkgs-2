@@ -1,36 +1,36 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "MatcraftouOff" <MatcraftouOff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5,5,6 -> 5.6.5
-Date: Sat, 01 Jul 2023 15:21:03 +0000
-Message-ID: <240930.patch.005fa5b3c4b9@nixpkgs.nixlore.dev>
-In-Reply-To: <240930@nixpkgs.nixlore.dev>
-References: <240930@nixpkgs.nixlore.dev>
+Subject: Package request: fastfetch
+Date: Sat, 01 Jul 2023 15:29:29 +0000
+Message-ID: <240931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240930/commits/005fa5b3c4b9a478361e4bd009c06dabd1169f23
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240931
+X-GitHub-Login: MatcraftouOff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/homebank/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Introduction:
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index 17a9cbb59244..e82aa82edd1d 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -3,10 +3,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "homebank";
--  version = "5.5.6";
-+  version = "5.6.5";
-   src = fetchurl {
--    url = "http://homebank.free.fr/public/homebank-${version}.tar.gz";
--    sha256 = "sha256-Rg6OjHLkwVIDnXqzqPXA8DxqSdrh2T6V/gLBND8vx9o=";
-+    url = "http://homebank.free.fr/public/sources/homebank-${version}.tar.gz";
-+    hash = "sha256-tUlN/Ph9eoVyaWoq+ioESWunnjhXzT47GKwDvRttLKg=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];
+Since neofetch is no longer developped, another developper made fastfetch, it is an up-to-date alternative to neofetch that is faster because it is developped in C instead of Shell
+
+----------------------------------------------------------------------------------------------------------------
+
+Project description:
+Like neofetch, but much faster because written in C. 
+
+----------------------------------------------------------------------------------------------------------------
+
+Metadata:
+
+* homepage URL: none
+* source URL: https://github.com/fastfetch-cli/fastfetch
+* license: mit
+* platforms: unix, linux, android, windows, macos....
+
+----------------------------------------------------------------------------------------------------------------
+
+*_Have a good day_*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/240931
