@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] sparrow: 1.7.6 -> 1.7.7
-Date: Sat, 01 Jul 2023 15:24:39 +0000
-Message-ID: <240489.merged.1688225079@nixpkgs.nixlore.dev>
-In-Reply-To: <240489@nixpkgs.nixlore.dev>
-References: <240489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Sat, 01 Jul 2023 16:27:01 +0000
+Message-ID: <240433.c1615981952@nixpkgs.nixlore.dev>
+In-Reply-To: <240433@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240489
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#issuecomment-1615981952
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 0d3946784c489c9a73fce68f49c2aff54c8b6c21.
+The latest push adds openssl back as a dependency when code-signing is required and removes `haveKRB5` since it is unused after the curl removal.
