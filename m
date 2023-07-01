@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.appthreat-vulnerability-db: 5.1.4 -> 5.2.0
-Date: Sat, 01 Jul 2023 10:44:03 +0000
-Message-ID: <240889.c1615843653@nixpkgs.nixlore.dev>
-In-Reply-To: <240889@nixpkgs.nixlore.dev>
-References: <240889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parquet-tools: disable sensitive test
+Date: Sat, 01 Jul 2023 10:46:58 +0000
+Message-ID: <240832.c1615844488@nixpkgs.nixlore.dev>
+In-Reply-To: <240832@nixpkgs.nixlore.dev>
+References: <240832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240889#issuecomment-1615843653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240832#issuecomment-1615844488
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 240889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- appthreat-depscan
-- appthreat-depscan.dist
-- python310Packages.appthreat-vulnerability-db
-- python310Packages.appthreat-vulnerability-db.dist
-- python311Packages.appthreat-vulnerability-db
-- python311Packages.appthreat-vulnerability-db.dist
+**optional**: update to latest version https://github.com/ktrueda/parquet-tools/compare/0.2.12...0.2.14
