@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pentestgpt: init at unstable-2023-06-27
-Date: Sat, 01 Jul 2023 18:33:36 +0000
-Message-ID: <240483.merged.1688236416@nixpkgs.nixlore.dev>
-In-Reply-To: <240483@nixpkgs.nixlore.dev>
-References: <240483@nixpkgs.nixlore.dev>
+Subject: Re: R2modman cant launch steam games
+Date: Sat, 01 Jul 2023 20:23:01 +0000
+Message-ID: <240369.c1616088528@nixpkgs.nixlore.dev>
+In-Reply-To: <240369@nixpkgs.nixlore.dev>
+References: <240369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240369#issuecomment-1616088528
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe21953695f018408b604ea5c40727a4dfd55ce6.
+Reopening, as I do want to address this issue in the `r2modman` package somehow.
