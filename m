@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jaraco_collections: 3.8.0 -> 4.3.0
-Date: Sat, 01 Jul 2023 18:32:57 +0000
-Message-ID: <240861.merged.1688236377@nixpkgs.nixlore.dev>
-In-Reply-To: <240861@nixpkgs.nixlore.dev>
-References: <240861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.decli: 0.5.2 -> 0.6.1
+Date: Sat, 01 Jul 2023 18:33:12 +0000
+Message-ID: <240782.merged.1688236392@nixpkgs.nixlore.dev>
+In-Reply-To: <240782@nixpkgs.nixlore.dev>
+References: <240782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240782
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d324a946ea08f07c43a1d259f64025cc689b5e.
+Merged into master as cc466d1a233690b69d14ba0e44f45073633180f5.
