@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadow: refactor login.defs config options
-Date: Tue, 27 Jun 2023 15:49:16 +0000
-Message-ID: <208363.merged.1687880956@nixpkgs.nixlore.dev>
-In-Reply-To: <208363@nixpkgs.nixlore.dev>
-References: <208363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.makeOverridable: allow attrs for overrideAttrs
+Date: Sat, 01 Jul 2023 14:22:52 +0000
+Message-ID: <208276.c1615939063@nixpkgs.nixlore.dev>
+In-Reply-To: <208276@nixpkgs.nixlore.dev>
+References: <208276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208363
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208276#issuecomment-1615939063
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7362e078cb048075629147af6c535dbc50f4451f.
+Superseded by #239005
