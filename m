@@ -1,40 +1,75 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ShellCheck_0_8_0: remove
-Date: Sat, 01 Jul 2023 23:13:22 +0000
-Message-ID: <240988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ShellCheck_0_8_0: remove
+Date: Sat, 01 Jul 2023 23:13:23 +0000
+Message-ID: <240988.patch.3572f1057a16@nixpkgs.nixlore.dev>
+In-Reply-To: <240988@nixpkgs.nixlore.dev>
+References: <240988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240988/commits/3572f1057a162e7f0b29cb30c0c48a061db0bf27
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 not needed since 049eb388ebaadc7905a7177f5df28788eed43a35
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240988
-base-commit: a64bd8ff32d9a9ec66d4ea1c51439ec5b056b064
+ .../configuration-hackage2nix/main.yaml       |  1 -
+ .../haskell-modules/hackage-packages.nix      | 32 -------------------
+ 2 files changed, 33 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index f1b5d55ed534..4e002baa7909 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -134,7 +134,6 @@ extra-packages:
+   - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
+   - weeder == 2.4.*                     # 2023-02-02: preserve for GHC 9.2.*
+   - commonmark-extensions < 0.2.3.3     # 2022-12-17: required by emanote 1.0.0.0 (to avoid a bug in 0.2.3.3)
+-  - ShellCheck == 0.8.0                 # 2022-12-28: required by haskell-ci 0.14.3
+   - retrie < 1.2.0.0                    # 2022-12-30: required for hls on ghc < 9.2
+   - ghc-tags == 1.5.*                   # 2023-02-18: preserve for ghc-lib == 9.2.*
+   - fourmolu == 0.10.1.0                # 2023-04-18: for hls-fourmolu-plugin 1.1.1.0
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 9e7b532e89f7..e47dd24ff67b 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -18883,38 +18883,6 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+-  "ShellCheck_0_8_0" = callPackage
+-    ({ mkDerivation, aeson, array, base, bytestring, containers
+-     , deepseq, Diff, directory, filepath, mtl, parsec, process
+-     , QuickCheck, regex-tdfa
+-     }:
+-     mkDerivation {
+-       pname = "ShellCheck";
+-       version = "0.8.0";
+-       sha256 = "05jlapp4m997w36h2wszdxz9gvczdczaylypsbn14jqpb650w232";
+-       revision = "1";
+-       editedCabalFile = "1c942n7lz59b0acvppg25k01f87rj3icrza9pfp9mlpiwaq1y8qw";
+-       isLibrary = true;
+-       isExecutable = true;
+-       libraryHaskellDepends = [
+-         aeson array base bytestring containers deepseq Diff directory
+-         filepath mtl parsec process QuickCheck regex-tdfa
+-       ];
+-       executableHaskellDepends = [
+-         aeson array base bytestring containers deepseq Diff directory
+-         filepath mtl parsec QuickCheck regex-tdfa
+-       ];
+-       testHaskellDepends = [
+-         aeson array base bytestring containers deepseq Diff directory
+-         filepath mtl parsec QuickCheck regex-tdfa
+-       ];
+-       description = "Shell script analysis tool";
+-       license = lib.licenses.gpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+-       mainProgram = "shellcheck";
+-       maintainers = [ lib.maintainers.zowoq ];
+-     }) {};
+-
+   "ShellCheck" = callPackage
+     ({ mkDerivation, aeson, array, base, bytestring, containers
+      , deepseq, Diff, directory, fgl, filepath, mtl, parsec, process
