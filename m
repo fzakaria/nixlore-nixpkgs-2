@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitrokey-app2: init at 2.0.1
-Date: Sat, 01 Jul 2023 06:15:19 +0000
-Message-ID: <239052.c1615540748@nixpkgs.nixlore.dev>
-In-Reply-To: <239052@nixpkgs.nixlore.dev>
-References: <239052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.5.2 -> 0.6.6
+Date: Sat, 01 Jul 2023 08:07:10 +0000
+Message-ID: <238693.r1508397897@nixpkgs.nixlore.dev>
+In-Reply-To: <238693@nixpkgs.nixlore.dev>
+References: <238693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239052#issuecomment-1615540748
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238693#pullrequestreview-1508397897
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1007
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
