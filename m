@@ -1,15 +1,17 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: include XDG desktop and icon files
-Date: Sat, 01 Jul 2023 20:45:38 +0000
-Message-ID: <240958.c1616107924@nixpkgs.nixlore.dev>
-In-Reply-To: <240958@nixpkgs.nixlore.dev>
-References: <240958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.21.0 -> 1.23.1
+Date: Sat, 01 Jul 2023 20:45:51 +0000
+Message-ID: <240849.r1509029698@nixpkgs.nixlore.dev>
+In-Reply-To: <240849@nixpkgs.nixlore.dev>
+References: <240849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240958#issuecomment-1616107924
-X-GitHub-Login: accelbread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240849#pullrequestreview-1509029698
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I've updated the PR accordingly.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
