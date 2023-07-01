@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] terraform-providers.huaweicloud: 1.50.0 -> 1.51.0
-Date: Sat, 01 Jul 2023 03:48:50 +0000
-Message-ID: <240845.patch.d55046ab1379@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] terraform-providers.selectel: 3.10.0 -> 3.11.0
+Date: Sat, 01 Jul 2023 03:48:51 +0000
+Message-ID: <240845.patch.4a8b12731af7@nixpkgs.nixlore.dev>
 In-Reply-To: <240845@nixpkgs.nixlore.dev>
 References: <240845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240845/commits/d55046ab1379993ef5d92b0f8b987b89ef33e8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240845/commits/4a8b12731af7ca0a638a4a7386da8b6cb876a1c2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2088483263ae..2ea4c2d54724 100644
+index 2ea4c2d54724..43422b1532e8 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -547,11 +547,11 @@
-     "vendorHash": "sha256-hxT9mpKifb63wlCUeUzgVo4UB2TnYZy9lXF4fmGYpc4="
-   },
-   "huaweicloud": {
--    "hash": "sha256-ullp0qBo2BFokbXMek5Y5s7qN2Ig3L5ekXSlbLhvrWU=",
-+    "hash": "sha256-aGivt0XfePNvac+YDS85CfsCiu4NXoah/M+sMfsnWi4=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.50.0",
-+    "rev": "v1.51.0",
-     "spdx": "MPL-2.0",
+@@ -989,13 +989,13 @@
      "vendorHash": null
    },
+   "selectel": {
+-    "hash": "sha256-Mpf7BcT7uRqqDNHk+IqfjIuRgrzMMcGn71exKBbymd8=",
++    "hash": "sha256-oA//8+TedHk1zB4xj47kUNVEYXaMhEGas72xjU2uVHk=",
+     "homepage": "https://registry.terraform.io/providers/selectel/selectel",
+     "owner": "selectel",
+     "repo": "terraform-provider-selectel",
+-    "rev": "v3.10.0",
++    "rev": "v3.11.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-mIIp9+jGfCEe2HFdlARVFldNYBNPTRP8s/G0/URgxVA="
++    "vendorHash": "sha256-3oVyxtl/d9coyNDk2Cj3WnkVUAsW56YZPXhUXL3DJGk="
+   },
+   "sentry": {
+     "hash": "sha256-L/aZ4/xCVZk3C6AGglzCj5T9XnoI/uiLbRASNAHwcro=",
