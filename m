@@ -1,138 +1,42 @@
-From: "Michael Smith" <shmitty@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/anuko-time-tracker: improve module options
-Date: Sat, 01 Jul 2023 17:40:37 +0000
-Message-ID: <240954.patch.65585d6c5390@nixpkgs.nixlore.dev>
-In-Reply-To: <240954@nixpkgs.nixlore.dev>
-References: <240954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.lightning-utilities: 0.8.0 -> 0.9.0
+Date: Sat, 01 Jul 2023 17:43:22 +0000
+Message-ID: <240955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240954/commits/65585d6c539097c829dff8c1bbad90ee3ab3bc2c
-X-GitHub-Login: michaelshmitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240955
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Remove unsafe dbinstall.php script
-* Make Nginx virtualhost configurable
----
- .../services/web-apps/anuko-time-tracker.nix  | 78 +++++++++++++------
- 1 file changed, 56 insertions(+), 22 deletions(-)
+Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.8.0...v0.9.0
 
-diff --git a/nixos/modules/services/web-apps/anuko-time-tracker.nix b/nixos/modules/services/web-apps/anuko-time-tracker.nix
-index c50a0328e34d..f43cbc40ec7a 100644
---- a/nixos/modules/services/web-apps/anuko-time-tracker.nix
-+++ b/nixos/modules/services/web-apps/anuko-time-tracker.nix
-@@ -42,13 +42,15 @@ let
-       mkdir -p $out
-       cp -r * $out/
- 
-+      # Link config file
-       ln -s ${configFile} $out/WEB-INF/config.php
- 
-       # Link writable templates_c directory
-       rm -rf $out/WEB-INF/templates_c
-       ln -s ${cfg.dataDir}/templates_c $out/WEB-INF/templates_c
- 
--      # ln -fs ${cfg.dataDir}/templates_c $out/WEB-INF/templates_c
-+      # Remove unsafe dbinstall.php
-+      rm -f $out/dbinstall.php
-     '';
-   };
- in
-@@ -105,6 +107,41 @@ in
-       '';
-     };
- 
-+    hostname = lib.mkOption {
-+      type = lib.types.str;
-+      default =
-+        if config.networking.domain != null
-+        then config.networking.fqdn
-+        else config.networking.hostName;
-+      defaultText = lib.literalExpression "config.networking.fqdn";
-+      example = "anuko.example.com";
-+      description = lib.mdDoc ''
-+        The hostname to serve Anuko Time Tracker on.
-+      '';
-+    };
-+
-+    nginx = lib.mkOption {
-+      type = lib.types.submodule (
-+        lib.recursiveUpdate
-+          (import ../web-servers/nginx/vhost-options.nix { inherit config lib; }) {}
-+      );
-+      default = {};
-+      example = lib.literalExpression ''
-+        {
-+          serverAliases = [
-+            "anuko.''${config.networking.domain}"
-+          ];
-+
-+          # To enable encryption and let let's encrypt take care of certificate
-+          forceSSL = true;
-+          enableACME = true;
-+        }
-+      '';
-+      description = lib.mdDoc ''
-+        With this option, you can customize the Nginx virtualHost settings.
-+      '';
-+    };
-+
-     dataDir = lib.mkOption {
-       type = lib.types.str;
-       default = "/var/lib/anuko-time-tracker";
-@@ -118,15 +155,6 @@ in
-       description = lib.mdDoc "User under which Anuko Time Tracker runs.";
-     };
- 
--    virtualHost = lib.mkOption {
--      type = lib.types.nullOr lib.types.str;
--      default = "localhost";
--      description = lib.mdDoc ''
--        Name of the nginx virtualhost to use and setup. If null, do not setup
--        any virtualhost.
--      '';
--    };
--
-     settings = {
-       multiorgMode = lib.mkOption {
-         type = lib.types.bool;
-@@ -286,20 +314,26 @@ in
-       };
-     };
- 
--    services.nginx = lib.mkIf (cfg.virtualHost != null) {
--      enable = true;
--      virtualHosts = {
--        "${cfg.virtualHost}" = {
-+    services.nginx = {
-+      enable = lib.mkDefault true;
-+      recommendedTlsSettings = true;
-+      recommendedOptimisation = true;
-+      recommendedGzipSettings = true;
-+      virtualHosts."${cfg.hostname}" = lib.mkMerge [
-+        cfg.nginx
-+        {
-           root = lib.mkForce "${package}";
--          locations."/".index = "index.php";
--          locations."~ [^/]\\.php(/|$)" = {
--            extraConfig = ''
--              fastcgi_split_path_info ^(.+?\.php)(/.*)$;
--              fastcgi_pass unix:${config.services.phpfpm.pools.anuko-time-tracker.socket};
--            '';
-+          locations = {
-+            "/".index = "index.php";
-+            "~ [^/]\\.php(/|$)" = {
-+              extraConfig = ''
-+                fastcgi_split_path_info ^(.+?\.php)(/.*)$;
-+                fastcgi_pass unix:${config.services.phpfpm.pools.anuko-time-tracker.socket};
-+              '';
-+            };
-           };
--        };
--      };
-+        }
-+      ];
-     };
- 
-     services.mysql = lib.mkIf cfg.database.createLocally {
+Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.9.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/240955
+base-commit: 645ff62e09d294a30de823cb568e9c6d68e92606
