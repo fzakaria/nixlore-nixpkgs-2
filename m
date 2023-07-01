@@ -1,38 +1,35 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghz: fix version
-Date: Sat, 01 Jul 2023 22:50:33 +0000
-Message-ID: <240983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghz: fix version
+Date: Sat, 01 Jul 2023 22:50:34 +0000
+Message-ID: <240983.patch.2768f7d4f0cb@nixpkgs.nixlore.dev>
+In-Reply-To: <240983@nixpkgs.nixlore.dev>
+References: <240983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240983/commits/2768f7d4f0cbc2877bdd858933bed17f4010d7d2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240983
-base-commit: 149340b2ab8d21bfe45bc02de1aee9acbbfb1387
+ pkgs/tools/networking/ghz/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/ghz/default.nix b/pkgs/tools/networking/ghz/default.nix
+index 495d9dd3a1f3..d1b2c1b6407e 100644
+--- a/pkgs/tools/networking/ghz/default.nix
++++ b/pkgs/tools/networking/ghz/default.nix
+@@ -15,7 +15,11 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/ghz" "cmd/ghz-web" ];
+ 
+-  ldflags = [ "-s" "-w" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++  ];
+ 
+   meta = with lib; {
+     description = "Simple gRPC benchmarking and load testing tool";
