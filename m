@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.lightning-utilities: 0.8.0 -> 0.9.0
-Date: Sat, 01 Jul 2023 17:43:22 +0000
-Message-ID: <240955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.lightning-utilities: 0.8.0 -> 0.9.0
+Date: Sat, 01 Jul 2023 17:43:23 +0000
+Message-ID: <240955.patch.5cd399600639@nixpkgs.nixlore.dev>
+In-Reply-To: <240955@nixpkgs.nixlore.dev>
+References: <240955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240955/commits/5cd399600639bc2724a8ab9152cf4fc8b86d4e3b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.8.0...v0.9.0
 
 Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.9.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/240955
-base-commit: 645ff62e09d294a30de823cb568e9c6d68e92606
+ .../python-modules/lightning-utilities/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
+index 22a312d26630..e03e005ad7b2 100644
+--- a/pkgs/development/python-modules/lightning-utilities/default.nix
++++ b/pkgs/development/python-modules/lightning-utilities/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "lightning-utilities";
+-  version = "0.8.0";
++  version = "0.9.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "utilities";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uwmX+/SK2zBkZQbN/t/DZ3i+XbdAJ/RM+Q649QwMUz0=";
++    hash = "sha256-vSeHtvsIt4L4qJCVlTPVjIjd62+08JWBnr9+9+ujOfw=";
+   };
+ 
+   nativeBuildInputs = [
