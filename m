@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 6.3 -> 6.4
-Date: Sun, 02 Jul 2023 06:55:40 +0000
-Message-ID: <240013.c1616413320@nixpkgs.nixlore.dev>
-In-Reply-To: <240013@nixpkgs.nixlore.dev>
-References: <240013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: set extraDomainNames for acme
+Date: Sun, 02 Jul 2023 07:03:32 +0000
+Message-ID: <239982.c1616415317@nixpkgs.nixlore.dev>
+In-Reply-To: <239982@nixpkgs.nixlore.dev>
+References: <239982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240013#issuecomment-1616413320
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239982#issuecomment-1616415317
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linuxPackages_latest.kernel` in `master` is already at `6.4`. Would be nice to have `linuxHeaders` to match it so other apps could start using all the new features.
+Thanks for the info of caddy event handler, which did not exist last time I checked[1].
+
+Using https://github.com/mholt/caddy-events-exec and giving the `caddy` user permissions to reload the needed service seems doable.
+
+[1]: https://github.com/caddyserver/dist/pull/84
