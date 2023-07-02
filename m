@@ -1,26 +1,24 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Drawterm: 2023-03-05 -> 2023-06-27, drawterm-wayland, and audio fixes
-Date: Sat, 01 Jul 2023 17:47:49 +0000
-Message-ID: <240170.c1616018125@nixpkgs.nixlore.dev>
-In-Reply-To: <240170@nixpkgs.nixlore.dev>
-References: <240170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craftos-pc: support for darwin
+Date: Sun, 02 Jul 2023 01:59:57 +0000
+Message-ID: <240092.rc1249088012@nixpkgs.nixlore.dev>
+In-Reply-To: <240092@nixpkgs.nixlore.dev>
+References: <240092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240170#issuecomment-1616018125
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240092#discussion_r1249088012
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin fails to build on ofborg. Not sure how to mark this correctly.
-> 
-> ```
-> /usr/bin/ibtool --compile drawterm.app/MainWindow.nib MainWindow.xib
-> xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
-> make[1]: *** [Makefile:17: drawterm.app/MainWindow.nib] Error 1
-> make[1]: Leaving directory '/private/tmp/nix-build-drawterm-unstable-2023-06-27.drv-0/drawterm-36debf4/gui-cocoa'
-> make: *** [Makefile:75: gui-cocoa/libgui.a] Error 2
-> error: builder for '/nix/store/2qvmm03jan6if9sac1628k97r7sc8b96-drawterm-unstable-2023-06-27.drv' failed with exit code 2;
-> ```
+> diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
+> @@ -28,6 +28,12 @@ let
+>      rev = "v${version}";
+>      sha256 = "sha256-BXTsBMlsymQHABWQCiv22Ia5jm2xv1jNy7Unwymtyp0=";
+>    };
+> +  # TODO: craftos2-lua supports bsd, freebsd, mingw, posix as well
 
-Yes the ofborg and hydra builders will not be able to build this due to the XCode requirement, which is commented in the code. I have the meta property set to avoid having hydra attempt to build these
+If it's helpful, there's a full list of platforms here:
+
+https://github.com/NixOS/nixpkgs/blob/193374f9756ea3d3bd91d38fdb7124c1104957c7/lib/systems/doubles.nix#L95
