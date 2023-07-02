@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] babashka: Add wrapper
-Date: Sun, 02 Jul 2023 20:27:58 +0000
-Message-ID: <241119.rc1249753668@nixpkgs.nixlore.dev>
-In-Reply-To: <241119.patch.4a22edafaabc@nixpkgs.nixlore.dev>
-References: <241119@nixpkgs.nixlore.dev> <241119.patch.4a22edafaabc@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 20:32:47 +0000
+Message-ID: <241119.rc1249755997@nixpkgs.nixlore.dev>
+In-Reply-To: <241119.rc1249753668@nixpkgs.nixlore.dev>
+References: <241119@nixpkgs.nixlore.dev> <241119.rc1249753668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241119#discussion_r1249753668
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241119#discussion_r1249755997
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let unwrapped-bin = "${babashka-unwrapped}/bin/bb"; in
 > +    ''
 
-Can you add the unwrapped package as passthru? See the mpv package for example.
+You mean just `passthru.unwrapped = babashka-unwrapped`?
