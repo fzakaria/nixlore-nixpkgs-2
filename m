@@ -1,40 +1,65 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csharp-ls: init at 0.8.0
-Date: Sun, 02 Jul 2023 22:23:16 +0000
-Message-ID: <241185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csharp-ls: init at 0.8.0
+Date: Sun, 02 Jul 2023 22:23:17 +0000
+Message-ID: <241185.patch.2040b2c382f6@nixpkgs.nixlore.dev>
+In-Reply-To: <241185@nixpkgs.nixlore.dev>
+References: <241185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185/commits/2040b2c382f68d95c144452a93493077f977a618
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [csharp-ls](https://github.com/razzmatazz/csharp-language-server), a language server for C#.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241185
-base-commit: 244bdc0f597880934ff874995d341c294be270d0
+ .../language-servers/csharp-ls/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/language-servers/csharp-ls/default.nix
+
+diff --git a/pkgs/development/tools/language-servers/csharp-ls/default.nix b/pkgs/development/tools/language-servers/csharp-ls/default.nix
+new file mode 100644
+index 000000000000..efc6307f1a6c
+--- /dev/null
++++ b/pkgs/development/tools/language-servers/csharp-ls/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildDotnetGlobalTool
++, dotnetCorePackages
++}:
++let
++  inherit (dotnetCorePackages) sdk_7_0;
++in
++
++buildDotnetGlobalTool rec {
++  pname = "csharp-ls";
++  version = "0.8.0";
++
++  nugetSha256 = "sha256-F3N6ESE/VmQA5sOMm3eqSkhSNVCCsnAXTCC+McsAnQw=";
++
++  dotnet-sdk = sdk_7_0;
++  dotnet-runtime = sdk_7_0;
++
++  meta = with lib; {
++    description = "Roslyn-based LSP language server for C#";
++    homepage = "https://github.com/razzmatazz/csharp-language-server";
++    changelog = "https://github.com/razzmatazz/csharp-language-server/releases/tag/v${version}";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95fba439b15e..acd6de9e5b04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -786,6 +786,8 @@ with pkgs;
+ 
+   # Dotnet
+ 
++  csharp-ls = callPackage ../development/tools/language-servers/csharp-ls { };
++
+   dotnetCorePackages = recurseIntoAttrs (callPackage ../development/compilers/dotnet {});
+ 
+   dotnet-sdk_2 = dotnetCorePackages.sdk_2_1;
