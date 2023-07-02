@@ -1,36 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.13.0 -> 0.14.1
-Date: Sun, 02 Jul 2023 02:39:25 +0000
-Message-ID: <241002.rc1249123374@nixpkgs.nixlore.dev>
-In-Reply-To: <241002.patch.19f921ccdb3d@nixpkgs.nixlore.dev>
-References: <241002@nixpkgs.nixlore.dev> <241002.patch.19f921ccdb3d@nixpkgs.nixlore.dev>
+Subject: Package request: Halloy
+Date: Sun, 02 Jul 2023 02:40:39 +0000
+Message-ID: <241014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241002#discussion_r1249123374
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241014
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
-> @@ -7,16 +7,20 @@
-> [...]
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-jBysfeoZ9W94c07xFODBASrWGJbZRHsUODfEul9f4Ug=";
->    };
->  
-> -  vendorSha256 = null;
-> +  patches = [
-> +    ./skip-failing-tests.patch
-> +  ];
+**Project description**
 
-this worked for me
+Halloy is an open-source IRC client written in Rust, with the Iced GUI library. It aims to provide a simple and fast client for Mac, Windows, and Linux platforms.
 
-```suggestion
-  checkFlags = [
-    # requires docker daemon
-    "-skip=TestNewPublisherCanPublish"
-  ];
-```
+**Metadata**
 
-ideally it should be below ldflags, but github doesn't let me review there
+* homepage URL: https://github.com/squidowl/halloy
+* source URL: https://github.com/squidowl/halloy
+* license: GPL-3.0
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241014
