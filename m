@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: disable failing test
-Date: Sun, 02 Jul 2023 13:20:36 +0000
-Message-ID: <240720.c1616659722@nixpkgs.nixlore.dev>
-In-Reply-To: <240720@nixpkgs.nixlore.dev>
-References: <240720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.13.0 -> 0.14.1
+Date: Sun, 02 Jul 2023 13:25:06 +0000
+Message-ID: <241002.r1509592094@nixpkgs.nixlore.dev>
+In-Reply-To: <241002@nixpkgs.nixlore.dev>
+References: <241002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240720#issuecomment-1616659722
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241002#pullrequestreview-1509592094
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will this be backported to 23.05?
+Approved.
 
-Yes, it's probably needed since the imagemagick update also got backported.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
