@@ -1,51 +1,40 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stockfish: 15 -> 16
-Date: Sun, 02 Jul 2023 12:00:12 +0000
-Message-ID: <241092.patch.75bcc135aa76@nixpkgs.nixlore.dev>
-In-Reply-To: <241092@nixpkgs.nixlore.dev>
-References: <241092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhall-yaml: add package
+Date: Sun, 02 Jul 2023 12:05:19 +0000
+Message-ID: <241093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241092/commits/75bcc135aa7692e66b5a07ea599b0b0c9c21a2de
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241093
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://stockfishchess.org/blog/2023/stockfish-16/
----
- pkgs/games/stockfish/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
-index 2f40b2a34697..bd42da9c7028 100644
---- a/pkgs/games/stockfish/default.nix
-+++ b/pkgs/games/stockfish/default.nix
-@@ -11,23 +11,23 @@ let
-            if stdenv.isAarch64 then "armv8" else
-            "unknown";
- 
--    nnueFile = "nn-6877cd24400e.nnue";
-+    nnueFile = "nn-5af11540bbfe.nnue";
-     nnue = fetchurl {
-       name = nnueFile;
-       url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
--      sha256 = "sha256-aHfNJEAOAbGf8SrjBoriQhUoAr3TMOZve2cDhlJR1uM=";
-+      sha256 = "sha256-WvEVQLv+/LVOOMXdAAyrS0ad+nWZodVb5dJyLCCokps=";
-     };
- in
- 
- stdenv.mkDerivation rec {
-   pname = "stockfish";
--  version = "15";
-+  version = "16";
- 
-   src = fetchFromGitHub {
-     owner = "official-stockfish";
-     repo = "Stockfish";
-     rev = "sf_${version}";
--    sha256 = "sha256-sK4Jw9BPGRvlm9oIcgGcmHe8G4GR4cEuD8MtDrHZKew=";
-+    sha256 = "sha256-ASy2vIP94lnSKgxixK1GoC84yAysaJpxeyuggV4MrP4=";
-   };
- 
-   # This addresses a linker issue with Darwin
+We add the `dhall-yaml` package which exposes the binaries from the underlying Haskell package. You can see that this is just one in a list of `dhall-*` packages which all originate in https://github.com/dhall-lang/dhall-haskell.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241093
+base-commit: 7672c1e9aefcc9175b20a41fb96f08e8eae1ae70
