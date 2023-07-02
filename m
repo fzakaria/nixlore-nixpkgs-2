@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: disable failing test
-Date: Sun, 02 Jul 2023 13:34:37 +0000
-Message-ID: <240720.c1616663044@nixpkgs.nixlore.dev>
-In-Reply-To: <240720@nixpkgs.nixlore.dev>
-References: <240720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.20.2 -> 1.21.0
+Date: Sun, 02 Jul 2023 13:40:23 +0000
+Message-ID: <241055.r1509594807@nixpkgs.nixlore.dev>
+In-Reply-To: <241055@nixpkgs.nixlore.dev>
+References: <241055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240720#issuecomment-1616663044
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241055#pullrequestreview-1509594807
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-I'm sorry for anyone still using `release-22.11` - I don't have time to work on that.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
