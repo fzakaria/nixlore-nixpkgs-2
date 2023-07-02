@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: add runHooks
-Date: Sun, 02 Jul 2023 21:56:20 +0000
-Message-ID: <241176.c1616847531@nixpkgs.nixlore.dev>
-In-Reply-To: <241176@nixpkgs.nixlore.dev>
-References: <241176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: alphabetical reordering of dependencies and adding package tests
+Date: Sun, 02 Jul 2023 21:58:52 +0000
+Message-ID: <241164.c1616852249@nixpkgs.nixlore.dev>
+In-Reply-To: <241164@nixpkgs.nixlore.dev>
+References: <241164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241176#issuecomment-1616847531
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164#issuecomment-1616852249
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> runHook's
-
-That makes a runHook possess something. You want `runHooks`, the plural.
+Looks good!
