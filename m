@@ -1,129 +1,40 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile: cleanup setup hook
-Date: Sun, 02 Jul 2023 14:31:19 +0000
-Message-ID: <241117.patch.524c7521b054@nixpkgs.nixlore.dev>
-In-Reply-To: <241117@nixpkgs.nixlore.dev>
-References: <241117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.typeguard: 2.13.30 -> 4.0.0
+Date: Sun, 02 Jul 2023 14:41:42 +0000
+Message-ID: <241118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241117/commits/524c7521b054ea7217daf501f6c9062dc52b1dbf
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241118
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/guile/setup-hook-1.8.sh       |  2 +-
- .../interpreters/guile/setup-hook-2.0.sh       | 12 ++++++------
- .../interpreters/guile/setup-hook-2.2.sh       | 12 ++++++------
- .../interpreters/guile/setup-hook-3.0.sh       | 18 +++++++++---------
- 4 files changed, 22 insertions(+), 22 deletions(-)
+Changelog: https://github.com/agronholm/typeguard/blob/4.0.0/docs/versionhistory.rst
 
-diff --git a/pkgs/development/interpreters/guile/setup-hook-1.8.sh b/pkgs/development/interpreters/guile/setup-hook-1.8.sh
-index 946e595ac0bf..9a6ffb793a78 100644
---- a/pkgs/development/interpreters/guile/setup-hook-1.8.sh
-+++ b/pkgs/development/interpreters/guile/setup-hook-1.8.sh
-@@ -1,6 +1,6 @@
- addGuileLibPath () {
-     if test -d "$1/share/guile/site"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site"
-     fi
- }
- 
-diff --git a/pkgs/development/interpreters/guile/setup-hook-2.0.sh b/pkgs/development/interpreters/guile/setup-hook-2.0.sh
-index d83f9c647057..9ef0fae011b5 100644
---- a/pkgs/development/interpreters/guile/setup-hook-2.0.sh
-+++ b/pkgs/development/interpreters/guile/setup-hook-2.0.sh
-@@ -1,18 +1,18 @@
- addGuileLibPath () {
-     if test -d "$1/share/guile/site/2.0"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site/2.0"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site/2.0"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site/2.0"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site/2.0"
-     elif test -d "$1/share/guile/site"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site"
-     fi
- 
-     if test -d "$1/lib/guile/2.0/ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.0/ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/2.0/ccache"
-     fi
- 
-     if test -d "$1/lib/guile/2.0/site-ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.0/site-ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/2.0/site-ccache"
-     fi
- }
- 
-diff --git a/pkgs/development/interpreters/guile/setup-hook-2.2.sh b/pkgs/development/interpreters/guile/setup-hook-2.2.sh
-index d6bb23e7949a..932a5b6c41e6 100644
---- a/pkgs/development/interpreters/guile/setup-hook-2.2.sh
-+++ b/pkgs/development/interpreters/guile/setup-hook-2.2.sh
-@@ -1,18 +1,18 @@
- addGuileLibPath () {
-     if test -d "$1/share/guile/site/2.2"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site/2.2"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site/2.2"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site/2.2"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site/2.2"
-     elif test -d "$1/share/guile/site"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site"
-     fi
- 
-     if test -d "$1/lib/guile/2.2/ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.2/ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/2.2/ccache"
-     fi
- 
-     if test -d "$1/lib/guile/2.2/site-ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/2.2/site-ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/2.2/site-ccache"
-     fi
- }
- 
-diff --git a/pkgs/development/interpreters/guile/setup-hook-3.0.sh b/pkgs/development/interpreters/guile/setup-hook-3.0.sh
-index 903a1ebfb235..1a71e82d13a2 100644
---- a/pkgs/development/interpreters/guile/setup-hook-3.0.sh
-+++ b/pkgs/development/interpreters/guile/setup-hook-3.0.sh
-@@ -1,24 +1,24 @@
- addGuileLibPath () {
-     if test -d "$1/share/guile/site/3.0"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site/3.0"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site/3.0"
--        export GUILE_EXTENSIONS_PATH="${GUILE_EXTENSIONS_PATH-}${GUILE_EXTENSIONS_PATH:+:}$1/share/guile/site/3.0"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site/3.0"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site/3.0"
-+        addToSearchPath GUILE_EXTENSIONS_PATH "$1/share/guile/site/3.0"
-     elif test -d "$1/share/guile/site"; then
--        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
--        export GUILE_EXTENSIONS_PATH="${GUILE_EXTENSIONS_PATH-}${GUILE_EXTENSIONS_PATH:+:}$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/share/guile/site"
-+        addToSearchPath GUILE_EXTENSIONS_PATH "$1/share/guile/site"
-     fi
- 
-     if test -d "$1/lib/guile/3.0/ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/3.0/ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/3.0/ccache"
-     fi
- 
-     if test -d "$1/lib/guile/3.0/site-ccache"; then
--        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/3.0/site-ccache"
-+        addToSearchPath GUILE_LOAD_COMPILED_PATH "$1/lib/guile/3.0/site-ccache"
-     fi
- 
-     if test -d "$1/lib/guile/3.0/extensions"; then
--        export GUILE_EXTENSIONS_PATH="${GUILE_EXTENSIONS_PATH-}${GUILE_EXTENSIONS_PATH:+:}$1/lib/guile/3.0/extensions"
-+        addToSearchPath GUILE_EXTENSIONS_PATH "$1/lib/guile/3.0/extensions"
-     fi
- }
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241118
+base-commit: 76349bb08bfbb32971af344eb1837cbb37ee417b
