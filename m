@@ -1,64 +1,42 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KeePassXC: Touch ID and Apple Watch unlock support on macOS doesn't work
-Date: Sun, 02 Jul 2023 13:23:04 +0000
-Message-ID: <241103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erdtree: 3.1.1 -> 3.1.2
+Date: Sun, 02 Jul 2023 13:25:45 +0000
+Message-ID: <241104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241103
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241104
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-KeePassXC supports unlocking the database using Touch ID and Apple Watch. This works in the build provided on the upstream GitHub, however in the nixpkgs build, even if enabled it doesn't work.
+Diff: https://github.com/solidiquis/erdtree/compare/v3.1.1...v3.1.2
 
-The build log does consider the features supported:
-```
-keepassxc> -- Biometry compiler support: TRUE
-keepassxc> -- Touch ID compiler support: TRUE
-keepassxc> -- Apple watch compiler support: TRUE
-```
-I haven't looked too much into what would be needed to make this work yet beyond checking the cmake file and build README (I expected detecting these features would fail and it would need additional dependencies, but apparently not).
+Changelog: https://github.com/solidiquis/erdtree/releases/tag/v3.1.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start KeePassXC on macOS
-2. Open database
-3. Enable Touch ID support in settings
-4. Lock database (e.g. by locking the Mac)
-5. Unlock database by hitting enter in empty password box
+###### Description of changes
 
-### Expected behavior
-It should prompt for unlocking using Touch ID or a prompt on a connected Apple Watch.
+###### Things done
 
-### Screenshots
-Upstream's build
-https://github.com/NixOS/nixpkgs/assets/3987560/fb84fbeb-39c5-438b-8f09-4e4ea069b5e2
-
-Nixpkgs build
-https://github.com/NixOS/nixpkgs/assets/3987560/b8d263cf-e169-4c50-b76d-a15e1cdaeaf6
-
-### Additional context
-/
-
-### Notify maintainers
-
-@jonafato @turion @rapenne-s
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.5.0, macOS 13.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.16.1`
- - channels(saiko): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241103
+GitHub: https://github.com/NixOS/nixpkgs/pull/241104
+base-commit: 9570df834b5f7b91168899957307ac752a88f656
