@@ -1,19 +1,19 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gprojector: 3.0.6 -> 3.1.0
-Date: Sun, 02 Jul 2023 21:25:24 +0000
-Message-ID: <241037.r1509726051@nixpkgs.nixlore.dev>
-In-Reply-To: <241037@nixpkgs.nixlore.dev>
-References: <241037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mchprs: init at 0.4.1, nixos/mchprs: init module
+Date: Sun, 02 Jul 2023 21:36:38 +0000
+Message-ID: <240913.c1616830080@nixpkgs.nixlore.dev>
+In-Reply-To: <240913@nixpkgs.nixlore.dev>
+References: <240913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241037#pullrequestreview-1509726051
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240913#issuecomment-1616830080
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 240913` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Works for me. Thanks for bumping!
+  1 package built:
 
-Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
+- mchprs
