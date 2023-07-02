@@ -1,22 +1,23 @@
-From: "mutantmell" <mutantmell@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd.network: move unit file generation code into a util
-Date: Sun, 02 Jul 2023 00:20:31 +0000
-Message-ID: <240969.rc1249027771@nixpkgs.nixlore.dev>
-In-Reply-To: <240969.rc1248974562@nixpkgs.nixlore.dev>
-References: <240969@nixpkgs.nixlore.dev> <240969.rc1248974562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
+Date: Sun, 02 Jul 2023 00:42:55 +0000
+Message-ID: <240982.rc1249044126@nixpkgs.nixlore.dev>
+In-Reply-To: <240982.patch.e5319b3512dc@nixpkgs.nixlore.dev>
+References: <240982@nixpkgs.nixlore.dev> <240982.patch.e5319b3512dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240969#discussion_r1249027771
-X-GitHub-Login: mutantmell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1249044126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-network-units.nix b/nixos/lib/systemd-network-units.nix
-> @@ -0,0 +1,239 @@
-> +{ lib, systemdUtils }:
-> +
-> +with systemdUtils.unitOptions;
-> +with systemdUtils.lib;
+> diff --git a/pkgs/os-specific/linux/jool/cli.nix b/pkgs/os-specific/linux/jool/cli.nix
+> @@ -10,6 +12,10 @@ stdenv.mkDerivation {
+>  
+>    src = sourceAttrs.src;
+>  
+> +  patches = [
+> +    ./validate-config.patch
 
-Removed the `with systemdUtils.lib`, looks like that was leftover noise from an internal refactor.  The `attrsToSection` was handled with a let binding, as suggested.
+What is the source of this patch? Did you write this yourself? do we want to upstream this=
