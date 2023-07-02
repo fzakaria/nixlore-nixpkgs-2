@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] graphviz: 7.1.0 -> 8.0.5
-Date: Sun, 02 Jul 2023 09:33:15 +0000
-Message-ID: <241074.patch.d7474a3a1cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge pull request #240485 from r-ryantm/auto-update/graphviz
+Date: Sun, 02 Jul 2023 09:33:16 +0000
+Message-ID: <241074.patch.6555e2776ad6@nixpkgs.nixlore.dev>
 In-Reply-To: <241074@nixpkgs.nixlore.dev>
 References: <241074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/d7474a3a1cc734e6388fff7f1e8f7e3293a60b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/6555e2776ad659745f911ee2b1b640f98586aefd
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 5ecb8642c5b0..ab6a5110db45 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "graphviz";
--  version = "7.1.0";
-+  version = "8.0.5";
- 
-   src = fetchFromGitLab {
-     owner = "graphviz";
-     repo = "graphviz";
-     rev = version;
--    hash = "sha256-y91YiBJT45slK266UGfow7MFdrdMXZQm3FYBWs1YuuE=";
-+    hash = "sha256-s3AUOLZhehxs2GcDCsq87RVvsDli1NvvQtwI0AyUs4k=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 6555e2776ad659745f911ee2b1b640f98586aefd is a merge and has no patch of its own.]
