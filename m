@@ -1,37 +1,29 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl: use makeBinaryWrapper for perl.withPackages
-Date: Sun, 02 Jul 2023 00:44:03 +0000
-Message-ID: <240997.patch.3ea8390db35b@nixpkgs.nixlore.dev>
-In-Reply-To: <240997@nixpkgs.nixlore.dev>
-References: <240997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
+Date: Sun, 02 Jul 2023 00:44:05 +0000
+Message-ID: <240982.rc1249044872@nixpkgs.nixlore.dev>
+In-Reply-To: <240982.patch.1f28c8defc11@nixpkgs.nixlore.dev>
+References: <240982@nixpkgs.nixlore.dev> <240982.patch.1f28c8defc11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240997/commits/3ea8390db35bc464c08800884f0305d9a3cd16f8
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1249044872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/perl/wrapper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/jool.nix b/nixos/modules/services/networking/jool.nix
+> @@ -0,0 +1,222 @@
+> [...]
+> +  nat64Conf = configFormat.generate "jool-nat64.conf" cfg.nat64.config;
+> +  siitConf  = configFormat.generate "jool-siit.conf" cfg.siit.config;
+> +
+> +in
+> +
+> +{
+> +  ###### interface
+> +
 
-diff --git a/pkgs/development/interpreters/perl/wrapper.nix b/pkgs/development/interpreters/perl/wrapper.nix
-index e1909a15e059..8e4630b48e76 100644
---- a/pkgs/development/interpreters/perl/wrapper.nix
-+++ b/pkgs/development/interpreters/perl/wrapper.nix
-@@ -1,4 +1,4 @@
--{ lib, perl, buildEnv, makeWrapper
-+{ lib, perl, buildEnv, makeBinaryWrapper
- , extraLibs ? []
- , extraOutputsToInstall ? []
- , postBuild ? ""
-@@ -17,7 +17,7 @@ let
-     inherit ignoreCollisions;
-     extraOutputsToInstall = [ "out" ] ++ extraOutputsToInstall;
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    nativeBuildInputs = [ makeBinaryWrapper ];
- 
-     # we create wrapper for the binaries in the different packages
-     postBuild = ''
+```suggestion
+```
+those are legacy comments
