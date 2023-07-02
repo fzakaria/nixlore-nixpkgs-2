@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.cons: 0.4.5 -> 0.4.6
-Date: Sun, 02 Jul 2023 23:46:04 +0000
-Message-ID: <241191.patch.586391c32465@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.cons: update changelog
+Date: Sun, 02 Jul 2023 23:46:05 +0000
+Message-ID: <241191.patch.45ab9549752a@nixpkgs.nixlore.dev>
 In-Reply-To: <241191@nixpkgs.nixlore.dev>
 References: <241191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241191/commits/586391c324654e46832e16ce1c8e0f105b6ef71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241191/commits/45ab9549752acb6c9953dcf10289728fc1d22813
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cons/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cons/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/cons/default.nix b/pkgs/development/python-modules/cons/default.nix
-index 2f352aebd18b..d3db2b661d9b 100644
+index d3db2b661d9b..f61bdc1d9e52 100644
 --- a/pkgs/development/python-modules/cons/default.nix
 +++ b/pkgs/development/python-modules/cons/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "cons";
--  version = "0.4.5";
-+  version = "0.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "pythological";
-     repo = "python-cons";
--    rev = "fbeedfc8a3d1bff4ba179d492155cdd55538365e";
--    hash = "sha256-ivHFep9iYPvyiBIZKMAzqrLGnQkeuxd0meYMZwZFFH0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-XssERKiv4A8x7dZhLeFSciN6RCEfGs0or3PAQiYSPII=";
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "An implementation of Lisp/Scheme-like cons in Python";
+     homepage = "https://github.com/pythological/python-cons";
+-    changelog = "https://github.com/pythological/python-cons/releases";
++    changelog = "https://github.com/pythological/python-cons/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ Etjean ];
    };
- 
-   propagatedBuildInputs = [
