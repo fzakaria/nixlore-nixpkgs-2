@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: init at 1.7.2
-Date: Sun, 02 Jul 2023 19:50:26 +0000
-Message-ID: <240386.rc1249733607@nixpkgs.nixlore.dev>
-In-Reply-To: <240386.patch.baf5010b3c35@nixpkgs.nixlore.dev>
-References: <240386@nixpkgs.nixlore.dev> <240386.patch.baf5010b3c35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: Darwin stdenv rework
+Date: Sun, 02 Jul 2023 19:53:26 +0000
+Message-ID: <240433.c1616799893@nixpkgs.nixlore.dev>
+In-Reply-To: <240433@nixpkgs.nixlore.dev>
+References: <240433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240386#discussion_r1249733607
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240433#issuecomment-1616799893
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/doom-ports/doomrunner/default.nix b/pkgs/games/doom-ports/doomrunner/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    desktopName = "DoomRunner";
-> +    comment = "Preset-oriented graphical launcher of ZDoom and derivatives";
-> +    categories = [ "Game" ];
-> +    icon = "DoomRunner";
-> +    type = "Application";
-> +    exec = "DoomRunner";
-> +  };
-> +
-
-Could you please move this just before `meta`?
+Unless I'm reading it wrong, that line uses (the misnamed) "import-from-derivation": you're making evaluation results depend on the result of a derivation output. That's not allowed in nixpkgs (and therefore by ofborg and Hydra).
