@@ -1,27 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
-Date: Mon, 26 Jun 2023 19:50:36 +0000
-Message-ID: <217428.rc1242687233@nixpkgs.nixlore.dev>
-In-Reply-To: <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
-References: <217428@nixpkgs.nixlore.dev> <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
+Date: Sun, 02 Jul 2023 13:44:23 +0000
+Message-ID: <217536.c1616668526@nixpkgs.nixlore.dev>
+In-Reply-To: <217536@nixpkgs.nixlore.dev>
+References: <217536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1242687233
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#issuecomment-1616668526
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -191,24 +194,33 @@ rec {
-> [...]
-> +          then ["${pkgs.mmixware}/bin/mmix"]
->            else null;
-> -      in {
-> +      in rec {
->          emulatorAvailable = pkgs: (selectEmulator pkgs) != null;
->  
-> -        emulator = pkgs:
-> +        emulatorNeeded = pkgs:
-
-Unused and there's already canExecute
+Thank you for working on this @sephii! Patiently waiting for this to drop. Would it be possible to backport this to 23.05 as well?
+EDIT: I guess not, as it's a change of defaults and gets a release notes entry?
