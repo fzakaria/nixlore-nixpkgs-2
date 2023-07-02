@@ -1,57 +1,278 @@
-From: "ajs124" <git@ajs124.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwebp: 1.3.0 -> 1.3.1
-Date: Sun, 02 Jul 2023 04:52:18 +0000
-Message-ID: <241036.patch.bf9b9a7aac9a@nixpkgs.nixlore.dev>
-In-Reply-To: <241036@nixpkgs.nixlore.dev>
-References: <241036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.*: update all fonts
+Date: Sun, 02 Jul 2023 05:00:18 +0000
+Message-ID: <241018.c1616372847@nixpkgs.nixlore.dev>
+In-Reply-To: <241018@nixpkgs.nixlore.dev>
+References: <241018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241036/commits/bf9b9a7aac9a903579619df32918a9eda45edd45
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241018#issuecomment-1616372847
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/webmproject/libwebp/releases/tag/v1.3.1
-(cherry picked from commit 81b944e502b4da06b25411be6c96b4202ab18daf)
----
- pkgs/development/libraries/libwebp/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 241018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index 65fa55a787e1..39a7ab3ba45b 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -1,5 +1,4 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
--, fetchpatch
- , threadingSupport ? true # multi-threading
- , openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
- , pngSupport ? true, libpng # PNG image format
-@@ -28,24 +27,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwebp";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner  = "webmproject";
-     repo   = pname;
-     rev    = "v${version}";
--    hash   = "sha256-nhXkq+qKpaa75YQB/W/cRozslTIFPdXeqj1y6emQeHk=";
-+    hash   = "sha256-Q94avvKjPdwdGt5ADo30cf2V4T7MCTubDHJxTtbG4xQ=";
-   };
- 
--  patches = [
--    # https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
--    (fetchpatch {
--      url = "https://github.com/webmproject/libwebp/commit/a486d800b60d0af4cc0836bf7ed8f21e12974129.patch";
--      name = "fix-msfa-tmp-2023-0001.patch";
--      hash = "sha256-TRKXpNkYVzftBw09mX+WeQRhRoOzBgXFTNZBzSdCKvc=";
--    })
--  ];
--
-   configureFlags = [
-     (lib.enableFeature threadingSupport "threading")
-     (lib.enableFeature openglSupport "gl")
+  2 packages marked as broken and skipped:
+
+- gnomeExtensions.easyScreenCast
+- xmonad_log_applet
+
+  1 package failed to build:
+
+- houdini
+
+  251 packages built:
+
+- adapta-gtk-theme
+- arcanPackages.xarcan
+- bottles
+- bottles-unwrapped
+- breath-theme
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- budgie.budgie-desktop
+- budgie.budgie-desktop-with-plugins
+- budgie.budgie-gsettings-overrides
+- budgiePlugins.budgie-analogue-clock-applet
+- budgiePlugins.budgie-user-indicator-redux
+- cage
+- cagebreak
+- cinnamon.cinnamon-gsettings-overrides
+- crowbar
+- crowbar.dist
+- dwl
+- dwl.man
+- gamescope
+- gnome-browser-connector
+- gnome.gdm
+- gnome.gdm.debug
+- gnome.gdm.dev
+- gnome.gnome-applets
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gpaste
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43
+- gnome.mutter43.debug
+- gnome.mutter43.dev
+- gnome.mutter43.devdoc
+- gnome.mutter43.man
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gnomeExtensions.system-monitor
+- hikari
+- hyprland
+- hyprland-share-picker
+- hyprland.dev
+- hyprland.man
+- hyprpicker
+- jpsxdec
+- kde-rounded-corners
+- labwc
+- latte-dock
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-still-unwrapped
+- libsForQt5.bismuth
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kzones
+- libsForQt5.parachute
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- mir
+- mir.dev
+- mir.doc
+- miriway
+- mojave-gtk-theme
+- monitor
+- mpvpaper
+- nwg-panel
+- nwg-panel.dist
+- nx-libs
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- paperwork
+- paperwork.dist
+- perl534Packages.OpenGL
+- perl534Packages.OpenGL.devdoc
+- perl534Packages.PDL
+- perl534Packages.PDL.devdoc
+- perl536Packages.OpenGL
+- perl536Packages.OpenGL.devdoc
+- perl536Packages.PDL
+- perl536Packages.PDL.devdoc
+- phoc
+- phosh
+- phosh-mobile-settings
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-backend.dist
+- python310Packages.paperwork-shell
+- python310Packages.paperwork-shell.dist
+- python310Packages.pywlroots
+- python310Packages.pywlroots.dist
+- python310Packages.qtile
+- python310Packages.qtile-extras
+- python310Packages.qtile-extras.dist
+- python310Packages.qtile.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.qtile.dist
+- qt-video-wlr
+- qtile
+- river
+- rivercarro
+- sierra-breeze-enhanced
+- slic3r
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- tigervnc
+- tinywl
+- unoconv
+- vimix-gtk-themes
+- wacomtablet
+- waybar
+- waybox
+- wayfire
+- wayfireApplications-unwrapped.wayfire
+- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
+- wayfireApplications-unwrapped.wcm
+- wayfireApplications-unwrapped.wlroots
+- wayfireApplications-unwrapped.wlroots.examples
+- wcm
+- weston
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- wl-gammactl
+- wlprop
+- wlroots (wlroots_0_15)
+- wlroots.examples (wlroots_0_15.examples)
+- wlroots_0_14
+- wlroots_0_14.examples
+- x11docker
+- x2goclient
+- x2goserver
+- x3270
+- xdg-desktop-portal-hyprland
+- xdummy
+- xorg.encodings
+- xorg.fontadobe100dpi
+- xorg.fontadobe75dpi
+- xorg.fontadobeutopia100dpi
+- xorg.fontadobeutopia75dpi
+- xorg.fontadobeutopiatype1
+- xorg.fontarabicmisc
+- xorg.fontbh100dpi
+- xorg.fontbh75dpi
+- xorg.fontbhlucidatypewriter100dpi
+- xorg.fontbhlucidatypewriter75dpi
+- xorg.fontbhttf
+- xorg.fontbhtype1
+- xorg.fontbitstream100dpi
+- xorg.fontbitstream75dpi
+- xorg.fontbitstreamspeedo
+- xorg.fontbitstreamtype1
+- xorg.fontcronyxcyrillic
+- xorg.fontcursormisc
+- xorg.fontdaewoomisc
+- xorg.fontdecmisc
+- xorg.fontibmtype1
+- xorg.fontisasmisc
+- xorg.fontjismisc
+- xorg.fontmicromisc
+- xorg.fontmisccyrillic
+- xorg.fontmiscethiopic
+- xorg.fontmiscmeltho
+- xorg.fontmiscmisc
+- xorg.fontmuttmisc
+- xorg.fontschumachermisc
+- xorg.fontscreencyrillic
+- xorg.fontsonymisc
+- xorg.fontsunmisc
+- xorg.fontutil
+- xorg.fontwinitzkicyrillic
+- xorg.fontxfree86type1
+- xwayland
