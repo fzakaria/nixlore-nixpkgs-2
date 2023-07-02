@@ -1,13 +1,13 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot_4: provide better version information
-Date: Sat, 01 Jul 2023 18:21:09 +0000
-Message-ID: <215829.rc1248918461@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 09:38:14 +0000
+Message-ID: <215829.rc1249390056@nixpkgs.nixlore.dev>
 In-Reply-To: <215829.rc1241264022@nixpkgs.nixlore.dev>
 References: <215829@nixpkgs.nixlore.dev> <215829.rc1241264022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#discussion_r1248918461
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#discussion_r1249390056
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://docs.godotengine.org/en/stable/classes/class_engine.html#class-engine-method-get-version-info
 > +    leaveDotGit = true;
 
-The reason I didn't do that is because I couldn't figure out how to access the tar file during building.
+You mean the github release tar? As far as I understood it you need the commit hash and the version number which are both attributes already defined in the `.nix` file, can you not re-use those? Sorry if I'm not getting something.
