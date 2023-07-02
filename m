@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labctl: 0.0.15 -> 0.0.20
-Date: Sun, 02 Jul 2023 19:04:10 +0000
-Message-ID: <241137.merged.1688324650@nixpkgs.nixlore.dev>
-In-Reply-To: <241137@nixpkgs.nixlore.dev>
-References: <241137@nixpkgs.nixlore.dev>
+Subject: Re: esphome: bwrap: can't chdir to $PWD: no such file or directory
+Date: Sun, 02 Jul 2023 19:05:03 +0000
+Message-ID: <241151.c1616775808@nixpkgs.nixlore.dev>
+In-Reply-To: <241151@nixpkgs.nixlore.dev>
+References: <241151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241137
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241151#issuecomment-1616775808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89d3100cb3c8989f373c4f82f974f6f21f6ac118.
+If it fails somewhere in or around bwrap, that is due to our platformio packaging, not esphome.
+
+Tried reproducing below /tmp, wizard and compile worked fine, I don't have any ESP I could reflash right now.
