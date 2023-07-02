@@ -1,15 +1,15 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge #239185: apparmor: 3.1.5 -> 3.1.6
-Date: Sun, 02 Jul 2023 09:32:29 +0000
-Message-ID: <241074.patch.0306f31c8bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge staging-next into staging
+Date: Sun, 02 Jul 2023 09:32:30 +0000
+Message-ID: <241074.patch.6ba70cf6e600@nixpkgs.nixlore.dev>
 In-Reply-To: <241074@nixpkgs.nixlore.dev>
 References: <241074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/0306f31c8bbf8793b6539aa9a479554c08de57ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/6ba70cf6e600d789522c54678b4a020d2bc3865b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0306f31c8bbf8793b6539aa9a479554c08de57ce is a merge and has no patch of its own.]
+[nixlore: commit 6ba70cf6e600d789522c54678b4a020d2bc3865b is a merge and has no patch of its own.]
