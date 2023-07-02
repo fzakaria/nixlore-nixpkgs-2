@@ -1,40 +1,50 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediaelch: 2.10.0 -> 2.10.2
-Date: Sun, 02 Jul 2023 16:31:22 +0000
-Message-ID: <241139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediaelch: 2.10.0 -> 2.10.2
+Date: Sun, 02 Jul 2023 16:31:23 +0000
+Message-ID: <241139.patch.17a6a914bb8b@nixpkgs.nixlore.dev>
+In-Reply-To: <241139@nixpkgs.nixlore.dev>
+References: <241139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241139/commits/17a6a914bb8bd301a05db4ef894e622f653f60ee
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Komet/MediaElch/releases/tag/v2.10.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241139
-base-commit: a2420e26d3a4f797840a50a5d6c429fffaea0583
+ pkgs/applications/misc/mediaelch/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+index 1024ba8d9a0a..5fe369a394dc 100644
+--- a/pkgs/applications/misc/mediaelch/default.nix
++++ b/pkgs/applications/misc/mediaelch/default.nix
+@@ -24,25 +24,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mediaelch";
+-  version = "2.10.0";
++  version = "2.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Komet";
+     repo = "MediaElch";
+     rev = "v${version}";
+-    sha256 = "sha256-hipOOG+ibfsJZKLcnB6a5+OOvSs4WUdpEY+RiVKJc+k=";
++    sha256 = "sha256-y8NXBPShmhp0QiuSbVA2JvZrv70Z76Kmdw+RuBnMtPY=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # https://github.com/Komet/MediaElch/issues/1557
+-    # build: Fix build issue with Qt 6.5 on macOS (also other platforms)
+-    (fetchpatch {
+-      url = "https://github.com/Komet/MediaElch/commit/872b21decf95d70073400bedbe1ad183a8267791.patch";
+-      hash = "sha256-D1Ui5xg5cpvNX4IHfXQ7wN9I7Y3SuPFOWxWidcAlLEA=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     qttools
