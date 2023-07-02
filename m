@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.13.0 -> 0.14.1
-Date: Sun, 02 Jul 2023 13:25:07 +0000
-Message-ID: <241002.merged.1688304307@nixpkgs.nixlore.dev>
-In-Reply-To: <241002@nixpkgs.nixlore.dev>
-References: <241002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: use recursive FOD to make nix unpack bootstrap sources
+Date: Sun, 02 Jul 2023 13:25:38 +0000
+Message-ID: <241001.rc1249526009@nixpkgs.nixlore.dev>
+In-Reply-To: <241001.rc1249155057@nixpkgs.nixlore.dev>
+References: <241001@nixpkgs.nixlore.dev> <241001.rc1249155057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241002
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241001#discussion_r1249526009
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9570df834b5f7b91168899957307ac752a88f656.
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+> @@ -85,22 +85,13 @@ rec {
+> [...]
+>        # using the following command:
+>        #
+>        #   nix-build '<nixpkgs>' -A make-minimal-bootstrap-sources
+>        #
+> -      # Or, if you prefer, you can create this file using only `git`,
+> -      # `nix`, and `xz`.  For the commands needed in order to do this,
+> -      # see `make-bootstrap-sources.nix`.
+> -      #
+
+We can have the same instructions for doing it manually with the other Nix store add command, no?
