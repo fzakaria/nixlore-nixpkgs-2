@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rotp: init at 1.04
-Date: Fri, 30 Jun 2023 13:22:00 +0000
-Message-ID: <213867.c1614645733@nixpkgs.nixlore.dev>
-In-Reply-To: <213867@nixpkgs.nixlore.dev>
-References: <213867@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 15:14:16 +0000
+Message-ID: <213867.rc1249567907@nixpkgs.nixlore.dev>
+In-Reply-To: <213867.patch.46b3a4935dc3@nixpkgs.nixlore.dev>
+References: <213867@nixpkgs.nixlore.dev> <213867.patch.46b3a4935dc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#issuecomment-1614645733
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#discussion_r1249567907
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/rotp/default.nix b/pkgs/games/rotp/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''Open-source modernization of the 1993 classic "Master of Orion", written in Java'';
+> +    homepage = "https://www.remnantsoftheprecursors.com/";
+> +    license = {
+> +      fullName = "ROTP License";
+> +      url = "https://github.com/rayfowler/rotp-public/blob/e3726fc22c2c44316306c50c79779e3da1c4c140/LICENSE";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2379
+```suggestion
+      url = "https://github.com/rayfowler/rotp-public/blob/master/LICENSE";
+```
+Isn't this just by-nc-nd 4.0, asl 2.0, gpl3?
