@@ -1,31 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.cons: update changelog
-Date: Sun, 02 Jul 2023 23:46:05 +0000
-Message-ID: <241191.patch.45ab9549752a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.cons: add format
+Date: Sun, 02 Jul 2023 23:46:06 +0000
+Message-ID: <241191.patch.3fd1391d4500@nixpkgs.nixlore.dev>
 In-Reply-To: <241191@nixpkgs.nixlore.dev>
 References: <241191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241191/commits/45ab9549752acb6c9953dcf10289728fc1d22813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241191/commits/3fd1391d450045cae791de71fa99c1f38f713adb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/cons/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/cons/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/cons/default.nix b/pkgs/development/python-modules/cons/default.nix
-index d3db2b661d9b..f61bdc1d9e52 100644
+index f61bdc1d9e52..d08f5deb3c96 100644
 --- a/pkgs/development/python-modules/cons/default.nix
 +++ b/pkgs/development/python-modules/cons/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "An implementation of Lisp/Scheme-like cons in Python";
-     homepage = "https://github.com/pythological/python-cons";
--    changelog = "https://github.com/pythological/python-cons/releases";
-+    changelog = "https://github.com/pythological/python-cons/releases/tag/v${version}";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ Etjean ];
-   };
+@@ -5,11 +5,15 @@
+ , py
+ , pytestCheckHook
+ , pytest-html
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cons";
+   version = "0.4.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "pythological";
