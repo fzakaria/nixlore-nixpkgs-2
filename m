@@ -1,15 +1,19 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] rc-9front: init at unstable-2022-11-01
-Date: Sun, 02 Jul 2023 02:57:44 +0000
-Message-ID: <240923.closed.1688266664@nixpkgs.nixlore.dev>
-In-Reply-To: <240923@nixpkgs.nixlore.dev>
-References: <240923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfold: 4.3.3 -> 4.4.0
+Date: Sun, 02 Jul 2023 03:01:19 +0000
+Message-ID: <241015.r1509437046@nixpkgs.nixlore.dev>
+In-Reply-To: <241015@nixpkgs.nixlore.dev>
+References: <241015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240923
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241015#pullrequestreview-1509437046
+X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Builds and runs correctly for some sample use-cases on my aarch64-darwin machine 👍🏻
+
+Reviewed-by: shanesveller <shanesveller@users.noreply.github.com>
