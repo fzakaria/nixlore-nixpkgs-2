@@ -1,19 +1,17 @@
-From: "thanasisn" <thanasisn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.arrow
-Date: Sun, 02 Jul 2023 09:17:10 +0000
-Message-ID: <241026.c1616508711@nixpkgs.nixlore.dev>
-In-Reply-To: <241026@nixpkgs.nixlore.dev>
-References: <241026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: fix IlmImf test timeout
+Date: Sun, 02 Jul 2023 09:17:58 +0000
+Message-ID: <240660.c1616509723@nixpkgs.nixlore.dev>
+In-Reply-To: <240660@nixpkgs.nixlore.dev>
+References: <240660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241026#issuecomment-1616508711
-X-GitHub-Login: thanasisn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240660#issuecomment-1616509723
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I meant trying the unstable channel as a whole, but it's a personal preference.
-> 
-> Here's something else I found that you can try: https://discourse.nixos.org/t/selecting-a-channel-with-nix-shell/4247
+> How would you increase the test timeout without introducing a patch?
 
-Thanks, I had in mind that is an option, and I was going to try it.
+ctest supports a custom timeout on its command line, and CMake supports passing custom arguments to ctest, so I think we could do something like `cmakeFlags = [ "-DCMAKE_CTEST_ARGUMENTS=--timeout=3600" ]`.  Haven't had a chance to test it.
