@@ -1,40 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.uharfbuzz:_0.24.1_->_0.37.1,_adop?= =?utf-8?q?t_due_to_inactive_=E2=80=A6?=
-Date: Sun, 02 Jul 2023 01:34:15 +0000
-Message-ID: <241006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.uharfbuzz: 0.24.1 -> 0.37.1, adopt due to inactive maintainer
+Date: Sun, 02 Jul 2023 01:34:16 +0000
+Message-ID: <241006.patch.222222276d53@nixpkgs.nixlore.dev>
+In-Reply-To: <241006@nixpkgs.nixlore.dev>
+References: <241006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241006/commits/222222276d53626f0e9223da98d1a0e3329e6da6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…maintainer
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/harfbuzz/uharfbuzz/releases
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241006
-base-commit: 6788909b8f81eb0749da3e21805da5388fe99af7
+ pkgs/development/python-modules/uharfbuzz/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uharfbuzz/default.nix b/pkgs/development/python-modules/uharfbuzz/default.nix
+index 2573bdc51ece..6b8db3ce071b 100644
+--- a/pkgs/development/python-modules/uharfbuzz/default.nix
++++ b/pkgs/development/python-modules/uharfbuzz/default.nix
+@@ -11,18 +11,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "uharfbuzz";
+-  version = "0.24.1";
++  version = "0.37.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.5";
+ 
+-  # Fetching from GitHub as Pypi contains different versions
+   src = fetchFromGitHub {
+     owner = "harfbuzz";
+     repo = "uharfbuzz";
+     rev = "v${version}";
+-    hash = "sha256-DyFXbwB28JH2lvmWDezRh49tjCvleviUNSE5LHG3kUg=";
+     fetchSubmodules = true;
++    hash = "sha256-CZp+/5fG5IBawnIZLeO9lXke8rodqRcSf+ofyF584mc=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -44,6 +43,6 @@ buildPythonPackage rec {
+     description = "Streamlined Cython bindings for the harfbuzz shaping engine";
+     homepage = "https://github.com/harfbuzz/uharfbuzz";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ wolfangaukang ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
