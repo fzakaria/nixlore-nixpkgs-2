@@ -1,50 +1,43 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foomatic-db: unstable 2023-03-30 -> 2023-06-30
-Date: Sun, 02 Jul 2023 07:03:39 +0000
-Message-ID: <241048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foomatic-db: unstable 2023-03-30 -> 2023-06-30
+Date: Sun, 02 Jul 2023 07:03:40 +0000
+Message-ID: <241048.patch.610f826d4aca@nixpkgs.nixlore.dev>
+In-Reply-To: <241048@nixpkgs.nixlore.dev>
+References: <241048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241048/commits/610f826d4acaff263317ff6bb74d0848830692eb
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update of `foomatic-db` adds approx. 60 ppd files for printers from Gestetner, NRG and Ricoh.
-
-Other ppd files are not modified by this change, it merely extends the package with new ones.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-
+Adds approx. 60 ppd files for printers from
+Gestetner, NRG and Ricoh.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241048
-base-commit: 81c202fce61011476879c95c7d2507bc2a3331b6
+ pkgs/misc/cups/drivers/foomatic-db/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/cups/drivers/foomatic-db/default.nix b/pkgs/misc/cups/drivers/foomatic-db/default.nix
+index ede978f7313e..71c3fce9054f 100644
+--- a/pkgs/misc/cups/drivers/foomatic-db/default.nix
++++ b/pkgs/misc/cups/drivers/foomatic-db/default.nix
+@@ -13,15 +13,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "foomatic-db";
+-  version = "unstable-2023-03-30";
++  version = "unstable-2023-06-30";
+ 
+   src = fetchFromGitHub {
+     # there is also a daily snapshot at the `downloadPage`,
+     # but it gets deleted quickly and would provoke 404 errors
+     owner = "OpenPrinting";
+     repo = "foomatic-db";
+-    rev = "d883a215dc062e478c64d4e2eee9b0e39e6c629d";
+-    hash = "sha256-eFgHTbj4pNfLG2ftU29FQ8rgRMbX+44UytfoZ4vdgZ4=";
++    rev = "5b916154bcc37d9881f71110b3d5a7e624a67c95";
++    hash = "sha256-mbIVtrmLT8saZga6rIMY55xCQWadV9BSlZR4669wNCs=";
+   };
+ 
+   buildInputs = [ cups cups-filters ghostscript gnused perl ];
