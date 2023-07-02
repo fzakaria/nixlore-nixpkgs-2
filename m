@@ -1,42 +1,33 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: Add test for crash kernel
-Date: Sun, 02 Jul 2023 19:17:17 +0000
-Message-ID: <241156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-instrumentation: Start backdoor with sysinit.target
+Date: Sun, 02 Jul 2023 19:17:18 +0000
+Message-ID: <241156.patch.cf61e64aa534@nixpkgs.nixlore.dev>
+In-Reply-To: <241156@nixpkgs.nixlore.dev>
+References: <241156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241156/commits/cf61e64aa534bc5e713568693ec80fdc2dadb995
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a test that crashes the kernel and verifies that `/proc/vmcore` exists.
-
-Note: The crashdump-enabled kernel is not currently cached by Hydra. I wonder if we should change this?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+multi-user.target isn't the only target you might boot. By using
+sysinit.target, this gets pulled in by most boot targets.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241156
-base-commit: 89d3100cb3c8989f373c4f82f974f6f21f6ac118
+ nixos/modules/testing/test-instrumentation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 6dc4091bad17..dc0909ee8a16 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -14,7 +14,7 @@ in
+   config = {
+ 
+     systemd.services.backdoor =
+-      { wantedBy = [ "multi-user.target" ];
++      { wantedBy = [ "sysinit.target" ];
+         requires = [ "dev-hvc0.device" "dev-${qemu-common.qemuSerialDevice}.device" ];
+         after = [ "dev-hvc0.device" "dev-${qemu-common.qemuSerialDevice}.device" ];
+         script =
