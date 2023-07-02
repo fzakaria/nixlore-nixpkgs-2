@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osv-scanner: 1.3.4 -> 1.3.5
-Date: Sun, 02 Jul 2023 17:37:53 +0000
-Message-ID: <241130.merged.1688319473@nixpkgs.nixlore.dev>
-In-Reply-To: <241130@nixpkgs.nixlore.dev>
-References: <241130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: Add wrapper
+Date: Sun, 02 Jul 2023 17:41:04 +0000
+Message-ID: <241119.c1616746433@nixpkgs.nixlore.dev>
+In-Reply-To: <241119@nixpkgs.nixlore.dev>
+References: <241119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241130
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241119#issuecomment-1616746433
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d311599ffa7da6515368759d7da7d029406aa1.
+I think the unwrapped/wrapped suggestion seems smart. I also think having convenience built in to the main package would be nice, so I support the idea of this PR.
+
+Thanks for working on this!
