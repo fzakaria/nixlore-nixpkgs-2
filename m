@@ -1,23 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix stagesNative
-Date: Sun, 02 Jul 2023 09:11:35 +0000
-Message-ID: <241025.rc1249375213@nixpkgs.nixlore.dev>
-In-Reply-To: <241025.patch.f829b240458b@nixpkgs.nixlore.dev>
-References: <241025@nixpkgs.nixlore.dev> <241025.patch.f829b240458b@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rPackages.arrow
+Date: Sun, 02 Jul 2023 09:12:23 +0000
+Message-ID: <241026.c1616503411@nixpkgs.nixlore.dev>
+In-Reply-To: <241026@nixpkgs.nixlore.dev>
+References: <241026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241025#discussion_r1249375213
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241026#issuecomment-1616503411
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/intepreter.nix b/pkgs/development/interpreters/perl/intepreter.nix
-> @@ -195,9 +195,11 @@ stdenv.mkDerivation (rec {
->        substituteInPlace "$out"/lib/perl5/*/*/Config_heavy.pl \
->          --replace "${libcInc}" /no-such-path \
->          --replace "${
-> -            if stdenv.hasCC then stdenv.cc.cc else "/no-such-path"
-> +            if stdenv.hasCC then stdenv.cc else "/no-such-path"
+Thanks for noting this issue, `rPackages.arrow` is unfortunately quite sensitive to minor version changes and currently even unstable is broken due to the latest package bump of rPackages. I have bumped arrow to correct this at https://github.com/NixOS/nixpkgs/pull/241068 but it hasn't been checked properly yet.
 
-These changes are unrelated to the infinite recursion, but are the next thing that breaks, because `stdenv.hasCC` guarantees `stdenv.cc` is not null, but doesn't guarantee anything about `stdenv.cc.cc`.
+In this case I think we should backport an update for `rPackages.arrow` as it is a fairly critical package.
