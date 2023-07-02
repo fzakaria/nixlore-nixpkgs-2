@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Tillerino" <Tillerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zenity (cross-compilation to aarch64-linux)
-Date: Sun, 02 Jul 2023 11:45:41 +0000
-Message-ID: <238440.c1616616702@nixpkgs.nixlore.dev>
-In-Reply-To: <238440@nixpkgs.nixlore.dev>
-References: <238440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: use JDK17 for Maven build
+Date: Sun, 02 Jul 2023 12:08:22 +0000
+Message-ID: <238211.c1616623923@nixpkgs.nixlore.dev>
+In-Reply-To: <238211@nixpkgs.nixlore.dev>
+References: <238211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238440#issuecomment-1616616702
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238211#issuecomment-1616623923
+X-GitHub-Login: Tillerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@avnik sorry for lack of communication
+Result of `nixpkgs-review pr 238211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can indeed reproduce the issue. Good/bad news is that it affects other packages as well. I also dont know whats causing apart from the fact that something is pulling in x86 dependency. I am currently bisecting a range of commits that also has 2 other falures, so I am not sure what the result will be. I'll post here as soon as I find out
+  1 package built:
+
+- dbeaver
