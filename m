@@ -1,40 +1,36 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: 12.0.0 -> 12.0.1
-Date: Sun, 02 Jul 2023 09:01:53 +0000
-Message-ID: <241068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: 12.0.0 -> 12.0.1
+Date: Sun, 02 Jul 2023 09:01:54 +0000
+Message-ID: <241068.patch.5a62c9eaba58@nixpkgs.nixlore.dev>
+In-Reply-To: <241068@nixpkgs.nixlore.dev>
+References: <241068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241068/commits/5a62c9eaba58e99578caa08bf2f3e803ccbfc24f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump arrow to 12.0.1, resolving issues with rPackages.arrow.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241068
-base-commit: 47835984172388e1dcaa3937f9c196949f95d336
+ pkgs/development/libraries/arrow-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index 02f21ca5ef47..f61d9aa22158 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -81,11 +81,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "arrow-cpp";
+-  version = "12.0.0";
++  version = "12.0.1";
+ 
+   src = fetchurl {
+     url = "mirror://apache/arrow/arrow-${version}/apache-arrow-${version}.tar.gz";
+-    hash = "sha256-3dg0eIJ3XlOvfQlloZArfY/NCgMP0U94PU+F6CE1LVI=";
++    hash = "sha256-NIHEETk6oVx16I2Tz4MV+vf0PhgP4HkBKNOEDUF96Fg=";
+   };
+ 
+   sourceRoot = "apache-arrow-${version}/cpp";
