@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.cons: add format
-Date: Sun, 02 Jul 2023 23:46:06 +0000
-Message-ID: <241191.patch.3fd1391d4500@nixpkgs.nixlore.dev>
-In-Reply-To: <241191@nixpkgs.nixlore.dev>
-References: <241191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] beets: disable failing test
+Date: Sun, 02 Jul 2023 23:50:30 +0000
+Message-ID: <241101.merged.1688341830@nixpkgs.nixlore.dev>
+In-Reply-To: <241101@nixpkgs.nixlore.dev>
+References: <241101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241191/commits/3fd1391d450045cae791de71fa99c1f38f713adb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241101
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- pkgs/development/python-modules/cons/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/cons/default.nix b/pkgs/development/python-modules/cons/default.nix
-index f61bdc1d9e52..d08f5deb3c96 100644
---- a/pkgs/development/python-modules/cons/default.nix
-+++ b/pkgs/development/python-modules/cons/default.nix
-@@ -5,11 +5,15 @@
- , py
- , pytestCheckHook
- , pytest-html
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "cons";
-   version = "0.4.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pythological";
+Merged into release-23.05 as e60fd72cac1c01ff8c01dc86bcadebc570cf4919.
