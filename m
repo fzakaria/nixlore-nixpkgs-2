@@ -1,46 +1,40 @@
-From: "Joscha Loos" <j.loos@posteo.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gollum: add maintainer
-Date: Sun, 02 Jul 2023 11:25:04 +0000
-Message-ID: <241088.patch.1130d57afb05@nixpkgs.nixlore.dev>
-In-Reply-To: <241088@nixpkgs.nixlore.dev>
-References: <241088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentabletdriver: 0.6.1 -> 0.6.2.0
+Date: Sun, 02 Jul 2023 11:25:44 +0000
+Message-ID: <241089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241088/commits/1130d57afb05ef863cb2dfdadae917fd6cc957c7
-X-GitHub-Login: jooooscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241089
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 5 +++++
- nixos/modules/services/misc/gollum.nix | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a4b05b741837..45b190329051 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8009,6 +8009,11 @@
-     github = "jorsn";
-     githubId = 4646725;
-   };
-+  joscha = {
-+    name = "joscha Loos";
-+    email = "j.loos@posteo.net";
-+    githubId = 57965027;
-+  };
-   joshniemela = {
-     name = "Joshua Niemelä";
-     email = "josh@jniemela.dk";
-diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-index b73528abaf65..d607e92e5ec9 100644
---- a/nixos/modules/services/misc/gollum.nix
-+++ b/nixos/modules/services/misc/gollum.nix
-@@ -154,5 +154,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ erictapen bbenno ];
-+  meta.maintainers = with lib.maintainers; [ erictapen bbenno joscha ];
- }
+Fixes: https://github.com/NixOS/nixpkgs/issues/241023
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241089
+base-commit: 5a233eee5492d193a274f768b3e96211a2a025f4
