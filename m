@@ -1,46 +1,20 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: add shell completions to output
-Date: Sun, 02 Jul 2023 15:15:44 +0000
-Message-ID: <241128.patch.73d24f8aacaa@nixpkgs.nixlore.dev>
-In-Reply-To: <241128@nixpkgs.nixlore.dev>
-References: <241128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] revolt-desktop: Use Ozone if NIXOS_OZONE_WL set
+Date: Sun, 02 Jul 2023 15:20:56 +0000
+Message-ID: <241129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241128/commits/73d24f8aacaac15443505f2a5efbda21beb83543
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241129
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-23.05`, triggered by a label in #238646.
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index d3b72568cbd5..eb3621735e02 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, installShellFiles
- }:
- 
- buildGoModule rec {
-@@ -20,6 +21,15 @@ buildGoModule rec {
-     "-s" "-w" "-X github.com/tomwright/dasel/v2/internal.Version=${version}"
-   ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd dasel \
-+      --bash <($out/bin/dasel completion bash) \
-+      --fish <($out/bin/dasel completion fish) \
-+      --zsh <($out/bin/dasel completion zsh)
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     runHook preInstallCheck
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241129
+base-commit: 7cacbc32ad63e8e7b91018d64f9a92cb3455ee8b
