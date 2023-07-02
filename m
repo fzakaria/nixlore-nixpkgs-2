@@ -1,25 +1,21 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.40.2_=E2=86=92_2.40.3?=
-Date: Sun, 02 Jul 2023 08:25:58 +0000
-Message-ID: <240652.c1616443682@nixpkgs.nixlore.dev>
-In-Reply-To: <240652@nixpkgs.nixlore.dev>
-References: <240652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr_2: fix IlmImf test timeout
+Date: Sun, 02 Jul 2023 08:33:06 +0000
+Message-ID: <240660.c1616451065@nixpkgs.nixlore.dev>
+In-Reply-To: <240660@nixpkgs.nixlore.dev>
+References: <240660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240652#issuecomment-1616443682
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240660#issuecomment-1616451065
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 @jtojnar Just letting you know since I'm not sure if there are any implications on the broader user base. Feel free to ignore this if I'm too dramatic.
+> Am I right in guessing that this is better than just increasing the test timeout because it increases parallelism?
+> 
+> Has it been submitted upstream? Each patch we add without upstreaming adds extra work on updates forever.
 
-I'm currently trying to update my system and this new version of webkitgtk is eating up all of my 16 gigs of RAM and then floods my swap completely which effectively crashes my pc.
+This has not been submitted upstream and probably should not. Splitting the test was mentioned in: https://github.com/AcademySoftwareFoundation/openexr/pull/807#issuecomment-671614642. It should help here, since instead of running all the tests in `OpenEXR.IlmImf` with a timeout of 1500 seconds, this PR splits `OpenEXR.IlmImf` into smaller test sets, with each subtest having its own 1500 second timeout.
 
-It's probably an upstream issue with the new version of the package since a few days ago everything built fine.
-
-To be more precise it begins to fill the RAM in the cmake build step [2016/6819] when it starts to build JavaScriptCore related things.
-
-edit:
-
-Additional infos: I'm on NixOS and I'm not sure which packages are depending on this package here
+How would you increase the test timeout without introducing a patch?
