@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-toml-lint: init at 0.1.1
-Date: Sun, 02 Jul 2023 06:46:36 +0000
-Message-ID: <241009.r1509481374@nixpkgs.nixlore.dev>
-In-Reply-To: <241009@nixpkgs.nixlore.dev>
-References: <241009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.*: update all fonts
+Date: Sun, 02 Jul 2023 06:52:47 +0000
+Message-ID: <241018.r1509483896@nixpkgs.nixlore.dev>
+In-Reply-To: <241018@nixpkgs.nixlore.dev>
+References: <241018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241009#pullrequestreview-1509481374
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241018#pullrequestreview-1509483896
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built also on aarch64-darwin and aarch64-linux. It LGTM pending a few minor suggestions.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
