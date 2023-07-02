@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halide: 15.0.1 -> 16.0.0
-Date: Sun, 02 Jul 2023 06:43:22 +0000
-Message-ID: <241047.patch.394763b58355@nixpkgs.nixlore.dev>
-In-Reply-To: <241047@nixpkgs.nixlore.dev>
-References: <241047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-toml-lint: init at 0.1.1
+Date: Sun, 02 Jul 2023 06:46:36 +0000
+Message-ID: <241009.r1509481374@nixpkgs.nixlore.dev>
+In-Reply-To: <241009@nixpkgs.nixlore.dev>
+References: <241009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241047/commits/394763b58355aac20f9fe2ba094cce716ef75faa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241009#pullrequestreview-1509481374
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/halide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index 0f5a330faa18..8a93b3cbb9d1 100644
---- a/pkgs/development/compilers/halide/default.nix
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -18,13 +18,13 @@ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- 
- stdenv.mkDerivation rec {
-   pname = "halide";
--  version = "15.0.1";
-+  version = "16.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "halide";
-     repo = "Halide";
-     rev = "v${version}";
--    sha256 = "sha256-mnZ6QMqDr48bH2W+andGZj2EhajXKApjuW6B50xtzx0=";
-+    sha256 = "sha256-lJQrXkJgBmGb/QMSxwuPkkHOSgEDowLWzIolp1km2Y8=";
-   };
- 
-   cmakeFlags = [
+Built also on aarch64-darwin and aarch64-linux. It LGTM pending a few minor suggestions.
