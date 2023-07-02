@@ -1,15 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: genymotion failed to start
-Date: Sun, 02 Jul 2023 12:44:24 +0000
-Message-ID: <226867.c1616637745@nixpkgs.nixlore.dev>
-In-Reply-To: <226867@nixpkgs.nixlore.dev>
-References: <226867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins-job-builder: Fix link to documentation, use mkEnableOption
+Date: Sun, 02 Jul 2023 17:49:17 +0000
+Message-ID: <226684.merged.1688320157@nixpkgs.nixlore.dev>
+In-Reply-To: <226684@nixpkgs.nixlore.dev>
+References: <226684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226867#issuecomment-1616637745
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226684
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait a week or 2, if he answers back and can make the PR then you can wait to close this issue once the PR gets merged.
+Merged into master as d8c2229c49e0fdb0104f2ed76b6d626baad2f2d5.
