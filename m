@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.1.40 -> 0.1.43
-Date: Sun, 02 Jul 2023 09:40:54 +0000
-Message-ID: <241031.merged.1688290854@nixpkgs.nixlore.dev>
-In-Reply-To: <241031@nixpkgs.nixlore.dev>
-References: <241031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kamailio: init at 5.7.1
+Date: Sun, 02 Jul 2023 09:40:58 +0000
+Message-ID: <240944.c1616538397@nixpkgs.nixlore.dev>
+In-Reply-To: <240944@nixpkgs.nixlore.dev>
+References: <240944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241031
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240944#issuecomment-1616538397
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ca2822b7ca4b43eb941e8ca3f5a61af37e3b397.
+Thanks for merging.
