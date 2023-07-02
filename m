@@ -1,24 +1,26 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networkmanager: default firewallBackend to nftables, remove firewallBackend
-Date: Sun, 02 Jul 2023 09:33:10 +0000
-Message-ID: <240918.rc1249387923@nixpkgs.nixlore.dev>
-In-Reply-To: <240918.patch.9a85d7715274@nixpkgs.nixlore.dev>
-References: <240918@nixpkgs.nixlore.dev> <240918.patch.9a85d7715274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
+Date: Sun, 02 Jul 2023 09:38:51 +0000
+Message-ID: <240982.rc1249390343@nixpkgs.nixlore.dev>
+In-Reply-To: <240982.patch.15a61635a343@nixpkgs.nixlore.dev>
+References: <240982@nixpkgs.nixlore.dev> <240982.patch.15a61635a343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918#discussion_r1249387923
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1249390343
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -233,7 +233,8 @@ in {
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -18,6 +18,8 @@
 >  
->        firewallBackend = mkOption {
->          type = types.enum [ "iptables" "nftables" "none" ];
-> -        default = "iptables";
-> +        default = if config.networking.nftables.enable then "nftables" else "iptables";
-> +        defaultText = ''if config.networking.nftables.enable then "nftables" else "iptables"'';
+>  - [sitespeed-io](https://sitespeed.io), a tool that can generate metrics (timings, diagnostics) for websites. Available as [services.sitespeed-io](#opt-services.sitespeed-io.enable).
+>  
+> +- [Jool](https://nicmx.github.io/Jool/en/index.html), an Open Source implementation of IPv4/IPv6 translation on Linux. Available as [networking.jool.enable](#opt-networking.jool.enable).
 
-Please use `literalExpression`
+I don't think "IPv4/IPv6" translation is a great explanation, because it can be understood as either/or. People who want to use it have likely heard of NAT64 thouhg.
+
+```suggestion
+- [Jool](https://nicmx.github.io/Jool/en/index.html), a kernelspace NAT64 and SIIT implementation, providing  translation between IPv4 and IPv6. Available as [networking.jool.enable](#opt-networking.jool.enable).
+```
