@@ -1,47 +1,52 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] boost{175,176,177,178,179,180}: fix build with libc++ 15+
-Date: Sun, 02 Jul 2023 09:33:28 +0000
-Message-ID: <241074.patch.e3323ac20c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] boost{175,176,177,178,179,180}: fix build with clang 16
+Date: Sun, 02 Jul 2023 09:33:29 +0000
+Message-ID: <241074.patch.cec7b5e87ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <241074@nixpkgs.nixlore.dev>
 References: <241074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/e3323ac20c3f0744f3f6128a5464652121eb8d4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/cec7b5e87ce04a19e9b26366cf9cd6f5139a6870
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libc++ 15 dropped support for `std::unary_function` and
-`std::binary_function` in C++17 and C++20. C++17 is the default for
-clang 16, but clang 15 is also affected in those language modes.
-
-This incompatibility is fixed in Boost 1.81, but the late patch for
-Boost 1.80 applies to earlier versions and allows those versions to
-build with clang 16 (and clang 15 in the affected modes).
+Clang 16 began diagnosing ill-formed constant expressions for values
+outside the range of enums without a fixed underlying type. While the
+error can be suppressed, it will become a hard error in clang 17.
 ---
- pkgs/development/libraries/boost/generic.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/boost/generic.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 3b7aa4e464b2..09160bdcc8d2 100644
+index 09160bdcc8d2..b5df2a7e4c69 100644
 --- a/pkgs/development/libraries/boost/generic.nix
 +++ b/pkgs/development/libraries/boost/generic.nix
-@@ -109,7 +109,16 @@ stdenv.mkDerivation {
-     url = "https://github.com/boostorg/math/commit/7d482f6ebc356e6ec455ccb5f51a23971bf6ce5b.patch";
+@@ -110,6 +110,13 @@ stdenv.mkDerivation {
      relative = "include";
      sha256 = "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
--  });
+   })
++  # This fixes another issue regarding ill-formed constant expressions, which is a default error
++  # in clang 16 and will be a hard error in clang 17.
++  ++ lib.optional (lib.versionOlder version "1.80") (fetchpatch {
++    url = "https://github.com/boostorg/log/commit/77f1e20bd69c2e7a9e25e6a9818ae6105f7d070c.patch";
++    relative = "include";
++    hash = "sha256-6qOiGJASm33XzwoxVZfKJd7sTlQ5yd+MMFQzegXm5RI=";
 +  })
-+  ++ lib.optionals (lib.versionOlder version "1.81") [
-+    # libc++ 15 dropped support for `std::unary_function` and `std::binary_function` in C++17+.
-+    # C++17 is the default for clang 16, but clang 15 is also affected in that language mode.
-+    # This patch is for Boost 1.80, but it also applies to earlier versions.
+   ++ lib.optionals (lib.versionOlder version "1.81") [
+     # libc++ 15 dropped support for `std::unary_function` and `std::binary_function` in C++17+.
+     # C++17 is the default for clang 16, but clang 15 is also affected in that language mode.
+@@ -118,6 +125,12 @@ stdenv.mkDerivation {
+       url = "https://www.boost.org/patches/1_80_0/0005-config-libcpp15.patch";
+       hash = "sha256-ULFMzKphv70unvPZ3o4vSP/01/xbSM9a2TlIV67eXDQ=";
+     })
++    # This fixes another ill-formed contant expressions issue flagged by clang 16.
 +    (fetchpatch {
-+      url = "https://www.boost.org/patches/1_80_0/0005-config-libcpp15.patch";
-+      hash = "sha256-ULFMzKphv70unvPZ3o4vSP/01/xbSM9a2TlIV67eXDQ=";
++      url = "https://github.com/boostorg/numeric_conversion/commit/50a1eae942effb0a9b90724323ef8f2a67e7984a.patch";
++      relative = "include";
++      hash = "sha256-dq4SVgxkPJSC7Fvr59VGnXkM4Lb09kYDaBksCHo9C0s=";
 +    })
-+  ];
+   ];
  
    meta = with lib; {
-     homepage = "http://boost.org/";
