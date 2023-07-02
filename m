@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fastapi-mail: 1.3.0 -> 1.3.1
+Subject: [PATCH 047/100] Merge staging-next into staging
 Date: Sun, 02 Jul 2023 09:32:42 +0000
-Message-ID: <241071.c1616528527@nixpkgs.nixlore.dev>
-In-Reply-To: <241071@nixpkgs.nixlore.dev>
-References: <241071@nixpkgs.nixlore.dev>
+Message-ID: <241074.patch.d74654eebef8@nixpkgs.nixlore.dev>
+In-Reply-To: <241074@nixpkgs.nixlore.dev>
+References: <241074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241071#issuecomment-1616528527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/d74654eebef8315a570aee31063af4c8458518d5
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.fastapi-mail
-- python310Packages.fastapi-mail.dist
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
+[nixlore: commit d74654eebef8315a570aee31063af4c8458518d5 is a merge and has no patch of its own.]
