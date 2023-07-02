@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-23.05] nss_latest: 3.90 -> 3.91
-Date: Sun, 02 Jul 2023 08:41:11 +0000
-Message-ID: <240894.merged.1688287271@nixpkgs.nixlore.dev>
-In-Reply-To: <240894@nixpkgs.nixlore.dev>
-References: <240894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xorg.*: update all individual apps
+Date: Sun, 02 Jul 2023 08:42:53 +0000
+Message-ID: <241012.merged.1688287373@nixpkgs.nixlore.dev>
+In-Reply-To: <241012@nixpkgs.nixlore.dev>
+References: <241012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 7cacbc32ad63e8e7b91018d64f9a92cb3455ee8b.
+Merged into master as 21c51734bcecc6452c3c6c627811d9cde20fd119.
