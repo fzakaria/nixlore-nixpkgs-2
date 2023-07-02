@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anuko-time-tracker: improve module options
-Date: Sun, 02 Jul 2023 22:32:12 +0000
-Message-ID: <240954.c1616881983@nixpkgs.nixlore.dev>
-In-Reply-To: <240954@nixpkgs.nixlore.dev>
-References: <240954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_opentabletdriver_0.6.1_=E2=86=92_0.6.2?=
+Date: Sun, 02 Jul 2023 22:43:53 +0000
+Message-ID: <241023.closed.1688337833@nixpkgs.nixlore.dev>
+In-Reply-To: <241023@nixpkgs.nixlore.dev>
+References: <241023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240954#issuecomment-1616881983
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241023
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would change the capitalization of improve to lower case, otherwise this looks good. Matrix said we don't bother with deprecation warnings so this is good to go.
+Closed.
