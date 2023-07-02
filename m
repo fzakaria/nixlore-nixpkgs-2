@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.openrgb-python: init at 0.2.15
-Date: Sun, 02 Jul 2023 01:13:33 +0000
-Message-ID: <240979.merged.1688260413@nixpkgs.nixlore.dev>
-In-Reply-To: <240979@nixpkgs.nixlore.dev>
-References: <240979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
+Date: Sun, 02 Jul 2023 01:16:01 +0000
+Message-ID: <240982.rc1249063838@nixpkgs.nixlore.dev>
+In-Reply-To: <240982.rc1249044126@nixpkgs.nixlore.dev>
+References: <240982@nixpkgs.nixlore.dev> <240982.rc1249044126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1249063838
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e59d0ed541ffb2cfe06d8d07664ff6eca7a5b895.
+> diff --git a/pkgs/os-specific/linux/jool/cli.nix b/pkgs/os-specific/linux/jool/cli.nix
+> @@ -10,6 +12,10 @@ stdenv.mkDerivation {
+>  
+>    src = sourceAttrs.src;
+>  
+> +  patches = [
+> +    ./validate-config.patch
+
+Yes. It would probably be useful upstream, but it's pretty rudimental as it is.
+I will ask for feedback.
