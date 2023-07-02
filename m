@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nilearn: 0.9.2 -> 0.10.0
-Date: Fri, 17 Mar 2023 06:22:07 +0000
-Message-ID: <190473.closed.1679034127@nixpkgs.nixlore.dev>
-In-Reply-To: <190473@nixpkgs.nixlore.dev>
-References: <190473@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Provide latest versions of some Haskell executables at the top level
+Date: Sun, 02 Jul 2023 08:55:45 +0000
+Message-ID: <190542.c1616478074@nixpkgs.nixlore.dev>
+In-Reply-To: <190542@nixpkgs.nixlore.dev>
+References: <190542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190473
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190542#issuecomment-1616478074
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I guess we are unwittingly trying this for pandoc now: https://github.com/NixOS/nixpkgs/pull/240387/commits/e003a7adc1f5caeee6c197098b23ce870d81437e
