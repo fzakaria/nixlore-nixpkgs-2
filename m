@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.aci: 2.8.0 -> 2.9.0
-Date: Sun, 02 Jul 2023 03:26:01 +0000
-Message-ID: <241024.patch.4f9a899f3356@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform-providers.alicloud: 1.207.0 -> 1.207.1
+Date: Sun, 02 Jul 2023 03:26:02 +0000
+Message-ID: <241024.patch.4515c69b9cab@nixpkgs.nixlore.dev>
 In-Reply-To: <241024@nixpkgs.nixlore.dev>
 References: <241024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241024/commits/4f9a899f335699e2c273442c5b922f855db0de2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241024/commits/4515c69b9cab34f0db72e3388f22359cb6db7a72
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 51b69d2b1105..96a007e20bc7 100644
+index 96a007e20bc7..37e9bcaf63e9 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1,10 +1,10 @@
- {
-   "aci": {
--    "hash": "sha256-EmYgUWRZoIJ+wZIe4E7MlRep+uVveCbeBNDBgG7ryr8=",
-+    "hash": "sha256-MF1YeTzKmua4C6Ay9QQGjVzjYCEZtyGW2wrMQH5Un/k=",
-     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
-     "owner": "CiscoDevNet",
-     "repo": "terraform-provider-aci",
--    "rev": "v2.8.0",
-+    "rev": "v2.9.0",
+@@ -46,11 +46,11 @@
+     "vendorHash": "sha256-Z7HlUJ5VuQ7rBhoprmvS6HwNZ53iUoBnfXzKTV43bzE="
+   },
+   "alicloud": {
+-    "hash": "sha256-RtxWaEcDSC2lZX6eiqEnJJMj/spvFjqjUP1Ao0p8S2Q=",
++    "hash": "sha256-SYzc8mvLdSHWR75+Fy4Egn2BO8t89aowYHhZ6MlyEIU=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.207.0",
++    "rev": "v1.207.1",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },
