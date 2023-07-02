@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coding-conventions: include the preceding upstream version
-Date: Sun, 02 Jul 2023 16:49:27 +0000
-Message-ID: <234201.rc1249625127@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 16:53:35 +0000
+Message-ID: <234201.rc1249627170@nixpkgs.nixlore.dev>
 In-Reply-To: <234201.rc1249423466@nixpkgs.nixlore.dev>
 References: <234201@nixpkgs.nixlore.dev> <234201.rc1249423466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234201#discussion_r1249625127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234201#discussion_r1249627170
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
 
-I am running a lot into situations where authors do not set the version number correct and suggesting the old format is trivial while the new one requires several extra steps I need to take to make sure the suggestion is correct.
-
-Under those conditions I cannot just trust authors to set this correct and I think having wrong information is more harmful than not having that information at all.
+Let's automate the work, then. It should be fairly straightforward to write a maintainer script that checks the Git repository for the most recent tag preceding a commit and edits the version accordingly, right?
