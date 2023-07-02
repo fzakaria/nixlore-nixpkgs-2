@@ -1,19 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfstoneextract: init at 1.2
-Date: Sun, 02 Jul 2023 01:34:19 +0000
-Message-ID: <240583.r1509405912@nixpkgs.nixlore.dev>
-In-Reply-To: <240583@nixpkgs.nixlore.dev>
-References: <240583@nixpkgs.nixlore.dev>
+Subject: Package request: smb3-foundry
+Date: Sun, 02 Jul 2023 01:35:26 +0000
+Message-ID: <241007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240583#pullrequestreview-1509405912
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241007
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-It builds fine on my x86_64-linux and will probably work. (I don't have Wolfenstein II installed.)
+A modern Super Mario Bros. 3 Level Editor
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/mchlnix/SMB3-Foundry
+* license: gpl3
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241007
