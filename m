@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: support mod_http_file_share
-Date: Thu, 08 Jun 2023 20:33:09 +0000
-Message-ID: <171855.rc1223520992@nixpkgs.nixlore.dev>
-In-Reply-To: <171855.rc1070475783@nixpkgs.nixlore.dev>
-References: <171855@nixpkgs.nixlore.dev> <171855.rc1070475783@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts-cjk: does not display correctly since #166600
+Date: Sun, 02 Jul 2023 16:58:42 +0000
+Message-ID: <171976.c1616731026@nixpkgs.nixlore.dev>
+In-Reply-To: <171976@nixpkgs.nixlore.dev>
+References: <171976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171855#discussion_r1223520992
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171976#issuecomment-1616731026
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -418,15 +427,28 @@ let
-> [...]
->    };
->  
-> +  httpFileShareOpts = { ... }: {
-> +    freeformType = with types;
-> +      let atom = oneOf [ int bool str (listOf atom) ]; in
-> +      attrsOf (nullOr atom) // {
-> +        description = "int, bool, string or list of them";
-> +      };
-
-oh no, that change was wrong.
+I was running discord-ptb because I ran into this issue, but it seems to have been fixed in discord now. Can this issue be closed now?
