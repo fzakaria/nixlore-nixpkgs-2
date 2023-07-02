@@ -1,43 +1,156 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grass: alphabetical reordering of dependencies and adding package tests
-Date: Sun, 02 Jul 2023 19:58:38 +0000
-Message-ID: <241164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grass: alphabetical reordering of dependencies
+Date: Sun, 02 Jul 2023 19:58:39 +0000
+Message-ID: <241164.patch.dbb11d0990bd@nixpkgs.nixlore.dev>
+In-Reply-To: <241164@nixpkgs.nixlore.dev>
+References: <241164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164/commits/dbb11d0990bdae1fa6466e91ce345ecf135a8717
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR provides following changes:
-
-* alphabetical reordering of dependencies
-* packages tests
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Code cleanup, no functional changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241164
-base-commit: 6aba09948d801adb019a162c7363227fd43680c0
+ pkgs/applications/gis/grass/default.nix | 92 ++++++++++++++++++-------
+ 1 file changed, 68 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 19b42b6b7ad7..a3255658cfb5 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -1,7 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, flex, bison, pkg-config, zlib, libtiff, libpng, fftw
+-, cairo, readline, ffmpeg, makeWrapper, wxGTK32, libiconv, libxml2, netcdf, blas
+-, proj, gdal, geos, sqlite, postgresql, libmysqlclient, python3Packages, proj-datumgrid
+-, zstd, pdal, wrapGAppsHook
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, wrapGAppsHook
++
++, bison
++, blas
++, cairo
++, ffmpeg
++, fftw
++, flex
++, gdal
++, geos
++, libiconv
++, libmysqlclient
++, libpng
++, libtiff
++, libxml2
++, netcdf
++, pdal
++, pkg-config
++, postgresql
++, proj
++, proj-datumgrid
++, python3Packages
++, readline
++, sqlite
++, wxGTK32
++, zlib
++, zstd
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,22 +43,39 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config bison flex makeWrapper wrapGAppsHook
++    makeWrapper
++    wrapGAppsHook
++
++    bison
++    flex
+     gdal # for `gdal-config`
+     geos # for `geos-config`
+-    netcdf # for `nc-config`
+     libmysqlclient # for `mysql_config`
++    netcdf # for `nc-config`
++    pkg-config
+   ] ++ (with python3Packages; [ python-dateutil numpy wxPython_4_2 ]);
+ 
+   buildInputs = [
+-    cairo zlib proj libtiff libpng libxml2 fftw sqlite
+-    readline ffmpeg postgresql blas wxGTK32
+-    proj-datumgrid zstd
++    blas
++    cairo
++    ffmpeg
++    fftw
+     gdal
+     geos
+-    netcdf
+     libmysqlclient
++    libpng
++    libtiff
++    libxml2
++    netcdf
+     pdal
++    postgresql
++    proj
++    proj-datumgrid
++    readline
++    sqlite
++    wxGTK32
++    zlib
++    zstd
+   ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   strictDeps = true;
+@@ -46,24 +90,24 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   configureFlags = [
+-    "--with-proj-share=${proj}/share/proj"
+-    "--with-proj-includes=${proj.dev}/include"
+-    "--with-proj-libs=${proj}/lib"
+-    "--without-opengl"
+-    "--with-readline"
+-    "--with-wxwidgets"
+-    "--with-netcdf"
++    "--with-blas"
++    "--with-fftw"
+     "--with-geos"
+-    "--with-postgres"
+-    "--with-postgres-libs=${postgresql.lib}/lib/"
+-    # it complains about missing libmysqld but doesn't really seem to need it
++    # It complains about missing libmysqld but doesn't really seem to need it
+     "--with-mysql"
+     "--with-mysql-includes=${lib.getDev libmysqlclient}/include/mysql"
+     "--with-mysql-libs=${libmysqlclient}/lib/mysql"
+-    "--with-blas"
+-    "--with-zstd"
+-    "--with-fftw"
++    "--with-netcdf"
++    "--with-postgres"
++    "--with-postgres-libs=${postgresql.lib}/lib/"
++    "--with-proj-includes=${proj.dev}/include"
++    "--with-proj-libs=${proj}/lib"
++    "--with-proj-share=${proj}/share/proj"
+     "--with-pthread"
++    "--with-readline"
++    "--with-wxwidgets"
++    "--with-zstd"
++    "--without-opengl"
+   ] ++ lib.optionals stdenv.isLinux [
+     "--with-pdal"
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -97,8 +141,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+-    homepage = "https://grass.osgeo.org/";
+     description = "GIS software suite used for geospatial data management and analysis, image processing, graphics and maps production, spatial modeling, and visualization";
++    homepage = "https://grass.osgeo.org/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; teams.geospatial.members ++ [ mpickering ];
+     platforms = platforms.all;
