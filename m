@@ -1,15 +1,17 @@
 From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grass: alphabetical reordering of dependencies and adding package tests
-Date: Sun, 02 Jul 2023 21:58:52 +0000
-Message-ID: <241164.c1616852249@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 21:59:04 +0000
+Message-ID: <241164.r1509744556@nixpkgs.nixlore.dev>
 In-Reply-To: <241164@nixpkgs.nixlore.dev>
 References: <241164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164#issuecomment-1616852249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164#pullrequestreview-1509744556
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good!
+Approved.
+
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
