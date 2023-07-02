@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: REQUEST: Add the Taichi Python package
-Date: Sun, 21 May 2023 20:26:58 +0000
-Message-ID: <143181.c1556283268@nixpkgs.nixlore.dev>
-In-Reply-To: <143181@nixpkgs.nixlore.dev>
-References: <143181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible: 1.3.0 -> 1.4.0
+Date: Sun, 02 Jul 2023 14:52:20 +0000
+Message-ID: <143345.c1616688444@nixpkgs.nixlore.dev>
+In-Reply-To: <143345@nixpkgs.nixlore.dev>
+References: <143345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143181#issuecomment-1556283268
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143345#issuecomment-1616688444
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, you can write a stdenv.mkDerivation directly instead of relying on buildPythonPackage
+This broke secret handling for Plausible and it seems this was never tested/debugged properly…
+
+`LoadCredential` do not create any environment variables and require read from the filesystem.
