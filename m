@@ -1,43 +1,38 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whitesur-icon-theme: 2023-01-08 -> 2023-07-03
-Date: Sun, 02 Jul 2023 20:02:27 +0000
-Message-ID: <241165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whitesur-icon-theme: 2023-01-08 -> 2023-07-03
+Date: Sun, 02 Jul 2023 20:02:28 +0000
+Message-ID: <241165.patch.e2aa6f110410@nixpkgs.nixlore.dev>
+In-Reply-To: <241165@nixpkgs.nixlore.dev>
+References: <241165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241165/commits/e2aa6f1104103b2a84b2895ddc5c77e25edd33b6
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updating `whitesur-icon-theme` to the latest released version.
-
-###### Changelog
-- https://github.com/vinceliuice/WhiteSur-icon-theme/releases/tag/2023-07-03
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241165
-base-commit: 6aba09948d801adb019a162c7363227fd43680c0
+ pkgs/data/icons/whitesur-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
+index 8733d20e9fab..a6514b3fe0d4 100644
+--- a/pkgs/data/icons/whitesur-icon-theme/default.nix
++++ b/pkgs/data/icons/whitesur-icon-theme/default.nix
+@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: theme variants" [
+ 
+ stdenvNoCC.mkDerivation rec {
+   inherit pname;
+-  version = "2023-01-08";
++  version = "2023-07-03";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-xqKGZPlGl8kNZ4AQYZWAywL+6UxwGzYOZ9WvB85JKZk=";
++    hash = "sha256-lq6d3BForrvzEJYeEMQZplvn/p6dPjggTToAU9UcPoM=";
+   };
+ 
+   nativeBuildInputs = [ gtk3 jdupes ];
