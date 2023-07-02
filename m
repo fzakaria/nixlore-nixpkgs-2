@@ -1,51 +1,43 @@
-From: "redshifttt" <num@privatevoid.net>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyeffects: 7.0.4 -> 7.0.5
-Date: Sun, 02 Jul 2023 19:57:51 +0000
-Message-ID: <241163.patch.642bf367bf9a@nixpkgs.nixlore.dev>
-In-Reply-To: <241163@nixpkgs.nixlore.dev>
-References: <241163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grass: alphabetical reordering of dependencies and adding package tests
+Date: Sun, 02 Jul 2023 19:58:38 +0000
+Message-ID: <241164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241163/commits/642bf367bf9aa139a89c3a4523d7d6890647adf3
-X-GitHub-Login: rdshft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241164
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/easyeffects/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index b9dd321f2963..faffd14576ae 100644
---- a/pkgs/applications/audio/easyeffects/default.nix
-+++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -32,17 +32,18 @@
- , wrapGAppsHook4
- , zam-plugins
- , zita-convolver
-+, soundtouch
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "easyeffects";
--  version = "7.0.4";
-+  version = "7.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "easyeffects";
-     rev = "v${version}";
--    hash = "sha256-JaqwzCWVnvFzzGHnmzYwe3occ9iw7s9xCH54eVKEuOs=";
-+    hash = "sha256-Z/0O8dVZ3J901OdOc1wF1XibNE/33b8oSqY6RKPDfzg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,6 +74,7 @@ stdenv.mkDerivation rec {
-     pipewire
-     rnnoise
-     rubberband
-+    soundtouch
-     speexdsp
-     tbb
-     zita-convolver
+This PR provides following changes:
+
+* alphabetical reordering of dependencies
+* packages tests
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241164
+base-commit: 6aba09948d801adb019a162c7363227fd43680c0
