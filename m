@@ -1,278 +1,38 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.*: update all fonts
-Date: Sun, 02 Jul 2023 05:00:18 +0000
-Message-ID: <241018.c1616372847@nixpkgs.nixlore.dev>
-In-Reply-To: <241018@nixpkgs.nixlore.dev>
-References: <241018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gprojector: 3.0.6 -> 3.1.0
+Date: Sun, 02 Jul 2023 05:09:19 +0000
+Message-ID: <241037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241018#issuecomment-1616372847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241037
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- gnomeExtensions.easyScreenCast
-- xmonad_log_applet
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package failed to build:
-
-- houdini
-
-  251 packages built:
-
-- adapta-gtk-theme
-- arcanPackages.xarcan
-- bottles
-- bottles-unwrapped
-- breath-theme
-- budgie.budgie-control-center
-- budgie.budgie-control-center.debug
-- budgie.budgie-desktop
-- budgie.budgie-desktop-with-plugins
-- budgie.budgie-gsettings-overrides
-- budgiePlugins.budgie-analogue-clock-applet
-- budgiePlugins.budgie-user-indicator-redux
-- cage
-- cagebreak
-- cinnamon.cinnamon-gsettings-overrides
-- crowbar
-- crowbar.dist
-- dwl
-- dwl.man
-- gamescope
-- gnome-browser-connector
-- gnome.gdm
-- gnome.gdm.debug
-- gnome.gdm.dev
-- gnome.gnome-applets
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-panel
-- gnome.gnome-panel.dev
-- gnome.gnome-panel.man
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter.debug
-- gnome.mutter.dev
-- gnome.mutter.devdoc
-- gnome.mutter.man
-- gnome.mutter43
-- gnome.mutter43.debug
-- gnome.mutter43.dev
-- gnome.mutter43.devdoc
-- gnome.mutter43.man
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- gnomeExtensions.system-monitor
-- hikari
-- hyprland
-- hyprland-share-picker
-- hyprland.dev
-- hyprland.man
-- hyprpicker
-- jpsxdec
-- kde-rounded-corners
-- labwc
-- latte-dock
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-still-unwrapped
-- libsForQt5.bismuth
-- libsForQt5.kde-cli-tools
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.khotkeys
-- libsForQt5.khotkeys.bin
-- libsForQt5.khotkeys.dev
-- libsForQt5.kinfocenter
-- libsForQt5.kmenuedit
-- libsForQt5.krohnkite
-- libsForQt5.kwin
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kwin.dev
-- libsForQt5.kzones
-- libsForQt5.parachute
-- libsForQt5.plasma-bigscreen
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-disks.bin
-- libsForQt5.plasma-disks.dev
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-remotecontrollers
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace.dev
-- libsForQt5.powerdevil
-- libsForQt5.systemsettings
-- libsForQt5.systemsettings.bin
-- libsForQt5.systemsettings.dev
-- libsForQt5.xdg-desktop-portal-kde
-- lightly-boehs
-- lightly-qt
-- mir
-- mir.dev
-- mir.doc
-- miriway
-- mojave-gtk-theme
-- monitor
-- mpvpaper
-- nwg-panel
-- nwg-panel.dist
-- nx-libs
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- paperwork
-- paperwork.dist
-- perl534Packages.OpenGL
-- perl534Packages.OpenGL.devdoc
-- perl534Packages.PDL
-- perl534Packages.PDL.devdoc
-- perl536Packages.OpenGL
-- perl536Packages.OpenGL.devdoc
-- perl536Packages.PDL
-- perl536Packages.PDL.devdoc
-- phoc
-- phosh
-- phosh-mobile-settings
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-backend.dist
-- python310Packages.paperwork-shell
-- python310Packages.paperwork-shell.dist
-- python310Packages.pywlroots
-- python310Packages.pywlroots.dist
-- python310Packages.qtile
-- python310Packages.qtile-extras
-- python310Packages.qtile-extras.dist
-- python310Packages.qtile.dist
-- python311Packages.paperwork-backend
-- python311Packages.paperwork-backend.dist
-- python311Packages.paperwork-shell
-- python311Packages.paperwork-shell.dist
-- python311Packages.pywlroots
-- python311Packages.pywlroots.dist
-- python311Packages.qtile
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python311Packages.qtile.dist
-- qt-video-wlr
-- qtile
-- river
-- rivercarro
-- sierra-breeze-enhanced
-- slic3r
-- sway
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- sway-unwrapped
-- swayfx
-- tigervnc
-- tinywl
-- unoconv
-- vimix-gtk-themes
-- wacomtablet
-- waybar
-- waybox
-- wayfire
-- wayfireApplications-unwrapped.wayfire
-- wayfireApplications-unwrapped.wayfirePlugins.wf-shell
-- wayfireApplications-unwrapped.wcm
-- wayfireApplications-unwrapped.wlroots
-- wayfireApplications-unwrapped.wlroots.examples
-- wcm
-- weston
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-- wl-gammactl
-- wlprop
-- wlroots (wlroots_0_15)
-- wlroots.examples (wlroots_0_15.examples)
-- wlroots_0_14
-- wlroots_0_14.examples
-- x11docker
-- x2goclient
-- x2goserver
-- x3270
-- xdg-desktop-portal-hyprland
-- xdummy
-- xorg.encodings
-- xorg.fontadobe100dpi
-- xorg.fontadobe75dpi
-- xorg.fontadobeutopia100dpi
-- xorg.fontadobeutopia75dpi
-- xorg.fontadobeutopiatype1
-- xorg.fontarabicmisc
-- xorg.fontbh100dpi
-- xorg.fontbh75dpi
-- xorg.fontbhlucidatypewriter100dpi
-- xorg.fontbhlucidatypewriter75dpi
-- xorg.fontbhttf
-- xorg.fontbhtype1
-- xorg.fontbitstream100dpi
-- xorg.fontbitstream75dpi
-- xorg.fontbitstreamspeedo
-- xorg.fontbitstreamtype1
-- xorg.fontcronyxcyrillic
-- xorg.fontcursormisc
-- xorg.fontdaewoomisc
-- xorg.fontdecmisc
-- xorg.fontibmtype1
-- xorg.fontisasmisc
-- xorg.fontjismisc
-- xorg.fontmicromisc
-- xorg.fontmisccyrillic
-- xorg.fontmiscethiopic
-- xorg.fontmiscmeltho
-- xorg.fontmiscmisc
-- xorg.fontmuttmisc
-- xorg.fontschumachermisc
-- xorg.fontscreencyrillic
-- xorg.fontsonymisc
-- xorg.fontsunmisc
-- xorg.fontutil
-- xorg.fontwinitzkicyrillic
-- xorg.fontxfree86type1
-- xwayland
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241037
+base-commit: 370b624cdcb95d860aede9e5d327106d71cf9e93
