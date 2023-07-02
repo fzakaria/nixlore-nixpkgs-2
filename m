@@ -1,16 +1,19 @@
-From: "hulr" <hulr@users.noreply.github.com>
+From: "gabriel-doriath-dohler" <gabriel-doriath-dohler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stone-kingdoms: init at 0.5.0
-Date: Sun, 02 Jul 2023 20:45:31 +0000
-Message-ID: <240975.c1616812882@nixpkgs.nixlore.dev>
-In-Reply-To: <240975@nixpkgs.nixlore.dev>
-References: <240975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mchprs: init at 0.4.1, nixos/mchprs: init module
+Date: Sun, 02 Jul 2023 21:01:35 +0000
+Message-ID: <240913.c1616817675@nixpkgs.nixlore.dev>
+In-Reply-To: <240913@nixpkgs.nixlore.dev>
+References: <240913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240975#issuecomment-1616812882
-X-GitHub-Login: hulr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240913#issuecomment-1616817675
+X-GitHub-Login: gabriel-doriath-dohler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Flathub it is also listed with Apache License 2.0: https://flathub.org/apps/io.gitlab.stone_kingdoms.StoneKingdoms
-Stone Kingdom uses image assets which are property of Firefly Studios according to the README: https://gitlab.com/stone-kingdoms/stone-kingdoms/-/blob/0.5.0/README.md
+Tested basic functionality on x86_64-linux.
+No options for luckperms are provided. It could be a good idea to handle the password for the luckperms DB.
+NixOS tests are difficult because no equivalent of mcrcon exist for MCHPRS.
+The module contains many options, but they are required for starting the service.
+Maybe further hardening is possible? Idk.
