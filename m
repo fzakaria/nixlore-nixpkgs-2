@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: Relate import services to zfs-import.target instead of local-fs
-Date: Sun, 02 Jul 2023 19:12:04 +0000
-Message-ID: <227208.rc1249710546@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 19:19:44 +0000
+Message-ID: <227208.rc1249717348@nixpkgs.nixlore.dev>
 In-Reply-To: <227208.rc1174021248@nixpkgs.nixlore.dev>
 References: <227208@nixpkgs.nixlore.dev> <227208.rc1174021248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208#discussion_r1249710546
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208#discussion_r1249717348
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +          targets.zfs-import.wantedBy = [ "zfs.target" ];
 > +          targets.zfs.wantedBy = [ "initrd.target" ];
 
-> @flokli Is there a problem with this?
-
-I don't know, I mostly wanted to make sure we can still boot even with a degraded pool. You don't want your machine to be unbootable just because one disk doesn't come back after a reboot.
-
-If you're certain this still works, feel free to mark this thread as resolved :-)
+Well the logic for handling a degraded pool is in the import service itself, so I don't think that concern has to do with the target ordering.
