@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revolt-desktop: Use Ozone if NIXOS_OZONE_WL set
-Date: Sun, 02 Jul 2023 15:20:57 +0000
-Message-ID: <238646.c1616700456@nixpkgs.nixlore.dev>
-In-Reply-To: <238646@nixpkgs.nixlore.dev>
-References: <238646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitrokey-app2: init at 2.0.1
+Date: Sun, 02 Jul 2023 15:35:17 +0000
+Message-ID: <239052.rc1249580556@nixpkgs.nixlore.dev>
+In-Reply-To: <239052.patch.db1c2446f84f@nixpkgs.nixlore.dev>
+References: <239052@nixpkgs.nixlore.dev> <239052.patch.db1c2446f84f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238646#issuecomment-1616700456
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239052#discussion_r1249580556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #241129
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40599,6 +40599,21 @@ with pkgs;
+> [...]
+> +          withMultimedia = true;
+> +          withLocation = true;
+> +          withSerialPort = true;
+> +          withTools = true;
+> +        };
+> +      };
+> +    };
+> +  in python'.pkgs.callPackage ../tools/security/nitrokey-app2 { };
+
+Please move this in the application file
