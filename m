@@ -1,15 +1,41 @@
 From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into tqsl
-Date: Sun, 02 Jul 2023 07:40:11 +0000
-Message-ID: <241056.patch.f9459bad1f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <241056@nixpkgs.nixlore.dev>
-References: <241056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gridtracker: add wrapGAppsHook
+Date: Sun, 02 Jul 2023 07:42:58 +0000
+Message-ID: <241057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241056/commits/f9459bad1f8a738cbaa271c18bd8ee3007887d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241057
 X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f9459bad1f8a738cbaa271c18bd8ee3007887d9a is a merge and has no patch of its own.]
+###### Description of changes
+
+Added wrapGAppsHook as a native build input to allow gsettings schema objects to work on non-gnome desktops.
+- Previously unable to open viewer to link tqsl bin in settings > logging > LOTW > TQSL Path
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241057
+base-commit: a34d3c15d97c214ad9ce41f349abf7e46d7330bd
