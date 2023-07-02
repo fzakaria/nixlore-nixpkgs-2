@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xorg.*: update all individual apps
-Date: Sun, 02 Jul 2023 08:42:53 +0000
-Message-ID: <241012.merged.1688287373@nixpkgs.nixlore.dev>
-In-Reply-To: <241012@nixpkgs.nixlore.dev>
-References: <241012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] diffoscope: 233 -> 243
+Date: Sun, 02 Jul 2023 08:45:43 +0000
+Message-ID: <240865.r1509506416@nixpkgs.nixlore.dev>
+In-Reply-To: <240865@nixpkgs.nixlore.dev>
+References: <240865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241012
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240865#pullrequestreview-1509506416
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c51734bcecc6452c3c6c627811d9cde20fd119.
+Approved.
+
+Perfect. Thanks for splitting the commits, made my life easier :)
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
