@@ -1,40 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] GNOME updates 2023-07-02
-Date: Sun, 02 Jul 2023 15:32:20 +0000
-Message-ID: <241132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_gnome.eog:_44.2_=E2=86=92_44.3?=
+Date: Sun, 02 Jul 2023 15:32:21 +0000
+Message-ID: <241132.patch.d18d1d0cb044@nixpkgs.nixlore.dev>
+In-Reply-To: <241132@nixpkgs.nixlore.dev>
+References: <241132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241132/commits/d18d1d0cb0443aaf02271af0a7749adca4c0a42e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-(I am offline in the next few hours due to timezone and might not address your review fast)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/eog/-/compare/44.2...44.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241132
-base-commit: c4ca94c154fffb08465ffd6664c9a51290b60895
+ pkgs/desktops/gnome/core/eog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
+index eadf77adbee6..d52dd04a4a19 100644
+--- a/pkgs/desktops/gnome/core/eog/default.nix
++++ b/pkgs/desktops/gnome/core/eog/default.nix
+@@ -31,13 +31,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eog";
+-  version = "44.2";
++  version = "44.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-Ro9Tn2tn7kYYgXDyREgMwxHdHv5Hhv4VVL/+JqZccsQ=";
++    sha256 = "sha256-1rLXD0tDL/jPSUyPkCmyYh0I54F5ODF9ZAY65sTanYw=";
+   };
+ 
+   patches = [
