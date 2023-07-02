@@ -1,15 +1,15 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Merge master into staging-next
-Date: Sun, 02 Jul 2023 09:32:49 +0000
-Message-ID: <241074.patch.e893a5d9963d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge staging-next into staging
+Date: Sun, 02 Jul 2023 09:32:50 +0000
+Message-ID: <241074.patch.7d004fd5eae1@nixpkgs.nixlore.dev>
 In-Reply-To: <241074@nixpkgs.nixlore.dev>
 References: <241074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/e893a5d9963d259c0bc3ded31d597df9ddfe0957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241074/commits/7d004fd5eae10fe112c635bd4617d6b9c89f4792
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e893a5d9963d259c0bc3ded31d597df9ddfe0957 is a merge and has no patch of its own.]
+[nixlore: commit 7d004fd5eae10fe112c635bd4617d6b9c89f4792 is a merge and has no patch of its own.]
