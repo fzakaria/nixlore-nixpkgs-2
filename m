@@ -1,15 +1,22 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Remove fetchurl of SourceForge snapshots
-Date: Sun, 02 Jul 2023 00:13:39 +0000
-Message-ID: <240866.closed.1688256819@nixpkgs.nixlore.dev>
-In-Reply-To: <240866@nixpkgs.nixlore.dev>
-References: <240866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] catppuccin-sddm: init unstable-2022-12-03
+Date: Sun, 02 Jul 2023 00:14:13 +0000
+Message-ID: <240990.rc1249024053@nixpkgs.nixlore.dev>
+In-Reply-To: <240990.rc1249011033@nixpkgs.nixlore.dev>
+References: <240990@nixpkgs.nixlore.dev> <240990.rc1249011033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240866
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240990#discussion_r1249024053
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -235,6 +235,7 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+>    # Not a library, but we do want it to be built for every qt version there
+>    # is, to allow users to choose the right build if needed.
+>    sddm = callPackage ../applications/display-managers/sddm { };
+> +  sddm-catppuccin = callPackage ../applications/display-managers/sddm/sddm-catppuccin.nix {};
+
+it has been moved to the top-level and renamed to fit in with the other catppuccin themes.
