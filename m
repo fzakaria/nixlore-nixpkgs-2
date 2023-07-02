@@ -1,42 +1,46 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FinanceQuote: 1.56 -> 1.57
-Date: Sun, 02 Jul 2023 10:13:44 +0000
-Message-ID: <241080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FinanceQuote: 1.56 -> 1.57
+Date: Sun, 02 Jul 2023 10:13:45 +0000
+Message-ID: <241080.patch.47b4b9fc9fb2@nixpkgs.nixlore.dev>
+In-Reply-To: <241080@nixpkgs.nixlore.dev>
+References: <241080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241080/commits/47b4b9fc9fb2871e538f70348775db351803d7d9
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Changelog: https://github.com/finance-quote/finance-quote/releases/tag/v1.57
-- Adds modules yahooweb, googleweb, marketwatch
-- Fixes a few bugs affecting yahoo_json, aex, unbreaks Fool, among others.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241080
-base-commit: 6ca2822b7ca4b43eb941e8ca3f5a61af37e3b397
+ pkgs/top-level/perl-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index bf94343be2f7..e02d3fc2d16a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9870,17 +9870,18 @@ with self; {
+     };
+   };
+ 
+-  FinanceQuote = buildPerlPackage {
++  FinanceQuote = buildPerlPackage rec {
+     pname = "Finance-Quote";
+-    version = "1.56";
++    version = "1.57";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-1.56.tar.gz";
+-      hash = "sha256-ER1vBY5kZLdIXAGPidDhiR/OC5aNnG+6G/JU1hLHpKs=";
++      url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-${version}.tar.gz";
++      hash = "sha256-dm7dUw+RRp+MGiU6nVs4jX167PTMiihFL0SHASOTQs4=";
+     };
+     buildInputs = [ DateManip DateRange DateSimple DateTime DateTimeFormatISO8601 StringUtil TestKwalitee TestPerlCritic TestPod TestPodCoverage ];
+-    propagatedBuildInputs = [ DateTimeFormatStrptime Encode HTMLTableExtract HTMLTokeParserSimple HTMLTree HTMLTreeBuilderXPath HTTPCookies JSON IOCompress LWPProtocolHttps Readonly StringUtil SpreadsheetXLSX TextTemplate TryTiny WebScraper XMLLibXML libwwwperl ];
++    propagatedBuildInputs = [ DateManip DateTimeFormatStrptime Encode HTMLTableExtract HTMLTokeParserSimple HTMLTree HTMLTreeBuilderXPath HTTPCookies JSON IOCompress IOString LWPProtocolHttps Readonly StringUtil SpreadsheetXLSX TextTemplate TryTiny WebScraper XMLLibXML libwwwperl ];
+     meta = {
+       homepage = "https://finance-quote.sourceforge.net/";
++      changelog = "https://github.com/finance-quote/finance-quote/releases/tag/v${version}";
+       description = "Get stock and mutual fund quotes from various exchanges";
+       license = with lib.licenses; [ gpl2Plus ];
+       maintainers = with lib.maintainers; [ nevivurn ];
