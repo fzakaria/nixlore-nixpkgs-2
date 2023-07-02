@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mruby: refactor and adopt
-Date: Sun, 02 Jul 2023 01:00:58 +0000
-Message-ID: <238276.merged.1688259658@nixpkgs.nixlore.dev>
-In-Reply-To: <238276@nixpkgs.nixlore.dev>
-References: <238276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Sun, 02 Jul 2023 08:26:54 +0000
+Message-ID: <238154.c1616444736@nixpkgs.nixlore.dev>
+In-Reply-To: <238154@nixpkgs.nixlore.dev>
+References: <238154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238276
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#issuecomment-1616444736
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e0148455252e3290867c8cf5317719db7a972e.
+```nix
++ lib.optionalString (targetPlatform != hostPlatform && withoutTargetLibc && enableShared)
+  (lib.optionalString (!stdenv.targetPlatform.isPower) ''
+    echo 'libgcc.a: crti.o crtn.o' >> libgcc/Makefile.in
+  '' + ''
+    echo 'SHLIB_LC=' >> libgcc/Makefile.in
+  '')
+```
+
+It's a very scary hack to change `libgcc`. Whould be nice to have it upstreamed in some form.
