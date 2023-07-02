@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.67.1 -> 1.68.0
-Date: Sun, 02 Jul 2023 11:02:07 +0000
-Message-ID: <241079.merged.1688295727@nixpkgs.nixlore.dev>
-In-Reply-To: <241079@nixpkgs.nixlore.dev>
-References: <241079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: init at 23.1-alpha1
+Date: Sun, 02 Jul 2023 11:09:14 +0000
+Message-ID: <241081.c1616602103@nixpkgs.nixlore.dev>
+In-Reply-To: <241081@nixpkgs.nixlore.dev>
+References: <241081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241079
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241081#issuecomment-1616602103
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e7a61c903290abde9503d5976b1d299d9329327.
+Result of `nixpkgs-review pr 241081` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- halloy
