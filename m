@@ -1,15 +1,23 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Sun, 02 Jul 2023 15:31:19 +0000
-Message-ID: <239722.c1616703413@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: use optionalString instead of 'then ""'
+Date: Sun, 02 Jul 2023 17:03:08 +0000
+Message-ID: <239624.rc1249633995@nixpkgs.nixlore.dev>
+In-Reply-To: <239624.rc1241722114@nixpkgs.nixlore.dev>
+References: <239624@nixpkgs.nixlore.dev> <239624.rc1241722114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1616703413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239624#discussion_r1249633995
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pennae are you fine in only providing the `allUnique` function? the `allUniqueBy` seems unclear. shure we could filter things, but maybe its better to to this beforehand as it becomes more clear.
+> diff --git a/nixos/modules/services/misc/cgminer.nix b/nixos/modules/services/misc/cgminer.nix
+> @@ -11,7 +11,7 @@ let
+>      mapAttrsToList (n: v: ''"${n}": "${(concatStringsSep "," (map convType v))}"'')
+>        (foldAttrs (n: a: [n] ++ a) [] cfg.hardware);
+>    mergedConfig = with builtins;
+> -    mapAttrsToList (n: v: ''"${n}":  ${if isBool v then "" else ''"''}${convType v}${if isBool v then "" else ''"''}'')
+> +    mapAttrsToList (n: v: ''"${n}":  ${if isBool v then (convType v) else ''"${convType v}"''}'')
+
+i am applying your suggestions. and will squash before merging.
