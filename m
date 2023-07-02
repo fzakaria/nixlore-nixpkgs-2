@@ -1,38 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy3Packages.skia-pathops: mark broken, update homepage
-Date: Sun, 02 Jul 2023 14:23:39 +0000
-Message-ID: <241114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy3Packages.skia-pathops: mark broken, update homepage
+Date: Sun, 02 Jul 2023 14:23:40 +0000
+Message-ID: <241114.patch.77777777dc42@nixpkgs.nixlore.dev>
+In-Reply-To: <241114@nixpkgs.nixlore.dev>
+References: <241114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241114/commits/77777777dc42299b7efdf4be48e50978b938bd0d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241114
-base-commit: 6788909b8f81eb0749da3e21805da5388fe99af7
+ pkgs/development/python-modules/skia-pathops/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+index 9cb4775fa13c..0fefc6d41f7c 100644
+--- a/pkgs/development/python-modules/skia-pathops/default.nix
++++ b/pkgs/development/python-modules/skia-pathops/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , cython
++, isPyPy
+ , ninja
+ , setuptools-scm
+ , setuptools
+@@ -50,8 +51,10 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Python access to operations on paths using the Skia library";
+-    homepage = "https://skia.org/dev/present/pathops";
++    homepage = "https://github.com/fonttools/skia-pathops";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.BarinovMaxim ];
++    # ERROR at //gn/BUILDCONFIG.gn:87:14: Script returned non-zero exit code.
++    broken = isPyPy;
+   };
+ }
