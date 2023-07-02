@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nose3: init at 1.3.8
-Date: Sun, 02 Jul 2023 13:06:12 +0000
-Message-ID: <240416.merged.1688303172@nixpkgs.nixlore.dev>
-In-Reply-To: <240416@nixpkgs.nixlore.dev>
-References: <240416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix tuxedo-keyboard build on kernel >= 6.4
+Date: Sun, 02 Jul 2023 13:38:55 +0000
+Message-ID: <240276.rc1249532425@nixpkgs.nixlore.dev>
+In-Reply-To: <240276.patch.1e22535540fa@nixpkgs.nixlore.dev>
+References: <240276@nixpkgs.nixlore.dev> <240276.patch.1e22535540fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240416
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240276#discussion_r1249532425
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79809c44a8f0961b7ec816a2ca0d7940ef197b02.
+> diff --git a/pkgs/os-specific/linux/tuxedo-keyboard/default.nix b/pkgs/os-specific/linux/tuxedo-keyboard/default.nix
+> @@ -2,15 +2,17 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tuxedo-keyboard-${kernel.version}";
+> -  version = "3.2.5";
+> +  version = "unstable-2023-06-19";
+
+nit: Can you add a comment here that we only use master, because the most recent version is not compatible to 6.4?
