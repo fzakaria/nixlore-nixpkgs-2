@@ -1,107 +1,56 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `mbuffer`: cross-compiled libgcc_s.so.1 must be built with glibc headers for pthread_cleanup_push() to work
-Date: Fri, 30 Jun 2023 21:43:11 +0000
-Message-ID: <213453.c1615220858@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 04:03:06 +0000
+Message-ID: <213453.c1616346163@nixpkgs.nixlore.dev>
 In-Reply-To: <213453@nixpkgs.nixlore.dev>
 References: <213453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213453#issuecomment-1615220858
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213453#issuecomment-1616346163
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With that PR, I'm seeing this on both `aarch64-linux` (a Raspberry Pi CM4) and with QEMU on `x86_64-linux`:
+Well it's finding `libgcc_s.so` now, so there's clearly some other problem with `mbuffer` addition to that.
 
-```console
-$ nix build .#pkgsCross.aarch64-multiplatform.mbuffer
+> With that PR, I'm seeing this on both `aarch64-linux` (a Raspberry Pi CM4) and with QEMU on `x86_64-linux`:
 
-$ echo "hello" | result/bin/mbuffer
-hello
-Trace/breakpoint trap (core dumped)
+> Module libgcc_s.so.1 without build-id.
 
-$ echo $?
-133
+> Module /nix/store/ifwgjiqa6rwdw8r1y4qimmc53p79709h-aarch64-unknown-linux-gnu-stage-static-gcc-12.3.0-libgcc/lib/libgcc_s.so.1 without build-id.
+
+When I run it with `dontStrip=true` I even get line numbers from *inside* `libgcc`:
 ```
-
-Log from aarch64 machine:
-
+Thread 3 "mbuffer" received signal SIGTRAP, Trace/breakpoint trap.
+[Switching to Thread 0xfffff255d1a0 (LWP 11182)]
+0x0000fffff1d1df74 in uw_init_context_1 (context=context@entry=0xfffff255bea0, outer_cfa=outer_cfa@entry=0xfffff255c620, outer_ra=0xfffff79a77a4 <__pthread_unwind+52>) at ../../../gcc-12.3.0/libgcc/unwind-dw2.c:1593
 ```
-Process 8391 (mbuffer) of user 1000 dumped core.
-
-Module libgcc_s.so.1 without build-id.
-Module mbuffer without build-id.
-Stack trace of thread 8393:
-#0  0x0000007f91cddf74 uw_init_context_1 (libgcc_s.so.1 + 0xdf74)
-#1  0x0000007f91cde5e4 _Unwind_ForcedUnwind (libgcc_s.so.1 + 0xe5e4)
-#2  0x0000007f952a7278 __pthread_unwind (libc.so.6 + 0x87278)
-#3  0x0000007f9529f508 pthread_exit (libc.so.6 + 0x7f508)
-#4  0x000000000040ab44 readBlock (mbuffer + 0xab44)
-#5  0x000000000040ad5c inputThread (mbuffer + 0xad5c)
-#6  0x0000007f9529e630 start_thread (libc.so.6 + 0x7e630)
-#7  0x0000007f95306e9c thread_start (libc.so.6 + 0xe6e9c)
-
-Stack trace of thread 8392:
-#0  0x0000007f958d3a50 n/a (n/a + 0x0)
-#1  0x0000007f958c05a4 n/a (n/a + 0x0)
-#2  0x0000007f958c09f8 n/a (n/a + 0x0)
-#3  0x0000007f958c11d4 n/a (n/a + 0x0)
-#4  0x0000007f9534ddc4 do_dlsym (libc.so.6 + 0x12ddc4)
-#5  0x0000007f958b943c n/a (n/a + 0x0)
-#6  0x0000007f958b943c n/a (n/a + 0x0)
-ELF object binary architecture: AARCH64
+That line (`unwind-dw2.c:1593`) is the last line in the following snippet of code:
 ```
+static void __attribute__((noinline))
+uw_init_context_1 (struct _Unwind_Context *context,
+»       »          void *outer_cfa, void *outer_ra)
+{
+  void *ra = __builtin_extract_return_addr (__builtin_return_address (0));
+  _Unwind_FrameState fs;
+  _Unwind_SpTmp sp_slot;
+  _Unwind_Reason_Code code;
 
-Log from `x86_64-linux` machine with QEMU:
+  memset (context, 0, sizeof (struct _Unwind_Context));
+  context->ra = ra;
+  if (!ASSUME_EXTENDED_UNWIND_CONTEXT)
+    context->flags = EXTENDED_CONTEXT_BIT;
 
+  code = uw_frame_state_for (context, &fs);
+  gcc_assert (code == _URC_NO_REASON);
 ```
-Process 2387662 (qemu-aarch64) of user 1000 dumped core.
-                                                   
-Module /nix/store/gyg6zqfnx4250nkshaxsnp4x73hciwxa-mbuffer-aarch64-unknown-linux-gnu-20230301/bin/mbuffer without build-id.
-Module /nix/store/ifwgjiqa6rwdw8r1y4qimmc53p79709h-aarch64-unknown-linux-gnu-stage-static-gcc-12.3.0-libgcc/lib/libgcc_s.so.1 without build-id.
-Module libpcre2-8.so.0 without build-id.
-Module libgcc_s.so.1 without build-id.
-Module libnuma.so.1 without build-id.
-Module libcapstone.so.4 without build-id.
-Module libz.so.1 without build-id.
-Stack trace of thread 2387664:
-#0  0x00007fad663d9049 __sigsuspend (libc.so.6 + 0x39049)
-#1  0x000055af21f761f0 dump_core_and_abort (qemu-aarch64 + 0x2991f0)
-#2  0x000055af21f76575 handle_pending_signal (qemu-aarch64 + 0x299575)
-#3  0x000055af21f78235 process_pending_signals (qemu-aarch64 + 0x29b235)
-#4  0x000055af21d479fa cpu_loop (qemu-aarch64 + 0x6a9fa)
-#5  0x000055af21f804a1 clone_func (qemu-aarch64 + 0x2a34a1)
-#6  0x00007fad66425e24 start_thread (libc.so.6 + 0x85e24)
-#7  0x00007fad664a79b0 __clone3 (libc.so.6 + 0x1079b0)
+... so `libgcc` is deliberately `assert()`ing here due to `_URC_NO_REASON`.
 
-Stack trace of thread 2387663:
-#0  0x00007fad6649fd8d syscall (libc.so.6 + 0xffd8d)
-#1  0x000055af21fbbeda qemu_event_wait (qemu-aarch64 + 0x2deeda)
-#2  0x000055af21fc3ea2 call_rcu_thread (qemu-aarch64 + 0x2e6ea2)
-#3  0x000055af21fbad58 qemu_thread_start (qemu-aarch64 + 0x2ddd58)
-#4  0x00007fad66425e24 start_thread (libc.so.6 + 0x85e24)
-#5  0x00007fad664a79b0 __clone3 (libc.so.6 + 0x1079b0)
+Grepping through the `gcc` docs turns up:
 
-Stack trace of thread 2387665:
-#0  0x00007fad66422a36 __futex_abstimed_wait_common (libc.so.6 + 0x82a36)
-#1  0x00007fad66425228 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x85228)
-#2  0x000055af21fbb86b qemu_cond_wait_impl (qemu-aarch64 + 0x2de86b)
-#3  0x000055af21d459f7 cpu_exec_start (qemu-aarch64 + 0x689f7)
-#4  0x000055af21d47908 cpu_loop (qemu-aarch64 + 0x6a908)
-#5  0x000055af21f804a1 clone_func (qemu-aarch64 + 0x2a34a1)
-#6  0x00007fad66425e24 start_thread (libc.so.6 + 0x85e24)
-#7  0x00007fad664a79b0 __clone3 (libc.so.6 + 0x1079b0)
+> If the frame can be decoded, the register save addresses should be updated in @var{fs} and the macro should evaluate to @code{_URC_NO_REASON}.
 
-Stack trace of thread 2387662:
-#0  0x000055af21d469d6 safe_syscall_base (qemu-aarch64 + 0x699d6)
-#1  0x000055af21f827fd do_futex.constprop.0 (qemu-aarch64 + 0x2a57fd)
-#2  0x000055af21f8cbba do_syscall1.constprop.0 (qemu-aarch64 + 0x2afbba)
-#3  0x000055af21f9195e do_syscall (qemu-aarch64 + 0x2b495e)
-#4  0x000055af21d479c7 cpu_loop (qemu-aarch64 + 0x6a9c7)
-#5  0x000055af21d43736 main (qemu-aarch64 + 0x66736)
-#6  0x00007fad663c3ace __libc_start_call_main (libc.so.6 + 0x23ace)
-#7  0x00007fad663c3b89 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x23b89)
-#8  0x000055af21d43e75 _start (qemu-aarch64 + 0x66e75)
-ELF object binary architecture: AMD x86-64
-```
+This is happening because `mbuffer` uses `pthread_cleanup_push()`.  Once you do that, glibc needs to unwind the stack frame of any thread that calls `pthread_exit()`.  And unwinders are a giant headache.
+
+I'm afraid that's all I've got here.  I've removed the closed-by from #238154 since it was only part of the problem here.
