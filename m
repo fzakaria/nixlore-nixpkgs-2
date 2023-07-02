@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jaraco_collections: 3.8.0 -> 4.3.0
-Date: Sun, 02 Jul 2023 08:50:14 +0000
-Message-ID: <240861.rc1249362324@nixpkgs.nixlore.dev>
-In-Reply-To: <240861.patch.bdc849902634@nixpkgs.nixlore.dev>
-References: <240861@nixpkgs.nixlore.dev> <240861.patch.bdc849902634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ShellCheck_0_8_0: remove
+Date: Sun, 02 Jul 2023 08:51:22 +0000
+Message-ID: <240988.merged.1688287882@nixpkgs.nixlore.dev>
+In-Reply-To: <240988@nixpkgs.nixlore.dev>
+References: <240988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240861#discussion_r1249362324
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240988
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaraco_collections/default.nix b/pkgs/development/python-modules/jaraco_collections/default.nix
-> @@ -22,9 +23,12 @@ buildPythonPackage rec {
->    '';
->  
->    nativeBuildInputs = [
-> +    setuptools
->      setuptools-scm
->    ];
->  
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-
-```suggestion
-  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-```
+Merged into haskell-updates as 18ff756909d94a3ec1cd97da20c14eaec56b002a.
