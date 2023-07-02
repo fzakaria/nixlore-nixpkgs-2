@@ -1,40 +1,90 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wazero: init at 1.2.1
-Date: Sun, 02 Jul 2023 20:42:29 +0000
-Message-ID: <241171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wazero: init at 1.2.1
+Date: Sun, 02 Jul 2023 20:42:30 +0000
+Message-ID: <241171.patch.bce4ab5812fd@nixpkgs.nixlore.dev>
+In-Reply-To: <241171@nixpkgs.nixlore.dev>
+References: <241171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241171/commits/bce4ab5812fde862ae0ef6b153af285cfda22533
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/tetratelabs/wazero
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241171
-base-commit: 6aba09948d801adb019a162c7363227fd43680c0
+ .../interpreters/wazero/default.nix           | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/interpreters/wazero/default.nix
+
+diff --git a/pkgs/development/interpreters/wazero/default.nix b/pkgs/development/interpreters/wazero/default.nix
+new file mode 100644
+index 000000000000..ab43d96db745
+--- /dev/null
++++ b/pkgs/development/interpreters/wazero/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, wazero
++}:
++
++buildGoModule rec {
++  pname = "wazero";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "tetratelabs";
++    repo = "wazero";
++    rev = "v${version}";
++    hash = "sha256-u9VsSV+pdyBnAmT910SOL1I8tpDCYAWFTfWkWTNWQVs=";
++  };
++
++  vendorHash = null;
++
++  subPackages = [
++    "cmd/wazero"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/tetratelabs/wazero/internal/version.version=${version}"
++  ];
++
++  checkFlags = [
++    # fails when version is specified
++    "-skip=TestCompile|TestRun"
++  ];
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = wazero;
++      command = "wazero version";
++    };
++  };
++
++  meta = with lib; {
++    description = "A zero dependency WebAssembly runtime for Go developers";
++    homepage = "https://github.com/tetratelabs/wazero";
++    changelog = "https://github.com/tetratelabs/wazero/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e1e5ba389773..67a4cbed80eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17050,6 +17050,8 @@ with pkgs;
+ 
+   vyper = with python3Packages; toPythonApplication vyper;
+ 
++  wazero = callPackage ../development/interpreters/wazero { };
++
+   wcc = callPackage ../development/compilers/wcc { };
+ 
+   wla-dx = callPackage ../development/compilers/wla-dx { };
