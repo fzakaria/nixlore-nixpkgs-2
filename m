@@ -1,27 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-sliding-sync: init at 0.99.3
-Date: Sun, 02 Jul 2023 23:16:06 +0000
-Message-ID: <241179.rc1249879530@nixpkgs.nixlore.dev>
-In-Reply-To: <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
-References: <241179@nixpkgs.nixlore.dev> <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jul 2023 23:19:51 +0000
+Message-ID: <241179.c1616968487@nixpkgs.nixlore.dev>
+In-Reply-To: <241179@nixpkgs.nixlore.dev>
+References: <241179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#discussion_r1249879530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#issuecomment-1616968487
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    hash = "sha256-lmmOq0gkvrIXQmy3rbTga0cC85t0LWjDOqrH1NWUpdA=";
-> +  };
-> +
-> +  vendorHash = "sha256-447P2TbBUEHmHubHiiZCrFVCj2/tmEuYFzLo27UyCk4=";
-> +
-> +  postInstall = ''
-> +    rm $out/bin/testmigration
-> +  '';
-
-Lacks a reason for the removal.
+And the commit message should say `init`, not `ini`.
