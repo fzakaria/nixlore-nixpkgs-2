@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-redis: 4.5.5.2 -> 4.6.0.1
-Date: Mon, 03 Jul 2023 08:40:08 +0000
-Message-ID: <241241.patch.bfdae37ecaa7@nixpkgs.nixlore.dev>
-In-Reply-To: <241241@nixpkgs.nixlore.dev>
-References: <241241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.util-dfm: 1.2.8 -> 1.2.12; dde-file-manager: 6.0.15 -> 6.0.23
+Date: Mon, 03 Jul 2023 08:40:28 +0000
+Message-ID: <241242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241241/commits/bfdae37ecaa7874f97b182e5726a498c708350c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241242
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/linuxdeepin/dde-file-manager/compare/6.0.15...6.0.23
 
-diff --git a/pkgs/development/python-modules/types-redis/default.nix b/pkgs/development/python-modules/types-redis/default.nix
-index 58df025b19b4..c2ae93e3698f 100644
---- a/pkgs/development/python-modules/types-redis/default.nix
-+++ b/pkgs/development/python-modules/types-redis/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-redis";
--  version = "4.5.5.2";
-+  version = "4.6.0.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-L+gvN02d3fAH3q8j2B/dz9lSPZUivxFSPFxDvFsnCZ4=";
-+    hash = "sha256-ElTVJd56ReLvqstpaeZ60d1cw1mgkgIiAFg6PwSGhmk=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241242
+base-commit: dd9fcc40b72f2eba0d61447d954f016e29642c3e
