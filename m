@@ -1,69 +1,45 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-maintenance-mode: fix build
-Date: Mon, 03 Jul 2023 01:33:23 +0000
-Message-ID: <241199.patch.06a0c1c7e479@nixpkgs.nixlore.dev>
-In-Reply-To: <241199@nixpkgs.nixlore.dev>
-References: <241199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "lemmy: Support secret options"
+Date: Mon, 03 Jul 2023 01:34:50 +0000
+Message-ID: <241200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241199/commits/06a0c1c7e47934ead76bf1065d6954e52b93e255
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241200
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can't be tested using pythonImportsCheck because it can't be imported
-without being inside of a Django app.
----
- .../django-maintenance-mode/default.nix       | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/django-maintenance-mode/default.nix b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-index 36b72c586d97..8dd2ad71b242 100644
---- a/pkgs/development/python-modules/django-maintenance-mode/default.nix
-+++ b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-@@ -1,9 +1,10 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , buildPythonPackage
--, pytest
- , django
- , python-fsutil
-+, python
- , pythonOlder
- }:
- 
-@@ -21,18 +22,26 @@ buildPythonPackage rec {
-     hash = "sha256-Mcj8O20hCINGf5T3PCG9jq0onSrm4R+Ke5CLMqMDmuU=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-broken-test.patch";
-+      url = "https://github.com/fabiocaccamo/django-maintenance-mode/commit/68cde8d9ceef00eeaa2068f420698c1c562fa9fc.patch";
-+      hash = "sha256-K/zYYkcnmWGc7Knz4l9PgvUtT0IccPRXc3UFriC1ldc=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     django
-     python-fsutil
-   ];
- 
--  nativeCheckInputs = [
--    pytest
--  ];
-+  checkPhase = ''
-+    runHook preCheck
- 
--  pythonImportsCheck = [
--    "maintenance_mode"
--  ];
-+    ${python.interpreter} runtests.py
-+
-+    runHook postCheck
-+  '';
- 
-   meta = with lib; {
-     description = "Shows a 503 error page when maintenance-mode is on";
+Revert "lemmy: Support secret options"
+
+This reverts commit ee5cc38432031b66e7fe395b14235eeb4b2b0d6e (https://github.com/NixOS/nixpkgs/pull/239713).
+
+Merging declarative NixOS configuration with out of store files is something that, afaik, we don't do anywhere else.
+This breaks normal purity/reproducibility guarantees offered by the NixOS module system.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241200
+base-commit: ee5cc38432031b66e7fe395b14235eeb4b2b0d6e
