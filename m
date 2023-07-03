@@ -1,22 +1,21 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passage: use getopt from nix on darwin
-Date: Mon, 03 Jul 2023 15:15:54 +0000
-Message-ID: <241293.rc1251025100@nixpkgs.nixlore.dev>
-In-Reply-To: <241293.rc1251018514@nixpkgs.nixlore.dev>
-References: <241293@nixpkgs.nixlore.dev> <241293.rc1251018514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitrs: init at 0.3.6
+Date: Mon, 03 Jul 2023 15:17:52 +0000
+Message-ID: <241290.r1511400602@nixpkgs.nixlore.dev>
+In-Reply-To: <241290@nixpkgs.nixlore.dev>
+References: <241290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241293#discussion_r1251025100
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241290#pullrequestreview-1511400602
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
-> @@ -22,15 +23,21 @@ stdenv.mkDerivation {
->      sha256 = "1val8wl9kzlxj4i1rrh2iiyf97w9akffvr0idvbkdb09hfzz4lz8";
->    };
->  
-> +  patches = lib.optional stdenv.isDarwin [ ./darwin-getopt-path.patch ];
+Approved.
 
-Ah right, we can actually patch this on all platforms if we want as it's just unused on others.
+Awesome!
+
+I will wait for ofborg to finish successfully and then merge :)
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
