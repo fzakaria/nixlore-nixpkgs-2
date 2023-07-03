@@ -1,17 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/*: unhide remaining systemd stage-1 options
-Date: Mon, 03 Jul 2023 12:44:31 +0000
-Message-ID: <240601.c1618192412@nixpkgs.nixlore.dev>
-In-Reply-To: <240601@nixpkgs.nixlore.dev>
-References: <240601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] proxmox-backup-client: 2.4.1 -> 3.0.1, some quality-of-life improvements
+Date: Mon, 03 Jul 2023 13:03:08 +0000
+Message-ID: <240559.c1618221401@nixpkgs.nixlore.dev>
+In-Reply-To: <240559@nixpkgs.nixlore.dev>
+References: <240559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240601#issuecomment-1618192412
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240559#issuecomment-1618221401
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you indicate in the option descriptions for bcache, lvm, and swraid that the options are only relevant in systemd initrd?
-
-For all options not under `boot.initrd.systemd.*`, I've now added descriptions indicating they will only be used with systemd stage-1, based on what was in the existing descriptions in `boot.initrd.services.udev`
+Just pushed another commit adding some documentation/comments to the patches as requested.
