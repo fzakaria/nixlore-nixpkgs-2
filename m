@@ -1,15 +1,27 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proxmox-backup-client: 2.4.1 -> 3.0.1, some quality-of-life improvements
-Date: Mon, 03 Jul 2023 13:03:08 +0000
-Message-ID: <240559.c1618221401@nixpkgs.nixlore.dev>
-In-Reply-To: <240559@nixpkgs.nixlore.dev>
-References: <240559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpattern: init at 1.9
+Date: Mon, 03 Jul 2023 13:24:46 +0000
+Message-ID: <240569.rc1250891841@nixpkgs.nixlore.dev>
+In-Reply-To: <240569.rc1249055299@nixpkgs.nixlore.dev>
+References: <240569@nixpkgs.nixlore.dev> <240569.rc1249055299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240559#issuecomment-1618221401
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240569#discussion_r1250891841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just pushed another commit adding some documentation/comments to the patches as requested.
+> diff --git a/pkgs/development/libraries/fpattern/default.nix b/pkgs/development/libraries/fpattern/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-/QvMQCmoocaXfDm3/c3IAPyfZqR6d7IiJ9UoFKZTpVI=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out $dev/include
+> +    cp *.c *.h $dev/include
+
+sigh...
