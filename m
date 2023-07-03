@@ -1,48 +1,28 @@
-From: "admercs" <admercs@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Visual Studio Code is broken after an update (again)
-Date: Mon, 03 Jul 2023 19:49:05 +0000
-Message-ID: <241337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
+Date: Mon, 03 Jul 2023 19:49:56 +0000
+Message-ID: <241313.c1619064926@nixpkgs.nixlore.dev>
+In-Reply-To: <241313@nixpkgs.nixlore.dev>
+References: <241313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241337
-X-GitHub-Login: admercs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1619064926
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Just another design:
+What can be done is naming the top level attribute molecule and have it reference molecule-plugins so when someone install molecule it get a working molecule + plugins. Something like we have for clang: clang is a top level attribute that pull a raw clang-unwrapped.
+We can't test plugins without molecule:
+https://github.com/ansible-community/molecule-plugins/blob/73bc48af6ea00a54ae9e4bcdcf02e918f45c31c8/src/molecule_plugins/docker/driver.py#L25-L27
+molecule is a package that provide core functionality so testing without molecule can't works.
+However molecule without molecule plugins can be tested by (and might be useful for) someone writing a custom plugin.
 
-VS Code (and VS Codium) opens with a blank white screen after installation. An Electron issue?
 
-### Steps To Reproduce
+The design you choosed is similar to python.withPackages (p: [ ansible ])
 
-`nixos-rebuild switch --upgrade`
+So just take note of my remark on commit notation and I will test when I get back to work.
 
-### Expected behavior
-
-I expect the app to open to the welcome screen.
-
-### Screenshots
-
-https://user-images.githubusercontent.com/65870/53285149-458b0f80-3755-11e9-94f8-9305116bf10d.png
-
-### Additional context
-
-This is a long-standing issue: https://github.com/NixOS/nixpkgs/issues/56236
-
-### Notify maintainers
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.36, NixOS, 23.05 (Stoat), 23.05.1501.0de86059128`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241337
+Do you want to implement (maybe in another PR) the install of specifics plugins:
+`pip3 install 'molecule-plugins[azure]'`
