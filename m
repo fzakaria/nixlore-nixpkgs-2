@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysubs2: init at 1.6.1
-Date: Mon, 03 Jul 2023 14:04:49 +0000
-Message-ID: <238877.c1618366921@nixpkgs.nixlore.dev>
-In-Reply-To: <238877@nixpkgs.nixlore.dev>
-References: <238877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gitrs: init at 0.3.6
+Date: Mon, 03 Jul 2023 14:09:23 +0000
+Message-ID: <238858.closed.1688393363@nixpkgs.nixlore.dev>
+In-Reply-To: <238858@nixpkgs.nixlore.dev>
+References: <238858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238877#issuecomment-1618366921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238858
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just squash merged to speed things up.
+Closed without merging.
