@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud25Packages.apps.recognize: init at 3.3.6
-Date: Mon, 03 Jul 2023 13:39:59 +0000
-Message-ID: <211631.c1618287489@nixpkgs.nixlore.dev>
-In-Reply-To: <211631@nixpkgs.nixlore.dev>
-References: <211631@nixpkgs.nixlore.dev>
+Subject: Re: msbuild fails in custom derivation with fontconfig and CSC errors
+Date: Mon, 03 Jul 2023 14:49:00 +0000
+Message-ID: <211666.c1618512966@nixpkgs.nixlore.dev>
+In-Reply-To: <211666@nixpkgs.nixlore.dev>
+References: <211666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211631#issuecomment-1618287489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211666#issuecomment-1618512966
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I might ask why add the packages to the user not the path of the phpfpm service?
-
-Updates sometimes break and having the package available makes it easier to fix up by hand. 
-
-> Also did you do something different on nixos-23.05 where nodejs 14 is not in the cache and marked as insecure?
-
-The app only support nodejs 14, so no.
+I also ran into this error when trying to package [UltimateZoneBuilder](https://git.do.srb2.org/STJr/UltimateZoneBuilder). Did you ever find a solution?
