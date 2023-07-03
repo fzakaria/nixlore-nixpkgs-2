@@ -1,39 +1,43 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8723bs-firmware: cleanup
-Date: Mon, 03 Jul 2023 14:28:06 +0000
-Message-ID: <241294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8723bs-firmware: cleanup
+Date: Mon, 03 Jul 2023 14:28:07 +0000
+Message-ID: <241294.patch.143869247eb7@nixpkgs.nixlore.dev>
+In-Reply-To: <241294@nixpkgs.nixlore.dev>
+References: <241294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241294/commits/143869247eb779a321544fbcff34fd9dd1cd647a
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Amends to: #237791
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241294
-base-commit: 9a72efb9225dfe812d5e082334b7a1596dd1b57b
+ nixos/modules/hardware/all-firmware.nix | 1 -
+ pkgs/top-level/aliases.nix              | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 75247286368b..9e7a01c58afe 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -55,7 +55,6 @@ in {
+         intel2200BGFirmware
+         rtl8192su-firmware
+         rt5677-firmware
+-        rtl8723bs-firmware
+         rtl8761b-firmware
+         rtw88-firmware
+         zd1211fw
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4c31867174f6..8e12893e27e0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1496,6 +1496,7 @@ mapAliases ({
+   rr-unstable = rr; # Added 2022-09-17
+   rssglx = throw "'rssglx' has been renamed to/replaced by 'rss-glx'"; # Converted to throw 2022-02-22
+   rssh = throw "rssh has been removed from nixpkgs: no upstream releases since 2012, several known CVEs"; # Added 2020-08-25
++  rtl8723bs-firmware = throw "rtl8723bs-firmware was added in mainline kernel version 4.12"; # Added 2023-07-03
+   rtv = throw "rtv was archived by upstream. Consider using tuir, an actively maintained fork"; # Added 2021-08-08
+   rtsp-simple-server = throw "rtsp-simple-server is rebranded as mediamtx, including default config path update"; # Added 2023-04-11
+   rubyMinimal = throw "rubyMinimal was removed due to being unused";
