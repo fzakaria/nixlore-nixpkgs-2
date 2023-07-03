@@ -1,19 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.0.7 -> 0.0.8
-Date: Mon, 03 Jul 2023 20:26:11 +0000
-Message-ID: <241319.rc1251260422@nixpkgs.nixlore.dev>
-In-Reply-To: <241319.rc1251214002@nixpkgs.nixlore.dev>
-References: <241319@nixpkgs.nixlore.dev> <241319.rc1251214002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxd: enable support for experimental LXD UI
+Date: Mon, 03 Jul 2023 20:28:34 +0000
+Message-ID: <241314.c1619118934@nixpkgs.nixlore.dev>
+In-Reply-To: <241314@nixpkgs.nixlore.dev>
+References: <241314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241319#discussion_r1251260422
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241314#issuecomment-1619118934
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-> @@ -18,7 +18,7 @@
->  , libXrandr
-
-I fixed this, please check if it works for you now.
+Does the UI need to be packaged inside the lxd package, or can it be a standalone package instead? I haven’t tested it but if it isn’t required to be tightly coupled I would prefer to separate it. (Or move into the wrapper I’m proposing in #240639)
