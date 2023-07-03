@@ -1,42 +1,48 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "admercs" <admercs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncurses: provide pkg-config alias files for libtinfo / libtic
-Date: Mon, 03 Jul 2023 19:41:37 +0000
-Message-ID: <241336.patch.958f27af752b@nixpkgs.nixlore.dev>
-In-Reply-To: <241336@nixpkgs.nixlore.dev>
-References: <241336@nixpkgs.nixlore.dev>
+Subject: Visual Studio Code is broken after an update (again)
+Date: Mon, 03 Jul 2023 19:49:05 +0000
+Message-ID: <241337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241336/commits/958f27af752b20991af309abd1c840245df9d5e2
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241337
+X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some build scripts (e.g. u-boot tools) look for pkg-config configuration
-for libtinfo specifically. The way ncurses is configured for nixpkgs,
-libtinfo and libtic functionality is provided by libncursesw, so alias
-the pkg-config .pc with some symlinks.
+### Describe the bug
 
-Inspired-by: https://gitlab.archlinux.org/archlinux/packaging/packages/ncurses/-/blob/3c2606603aa4a5a3b2d29e560a1bc14986153f49/PKGBUILD#L82
+VS Code (and VS Codium) opens with a blank white screen after installation. An Electron issue?
+
+### Steps To Reproduce
+
+`nixos-rebuild switch --upgrade`
+
+### Expected behavior
+
+I expect the app to open to the welcome screen.
+
+### Screenshots
+
+https://user-images.githubusercontent.com/65870/53285149-458b0f80-3755-11e9-94f8-9305116bf10d.png
+
+### Additional context
+
+This is a long-standing issue: https://github.com/NixOS/nixpkgs/issues/56236
+
+### Notify maintainers
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.36, NixOS, 23.05 (Stoat), 23.05.1501.0de86059128`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/libraries/ncurses/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index c79f1c908993..cb8333704ff1 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -139,6 +139,13 @@ stdenv.mkDerivation (finalAttrs: {
-       done
-     done
- 
-+    # add pkg-config aliases for libraries that are built-in to libncurses(w)
-+    for library in tinfo tic; do
-+      for suffix in "" w; do
-+        ln -svf ncurses$suffix.pc $dev/lib/pkgconfig/$library$suffix.pc
-+      done
-+    done
-+
-     # move some utilities to $bin
-     # these programs are used at runtime and don't really belong in $dev
-     moveToOutput "bin/clear" "$out"
+GitHub: https://github.com/NixOS/nixpkgs/issues/241337
