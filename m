@@ -1,32 +1,25 @@
-From: "sitolam" <sitolam@users.noreply.github.com>
+From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Extension manager
-Date: Mon, 03 Jul 2023 13:12:57 +0000
-Message-ID: <241280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tqsl: add wrapGAppsHook
+Date: Mon, 03 Jul 2023 13:18:31 +0000
+Message-ID: <241056.rc1250883555@nixpkgs.nixlore.dev>
+In-Reply-To: <241056.rc1250280494@nixpkgs.nixlore.dev>
+References: <241056@nixpkgs.nixlore.dev> <241056.rc1250280494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241280
-X-GitHub-Login: sitolam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241056#discussion_r1250883555
+X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/radio/tqsl/default.nix b/pkgs/applications/radio/tqsl/default.nix
+> @@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-UGPMp1mAarHWuLbZu2wWpjgCdf8ZKj0Mwkqp32U5/8w=";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake makeWrapper ];
+> +  nativeBuildInputs = [ cmake makeWrapper wrapGAppsHook ];
 
-A utility for browsing and installing GNOME Shell Extensions.
+Was not changed from original code. Did not want to change too much as still learning all of the nixifications.
 
-Features:
-
-- Browse extensions.gnome.org right inside the app
-- Manage the extensions you already have installed
-
-credits to: Matthew Jakeman
-
-**Metadata**
-
-* homepage URL: https://github.com/mjakeman/extension-manager
-* source URL: https://flathub.org/apps/com.mattjakeman.ExtensionManager
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241280
+As not being called I have updated the code to remove unused wrapper, and update db to lmdb.
