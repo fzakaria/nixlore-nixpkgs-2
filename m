@@ -1,22 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.add-trailing-comma: 2.4.0 -> 3.0.0
-Date: Mon, 03 Jul 2023 13:58:19 +0000
-Message-ID: <241269.c1618345964@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 13:58:47 +0000
+Message-ID: <241269.merged.1688392727@nixpkgs.nixlore.dev>
 In-Reply-To: <241269@nixpkgs.nixlore.dev>
 References: <241269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241269#issuecomment-1618345964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241269
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241269` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.add-trailing-comma
-- python310Packages.add-trailing-comma.dist
-- python311Packages.add-trailing-comma
-- python311Packages.add-trailing-comma.dist
+Merged into master as 92e40c64171030ed69a415a5e7b716ab39112608.
