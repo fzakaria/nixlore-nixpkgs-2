@@ -1,30 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
-Date: Mon, 03 Jul 2023 21:41:06 +0000
-Message-ID: <241339.rc1251297217@nixpkgs.nixlore.dev>
-In-Reply-To: <241339.patch.81bc889cc3ac@nixpkgs.nixlore.dev>
-References: <241339@nixpkgs.nixlore.dev> <241339.patch.81bc889cc3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.21.0 -> 6.23.0, signal-desktop-beta: 6.22.0-beta.3 -> 6.24.0-beta.1
+Date: Mon, 03 Jul 2023 21:41:09 +0000
+Message-ID: <241353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#discussion_r1251297217
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/prettierd/default.nix b/pkgs/development/tools/prettierd/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    yarn prepare
-> +    yarn build
-> +    runHook postBuild
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/prettierd" --prefix PATH : "${nodejs}/bin" \
-> +      ${lib.concatStringsSep "\n" (map (a: "--add-flags ${builtins.toJSON a}") extraFlags)}
+Bot-based backport to `release-23.05`, triggered by a label in #240986.
 
-Can you explain why `--add-flags` is needed here?
-I couldn't spot a mention of it in https://github.com/fsouza/prettierd
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241353
+base-commit: 23a880a92416ab5001da6ba227c98c32f4b3bd1d
