@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptsd: fix build
-Date: Mon, 03 Jul 2023 09:03:57 +0000
-Message-ID: <241229.merged.1688375037@nixpkgs.nixlore.dev>
-In-Reply-To: <241229@nixpkgs.nixlore.dev>
-References: <241229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transmission_4: init at 4.0.3
+Date: Mon, 03 Jul 2023 09:09:03 +0000
+Message-ID: <241146.c1617684234@nixpkgs.nixlore.dev>
+In-Reply-To: <241146@nixpkgs.nixlore.dev>
+References: <241146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241229
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241146#issuecomment-1617684234
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc18779796ad6cb6c720a5a4d99193049d6ca12a.
+Getting this to build on x86_64-darwin will not be easy. transmission 4 needs macOS >= 10.14.6. The current build failure is due to some constants missing from the CommonCrypto headers.
