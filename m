@@ -1,42 +1,42 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tdb: fix `install_name` on Darwin
-Date: Mon, 03 Jul 2023 15:58:25 +0000
-Message-ID: <241305.patch.bf84aea48ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fdm: enable on Darwin
+Date: Mon, 03 Jul 2023 15:58:26 +0000
+Message-ID: <241305.patch.03ccaf6743c1@nixpkgs.nixlore.dev>
 In-Reply-To: <241305@nixpkgs.nixlore.dev>
 References: <241305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241305/commits/bf84aea48ef964f59e652b57ff5b63e044dfec64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241305/commits/03ccaf6743c1b149f680a7426578052723d9b855
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tdb/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/fdm/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index 4a0c8a6cad08..c166d36d5a60 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://samba/tdb/${pname}-${version}.tar.gz";
--    sha256 = "sha256-hDTJyFfRPOP6hGb3VgHyXDaTZ2s2kZ8VngrWEhuvXOg=";
-+    hash = "sha256-hDTJyFfRPOP6hGb3VgHyXDaTZ2s2kZ8VngrWEhuvXOg=";
+diff --git a/pkgs/tools/networking/fdm/default.nix b/pkgs/tools/networking/fdm/default.nix
+index 731fe83dc9bc..7ef5cf0b4edd 100644
+--- a/pkgs/tools/networking/fdm/default.nix
++++ b/pkgs/tools/networking/fdm/default.nix
+@@ -8,17 +8,16 @@ stdenv.mkDerivation rec {
+     owner = "nicm";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Gqpz+N1ELU5jQpPJAG9s8J9UHWOJNhkT+s7+xuQazd0=";
++    hash = "sha256-Gqpz+N1ELU5jQpPJAG9s8J9UHWOJNhkT+s7+xuQazd0=";
    };
  
-   nativeBuildInputs = [
-@@ -48,6 +48,10 @@ stdenv.mkDerivation rec {
-     "--builtin-libraries=replace"
-   ];
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ openssl tdb zlib flex bison ];
  
-+  postFixup = if stdenv.isDarwin
-+    then ''install_name_tool -id $out/lib/libtdb.dylib $out/lib/libtdb.dylib''
-+    else null;
-+
-   # python-config from build Python gives incorrect values when cross-compiling.
-   # If python-config is not found, the build falls back to using the sysconfig
-   # module, which works correctly in all cases.
+-
+   meta = with lib; {
+     description = "Mail fetching and delivery tool - should do the job of getmail and procmail";
+     maintainers = with maintainers; [ raskin ];
+-    platforms = with platforms; linux;
++    platforms = with platforms; linux ++ darwin;
+     homepage = "https://github.com/nicm/fdm";
+     downloadPage = "https://github.com/nicm/fdm/releases";
+     license = licenses.isc;
