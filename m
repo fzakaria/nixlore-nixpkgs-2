@@ -1,19 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Mon, 03 Jul 2023 07:13:58 +0000
-Message-ID: <225513.c1617505302@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Mon, 03 Jul 2023 13:56:38 +0000
+Message-ID: <225163.c1618340345@nixpkgs.nixlore.dev>
+In-Reply-To: <225163@nixpkgs.nixlore.dev>
+References: <225163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1617505302
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225163#issuecomment-1618340345
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem seems to be that it doesn't find fonts.
+Unfortunately NixOS 22.11 has reached its end-of-life status on 2023-06-30, one month after the release of NixOS 23.05.
 
-The stacktrace seems related to Wayland. I don't have a Wayland system at hand to test with, what system are you using?
-
-Are you able to verify the `FONTCONFIG_FILE` fix by overriding the `makeWrapperArgs` to add it?
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
