@@ -1,82 +1,71 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: fix overriding with attrset when finalAttrs isn't used
-Date: Mon, 03 Jul 2023 22:00:40 +0000
-Message-ID: <241355.patch.094dd4fde680@nixpkgs.nixlore.dev>
-In-Reply-To: <241355@nixpkgs.nixlore.dev>
-References: <241355@nixpkgs.nixlore.dev>
+Subject: coreutils not on scope at install-grub.pl
+Date: Mon, 03 Jul 2023 22:09:40 +0000
+Message-ID: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241355/commits/094dd4fde680dd0e9b7a66a1ab44fb31d2a6e69c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Following bug occurs in install-grub.pl when executing the following command
 ```
-nix-repl> (pkgs.htop.overrideAttrs { pname = "hello-overriden"; }).pname
-error:
-       … while evaluating a branch condition
+$ sudo --preserve-env=PATH,NIX_PATH `which nixos-install` --root /mnt --flake /mnt/etc/nixos#homestation
+```
+Coreutils functions are not in scope (finishes install when executing in `nix develop nixpkgs#coreutils` but result doesn't boot).
 
-         at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/lib/customisation.nix:86:7:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run my [script](https://github.com/Mikilio/dotfiles/blob/main/prepare-nixos.sh) and choose an empty drive on your system
+2.  run
+```
+ sudo git clone https://github.com/Mikilio/dotfiles.git /mnt/etc/nixos
+```
+4. run
+```
+$ sudo --preserve-env=PATH,NIX_PATH `which nixos-install` --root /mnt --flake /mnt/etc/nixos#homestation
+```
+### Expected behavior
+It should just finish installation and new disk should be able to boot.
 
-           85|     in
-           86|       if builtins.isAttrs result then
-             |       ^
-           87|         result // {
+### Examples
+Output:
+```console
+installing the boot loader...
+setting up /etc...
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+updating GRUB 2 menu...
+/nix/var/nix/profiles/system/sw/bin/bash: line 10: rmdir: command not found
 
-       … while calling the 'isAttrs' builtin
+```
+### Additional context
+Installing from Non-NixOS system (Fedora)
+The exact commit of my config when this bug occured is [4b14be37e623395232eee63504ca42050385135a](https://github.com/Mikilio/dotfiles/tree/4b14be37e623395232eee63504ca4205038)
 
-         at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/lib/customisation.nix:86:10:
+### Notify maintainers
 
-           85|     in
-           86|       if builtins.isAttrs result then
-             |          ^
-           87|         result // {
+@xaverdh
+@rnhmjoj
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+### Metadata
+```console
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
 
-       error: attempt to call something which is not a function but a set
+       at «string»:1:25:
 
-       at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/pkgs/stdenv/generic/make-derivation.nix:58:21:
-
-           57|           f = self: super:
-           58|             let x = f0 super;
-             |                     ^
-           59|             in
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
+             |                         ^
+(use '--show-trace' to show detailed location information)
 ```
 
-(cherry picked from commit 42c94d06fdb683ab9bd72a9cd624868386d0f0cd)
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- pkgs/test/overriding.nix                | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index d3593b6e8092..51c78c55d599 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -62,7 +62,7 @@ let
-                 f0 self super
-               else x;
-         in
--          makeDerivationExtensible (self: attrs // f self attrs))
-+          makeDerivationExtensible (self: attrs // (if builtins.isFunction f0 || f0?__functor then f self attrs else f0)))
-       attrs;
- 
-   mkDerivationSimple = overrideAttrs:
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 7838f637f313..f2519088f138 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -26,6 +26,11 @@ let
-         expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
-         expected = true;
-       })
-+      ({
-+        name = "overriding-using-only-attrset-no-final-attrs";
-+        expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";
-+        expected = true;
-+      })
-     ];
- 
-   addEntangled = origOverrideAttrs: f:
+GitHub: https://github.com/NixOS/nixpkgs/issues/241356
