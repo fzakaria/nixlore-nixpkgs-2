@@ -1,43 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django_4: 4.2.2 -> 4.2.3
-Date: Mon, 03 Jul 2023 11:11:59 +0000
-Message-ID: <241264.patch.3c2c41462b99@nixpkgs.nixlore.dev>
-In-Reply-To: <241264@nixpkgs.nixlore.dev>
-References: <241264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lomiri.deviceinfo: init at 0.2.0
+Date: Mon, 03 Jul 2023 11:15:02 +0000
+Message-ID: <241265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241264/commits/3c2c41462b999c538673e3e737eb39a06581d3c7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241265
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2023/jul/03/security-releases/
-https://docs.djangoproject.com/en/4.2/releases/4.2.3/
+###### Description of changes
 
-Fixes: CVE-2023-36053
+Working towards #99090.
+
+[Deviceinfo](https://gitlab.com/ubports/development/core/deviceinfo), a library to detect and configure devices. Required by Lomiri & some of its system services.
+
+~~0.2.0 bump not yet tested with the rest of Lomiri.~~ Bump seems fine, leaving it in.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 8359785305ef..4e36523e0cbf 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "4.2.2";
-+  version = "4.2.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Kmtvv/W1ndB77xC8sBm+4uqXowsqZW1RNGWWckMkut8=";
-+    hash = "sha256-RadH4cWz1t8bFBsUgeGTsDP9H9vaP/Umd9yBr9qsuu0=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/241265
+base-commit: 1a47d27d1e342fcb15d630f4ac791ffff2737814
