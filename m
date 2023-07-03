@@ -1,38 +1,15 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-editor: 6.0.7 -> 6.0.10
-Date: Mon, 03 Jul 2023 07:21:19 +0000
-Message-ID: <241228.patch.3ac20dcf73fd@nixpkgs.nixlore.dev>
-In-Reply-To: <241228@nixpkgs.nixlore.dev>
-References: <241228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erigon: 2.47.0 -> 2.48.0
+Date: Mon, 03 Jul 2023 07:31:29 +0000
+Message-ID: <241219.merged.1688369489@nixpkgs.nixlore.dev>
+In-Reply-To: <241219@nixpkgs.nixlore.dev>
+References: <241219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241228/commits/3ac20dcf73fde5e30b19ec81cad5f1a4ed0a256a
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241219
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/deepin/apps/deepin-editor/default.nix b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-index 8724eec96850..58bfb22bce29 100644
---- a/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-editor";
--  version = "6.0.7";
-+  version = "6.0.10";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7dHSybjoWZ1alcMsMm4BEEQJjQgNmhC7Eskeo3ZmoS8=";
-+    hash = "sha256-NevylvfeoT69i1AFJTypSfJKEd38uSXwGm9doRrZ2TI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 4563446e28ccdfdae3b437390ce11081a7493bca.
