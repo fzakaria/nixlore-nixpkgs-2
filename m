@@ -1,28 +1,35 @@
-From: "Shinyzenith" <Shinyzenith@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wayshot_1.2.2_=E2=86=92_1.3.0?=
-Date: Mon, 03 Jul 2023 12:14:08 +0000
-Message-ID: <241274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django_4: 4.2.2 -> 4.2.3
+Date: Mon, 03 Jul 2023 12:23:09 +0000
+Message-ID: <241264.c1618154102@nixpkgs.nixlore.dev>
+In-Reply-To: <241264@nixpkgs.nixlore.dev>
+References: <241264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241274
-X-GitHub-Login: Shinyzenith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241264#issuecomment-1618154102
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wayshot
-- Latest released version: 1.3.0
-- Current version on the unstable channel: 1.2.2
-- Current version on the stable/release channel: 1.2.2
-- [ x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 241264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  2 packages marked as broken and skipped:
 
-@dit7ya 
+- netbox_3_3
+- peering-manager
 
------
+  12 packages built:
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241274
+- healthchecks
+- netbox
+- paperless-ngx
+- python310Packages.django-admin-sortable2
+- python310Packages.django-admin-sortable2.dist
+- python310Packages.django_4
+- python310Packages.django_4.dist
+- python311Packages.django-admin-sortable2
+- python311Packages.django-admin-sortable2.dist
+- python311Packages.django_4
+- python311Packages.django_4.dist
+- tandoor-recipes
