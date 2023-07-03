@@ -1,28 +1,38 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Mon, 03 Jul 2023 19:49:56 +0000
-Message-ID: <241313.c1619064926@nixpkgs.nixlore.dev>
-In-Reply-To: <241313@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minio: allow distributed nodes
+Date: Mon, 03 Jul 2023 19:51:33 +0000
+Message-ID: <241338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1619064926
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241338
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just another design:
-What can be done is naming the top level attribute molecule and have it reference molecule-plugins so when someone install molecule it get a working molecule + plugins. Something like we have for clang: clang is a top level attribute that pull a raw clang-unwrapped.
-We can't test plugins without molecule:
-https://github.com/ansible-community/molecule-plugins/blob/73bc48af6ea00a54ae9e4bcdcf02e918f45c31c8/src/molecule_plugins/docker/driver.py#L25-L27
-molecule is a package that provide core functionality so testing without molecule can't works.
-However molecule without molecule plugins can be tested by (and might be useful for) someone writing a custom plugin.
+###### Description of changes
 
+###### Things done
 
-The design you choosed is similar to python.withPackages (p: [ ansible ])
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So just take note of my remark on commit notation and I will test when I get back to work.
-
-Do you want to implement (maybe in another PR) the install of specifics plugins:
-`pip3 install 'molecule-plugins[azure]'`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241338
+base-commit: 2920b6fc16a9ed5d51429e94238b28306ceda79e
