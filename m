@@ -1,35 +1,30 @@
 From: "justinlime1999" <justinlime1999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] add maintainers
-Date: Mon, 03 Jul 2023 19:25:05 +0000
-Message-ID: <241334.patch.5baba605fd4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: add justinlime
+Date: Mon, 03 Jul 2023 19:25:06 +0000
+Message-ID: <241334.patch.711ac4194626@nixpkgs.nixlore.dev>
 In-Reply-To: <241334@nixpkgs.nixlore.dev>
 References: <241334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241334/commits/5baba605fd4ab4602aca120dc8eb74ac26f1a499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241334/commits/711ac4194626aee1f4f94fc26c08fa535255cc3a
 X-GitHub-Login: justinlime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/misc/maxfetch/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e485cd4fb40..dcf99f2b3d80 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8244,6 +8244,12 @@
-     githubId = 662666;
-     name = "Justinas Stankevičius";
+diff --git a/pkgs/tools/misc/maxfetch/default.nix b/pkgs/tools/misc/maxfetch/default.nix
+index 42e7b2ac61d9..9b76d1a447c1 100644
+--- a/pkgs/tools/misc/maxfetch/default.nix
++++ b/pkgs/tools/misc/maxfetch/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation {
+     description = "A fetching program written in shell";
+     homepage = "https://github.com/jobcmax/maxfetch";
+     license = licenses.gpl2Only;
++    maintainers = with maintainers; [ justinlime ];
+     platforms = platforms.linux;
    };
-+  justinlime = {
-+    email = "justinlime1999@gmail.com";
-+    github = "justinlime";
-+    githubId = 119710965;
-+    name = "Justin Fields";
-+  };
-   justinlovinger = {
-     email = "git@justinlovinger.com";
-     github = "JustinLovinger";
+ }
