@@ -1,40 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Earth Engine" <earthengine@skiff.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove earthengine
-Date: Mon, 03 Jul 2023 07:46:18 +0000
-Message-ID: <241230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove earthengine
+Date: Mon, 03 Jul 2023 07:46:19 +0000
+Message-ID: <241230.patch.47e7af84d10f@nixpkgs.nixlore.dev>
+In-Reply-To: <241230@nixpkgs.nixlore.dev>
+References: <241230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241230/commits/47e7af84d10f5a0caf9e3d33bbbb09986bb22ce1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The last PR. GOODBYE, Nix.
-I found that Nix and NixOS are not for me.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241230
-base-commit: 7822c58c8f10febad9826ef61f70ff4131a33136
+ maintainers/maintainer-list.nix               | 6 ------
+ pkgs/development/libraries/sregex/default.nix | 2 +-
+ pkgs/tools/misc/flowgger/default.nix          | 2 +-
+ pkgs/tools/video/yaydl/default.nix            | 2 +-
+ 4 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b6c988c95739..187f9becf331 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4486,12 +4486,6 @@
+     githubId = 424946;
+     name = "James Earl Douglas";
+   };
+-  earthengine = {
+-    email = "earthengine@skiff.com";
+-    github = "ee2500";
+-    githubId = 134107129;
+-    name = "EarthEngine";
+-  };
+   ebbertd = {
+     email = "daniel@ebbert.nrw";
+     github = "ebbertd";
+diff --git a/pkgs/development/libraries/sregex/default.nix b/pkgs/development/libraries/sregex/default.nix
+index a964a8ffb296..48a1b9c3930e 100644
+--- a/pkgs/development/libraries/sregex/default.nix
++++ b/pkgs/development/libraries/sregex/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/openresty/sregex";
+     description = "A non-backtracking NFA/DFA-based Perl-compatible regex engine matching on large data streams";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ earthengine ];
++    maintainers = with maintainers; [];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/flowgger/default.nix b/pkgs/tools/misc/flowgger/default.nix
+index a57398ae660b..44908d67bb9e 100644
+--- a/pkgs/tools/misc/flowgger/default.nix
++++ b/pkgs/tools/misc/flowgger/default.nix
+@@ -37,6 +37,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/awslabs/flowgger";
+     description = "A fast, simple and lightweight data collector written in Rust";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ earthengine ];
++    maintainers = with maintainers; [];
+   };
+ }
+diff --git a/pkgs/tools/video/yaydl/default.nix b/pkgs/tools/video/yaydl/default.nix
+index a5eb46b04190..ce7e4ef8eebf 100644
+--- a/pkgs/tools/video/yaydl/default.nix
++++ b/pkgs/tools/video/yaydl/default.nix
+@@ -39,6 +39,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://code.rosaelefanten.org/yaydl";
+     description = "Yet another youtube down loader";
+     license = licenses.cddl;
+-    maintainers = with maintainers; [ earthengine ];
++    maintainers = with maintainers; [];
+   };
+ }
