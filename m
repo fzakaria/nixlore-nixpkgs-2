@@ -1,49 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.composer: switch to `finalAttrs` pattern
-Date: Mon, 03 Jul 2023 16:38:15 +0000
-Message-ID: <241309.patch.39bea5f1ba4b@nixpkgs.nixlore.dev>
-In-Reply-To: <241309@nixpkgs.nixlore.dev>
-References: <241309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fdm: Install helper script, manual, and examples
+Date: Mon, 03 Jul 2023 16:39:41 +0000
+Message-ID: <241310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241309/commits/39bea5f1ba4b81eb2e06a58908b68f39d6d85290
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241310
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index e28eff31f721..2a563397656a 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -1,11 +1,11 @@
- { mkDerivation, fetchurl, makeBinaryWrapper, unzip, lib, php }:
- 
--mkDerivation rec {
-+mkDerivation (finalAttrs: {
-   pname = "composer";
-   version = "2.5.8";
- 
-   src = fetchurl {
--    url = "https://github.com/composer/composer/releases/download/${version}/composer.phar";
-+    url = "https://github.com/composer/composer/releases/download/${finalAttrs.version}/composer.phar";
-     hash = "sha256-8Hk0+tRPkEjA3IdaUGzKMcwnlNauv8GGfzsfv0jc4sU=";
-   };
- 
-@@ -24,10 +24,10 @@ mkDerivation rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/composer/composer/releases/tag/${version}";
-+    changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
-     description = "Dependency Manager for PHP";
-     homepage = "https://getcomposer.org/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ offline ] ++ lib.teams.php.members;
-   };
--}
-+})
+Install the fdm-sanitize helper script, and the manual and example files to share/doc/fdm.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241310
+base-commit: ba445ba8bcf1e81e07aa9c9567c63881add5c2e2
