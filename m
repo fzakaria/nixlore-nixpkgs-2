@@ -1,38 +1,35 @@
-From: "Piturnah" <Piturnah@users.noreply.github.com>
+From: "Peter Hebden" <peterhebden6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gex: add maintainer
-Date: Mon, 03 Jul 2023 18:25:19 +0000
-Message-ID: <241326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update maintainer-list.nix
+Date: Mon, 03 Jul 2023 18:25:20 +0000
+Message-ID: <241326.patch.47783bd0ff5f@nixpkgs.nixlore.dev>
+In-Reply-To: <241326@nixpkgs.nixlore.dev>
+References: <241326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241326/commits/47783bd0ff5fd250f12d948fb3e7134c31607720
 X-GitHub-Login: Piturnah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241326
-base-commit: aafa2b2c3d46081f1009d87ad55d438390875254
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2db290f375ca..f524ea917e5e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12894,6 +12894,12 @@
+       fingerprint = "D03B 218C AE77 1F77 D7F9  20D9 823A 6154 4264 08D3";
+     }];
+   };
++  piturnah = {
++    email = "peterhebden6@gmail.com";
++    github = "piturnah";
++    githubId = 20472367;
++    name = "Peter Hebden";
++  };
+   piperswe = {
+     email = "contact@piperswe.me";
+     github = "piperswe";
