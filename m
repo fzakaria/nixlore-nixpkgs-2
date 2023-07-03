@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pyamg: 5.0.0 -> 5.0.1
-Date: Mon, 03 Jul 2023 18:15:00 +0000
-Message-ID: <241323.patch.c98011e6ef75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pyamg: add changelog to meta
+Date: Mon, 03 Jul 2023 18:15:01 +0000
+Message-ID: <241323.patch.23578c3d7dbb@nixpkgs.nixlore.dev>
 In-Reply-To: <241323@nixpkgs.nixlore.dev>
 References: <241323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241323/commits/c98011e6ef750084a8c8927d199bda6c7f4a6675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241323/commits/23578c3d7dbb5be065c48633af59e880559de2a8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyamg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyamg/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
-index ab1d40fcec20..ef0eabb72019 100644
+index ef0eabb72019..7ce77de8115a 100644
 --- a/pkgs/development/python-modules/pyamg/default.nix
 +++ b/pkgs/development/python-modules/pyamg/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyamg";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6rlnIo9hQ0LOI8e01rvKJa2LknpFy3Ym0e8XyfBioC4=";
-+    hash = "sha256-XwSKAXQzQ64NTIYjBgBzhs+5sURTxHrf2tJ363mkbVA=";
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Algebraic Multigrid Solvers in Python";
+     homepage = "https://github.com/pyamg/pyamg";
++    changelog = "https://github.com/pyamg/pyamg/blob/v${version}/changelog.md";
+     license = licenses.mit;
+     maintainers = [ maintainers.costrouc ];
    };
- 
-   nativeBuildInputs = [
