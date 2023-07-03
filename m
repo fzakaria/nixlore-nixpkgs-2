@@ -1,38 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.interval:_4.6.1_=E2=86=92_4.7.0?=
-Date: Mon, 03 Jul 2023 08:41:11 +0000
-Message-ID: <241243.patch.4acdff5e91f0@nixpkgs.nixlore.dev>
-In-Reply-To: <241243@nixpkgs.nixlore.dev>
-References: <241243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: fix grammatical mistake in description
+Date: Mon, 03 Jul 2023 08:41:51 +0000
+Message-ID: <241131.merged.1688373711@nixpkgs.nixlore.dev>
+In-Reply-To: <241131@nixpkgs.nixlore.dev>
+References: <241131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241243/commits/4acdff5e91f003a837c381344e8e8064b2becfe3
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241131
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/interval/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
-index 7e9ba5f838d0..9e8a691fca3e 100644
---- a/pkgs/development/coq-modules/interval/default.nix
-+++ b/pkgs/development/coq-modules/interval/default.nix
-@@ -7,13 +7,14 @@ mkCoqDerivation rec {
-   domain = "gitlab.inria.fr";
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
--    { case = range "8.12" "8.17"; out = "4.6.1"; }
-+    { case = range "8.12" "8.17"; out = "4.7.0"; }
-     { case = range "8.12" "8.16"; out = "4.6.0"; }
-     { case = range "8.8" "8.16"; out = "4.5.2"; }
-     { case = range "8.8" "8.12"; out = "4.0.0"; }
-     { case = range "8.7" "8.11"; out = "3.4.2"; }
-     { case = range "8.5" "8.6";  out = "3.3.0"; }
-   ] null;
-+  release."4.7.0".sha256 = "sha256-Cel25w4BeaNqu9KAW3N2KYO2IGY0EOAK5FQ6VHBPmFQ=";
-   release."4.6.1".sha256 = "sha256-ZZSxt8ksz0g6dl/LEido5qJXgsaxHrVLqkGUHu90+e0=";
-   release."4.6.0".sha256 = "sha256-n9ECKnV0L6XYcIcbYyOJKwlbisz/RRbNW5YESHo07X0=";
-   release."4.5.2".sha256 = "sha256-r0yE9pkC4EYlqsimxkdlCXevRcwKa3HGFZiUH+ueUY8=";
+Merged into master as dd9fcc40b72f2eba0d61447d954f016e29642c3e.
