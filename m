@@ -1,40 +1,68 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptcollab: 0.6.4.5 -> 0.6.4.6
-Date: Mon, 03 Jul 2023 10:34:23 +0000
-Message-ID: <241256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptcollab: 0.6.4.5 -> 0.6.4.6
+Date: Mon, 03 Jul 2023 10:34:24 +0000
+Message-ID: <241256.patch.79d5144d16de@nixpkgs.nixlore.dev>
+In-Reply-To: <241256@nixpkgs.nixlore.dev>
+References: <241256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241256/commits/79d5144d16de3ff56cf11e555bcf2749c987cf0f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ptcollab 0.6.4.5 -> 0.6.4.6, now needs Qt Tools for localisations.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241256
-base-commit: 565fc74d283acd0b7eb274b9d60c9a4f67bc3d95
+ pkgs/applications/audio/ptcollab/default.nix | 24 ++++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
+index 9f35ea4c4e71..06b190991ecd 100644
+--- a/pkgs/applications/audio/ptcollab/default.nix
++++ b/pkgs/applications/audio/ptcollab/default.nix
+@@ -3,28 +3,38 @@
+ , stdenv
+ , fetchFromGitHub
+ , nix-update-script
+-, qmake
++, libvorbis
+ , pkg-config
++, qmake
+ , qtbase
++, qttools
+ , qtmultimedia
+-, libvorbis
+ , rtmidi
+ }:
+ 
+ mkDerivation rec {
+   pname = "ptcollab";
+-  version = "0.6.4.5";
++  version = "0.6.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "yuxshao";
+     repo = "ptcollab";
+     rev = "v${version}";
+-    sha256 = "sha256-O7CNPMS0eRcqt2xAtyEFyLSV8U2xbxuV1DpBxZAFwQs=";
++    hash = "sha256-G0QQV0mvrrBAC2LSy45/NnEbHHA8/E0SZKJXvuVidRE=";
+   };
+ 
+-  nativeBuildInputs = [ qmake pkg-config ];
+-
+-  buildInputs = [ qtbase qtmultimedia libvorbis rtmidi ];
++  nativeBuildInputs = [
++    pkg-config
++    qmake
++    qttools
++  ];
++
++  buildInputs = [
++    libvorbis
++    qtbase
++    qtmultimedia
++    rtmidi
++  ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # Move appbundles to Applications before wrapping happens
