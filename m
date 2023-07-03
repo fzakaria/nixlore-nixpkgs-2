@@ -1,17 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create a .NET maintainers team
-Date: Mon, 03 Jul 2023 16:42:49 +0000
-Message-ID: <239360.c1618868436@nixpkgs.nixlore.dev>
-In-Reply-To: <239360@nixpkgs.nixlore.dev>
-References: <239360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2023.1.2 -> 2023.1.4
+Date: Mon, 03 Jul 2023 20:29:58 +0000
+Message-ID: <239257.c1619120036@nixpkgs.nixlore.dev>
+In-Reply-To: <239257@nixpkgs.nixlore.dev>
+References: <239257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#issuecomment-1618868436
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239257#issuecomment-1619120036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created [the team](https://github.com/orgs/NixOS/teams/dotnet), once this PR is merged I'll add everybody listed in `team-list.nix`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Other than that, I consider this PR ready to merge?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2388
