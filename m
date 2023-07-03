@@ -1,15 +1,15 @@
-From: "mccurdyc" <mccurdyc@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitrs: init at 0.3.6
-Date: Mon, 03 Jul 2023 14:24:17 +0000
-Message-ID: <241290.c1618430439@nixpkgs.nixlore.dev>
-In-Reply-To: <241290@nixpkgs.nixlore.dev>
-References: <241290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rtl8723bs-firmware: cleanup
+Date: Mon, 03 Jul 2023 14:26:54 +0000
+Message-ID: <241287.c1618438859@nixpkgs.nixlore.dev>
+In-Reply-To: <241287@nixpkgs.nixlore.dev>
+References: <241287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241290#issuecomment-1618430439
-X-GitHub-Login: mccurdyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241287#issuecomment-1618438859
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange I think I tried rebasing and ended up doing something with `pkgs/top-level/all-packages.nix`. For some reason, I can't resolve this conflict.
+Why does GitHub say I merged the PR? I am not even aware of it. 🤔
