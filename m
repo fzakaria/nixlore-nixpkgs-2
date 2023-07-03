@@ -1,15 +1,25 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "errornoentity" <errornoentity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: support netdev MAC addresses
-Date: Mon, 03 Jul 2023 23:25:06 +0000
-Message-ID: <241365.c1619252845@nixpkgs.nixlore.dev>
-In-Reply-To: <241365@nixpkgs.nixlore.dev>
-References: <241365@nixpkgs.nixlore.dev>
+Subject: Package request: notifiarr
+Date: Mon, 03 Jul 2023 23:30:03 +0000
+Message-ID: <241367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241365#issuecomment-1619252845
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241367
+X-GitHub-Login: errornoentity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #221348.
+**Project description**
+
+This is the unified client for [Notifiarr.com](https://notifiarr.com/). The client enables content requests from Media Bot in your Discord Server and also provides reports for Plex usage and system health among many other features.
+
+**Metadata**
+
+* homepage URL: https://notifiarr.com/
+* source URL: https://github.com/Notifiarr/notifiarr
+* license: mit
+* platforms: linux, macOS, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241367
