@@ -1,29 +1,29 @@
 From: "Aldo Borrero" <82811+aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] mdformat-footnote: init at 0.1.1
-Date: Mon, 03 Jul 2023 11:27:14 +0000
-Message-ID: <241266.patch.9fbd8b575eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] mdformat-frontmatter: init at 2.0.1
+Date: Mon, 03 Jul 2023 11:27:15 +0000
+Message-ID: <241266.patch.f7607d0a3007@nixpkgs.nixlore.dev>
 In-Reply-To: <241266@nixpkgs.nixlore.dev>
 References: <241266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/9fbd8b575eb2310dee32a5733d0e40c242001e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/f7607d0a300779ccc20d5cb69b756d3833130838
 X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mdformat-footnote/default.nix             | 40 +++++++++++++++++++
+ .../mdformat-frontmatter/default.nix          | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/mdformat-footnote/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-frontmatter/default.nix
 
-diff --git a/pkgs/development/python-modules/mdformat-footnote/default.nix b/pkgs/development/python-modules/mdformat-footnote/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-frontmatter/default.nix b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
 new file mode 100644
-index 000000000000..cee0e1bd5e59
+index 000000000000..67e0634fa1d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/mdformat-footnote/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
@@ -31,21 +31,22 @@ index 000000000000..cee0e1bd5e59
 +, markdown-it-py
 +, mdformat
 +, mdit-py-plugins
++, ruamel-yaml
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mdformat-footnote";
-+  version = "0.1.1";
++  pname = "mdformat-frontmatter";
++  version = "2.0.1";
 +  format = "flit";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "executablebooks";
++    owner = "butler54";
 +    repo = pname;
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-DUCBWcmB5i6/HkqxjlU3aTRO7i0n2sj+e/doKB8ffeo=";
++    hash = "sha256-PhT5whtvvcYSs5gHQEsIvV1evhx7jR+3DWFMHrF0uMw=";
 +  };
 +
 +  buildInputs = [
@@ -53,26 +54,30 @@ index 000000000000..cee0e1bd5e59
 +    mdit-py-plugins
 +  ];
 +
++  propagatedBuildInputs = [
++    ruamel-yaml
++  ];
++
 +  pythonImportsCheck = [
-+    "mdformat_footnote"
++    "mdformat_frontmatter"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Footnote format addition for mdformat";
-+    homepage = "https://github.com/executablebooks/mdformat-footnote";
++    description = "mdformat plugin to ensure frontmatter is respected";
++    homepage = "https://github.com/butler54/mdformat-frontmatter";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ aldoborrero ];
++    maintainers = with maintainers; [ aldoborrero polarmutex ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0048c143e060..a7139f872f1c 100644
+index a7139f872f1c..fc17ba792684 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6212,6 +6212,7 @@ self: super: with self; {
- 
+@@ -6213,6 +6213,7 @@ self: super: with self; {
    mdformat = callPackage ../development/python-modules/mdformat { };
    mdformat-beautysh = callPackage ../development/python-modules/mdformat-beautysh { };
-+  mdformat-footnote = callPackage ../development/python-modules/mdformat-footnote { };
+   mdformat-footnote = callPackage ../development/python-modules/mdformat-footnote { };
++  mdformat-frontmatter = callPackage ../development/python-modules/mdformat-frontmatter { };
  
    mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
  
