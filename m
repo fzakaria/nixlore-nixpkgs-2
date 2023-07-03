@@ -1,44 +1,73 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sphinx-navtree: remove
-Date: Mon, 03 Jul 2023 08:17:07 +0000
-Message-ID: <241234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.sphinx-navtree: remove
+Date: Mon, 03 Jul 2023 08:17:08 +0000
+Message-ID: <241234.patch.caf192effc5a@nixpkgs.nixlore.dev>
+In-Reply-To: <241234@nixpkgs.nixlore.dev>
+References: <241234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241234/commits/caf192effc5ab1b8937139cfcfa18847f1d42040
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It is not compatible with sphinx 3.3 and unmaintained.
-
-https://github.com/bintoro/sphinx-navtree
-
-relates to https://github.com/NixOS/nixpkgs/issues/95265
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241234
-base-commit: 3cee93dfaf3b5e9e9db719022fdb271c2f399aae
+ .../python-modules/sphinx-navtree/default.nix | 20 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/sphinx-navtree/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinx-navtree/default.nix b/pkgs/development/python-modules/sphinx-navtree/default.nix
+deleted file mode 100644
+index ae56a9fdce11..000000000000
+--- a/pkgs/development/python-modules/sphinx-navtree/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, fetchPypi, buildPythonPackage, sphinx }:
+-
+-buildPythonPackage rec {
+-  version = "0.3.0";
+-  pname = "sphinx-navtree";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1nqcsbqwr8ihk1fv534i0naag1qw04f7ibcgl2j8csvkh8q90b4p";
+-  };
+-
+-  propagatedBuildInputs = [ sphinx ];
+-
+-  meta = {
+-    description = "Navigation tree customization for Sphinx";
+-    homepage = "https://github.com/bintoro/sphinx-navtree";
+-    license = lib.licenses.mit;
+-    # not compatible with sphinx 3.3, not updated since 2016
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index aaaa6b6e50ca..4275cddd1c27 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -316,6 +316,7 @@ mapAliases ({
+   sphinx_rtd_theme = sphinx-rtd-theme; # added 2022-08-03
+   sphinxcontrib-autoapi = sphinx-autoapi; # added 2023-02=28
+   sphinxcontrib_plantuml = sphinxcontrib-plantuml; # added 2021-08-02
++  sphinx-navtree = throw "sphinx-navtree has been removed since it is not compatible with sphinx 3.3 and unmaintained"; # added 2023-07-03
+   sqlalchemy_migrate = sqlalchemy-migrate; # added 2021-10-28
+   SQLAlchemy-ImageAttach = throw "sqlalchemy-imageattach has been removed as it is incompatible with sqlalchemy 1.4 and unmaintained"; # added 2022-04-23
+   suds-jurko = throw "suds-jurko has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-02-27
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6997607a8181..1021e4045cd2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11737,8 +11737,6 @@ self: super: with self; {
+ 
+   sphinx-material = callPackage ../development/python-modules/sphinx-material { };
+ 
+-  sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree { };
+-
+   sphinx-mdinclude = callPackage ../development/python-modules/sphinx-mdinclude { };
+ 
+   sphinx_pypi_upload = callPackage ../development/python-modules/sphinx_pypi_upload { };
