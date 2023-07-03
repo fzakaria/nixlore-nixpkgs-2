@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd.network: move unit file generation code into a util
-Date: Mon, 03 Jul 2023 11:45:27 +0000
-Message-ID: <240969.c1618057048@nixpkgs.nixlore.dev>
-In-Reply-To: <240969@nixpkgs.nixlore.dev>
-References: <240969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_6_1, linux_6_3, linux_6_4: update stable kernels
+Date: Mon, 03 Jul 2023 12:07:17 +0000
+Message-ID: <240987.c1618113557@nixpkgs.nixlore.dev>
+In-Reply-To: <240987@nixpkgs.nixlore.dev>
+References: <240987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240969#issuecomment-1618057048
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240987#issuecomment-1618113557
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a strong opinion on this. The file is fairly large with that text and becomes a bit easier to get the high level view of what is going on with this change... so if no one is opposed then :+1: from me.
+Welp I really missed the target branch (and didn't have to build that much, so it wasn't obvious there either) :facepalm: 
+
+Not sure about the current cycle, but if it's not on master at the next update, I'd forward-port.
