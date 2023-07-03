@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-maintenance-mode: fix build
-Date: Mon, 03 Jul 2023 08:31:21 +0000
-Message-ID: <241199.merged.1688373081@nixpkgs.nixlore.dev>
-In-Reply-To: <241199@nixpkgs.nixlore.dev>
-References: <241199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kahole.magit: 0.6.40 -> 0.6.43
+Date: Mon, 03 Jul 2023 08:33:09 +0000
+Message-ID: <241150.merged.1688373189@nixpkgs.nixlore.dev>
+In-Reply-To: <241150@nixpkgs.nixlore.dev>
+References: <241150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241199
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241150
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f93e4fd849bbd9357a2d06af63fddb413385be08.
+Merged into master as 54353c482b9c5496c349fc64c12322ccd80b6d0f.
