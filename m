@@ -1,25 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: bigcapital
-Date: Mon, 03 Jul 2023 13:51:39 +0000
-Message-ID: <241285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: init at 0.8.0
+Date: Mon, 03 Jul 2023 13:52:34 +0000
+Message-ID: <241185.r1511244962@nixpkgs.nixlore.dev>
+In-Reply-To: <241185@nixpkgs.nixlore.dev>
+References: <241185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241285
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185#pullrequestreview-1511244962
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Online accounting software, built to automate business financial processes.
-
-**Metadata**
-
-* homepage URL: https://bigcapital.ly/
-* source URL: https://github.com/bigcapitalhq/bigcapital
-* license: agpl
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241285
+Reviewed-by: wegank <wegank@users.noreply.github.com>
