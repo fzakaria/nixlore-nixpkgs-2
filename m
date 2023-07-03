@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.26.0 -> 0.26.1
-Date: Mon, 03 Jul 2023 06:32:53 +0000
-Message-ID: <241207.merged.1688365973@nixpkgs.nixlore.dev>
-In-Reply-To: <241207@nixpkgs.nixlore.dev>
-References: <241207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcledit: 0.2.8 -> 0.2.9
+Date: Mon, 03 Jul 2023 06:33:31 +0000
+Message-ID: <241211.r1510467510@nixpkgs.nixlore.dev>
+In-Reply-To: <241211@nixpkgs.nixlore.dev>
+References: <241211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241211#pullrequestreview-1510467510
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28075f41a3b903cebd537199eeb830ea04410e6a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
