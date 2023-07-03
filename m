@@ -1,44 +1,76 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] passage: use getopt from nix on darwin
-Date: Mon, 03 Jul 2023 14:22:15 +0000
-Message-ID: <241293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] passage: use getopt from nix on darwin
+Date: Mon, 03 Jul 2023 14:22:16 +0000
+Message-ID: <241293.patch.ca67e47f8a00@nixpkgs.nixlore.dev>
+In-Reply-To: <241293@nixpkgs.nixlore.dev>
+References: <241293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241293/commits/ca67e47f8a00e2da969c51bf68ea165ffb7f3334
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patches a hack from upstream which hard-codes a bunch of paths to find gnu-getopt (as opposed to darwins getopt in /usr/bin/getopt).
+This removes an ugly hack from upstream which hard-codes a bunch of
+paths to find gnu-getopt (as opposed to darwins getopt in
+/usr/bin/getopt).
 
-This lets nix-built passage fail on systems which don't have one of those already installed (i.e. from homebrew).
+This lets nix-built passage fail on systems which don't have one of
+those already installed (i.e. from homebrew).
 
-As upstream seemingly doesn't provide a way to override this easily yet, we do it ourselves.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As upstream seemingly doesn't provide a way to override this easily yet,
+we do it ourselves.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241293
-base-commit: 6c0da50f7f43508e4b17b03d77d9706c0d9bb0e0
+ pkgs/tools/security/passage/darwin-getopt-path.patch | 12 ++++++++++++
+ pkgs/tools/security/passage/default.nix              |  9 +++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/tools/security/passage/darwin-getopt-path.patch
+
+diff --git a/pkgs/tools/security/passage/darwin-getopt-path.patch b/pkgs/tools/security/passage/darwin-getopt-path.patch
+new file mode 100644
+index 000000000000..1fe1efde1ac1
+--- /dev/null
++++ b/pkgs/tools/security/passage/darwin-getopt-path.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/platform/darwin.sh b/src/platform/darwin.sh
++index 9a1fda8..4f7ce3d 100644
++--- a/src/platform/darwin.sh
+++++ b/src/platform/darwin.sh
++@@ -39,6 +39,6 @@ qrcode() {
++ 	fi
++ }
++ 
++-GETOPT="$({ test -x /usr/local/opt/gnu-getopt/bin/getopt && echo /usr/local/opt/gnu-getopt; } || brew --prefix gnu-getopt 2>/dev/null || { command -v port &>/dev/null && echo /opt/local; } || echo /usr/local)/bin/getopt"
+++GETOPT="@GETOPT@"
++ SHRED="srm -f -z"
++ BASE64="openssl base64"
+diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
+index e232a3ac68d6..fab7fe8e8d56 100644
+--- a/pkgs/tools/security/passage/default.nix
++++ b/pkgs/tools/security/passage/default.nix
+@@ -2,8 +2,10 @@
+ , stdenv
+ , fetchFromGitHub
+ , makeBinaryWrapper
++, substituteAll
+ , bash
+ , age
++, getopt
+ , git ? null
+ , xclip ? null
+ # Used to pretty-print list of all stored passwords, but is not needed to fetch
+@@ -22,6 +24,13 @@ stdenv.mkDerivation {
+     sha256 = "1val8wl9kzlxj4i1rrh2iiyf97w9akffvr0idvbkdb09hfzz4lz8";
+   };
+ 
++  patches = lib.optional stdenv.isDarwin [
++    (substituteAll {
++      src = ./darwin-getopt-path.patch;
++      GETOPT = "${getopt}/bin/getopt";
++    })
++  ];
++
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+   extraPath = lib.makeBinPath [ age git xclip tree ];
