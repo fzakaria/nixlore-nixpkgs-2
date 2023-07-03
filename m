@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.pbdZMQ: use zeromq from nixpkgs instead of vendored copy
-Date: Mon, 03 Jul 2023 23:22:47 +0000
-Message-ID: <241051.c1619251398@nixpkgs.nixlore.dev>
-In-Reply-To: <241051@nixpkgs.nixlore.dev>
-References: <241051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next-23.05] Revert "cmake: 3.25.3 -> 3.26.4"
+Date: Mon, 03 Jul 2023 23:59:35 +0000
+Message-ID: <240892.merged.1688428775@nixpkgs.nixlore.dev>
+In-Reply-To: <240892@nixpkgs.nixlore.dev>
+References: <240892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241051#issuecomment-1619251398
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240892
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, one last nit: update commit message to match and note it resolves darwin build issues in the body.
+Merged into staging-next-23.05 as 094118ed0ed5e13dbd94b4572707d683855c90a5.
