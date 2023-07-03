@@ -1,19 +1,27 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Mon, 03 Jul 2023 18:54:27 +0000
-Message-ID: <241313.c1619008124@nixpkgs.nixlore.dev>
-In-Reply-To: <241313@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix overriding with attrset when finalAttrs isn't used
+Date: Mon, 03 Jul 2023 18:54:29 +0000
+Message-ID: <241328.rc1251197865@nixpkgs.nixlore.dev>
+In-Reply-To: <241328.patch.42c94d06fdb6@nixpkgs.nixlore.dev>
+References: <241328@nixpkgs.nixlore.dev> <241328.patch.42c94d06fdb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1619008124
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241328#discussion_r1251197865
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think ofborg understand this commit syntax. Can you split in two commit or use pkg1,pkg2: init at v1,v2 (ofborg understand this).
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -62,7 +62,7 @@ let
+>                  f0 self super
+>                else x;
+>          in
+> -          makeDerivationExtensible (self: attrs // f self attrs))
+> +          makeDerivationExtensible (self: attrs // (if builtins.isFunction f0 || f0?__functor then f self attrs else f0)))
 
-i will test molecule soon. Can we test molecules plugin without molecules ? I know how to test molecule plugin but wanted to test them separately.
+does this work the same?
 
-Why are you reversing the deps ?
+```suggestion
+          makeDerivationExtensible (self: attrs // (if lib.isFunction f0 then f self attrs else f0)))
+```
