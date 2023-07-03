@@ -1,19 +1,15 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
-Date: Mon, 03 Jul 2023 20:18:05 +0000
-Message-ID: <241339.rc1251254670@nixpkgs.nixlore.dev>
-In-Reply-To: <241339.patch.81bc889cc3ac@nixpkgs.nixlore.dev>
-References: <241339@nixpkgs.nixlore.dev> <241339.patch.81bc889cc3ac@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 20:18:25 +0000
+Message-ID: <241339.r1511733375@nixpkgs.nixlore.dev>
+In-Reply-To: <241339@nixpkgs.nixlore.dev>
+References: <241339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#discussion_r1251254670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#pullrequestreview-1511733375
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/prettierd/default.nix b/pkgs/development/tools/prettierd/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib , mkYarnPackage , fetchFromGitHub , nodejs , makeWrapper , extraFlags ? [ ] , ...
-
-Each entry should go on a new line.
+Changes requested.
