@@ -1,27 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.3.1 -> 4.3.2
-Date: Mon, 03 Jul 2023 18:44:51 +0000
-Message-ID: <237503.rc1251190622@nixpkgs.nixlore.dev>
-In-Reply-To: <237503.rc1230474581@nixpkgs.nixlore.dev>
-References: <237503@nixpkgs.nixlore.dev> <237503.rc1230474581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: Fix building with -march=native
+Date: Mon, 03 Jul 2023 19:01:14 +0000
+Message-ID: <237387.rc1251202169@nixpkgs.nixlore.dev>
+In-Reply-To: <237387.rc1251189705@nixpkgs.nixlore.dev>
+References: <237387@nixpkgs.nixlore.dev> <237387.rc1251189705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237503#discussion_r1251190622
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237387#discussion_r1251202169
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
-> @@ -1,29 +1,34 @@
-> [...]
-> -    rev = "v${version}";
-> -    hash = "sha256-Q+Q52W/MhurG3x0CIr0nv31qc4bdaLDk9AGGpMxKOcI=";
-> +    repo = finalAttrs.pname;
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-TmMHn/Zi/ZyJGHobEg9r1uLWu7e+8XJPwCvnUhQlD6I=";
->    };
->  
-> +  withCrypto = true ;
+> diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "--enable-hashes=${enableHashes}"
+>      "--enable-obsolete-api=glibc"
+>      "--disable-failure-tokens"
+> -  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.libc == "bionic") [
+> +  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.libc == "bionic" || lib.hasInfix "-march=native" stdenv.cc.NIX_CFLAGS_COMPILE) [
+>      "--disable-werror"
 
-@fabaff ^^
+Would be easier than accumulating more conditionals. But please add a comment, that it is required for musl, android, march=native etc..
