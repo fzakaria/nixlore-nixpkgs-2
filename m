@@ -1,21 +1,42 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd.systemd: make TPM2 modules optional
-Date: Mon, 03 Jul 2023 17:42:35 +0000
-Message-ID: <207969.r1511580988@nixpkgs.nixlore.dev>
-In-Reply-To: <207969@nixpkgs.nixlore.dev>
-References: <207969@nixpkgs.nixlore.dev>
+Subject: Re: bottles: fails to use gstreamer
+Date: Mon, 03 Jul 2023 19:31:55 +0000
+Message-ID: <207641.c1619049377@nixpkgs.nixlore.dev>
+In-Reply-To: <207641@nixpkgs.nixlore.dev>
+References: <207641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207969#pullrequestreview-1511580988
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207641#issuecomment-1619049377
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I noticed something super weird.
+If in Bottle's FHS environment I try the following command:
+```
+> file -L /lib32/gstreamer-1.0/*
+/lib32/gstreamer-1.0/include:                        directory
+/lib32/gstreamer-1.0/libgst1394.so:                  ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgsta52dec.so:                ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstaasink.so:                ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstaccurip.so:               ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstadaptivedemux2.so:        ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+...
+```
 
-I'd like to see this also exclude the TPM libraries, because they add a considerable amount of size to the initrd: https://github.com/NixOS/nixpkgs/blob/73a8ca16748f510cfc5be5f66f12332b8b56f187/nixos/modules/system/boot/systemd/initrd.nix#L424-L427
+Why are there 64 bit libraries in `lib32`? Is it a bug in `buildFHSEnv`? Why does it apply only to GStreamer-related libraries? (Everything else is correctly 32 bit)
+I tried to make a minimal reproduction environment ([gstreamer-fhs.txt](https://github.com/NixOS/nixpkgs/files/12329273/gstreamer-fhs.txt)), build the environment with `nix-build`, enter it, and...
+```
+> file -L /lib32/gstreamer-1.0/*
+/lib32/gstreamer-1.0/include:                        directory
+/lib32/gstreamer-1.0/libgst1394.so:                  ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgsta52dec.so:                ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstaasink.so:                ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstaccurip.so:               ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
+/lib32/gstreamer-1.0/libgstadaptivedemux2.so:        ELF 32-bit LSB shared object, Intel 80386, version 1 (SYSV), dynamically linked, not stripped
+...
+```
 
-FIDO2 is fine though, since it barely affects the size at all.
-
-See this test I ran: https://gist.github.com/ElvishJerricco/ca36d26fd30b78b211aea10604b9885e#file-results-txt
+*Sigh*, why?
+(Also tried replacing `buildFHSEnv` with `buildFHSUserEnvBubblewrap`, no changes on either side)
