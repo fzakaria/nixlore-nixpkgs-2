@@ -1,19 +1,29 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: remove obsolete readline workaround
-Date: Mon, 03 Jul 2023 20:32:29 +0000
-Message-ID: <240951.r1511753006@nixpkgs.nixlore.dev>
-In-Reply-To: <240951@nixpkgs.nixlore.dev>
-References: <240951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-cursor-theme: init at 2020-02-24
+Date: Mon, 03 Jul 2023 20:45:02 +0000
+Message-ID: <241054.rc1251270812@nixpkgs.nixlore.dev>
+In-Reply-To: <241054.patch.ee4d4f601361@nixpkgs.nixlore.dev>
+References: <241054@nixpkgs.nixlore.dev> <241054.patch.ee4d4f601361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240951#pullrequestreview-1511753006
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241054#discussion_r1251270812
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/icons/vimix-cursor-theme/default.nix b/pkgs/data/icons/vimix-cursor-theme/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An x-cursor theme inspired by Materia design and based on caitaine-cursors";
+> +    homepage = "https://github.com/vinceliuice/Vimix-cursors";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.all;
+> +    maintainers = [ maintainers.bryceberger ];
 
-LGTM, seems to run fine too.
-
-Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
+```suggestion
+    maintainers = with maintainers; [ bryceberger ];
+```
