@@ -1,34 +1,29 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffutils: Fix build on Rosetta and musl arm64
-Date: Mon, 03 Jul 2023 13:23:00 +0000
-Message-ID: <241281.patch.4a7d3a4cec3b@nixpkgs.nixlore.dev>
-In-Reply-To: <241281@nixpkgs.nixlore.dev>
-References: <241281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: init at 0.99.3
+Date: Mon, 03 Jul 2023 13:24:18 +0000
+Message-ID: <241179.rc1250891242@nixpkgs.nixlore.dev>
+In-Reply-To: <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
+References: <241179@nixpkgs.nixlore.dev> <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241281/commits/4a7d3a4cec3be2aedae17a9a7caf3952caf97cc9
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#discussion_r1250891242
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/diffutils/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-lmmOq0gkvrIXQmy3rbTga0cC85t0LWjDOqrH1NWUpdA=";
+> +  };
+> +
+> +  vendorHash = "sha256-447P2TbBUEHmHubHiiZCrFVCj2/tmEuYFzLo27UyCk4=";
+> +
+> +  postInstall = ''
+> +    rm $out/bin/testmigration
+> +  '';
 
-diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
-index 7b2660a71149..b787c2ff47a5 100644
---- a/pkgs/tools/text/diffutils/default.nix
-+++ b/pkgs/tools/text/diffutils/default.nix
-@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-kOXpPMck5OvhLt6A3xY0Bjx6hVaSaFkZv+YLVWyb0J4=";
-   };
- 
-+  # Appears to fail on Rosetta and Musl on aarch64: https://github.com/NixOS/nixpkgs/pull/233306
-+  postPatch = if stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isAarch64) then ''
-+    sed -i 's:gnulib-tests::g' Makefile.in
-+  '' else null;
-+
-   outputs = [ "out" "info" ];
- 
-   nativeBuildInputs = [ (lib.getBin xz) ];
+```suggestion
+  subPackages = [ "cmd/syncv3" ];
+```
