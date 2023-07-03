@@ -1,46 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: tighten condition for inhibit_libc=true
-Date: Mon, 03 Jul 2023 02:44:53 +0000
-Message-ID: <241206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: tighten condition for inhibit_libc=true
+Date: Mon, 03 Jul 2023 02:44:54 +0000
+Message-ID: <241206.patch.926c920c1270@nixpkgs.nixlore.dev>
+In-Reply-To: <241206@nixpkgs.nixlore.dev>
+References: <241206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241206/commits/926c920c12703883a7e946e9bbebf8d0d00af31a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The situation described in the comment preceding `export
+inhibit_libc=true` does not match the conditional which follows it.
+Specifically, the comment says that this line is meant for "clang
+builds gcc" situations, yet it is enabled even when
+`!stdenv.cc.isClang`.
 
-The situation described in the comment preceding `export inhibit_libc=true` does not match the conditional which follows it. Specifically, the comment says that this line is meant for "clang builds gcc" situations, yet it is enabled even when `!stdenv.cc.isClang`.
-
-This commit tightens the conditional to make it match the situation described in the comment.
-
-Needed for:
-
-- https://github.com/NixOS/nixpkgs/pull/241208
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit tightens the conditional to make it match the situation
+described in the comment.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241206
-base-commit: ebaae879a74f772ecc827d264e37960087a4b182
+ pkgs/development/compilers/gcc/common/pre-configure.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index e386693b22c7..5a74c5647293 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -108,7 +108,10 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ # gcc->clang "cross"-compilation manages to evade it: there
+ # hostPlatform != targetPlatform, hostPlatform.config == targetPlatform.config.
+ # We explicitly inhibit libc headers use in this case as well.
+-+ lib.optionalString (targetPlatform != hostPlatform && withoutTargetLibc) ''
+++ lib.optionalString (targetPlatform != hostPlatform &&
++                      withoutTargetLibc &&
++                      targetPlatform.config == hostPlatform.config &&
++                      (stdenv.cc.isClang || stdenv.targetPlatform.useLLVM)) ''
+   export inhibit_libc=true
+ ''
+ 
