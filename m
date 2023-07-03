@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird-ui: 0.21.5 -> 0.21.7
-Date: Mon, 03 Jul 2023 05:46:46 +0000
-Message-ID: <241028.merged.1688363206@nixpkgs.nixlore.dev>
-In-Reply-To: <241028@nixpkgs.nixlore.dev>
-References: <241028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: 1.2 -> 1.3
+Date: Mon, 03 Jul 2023 05:47:01 +0000
+Message-ID: <240998.merged.1688363221@nixpkgs.nixlore.dev>
+In-Reply-To: <240998@nixpkgs.nixlore.dev>
+References: <240998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240998
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as eaec6e428ea79bf803301d4bc989f1fc2c891fb7.
+Merged into master as c41adb9aa4112c4156ec22d7ccc5b8e005e37d36.
