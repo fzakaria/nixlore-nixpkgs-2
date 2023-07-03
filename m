@@ -1,27 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
-Date: Mon, 03 Jul 2023 13:56:50 +0000
-Message-ID: <240982.rc1250931627@nixpkgs.nixlore.dev>
-In-Reply-To: <240982.rc1249394392@nixpkgs.nixlore.dev>
-References: <240982@nixpkgs.nixlore.dev> <240982.rc1249394392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] catppuccin-sddm: init unstable-2022-12-03
+Date: Mon, 03 Jul 2023 13:58:31 +0000
+Message-ID: <240990.rc1250933856@nixpkgs.nixlore.dev>
+In-Reply-To: <240990.patch.b751f852a7dd@nixpkgs.nixlore.dev>
+References: <240990@nixpkgs.nixlore.dev> <240990.patch.b751f852a7dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1250931627
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240990#discussion_r1250933856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jool.nix b/nixos/modules/services/networking/jool.nix
-> @@ -0,0 +1,222 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1,61 +1,61 @@
 > [...]
-> +        [documentation](https://nicmx.github.io/Jool/en/intro-xlat.html) for
-> +        the supported modes of translation and how to configure them.
-> +      '';
-> +    };
-> +
-> +    networking.jool.nat64.enable = lib.mkEnableOption (lib.mdDoc "a NAT64 instance of Jool.");
-> +    networking.jool.nat64.config = lib.mkOption {
-> +      type = configFormat.type;
+> +  When editing this file:
+> +  * keep the list alphabetically sorted, check with:
+> +  nix-instantiate --eval maintainers/scripts/check-maintainers-sorted.nix
+> +  * test the validity of the format with:
+> +  nix-build lib/tests/maintainers.nix
+> 
+> -    See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+> +  See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
 
-Done.
+Please remove those formatting changes
