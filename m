@@ -1,32 +1,36 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activate-linux-wayland: init at unstable-2023-02-27
-Date: Mon, 03 Jul 2023 17:55:45 +0000
-Message-ID: <241195.rc1251159124@nixpkgs.nixlore.dev>
-In-Reply-To: <241195.r1511592758@nixpkgs.nixlore.dev>
-References: <241195@nixpkgs.nixlore.dev> <241195.r1511592758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rio: 0.0.7 -> 0.0.8
+Date: Mon, 03 Jul 2023 17:56:10 +0000
+Message-ID: <241319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241195#discussion_r1251159124
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241319
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/activate-linux-wayland/default.nix b/pkgs/applications/misc/activate-linux-wayland/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildInputs = [
-> +    gtk3
-> +    gtk-layer-shell
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bin/activate-linux $out/bin/activate-linux
+###### Things done
 
-```suggestion
-    runHook preInstall
-    mkdir -p $out/bin
-    cp bin/activate-linux $out/bin/activate-linux
-    runHook postInstall
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241319
+base-commit: 5904ce8eb1f5ae60eba33eae6f5787b19e8d76dd
