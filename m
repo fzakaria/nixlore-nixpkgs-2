@@ -1,40 +1,36 @@
-From: "austinharris" <austinharris@users.noreply.github.com>
+From: "Austin Harris" <mail@austin-harris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gem5: init at 22.1.0.0
-Date: Mon, 03 Jul 2023 20:56:00 +0000
-Message-ID: <241346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aharris
+Date: Mon, 03 Jul 2023 20:56:01 +0000
+Message-ID: <241346.patch.24d5280d3fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <241346@nixpkgs.nixlore.dev>
+References: <241346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241346/commits/24d5280d3fe2e7c22837b353e6bfb8c101ea2517
 X-GitHub-Login: austinharris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds a new package for [gem5](https://www.gem5.org), a simulator for computer architecture research.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241346
-base-commit: 77d0269595488cf2fae06c5a8c3f63ebc94e7f13
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b6c988c95739..13437835edd7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -490,6 +490,13 @@
+     githubId = 19290901;
+     name = "Andrew Brooks";
+   };
++  aharris = {
++    name = "Austin Harris";
++    email = "mail@austin-harris.com";
++    matrix = "@aharris:austin-harris.com";
++    github = "austinharris";
++    githubId = 5342125;
++  };
+   aherrmann = {
+     email = "andreash87@gmx.ch";
+     github = "aherrmann";
