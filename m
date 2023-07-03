@@ -1,12 +1,12 @@
 From: "Colton J. McCurdy" <mccurdyc22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mccurdyc
-Date: Mon, 03 Jul 2023 14:17:21 +0000
-Message-ID: <241290.patch.349a86e3cb80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitrs: init at 0.3.6
+Date: Mon, 03 Jul 2023 14:17:22 +0000
+Message-ID: <241290.patch.c562010d3dd9@nixpkgs.nixlore.dev>
 In-Reply-To: <241290@nixpkgs.nixlore.dev>
 References: <241290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241290/commits/349a86e3cb80d56ffd4a710167b9e092996d951f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241290/commits/c562010d3dd91fa03c7d143a1204b27beac4a17e
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Colton J. McCurdy <mccurdyc22@gmail.com>
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/misc/gitrs/default.nix | 42 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/misc/gitrs/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 187f9becf331..2db290f375ca 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10399,6 +10399,15 @@
-     githubId = 683809;
-     name = "Jeffrey Brent McBeth";
-   };
-+  mccurdyc = {
-+    email = "mccurdyc22@gmail.com";
-+    github = "mccurdyc";
-+    githubId = 5546264;
-+    name = "Colton J. McCurdy";
-+    keys = [{
-+      fingerprint = "D709 03C8 0BE9 ACDC 14F0  3BFB 77BF E531 397E DE94";
-+    }];
+diff --git a/pkgs/tools/misc/gitrs/default.nix b/pkgs/tools/misc/gitrs/default.nix
+new file mode 100644
+index 000000000000..4ce36855ef67
+--- /dev/null
++++ b/pkgs/tools/misc/gitrs/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, openssl
++, pkg-config
++, libiconv
++, darwin
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gitrs";
++  version = "v0.3.6";
++
++  src = fetchFromGitHub {
++    owner = "mccurdyc";
++    repo = pname;
++    rev = version;
++    hash = "sha256-+43XJroPNWmdUC6FDL84rZWrJm5fzuUXfpDkAMyVQQg=";
 +  };
-   mcmtroffaes = {
-     email = "matthias.troffaes@gmail.com";
-     github = "mcmtroffaes";
++
++  cargoHash = "sha256-2TXm1JTs0Xkid91A5tdi6Kokm0K1NOPmlocwFXv48uw=";
++
++  nativeBuildInputs = [
++    pkg-config # for openssl
++  ];
++
++  buildInputs = [ openssl.dev ]
++    ++ lib.optionals stdenv.isDarwin [
++    libiconv
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
++  ];
++
++  meta = with lib; {
++    description = "A simple, opinionated, tool, written in Rust, for declaratively managing Git repos on your machine";
++    homepage = "https://github.com/mccurdyc/gitrs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mccurdyc ];
++    mainProgram = "gitrs";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d42546d920c7..e62de6db3774 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41222,4 +41222,6 @@ with pkgs;
+   charasay = callPackage ../tools/misc/charasay { };
+ 
+   waylyrics = callPackage ../applications/audio/waylyrics { };
++
++  gitrs = callPackage ../tools/misc/gitrs { };
+ }
