@@ -1,17 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grocy, limesurvey: mark as broken due to lack of PHP 8.1 compatibility
-Date: Mon, 03 Jul 2023 10:29:24 +0000
-Message-ID: <232276.c1617851450@nixpkgs.nixlore.dev>
-In-Reply-To: <232276@nixpkgs.nixlore.dev>
-References: <232276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tideways-daemon: init at 1.8.28
+Date: Mon, 03 Jul 2023 19:48:39 +0000
+Message-ID: <232079.r1511701535@nixpkgs.nixlore.dev>
+In-Reply-To: <232079@nixpkgs.nixlore.dev>
+References: <232079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232276#issuecomment-1617851450
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232079#pullrequestreview-1511701535
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their development branch announce support of PHP 8.1 since https://github.com/grocy/grocy/commit/38a4ad8ec480c29a1bff057b3482fd103b036848 but they did not release it.
+Changes requested.
 
-Edit: see also https://github.com/grocy/grocy/issues/2251
+Would it be possible to fix the merge conflict so we can merge this?
+
+Also, what is the reason to name the extension file `php-probe` ?
