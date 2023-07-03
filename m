@@ -1,38 +1,46 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upwork: 5.8.0.24 -> 5.8.0.31
-Date: Mon, 03 Jul 2023 14:18:50 +0000
-Message-ID: <241291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upwork: 5.8.0.24 -> 5.8.0.31
+Date: Mon, 03 Jul 2023 14:18:51 +0000
+Message-ID: <241291.patch.61f8ae06645f@nixpkgs.nixlore.dev>
+In-Reply-To: <241291@nixpkgs.nixlore.dev>
+References: <241291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241291/commits/61f8ae06645f9b3723c08ab3d7822669e72b0b32
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241291
-base-commit: 1e0d363214733ddeea917dce00bb7efab867e3d1
+ pkgs/applications/misc/upwork/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/upwork/default.nix b/pkgs/applications/misc/upwork/default.nix
+index 012285064d2d..2c36b3411cdd 100644
+--- a/pkgs/applications/misc/upwork/default.nix
++++ b/pkgs/applications/misc/upwork/default.nix
+@@ -6,12 +6,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "upwork";
+-  version = "5.8.0.24";
++  version = "5.8.0.31";
+ 
+   src = requireFile {
+     name = "${pname}_${version}_amd64.deb";
+     url = "https://www.upwork.com/ab/downloads/os/linux/";
+-    sha256 = "sha256-9X1U/ImI8GfCiYLpLD+jICYAYsAr1NJLlOMvecXK7hc=";
++    sha256 = "sha256-tQV6v0U6xxqBl7nQaBhXSrc9iv+7SPHfABTiJJQDnPI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
+   libPath = lib.makeLibraryPath buildInputs;
+ 
+   dontWrapGApps = true;
+-  dontBuild = true;
+-  dontConfigure = true;
+ 
+   unpackPhase = ''
+     dpkg-deb -x ${src} ./
