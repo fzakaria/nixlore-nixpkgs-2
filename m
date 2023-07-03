@@ -1,32 +1,15 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rio: enable Wayland by default
-Date: Mon, 03 Jul 2023 17:56:12 +0000
-Message-ID: <241319.patch.5ef952ae13ec@nixpkgs.nixlore.dev>
-In-Reply-To: <241319@nixpkgs.nixlore.dev>
-References: <241319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: init at 0.99.3
+Date: Mon, 03 Jul 2023 18:00:01 +0000
+Message-ID: <241179.merged.1688407201@nixpkgs.nixlore.dev>
+In-Reply-To: <241179@nixpkgs.nixlore.dev>
+References: <241179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241319/commits/5ef952ae13ecd729f689f23e19937277c9556393
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/terminal-emulators/rio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index cf90923407ee..937f4e03203c 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -19,7 +19,7 @@
- , libXrandr
- , libxcb
- 
--, withWayland ? false
-+, withWayland ? true
- , wayland
- }:
- let
+Merged into master as aafa2b2c3d46081f1009d87ad55d438390875254.
