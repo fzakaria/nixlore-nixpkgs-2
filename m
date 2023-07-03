@@ -1,17 +1,55 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vala:_0.56.7_=E2=86=92_0.56.9?=
-Date: Mon, 03 Jul 2023 15:32:40 +0000
-Message-ID: <241298.c1618678900@nixpkgs.nixlore.dev>
-In-Reply-To: <241298@nixpkgs.nixlore.dev>
-References: <241298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] perlPackages.NeovimExt: init at 0.06
+Date: Mon, 03 Jul 2023 15:39:20 +0000
+Message-ID: <241302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241298#issuecomment-1618678900
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241302
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested building [libgtkflow*](https://notabug.org/grindhold/libgtkflow/src/c276040581dab26635acc6fe97cf0e79831d534c/libgtkflow4/meson.build#L93) (some ofborg builds are built against staging and timeout/failures are unrelated).
+###### Description of changes
 
-I also made https://github.com/NixOS/nixpkgs/commit/f62180dc81f22e12f0db93bcf6dab87c365c8eff which handles https://github.com/GNOME/vala/commit/ce20d8c318c954e4319a3357472b29768e6570b2 in a different way, leave a comment if you prefer that :joy:
+#132368
+```
+nix-shell -I nixpkgs=. -p neovim 'perl.withPackages (p: [ p.NeovimExt p.Appcpanminus ])' --run 'nvim -u NONE -i NONE +checkhealth'
+```
+Still got this warning in healthcheck, but the previous warning is gone
+```
+- WARNING  Can't write to /nix/store/vxqnxk4fv1vbfpzmng7p41mrcsws92m9-perl-5.36.0/lib/perl5/site_perl/5.36.0 and /nix/store/vxqnxk4fv1vbfpzmng7p41mrcsws92m9-perl-5.36.0/bin: Installing modules to /home/figsoda/perl5
+  - ADVICE:
+    -  To turn off this warning, you have to do one of the following:
+    -    - run me as a root or with --sudo option (to install to /nix/store/vxqnxk4fv1vbfpzmng7p41mrcsws92m9-perl-5.36.0/lib/perl5/site_perl/5.36.0 and /nix/store/vxqnxk4fv1vbfpzmng7p41mrcsws92m9-perl-5.36.0/bin)
+    -    - Configure local::lib in your existing shell to set PERL_MM_OPT etc.
+    -    - Install local::lib by running the following commands
+    - 
+    -          cpanm --local-lib=~/perl5 local::lib && eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
+```
+https://github.com/jacquesg/p5-Neovim-Ext
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241302
+base-commit: 6c0da50f7f43508e4b17b03d77d9706c0d9bb0e0
