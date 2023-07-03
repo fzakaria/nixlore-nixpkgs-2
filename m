@@ -1,17 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
-Date: Mon, 03 Jul 2023 10:23:09 +0000
-Message-ID: <239458.c1617833533@nixpkgs.nixlore.dev>
-In-Reply-To: <239458@nixpkgs.nixlore.dev>
-References: <239458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a .NET maintainers team
+Date: Mon, 03 Jul 2023 16:08:11 +0000
+Message-ID: <239360.c1618796366@nixpkgs.nixlore.dev>
+In-Reply-To: <239360@nixpkgs.nixlore.dev>
+References: <239360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#issuecomment-1617833533
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#issuecomment-1618796366
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @kidanger. Thank you very much for this update. I am just building this PR and will test.
+> Should all members be added here as well?
+> 
+> https://github.com/NixOS/nixpkgs/blob/73b17bf327953b64c0acfe6cead40a7ffc4fd41f/pkgs/development/compilers/dotnet/build-dotnet.nix#L163
 
-If you are interested in using or maintaining Geospatial software, please consider joining [Nix Geospatial team](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix). We are working on adding GDAL to the list of software under under our maintenance.
+I don't think so, not everybody who wants to maintain the .NET build helpers has to maintain the actual .NET SDK packages.
