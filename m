@@ -1,27 +1,25 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows10-icons: init at 1.0
-Date: Sun, 02 Jul 2023 11:55:48 +0000
-Message-ID: <237972.rc1249467590@nixpkgs.nixlore.dev>
-In-Reply-To: <237972.rc1235039339@nixpkgs.nixlore.dev>
-References: <237972@nixpkgs.nixlore.dev> <237972.rc1235039339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.41.1 -> 0.42.0
+Date: Mon, 03 Jul 2023 08:20:25 +0000
+Message-ID: <237822.c1617605142@nixpkgs.nixlore.dev>
+In-Reply-To: <237822@nixpkgs.nixlore.dev>
+References: <237822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237972#discussion_r1249467590
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237822#issuecomment-1617605142
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/windows10-icons/default.nix b/pkgs/data/icons/windows10-icons/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "windows10-icons";
-> +  version = "1.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/B00merang-Artwork/Windows-10/archive/refs/tags/${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-ZGuLyOBNOANIicqs7zhGy2ZVmV8YBdh7P/e8Cykkmq4=";
-> +  };
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-I've no idea how that slipped me! :) Thank you, I'll make the change.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-237822-to-release-23.05 origin/release-23.05
+cd .worktree/backport-237822-to-release-23.05
+git checkout -b backport-237822-to-release-23.05
+ancref=$(git merge-base d4317fa9432de8961c65d2e95b3a598832daf8f3 00c88c06b1c6a1c529e5e2707f5be4e0b82fea03)
+git cherry-pick -x $ancref..00c88c06b1c6a1c529e5e2707f5be4e0b82fea03
+```
