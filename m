@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-and-tags: deprecate phases
-Date: Thu, 29 Jun 2023 14:23:35 +0000
-Message-ID: <216063.merged.1688048615@nixpkgs.nixlore.dev>
-In-Reply-To: <216063@nixpkgs.nixlore.dev>
-References: <216063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rlwrap: 0.46 -> 0.46.1
+Date: Mon, 03 Jul 2023 13:51:10 +0000
+Message-ID: <216459.closed.1688392270@nixpkgs.nixlore.dev>
+In-Reply-To: <216459@nixpkgs.nixlore.dev>
+References: <216459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216063
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216459
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc8aa1cdb090e65c64fd3c9a6d95c03448c8c2d9.
+Closed without merging.
