@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mccurdyc" <mccurdyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-sliding-sync: init at 0.99.3
-Date: Mon, 03 Jul 2023 15:14:06 +0000
-Message-ID: <241179.r1511389381@nixpkgs.nixlore.dev>
-In-Reply-To: <241179@nixpkgs.nixlore.dev>
-References: <241179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitrs: init at 0.3.6
+Date: Mon, 03 Jul 2023 15:14:21 +0000
+Message-ID: <241290.c1618600815@nixpkgs.nixlore.dev>
+In-Reply-To: <241290@nixpkgs.nixlore.dev>
+References: <241290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#pullrequestreview-1511389381
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241290#issuecomment-1618600815
+X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@emilylange okay should be ready now! I think I rebased origin/master in the other PR instead of upstream/master.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+I'll let you mark "Ready for review" 😄
