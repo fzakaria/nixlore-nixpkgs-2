@@ -1,40 +1,61 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcc: 0.26.0 -> 0.28.0
-Date: Mon, 03 Jul 2023 13:47:23 +0000
-Message-ID: <241284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcc: 0.26.0 -> 0.28.0
+Date: Mon, 03 Jul 2023 13:47:24 +0000
+Message-ID: <241284.patch.dda12b6c8c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <241284@nixpkgs.nixlore.dev>
+References: <241284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241284/commits/dda12b6c8c0aebd5b629219da8fe34ed5ddb41da
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/iovisor/bcc/compare/v0.26.0...v0.28.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241284
-base-commit: 5bf69a714104f99e7aead06eb89bdcda2ee4f54b
+ pkgs/os-specific/linux/bcc/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index 65aef6940383..d60b6a9856b8 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub
+ , makeWrapper, cmake, llvmPackages
+-, flex, bison, elfutils, python, luajit, netperf, iperf, libelf
++, flex, bison, elfutils, python, luajit, netperf, iperf, zip
+ , bash, libbpf, nixosTests
+ , audit
+ }:
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "bcc";
+-  version = "0.26.0";
++  version = "0.28.0";
+ 
+   disabled = !stdenv.isLinux;
+ 
+@@ -15,7 +15,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "iovisor";
+     repo = "bcc";
+     rev = "v${version}";
+-    sha256 = "sha256-zx38tPwuuGU6px9pRNN5JtvBysK9fStOvoqe7cLo7LM=";
++    sha256 = "sha256-+ecSaVroDC2bWbio4JsuwEvHQdCMpxLt7hIkeREMJs8=";
+   };
+   format = "other";
+ 
+@@ -32,7 +32,11 @@ python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = [ python.pkgs.netaddr ];
+-  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ];
++  nativeBuildInputs = [
++    makeWrapper cmake flex bison llvmPackages.llvm.dev
++    python.pkgs.setuptools
++    zip
++  ];
+ 
+   cmakeFlags = [
+     "-DBCC_KERNEL_MODULES_DIR=/run/booted-system/kernel-modules/lib/modules"
