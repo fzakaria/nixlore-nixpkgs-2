@@ -1,42 +1,28 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgadmin4: 7.3 -> 7.4
-Date: Mon, 03 Jul 2023 11:32:35 +0000
-Message-ID: <241267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgadmin4: 7.3 -> 7.4
+Date: Mon, 03 Jul 2023 11:32:36 +0000
+Message-ID: <241267.patch.b242d910d002@nixpkgs.nixlore.dev>
+In-Reply-To: <241267@nixpkgs.nixlore.dev>
+References: <241267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241267/commits/b242d910d00289a2282020fa4ab01187a336af59
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_7_4.html).
-
-The update script also needed to be modified to remove a superfluous `npm:`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241267
-base-commit: 2518f224c5a7b9f52d0fcaf50a0601056a4b2ed8
+ pkgs/tools/admin/pgadmin/default.nix |    6 +-
+ pkgs/tools/admin/pgadmin/update.sh   |    1 +
+ pkgs/tools/admin/pgadmin/yarn.lock   | 3572 +++++++++++++++-----------
+ 3 files changed, 2059 insertions(+), 1520 deletions(-)
+
+[nixlore: this patch is 289413 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
+diff --git a/pkgs/tools/admin/pgadmin/yarn.lock b/pkgs/tools/admin/pgadmin/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b242d910d00289a2282020fa4ab01187a336af59.patch
