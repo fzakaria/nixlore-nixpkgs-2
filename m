@@ -1,78 +1,79 @@
 From: "Aldo Borrero" <82811+aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] mdformat-mkdocs: init at 1.0.2
-Date: Mon, 03 Jul 2023 11:27:17 +0000
-Message-ID: <241266.patch.81578d2c371b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] mdformat-nix-alejandra: init at 0.1.0
+Date: Mon, 03 Jul 2023 11:27:18 +0000
+Message-ID: <241266.patch.40c281ad7a45@nixpkgs.nixlore.dev>
 In-Reply-To: <241266@nixpkgs.nixlore.dev>
 References: <241266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/81578d2c371bfc08de5c7a4d82a13a9ac1ec6690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/40c281ad7a451efba1c37184ed7188c3adfaf84e
 X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mdformat-mkdocs/default.nix               | 40 +++++++++++++++++++
+ .../mdformat-nix-alejandra/default.nix        | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/mdformat-mkdocs/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
 new file mode 100644
-index 000000000000..5df491ea8575
+index 000000000000..6323312072ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, mdformat
-+, mdformat-gfm
-+, mdit-py-plugins
++, poetry-core
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mdformat-mkdocs";
-+  version = "1.0.2";
-+  format = "flit";
++  pname = "mdformat-nix-alejandra";
++  version = "0.1.0";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "KyleKing";
++    owner = "aldoborrero";
 +    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-H+wqgcXNrdrZ5aQvZ7XM8YpBpVZM6pFtsANC00UZ0jM=";
++    rev = "${version}";
++    hash = "sha256-jUXApGsxCA+pRm4m4ZiHWlxmVkqCPx3A46oQdtyKz5g=";
 +  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
 +
 +  buildInputs = [
 +    mdformat
-+    mdformat-gfm
-+    mdit-py-plugins
 +  ];
 +
 +  pythonImportsCheck = [
-+    "mdformat_mkdocs"
++    "mdformat_nix_alejandra"
 +  ];
 +
 +  meta = with lib; {
-+    description = "mdformat plugin for MkDocs";
-+    homepage = "https://github.com/KyleKing/mdformat-mkdocs";
++    description = "Mdformat plugin format Nix code blocks with alejandra";
++    homepage = "https://github.com/aldoborrero/mdformat-nix-alejandra";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ aldoborrero ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6632d5ad8e60..50e7868fb495 100644
+index 50e7868fb495..2c6398c9e90c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6215,6 +6215,7 @@ self: super: with self; {
-   mdformat-footnote = callPackage ../development/python-modules/mdformat-footnote { };
+@@ -6216,6 +6216,7 @@ self: super: with self; {
    mdformat-frontmatter = callPackage ../development/python-modules/mdformat-frontmatter { };
    mdformat-gfm = callPackage ../development/python-modules/mdformat-gfm { };
-+  mdformat-mkdocs = callPackage ../development/python-modules/mdformat-mkdocs { };
+   mdformat-mkdocs = callPackage ../development/python-modules/mdformat-mkdocs { };
++  mdformat-nix-alejandra = callPackage ../development/python-modules/mdformat-nix-alejandra { };
  
    mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
  
