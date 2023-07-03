@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] esdm: init at 0.6.0
-Date: Mon, 03 Jul 2023 11:34:49 +0000
-Message-ID: <238777.r1511009999@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 11:38:38 +0000
+Message-ID: <238777.c1618039666@nixpkgs.nixlore.dev>
 In-Reply-To: <238777@nixpkgs.nixlore.dev>
 References: <238777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#pullrequestreview-1511009999
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238777#issuecomment-1618039666
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Once CI passes, let's merge. :)
