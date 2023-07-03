@@ -1,24 +1,23 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.add-trailing-comma: 2.4.0 -> 3.0.0
-Date: Mon, 03 Jul 2023 11:48:14 +0000
-Message-ID: <241269.c1618063737@nixpkgs.nixlore.dev>
-In-Reply-To: <241269@nixpkgs.nixlore.dev>
-References: <241269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.androidtvremote2: 0.0.9 -> 0.0.10
+Date: Mon, 03 Jul 2023 11:49:30 +0000
+Message-ID: <241261.c1618066924@nixpkgs.nixlore.dev>
+In-Reply-To: <241261@nixpkgs.nixlore.dev>
+References: <241261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241269#issuecomment-1618063737
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241261#issuecomment-1618066924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Result of `nixpkgs-review pr 241261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 241269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  5 packages built:
 
-4 packages built:
-
-- python310Packages.add-trailing-comma
-- python310Packages.add-trailing-comma.dist
-- python311Packages.add-trailing-comma
-- python311Packages.add-trailing-comma.dist
+- home-assistant-component-tests.androidtv_remote
+- python310Packages.androidtvremote2
+- python310Packages.androidtvremote2.dist
+- python311Packages.androidtvremote2
+- python311Packages.androidtvremote2.dist
