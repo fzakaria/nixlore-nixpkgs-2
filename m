@@ -1,36 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wozeparrot" <wozeparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd overrideStrategy clobbers $PATH
-Date: Mon, 03 Jul 2023 11:42:06 +0000
-Message-ID: <219013.c1618048457@nixpkgs.nixlore.dev>
-In-Reply-To: <219013@nixpkgs.nixlore.dev>
-References: <219013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
+Date: Mon, 03 Jul 2023 20:23:54 +0000
+Message-ID: <218590.c1619115145@nixpkgs.nixlore.dev>
+In-Reply-To: <218590@nixpkgs.nixlore.dev>
+References: <218590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219013#issuecomment-1618048457
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#issuecomment-1619115145
+X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we should avoid setting path per default in case of a dropin.
-
-What about the following scenario:
+Vendor hash is different for me again:
 
 ```
-{ config, pkgs, ... }: {
-  systemd.packages = [ pkgs.foo ]; # provides upstream foo.service
-
-  systemd.services."foo@bar" = {
-    overrideStrategy = "asDropin";
-    # anything else you want here
-  };
-}
+         specified: sha256-8gpWV96E9BbvObwuzX6IEBEjrcDArbt04MM+FqAUvGQ=
+            got:    sha256-aq58sFK4/Zd8S4dOWjag+g5PmTeaVAK3FS3fW/YlCLs=
 ```
-
-In this scenario the `foo@bar` service won't have access to `coreutils` in its `PATH` which may or may not be an issue.
-
-Maybe it is assumed that upstream templated units already have everything they need? Is this acceptable to everyone as long as release notes are added to document this (potentially breaking) change?
-
-Anything I'm missing?
-
-🤔
