@@ -1,43 +1,93 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.add-trailing-comma: 2.4.0 -> 3.0.0
-Date: Mon, 03 Jul 2023 11:38:14 +0000
-Message-ID: <241269.patch.7e8129be5a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <241269@nixpkgs.nixlore.dev>
-References: <241269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cachecontrol: 0.12.11 -> 0.13.1, pip-audit: 2.5.6 -> 2.6.0
+Date: Mon, 03 Jul 2023 11:41:15 +0000
+Message-ID: <241227.c1618046262@nixpkgs.nixlore.dev>
+In-Reply-To: <241227@nixpkgs.nixlore.dev>
+References: <241227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241269/commits/7e8129be5a0ad189a41322ab92bce261341b95f3
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241227#issuecomment-1618046262
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../python-modules/add-trailing-comma/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 241227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/add-trailing-comma/default.nix b/pkgs/development/python-modules/add-trailing-comma/default.nix
-index fef0d6eea93c..37c0a26b3b00 100644
---- a/pkgs/development/python-modules/add-trailing-comma/default.nix
-+++ b/pkgs/development/python-modules/add-trailing-comma/default.nix
-@@ -8,16 +8,16 @@
- 
- buildPythonPackage rec {
-   pname = "add-trailing-comma";
--  version = "2.4.0";
-+  version = "3.0.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/dA3OwBBMjykSYaIbvhJZj9Z8/0+mfL5pW4GqgMgops=";
-+    hash = "sha256-uknXi7fsCWK5ngCEyfpkjovCtvL5v6OwN5kVoBpNZsY=";
-   };
- 
-   propagatedBuildInputs = [
+  5 packages marked as broken and skipped:
+
+- hackneyed
+- python310Packages.mapbox
+- python310Packages.mapbox.dist
+- spring
+- springLobby
+
+  14 packages failed to build:
+
+- cwltool
+- cwltool.dist
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- python310Packages.cwl-upgrader
+- python310Packages.cwl-upgrader.dist
+- python310Packages.cwl-utils
+- python310Packages.cwl-utils.dist
+- python310Packages.schema-salad
+- python310Packages.schema-salad.dist
+
+  50 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- capitaine-cursors
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- hikounomizu
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- luksmeta
+- mate.mate-utils
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pdm
+- pdm.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- pop-gtk-theme
+- python310Packages.cachecontrol
+- python310Packages.cachecontrol.dist
+- python310Packages.diagrams
+- python310Packages.diagrams.dist
+- python310Packages.scikit-bio
+- python310Packages.scikit-bio.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- tang
+- tang.man
+- tebreak
+- tebreak.dist
+- volantes-cursors
+- wpa_supplicant_gui
