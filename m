@@ -1,27 +1,24 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
-Date: Mon, 03 Jul 2023 00:48:07 +0000
-Message-ID: <237651.rc1249957371@nixpkgs.nixlore.dev>
-In-Reply-To: <237651.rc1249662870@nixpkgs.nixlore.dev>
-References: <237651@nixpkgs.nixlore.dev> <237651.rc1249662870@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 17:26:35 +0000
+Message-ID: <237651.rc1251140874@nixpkgs.nixlore.dev>
+In-Reply-To: <237651.patch.aacc904981c8@nixpkgs.nixlore.dev>
+References: <237651@nixpkgs.nixlore.dev> <237651.patch.aacc904981c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1249957371
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1251140874
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/slipstream/default.nix b/pkgs/tools/games/slipstream/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    makeWrapper ${wrapper} $out/bin/${pname} \
-> +      --suffix PATH : ${lib.makeBinPath [ jdk ]} \
-> +      --set jar_file "$out/share/java/modman.jar"
+> diff --git a/pkgs/tools/games/slipstream/wrapper.sh b/pkgs/tools/games/slipstream/wrapper.sh
+> @@ -0,0 +1,11 @@
+> +#!/bin/sh
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  wrapper = ./wrapper.sh;
+> +_base="$HOME/.local/share/slipstream"
 
-I'm not sure of an alternative but I'm certainly open to it. I suppose it might be possible with `makeWrapper`?
+I would rather use `$XDG_DATA_HOME` instead of `$HOME` to not override user's configuration as it could be elsewhere. Here is the [XDG specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html#variables).
+```suggestion
+_base="$XDG_DATA_HOME/slipstream"
+```
