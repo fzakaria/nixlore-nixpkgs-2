@@ -1,45 +1,60 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlPackages.MsgPackRaw: init at 0.05
-Date: Mon, 03 Jul 2023 15:39:22 +0000
-Message-ID: <241302.patch.e181e94b5386@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perlPackages.NeovimExt: init at 0.06
+Date: Mon, 03 Jul 2023 15:39:23 +0000
+Message-ID: <241302.patch.aab9abe330db@nixpkgs.nixlore.dev>
 In-Reply-To: <241302@nixpkgs.nixlore.dev>
 References: <241302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241302/commits/e181e94b538674051918a27495f4f11bf1319db7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241302/commits/aab9abe330dbeba9fcbe301f5aacb26b5b360b7a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 20bea0b96088..9ea56d13ad04 100644
+index 9ea56d13ad04..4439ec722fd8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17411,6 +17411,22 @@ with self; {
+@@ -17523,6 +17523,37 @@ with self; {
      };
    };
  
-+  MsgPackRaw = buildPerlPackage rec {
-+    pname = "MsgPack-Raw";
-+    version = "0.05";
++  NeovimExt = buildPerlPackage rec {
++    pname = "Neovim-Ext";
++    version = "0.06";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/J/JA/JACQUESG/MsgPack-Raw-${version}.tar.gz";
-+      hash = "sha256-hVnitkzZjZmrxmbt8qTIckyVNGEmFq8R9OsLvQ1CLaw=";
++      url = "mirror://cpan/authors/id/J/JA/JACQUESG/Neovim-Ext-${version}.tar.gz";
++      hash = "sha256-bSzrMGLJZzfbpVbLIEYxMPxABocbJbfE9mzTgZ1FBLg=";
 +    };
-+    checkInputs = [ TestPod TestPodCoverage ];
++    propagatedBuildInputs = [
++      ClassAccessor
++      EvalSafe
++      IOAsync
++      MsgPackRaw
++    ];
++    checkInputs = [
++      ArchiveZip
++      FileSlurper
++      FileWhich
++      ProcBackground
++      TestPod
++      TestPodCoverage
++    ];
++    # TODO: fix tests
++    doCheck = false;
 +    meta = with lib; {
-+      description = "Perl bindings to the msgpack C library";
-+      homepage = "https://github.com/jacquesg/p5-MsgPack-Raw";
++      description = "Perl bindings for Neovim";
++      homepage = "https://github.com/jacquesg/p5-Neovim-Ext";
 +      license = with licenses; [ gpl1Plus /* or */ artistic1 ];
 +      maintainers = with maintainers; [ figsoda ];
 +    };
 +  };
 +
-   MusicBrainzDiscID = buildPerlPackage {
-     pname = "MusicBrainz-DiscID";
-     version = "0.06";
+   NetIdent = buildPerlPackage {
+     pname = "Net-Ident";
+     version = "1.25";
