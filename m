@@ -1,80 +1,50 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: fix overriding with attrset when finalAttrs isn't used
-Date: Mon, 03 Jul 2023 18:36:54 +0000
-Message-ID: <241328.patch.42c94d06fdb6@nixpkgs.nixlore.dev>
-In-Reply-To: <241328@nixpkgs.nixlore.dev>
-References: <241328@nixpkgs.nixlore.dev>
+Subject: Hard crash and can't boot after most recent update.
+Date: Mon, 03 Jul 2023 18:40:18 +0000
+Message-ID: <241329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241328/commits/42c94d06fdb683ab9bd72a9cd624868386d0f0cd
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241329
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> (pkgs.htop.overrideAttrs { pname = "hello-overriden"; }).pname
-error:
-       … while evaluating a branch condition
+### Describe the bug
+Updating NixOS to the latest unstable-channel version of packages won't allow me anymore to boot into my machine.
 
-         at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/lib/customisation.nix:86:7:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have a week old updated version of NixOS (unstable-channel).
+2. Without altering anything in configuration.nix just update using: "sudo nix-channel --update && sudo nixos-rebuild switch --upgrade"
+3. Crash as in picture.
 
-           85|     in
-           86|       if builtins.isAttrs result then
-             |       ^
-           87|         result // {
+### Expected behavior
+Be able to see GDM.
 
-       … while calling the 'isAttrs' builtin
+### Screenshots
+[Screenshot of the error](https://i.imgur.com/bYUuQhm.jpeg)
 
-         at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/lib/customisation.nix:86:10:
+### Additional context
+I have currently booted into an older version of the system, thanks for adding this feature.
 
-           85|     in
-           86|       if builtins.isAttrs result then
-             |          ^
-           87|         result // {
+### Notify maintainers
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-       error: attempt to call something which is not a function but a set
-
-       at /nix/store/phn5cahwacv9wjgalygw62x8l4xbl6x3-source/pkgs/stdenv/generic/make-derivation.nix:58:21:
-
-           57|           f = self: super:
-           58|             let x = f0 super;
-             |                     ^
-           59|             in
-```
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- pkgs/test/overriding.nix                | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+environment before the update, as I can't enter into the post-update:
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.4-zen1, NixOS, 23.11 (Tapir), 23.11pre499022.e18dc963075`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"home-manager, nixos"`
+ - channels(plarpoon): `"nixpkgs"`
+ - nixpkgs: `/home/plarpoon/.nix-defexpr/channels/nixpkgs`
+```
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 8af162da7f2d..745426915987 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -62,7 +62,7 @@ let
-                 f0 self super
-               else x;
-         in
--          makeDerivationExtensible (self: attrs // f self attrs))
-+          makeDerivationExtensible (self: attrs // (if builtins.isFunction f0 || f0?__functor then f self attrs else f0)))
-       attrs;
- 
-   mkDerivationSimple = overrideAttrs:
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 7838f637f313..f2519088f138 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -26,6 +26,11 @@ let
-         expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
-         expected = true;
-       })
-+      ({
-+        name = "overriding-using-only-attrset-no-final-attrs";
-+        expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";
-+        expected = true;
-+      })
-     ];
- 
-   addEntangled = origOverrideAttrs: f:
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241329
