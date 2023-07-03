@@ -1,75 +1,72 @@
 From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] flood-for-transmission: init at 2023-11-17T12-46-13
-Date: Mon, 03 Jul 2023 09:16:01 +0000
-Message-ID: <241247.patch.f6fb8c3a9e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/transmission: add webHome option
+Date: Mon, 03 Jul 2023 09:16:02 +0000
+Message-ID: <241247.patch.9f32ad8ff84e@nixpkgs.nixlore.dev>
 In-Reply-To: <241247@nixpkgs.nixlore.dev>
 References: <241247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247/commits/f6fb8c3a9e4a68030d880aeb89938295e9ecff88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247/commits/9f32ad8ff84e55e0dbfe9bfe71ab5c713123106c
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../p2p/flood-for-transmission/default.nix    | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/flood-for-transmission/default.nix
+ .../modules/services/torrent/transmission.nix | 19 +++++++++++++++++++
+ .../p2p/flood-for-transmission/default.nix    |  1 +
+ 2 files changed, 20 insertions(+)
 
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 94919509ce17..497297ba693a 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -251,6 +251,20 @@ in
+           For instance, SSH sessions may time out more easily.
+         '';
+       };
++
++      webHome = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "pkgs.flood-for-transmission";
++        description = lib.mdDoc ''
++          If not `null`, sets the value of the `TRANSMISSION_WEB_HOME`
++          environment variable used by the service. Useful for overriding
++          the web interface files, without overriding the transmission
++          package and thus requiring rebuilding it locally. Use this if
++          you want to use an alternative web interface, such as
++          `pkgs.flood-for-transmission`.
++        '';
++      };
+     };
+   };
+ 
+@@ -280,6 +294,7 @@ in
+       requires = optional apparmor.enable "apparmor.service";
+       wantedBy = [ "multi-user.target" ];
+       environment.CURL_CA_BUNDLE = etc."ssl/certs/ca-certificates.crt".source;
++      environment.TRANSMISSION_WEB_HOME = lib.optionalString (cfg.webHome != null) cfg.webHome;
+ 
+       serviceConfig = {
+         # Use "+" because credentialsFile may not be accessible to User= or Group=.
+@@ -492,6 +507,10 @@ in
+         # https://gitlab.com/apparmor/apparmor/-/wikis/AppArmorStacking#seccomp-and-no_new_privs
+         px ${cfg.settings.script-torrent-done-filename} -> &@{dirs},
+       ''}
++
++      ${optionalString (cfg.webHome != null) ''
++        r ${cfg.webHome}/**,
++      ''}
+     '';
+   };
+ 
 diff --git a/pkgs/applications/networking/p2p/flood-for-transmission/default.nix b/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
-new file mode 100644
-index 000000000000..191e2044632c
---- /dev/null
+index 191e2044632c..1de4e05c6cfc 100644
+--- a/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
 +++ b/pkgs/applications/networking/p2p/flood-for-transmission/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "flood-for-transmission";
-+  version = "2023-11-17T12-46-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "johman10";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-TaLWhly/4hOigWY1XP7FmgN4LbrdLb79NQ47z5JiiYE=";
-+  };
-+
-+  npmDepsHash = "sha256-PCeknfS81K8ttU4hV2D841tgQsGfIVaAOVIEDXe8fVQ=";
-+
-+  npmInstallFlags = [ "--legacy-peer-deps" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r public $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A Flood clone for Transmission";
-+    homepage = "https://github.com/johman10/flood-for-transmission";
-+    maintainers = with maintainers; [ al3xtjames ];
-+    license = licenses.gpl3Only;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ba31c6d6db2..a24f6037805b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3864,6 +3864,8 @@ with pkgs;
- 
-   flood = callPackage ../applications/networking/p2p/flood { };
- 
-+  flood-for-transmission = callPackage ../applications/networking/p2p/flood-for-transmission { };
-+
-   font-config-info = callPackage ../tools/misc/font-config-info { };
- 
-   foxdot = with python3Packages; toPythonApplication foxdot;
+@@ -1,3 +1,4 @@
++# To use this package, use: `services.transmission.webHome = pkgs.flood-for-transmission;`
+ { lib
+ , buildNpmPackage
+ , fetchFromGitHub
