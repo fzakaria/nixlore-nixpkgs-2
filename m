@@ -1,28 +1,20 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: Add wrapper
-Date: Mon, 03 Jul 2023 10:10:10 +0000
-Message-ID: <241119.c1617799978@nixpkgs.nixlore.dev>
-In-Reply-To: <241119@nixpkgs.nixlore.dev>
-References: <241119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] linux_6_1, linux_6_3, linux_6_4: update stable kernels
+Date: Mon, 03 Jul 2023 10:11:41 +0000
+Message-ID: <241252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241119#issuecomment-1617799978
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241252
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If anyone is interested in the impacts of the wrapper in derivation size:
-> 
-> ```
-> [nix-shell:~/.cache/nixpkgs-review/pr-241119]$ nix path-info -Sh ./results/babashka
-> /nix/store/yk88wjbp7afsw4vrfqr3n5qnyd06gbn6-babashka-1.3.181	1020.9M
-> 
-> [nix-shell:~/.cache/nixpkgs-review/pr-241119]$ nix path-info -Sh ./results/babashka-unwrapped
-> /nix/store/3lg2dnnvsav7lm229cidgzyrynqv0b78-babashka-unwrapped-1.3.181	111.5M
-> ```
+Bot-based backport to `release-23.05`, triggered by a label in #240987.
 
-Adding java doesn't help:
-```
-/nix/store/20p0j42kgzq6ch4a5450npzz7hp3asma-openjdk-17.0.7+7	 928.3M
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241252
+base-commit: 8bb9d957292bd564cba090bb29c44976849a1a4f
