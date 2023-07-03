@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-fhs-userenv-bubblewrap: disable unshare* by default, add optional extra command to run before start
-Date: Mon, 19 Jun 2023 21:18:11 +0000
-Message-ID: <198869.c1597777480@nixpkgs.nixlore.dev>
-In-Reply-To: <198869@nixpkgs.nixlore.dev>
-References: <198869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verovio: init at 4.2.0
+Date: Mon, 03 Jul 2023 18:45:52 +0000
+Message-ID: <198613.c1618999322@nixpkgs.nixlore.dev>
+In-Reply-To: <198613@nixpkgs.nixlore.dev>
+References: <198613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198869#issuecomment-1597777480
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198613#issuecomment-1618999322
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please end sentences in commit message bodies with a dot.
+Hi,
+
+I set the PR to draft until all the comments are addressed.
+
+Feel free to reach out if you need some help or assistance.
