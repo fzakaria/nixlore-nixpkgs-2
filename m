@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper-estimator: 3.4.0 -> 3.5.0
-Date: Mon, 03 Jul 2023 06:24:37 +0000
-Message-ID: <241174.merged.1688365477@nixpkgs.nixlore.dev>
-In-Reply-To: <241174@nixpkgs.nixlore.dev>
-References: <241174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-binance: fix build
+Date: Mon, 03 Jul 2023 06:25:11 +0000
+Message-ID: <241205.c1617436992@nixpkgs.nixlore.dev>
+In-Reply-To: <241205@nixpkgs.nixlore.dev>
+References: <241205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241174
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241205#issuecomment-1617436992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa8aebfcdb54bc2297e8f5994490b2f03817fda.
+Fixes https://hydra.nixos.org/build/225990500
