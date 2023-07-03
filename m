@@ -1,69 +1,43 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprkeys: init at 1.0.3
-Date: Mon, 03 Jul 2023 01:41:47 +0000
-Message-ID: <241201.patch.37716c97b69d@nixpkgs.nixlore.dev>
-In-Reply-To: <241201@nixpkgs.nixlore.dev>
-References: <241201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pytrends: 4.9.0 -> 4.9.2
+Date: Mon, 03 Jul 2023 02:13:05 +0000
+Message-ID: <241202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241201/commits/37716c97b69d795290ee8e06a08c298b91793493
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241202
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprkeys/package.nix | 44 ++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyprkeys/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/hy/hyprkeys/package.nix b/pkgs/by-name/hy/hyprkeys/package.nix
-new file mode 100644
-index 000000000000..e4ae721ed5e1
---- /dev/null
-+++ b/pkgs/by-name/hy/hyprkeys/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+buildGoModule rec {
-+  pname = "hyprkeys";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "hyprland-community";
-+    repo = "Hyprkeys";
-+    rev = "v${version}";
-+    hash = "sha256-u2NTSth9gminIEcbxgGm/2HHyzuwf/YPNQV4VzR14Kk=";
-+  };
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  vendorHash = "sha256-JFvC9V0xS8SZSdLsOtpyTrFzXjYAOaPQaJHdcnJzK3s=";
-+
-+  postInstall = ''
-+    installShellCompletion --cmd hyprkeys \
-+      --bash <($out/bin/hyprkeys completion bash) \
-+      --fish <($out/bin/hyprkeys completion fish) \
-+      --zsh <($out/bin/hyprkeys completion zsh)
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple, scriptable keybind retrieval utility for Hyprland";
-+    homepage = "https://github.com/hyprland-community/Hyprkeys";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ NotAShelf donovanglover ];
-+    mainProgram = "hyprkeys";
-+  };
-+}
+This will also fix the build by switching the build format to `pyproject.toml`. In addition:
+
+1. Enabled tests, since they no longer talk to the Internet.
+2. Remove the `disabled` flag since it supports all Python versions in nixpkgs (i.e. it supports 3.7+).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241202
+base-commit: ee5cc38432031b66e7fe395b14235eeb4b2b0d6e
