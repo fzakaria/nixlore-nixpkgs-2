@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: add wrapper
-Date: Mon, 03 Jul 2023 17:05:22 +0000
-Message-ID: <240639.c1618896333@nixpkgs.nixlore.dev>
-In-Reply-To: <240639@nixpkgs.nixlore.dev>
-References: <240639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/*: unhide remaining systemd stage-1 options
+Date: Mon, 03 Jul 2023 17:37:24 +0000
+Message-ID: <240601.r1511576496@nixpkgs.nixlore.dev>
+In-Reply-To: <240601@nixpkgs.nixlore.dev>
+References: <240601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#issuecomment-1618896333
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240601#pullrequestreview-1511576496
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2386
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
