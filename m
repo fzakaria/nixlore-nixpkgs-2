@@ -1,54 +1,42 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lomiri.geonames: Upstream better GNUInstallDirs variable usage
-Date: Mon, 03 Jul 2023 10:52:15 +0000
-Message-ID: <241259.patch.b2f4cdf2fedf@nixpkgs.nixlore.dev>
-In-Reply-To: <241259@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-kasa: 0.5.1 -> 0.5.2
+Date: Mon, 03 Jul 2023 10:52:37 +0000
+Message-ID: <241260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259/commits/b2f4cdf2fedf586e9d756f8aa2e01cc183fe1fa7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/development/geonames/default.nix      | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Diff: https://github.com/python-kasa/python-kasa/compare/refs/tags/0.5.1...0.5.2
 
-diff --git a/pkgs/desktops/lomiri/development/geonames/default.nix b/pkgs/desktops/lomiri/development/geonames/default.nix
-index 534ed28e106e..b3ee9dc25ef7 100644
---- a/pkgs/desktops/lomiri/development/geonames/default.nix
-+++ b/pkgs/desktops/lomiri/development/geonames/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitLab
-+, fetchpatch
- , gitUpdater
- , testers
- , buildPackages
-@@ -38,13 +39,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
-+  patches = [
-+    # Improves install locations of demo & docs
-+    # Remove when https://gitlab.com/ubports/development/core/geonames/-/merge_requests/3 merged & in release
-+    (fetchpatch {
-+      name = "0001-geonames-Use-GNUInstallDirs-more.patch";
-+      url = "https://gitlab.com/OPNA2608/geonames/-/commit/e64a391fc213b2629da1c8bbf975fd62a2973c51.patch";
-+      hash = "sha256-HPYDtIy1WUrZLPzvKh4aezrT/LniZkNX+PeQ9YB85RY=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs src/generate-locales.sh tests/setup-test-env.sh
--
--    substituteInPlace doc/reference/CMakeLists.txt \
--      --replace "\''${CMAKE_INSTALL_DATADIR}/gtk-doc/html/\''${PROJECT_NAME}" "\''${CMAKE_INSTALL_DOCDIR}"
--    substituteInPlace demo/CMakeLists.txt \
--      --replace 'RUNTIME DESTINATION bin' 'RUNTIME DESTINATION ''${CMAKE_INSTALL_BINDIR}'
-   '';
- 
-   strictDeps = true;
+Changelog: https://github.com/python-kasa/python-kasa/blob/0.5.2/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241260
+base-commit: 9a63fccab842ce7e7c0cb9a0f9f2938246bb2b01
