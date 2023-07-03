@@ -1,17 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.0.7 -> 0.0.8
-Date: Mon, 03 Jul 2023 20:41:19 +0000
-Message-ID: <241319.r1511759252@nixpkgs.nixlore.dev>
-In-Reply-To: <241319@nixpkgs.nixlore.dev>
-References: <241319@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Extension manager
+Date: Mon, 03 Jul 2023 20:41:23 +0000
+Message-ID: <241280.c1619129009@nixpkgs.nixlore.dev>
+In-Reply-To: <241280@nixpkgs.nixlore.dev>
+References: <241280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241319#pullrequestreview-1511759252
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241280#issuecomment-1619129009
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+[It's already packaged](https://search.nixos.org/packages?query=gnome-extension-manager)
