@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 2023.05.04-19.38.01 -> 2023.07.01-22.35.41
-Date: Mon, 03 Jul 2023 08:24:30 +0000
-Message-ID: <241236.patch.70965da5f800@nixpkgs.nixlore.dev>
-In-Reply-To: <241236@nixpkgs.nixlore.dev>
-References: <241236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: init at 0.8.0
+Date: Mon, 03 Jul 2023 08:27:07 +0000
+Message-ID: <241185.rc1250475050@nixpkgs.nixlore.dev>
+In-Reply-To: <241185.rc1250462138@nixpkgs.nixlore.dev>
+References: <241185@nixpkgs.nixlore.dev> <241185.rc1250462138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241236/commits/70965da5f8004a403e2c462808a4af206fbd648d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185#discussion_r1250475050
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/language-servers/csharp-ls/default.nix b/pkgs/development/tools/language-servers/csharp-ls/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  dotnet-sdk = sdk_7_0;
+> +  dotnet-runtime = sdk_7_0;
+> +
+> +  meta = with lib; {
+> +    description = "Roslyn-based LSP language server for C#";
+> +    homepage = "https://github.com/razzmatazz/csharp-language-server";
+> +    changelog = "https://github.com/razzmatazz/csharp-language-server/releases/tag/v${version}";
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 5347785328ca..0fe478fdf5cc 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
--  version = "2023.05.04-19.38.01";
-+  version = "2023.07.01-22.35.41";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-TWbOR0/YYO0O+4w2ACADOrp8EmyEfFAq2FQOUDEafjw=";
-+    sha256 = "sha256-/gpynrmu9O6nRH5TzfXwxbPbpk7c6ZzwR6cp8F2puUM=";
-   };
- 
-   jar = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
--    sha256 = "48503b147a247cef4c106084b0c15e10bb0f1de8f0b15d528ca9d66e76bba465";
-+    sha256 = "90457834b079eea57d07b62a1281ebe91b7449d61da0f6e20d5b9f8f8163e525";
-   };
- 
-   extraNativeImageBuildArgs = [
+Yeah, but that requires the `rec` keyword, right?
