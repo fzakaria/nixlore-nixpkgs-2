@@ -1,18 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Tue, 27 Jun 2023 20:40:36 +0000
-Message-ID: <187032.c1610181668@nixpkgs.nixlore.dev>
-In-Reply-To: <187032@nixpkgs.nixlore.dev>
-References: <187032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kde-frameworks: 5.96 -> 5.97
+Date: Mon, 03 Jul 2023 07:36:41 +0000
+Message-ID: <186605.c1617537427@nixpkgs.nixlore.dev>
+In-Reply-To: <186605@nixpkgs.nixlore.dev>
+References: <186605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#issuecomment-1610181668
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186605#issuecomment-1617537427
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do i rebase to staging?
+> Finally, org.freedesktop.secrets in KWallet!
 
-Isn't changing the target branch of the pr to staging enough?
-https://nixos.org/manual/nixpkgs/stable/#id-1.7.4.8.3
+Any idea how to use it? KWallet doesn't provide dbus service for it. I tried to create it like described in [arch wiki](https://wiki.archlinux.org/title/KDE_Wallet#Automatic_D-Bus_activation) but kwalletd just segfaults this way.
