@@ -1,47 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlwrap: 0.46 -> 0.46.1
-Date: Mon, 03 Jul 2023 09:54:58 +0000
-Message-ID: <241251.patch.747390e952f4@nixpkgs.nixlore.dev>
-In-Reply-To: <241251@nixpkgs.nixlore.dev>
-References: <241251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `pkgconfig` support to `blst`
+Date: Mon, 03 Jul 2023 09:57:08 +0000
+Message-ID: <241240.rc1250601285@nixpkgs.nixlore.dev>
+In-Reply-To: <241240.patch.2efcdcc87b62@nixpkgs.nixlore.dev>
+References: <241240@nixpkgs.nixlore.dev> <241240.patch.2efcdcc87b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241251/commits/747390e952f48883317bf7a5af2d249c319171df
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241240#discussion_r1250601285
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rlwrap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/libraries/blst/default.nix b/pkgs/development/libraries/blst/default.nix
+> @@ -14,19 +14,59 @@ stdenv.mkDerivation ( finalAttrs: {
+> [...]
+> +  # wouldn't be found during install.  The alternative would be to work
+> +  # lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/libblst.dylib";
+> +  # into the setup.sh
+> +  postFixup = lib.optionalString stdenv.isDarwin ''
+> +    install_name_tool -id $out/lib/libblst.dylib $out/lib/libblst.dylib
+> +  '';
+> +
+> +  enableParallelBuilding = true;
 
-diff --git a/pkgs/tools/misc/rlwrap/default.nix b/pkgs/tools/misc/rlwrap/default.nix
-index d5d86c198516..34465b4e251e 100644
---- a/pkgs/tools/misc/rlwrap/default.nix
-+++ b/pkgs/tools/misc/rlwrap/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rlwrap";
--  version = "0.46";
-+  version = "0.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "hanslub42";
-     repo = "rlwrap";
--    rev = "v${version}";
--    sha256 = "sha256-NlpVg1AimJn3VAbUl2GK1kaLkqU1Djw7/2Uc21AY0Jo=";
-+    rev = version;
-+    sha256 = "sha256-yKJXfdxfaCsmPtI0KmTzfFKY+evUuytomVrLsSCYDGo=";
-   };
- 
-   postPatch = ''
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/hanslub42/rlwrap";
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ srapenne ];
-+    maintainers = with maintainers; [ srapenne jlesquembre ];
-   };
- }
+Is this mandatory?
