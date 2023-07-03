@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.27.0 -> 1.28.0
-Date: Mon, 03 Jul 2023 06:12:14 +0000
-Message-ID: <241133.r1510440708@nixpkgs.nixlore.dev>
-In-Reply-To: <241133@nixpkgs.nixlore.dev>
-References: <241133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dirty-equals: 0.5.0 -> 0.6.0
+Date: Mon, 03 Jul 2023 06:12:36 +0000
+Message-ID: <241112.merged.1688364756@nixpkgs.nixlore.dev>
+In-Reply-To: <241112@nixpkgs.nixlore.dev>
+References: <241112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241133#pullrequestreview-1510440708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241112
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d956557b4c77015b7d95f39c62677bdf0877ed2e.
