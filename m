@@ -1,17 +1,19 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.pbdZMQ: use zeromq from nixpkgs instead of vendored copy
-Date: Mon, 03 Jul 2023 20:12:27 +0000
-Message-ID: <241051.c1619094663@nixpkgs.nixlore.dev>
-In-Reply-To: <241051@nixpkgs.nixlore.dev>
-References: <241051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: remove obsolete readline workaround
+Date: Mon, 03 Jul 2023 20:31:18 +0000
+Message-ID: <240951.c1619121060@nixpkgs.nixlore.dev>
+In-Reply-To: <240951@nixpkgs.nixlore.dev>
+References: <240951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241051#issuecomment-1619094663
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240951#issuecomment-1619121060
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These changes are not darwin specific. I checked the package and they vendor zeromq and revert to it when not found during build. You ran into problems with this on darwin because their vendoring is broken on darwin. We should fix this more generally though, since we don't want to use the vendored copy. Can you include pkg-config and zeromq for all architectures?
+Result of `nixpkgs-review pr 240951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- oil
