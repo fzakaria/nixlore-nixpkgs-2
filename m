@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix overriding with attrset when finalAttrs isn't used
-Date: Mon, 03 Jul 2023 18:36:53 +0000
-Message-ID: <241328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix overriding with attrset when finalAttrs isn't used
+Date: Mon, 03 Jul 2023 18:36:54 +0000
+Message-ID: <241328.patch.42c94d06fdb6@nixpkgs.nixlore.dev>
+In-Reply-To: <241328@nixpkgs.nixlore.dev>
+References: <241328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241328/commits/42c94d06fdb683ab9bd72a9cd624868386d0f0cd
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,31 +44,37 @@ error:
              |                     ^
            59|             in
 ```
-https://github.com/NixOS/nixpkgs/pull/239005#issuecomment-1616738352
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241328
-base-commit: f7f55552165fe2eac627f2afea72a8a180001f05
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ pkgs/test/overriding.nix                | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 8af162da7f2d..745426915987 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -62,7 +62,7 @@ let
+                 f0 self super
+               else x;
+         in
+-          makeDerivationExtensible (self: attrs // f self attrs))
++          makeDerivationExtensible (self: attrs // (if builtins.isFunction f0 || f0?__functor then f self attrs else f0)))
+       attrs;
+ 
+   mkDerivationSimple = overrideAttrs:
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index 7838f637f313..f2519088f138 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -26,6 +26,11 @@ let
+         expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
+         expected = true;
+       })
++      ({
++        name = "overriding-using-only-attrset-no-final-attrs";
++        expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";
++        expected = true;
++      })
+     ];
+ 
+   addEntangled = origOverrideAttrs: f:
