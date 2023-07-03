@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gaphas: 3.11.1 -> 3.11.2
-Date: Mon, 03 Jul 2023 14:12:33 +0000
-Message-ID: <241289.patch.38364c52d2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <241289@nixpkgs.nixlore.dev>
-References: <241289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 7.3 -> 7.4
+Date: Mon, 03 Jul 2023 14:14:42 +0000
+Message-ID: <241267.merged.1688393682@nixpkgs.nixlore.dev>
+In-Reply-To: <241267@nixpkgs.nixlore.dev>
+References: <241267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241289/commits/38364c52d2c8082908bf73fc2cc430370f08e85c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241267
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gaphas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gaphas/default.nix b/pkgs/development/python-modules/gaphas/default.nix
-index 20553c482b0b..af92c835cd18 100644
---- a/pkgs/development/python-modules/gaphas/default.nix
-+++ b/pkgs/development/python-modules/gaphas/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "gaphas";
--  version = "3.11.1";
-+  version = "3.11.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TqrrGu+jk6WNXUnXJao71JHEu7Is27UeHAG29/Jpqb8=";
-+    hash = "sha256-dcE0uWhSJFnSVVenQlSDMwnHe6GRq77hCT6FV2YQN3A=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 8213adf14b222dbd1a590a2c943d311f361e4dc4.
