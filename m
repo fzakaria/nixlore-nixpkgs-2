@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fpattern: init at 1.9
-Date: Mon, 03 Jul 2023 04:58:35 +0000
-Message-ID: <240569.rc1250228131@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 05:35:48 +0000
+Message-ID: <240569.rc1250265626@nixpkgs.nixlore.dev>
 In-Reply-To: <240569.rc1249055170@nixpkgs.nixlore.dev>
 References: <240569@nixpkgs.nixlore.dev> <240569.rc1249055170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240569#discussion_r1250228131
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240569#discussion_r1250265626
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "Loadmaster";
 > +    repo = finalAttrs.pname;
 
-I disagree. The fact that half of nixpkgs is operating in a certain way does not automatically mean you should follow suit, especially when advised against by a maintainer.
+I'm thankful for the guidance, but if this is the chosen pattern then it seems like a missed opportunity to bring in a linter during PR evaluation or to go further and update the existing files as seems to be occurring in PRs [such as this](https://github.com/NixOS/nixpkgs/pull/239264/files). Otherwise the volume of the bad implementations will outweigh comments such as these.
 
-What I'm suggesting is that despite any flaws present in nixpkgs, it is always more effective to make improvements at your level. This aligns with the philosophy of "thinking globally, acting locally".
+Here's the PR to fix: https://github.com/NixOS/nixpkgs/pull/241217
 
-I also understand that altering a system that is functioning well can be cumbersome, but as maintainers, we strive to provide the best objective guidance to contributors.
-
-We expect that they grasp this concept.
+Thanks again to both of you for your time.
