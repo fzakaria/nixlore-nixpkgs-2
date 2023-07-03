@@ -1,41 +1,41 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffutils: disable hanging test on x86_64-darwin
-Date: Mon, 03 Jul 2023 21:48:34 +0000
-Message-ID: <241354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffutils: disable hanging test on x86_64-darwin
+Date: Mon, 03 Jul 2023 21:48:35 +0000
+Message-ID: <241354.patch.597f83798dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <241354@nixpkgs.nixlore.dev>
+References: <241354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241354/commits/597f83798dd95205862b31e27db54684d6026617
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The test-c-stack tests hang on x86_64-darwin when they are run under Rosetta 2. Disabling these tests allows the rest of the tests to run successfully on that platform.
+The test-c-stack tests hang on x86_64-darwin when they are run under
+Rosetta 2. Disabling these tests allows the rest of the tests to run
+successfully on that platform.
 
 This is a similar to the issue that affected gnugrep (NixOS#236229).
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241354
-base-commit: 0f844d9b01933a5ffbc16c742ae717319a5d9d83
+ pkgs/tools/text/diffutils/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+index 7b2660a71149..040f363fa55d 100644
+--- a/pkgs/tools/text/diffutils/default.nix
++++ b/pkgs/tools/text/diffutils/default.nix
+@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
+   /* If no explicit coreutils is given, use the one from stdenv. */
+   buildInputs = [ coreutils ];
+ 
++  # Disable stack-related gnulib tests on x86_64-darwin because they have problems running under
++  # Rosetta 2: test-c-stack hangs, test-sigsegv-catch-stackoverflow fails.
++  postPatch = if (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) then ''
++    sed -i -E 's:test-c-stack2?\.sh::g' gnulib-tests/Makefile.in
++    sed -i -E 's:test-sigsegv-catch-stackoverflow[12]::g' gnulib-tests/Makefile.in
++  '' else null;
++
+   configureFlags =
+     # "pr" need not be on the PATH as a run-time dep, so we need to tell
+     # configure where it is. Covers the cross and native case alike.
