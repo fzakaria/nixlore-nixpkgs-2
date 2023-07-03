@@ -1,15 +1,15 @@
-From: "ripx80" <ripx80@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: fix isoImage.grubTheme = null; logic
-Date: Mon, 03 Jul 2023 09:02:26 +0000
-Message-ID: <156754.c1617673865@nixpkgs.nixlore.dev>
-In-Reply-To: <156754@nixpkgs.nixlore.dev>
-References: <156754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.molecule{,-docker}: init
+Date: Mon, 03 Jul 2023 17:58:42 +0000
+Message-ID: <156612.c1618952373@nixpkgs.nixlore.dev>
+In-Reply-To: <156612@nixpkgs.nixlore.dev>
+References: <156612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156754#issuecomment-1617673865
-X-GitHub-Login: ripx80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612#issuecomment-1618952373
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can this be merged to fix this bug?
+@ilpianista opened a PR :slightly_smiling_face:
