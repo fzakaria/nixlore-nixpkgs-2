@@ -1,19 +1,17 @@
-From: "SkyLeite" <SkyLeite@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srb2kart: 1.3.0 -> 1.6.0
-Date: Mon, 03 Jul 2023 00:19:45 +0000
-Message-ID: <234734.r1510051424@nixpkgs.nixlore.dev>
-In-Reply-To: <234734@nixpkgs.nixlore.dev>
-References: <234734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport perf build fix to release-22.11
+Date: Mon, 03 Jul 2023 13:55:25 +0000
+Message-ID: <235044.c1618336581@nixpkgs.nixlore.dev>
+In-Reply-To: <235044@nixpkgs.nixlore.dev>
+References: <235044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234734#pullrequestreview-1510051424
-X-GitHub-Login: SkyLeite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235044#issuecomment-1618336581
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Unfortunately NixOS 22.11 has reached its end-of-life status on 2023-06-30, one month after the release of NixOS 23.05.
 
-Works for me as well
-
-Reviewed-by: SkyLeite <SkyLeite@users.noreply.github.com>
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
