@@ -1,74 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytrends: 4.9.0 -> 4.9.2
-Date: Mon, 03 Jul 2023 02:13:06 +0000
-Message-ID: <241202.patch.3e1716fe6043@nixpkgs.nixlore.dev>
-In-Reply-To: <241202@nixpkgs.nixlore.dev>
-References: <241202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corsix-th: init at 0.66
+Date: Mon, 03 Jul 2023 02:15:02 +0000
+Message-ID: <241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241202/commits/3e1716fe60431a047654ec2c04aa64adda227f9c
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241203
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytrends/default.nix       | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+###### Description of changes
+Introduce [Corsix-TH](https://corsixth.com/) an open source re-implementation of the Theme Hospital game engine. Note the original game assets are required to play (GoG work also).
 
-diff --git a/pkgs/development/python-modules/pytrends/default.nix b/pkgs/development/python-modules/pytrends/default.nix
-index 77c055b4e665..84a5aed8c7ad 100644
---- a/pkgs/development/python-modules/pytrends/default.nix
-+++ b/pkgs/development/python-modules/pytrends/default.nix
-@@ -1,25 +1,46 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy27
-+, setuptools
- , requests
- , lxml
- , pandas
-+, pytestCheckHook
-+, pytest-recording
-+, responses
- }:
- 
- buildPythonPackage rec {
-   pname = "pytrends";
--  version = "4.9.0";
--  disabled = isPy27; # python2 pandas is too old
-+  version = "4.9.2";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pU/B4xcUQrPI9cCApeId+Ae8T6rXeQzGK33bBZ6wqUs=";
-+    hash = "sha256-aRxuNrGuqkdU82kr260N/0RuUo/7BS7uLn8TmqosaYk=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'addopts = "--cov pytrends/"' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [ requests lxml pandas ];
- 
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-recording
-+    responses
-+  ];
-+
-+  pytestFlagsArray = [
-+    "--block-network"
-+  ];
-+
-   pythonImportsCheck = [ "pytrends" ];
- 
-   meta = with lib; {
+Btw, it's €1.39 on [GoG](https://www.gog.com/en/game/theme_hospital) right now.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241203
+base-commit: ee5cc38432031b66e7fe395b14235eeb4b2b0d6e
