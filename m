@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.shellingham: 1.5.0.post1 -> 1.5.1
-Date: Mon, 03 Jul 2023 20:33:59 +0000
-Message-ID: <237110.c1619123228@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 20:58:24 +0000
+Message-ID: <237110.c1619144432@nixpkgs.nixlore.dev>
 In-Reply-To: <237110@nixpkgs.nixlore.dev>
 References: <237110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237110#issuecomment-1619123228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237110#issuecomment-1619144432
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 237110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
-
-- pacup
-- pacup.dist
-
-  118 packages built:
+  120 packages built:
 
 - dbx
 - dbx.dist
@@ -35,6 +30,8 @@ Result of `nixpkgs-review pr 237110` run on x86_64-linux [1](https://github.com/
 - markdown-anki-decks.dist
 - napari (python310Packages.napari)
 - napari.dist (python310Packages.napari.dist)
+- pacup
+- pacup.dist
 - pdm
 - pdm.dist
 - pentestgpt
