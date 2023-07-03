@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2023.05.04-19.38.01 -> 2023.07.01-22.35.41
-Date: Mon, 03 Jul 2023 14:41:27 +0000
-Message-ID: <241236.merged.1688395287@nixpkgs.nixlore.dev>
-In-Reply-To: <241236@nixpkgs.nixlore.dev>
-References: <241236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] kanidm: apply migration fixes
+Date: Mon, 03 Jul 2023 14:42:18 +0000
+Message-ID: <241286.c1618490195@nixpkgs.nixlore.dev>
+In-Reply-To: <241286@nixpkgs.nixlore.dev>
+References: <241286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241236
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241286#issuecomment-1618490195
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de64b63c9a676230ea7a0d6bfa8dc659d2b0524e.
+@mweinelt Would you mind testing the backport too? It's a bit of an unfortunate situation with both ofborg not building kanidm, and the local build being so resource intensive.
