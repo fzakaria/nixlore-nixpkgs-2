@@ -1,15 +1,17 @@
-From: "thomasfire" <thomasfire@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2023.1.2 -> 2023.1.4
-Date: Mon, 03 Jul 2023 02:02:09 +0000
-Message-ID: <239257.c1617110681@nixpkgs.nixlore.dev>
-In-Reply-To: <239257@nixpkgs.nixlore.dev>
-References: <239257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flite: add audiobackend option
+Date: Mon, 03 Jul 2023 08:20:58 +0000
+Message-ID: <239194.r1510643118@nixpkgs.nixlore.dev>
+In-Reply-To: <239194@nixpkgs.nixlore.dev>
+References: <239194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239257#issuecomment-1617110681
-X-GitHub-Login: thomasfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239194#pullrequestreview-1510643118
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any information when this PR to be merged?
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
