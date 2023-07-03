@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: init at 0.8.0
-Date: Mon, 03 Jul 2023 08:27:07 +0000
-Message-ID: <241185.rc1250475050@nixpkgs.nixlore.dev>
-In-Reply-To: <241185.rc1250462138@nixpkgs.nixlore.dev>
-References: <241185@nixpkgs.nixlore.dev> <241185.rc1250462138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-maintenance-mode: fix build
+Date: Mon, 03 Jul 2023 08:31:21 +0000
+Message-ID: <241199.merged.1688373081@nixpkgs.nixlore.dev>
+In-Reply-To: <241199@nixpkgs.nixlore.dev>
+References: <241199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185#discussion_r1250475050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241199
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/csharp-ls/default.nix b/pkgs/development/tools/language-servers/csharp-ls/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  dotnet-sdk = sdk_7_0;
-> +  dotnet-runtime = sdk_7_0;
-> +
-> +  meta = with lib; {
-> +    description = "Roslyn-based LSP language server for C#";
-> +    homepage = "https://github.com/razzmatazz/csharp-language-server";
-> +    changelog = "https://github.com/razzmatazz/csharp-language-server/releases/tag/v${version}";
-
-Yeah, but that requires the `rec` keyword, right?
+Merged into master as f93e4fd849bbd9357a2d06af63fddb413385be08.
