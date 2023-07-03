@@ -1,26 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passage: use getopt from nix on darwin
-Date: Mon, 03 Jul 2023 15:24:56 +0000
-Message-ID: <241293.rc1251035197@nixpkgs.nixlore.dev>
-In-Reply-To: <241293.patch.9d4559f8437f@nixpkgs.nixlore.dev>
-References: <241293@nixpkgs.nixlore.dev> <241293.patch.9d4559f8437f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.9.7 -> 2.9.8
+Date: Mon, 03 Jul 2023 15:27:44 +0000
+Message-ID: <241301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241293#discussion_r1251035197
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241301
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
-> @@ -22,6 +24,13 @@ stdenv.mkDerivation {
->      sha256 = "1val8wl9kzlxj4i1rrh2iiyf97w9akffvr0idvbkdb09hfzz4lz8";
->    };
->  
-> +  patches = lib.optional stdenv.isDarwin [
+###### Description of changes
 
-```suggestion
-  patches = [
-```
+Diff: https://github.com/projectdiscovery/nuclei/compare/v2.9.7...v2.9.8
 
-Or, in the worst case, `lib.optionals stdenv.isDarwin [`, with an `s` after `optional`.
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.9.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241301
+base-commit: 6c0da50f7f43508e4b17b03d77d9706c0d9bb0e0
