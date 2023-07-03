@@ -1,13 +1,13 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
-Date: Mon, 03 Jul 2023 18:15:15 +0000
-Message-ID: <237651.rc1251171311@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 18:25:40 +0000
+Message-ID: <237651.rc1251177942@nixpkgs.nixlore.dev>
 In-Reply-To: <237651.rc1251144053@nixpkgs.nixlore.dev>
 References: <237651@nixpkgs.nixlore.dev> <237651.rc1251144053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1251171311
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1251177942
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,11 @@
 > +#!/bin/sh
 
-makeWrapper is almost the same as `makeShellWrapper`.
+I'm totally useless here, I don't know what's the best option to be honest :disappointed:
