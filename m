@@ -1,19 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-sliding-sync: init at 0.99.3
-Date: Mon, 03 Jul 2023 13:43:35 +0000
-Message-ID: <241179.c1618298696@nixpkgs.nixlore.dev>
-In-Reply-To: <241179@nixpkgs.nixlore.dev>
-References: <241179@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2023 13:47:16 +0000
+Message-ID: <241179.rc1250920934@nixpkgs.nixlore.dev>
+In-Reply-To: <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
+References: <241179@nixpkgs.nixlore.dev> <241179.patch.fe01e756ec0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#issuecomment-1618298696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241179#discussion_r1250920934
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice to have a NixOS module to set this up correctly too. I had a small local setup with [gitlab.com/K900/nix/-/blob/master/machines/konata/synapse-sliding-sync.nix](https://gitlab.com/K900/nix/-/blob/master/machines/konata/synapse-sliding-sync.nix), could be a starting point I guess?
+> diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  # requires a running matrix-synapse
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Run a sliding sync proxy. An implementation of MSC3575";
+> +    homepage = "https://github.com/matrix-org/sliding-sync";
+> +    license = with licenses; [ asl20 ];
 
-Remind me in 2 weeks when I got it working and tested
-
-![image](https://github.com/NixOS/nixpkgs/assets/7258858/514fcf73-4e75-45b3-bbc8-e00e0c17ef52)
+```suggestion
+    license = licenses.asl20;
+    mainProgram = "syncv3";
+```
