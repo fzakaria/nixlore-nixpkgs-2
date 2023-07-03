@@ -1,29 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rars: 1.5 -> 1.6
-Date: Mon, 03 Jul 2023 21:31:40 +0000
-Message-ID: <241306.rc1251292502@nixpkgs.nixlore.dev>
-In-Reply-To: <241306.patch.d66b90ae592a@nixpkgs.nixlore.dev>
-References: <241306@nixpkgs.nixlore.dev> <241306.patch.d66b90ae592a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxd: enable support for experimental LXD UI
+Date: Mon, 03 Jul 2023 21:32:07 +0000
+Message-ID: <241314.rc1251292676@nixpkgs.nixlore.dev>
+In-Reply-To: <241314.patch.aecfcd8d4656@nixpkgs.nixlore.dev>
+References: <241314@nixpkgs.nixlore.dev> <241314.patch.aecfcd8d4656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241306#discussion_r1251292502
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241314#discussion_r1251292676
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rars/default.nix b/pkgs/development/tools/rars/default.nix
-> @@ -2,11 +2,11 @@
+> diff --git a/pkgs/tools/admin/lxd/ui.nix b/pkgs/tools/admin/lxd/ui.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> -  version = "1.5";
-> +  version = "1.6";
->  
->    src = fetchurl {
-> -    url = "https://github.com/TheThirdOne/rars/releases/download/v${version}/rars1_5.jar";
-> -    sha256 = "sha256-w75gfARfR46Up6qng1GYL0u8ENfpD3xHhl/yp9lEcUE=";
-> +    url = "https://github.com/TheThirdOne/rars/releases/download/v${version}/rars1_6.jar";
-> +    sha256 = "sha256-eA9zDrRXsbpgnpaKzMLIt32PksPZ2/MMx/2zz7FOjCQ=";
+> +  src = fetchFromGitHub {
+> +    owner = "canonical";
+> +    repo = "lxd-ui";
+> +    rev = "c2e819a027d440cbb1cb9d450aad280dde68e231";
+> +    sha256 = "sha256-lEzGACSv6CpxnfkOcsdPrH6KRKDkoKv63m8Gsodk8uc=";
+> +  };
+> +
+> +  packageJSON = ./package.json;
 
 ```suggestion
-    hash = "sha256-eA9zDrRXsbpgnpaKzMLIt32PksPZ2/MMx/2zz7FOjCQ=";
 ```
+
+You don't need this. `fetchYarnDeps` is handling the node dependencies in a fixed output derivation below.
