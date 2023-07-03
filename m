@@ -1,53 +1,42 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyamg: enable tests
-Date: Mon, 03 Jul 2023 21:34:00 +0000
-Message-ID: <241351.patch.d667de92a310@nixpkgs.nixlore.dev>
-In-Reply-To: <241351@nixpkgs.nixlore.dev>
-References: <241351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-review: 2.9.2 -> 2.9.3
+Date: Mon, 03 Jul 2023 21:34:40 +0000
+Message-ID: <241352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241351/commits/d667de92a310f730a9c122083879f47051a1c066
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241352
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyamg/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+Diff: https://github.com/Mic92/nixpkgs-review/compare/2.9.2...2.9.3
 
-diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
-index 34702fda15e2..f441e21039ea 100644
---- a/pkgs/development/python-modules/pyamg/default.nix
-+++ b/pkgs/development/python-modules/pyamg/default.nix
-@@ -4,6 +4,7 @@
- , numpy
- , scipy
- , pytest
-+, python
- , pybind11
- , setuptools-scm
- , pythonOlder
-@@ -32,12 +33,16 @@ buildPythonPackage rec {
-     pybind11
-   ];
- 
--  # failed with "ModuleNotFoundError: No module named 'pyamg.amg_core.evolution_strength'"
--  doCheck = false;
--  # taken from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=python-pyamg#n27
--  # checkPhase = ''
--  #   PYTHONPATH="$PWD/build/lib.linux-*:$PYTHONPATH" ${python3.interpreter} -c "import pyamg; pyamg.test()"
--  # '';
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    # The `pyamg` directory in PWD doesn't have the compiled Cython modules in it, but has higher import priority compared to the properly built and installed `pyamg`.
-+    # It's easier to just remove the package directory in PWD.
-+    rm -r pyamg
-+    ${python.interpreter} -c "import pyamg; pyamg.test()"
-+
-+    runHook postCheck
-+  '';
- 
-   pythonImportsCheck = [
-     "pyamg"
+Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/2.9.3
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241352
+base-commit: a9ade0d69b8d49ac4409a80663bef1ca0795607d
