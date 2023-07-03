@@ -1,40 +1,54 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcxr: 0.14.2 -> 0.15.0
-Date: Mon, 03 Jul 2023 10:23:51 +0000
-Message-ID: <241253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcxr: 0.14.2 -> 0.15.0
+Date: Mon, 03 Jul 2023 10:23:52 +0000
+Message-ID: <241253.patch.56066e3a6d07@nixpkgs.nixlore.dev>
+In-Reply-To: <241253@nixpkgs.nixlore.dev>
+References: <241253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241253/commits/56066e3a6d077857bee2ff3b53750fe32234e36c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 ChangeLog: https://github.com/evcxr/evcxr/releases/tag/v0.15.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241253
-base-commit: ab37fd7f9db8ad5af2527ba4873d1ec788d6b5a4
+ pkgs/development/interpreters/evcxr/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
+index 36c2dfe6a566..5219992e26c4 100644
+--- a/pkgs/development/interpreters/evcxr/default.nix
++++ b/pkgs/development/interpreters/evcxr/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "evcxr";
+-  version = "0.14.2";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "evcxr";
+     rev = "v${version}";
+-    sha256 = "sha256-gREAtCh4jerqxhwNslXIXRMLkoj0RlhbIwQXbb8LVws=";
++    sha256 = "sha256-s8zM1vxEeJYcRek1rqUmrBfvB2zCAF3iLG8UVA7WABI=";
+   };
+ 
+-  cargoSha256 = "sha256-xuxWOVSUJVQvSDA5xhFBjdO/ODLA4fzEnzG9p0DRF2Q=";
++  cargoSha256 = "sha256-wMo5Fq6aMiE6kg8mZoz1T3KPwKSdJcej83MB+/GRM5w=";
+ 
+   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
+ 
+@@ -25,10 +25,6 @@ rustPlatform.buildRustPackage rec {
+     # * https://github.com/evcxr/evcxr/issues/294
+     # * https://github.com/NixOS/nixpkgs/issues/229524
+     "--skip=check_for_errors"
+-
+-    # test broken with rust 1.70
+-    # * https://github.com/evcxr/evcxr/issues/295
+-    "--skip=partially_inferred_variable_type"
+   ];
+ 
+   postInstall = let
