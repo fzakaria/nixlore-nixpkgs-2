@@ -1,40 +1,34 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prettierd: init at 0.23.4
-Date: Mon, 03 Jul 2023 19:58:42 +0000
-Message-ID: <241339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: update NotAShelf
+Date: Mon, 03 Jul 2023 19:58:43 +0000
+Message-ID: <241339.patch.9815a652c896@nixpkgs.nixlore.dev>
+In-Reply-To: <241339@nixpkgs.nixlore.dev>
+References: <241339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339/commits/9815a652c89650dad38a3f443e9a886dbc36a7e5
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Continuation of #231712. Cleans up the derivation and gets rid of the IDFs, adds the nodejs wrapper and a list of arguments to be passed to the daemon using `wrapProgram`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241339
-base-commit: 1abde93ec32aa4011f49168269cb03f32232d50d
+ maintainers/maintainer-list.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a2cfa44e43c8..3a7586dcb3a8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11786,9 +11786,10 @@
+   };
+   NotAShelf = {
+     name = "NotAShelf";
+-    email = "itsashelf@gmail.com";
++    email = "raf@notashelf.dev";
+     github = "NotAShelf";
+     githubId = 62766066;
++    matrix = "@raf:notashelf.dev";
+   };
+   notbandali = {
+     name = "Amin Bandali";
