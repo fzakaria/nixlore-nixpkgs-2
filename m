@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox-esr-115-unwrapped: init at 115.0esr
-Date: Mon, 03 Jul 2023 00:52:15 +0000
-Message-ID: <241196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox-esr-115-unwrapped: init at 115.0esr
+Date: Mon, 03 Jul 2023 00:52:16 +0000
+Message-ID: <241196.patch.06f0af1f0a46@nixpkgs.nixlore.dev>
+In-Reply-To: <241196@nixpkgs.nixlore.dev>
+References: <241196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241196/commits/06f0af1f0a46c163f7599de77e7d64020fe2152f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,84 @@ Content-Transfer-Encoding: 8bit
 The next major version of the Firefox Extended Support Release.
 
 https://www.mozilla.org/en-US/firefox/115.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2023-22/
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2023-3482, CVE-2023-37201, CVE-2023-37202, CVE-2023-37203
+       CVE-2023-37204, CVE-2023-37205, CVE-2023-37206, CVE-2023-37207,
+       CVE-2023-37208, CVE-2023-37209, CVE-2023-37210, CVE-2023-37211,
+       CVE-2023-37211, CVE-2023-37212
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241196
-base-commit: 05b6c5b4b1a92f0f5e4c54a028212be8b1a9d3e9
+ nixos/tests/all-tests.nix                     |  1 +
+ .../networking/browsers/firefox/packages.nix  | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 31 insertions(+)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index cc473bba5c79..f7f57b3268ef 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -267,6 +267,7 @@ in {
+   firefox-devedition = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-devedition; };
+   firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
+   firefox-esr-102 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-102; };
++  firefox-esr-115 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-115; };
+   firejail = handleTest ./firejail.nix {};
+   firewall = handleTest ./firewall.nix { nftables = false; };
+   firewall-nftables = handleTest ./firewall.nix { nftables = true; };
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index ab41e7b224e2..5a0f3ed4ddba 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -110,4 +110,32 @@
+       versionSuffix = "esr";
+     };
+   };
++
++  firefox-esr-115 = buildMozillaMach rec {
++    pname = "firefox-esr-115";
++    version = "115.0esr";
++    applicationName = "Mozilla Firefox ESR";
++    src = fetchurl {
++      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
++      sha512 = "377ab48989ec17b64bd06fed8dd80dde50c06dd4120a6ca1c2fe90a20c85d1c0ef6143a73daeb0271fb20a04b0fb53d837e116b56c63718d517b07ed4243a3e9";
++    };
++
++    meta = {
++      changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
++      description = "A web browser built from Firefox Extended Support Release source tree";
++      homepage = "http://www.mozilla.com/en-US/firefox/";
++      maintainers = with lib.maintainers; [ hexa ];
++      platforms = lib.platforms.unix;
++      badPlatforms = lib.platforms.darwin;
++      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
++                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
++      license = lib.licenses.mpl20;
++    };
++    tests = [ nixosTests.firefox-esr-115 ];
++    updateScript = callPackage ./update.nix {
++      attrPath = "firefox-esr-115-unwrapped";
++      versionPrefix = "115";
++      versionSuffix = "esr";
++    };
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cb773146d539..5ca30169b185 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31203,6 +31203,7 @@ with pkgs;
+   firefox-beta-unwrapped = firefoxPackages.firefox-beta;
+   firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
+   firefox-esr-102-unwrapped = firefoxPackages.firefox-esr-102;
++  firefox-esr-115-unwrapped = firefoxPackages.firefox-esr-115;
+   firefox-esr-unwrapped = firefoxPackages.firefox-esr-102;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+@@ -31213,6 +31214,7 @@ with pkgs;
+ 
+   firefox-esr = firefox-esr-102;
+   firefox-esr-102 = wrapFirefox firefox-esr-102-unwrapped { };
++  firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped { };
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     inherit (gnome) adwaita-icon-theme;
