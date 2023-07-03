@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8723bs-firmware: cleanup
-Date: Mon, 03 Jul 2023 15:15:16 +0000
-Message-ID: <241294.merged.1688397316@nixpkgs.nixlore.dev>
-In-Reply-To: <241294@nixpkgs.nixlore.dev>
-References: <241294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passage: use getopt from nix on darwin
+Date: Mon, 03 Jul 2023 15:15:54 +0000
+Message-ID: <241293.rc1251025100@nixpkgs.nixlore.dev>
+In-Reply-To: <241293.rc1251018514@nixpkgs.nixlore.dev>
+References: <241293@nixpkgs.nixlore.dev> <241293.rc1251018514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241294
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241293#discussion_r1251025100
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0da50f7f43508e4b17b03d77d9706c0d9bb0e0.
+> diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
+> @@ -22,15 +23,21 @@ stdenv.mkDerivation {
+>      sha256 = "1val8wl9kzlxj4i1rrh2iiyf97w9akffvr0idvbkdb09hfzz4lz8";
+>    };
+>  
+> +  patches = lib.optional stdenv.isDarwin [ ./darwin-getopt-path.patch ];
+
+Ah right, we can actually patch this on all platforms if we want as it's just unused on others.
