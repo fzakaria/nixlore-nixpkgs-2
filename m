@@ -1,17 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
-Date: Mon, 03 Jul 2023 21:00:29 +0000
-Message-ID: <241339.r1511772639@nixpkgs.nixlore.dev>
-In-Reply-To: <241339@nixpkgs.nixlore.dev>
-References: <241339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyezviz: 0.2.1.6 -> 0.2.1.7
+Date: Mon, 03 Jul 2023 21:01:16 +0000
+Message-ID: <241345.c1619146722@nixpkgs.nixlore.dev>
+In-Reply-To: <241345@nixpkgs.nixlore.dev>
+References: <241345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#pullrequestreview-1511772639
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241345#issuecomment-1619146722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 241345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant-component-tests.ezviz
+- python310Packages.pyezviz
+- python310Packages.pyezviz.dist
+- python311Packages.pyezviz
+- python311Packages.pyezviz.dist
