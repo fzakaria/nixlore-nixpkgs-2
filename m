@@ -1,40 +1,43 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lightningcss:_1.21.2_=E2=86=92_1.21.3?=
-Date: Mon, 03 Jul 2023 17:46:41 +0000
-Message-ID: <241318@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lightningcss:_1.21.2_=E2=86=92_1.21.3?=
+Date: Mon, 03 Jul 2023 17:46:42 +0000
+Message-ID: <241318.patch.3814796dc6a4@nixpkgs.nixlore.dev>
+In-Reply-To: <241318@nixpkgs.nixlore.dev>
+References: <241318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241318/commits/3814796dc6a41d6d7083f9cae9bd013c9343515d
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/parcel-bundler/lightningcss/releases/tag/v1.21.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241318
-base-commit: 73a8ca16748f510cfc5be5f66f12332b8b56f187
+ pkgs/development/tools/lightningcss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+index caa428b82b9b..297d62e1fd35 100644
+--- a/pkgs/development/tools/lightningcss/default.nix
++++ b/pkgs/development/tools/lightningcss/default.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lightningcss";
+-  version = "1.21.2";
++  version = "1.21.3";
+ 
+   src = fetchFromGitHub {
+     owner = "parcel-bundler";
+     repo = "lightningcss";
+     rev = "refs/tags/v${version}";
+-    sha256 = "ujYyyL9RWpTUJl2sQSJFYT5JQebjgLZy3F0S5zg3aRY=";
++    sha256 = "0IBXniW8ybqgYO9MA9VEYgPpv9Wte8/tJ9fvOXPURUk=";
+   };
+ 
+-  cargoHash = "sha256-SI2UXp99JdWN6nkON/5lzm6nPmAqCwJ+qSg//jexIhA=";
++  cargoHash = "sha256-etyxE1Pkikyr+fGEGhefLMnkUwP5O0xcgTsE/6u2Jtw=";
+ 
+   buildFeatures = [
+     "cli"
