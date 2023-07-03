@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JakeStanger" <JakeStanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.devsense.*: 1.34.13295 -> 1.36.13428
-Date: Mon, 03 Jul 2023 15:58:38 +0000
-Message-ID: <241300.merged.1688399918@nixpkgs.nixlore.dev>
-In-Reply-To: <241300@nixpkgs.nixlore.dev>
-References: <241300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: init at 0.13.0
+Date: Mon, 03 Jul 2023 15:58:41 +0000
+Message-ID: <241277.c1618773015@nixpkgs.nixlore.dev>
+In-Reply-To: <241277@nixpkgs.nixlore.dev>
+References: <241277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241300
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241277#issuecomment-1618773015
+X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fd84e72bff3b5e91c4f9b668fa81f3f08cfbad1.
+I believe that patch is from a PR that's currently open, so should hopefully have that merged soon.
