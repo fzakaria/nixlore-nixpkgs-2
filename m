@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proxmox-backup-client: 2.4.1 -> 3.0.1, some quality-of-life improvements
-Date: Mon, 03 Jul 2023 15:00:11 +0000
-Message-ID: <240559.merged.1688396411@nixpkgs.nixlore.dev>
-In-Reply-To: <240559@nixpkgs.nixlore.dev>
-References: <240559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: provide `tmux-256color` terminfo on macOS
+Date: Mon, 03 Jul 2023 15:17:37 +0000
+Message-ID: <241030.rc1251027868@nixpkgs.nixlore.dev>
+In-Reply-To: <241030.rc1250895759@nixpkgs.nixlore.dev>
+References: <241030@nixpkgs.nixlore.dev> <241030.rc1250895759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240559
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241030#discussion_r1251027868
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a68c8fb273ec457f15db5c895e22e5c5b1692d1b.
+> diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+> @@ -65,6 +65,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '' + lib.optionalString stdenv.isDarwin ''
+> +    mkdir -p $terminfo/share/terminfo/74 $out/nix-support
+> +    cp -v ${ncurses}/share/terminfo/74/tmux $terminfo/share/terminfo/74
+> +    # macOS ships an old version (5.7) of ncurses which does not include tmux-256color so we need to provide it from our ncurses.
+> +    # However, due to a bug in ncurses 5.7, we need to first patch the terminfo before we can use it with macOS.
+> +    # https://gpanders.com/blog/the-definitive-guide-to-using-tmux-256color-on-macos/
+> +    tic -o $terminfo/share/terminfo -x <(TERMINFO_DIRS=${ncurses}/share/terminfo infocmp -x tmux-256color | sed 's|pairs#0x10000|pairs#32767|')
+> +    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+
+Updated :+1:
