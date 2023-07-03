@@ -1,50 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.jiwer: disble on unsupported Python releases
-Date: Mon, 03 Jul 2023 04:50:09 +0000
-Message-ID: <241212.patch.2d36f513c29f@nixpkgs.nixlore.dev>
-In-Reply-To: <241212@nixpkgs.nixlore.dev>
-References: <241212@nixpkgs.nixlore.dev>
+Subject: cls
+Date: Mon, 03 Jul 2023 04:58:08 +0000
+Message-ID: <241213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241212/commits/2d36f513c29fda83529dab75241fc9f94c7a29db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241213
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jiwer/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/python-modules/jiwer/default.nix b/pkgs/development/python-modules/jiwer/default.nix
-index d7ed374a928c..b92d1e71755a 100644
---- a/pkgs/development/python-modules/jiwer/default.nix
-+++ b/pkgs/development/python-modules/jiwer/default.nix
-@@ -5,6 +5,7 @@
- , pythonRelaxDepsHook
- , rapidfuzz
- , click
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -12,6 +13,8 @@ buildPythonPackage rec {
-   version = "3.0.2";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "jitsi";
-     repo = pname;
-@@ -33,7 +36,9 @@ buildPythonPackage rec {
-     "rapidfuzz"
-   ];
- 
--  pythonImportsCheck = [ "jiwer" ];
-+  pythonImportsCheck = [
-+    "jiwer"
-+  ];
- 
-   meta = with lib; {
-     description = "A simple and fast python package to evaluate an automatic speech recognition system";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241213
