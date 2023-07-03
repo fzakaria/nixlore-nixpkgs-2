@@ -1,158 +1,722 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gccCrossStageStatic: enable dynamic libraries, rename to gccWithoutTargetLibc
-Date: Mon, 03 Jul 2023 03:04:11 +0000
-Message-ID: <241208.patch.2affd455a40a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] gcc: s_crossStageStatic_withoutTargetLibc_
+Date: Mon, 03 Jul 2023 03:04:12 +0000
+Message-ID: <241208.patch.443dfc4b0536@nixpkgs.nixlore.dev>
 In-Reply-To: <241208@nixpkgs.nixlore.dev>
 References: <241208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241208/commits/2affd455a40a28825f356307ce5bd8fa2f202217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241208/commits/443dfc4b05360794aa0304459177557107274559
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit allows `gccCrossStageStatic` to build dynamically-linked
-libraries.  Since is no longer restricted to building static
-libraries its name is no longer appropriate, and this commit also
-renames it to the more-accurate `gccWithoutTargetLibc`.
-
-By default, you can't build a gcc that knows how to create dynamic
-libraries unless you have already built the targetPlatform libc.
-
-Because of this, our gcc cross-compiler is built in two stages:
-
-  1. Build a cross-compiler (gccCrossStageStatic) that can build
-     only static libraries.
-
-  2. Use gccCrossStageStatic to compile the targetPlatform libc.
-
-  3. Use the targetPlatform libc to build a fully-capable cross
-     compiler.
-
-You might notice that this pattern looks very similar to what we do
-with `xgcc` in the stdenv bootstrap.  Indeed it is!  I would like to
-work towards getting the existing stdenv bootstrap to handle cross
-compilers as well.  However we don't want to cripple `stdenv.xgcc`
-by taking away its ability to build dynamic libraries.
-
-It turns out that the only thing gcc needs the targetPlatform libc
-for is to emit a DT_NEEDED for `-lc` into `libgcc.so`.  That's it!
-And since we don't use `gccCrossStageStatic` to build anything other
-than libc, it's safe to omit the `DT_NEEDED` because that `libgcc`
-will never be loaded by anything other than `libc`.  So `libc` will
-already be in the process's address space.
-
-Other people have noticed this; crosstool-ng has been using this
-approach for a very long time:
-
-  https://github.com/crosstool-ng/crosstool-ng/blob/36ad0b17a732aaffe4701d5d8d410d6e3e3abba9/scripts/build/cc/gcc.sh#L638-L640
+This commit renames the `crossStageStatic` argument to the `gcc`
+expression to `withoutTargetLibc`.  See previous commit for details.
 ---
- .../compilers/gcc/common/configure-flags.nix   |  1 -
- .../compilers/gcc/common/pre-configure.nix     | 18 ++++++++++++++++--
- pkgs/os-specific/windows/default.nix           |  2 +-
- pkgs/top-level/all-packages.nix                |  7 +++----
- 4 files changed, 20 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/gcc/10/default.nix        | 12 ++++++------
+ pkgs/development/compilers/gcc/11/default.nix        | 12 ++++++------
+ pkgs/development/compilers/gcc/12/default.nix        | 12 ++++++------
+ pkgs/development/compilers/gcc/13/default.nix        | 10 +++++-----
+ pkgs/development/compilers/gcc/4.8/default.nix       | 10 +++++-----
+ pkgs/development/compilers/gcc/4.9/default.nix       | 10 +++++-----
+ pkgs/development/compilers/gcc/6/default.nix         | 12 ++++++------
+ pkgs/development/compilers/gcc/7/default.nix         | 12 ++++++------
+ pkgs/development/compilers/gcc/8/default.nix         | 12 ++++++------
+ pkgs/development/compilers/gcc/9/default.nix         | 12 ++++++------
+ pkgs/development/compilers/gcc/builder.sh            |  4 ++--
+ .../compilers/gcc/common/configure-flags.nix         |  6 +++---
+ .../compilers/gcc/common/dependencies.nix            |  4 ++--
+ .../compilers/gcc/common/extra-target-flags.nix      | 10 +++++-----
+ pkgs/development/compilers/gcc/common/libgcc.nix     |  5 ++---
+ .../compilers/gcc/common/pre-configure.nix           |  2 +-
+ pkgs/top-level/all-packages.nix                      |  3 +--
+ 17 files changed, 73 insertions(+), 75 deletions(-)
 
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index d38429899372..9f49cc2b91f5 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -22,7 +22,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -69,7 +69,7 @@ let majorVersion = "10";
+       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+ 
+       ++ optional (buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
+         url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
+@@ -78,7 +78,7 @@ let majorVersion = "10";
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -99,7 +99,7 @@ let majorVersion = "10";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -214,7 +214,7 @@ lib.pipe (stdenv.mkDerivation ({
+             )
+           '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -295,5 +295,5 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 14073c6a05bc..c64fd0853f9a 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -22,7 +22,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -82,14 +82,14 @@ let majorVersion = "11";
+       ++ optional (stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+ 
+       # openjdk build fails without this on -march=opteron; is upstream in gcc12
+       ++ [ ./gcc-issue-103910.patch ];
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -110,7 +110,7 @@ let majorVersion = "11";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -227,7 +227,7 @@ lib.pipe (stdenv.mkDerivation ({
+             )
+           '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -307,6 +307,6 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+   (callPackage ../common/checksum.nix { inherit langC langCC; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index be3fde0649e1..bb48446c8477 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -23,7 +23,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -127,11 +127,11 @@ let majorVersion = "12";
+       ++ optional (stdenv.isDarwin && langAda) ../gnat-darwin-dylib-install-name.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch;
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch;
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -152,7 +152,7 @@ let majorVersion = "12";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         disableBootstrap
+         disableGdbPlugin
+         enableLTO
+@@ -271,7 +271,7 @@ lib.pipe (stdenv.mkDerivation ({
+             )
+           '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
+@@ -353,7 +353,7 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+   (callPackage ../common/checksum.nix { inherit langC langCC; })
+ ]
+ 
+diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
+index c1834ead11ee..19bb07669e5c 100644
+--- a/pkgs/development/compilers/gcc/13/default.nix
++++ b/pkgs/development/compilers/gcc/13/default.nix
+@@ -23,7 +23,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -125,7 +125,7 @@ let majorVersion = "13";
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -146,7 +146,7 @@ let majorVersion = "13";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         disableBootstrap
+         disableGdbPlugin
+         enableLTO
+@@ -265,7 +265,7 @@ lib.pipe (stdenv.mkDerivation ({
+             )
+           '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
+@@ -347,7 +347,7 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+   (callPackage ../common/checksum.nix { inherit langC langCC; })
+ ]
+ 
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 36359b213c78..6a40bd753a3b 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -26,7 +26,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , buildPackages
+ , callPackage
+@@ -109,7 +109,7 @@ let majorVersion = "4";
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -135,7 +135,7 @@ let majorVersion = "4";
+         boehmgc
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -232,7 +232,7 @@ lib.pipe (stdenv.mkDerivation ({
+         ''
+     else null;
+ 
+-  inherit noSysDirs staticCompiler langJava crossStageStatic
++  inherit noSysDirs staticCompiler langJava withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -323,5 +323,5 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index d708d0d44244..41df57ffd4c1 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -26,7 +26,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , buildPackages
+ , callPackage
+@@ -126,7 +126,7 @@ let majorVersion = "4";
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -152,7 +152,7 @@ let majorVersion = "4";
+         boehmgc
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -253,7 +253,7 @@ lib.pipe (stdenv.mkDerivation ({
+         ''
+     else null;
+ 
+-  inherit noSysDirs staticCompiler langJava crossStageStatic
++  inherit noSysDirs staticCompiler langJava withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -350,5 +350,5 @@ lib.pipe (stdenv.mkDerivation ({
+      '';}
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index ba8bcf5342a3..1c1f4ae6cb31 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -29,7 +29,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -78,7 +78,7 @@ let majorVersion = "6";
+       ++ optional langGo ./gogcc-workaround-glibc-2.36.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isx86_32) (fetchpatch {
+         url = "https://git.alpinelinux.org/aports/plain/main/gcc/gcc-6.1-musl-libssp.patch?id=5e4b96e23871ee28ef593b439f8c07ca7c7eb5bb";
+         sha256 = "1jf1ciz4gr49lwyh8knfhw6l5gvfkwzjy90m7qiwkcbsf4a3fqn2";
+@@ -111,7 +111,7 @@ let majorVersion = "6";
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -137,7 +137,7 @@ let majorVersion = "6";
+         boehmgc
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -269,7 +269,7 @@ lib.pipe (stdenv.mkDerivation ({
+         ))
+     );
+ 
+-  inherit noSysDirs staticCompiler langJava crossStageStatic
++  inherit noSysDirs staticCompiler langJava withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -368,5 +368,5 @@ lib.pipe (stdenv.mkDerivation ({
+      '';}
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index a93d3c491b58..de6ccbb2efd8 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -19,7 +19,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -81,13 +81,13 @@ let majorVersion = "7";
+       ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+ 
+       ++ [ ../libsanitizer-no-cyclades-9.patch ];
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -108,7 +108,7 @@ let majorVersion = "7";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -218,7 +218,7 @@ lib.pipe (stdenv.mkDerivation ({
+         )
+       '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -302,5 +302,5 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 1f913fe57d35..da4b17910080 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -19,7 +19,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -63,12 +63,12 @@ let majorVersion = "8";
+       ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+       ++ [ ../libsanitizer-no-cyclades-9.patch ];
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -89,7 +89,7 @@ let majorVersion = "8";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -199,7 +199,7 @@ lib.pipe (stdenv.mkDerivation ({
+             )
+           '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -277,5 +277,5 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+ [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 79ca57e2f72c..2d4e8a7524a8 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -22,7 +22,7 @@
+ , name ? "gcc"
+ , libcCross ? null
+ , threadsCross ? null # for MinGW
+-, crossStageStatic ? false
++, withoutTargetLibc ? false
+ , gnused ? null
+ , cloog # unused; just for compat with gcc4, as we override the parameter on some places
+ , buildPackages
+@@ -74,12 +74,12 @@ let majorVersion = "9";
+       ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
+ 
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
++      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+       ;
+ 
+     /* Cross-gcc settings (build == host != target) */
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
++    stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
+     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+ 
+     callFile = lib.callPackageWith {
+@@ -100,7 +100,7 @@ let majorVersion = "9";
+         binutils
+         buildPackages
+         cloog
+-        crossStageStatic
++        withoutTargetLibc
+         enableLTO
+         enableMultilib
+         enablePlugin
+@@ -213,7 +213,7 @@ lib.pipe (stdenv.mkDerivation ({
+           )
+         '';
+ 
+-  inherit noSysDirs staticCompiler crossStageStatic
++  inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+ 
+   inherit (callFile ../common/dependencies.nix { })
+@@ -292,5 +292,5 @@ lib.pipe (stdenv.mkDerivation ({
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ )
+ ) [
+-  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
++  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index 5147df1e4cc0..892dbb565b8d 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -135,7 +135,7 @@ if test "$noSysDirs" = "1"; then
+         )
+     fi
+ 
+-    if test "$crossStageStatic" == 1; then
++    if test "$withoutTargetLibc" == 1; then
+         # We don't want the gcc build to assume there will be a libc providing
+         # limits.h in this stage
+         makeFlagsArray+=(
+@@ -167,7 +167,7 @@ preConfigure() {
+         rm -Rf zlib
+     fi
+ 
+-    if test -n "$crossMingw" -a -n "$crossStageStatic"; then
++    if test -n "$crossMingw" -a -n "$withoutTargetLibc"; then
+         mkdir -p ../mingw
+         # --with-build-sysroot expects that:
+         cp -R $libcCross/include ../mingw
 diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-index aa8ecc62e55a..ae4ef6bddf67 100644
+index ae4ef6bddf67..f395f9e0960e 100644
 --- a/pkgs/development/compilers/gcc/common/configure-flags.nix
 +++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
-@@ -66,7 +66,6 @@ let
-       "--disable-threads"
-       "--disable-libgomp"
-       "--disable-libquadmath"
--      "--disable-shared"
-       "--disable-libatomic" # requires libc
-       "--disable-decimal-float" # requires libc
-       "--disable-libmpx" # requires libc
-diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-index 58e44b96b5d3..bfdab20df1a2 100644
---- a/pkgs/development/compilers/gcc/common/pre-configure.nix
-+++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
-@@ -1,10 +1,13 @@
--{ lib, version, buildPlatform, hostPlatform, targetPlatform
-+{ lib
-+, stdenv
-+, version, buildPlatform, hostPlatform, targetPlatform
- , gnat-bootstrap ? null
+@@ -1,7 +1,7 @@
+ { lib, stdenv
+ , targetPackages
+ 
+-, crossStageStatic, libcCross
++, withoutTargetLibc, libcCross
+ , threadsCross
+ , version
+ 
+@@ -59,7 +59,7 @@ let
+       "--with-as=${if targetPackages.stdenv.cc.bintools.isLLVM then binutils else targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-as"
+       "--with-ld=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-ld"
+     ]
+-    ++ (if crossStageStatic then [
++    ++ (if withoutTargetLibc then [
+       "--disable-libssp"
+       "--disable-nls"
+       "--without-headers"
+@@ -111,7 +111,7 @@ let
+       "--with-mpfr-lib=${mpfr.out}/lib"
+       "--with-mpc=${libmpc}"
+     ]
+-    ++ lib.optionals (!crossStageStatic) [
++    ++ lib.optionals (!withoutTargetLibc) [
+       (if libcCross == null
+        then "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
+        else "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}")
+diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
+index 72aa0defcc6f..a38cdcb9e20f 100644
+--- a/pkgs/development/compilers/gcc/common/dependencies.nix
++++ b/pkgs/development/compilers/gcc/common/dependencies.nix
+@@ -30,7 +30,7 @@
+ , javaAwtGtk ? false
  , langAda ? false
- , langJava ? false
- , langJit ? false
- , langGo
--, crossStageStatic
-+, withoutTargetLibc
-+, enableShared
- , enableMultilib
+ , langGo ? false
+-, crossStageStatic ? null
++, withoutTargetLibc ? null
+ , threadsCross ? null
  }:
  
-@@ -109,6 +112,17 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+@@ -88,5 +88,5 @@ in
+   ;
+ 
+   # threadsCross.package after gcc6 so i assume its okay for 4.8 and 4.9 too
+-  depsTargetTarget = optionals (!crossStageStatic && threadsCross != { } && threadsCross.package != null) [ threadsCross.package ];
++  depsTargetTarget = optionals (!withoutTargetLibc && threadsCross != { } && threadsCross.package != null) [ threadsCross.package ];
+ }
+diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+index 4dedd333b002..30a24185e3b4 100644
+--- a/pkgs/development/compilers/gcc/common/extra-target-flags.nix
++++ b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, crossStageStatic, langD ? false, libcCross, threadsCross }:
++{ lib, stdenv, withoutTargetLibc, langD ? false, libcCross, threadsCross }:
+ 
+ let
+   inherit (stdenv) hostPlatform targetPlatform;
+@@ -11,23 +11,23 @@ in
+   EXTRA_FLAGS_FOR_TARGET = let
+       mkFlags = dep: langD: lib.optionals (targetPlatform != hostPlatform && dep != null && !langD) ([
+         "-O2 -idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
+-      ] ++ lib.optionals (! crossStageStatic) [
++      ] ++ lib.optionals (! withoutTargetLibc) [
+         "-B${lib.getLib dep}${dep.libdir or "/lib"}"
+       ]);
+     in mkFlags libcCross langD
+-       ++ lib.optionals (!crossStageStatic) (mkFlags (threadsCross.package or null) langD)
++       ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null) langD)
+     ;
+ 
+   EXTRA_LDFLAGS_FOR_TARGET = let
+       mkFlags = dep: lib.optionals (targetPlatform != hostPlatform && dep != null) ([
+         "-Wl,-L${lib.getLib dep}${dep.libdir or "/lib"}"
+-      ] ++ (if crossStageStatic then [
++      ] ++ (if withoutTargetLibc then [
+           "-B${lib.getLib dep}${dep.libdir or "/lib"}"
+         ] else [
+           "-Wl,-rpath,${lib.getLib dep}${dep.libdir or "/lib"}"
+           "-Wl,-rpath-link,${lib.getLib dep}${dep.libdir or "/lib"}"
+       ]));
+     in mkFlags libcCross
+-       ++ lib.optionals (!crossStageStatic) (mkFlags (threadsCross.package or null))
++       ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null))
+     ;
+ }
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index 29ec421555ed..19def2cbc4e6 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -6,8 +6,7 @@
+ , langJit
+ , targetPlatform
+ , hostPlatform
+-, crossStageStatic
+-, enableShared
++, withoutTargetLibc
+ }:
+ 
+ assert !stdenv.targetPlatform.hasSharedLibraries -> !enableShared;
+@@ -20,7 +19,7 @@ drv: lib.pipe drv
+     lib.optionalAttrs (
+       targetPlatform != hostPlatform &&
+       targetPlatform.libc == "msvcrt" &&
+-      crossStageStatic
++      withoutTargetLibc
+     ) {
+       makeFlags = [ "all-gcc" "all-target-libgcc" ];
+       installTargets = "install-gcc install-target-libgcc";
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index bfdab20df1a2..2561246a66f9 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -108,7 +108,7 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ # gcc->clang "cross"-compilation manages to evade it: there
+ # hostPlatform != targetPlatform, hostPlatform.config == targetPlatform.config.
+ # We explicitly inhibit libc headers use in this case as well.
+-+ lib.optionalString (targetPlatform != hostPlatform && crossStageStatic) ''
+++ lib.optionalString (targetPlatform != hostPlatform && withoutTargetLibc) ''
    export inhibit_libc=true
  ''
  
-+# Trick to build a gcc that is capable of emitting shared libraries *without* having the
-+# targetPlatform libc available beforehand.  Taken from:
-+#   https://web.archive.org/web/20170222224855/http://frank.harvard.edu/~coldwell/toolchain/
-+#   https://web.archive.org/web/20170224235700/http://frank.harvard.edu/~coldwell/toolchain/t-linux.diff
-++ lib.optionalString (targetPlatform != hostPlatform && withoutTargetLibc && enableShared)
-+  (lib.optionalString (!stdenv.targetPlatform.isPower) ''
-+    echo 'libgcc.a: crti.o crtn.o' >> libgcc/Makefile.in
-+  '' + ''
-+    echo 'SHLIB_LC=' >> libgcc/Makefile.in
-+  '')
-+
- + lib.optionalString (!enableMultilib && hostPlatform.is64bit && !hostPlatform.isMips64n32) ''
-   export linkLib64toLib=1
- ''
-diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
-index 8d6dd50548e5..12859de8a20f 100644
---- a/pkgs/os-specific/windows/default.nix
-+++ b/pkgs/os-specific/windows/default.nix
-@@ -20,7 +20,7 @@ lib.makeScope newScope (self: with self; {
-   crossThreadsStdenv = overrideCC crossLibcStdenv
-     (if stdenv.hostPlatform.useLLVM or false
-      then buildPackages.llvmPackages_8.clangNoLibcxx
--     else buildPackages.gccCrossStageStatic.override (old: {
-+     else buildPackages.gccWithoutTargetLibc.override (old: {
-        bintools = old.bintools.override {
-          libc = libcCross;
-        };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index faa09a9732f4..ff0b9db18e3a 100644
+index ff0b9db18e3a..f617ac74bdb7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14346,7 +14346,7 @@ with pkgs;
-   xbursttools = callPackage ../tools/misc/xburst-tools {
-     # It needs a cross compiler for mipsel to build the firmware it will
-     # load into the Ben Nanonote
--    gccCross = pkgsCross.ben-nanonote.buildPackages.gccCrossStageStatic;
-+    gccCross = pkgsCross.ben-nanonote.buildPackages.gccWithoutTargetLibc;
-     autoconf = buildPackages.autoconf269;
-   };
+@@ -15287,8 +15287,7 @@ with pkgs;
  
-@@ -15266,7 +15266,7 @@ with pkgs;
-     dontStrip = true;
-   })));
+         isl = if !stdenv.isDarwin then isl_0_20 else null;
  
--  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccCrossStageStatic;
-+  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccWithoutTargetLibc;
- 
-   crossLibcStdenv =
-     if stdenv.hostPlatform.useLLVM or false || stdenv.hostPlatform.isDarwin
-@@ -15275,7 +15275,7 @@ with pkgs;
- 
-   # The GCC used to build libc for the target platform. Normal gccs will be
-   # built with, and use, that cross-compiled libc.
--  gccCrossStageStatic = assert stdenv.targetPlatform != stdenv.hostPlatform; let
-+  gccWithoutTargetLibc = assert stdenv.targetPlatform != stdenv.hostPlatform; let
-     libcCross1 = binutilsNoLibc.libc;
-     in wrapCCWith {
-       cc = gccFun {
-@@ -15292,7 +15292,6 @@ with pkgs;
+-        # just for stage static
+-        crossStageStatic = true;
++        withoutTargetLibc = true;
          langCC = false;
          libcCross = libcCross1;
          targetPackages.stdenv.cc.bintools = binutilsNoLibc;
--        enableShared = false;
-       };
-       bintools = binutilsNoLibc;
-       libc = libcCross1;
