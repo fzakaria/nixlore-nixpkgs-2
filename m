@@ -1,38 +1,34 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "yvan-sraka" <yvan-sraka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.sphinxcontrib-bayesnet: fix format
-Date: Mon, 03 Jul 2023 08:39:50 +0000
-Message-ID: <241239.patch.7919df9b60e9@nixpkgs.nixlore.dev>
-In-Reply-To: <241239@nixpkgs.nixlore.dev>
-References: <241239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add `pkgconfig` support to `blst`
+Date: Mon, 03 Jul 2023 08:40:02 +0000
+Message-ID: <241240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241239/commits/7919df9b60e92925350f61413d290ec5c2fb6f62
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241240
+X-GitHub-Login: yvan-sraka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxcontrib-bayesnet/default.nix     | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix b/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
-index 00a7e95d5ccd..8589689ec8d1 100644
---- a/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
-@@ -1,8 +1,14 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, sphinx, sphinxcontrib-tikz }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, sphinx
-+, sphinxcontrib-tikz
-+}:
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-bayesnet";
-   version = "0.4";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
+Add `pkgconfig` support to `blst` package :)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241240
+base-commit: ab37fd7f9db8ad5af2527ba4873d1ec788d6b5a4
