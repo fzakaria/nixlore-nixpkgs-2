@@ -1,168 +1,84 @@
 From: "Aldo Borrero" <82811+aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] mdformat: support plugins
-Date: Mon, 03 Jul 2023 11:27:12 +0000
-Message-ID: <241266.patch.41d56a0624ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] mdformat-beautysh: init at 0.1.1
+Date: Mon, 03 Jul 2023 11:27:13 +0000
+Message-ID: <241266.patch.dc1c3646a268@nixpkgs.nixlore.dev>
 In-Reply-To: <241266@nixpkgs.nixlore.dev>
 References: <241266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/41d56a0624ce3471c34025b35af050fb23854366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241266/commits/dc1c3646a26890ebda08e116f625e11f17a295cd
 X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat/default.nix       | 127 +++++++++++-------
- 1 file changed, 82 insertions(+), 45 deletions(-)
+ .../mdformat-beautysh/default.nix             | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-beautysh/default.nix
 
-diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
-index ed6fdfa95f70..2891cd430803 100644
---- a/pkgs/development/python-modules/mdformat/default.nix
-+++ b/pkgs/development/python-modules/mdformat/default.nix
-@@ -1,63 +1,100 @@
- { lib
-+, buildPythonApplication
- , buildPythonPackage
- , fetchFromGitHub
- , importlib-metadata
-+, makeWrapper
- , markdown-it-py
- , poetry-core
- , pytestCheckHook
-+, python3
- , pythonOlder
- , setuptools
- , tomli
- , typing-extensions
- }:
+diff --git a/pkgs/development/python-modules/mdformat-beautysh/default.nix b/pkgs/development/python-modules/mdformat-beautysh/default.nix
+new file mode 100644
+index 000000000000..522494f783fe
+--- /dev/null
++++ b/pkgs/development/python-modules/mdformat-beautysh/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, beautysh
++, buildPythonPackage
++, fetchFromGitHub
++, mdformat
++, mdformat-gfm
++, mdit-py-plugins
++, poetry-core
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "mdformat-beautysh";
++  version = "0.1.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "hukkin";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-mH9PN6QsPmnIzh/0vxa+5mYLzANUHRruXC0ql4h8myw=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  buildInputs = [
++    mdformat
++    mdformat-gfm
++    mdit-py-plugins
++  ];
++
++  propagatedBuildInputs = [
++    beautysh
++  ];
++
++  meta = with lib; {
++    description = "Mdformat plugin to beautify Bash scripts";
++    homepage = "https://github.com/hukkin/mdformat-beautysh";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aldoborrero ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6997607a8181..0048c143e060 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6211,6 +6211,7 @@ self: super: with self; {
+   md2gemini = callPackage ../development/python-modules/md2gemini { };
  
--buildPythonPackage rec {
--  pname = "mdformat";
--  version = "0.7.16";
--  format = "pyproject";
-+let
-+  withPlugins = plugins: buildPythonApplication {
-+    pname = "${package.pname}";
-+    inherit (package) version;
-+    format = "other";
+   mdformat = callPackage ../development/python-modules/mdformat { };
++  mdformat-beautysh = callPackage ../development/python-modules/mdformat-beautysh { };
  
--  disabled = pythonOlder "3.7";
-+    disabled = pythonOlder "3.7";
+   mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
  
--  src = fetchFromGitHub {
--    owner = "executablebooks";
--    repo = pname;
--    rev = version;
--    hash = "sha256-6MWUkvZp5CYUWsbMGXM2gudjn5075j5FIuaNnCrgRNs=";
-+    dontUnpack = true;
-+    dontBuild = true;
-+    doCheck = false;
-+
-+    nativeBuildInputs = [
-+      makeWrapper
-+    ];
-+
-+    installPhase = ''
-+      makeWrapper ${package}/bin/mdformat $out/bin/mdformat \
-+        --prefix PYTHONPATH : "${package}/${python3.sitePackages}:$PYTHONPATH"
-+      ln -sfv ${package}/lib $out/lib
-+    '';
-+
-+    propagatedBuildInputs = package.propagatedBuildInputs ++ plugins;
-+
-+    passthru = package.passthru // {
-+      withPlugins = morePlugins: withPlugins (morePlugins ++ plugins);
-+    };
-+
-+    meta.mainProgram = "mdformat";
-   };
- 
--  nativeBuildInputs = [
--    poetry-core
--    setuptools
--  ];
--
--  propagatedBuildInputs = [
--    markdown-it-py
--    tomli
--  ] ++ lib.optionals (pythonOlder "3.10") [
--    importlib-metadata
--  ] ++ lib.optionals (pythonOlder "3.7") [
--    typing-extensions
--  ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
--
--  disabledTests = [
--    # AssertionError
--    "test_no_codeblock_trailing_newline"
--    # Issue with upper/lower case
--    "default_style.md-options0"
--  ];
--
--  pythonImportsCheck = [
--    "mdformat"
--  ];
--
--  meta = with lib; {
--    description = "CommonMark compliant Markdown formatter";
--    homepage = "https://mdformat.rtfd.io/";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ fab ];
-+  package = buildPythonPackage rec {
-+    pname = "mdformat";
-+    version = "0.7.16";
-+    format = "pyproject";
-+
-+    disabled = pythonOlder "3.7";
-+
-+    src = fetchFromGitHub {
-+      owner = "executablebooks";
-+      repo = pname;
-+      rev = version;
-+      hash = "sha256-6MWUkvZp5CYUWsbMGXM2gudjn5075j5FIuaNnCrgRNs=";
-+    };
-+
-+    nativeBuildInputs = [
-+      poetry-core
-+      setuptools
-+    ];
-+
-+    propagatedBuildInputs = [
-+      markdown-it-py
-+      tomli
-+    ] ++ lib.optionals (pythonOlder "3.10") [
-+      importlib-metadata
-+    ] ++ lib.optionals (pythonOlder "3.7") [
-+      typing-extensions
-+    ];
-+
-+    nativeCheckInputs = [
-+      pytestCheckHook
-+    ];
-+
-+    disabledTests = [
-+      # AssertionError
-+      "test_no_codeblock_trailing_newline"
-+      # Issue with upper/lower case
-+      "default_style.md-options0"
-+    ];
-+
-+    pythonImportsCheck = [
-+      "mdformat"
-+    ];
-+
-+    passthru = {inherit withPlugins;};
-+
-+    meta = with lib; {
-+      description = "CommonMark compliant Markdown formatter";
-+      homepage = "https://mdformat.rtfd.io/";
-+      license = with licenses; [ mit ];
-+      maintainers = with maintainers; [ fab aldoborrero ];
-+    };
-   };
--}
-+in package
