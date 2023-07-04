@@ -1,41 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.opower: init at 0.0.12
-Date: Tue, 04 Jul 2023 15:01:52 +0000
-Message-ID: <241502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.opower: init at 0.0.12
+Date: Tue, 04 Jul 2023 15:01:53 +0000
+Message-ID: <241502.patch.384d225b9be7@nixpkgs.nixlore.dev>
+In-Reply-To: <241502@nixpkgs.nixlore.dev>
+References: <241502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241502/commits/384d225b9be73ad617cef9a5df23708355e5b67a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for getting historical and forecasted usage/cost from utilities that use opower.com
-
-https://github.com/tronikos/opower
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241502
-base-commit: f50ca4172a82b27a7782ae304d6977a772dcc09d
+ .../python-modules/opower/default.nix         | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opower/default.nix
+
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+new file mode 100644
+index 000000000000..65bb9adae26d
+--- /dev/null
++++ b/pkgs/development/python-modules/opower/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, aiohttp
++, arrow
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "opower";
++  version = "0.0.12";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "tronikos";
++    repo = "opower";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-XrzcWKW1dRoVdRdo4ghmI13jVpWIOwZgzOl1nSUES30=";
++  };
++
++  pythonRemoveDeps = [
++    # https://github.com/tronikos/opower/pull/4
++    "asyncio"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    arrow
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "opower"
++  ];
++
++  meta = with lib; {
++    description = "Module for getting historical and forecasted usage/cost from utilities that use opower.com";
++    homepage = "https://github.com/tronikos/opower";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9987879dca20..97972df30cae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7276,6 +7276,8 @@ self: super: with self; {
+ 
+   openwrt-ubus-rpc = callPackage ../development/python-modules/openwrt-ubus-rpc { };
+ 
++  opower = callPackage ../development/python-modules/opower { };
++
+   opsdroid_get_image_size = callPackage ../development/python-modules/opsdroid_get_image_size { };
+ 
+   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
