@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.orange-widget-base: init at 4.21.0
-Date: Tue, 04 Jul 2023 18:16:44 +0000
-Message-ID: <241537.patch.da0c5289ccef@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.orange3: init at 3.35.0
+Date: Tue, 04 Jul 2023 18:16:45 +0000
+Message-ID: <241537.patch.42d69013ec63@nixpkgs.nixlore.dev>
 In-Reply-To: <241537@nixpkgs.nixlore.dev>
 References: <241537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/da0c5289ccef4da6c7b558cd48c36e9f115c8ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/42d69013ec6390272265ac67e5abbd6f37ecba9c
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,89 +14,191 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../orange-widget-base/default.nix            | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/orange-widget-base/default.nix
+ .../python-modules/orange3/default.nix        | 164 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 166 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orange3/default.nix
 
-diff --git a/pkgs/development/python-modules/orange-widget-base/default.nix b/pkgs/development/python-modules/orange-widget-base/default.nix
+diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
 new file mode 100644
-index 000000000000..ee556ab39f77
+index 000000000000..6c857cc07acd
 --- /dev/null
-+++ b/pkgs/development/python-modules/orange-widget-base/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/orange3/default.nix
+@@ -0,0 +1,164 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, pyqt5
-+, pyqtwebengine
++, copyDesktopItems
++, fetchurl
++, makeDesktopItem
++, fetchFromGitHub
++, nix-update-script
++, python
++, baycomp
++, bottleneck
++, chardet
++, cython
++, httpx
++, joblib
++, keyring
++, keyrings-alt
 +, matplotlib
++, numpy
++, openpyxl
++, opentsne
 +, orange-canvas-core
++, orange-widget-base
++, pandas
 +, pyqtgraph
-+, typing-extensions
++, pyqtwebengine
++, python-louvain
++, pyyaml
 +, qt5
-+, pytestCheckHook
-+, pytest-qt
-+, appnope
++, qtconsole
++, requests
++, scikit-learn
++, scipy
++, sphinx
++, serverfiles
++, xlrd
++, xlsxwriter
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "orange-widget-base";
-+  version = "4.21.0";
++let
++self = buildPythonPackage rec {
++    pname = "orange3";
++    version = "3.35.0";
++    format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-43JeEdgEb6WS7PySW1x08fn02yl9Q/HwwKo6ojaqiH0=";
++    src = fetchFromGitHub {
++      owner = "biolab";
++      repo = "orange3";
++      rev = "refs/tags/${version}";
++      hash = "sha256-dj/Z4uOjA4nidd45dnHZDyHZP6Fy/MGC8asqOPV7U7A=";
++    };
++
++    postPatch = ''
++      sed -i 's;\(scikit-learn\)[^$]*;\1;g' requirements-core.txt
++      sed -i 's;pyqtgraph[^$]*;;g' requirements-gui.txt # TODO: remove after bump with a version greater than 0.13.1
++    '';
++
++    nativeBuildInputs = [
++      copyDesktopItems
++      cython
++      qt5.wrapQtAppsHook
++      sphinx
++    ];
++
++    enableParallelBuilding = true;
++
++    propagatedBuildInputs = [
++      numpy
++      scipy
++      chardet
++      openpyxl
++      opentsne
++      qtconsole
++      bottleneck
++      matplotlib
++      joblib
++      requests
++      keyring
++      scikit-learn
++      pandas
++      pyqtwebengine
++      serverfiles
++      orange-canvas-core
++      python-louvain
++      xlrd
++      xlsxwriter
++      httpx
++      pyqtgraph
++      orange-widget-base
++      keyrings-alt
++      pyyaml
++      baycomp
++    ];
++
++    # FIXME: ImportError: cannot import name '_variable' from partially initialized module 'Orange.data' (most likely due to a circular import) (/build/source/Orange/data/__init__.py)
++    doCheck = false;
++
++    pythonImportsCheck = [ "Orange" "Orange.data._variable" ];
++
++    desktopItems = [
++      (makeDesktopItem {
++        name = "orange";
++        exec = "orange-canvas";
++        desktopName = "Orange Data Mining";
++        genericName = "Data Mining Suite";
++        comment = "Explore, analyze, and visualize your data";
++        icon = "orange-canvas";
++        mimeTypes = [ "application/x-extension-ows" ];
++        categories = [ "Science" "Education" "ArtificialIntelligence" "DataVisualization" "NumericalAnalysis" "Qt" ];
++        keywords = [ "Machine Learning" "Scientific Visualization" "Statistical Analysis" ];
++      })
++    ];
++
++    postInstall = ''
++      wrapProgram $out/bin/orange-canvas \
++        "${"$"}{qtWrapperArgs[@]}"
++      mkdir -p $out/share/icons/hicolor/{256x256,48x48}/apps
++      cp distribute/icon-256.png $out/share/icons/hicolor/256x256/apps/orange-canvas.png
++      cp distribute/icon-48.png $out/share/icons/hicolor/48x48/apps/orange-canvas.png
++    '';
++
++    passthru = {
++      updateScript = nix-update-script { };
++      tests.unittests = self.overridePythonAttrs (old: {
++        pname = "${old.pname}-tests";
++        format = "other";
++
++        preCheck = ''
++          export HOME=$(mktemp -d)
++          export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
++          export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
++          export QT_QPA_PLATFORM=offscreen
++
++          rm Orange -rf
++          cp -r ${self}/${python.sitePackages}/Orange .
++          chmod +w -R .
++
++          rm Orange/tests/test_url_reader.py # uses network
++          rm Orange/tests/test_ada_boost.py # broken: The 'base_estimator' parameter of AdaBoostRegressor must be an object implementing 'fit' and 'predict' or a str among {'deprecated'}. Got None instead.
++        '';
++
++        checkPhase = ''
++          runHook preCheck
++          ${python.interpreter} -m unittest -b -v ./Orange/**/test*.py
++          runHook postCheck
++        '';
++
++        postInstall = "";
++
++        doBuild = false;
++        doInstall = false;
++
++        nativeBuildInputs = [ self ] ++ old.nativeBuildInputs;
++      });
++    };
++
++    meta = {
++      mainProgram = "orange-canvas";
++      description = "Data mining and visualization toolbox for novice and expert alike";
++      homepage = "https://orangedatamining.com/";
++      license = [ lib.licenses.gpl3Plus ];
++      maintainers = [ lib.maintainers.lucasew ];
++    };
 +  };
-+
-+  propagatedBuildInputs = [
-+    matplotlib
-+    orange-canvas-core
-+    pyqt5
-+    pyqtgraph
-+    pyqtwebengine
-+    typing-extensions
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    appnope
-+  ];
-+
-+  pythonImportsCheck = [ "orangewidget" ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
-+    export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
-+    export QT_QPA_PLATFORM=offscreen
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytest-qt
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    "orangewidget/report/tests/test_report.py"
-+    "orangewidget/tests/test_widget.py"
-+  ];
-+
-+  meta = {
-+    description = "Implementation of the base OWBaseWidget class and utilities for use in Orange Canvas workflows";
-+    homepage = "https://github.com/biolab/orange-widget-base";
-+    license = [ lib.licenses.gpl3Plus ];
-+    maintainers = [ lib.maintainers.lucasew ];
-+  };
-+}
++in self
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d1c44492d959..3421fcae2d8e 100644
+index 3421fcae2d8e..1a371f1cc87c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7582,6 +7582,8 @@ self: super: with self; {
+@@ -7580,6 +7580,8 @@ self: super: with self; {
  
+   oralb-ble = callPackage ../development/python-modules/oralb-ble { };
+ 
++  orange3 = callPackage ../development/python-modules/orange3 { };
++
    orange-canvas-core = callPackage ../development/python-modules/orange-canvas-core { };
  
-+  orange-widget-base = callPackage ../development/python-modules/orange-widget-base { };
-+
-   orderedmultidict = callPackage ../development/python-modules/orderedmultidict { };
- 
-   ordered-set = callPackage ../development/python-modules/ordered-set { };
+   orange-widget-base = callPackage ../development/python-modules/orange-widget-base { };
