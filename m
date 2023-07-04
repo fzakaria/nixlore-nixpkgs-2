@@ -1,31 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterbird: 102.8.0-bb30 -> 102.12.0-bb37
-Date: Tue, 04 Jul 2023 22:13:38 +0000
-Message-ID: <241560.rc1252385615@nixpkgs.nixlore.dev>
-In-Reply-To: <241560.patch.a79e78905d88@nixpkgs.nixlore.dev>
-References: <241560@nixpkgs.nixlore.dev> <241560.patch.a79e78905d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.vim-terminator: init at 2022-04-15
+Date: Tue, 04 Jul 2023 22:20:53 +0000
+Message-ID: <241564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241560#discussion_r1252385615
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241564
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-> @@ -9,54 +9,60 @@
-> [...]
->    pname = "betterbird";
-> -  version = "102.8.0";
-> +  inherit version;
->  
->    applicationName = "Betterbird";
->    binaryName = "betterbird";
-> -  inherit (thunderbird-unwrapped) application extraPatches;
-> +  inherit (thunderbird-unwrapped) application; # extraPatches # uncomment when nixpkgs thunderbird matches latest betterbird release again
+###### Description of changes
 
-That is the case.
+https://github.com/erietz/vim-terminator
 
-```
-nix-repl> thunderbird-unwrapped.version
-"102.12.0"
+closes #241561
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241564
+base-commit: 359e1136a6c194df41172ad5b189dcb9b0c88e71
