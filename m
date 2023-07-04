@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.anyqt: init at 0.2.0
-Date: Tue, 04 Jul 2023 18:16:42 +0000
-Message-ID: <241537.patch.6e14c963974f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.orange-canvas-core: init at 0.1.31
+Date: Tue, 04 Jul 2023 18:16:43 +0000
+Message-ID: <241537.patch.bb83b8f7e1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <241537@nixpkgs.nixlore.dev>
 References: <241537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/6e14c963974ffd335e22926625db60b4a062fac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/bb83b8f7e1ab699f613247f5bd9788057159e73e
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/anyqt/default.nix          | 44 +++++++++++++++++++
+ .../orange-canvas-core/default.nix            | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/anyqt/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orange-canvas-core/default.nix
 
-diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
 new file mode 100644
-index 000000000000..a4fbb041822a
+index 000000000000..2673151654a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/anyqt/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pyqt5
++, fetchPypi
++, anyqt
++, cachecontrol
++, commonmark
++, dictdiffer
++, docutils
++, filelock
++, lockfile
++, pytest-qt
 +, pytestCheckHook
-+, nix-update-script
++, python
++, qasync
++, qt5
++, writeShellScript
++, xvfb-run
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "anyqt";
-+  version = "0.2.0";
++  pname = "orange-canvas-core";
++  version = "0.1.31";
 +
-+  src = fetchFromGitHub {
-+    owner = "ales-erjavec";
-+    repo = "anyqt";
-+    rev = version;
-+    hash = "sha256-dL2EUAMzWKq/oN3rXiEC6emDJddmg4KclT5ONKA0jfk=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-kqh/c0pEWFLqf1BMD79li1MqLpH/4xrdTH9+/7YO/tg=";
 +  };
 +
-+  nativeCheckInputs = [ pyqt5 pytestCheckHook ];
-+
-+  # All of these fail because Qt modules cannot be imported
-+  disabledTestPaths = [
-+    "tests/test_qabstractitemview.py"
-+    "tests/test_qaction_set_menu.py"
-+    "tests/test_qactionevent_action.py"
-+    "tests/test_qfontdatabase_static.py"
-+    "tests/test_qpainter_draw_pixmap_fragments.py"
-+    "tests/test_qsettings.py"
-+    "tests/test_qstandarditem_insertrow.py"
-+    "tests/test_qtest.py"
++  propagatedBuildInputs = [
++    anyqt
++    cachecontrol
++    commonmark
++    dictdiffer
++    docutils
++    filelock
++    lockfile
++    qasync
 +  ];
 +
-+  pythonImportsCheck = [ "AnyQt" ];
++  pythonImportsCheck = [ "orangecanvas" ];
 +
-+  passthru.updateScript = nix-update-script { };
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
++    export QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins";
++    export QT_QPA_PLATFORM=offscreen
++  '';
++
++  nativeCheckInputs = [
++    pytest-qt
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    "orangecanvas/canvas/items/tests/test_graphicstextitem.py"
++  ];
 +
 +  meta = {
-+    description = "PyQt/PySide compatibility layer";
-+    homepage = "https://github.com/ales-erjavec/anyqt";
-+    license = [ lib.licenses.gpl3Only ];
++    description = "Orange framework for building graphical user interfaces for editing workflows";
++    homepage = "https://github.com/biolab/orange-canvas-core";
++    license = [ lib.licenses.gpl3 ];
 +    maintainers = [ lib.maintainers.lucasew ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 179c42864420..984ed5d3a47e 100644
+index 984ed5d3a47e..d1c44492d959 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -552,6 +552,8 @@ self: super: with self; {
+@@ -7580,6 +7580,8 @@ self: super: with self; {
  
-   anyio = callPackage ../development/python-modules/anyio { };
+   oralb-ble = callPackage ../development/python-modules/oralb-ble { };
  
-+  anyqt = callPackage ../development/python-modules/anyqt { };
++  orange-canvas-core = callPackage ../development/python-modules/orange-canvas-core { };
 +
-   anytree = callPackage ../development/python-modules/anytree {
-     inherit (pkgs) graphviz;
-   };
+   orderedmultidict = callPackage ../development/python-modules/orderedmultidict { };
+ 
+   ordered-set = callPackage ../development/python-modules/ordered-set { };
