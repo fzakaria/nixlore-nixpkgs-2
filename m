@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlsclient: init at 1.5, pam_dp9ik: init at 1.5
-Date: Tue, 04 Jul 2023 20:26:49 +0000
-Message-ID: <240960.rc1252340391@nixpkgs.nixlore.dev>
-In-Reply-To: <240960.patch.17b5dc870598@nixpkgs.nixlore.dev>
-References: <240960@nixpkgs.nixlore.dev> <240960.patch.17b5dc870598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: add wrapper
+Date: Tue, 04 Jul 2023 20:42:58 +0000
+Message-ID: <240639.rc1252348212@nixpkgs.nixlore.dev>
+In-Reply-To: <240639.rc1252336601@nixpkgs.nixlore.dev>
+References: <240639@nixpkgs.nixlore.dev> <240639.rc1252336601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240960#discussion_r1252340391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#discussion_r1252348212
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/tlsclient/default.nix b/pkgs/tools/admin/tlsclient/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/tools/admin/lxd/wrapper.nix b/pkgs/tools/admin/lxd/wrapper.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +, pkg-config
-> +, openssl
-> +, installShellFiles
-> +}:
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "tlsclient";
-> +  version = "unstable-2022-12-20";
+> +    (writeShellScriptBin "apparmor_parser" ''
+> +      exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
+> +    '')
+> +  ];
+> +in
+> +symlinkJoin {
+> +  name = "lxd-${lxd-unwrapped.version}";
 
-Why are we not using the stable version https://git.sr.ht/~moody/tlsclient/tree/v1.3 ?
+Added to existing inherit.
