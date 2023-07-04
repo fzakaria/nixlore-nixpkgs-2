@@ -1,38 +1,54 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Tim Kleinschmidt" <tim.kleinschmidt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gex: 0.3.8 -> 0.4.0
-Date: Tue, 04 Jul 2023 08:02:08 +0000
-Message-ID: <241434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gex: 0.3.8 -> 0.4.0
+Date: Tue, 04 Jul 2023 08:02:09 +0000
+Message-ID: <241434.patch.041a12488690@nixpkgs.nixlore.dev>
+In-Reply-To: <241434@nixpkgs.nixlore.dev>
+References: <241434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241434/commits/041a124886908f0fe9c9d4fa4ba4f82c27426787
 X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241434
-base-commit: f7a6e756fa5c2c83cf645775ac20fdfd5e41d9f2
+ pkgs/applications/version-management/gex/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+index c8b2e5005bca..7bb39ef94e7f 100644
+--- a/pkgs/applications/version-management/gex/default.nix
++++ b/pkgs/applications/version-management/gex/default.nix
+@@ -3,26 +3,24 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+-, openssl
+-# waiting on gex to update to libgit2-sys >= 0.15
+-, libgit2_1_5
++, libgit2
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gex";
+-  version = "0.3.8";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Piturnah";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-pjyS0H25wdcexpzZ2vVzGTwDPzyvA9PDgzz81yLGTOY=";
++    hash = "sha256-eRforLvRVSrFWnI5UZEWr1L4UM3ABjAIvui1E1hzk5s=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl libgit2_1_5 ];
++  buildInputs = [ libgit2 ];
+ 
+-  cargoHash = "sha256-+FwXm3QN9bt//dWqzkBzsGigyl1SSY4/P29QtV75V6M=";
++  cargoHash = "sha256-OEaNERozmJL8gYe33V/m4HQNHi2I4KHpI6PTwFQkPSs=";
+ 
+   meta = with lib; {
+     description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
