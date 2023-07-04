@@ -1,40 +1,42 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: 0.115.0 -> 0.115.3
-Date: Tue, 04 Jul 2023 04:33:40 +0000
-Message-ID: <241406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.115.0 -> 0.115.3
+Date: Tue, 04 Jul 2023 04:33:41 +0000
+Message-ID: <241406.patch.0774c17a2f62@nixpkgs.nixlore.dev>
+In-Reply-To: <241406@nixpkgs.nixlore.dev>
+References: <241406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241406/commits/0774c17a2f62d5fee4454928756d5821cecae1cf
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/gohugoio/hugo/releases/tag/v0.115.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241406
-base-commit: 03dcbf5a0bddb559d5396a3f509a1b2ae809b2d4
+ pkgs/applications/misc/hugo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index 5a0d120e4c2a..f92e1c72b2e1 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.115.0";
++  version = "0.115.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-q8HN8OloZomg7znL6pnWJyZ1q/LT7qIb3Y/IYZas9j4=";
++    hash = "sha256-MzGOBR++mnQd4CvBpPCibeimt05gsa3aHNK6FphBFGU=";
+   };
+ 
+-  vendorHash = "sha256-1GGTK0t/DWXhnuvx6QQjLLoZA8bwVNE3lu7ut8FLHoM=";
++  vendorHash = "sha256-BmMrdPr3sQI0Pw32iIIVmWy2qLlR7SHyKu7+PLplxkE=";
+ 
+   doCheck = false;
+ 
