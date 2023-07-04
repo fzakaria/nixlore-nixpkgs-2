@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add script for checking unstable version strings
-Date: Tue, 04 Jul 2023 10:56:36 +0000
-Message-ID: <241428.rc1251866855@nixpkgs.nixlore.dev>
-In-Reply-To: <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
-References: <241428@nixpkgs.nixlore.dev> <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: init at 0.8.0
+Date: Tue, 04 Jul 2023 10:57:23 +0000
+Message-ID: <241185.rc1251868217@nixpkgs.nixlore.dev>
+In-Reply-To: <241185.rc1251757465@nixpkgs.nixlore.dev>
+References: <241185@nixpkgs.nixlore.dev> <241185.rc1251757465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241428#discussion_r1251866855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241185#discussion_r1251868217
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/check-unstable-version.sh b/maintainers/scripts/check-unstable-version.sh
-> @@ -0,0 +1,107 @@
-> [...]
-> +}
-> +
-> +if [[ "$pr" ]]; then
-> +    mkWorktree
-> +    git fetch --quiet "$nixpkgsRemote" "pull/$pr/head"
-> +    mkGitWorktree FETCH_HEAD
-> +    cd "$worktree"
-> +    mkdir .src
+> diff --git a/pkgs/development/tools/language-servers/csharp-ls/default.nix b/pkgs/development/tools/language-servers/csharp-ls/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, buildDotnetGlobalTool
+> +, dotnetCorePackages
+> +}:
+> +let
+> +  inherit (dotnetCorePackages) sdk_7_0;
 
-Creating a new worktree takes quite a bit of time on my machines. It would probably be a good idea to have an option to just use the current worktree.
+You don't need to, just something I noticed which can be changed in the future.
