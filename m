@@ -1,32 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] new python population genetics modules
-Date: Tue, 04 Jul 2023 16:01:01 +0000
-Message-ID: <240183.rc1252192543@nixpkgs.nixlore.dev>
-In-Reply-To: <240183.patch.81b55891f7d8@nixpkgs.nixlore.dev>
-References: <240183@nixpkgs.nixlore.dev> <240183.patch.81b55891f7d8@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 18:13:53 +0000
+Message-ID: <240183.c1620597519@nixpkgs.nixlore.dev>
+In-Reply-To: <240183@nixpkgs.nixlore.dev>
+References: <240183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#discussion_r1252192543
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#issuecomment-1620597519
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/demesdraw/default.nix b/pkgs/development/python-modules/demesdraw/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    scipy
-> +  ];
-> +
-> +  postPatch = ''
-> +    # remove coverage arguments to pytest
-> +    sed -i '/--cov/d' setup.cfg
-> +  '';
-> +
+Result of `nixpkgs-review pr 240183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
+  24 packages built:
 
-  env.MPLBACKEND = lib.optionalString stdenv.isDarwin "Agg";
-  
-```
-It seems matplotlib backend caused an above error.
+- python310Packages.demes
+- python310Packages.demes.dist
+- python310Packages.demesdraw
+- python310Packages.demesdraw.dist
+- python310Packages.msprime
+- python310Packages.msprime.dist
+- python310Packages.newick
+- python310Packages.newick.dist
+- python310Packages.pyslim
+- python310Packages.pyslim.dist
+- python310Packages.tskit
+- python310Packages.tskit.dist
+- python311Packages.demes
+- python311Packages.demes.dist
+- python311Packages.demesdraw
+- python311Packages.demesdraw.dist
+- python311Packages.msprime
+- python311Packages.msprime.dist
+- python311Packages.newick
+- python311Packages.newick.dist
+- python311Packages.pyslim
+- python311Packages.pyslim.dist
+- python311Packages.tskit
+- python311Packages.tskit.dist
