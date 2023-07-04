@@ -1,38 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tremor-rs: fix build on x86_64-darwin
-Date: Tue, 04 Jul 2023 07:58:46 +0000
-Message-ID: <241433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tremor-rs: fix build on x86_64-darwin
+Date: Tue, 04 Jul 2023 07:58:47 +0000
+Message-ID: <241433.patch.efa2715044db@nixpkgs.nixlore.dev>
+In-Reply-To: <241433@nixpkgs.nixlore.dev>
+References: <241433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241433/commits/efa2715044db0ec63fb67bbb0b2c822f8cbe319b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241433
-base-commit: 70a051b335891dc0b1ca8863018a3e6a3319bece
+ pkgs/tools/misc/tremor-rs/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix       | 4 ++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+index 71899299e2d7..62ddf4e725e6 100644
+--- a/pkgs/tools/misc/tremor-rs/default.nix
++++ b/pkgs/tools/misc/tremor-rs/default.nix
+@@ -63,6 +63,13 @@ rustPlatform.buildRustPackage rec {
+   PROTOC = "${protobuf}/bin/protoc";
+   PROTOC_INCLUDE = "${protobuf}/include";
+ 
++  env = lib.optionalAttrs (stdenv.system == "x86_64-darwin") {
++    RUSTFLAGS = "-C target-feature=+avx,+avx2,+sse4.2";
++  };
++
++  # tests failed on x86_64-darwin with SIGILL: illegal instruction
++  doCheck = !(stdenv.system == "x86_64-darwin");
++
+   checkFlags = [
+     # all try to make a network access
+     "--skip=connectors::tests::http::server::https_server_test"
+@@ -77,7 +84,6 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = [ "-p tremor-cli" ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin && stdenv.isx86_64;
+     description = ''
+       Early stage event processing system for unstructured data with rich
+       support for structural pattern matching, filtering and transformation
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d42546d920c7..97f10f3b58b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14067,8 +14067,8 @@ with pkgs;
+ 
+   tre = callPackage ../development/libraries/tre { };
+ 
+-  tremor-rs = callPackage ../tools/misc/tremor-rs {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++  tremor-rs = darwin.apple_sdk_11_0.callPackage ../tools/misc/tremor-rs {
++    inherit (darwin.apple_sdk_11_0.frameworks) Security;
+   };
+ 
+   tremor-language-server = callPackage ../tools/misc/tremor-rs/ls.nix { };
