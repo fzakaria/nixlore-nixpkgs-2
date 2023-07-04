@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.baycomp: init at 1.0.2
-Date: Tue, 04 Jul 2023 18:16:38 +0000
-Message-ID: <241537.patch.c7e99a323ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.serverfiles: init at 0.3.1
+Date: Tue, 04 Jul 2023 18:16:39 +0000
+Message-ID: <241537.patch.2132e272405d@nixpkgs.nixlore.dev>
 In-Reply-To: <241537@nixpkgs.nixlore.dev>
 References: <241537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/c7e99a323ba83db715989f043585ea04733875de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537/commits/2132e272405ded1f7285b5fdf7cae72d53259ff4
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../python-modules/baycomp/default.nix        | 35 +++++++++++++++++++
+ .../python-modules/serverfiles/default.nix    | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/baycomp/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/serverfiles/default.nix
 
-diff --git a/pkgs/development/python-modules/baycomp/default.nix b/pkgs/development/python-modules/baycomp/default.nix
+diff --git a/pkgs/development/python-modules/serverfiles/default.nix b/pkgs/development/python-modules/serverfiles/default.nix
 new file mode 100644
-index 000000000000..a9167a4c0ac0
+index 000000000000..955e18e589e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/baycomp/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/serverfiles/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, numpy
-+, scipy
-+, scikit-learn
-+, matplotlib
++, requests
 +, unittestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "baycomp";
-+  version = "1.0.2";
++  pname = "serverfiles";
++  version = "0.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-xDRywWvXzfSITdTHPdMH5KPacJf+Scg81eiNdRQpI7A=";
++    hash = "sha256-XhD8MudYeR43NbwIvOLtRwKoOx5Fq5bF1ZzIruz76+E=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    matplotlib
-+  ];
++  propagatedBuildInputs = [ requests ];
 +
++  pythonImportsCheck = [ "serverfiles" ];
 +  nativeCheckInputs = [ unittestCheckHook ];
-+  pythonImportsCheck = [ "baycomp" ];
 +
 +  meta = {
-+    description = "A library for Bayesian comparison of classifiers";
-+    homepage = "https://github.com/janezd/baycomp";
-+    license = [ lib.licenses.mit ];
++    description = "An utility that accesses files on a HTTP server and stores them locally for reuse";
++    homepage = "https://github.com/biolab/serverfiles";
++    license = [ lib.licenses.gpl3Plus ];
 +    maintainers = [ lib.maintainers.lucasew ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b0e50d61dde..404b659ef77f 100644
+index 404b659ef77f..563b6f7899aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1271,6 +1271,8 @@ self: super: with self; {
+@@ -11586,6 +11586,8 @@ self: super: with self; {
  
-   batinfo = callPackage ../development/python-modules/batinfo { };
+   servefile = callPackage ../development/python-modules/servefile { };
  
-+  baycomp = callPackage ../development/python-modules/baycomp { };
++  serverfiles = callPackage ../development/python-modules/serverfiles { };
 +
-   bayesian-optimization = callPackage ../development/python-modules/bayesian-optimization { };
+   serverlessrepo = callPackage ../development/python-modules/serverlessrepo { };
  
-   bayespy = callPackage ../development/python-modules/bayespy { };
+   service-identity = callPackage ../development/python-modules/service-identity { };
