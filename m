@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] rl-2305: mention buildFHSEnv switch to bubblewrap
-Date: Tue, 04 Jul 2023 13:19:44 +0000
-Message-ID: <234838.closed.1688476784@nixpkgs.nixlore.dev>
-In-Reply-To: <234838@nixpkgs.nixlore.dev>
-References: <234838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] python3Packages.bx-py-utils: disable a broken test on darwin
+Date: Tue, 04 Jul 2023 13:20:37 +0000
+Message-ID: <234867.c1620242191@nixpkgs.nixlore.dev>
+In-Reply-To: <234867@nixpkgs.nixlore.dev>
+References: <234867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234867#issuecomment-1620242191
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build python3Packages.bx-py-utils python3Packages.bx-py-utils.passthru.tests
