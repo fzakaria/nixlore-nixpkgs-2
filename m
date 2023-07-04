@@ -1,66 +1,40 @@
-From: "Maximilian Wende" <dasisdormax@mailbox.org>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astc-encoder: 4.4.0 -> 4.5.0
-Date: Tue, 04 Jul 2023 08:16:33 +0000
-Message-ID: <241437.patch.39762cefc6eb@nixpkgs.nixlore.dev>
-In-Reply-To: <241437@nixpkgs.nixlore.dev>
-References: <241437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geomyidae: fix build on darwin
+Date: Tue, 04 Jul 2023 08:18:06 +0000
+Message-ID: <241438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241437/commits/39762cefc6eb0990d8764b1fab9b6b5716d8c3f1
-X-GitHub-Login: dasisdormax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241438
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/astc-encoder/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+A previous patch is no longer needed in the newest version. The issue was fixed in [this commit](http://r-36.net/scm/geomyidae/commit/8b9629bd2a0dae917cbe7e7db44417afc28064f6.html).
 
-diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
-index 2909a2c12510..5e63038e67db 100644
---- a/pkgs/tools/graphics/astc-encoder/default.nix
-+++ b/pkgs/tools/graphics/astc-encoder/default.nix
-@@ -16,11 +16,9 @@ with rec {
-     else if isAarch64 then [ "NEON" ]
-     else [ "NONE" ];
- 
--  archFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "-DARCH=aarch64" ];
--
-   # CMake Build flags for the selected ISAs. For a list of flags, see
-   # https://github.com/ARM-software/astc-encoder/blob/main/Docs/Building.md
--  isaFlags = map ( isa: "-DISA_${isa}=ON" ) isas;
-+  isaFlags = map ( isa: "-DASTCENC_ISA_${isa}=ON" ) isas;
- 
-   # The suffix of the binary to link as 'astcenc'
-   mainBinary = builtins.replaceStrings
-@@ -31,25 +29,26 @@ with rec {
- 
- stdenv.mkDerivation rec {
-   pname = "astc-encoder";
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "ARM-software";
-     repo = "astc-encoder";
-     rev = version;
--    sha256 = "sha256-pJmMquORG+vN2uLPywAZY1iZTuHB4SdMP/eriAjnyUU=";
-+    sha256 = "sha256-pNoBOp//xa5F6/T1cwtdHsAWLZeIHgxZ7UKaB60fg4M=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = isaFlags ++ archFlags ++ [
-+  cmakeFlags = isaFlags ++ [
-     "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-+    "-DASTCENC_UNIVERSAL_BUILD=OFF"
-   ];
- 
-   # Set a fixed build year to display within help output (otherwise, it would be 1980)
-   postPatch = ''
-     substituteInPlace Source/cmake_core.cmake \
--      --replace 'string(TIMESTAMP astcencoder_YEAR "%Y")' 'set(astcencoder_YEAR "2022")'
-+      --replace 'string(TIMESTAMP astcencoder_YEAR "%Y")' 'set(astcencoder_YEAR "2023")'
-   '';
- 
-   # Provide 'astcenc' link to main executable
+Failing now in https://hydra.nixos.org/build/226404940.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241438
+base-commit: f7a6e756fa5c2c83cf645775ac20fdfd5e41d9f2
