@@ -1,33 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/periodic-merge: drop 22.11 jobs
-Date: Tue, 04 Jul 2023 12:19:07 +0000
-Message-ID: <241473.patch.19a1276370bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/trivial: Bump oldestSupportedReleaseto to 23.05
+Date: Tue, 04 Jul 2023 12:19:08 +0000
+Message-ID: <241473.patch.c31bda504ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <241473@nixpkgs.nixlore.dev>
 References: <241473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241473/commits/19a1276370bb0a05de5528bd24e414098a0c6a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241473/commits/c31bda504ca006eb4cbb2c40177396a69819e98e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/periodic-merge-24h.yml | 4 ----
- 1 file changed, 4 deletions(-)
+ lib/trivial.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index dd0c1a233300..abfb51244fd6 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -34,10 +34,6 @@ jobs:
-         pairs:
-           - from: master
-             into: haskell-updates
--          - from: release-22.11
--            into: staging-next-22.11
--          - from: staging-next-22.11
--            into: staging-22.11
-           - from: release-23.05
-             into: staging-next-23.05
-           - from: staging-next-23.05
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 26e4b32400f2..34c100959e6f 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -179,7 +179,7 @@ rec {
+      they take effect as soon as the oldest release reaches end of life. */
+   oldestSupportedRelease =
+     # Update on master only. Do not backport.
+-    2211;
++    2305;
+ 
+   /* Whether a feature is supported in all supported releases (at the time of
+      release branch-off, if applicable). See `oldestSupportedRelease`. */
