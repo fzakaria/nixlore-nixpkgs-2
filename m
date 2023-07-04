@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.immutabledict: 2.2.4 -> 2.2.5
-Date: Tue, 04 Jul 2023 15:53:53 +0000
-Message-ID: <241477.c1620479079@nixpkgs.nixlore.dev>
-In-Reply-To: <241477@nixpkgs.nixlore.dev>
-References: <241477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms, xrootd: clean up $out/etc.orig
+Date: Tue, 04 Jul 2023 15:53:54 +0000
+Message-ID: <241466.c1620479088@nixpkgs.nixlore.dev>
+In-Reply-To: <241466@nixpkgs.nixlore.dev>
+References: <241466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241477#issuecomment-1620479079
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466#issuecomment-1620479088
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse.dist
-- mozphab
-- mozphab.dist
-- octoprint
-- octoprint.dist
-- python310Packages.immutabledict
-- python310Packages.immutabledict.dist
-- python311Packages.immutabledict
-- python311Packages.immutabledict.dist
+@ofborg build root.passthru.tests python3Packages.hepmc3
