@@ -1,59 +1,67 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "chronicc" <chronicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantheon.elementary-notifications: 6.0.3 -> 7.0.0
-Date: Tue, 04 Jul 2023 05:33:45 +0000
-Message-ID: <241422.patch.82875aa71494@nixpkgs.nixlore.dev>
-In-Reply-To: <241422@nixpkgs.nixlore.dev>
-References: <241422@nixpkgs.nixlore.dev>
+Subject: Build failure: tuxedo-keyboard
+Date: Tue, 04 Jul 2023 05:35:51 +0000
+Message-ID: <241423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241422/commits/82875aa714948887a2144ca699d1ec5a0fe729dc
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241423
+X-GitHub-Login: chronicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/notifications/releases/tag/7.0.0
----
- .../services/elementary-notifications/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-index 5588bd93374f..298b89d7e97f 100644
---- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , meson
- , ninja
-@@ -19,25 +18,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-notifications";
--  version = "6.0.3";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "notifications";
-     rev = version;
--    sha256 = "sha256-B1wo1N4heG872klFJOBKOEds0+6aqtvkTGefi97bdU8=";
-+    sha256 = "sha256-i7fSKnP4W12cfax5IXm/Zgy5vP5z7S43S80gvzWpFCE=";
-   };
- 
--  patches = [
--    # Backports https://github.com/elementary/notifications/pull/184
--    # Needed for https://github.com/elementary/wingpanel-indicator-notifications/pull/252
--    # Should be part of next bump
--    (fetchpatch {
--      url = "https://github.com/elementary/notifications/commit/bd159979dbe3dbe6f3f1da7acd8e0721cc20ef80.patch";
--      sha256 = "sha256-cOfeXwoMVgvbA29axyN7HtYKTgCtGxAPrB2PA/x8RKY=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     glib # for glib-compile-schemas
-     meson
+Steps to reproduce the behavior:
+1. build *X*
+
+### Build log
+```
+error: builder for '/nix/store/n3rz4cm35k6bg2y0980makqbw2n6zirh-tuxedo-keyboard-6.4-3.1.4.drv' failed with exit code 2;
+       last 10 log lines:
+       >   230 | struct class * __must_check class_create(const char *name);
+       >       |                             ^~~~~~~~~~~~
+       > /build/source/./src/tuxedo_io/tuxedo_io.c: At top level:
+       > /build/source/./src/tuxedo_io/tuxedo_io.c:55:13: warning: 'dmi_string_in' defined but not used [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-function-Wunused-function8;;]
+       >    55 | static bool dmi_string_in(enum dmi_field f, const char *str)
+       >       |             ^~~~~~~~~~~~~
+       > cc1: some warnings being treated as errors
+       > make[2]: *** [/nix/store/z3zrcbgzhp8x86gg83zwvlxc6prwkinb-linux-6.4-dev/lib/modules/6.4.0/source/scripts/Makefile.build:252: /build/source/./src/tuxedo_io/tuxedo_io.o] Error 1
+       > make[1]: *** [/nix/store/z3zrcbgzhp8x86gg83zwvlxc6prwkinb-linux-6.4-dev/lib/modules/6.4.0/source/Makefile:2026: /build/source] Error 2
+       > make: *** [Makefile:29: all] Error 2
+       For full logs, run 'nix log /nix/store/n3rz4cm35k6bg2y0980makqbw2n6zirh-tuxedo-keyboard-6.4-3.1.4.drv'.
+error: 1 dependencies of derivation '/nix/store/z54k5v3fqik5mphv3kq2bcylzsf1198q-kernel-modules.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/hb81nbbxfayyxwgg93cd3q04qc64gkgx-linux-6.4-modules.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/lf2gn8j129zsxiy9r8g54x7n7q3k34wk-nixos-system-libre-23.05.20230701.0de8605.drv' failed to build
+```
+`nix log` output: https://gist.github.com/chronicc/cba77cdb19fb56ff7c172ac853ad82c8
+
+### Additional context
+
+Happened after a `nix flak update`. Using the 23.05 release of nixpkgs.
+```
+• Updated input 'nixpkgs':
+    'github:nixos/nixpkgs/b6c73c5fe53bb3afbf65e870541e0645e9145171' (2023-06-20)
+  → 'github:nixos/nixpkgs/0de86059128947b2438995450f2c2ca08cc783d5' (2023-07-01)
+```
+### Notify maintainers
+
+@blanky0230
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.8, NixOS, 23.05 (Stoat), 23.05.20230620.b6c73c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(chronicc): `""`
+ - channels(root): `"nixos-23.05, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241423
