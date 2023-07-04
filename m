@@ -1,39 +1,23 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.accupy: fix darwin build
-Date: Tue, 04 Jul 2023 16:12:44 +0000
-Message-ID: <241513.patch.ea6f9de7e04f@nixpkgs.nixlore.dev>
-In-Reply-To: <241513@nixpkgs.nixlore.dev>
-References: <241513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyezviz: 0.2.1.7 -> 0.2.2.0
+Date: Tue, 04 Jul 2023 16:13:41 +0000
+Message-ID: <241508.c1620500007@nixpkgs.nixlore.dev>
+In-Reply-To: <241508@nixpkgs.nixlore.dev>
+References: <241508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241513/commits/ea6f9de7e04fe1e45121da6054a92d944c2034fa
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241508#issuecomment-1620500007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/accupy/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 241508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
-index dfe47d306811..7c6d33512bb7 100644
---- a/pkgs/development/python-modules/accupy/default.nix
-+++ b/pkgs/development/python-modules/accupy/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-@@ -56,6 +57,10 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  # This variable is needed to suppress the "Trace/BPT trap: 5" error in Darwin's checkPhase.
-+  # Not sure of the details, but we can avoid it by changing the matplotlib backend during testing.
-+  env.MPLBACKEND = lib.optionalString stdenv.isDarwin "Agg";
-+
-   # performance tests aren't useful to us and disabling them allows us to
-   # decouple ourselves from an unnecessary build dep
-   preCheck = ''
+  5 packages built:
+
+- home-assistant-component-tests.ezviz
+- python310Packages.pyezviz
+- python310Packages.pyezviz.dist
+- python311Packages.pyezviz
+- python311Packages.pyezviz.dist
