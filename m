@@ -1,43 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-pgrx: 0.9.6 -> 0.9.7
-Date: Tue, 04 Jul 2023 11:43:55 +0000
-Message-ID: <241465.patch.ba3b1b6befb5@nixpkgs.nixlore.dev>
-In-Reply-To: <241465@nixpkgs.nixlore.dev>
-References: <241465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] voms, xrootd: clean up $out/etc.orig
+Date: Tue, 04 Jul 2023 11:43:57 +0000
+Message-ID: <241466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241465/commits/ba3b1b6befb5e6fee0bc70e630087b9a95df21be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-pgrx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-index d69638903224..d1065930cb63 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/default.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-@@ -2,17 +2,17 @@
- 
- let
-   pname = "cargo-pgrx";
--  version = "0.9.6";
-+  version = "0.9.7";
- in
- rustPlatform.buildRustPackage rec {
-   inherit version pname;
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-YTDgPvfsTdHGs4iBPR5Mzk1Q5d+MGpQmXzp6QHAPfmc=";
-+    hash = "sha256-uDBq7tUZ9f8h5nlRFR1mv4+Ty1OFtAk5P7OTNQPI1gI=";
-   };
- 
--  cargoHash = "sha256-XdpNOXGprJRZvgm573X8NqePPfYexA/hM5Uzoo7W93c=";
-+  cargoHash = "sha256-YTkjqMNF+cz5XtELh7+l8KwvRoVKQP7t98nkJwkW218=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+When `externalEtc` is not null, create an extra output `etc` and move the `$out/etc` content into `$etc/etc` before creating the symlink at `$out/etc`.
+
+This prevents `etc.orig` from showing up in the profiles of users when they install these two packages.
+
+Cc: @veprbl for ROOT testing
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241466
+base-commit: 15051381ad4afa17bf73e3a1eb343ff406344aff
