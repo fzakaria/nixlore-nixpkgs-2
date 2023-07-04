@@ -1,42 +1,17 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-codereview: 1.2.0 -> 1.3.0
-Date: Tue, 04 Jul 2023 08:32:56 +0000
-Message-ID: <241439.patch.77ccd192b3b9@nixpkgs.nixlore.dev>
-In-Reply-To: <241439@nixpkgs.nixlore.dev>
-References: <241439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
+Date: Tue, 04 Jul 2023 08:41:44 +0000
+Message-ID: <241313.c1619806527@nixpkgs.nixlore.dev>
+In-Reply-To: <241313@nixpkgs.nixlore.dev>
+References: <241313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241439/commits/77ccd192b3b92b52658b7df5d306b290163e07c7
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1619806527
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-codereview/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Neither `python3Packages.molecule,python3Packages.molecule-plugins: init at 5.1.0,23.4.1` nor `python3Packages.molecule: init at 5.1.0, python3Packages.molecule-plugins: init at 23.4.1` as a commit message worked for ofborg to find changed paths :thinking:. Guess I'll need to split them.
 
-diff --git a/pkgs/applications/version-management/git-codereview/default.nix b/pkgs/applications/version-management/git-codereview/default.nix
-index 90dcbdb0dddc..3c78623d23d3 100644
---- a/pkgs/applications/version-management/git-codereview/default.nix
-+++ b/pkgs/applications/version-management/git-codereview/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "git-codereview";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "review";
-     rev = "v${version}";
--    sha256 = "sha256-vh2XFzvGEMutlaHKNhpuYdlnNl49zoNPkLYNUA1lWwc=";
-+    hash = "sha256-GZ1qdFjWhEO1fd+G5qWaV7OTUaalBZFbLTrIO58hKOQ=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   ldflags = [ "-s" "-w" ];
- 
+@Et7f3 could you please link to the place where this clang attribute you are talking about is defined? I think I've implemented something similar to what you are describing. If one installs `molecule`, it will pull `molecule-plugins` by default, but there is a possibility to override this behaviour with `molecule.override { withPlugins = false; }` if I understand Nix correctly :smile:.
