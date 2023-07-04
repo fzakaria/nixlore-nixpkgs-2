@@ -1,47 +1,95 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Tue, 04 Jul 2023 21:26:18 +0000
-Message-ID: <241558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ffmpy: init at 0.3.1
+Date: Tue, 04 Jul 2023 21:26:19 +0000
+Message-ID: <241558.patch.9560f94ef2d8@nixpkgs.nixlore.dev>
+In-Reply-To: <241558@nixpkgs.nixlore.dev>
+References: <241558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558/commits/9560f94ef2d8d3274805df9d00a1bcda6d845935
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds gradio by @gradio-app, a web server framework for making AI (anything really) demos.
-
-Original PR is #187032, which was closed due to a mass-ping resulting from a poorly thought out rebase onto staging.
-
-Close #235184
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Pinging reviewers from prior pr:
-@happysalada @Janik-Haag @VergeDX @SuperSandro2000
-
+Co-authored-by: Yt <happysalada@tuta.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241558
-base-commit: 2e9323c2d482fdfb662bbd8e65e0f5ad38208dfc
+ .../python-modules/ffmpy/default.nix          | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ffmpy/default.nix
+
+diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
+new file mode 100644
+index 000000000000..c3b0c6078f42
+--- /dev/null
++++ b/pkgs/development/python-modules/ffmpy/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, go
++, ffmpeg-headless
++}:
++
++buildPythonPackage rec {
++  pname = "ffmpy";
++  version = "0.3.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "Ch00k";
++    repo = "ffmpy";
++    rev = "refs/tags/${version}";
++    hash = "sha256-kuLhmCG80BmXdqpW67UanBnuYiL2Oh1jKt7IgmVNEAM=";
++  };
++
++  postPatch = ''
++    # default to store ffmpeg
++    substituteInPlace ffmpy.py \
++      --replace 'executable="ffmpeg",' 'executable="${ffmpeg-headless}/bin/ffmpeg",'
++
++    #  The tests test a mock that does not behave like ffmpeg. If we default to the nix-store ffmpeg they fail.
++    for fname in tests/*.py; do
++      echo 'FFmpeg.__init__.__defaults__ = ("ffmpeg", *FFmpeg.__init__.__defaults__[1:])' >>"$fname"
++    done
++  '';
++
++  pythonImportsCheck = [ "ffmpy" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    go
++  ];
++
++  # the vendored ffmpeg mock binary assumes FHS
++  preCheck = ''
++    rm -v tests/ffmpeg/ffmpeg
++    HOME=$(mktemp -d) go build -o ffmpeg tests/ffmpeg/ffmpeg.go
++    export PATH=".:$PATH"
++  '';
++
++  meta = with lib; {
++    description = "A simple python interface for FFmpeg/FFprobe";
++    homepage = "https://github.com/Ch00k/ffmpy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pbsds ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 88286da2d169..db51bc5cee9f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3674,6 +3674,8 @@ self: super: with self; {
+ 
+   ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
+ 
++  ffmpy = callPackage ../development/python-modules/ffmpy { };
++
+   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
+ 
+   fido2 = callPackage ../development/python-modules/fido2 { };
