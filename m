@@ -1,25 +1,63 @@
-From: "stuv" <stuv@users.noreply.github.com>
+From: "dbarrosop" <dbarrosop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyd: keyd-application-mapper not working from nix settings.
-Date: Tue, 04 Jul 2023 21:32:19 +0000
-Message-ID: <241557.c1620768410@nixpkgs.nixlore.dev>
-In-Reply-To: <241557@nixpkgs.nixlore.dev>
-References: <241557@nixpkgs.nixlore.dev>
+Subject: nixVersions.nix_2_15 and nixVersions.nix_2_16 crash on darwin
+Date: Tue, 04 Jul 2023 21:40:39 +0000
+Message-ID: <241559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241557#issuecomment-1620768410
-X-GitHub-Login: stuv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241559
+X-GitHub-Login: dbarrosop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: It doesn't seem to be that the my test line works:
+### Describe the bug
 
+nixVersions.nix_2_15 and nixVersions.nix_2_16 crash on darwin
+
+### Steps To Reproduce
+
+```console
+$ nix-shell -p nixVersions.nix_2_16 --run nix --version
+
+[nix-shell:~]$ nix --version
+dyld[35096]: missing symbol called
+Abort trap: 6
 ```
-main = {
-  f9 = "command(echo 'test'>>/home/stuv/test.nix)";
-};
+
+Same with `nix_2_15`. Prior to that they seem to work fine.
+
+### Expected behavior
+
+I'd expect those to work
+
+### Screenshots
+
+N/A
+
+### Additional context
+
+N/A
+
+### Notify maintainers
+
+@eelco @lovesegfault @artturin
+
+### Metadata
+
+```console
+nix-shell -p nix-info --run "nix-info -m"
+warning: Nix search path entry '/Users/dbarroso/.nixpkgs/overlays/' does not exist, ignoring
+dyld[49946]: missing symbol called
+ - system: `0`
+ - host os: `Darwin 22.5.0, macOS 13.4.1`
+ - multi-user?: `no`
+ - sandbox: `yes`
+dyld[49983]: missing symbol called
+ - version: `0`
+dyld[49987]: missing symbol called
 ```
 
-there is nothing being added to the file, so maybe it doesn't have the right privileges to issue a command?
+Looks like all `nix-*` break due to the same issue. If it helps, i just ran `nix-channel --update` and I am following nixpkgs-unstable.
 
-I am mostly trying to see if i can use this program, keyd, to set the brightness in the VT.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241559
