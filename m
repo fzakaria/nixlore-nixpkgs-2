@@ -1,40 +1,83 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashprint: init at 5.6.1
-Date: Tue, 04 Jul 2023 12:20:03 +0000
-Message-ID: <241474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashprint: init at 5.6.1
+Date: Tue, 04 Jul 2023 12:20:04 +0000
+Message-ID: <241474.patch.8d2ae710d83a@nixpkgs.nixlore.dev>
+In-Reply-To: <241474@nixpkgs.nixlore.dev>
+References: <241474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241474/commits/8d2ae710d83a8ca3a62983da9747c859be6fa9ef
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added flashprint package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241474
-base-commit: 932dc0d4415c919db0261eeda6bfff8827b9bf3a
+ pkgs/applications/misc/flashprint/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/misc/flashprint/default.nix
+
+diff --git a/pkgs/applications/misc/flashprint/default.nix b/pkgs/applications/misc/flashprint/default.nix
+new file mode 100644
+index 000000000000..d8156ad27b10
+--- /dev/null
++++ b/pkgs/applications/misc/flashprint/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, lib
++, fetchurl
++, dpkg
++, autoPatchelfHook
++, libGLU
++, wrapQtAppsHook
++}:
++
++stdenv.mkDerivation {
++  pname = "flashprint";
++  version = "5.6.1";
++  src = fetchurl {
++    url = "https://en.fss.flashforge.com/10000/software/01e7742d5a721201cd33d4f8c083b63b.deb";
++    hash = "sha256-lvK4igv/L1zrqNtqbWtCyZrSZbkY8Ak/Li3NeVAH1YU=";
++  };
++
++  nativeBuildInputs = [ autoPatchelfHook dpkg wrapQtAppsHook ];
++  buildInputs = [ libGLU ];
++
++  qtWrapperArgs = [ "--prefix QT_QPA_PLATFORM : xcb" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv usr/* $out/
++    mv etc $out/
++    ln -s $out/share/FlashPrint5/FlashPrint $out/bin/
++    substituteInPlace $out/share/applications/FlashPrint5.desktop \
++        --replace 'Exec=/usr/share/FlashPrint5/FlashPrint' 'Exec=FlashPrint'
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "The 3d printing slicer by Flashforge";
++    homepage = "https://www.flashforge.com/download-center/63";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ annaaurora ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "FlashPrint";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fdcdd20e589..67dc5506f19c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5359,6 +5359,8 @@ with pkgs;
+ 
+   flashfocus = callPackage ../misc/flashfocus { };
+ 
++  flashprint = libsForQt5.callPackage ../applications/misc/flashprint/default.nix { };
++
+   qt-video-wlr = libsForQt5.callPackage ../applications/misc/qt-video-wlr { };
+ 
+   fwup = callPackage ../tools/misc/fwup {
