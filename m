@@ -1,44 +1,101 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] voms, xrootd: clean up $out/etc.orig
-Date: Tue, 04 Jul 2023 11:43:57 +0000
-Message-ID: <241466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] voms, xrootd: clean up $out/etc.orig
+Date: Tue, 04 Jul 2023 11:43:58 +0000
+Message-ID: <241466.patch.03bf8bf6b437@nixpkgs.nixlore.dev>
+In-Reply-To: <241466@nixpkgs.nixlore.dev>
+References: <241466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241466/commits/03bf8bf6b437364b01b3c3a4a2787c1221b46964
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When `externalEtc` is not null, create an extra output `etc` and move the `$out/etc` content into `$etc/etc` before creating the symlink at `$out/etc`.
-
-This prevents `etc.orig` from showing up in the profiles of users when they install these two packages.
-
-Cc: @veprbl for ROOT testing
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When externalEtc is not null, create an extra output "etc" and move the
+"$out/etc" content into "$etc/etc" before creating the symlink at
+"$out/etc".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241466
-base-commit: 15051381ad4afa17bf73e3a1eb343ff406344aff
+ nixos/doc/manual/release-notes/rl-2311.section.md |  2 ++
+ pkgs/tools/networking/voms/default.nix            | 15 ++++++++-------
+ pkgs/tools/networking/xrootd/default.nix          |  5 +++--
+ 3 files changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index c5ebaf86482c..208022464f2f 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -250,6 +250,8 @@
+ 
+ - Garage has been upgraded to 0.9.x. `services.garage.package` now needs to be explicitly set, so version upgrades can be done in a controlled fashion. For this, we expose `garage_x_y` attributes which can be set here.
+ 
++- `voms` and `xrootd` now moves the `$out/etc` content to the `$etc` output instead of `$out/etc.orig`, when input argument `externalEtc` is not `null`.
++
+ - The `woodpecker-*` CI packages have been updated to 1.0.0. This release is wildly incompatible with the 0.15.X versions that were previously packaged. Please read [upstream's documentation](https://woodpecker-ci.org/docs/next/migrations#100) to learn how to update your CI configurations.
+ 
+ - The Caddy module gained a new option named `services.caddy.enableReload` which is enabled by default. It allows reloading the service instead of restarting it, if only a config file has changed. This option must be disabled if you have turned off the [Caddy admin API](https://caddyserver.com/docs/caddyfile/options#admin). If you keep this option enabled, you should consider setting [`grace_period`](https://caddyserver.com/docs/caddyfile/options#grace-period) to a non-infinite value to prevent Caddy from delaying the reload indefinitely.
+diff --git a/pkgs/tools/networking/voms/default.nix b/pkgs/tools/networking/voms/default.nix
+index a16648b9a833..cafc812032b7 100644
+--- a/pkgs/tools/networking/voms/default.nix
++++ b/pkgs/tools/networking/voms/default.nix
+@@ -13,7 +13,8 @@
+ , zlib
+   # Configuration overridable with .override
+   # If not null, the builder will
+-  # move "$out/etc" to "$out/etc.orig" and symlink "$out/etc" to externalEtc.
++  # create a new output "etc", move "$out/etc" to "$etc/etc"
++  # and symlink "$out/etc" to externalEtc.
+ , externalEtc ? "/etc"
+ }:
+ 
+@@ -46,7 +47,8 @@ stdenv.mkDerivation rec{
+     zlib
+   ];
+ 
+-  outputs = [ "bin" "out" "dev" "man" ];
++  outputs = [ "bin" "out" "dev" "man" ]
++    ++ lib.optional (externalEtc != null) "etc";
+ 
+   preAutoreconf = ''
+     mkdir -p aux src/autogen
+@@ -65,13 +67,12 @@ stdenv.mkDerivation rec{
+ 
+   configureFlags = [
+     "--with-gsoap-wsdl2h=${gsoap}/bin/wsdl2h"
++    "--sysconfdir=${placeholder "out"}/etc"
+   ];
+ 
+-  postFixup = ''
+-    ${lib.optionalString (externalEtc != null) ''
+-      mv "$out"/etc{,.orig}
+-      ln -s ${lib.escapeShellArg externalEtc} "$out/etc"
+-    ''}
++  postFixup = lib.optionalString (externalEtc != null) ''
++    moveToOutput etc "$etc"
++    ln -s ${lib.escapeShellArg externalEtc} "$out/etc"
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index e5aad1b4ee9b..5a57e71b4913 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -35,7 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-SLmxv8opN7z4V07S9kLGo8HG7Ql62iZQLtf3zGemwA8=";
+   };
+ 
+-  outputs = [ "bin" "out" "dev" "man" ];
++  outputs = [ "bin" "out" "dev" "man" ]
++  ++ lib.optional (externalEtc != null) "etc";
+ 
+   passthru.fetchxrd = callPackage ./fetchxrd.nix { xrootd = finalAttrs.finalPackage; };
+   passthru.tests =
+@@ -102,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postFixup = lib.optionalString (externalEtc != null) ''
+-    mv "$out"/etc{,.orig}
++    moveToOutput etc "$etc"
+     ln -s ${lib.escapeShellArg externalEtc} "$out/etc"
+   '';
+ 
