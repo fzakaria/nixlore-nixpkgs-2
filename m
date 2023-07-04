@@ -1,72 +1,80 @@
 From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.buildTopkgPackage: Added
-Date: Tue, 04 Jul 2023 14:03:14 +0000
-Message-ID: <241493.patch.187d777aada7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] odig: Init at 0.0.9
+Date: Tue, 04 Jul 2023 14:03:15 +0000
+Message-ID: <241493.patch.b94953dbd41c@nixpkgs.nixlore.dev>
 In-Reply-To: <241493@nixpkgs.nixlore.dev>
 References: <241493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493/commits/187d777aada735b5793f78b9b62726ce0752d739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493/commits/b94953dbd41c3e6e371a9ba2fe97e7c7750b92a8
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function helps building an OCaml package that builds with topkg.
-There are currently many such packages in nixpkgs and this function
-would greatly simplify adding more.
-
-This is heavily inspired by `ocamlPackages.buildDunePackage`.
+Odig is a tool for building the documentation of OCaml libraries. It is
+described with the recent `buildTopkgPackage` function.
 ---
- pkgs/build-support/ocaml/topkg.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix  |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/build-support/ocaml/topkg.nix
+ .../ocaml-modules/odig/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/odig/default.nix
 
-diff --git a/pkgs/build-support/ocaml/topkg.nix b/pkgs/build-support/ocaml/topkg.nix
+diff --git a/pkgs/development/ocaml-modules/odig/default.nix b/pkgs/development/ocaml-modules/odig/default.nix
 new file mode 100644
-index 000000000000..73be5815e44c
+index 000000000000..5ea3730c7ff4
 --- /dev/null
-+++ b/pkgs/build-support/ocaml/topkg.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, fetchurl, ocaml, findlib, topkg, ocamlbuild, cmdliner, odoc, b0
-+}:
++++ b/pkgs/development/ocaml-modules/odig/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, buildTopkgPackage, cmdliner, odoc, b0 }:
 +
-+{ pname, version, nativeBuildInputs ? [ ], buildInputs ? [ ], ... }@args:
++buildTopkgPackage rec {
++  pname = "odig";
++  version = "0.0.9";
 +
-+lib.throwIf (args ? minimalOCamlVersion
-+  && lib.versionOlder ocaml.version args.minimalOCamlVersion)
-+"${pname}-${version} is not available for OCaml ${ocaml.version}"
-+
-+stdenv.mkDerivation ({
-+
-+  dontAddStaticConfigureFlags = true;
-+  configurePlatforms = [ ];
-+  strictDeps = true;
-+  inherit (topkg) buildPhase installPhase;
-+
-+} // (builtins.removeAttrs args [ "minimalOCamlVersion" ]) // {
-+
-+  name = "ocaml${ocaml.version}-${pname}-${version}";
-+
-+  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ] ++ nativeBuildInputs;
-+  buildInputs = [ topkg ] ++ buildInputs;
-+
-+  meta = (args.meta or { }) // {
-+    platforms = args.meta.platforms or ocaml.meta.platforms;
++  src = fetchurl {
++    url = "${meta.homepage}/releases/odig-${version}.tbz";
++    sha256 = "sha256-sYKvGYkxeF5FmrNQdOyMAtlsJqhlmUESi9SkPn/cjM4=";
 +  };
 +
-+})
++  buildInputs = [ cmdliner odoc b0 ];
++
++  meta = with lib; {
++    description = "Lookup documentation of installed OCaml packages";
++    longDescription = ''
++      odig is a command line tool to lookup documentation of installed OCaml
++      packages. It shows package metadata, readmes, change logs, licenses,
++      cross-referenced `odoc` API documentation and manuals.
++    '';
++    homepage = "https://erratique.ch/software/odig";
++    license = licenses.isc;
++    maintainers = [ maintainers.Julow ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fcd85ba8296f..c1d37972ab7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16863,6 +16863,8 @@ with pkgs;
+     ocamlformat_0_22_4 ocamlformat_0_23_0 ocamlformat_0_24_1 ocamlformat_0_25_1
+     ocamlformat_0_26_0;
+ 
++  inherit (ocamlPackages) odig;
++
+   orc = callPackage ../development/compilers/orc { };
+ 
+   orocos-kdl = callPackage ../development/libraries/orocos-kdl { };
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0767b58a43af..649463029c94 100644
+index 649463029c94..71fc1d9a460f 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1890,6 +1890,8 @@ let
+@@ -1332,6 +1332,8 @@ let
  
-     buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { };
+     odate = callPackage ../development/ocaml-modules/odate { };
  
-+    buildTopkgPackage = callPackage ../build-support/ocaml/topkg.nix { };
++    odig = callPackage ../development/ocaml-modules/odig { };
 +
-     # Apps from all-packages, to be eventually removed
+     odoc = callPackage ../development/ocaml-modules/odoc { };
  
-     google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
+     odoc-parser = callPackage ../development/ocaml-modules/odoc-parser { };
