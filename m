@@ -1,22 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add script for checking unstable version strings
-Date: Tue, 04 Jul 2023 17:13:04 +0000
-Message-ID: <241428.rc1252239893@nixpkgs.nixlore.dev>
-In-Reply-To: <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
-References: <241428@nixpkgs.nixlore.dev> <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/direnv: init
+Date: Tue, 04 Jul 2023 17:17:08 +0000
+Message-ID: <241528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241428#discussion_r1252239893
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -224,6 +224,8 @@ There are a few naming guidelines:
->  
->  Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
->  
-> +(Reviewers: you can often check that a package's unstable version is correct, or get a suggestion for what to use instead, by running `maintainers/scripts/check-unstable-version.sh $PR_NUMBER`. This script isn't foolproof; common sense and this manual take precedence.)
+Closes #192667
 
-Please link to that file on GitHub, otherwise one has to do manual steps to find out details.
+###### Description of changes
+There really should be a simple direnv module and #192667 has become quite stale
+So I took most of the criticisms and applied them along with a few bits of my own
+
+I would like to make an option to conditionally load based on being in a nix shell, 
+but alas i couldn't get `fish` to work correctly
+
+###### Things done
+- [x] Tested the module
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241528
+base-commit: 8f6236baec5d103e00044a38cacfb0f3364bddf6
