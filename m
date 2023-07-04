@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-23.05] vscode-extensions.vadimcn.vscode-lldb: 1.9.1 -> 1.9.2
-Date: Tue, 04 Jul 2023 13:28:59 +0000
-Message-ID: <238079.closed.1688477339@nixpkgs.nixlore.dev>
-In-Reply-To: <238079@nixpkgs.nixlore.dev>
-References: <238079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: support `aarch64-linux`
+Date: Tue, 04 Jul 2023 14:30:18 +0000
+Message-ID: <238506.r1513012767@nixpkgs.nixlore.dev>
+In-Reply-To: <238506@nixpkgs.nixlore.dev>
+References: <238506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238079
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238506#pullrequestreview-1513012767
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+~~I'm not sure if this belongs here...~~ see below
+Otherwise seems good to me, but I haven't had time to test.
