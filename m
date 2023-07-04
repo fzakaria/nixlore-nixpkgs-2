@@ -1,40 +1,30 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "PowerUser64" <blake@blakenorth.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cardinal: set mainProgram in meta
-Date: Tue, 04 Jul 2023 09:22:42 +0000
-Message-ID: <241448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cardinal: set mainProgram in meta
+Date: Tue, 04 Jul 2023 09:22:43 +0000
+Message-ID: <241448.patch.f43320fb1f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <241448@nixpkgs.nixlore.dev>
+References: <241448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241448/commits/f43320fb1f1a44b840e4456ba572fbc0e1c91b7a
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Set the `mainProgram` attribute of meta to `Cardinal`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241448
-base-commit: d9c0d0ddfb3dac5bd5e1e564f48c87c86d1def97
+ pkgs/applications/audio/cardinal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/cardinal/default.nix b/pkgs/applications/audio/cardinal/default.nix
+index 358c1f0e7900..b8de34d6eadd 100644
+--- a/pkgs/applications/audio/cardinal/default.nix
++++ b/pkgs/applications/audio/cardinal/default.nix
+@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/DISTRHO/cardinal";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.magnetophon ];
++    mainProgram = "Cardinal";
+     platforms = lib.platforms.all;
+     # never built on aarch64-darwin, x86_64-darwin since first introduction in nixpkgs
+     broken = stdenv.isDarwin;
