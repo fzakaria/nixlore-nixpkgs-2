@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcc: 0.26.0 -> 0.28.0
-Date: Tue, 04 Jul 2023 09:13:35 +0000
-Message-ID: <240520.c1619861565@nixpkgs.nixlore.dev>
-In-Reply-To: <240520@nixpkgs.nixlore.dev>
-References: <240520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-bin: init at 3.3.2
+Date: Tue, 04 Jul 2023 09:46:00 +0000
+Message-ID: <240375.merged.1688463960@nixpkgs.nixlore.dev>
+In-Reply-To: <240375@nixpkgs.nixlore.dev>
+References: <240375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240520#issuecomment-1619861565
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240375
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(removed unused libelf argument as done by @Mic92 in his PR)
+Merged into master as 129094ea86f5eca58fb2bc038a188008ac5388b6.
