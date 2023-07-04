@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.xontrib-*: init at various
-Date: Tue, 04 Jul 2023 13:32:30 +0000
-Message-ID: <241386.rc1252037674@nixpkgs.nixlore.dev>
-In-Reply-To: <241386.r1512901113@nixpkgs.nixlore.dev>
-References: <241386@nixpkgs.nixlore.dev> <241386.r1512901113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] revolt-desktop: Use Ozone if NIXOS_OZONE_WL set
+Date: Tue, 04 Jul 2023 13:32:37 +0000
+Message-ID: <241129.merged.1688477557@nixpkgs.nixlore.dev>
+In-Reply-To: <241129@nixpkgs.nixlore.dev>
+References: <241129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241386#discussion_r1252037674
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241129
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xontrib-whole-word-jumping/default.nix b/pkgs/development/python-modules/xontrib-whole-word-jumping/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  fetchFromGitHub,
-> +
-> +  pytest,
-> +  xonsh,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  name = "xontrib-whole-word-jumping";
-
-```suggestion
-  pname = "xontrib-whole-word-jumping";
-```
+Merged into release-23.05 as 98239a573492609dfb4ea0bf66f96345281b6427.
