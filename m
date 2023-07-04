@@ -1,35 +1,42 @@
-From: "Max Hausch" <max.hausch@helsinki-systems.de>
+From: "james-atkins" <james-atkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxcrypt: Fix building with -march=native
-Date: Tue, 04 Jul 2023 17:28:29 +0000
-Message-ID: <241531.patch.f83c38ebe926@nixpkgs.nixlore.dev>
-In-Reply-To: <241531@nixpkgs.nixlore.dev>
-References: <241531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] epsonscan2: init at 6.7.61.0
+Date: Tue, 04 Jul 2023 17:33:29 +0000
+Message-ID: <241532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241531/commits/f83c38ebe9261813b78187f1fcbd3c2b06685042
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241532
+X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using super.impureUseNativeOptimizations as an overlay for stdenv,
-libxcrypt fails building with -Werror=sign-conversion
+###### Description of changes
 
-Co-authored-by: Artturin <Artturin@artturin.com>
+Add the Epson Scan 2 scanning utility and drivers, with optional non-free plugins .
+
+https://support.epson.net/linux/en/epsonscan2.php
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libxcrypt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 60e8168f7fd4..e45e36b0b5fb 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-hashes=${enableHashes}"
-     "--enable-obsolete-api=glibc"
-     "--disable-failure-tokens"
--  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.libc == "bionic") [
-+    # required for musl, android, march=native
-     "--disable-werror"
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/241532
+base-commit: ec322bf9e598a510995e7540f17af57ee0c8d5b9
