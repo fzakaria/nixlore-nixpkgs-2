@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: simplify building nix store image
-Date: Tue, 04 Jul 2023 10:05:24 +0000
-Message-ID: <241373.r1512532988@nixpkgs.nixlore.dev>
-In-Reply-To: <241373@nixpkgs.nixlore.dev>
-References: <241373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: add meta.mainProgram
+Date: Tue, 04 Jul 2023 10:14:22 +0000
+Message-ID: <241449.merged.1688465662@nixpkgs.nixlore.dev>
+In-Reply-To: <241449@nixpkgs.nixlore.dev>
+References: <241449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241373#pullrequestreview-1512532988
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241449
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the regex doesn't scale too well to large stores.
-You could probably make it faster still by adding support for multiple paths in `mkfs.erofs`, but I guess this is already an improvement.
+Merged into master as 82268b7ea9ebeccd4983c581030f52ad1f6a1f85.
