@@ -1,38 +1,64 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kind2: fix build
-Date: Tue, 04 Jul 2023 02:30:51 +0000
-Message-ID: <241388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kind2: fix build
+Date: Tue, 04 Jul 2023 02:30:52 +0000
+Message-ID: <241388.patch.40d8e0c42979@nixpkgs.nixlore.dev>
+In-Reply-To: <241388@nixpkgs.nixlore.dev>
+References: <241388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241388/commits/40d8e0c4297966ba1aeca0ab85dfff77698b3374
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241388
-base-commit: 84e4f5171231bd8949e76fc895e5f81b0d762ab1
+ pkgs/development/compilers/kind2/default.nix | 28 --------------------
+ 1 file changed, 28 deletions(-)
+
+diff --git a/pkgs/development/compilers/kind2/default.nix b/pkgs/development/compilers/kind2/default.nix
+index d307f6eac8b7..182e4cb1a0e9 100644
+--- a/pkgs/development/compilers/kind2/default.nix
++++ b/pkgs/development/compilers/kind2/default.nix
+@@ -3,7 +3,6 @@
+ , fetchCrate
+ , stdenv
+ , darwin
+-, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -21,33 +20,6 @@ rustPlatform.buildRustPackage rec {
+     darwin.apple_sdk_11_0.frameworks.Security
+   ];
+ 
+-  postPatch =
+-    let
+-      hvmPatch = fetchpatch {
+-        name = "revert-fix-remove-feature-automic-mut-ptr.patch";
+-        url = "https://github.com/higherorderco/hvm/commit/c0e35c79b4e31c266ad33beadc397c428e4090ee.patch";
+-        hash = "sha256-9xxu7NOtz3Tuzf5F0Mi4rw45Xnyh7h9hbTrzq4yfslg=";
+-        revert = true;
+-      };
+-    in
+-    ''
+-      pushd $cargoDepsCopy/hvm
+-
+-      oldLibHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+-      oldMainHash=$(sha256sum src/main.rs | cut -d " " -f 1)
+-
+-      patch -p1 < ${hvmPatch}
+-
+-      newLibHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+-      newMainHash=$(sha256sum src/main.rs | cut -d " " -f 1)
+-
+-      substituteInPlace .cargo-checksum.json \
+-        --replace "$oldLibHash" "$newLibHash" \
+-        --replace "$oldMainHash" "$newMainHash"
+-
+-      popd
+-    '';
+-
+   # requires nightly features
+   RUSTC_BOOTSTRAP = true;
+ 
