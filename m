@@ -1,43 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "mustafasegf" <mustafasegf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] errcheck: unstable-2022-03-26 -> 1.6.3
-Date: Tue, 04 Jul 2023 05:11:40 +0000
-Message-ID: <241414.patch.1b5ad64b5220@nixpkgs.nixlore.dev>
-In-Reply-To: <241414@nixpkgs.nixlore.dev>
-References: <241414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mods: 0.1.1 -> 0.2.0
+Date: Tue, 04 Jul 2023 05:13:28 +0000
+Message-ID: <241415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241414/commits/1b5ad64b5220fc9cff92300162ed4c909a66d480
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241415
+X-GitHub-Login: mustafasegf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/errcheck/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/charmbracelet/mods/compare/v0.1.1...v0.2.0
+Changelog: https://github.com/charmbracelet/mods/releases/tag/v0.2.0
 
-diff --git a/pkgs/development/tools/errcheck/default.nix b/pkgs/development/tools/errcheck/default.nix
-index eb8fd99f9e5a..63e4e8b62cc3 100644
---- a/pkgs/development/tools/errcheck/default.nix
-+++ b/pkgs/development/tools/errcheck/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "errcheck";
--  version = "unstable-2022-03-26";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "kisielk";
-     repo = "errcheck";
--    rev = "e62617a91f7bd1abab2cbe7f28966188dd85eee0";
--    sha256 = "sha256-RoPv6Odh8l9DF1S50pNEomLtI4uTDNjveOXZd4S52c0=";
-+    rev = "v${version}";
-+    hash = "sha256-t5ValY4I3RzsomJP7mJjJSN9wU1HLQrajxpqmrri/oU=";
-   };
- 
--  vendorSha256 = "sha256-fDugaI9Fh0L27yKSFNXyjYLMMDe6CRgE6kVLiJ3+Kyw=";
-+  vendorHash = "sha256-96+927gNuUMovR4Ru/8BwsgEByNq2EPX7wXWS7+kSL8=";
- 
-   subPackages = [ "." ];
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241415
+base-commit: fcadcd9535f194ce04959a8bdee4989a6c389f6a
