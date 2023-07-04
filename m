@@ -1,43 +1,86 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.faster-fifo: init at 1.4.5
-Date: Tue, 04 Jul 2023 19:21:13 +0000
-Message-ID: <241541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.faster-fifo: init at 1.4.5
+Date: Tue, 04 Jul 2023 19:21:14 +0000
+Message-ID: <241541.patch.16fa8deae506@nixpkgs.nixlore.dev>
+In-Reply-To: <241541@nixpkgs.nixlore.dev>
+References: <241541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241541/commits/16fa8deae50662cb6c536e09ec7463189c5d5882
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Faster alternative to Python's multiprocessing.Queue (IPC FIFO queue)
-https://github.com/alex-petrenko/faster-fifo
-
-Upcoming frigate dependency.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241541
-base-commit: 9ef5b7d793a0ac1f1742696b5ec668169ff9c80d
+ .../python-modules/faster-fifo/default.nix    | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/faster-fifo/default.nix
+
+diff --git a/pkgs/development/python-modules/faster-fifo/default.nix b/pkgs/development/python-modules/faster-fifo/default.nix
+new file mode 100644
+index 000000000000..1d77707b6aa5
+--- /dev/null
++++ b/pkgs/development/python-modules/faster-fifo/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, cython
++, setuptools
++
++# tests
++, numpy
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "faster-fifo";
++  version = "1.4.5";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "alex-petrenko";
++    repo = "faster-fifo";
++    rev = "v${version}";
++    hash = "sha256-35kD+RWXwUXHG5leTVj4wY6hJAjDka69YczgSTIbCeg=";
++  };
++
++  nativeBuildInputs = [
++    cython
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "faster_fifo"
++  ];
++
++  nativeCheckInputs = [
++    numpy
++    unittestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Faster alternative to Python's multiprocessing.Queue (IPC FIFO queue";
++    homepage = "https://github.com/alex-petrenko/faster-fifo";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9e348ae7409..bffe627bda14 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3540,6 +3540,8 @@ self: super: with self; {
+ 
+   fastentrypoints = callPackage ../development/python-modules/fastentrypoints { };
+ 
++  faster-fifo = callPackage ../development/python-modules/faster-fifo { };
++
+   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
+ 
+   fastimport = callPackage ../development/python-modules/fastimport { };
