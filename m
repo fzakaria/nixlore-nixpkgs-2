@@ -1,47 +1,86 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] odig: Init at 0.0.9
-Date: Tue, 04 Jul 2023 14:03:12 +0000
-Message-ID: <241493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.b0: Init at 0.0.5
+Date: Tue, 04 Jul 2023 14:03:13 +0000
+Message-ID: <241493.patch.499149ef950c@nixpkgs.nixlore.dev>
+In-Reply-To: <241493@nixpkgs.nixlore.dev>
+References: <241493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493/commits/499149ef950c54c669e4a1d6cdf6f4cc121f543e
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds `odig`, a tool for locally building documentation of OCaml libraries and two missing dependencies:
-- `ocamlPackages.buildTopkgPackage`, a function for building `topkg` packages. Very similar to `buildDunePackage`.
-  This function helps building an OCaml package that builds with topkg. There are currently many such packages in nixpkgs and this function would greatly simplify adding more.
-  This is heavily inspired by `ocamlPackages.buildDunePackage`.
-  I did not modify the existing packages to use this new function.
-- `ocamlPackages.b0`, a dependency of `odig`.
-
-`odig` is added to `all-packages` as it is a binary tool.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The recent package is a dependency for odig.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241493
-base-commit: 1e411c55166539b130b330dafcc4034152f8d4fd
+ pkgs/development/ocaml-modules/b0/default.nix | 46 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/b0/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/b0/default.nix b/pkgs/development/ocaml-modules/b0/default.nix
+new file mode 100644
+index 000000000000..e3c21c31e689
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/b0/default.nix
+@@ -0,0 +1,46 @@
++{ lib, stdenv, fetchurl, ocaml, findlib, topkg, ocamlbuild, cmdliner }:
++
++let
++
++in lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
++"b0 is not available for OCaml ${ocaml.version}"
++
++stdenv.mkDerivation rec {
++
++  pname = "ocaml${ocaml.version}-b0";
++  version = "0.0.5";
++
++  src = fetchurl {
++    url = "${meta.homepage}/releases/b0-${version}.tbz";
++    sha256 = "sha256-ty04JQcP4RCme/VQw0ko2IBebWWX5cBU6nRTTeV1I/I=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
++  buildInputs = [ topkg cmdliner ];
++
++  inherit (topkg) buildPhase installPhase;
++
++  meta = with lib; {
++    description = "Software construction and deployment kit";
++    longDescription = ''
++      WARNING this package is unstable and work in progress, do not depend on
++      it.
++      B0 describes software construction and deployments using modular and
++      customizable definitions written in OCaml. B0 describes:
++      * Build environments.
++      * Software configuration, build and testing.
++      * Source and binary deployments.
++      * Software life-cycle procedures.
++      B0 also provides the B00 build library which provides abitrary build
++      abstraction with reliable and efficient incremental rebuilds. The B00
++      library can be – and has been – used on its own to devise domain specific
++      build systems.
++    '';
++    homepage = "https://erratique.ch/software/b0";
++    inherit (ocaml.meta) platforms;
++    license = licenses.isc;
++    maintainers = [ maintainers.Julow ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index e6cbbec2da74..0767b58a43af 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -60,6 +60,8 @@ let
+ 
+     ### B ###
+ 
++    b0 = callPackage ../development/ocaml-modules/b0 { };
++
+     bap = janeStreet_0_15.bap;
+ 
+     base64 = callPackage ../development/ocaml-modules/base64 { };
