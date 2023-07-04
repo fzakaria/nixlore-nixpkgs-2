@@ -1,30 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-ctranslate2: init at 0.2.7
-Date: Tue, 04 Jul 2023 14:41:00 +0000
-Message-ID: <240833.rc1252118207@nixpkgs.nixlore.dev>
-In-Reply-To: <240833.rc1252078899@nixpkgs.nixlore.dev>
-References: <240833@nixpkgs.nixlore.dev> <240833.rc1252078899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: 2.06 -> unstable-2023-07-03
+Date: Tue, 04 Jul 2023 15:03:20 +0000
+Message-ID: <240887.r1513075440@nixpkgs.nixlore.dev>
+In-Reply-To: <240887@nixpkgs.nixlore.dev>
+References: <240887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240833#discussion_r1252118207
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240887#pullrequestreview-1513075440
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/whisper-ctranslate2/default.nix b/pkgs/tools/audio/whisper-ctranslate2/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +, python3
-> +}:
-> +let
-> +  pname = "whisper-ctranslate2";
-> +  version = "0.2.7";
-> +in
-> +python3.pkgs.buildPythonApplication {
-> +  inherit pname version;
+Approved.
 
-Thanks for telling me why.
-> What i personally dont like is that you cant tell at a glance what is being used where.
+Tested installation using a pure EFI (nodev) host and a legacy MBR/BIOS/CSM host.
 
-I agree with this.
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
