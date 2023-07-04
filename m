@@ -1,15 +1,29 @@
-From: "yavko" <yavko@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironbar: init at 0.13.0
-Date: Tue, 04 Jul 2023 09:58:43 +0000
-Message-ID: <241277.c1619936576@nixpkgs.nixlore.dev>
-In-Reply-To: <241277@nixpkgs.nixlore.dev>
-References: <241277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: simplify building nix store image
+Date: Tue, 04 Jul 2023 10:03:27 +0000
+Message-ID: <241373.rc1251810282@nixpkgs.nixlore.dev>
+In-Reply-To: <241373.patch.289dd2213267@nixpkgs.nixlore.dev>
+References: <241373@nixpkgs.nixlore.dev> <241373.patch.289dd2213267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241277#issuecomment-1619936576
-X-GitHub-Login: yavko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241373#discussion_r1251810282
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi as the author and essentially maintainer of the package, I just wanna say that there are some possibly unnecessary dependencies included with the GTK wrapper. Though I haven't been able to test for which ones aren't needed, for nixpkgs it should probably be cleaned up. Also I am willing to port the home manager module to NixOS if needed, as I also wrote it and know it quite well.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -740,10 +726,13 @@ in
+> [...]
+> -          avoid mounting the host nix store through
+> -          {option}`virtualisation.mountHostNixStore`.
+> +          The Nix store image is built just-in-time right before the VM is
+> +          started. Because it does not produce another derivation, the image is
+> +          not cached between invocations and never lands in the binary cache.
+> +
+> +          If you want a full disk image with a partition table and a root
+> +          filesystem instead of only a store image, you should enable
+
+```suggestion
+          filesystem instead of only a store image, enable
+```
