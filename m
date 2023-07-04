@@ -1,17 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lvm: toggle initrd enable option independently of main options
-Date: Tue, 04 Jul 2023 20:24:40 +0000
-Message-ID: <240600.c1620705698@nixpkgs.nixlore.dev>
-In-Reply-To: <240600@nixpkgs.nixlore.dev>
-References: <240600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlsclient: init at 1.5, pam_dp9ik: init at 1.5
+Date: Tue, 04 Jul 2023 20:24:53 +0000
+Message-ID: <240960.rc1252339127@nixpkgs.nixlore.dev>
+In-Reply-To: <240960.patch.5f97e78c64c6@nixpkgs.nixlore.dev>
+References: <240960@nixpkgs.nixlore.dev> <240960.patch.5f97e78c64c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240600#issuecomment-1620705698
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240960#discussion_r1252339127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe the parts of `tasks/lvm.nix` that are for initrd shouldn't be in the `mkIf cfg.enable` block? Maybe they should have their own `mkIf config.boot.initrd.services.lvm.enable` block?
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -913,6 +916,34 @@ in
+>  
+>      security.pam.enableOTPW = mkEnableOption (lib.mdDoc "the OTPW (one-time password) PAM module");
+>  
+> +    security.pam.dp9ik = {
+> +      enable = mkOption {
 
-Yeah I agree that would be better. I'll adjust this tomorrow (CEST) to do that when I get a chance
+Please use mkEnable option
