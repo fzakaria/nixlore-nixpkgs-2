@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jeffa5" <jeffa5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.59.0 -> 0.60.0
-Date: Tue, 04 Jul 2023 22:52:04 +0000
-Message-ID: <241568.patch.c18a45a6c7eb@nixpkgs.nixlore.dev>
-In-Reply-To: <241568@nixpkgs.nixlore.dev>
-References: <241568@nixpkgs.nixlore.dev>
+Subject: gnome-solanum fails to start in nixos-23.05
+Date: Tue, 04 Jul 2023 22:58:26 +0000
+Message-ID: <241569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241568/commits/c18a45a6c7ebd38a79d5340458ef28edad13556a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241569
+X-GitHub-Login: jeffa5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/qovery-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index c9239c0b6e9c..31b05d00ecb1 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.59.0";
-+  version = "0.60.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EPnuCmkJrjj9STO/FlDNYZmyqTAgTHvqxTxmQcgJLmQ=";
-+    hash = "sha256-fyx0JMZ/SYf3goE1kvqWNZvsVYcUkPQfUCCHOsLk3Cs=";
-   };
- 
--  vendorHash = "sha256-nW1PZ/cg7rU3e729H9I4Mqi/Q9wbSFMvtl0Urv9Fl8E=";
-+  vendorHash = "sha256-jdUpLnn370mIp3Ra8c7fmEb4bk8xi6KrzUUpokE2jkQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Trying to run `gnome-solanum` on NixOS 23.05 gives the following error:
+```
+thread 'main' panicked at 'assertion failed: !self.ptr.is_null()', /build/solanum-3.0.1-vendor.tar.gz/gtk4/src/subclass/widget.rs:1284:13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run github:NixOS/nixpkgs/aed4b19d312525ae7ca9bceb4e1efe3357d0e2eb#gnome-solanum`
+hash is from the nixos-23.05 branch
+
+### Expected behavior
+
+The program should start and be usable, seems to be fixed by https://github.com/NixOS/nixpkgs/pull/236789 perhaps this could be backported?
+
+### Notify maintainers
+
+@linsui 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.34, NixOS, 23.05 (Stoat)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(andrew): `"home-manager, nixpkgs-21.03pre257949.d25e1ac4260"`
+ - nixpkgs: `/home/andrew/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241569
