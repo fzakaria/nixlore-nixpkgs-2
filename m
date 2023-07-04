@@ -1,41 +1,80 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.paddle2onnx: init at 1.0.6
-Date: Tue, 04 Jul 2023 03:36:36 +0000
-Message-ID: <241399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.paddle2onnx: init at 1.0.6
+Date: Tue, 04 Jul 2023 03:36:37 +0000
+Message-ID: <241399.patch.5a34f497c40b@nixpkgs.nixlore.dev>
+In-Reply-To: <241399@nixpkgs.nixlore.dev>
+References: <241399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241399/commits/5a34f497c40bc3d250d1215745662c8ed426070a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-module used in paddleocr
-using the wheel as the source is giving me trouble with protobuf path
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241399
-base-commit: 1a60be55c3b0deec96c1bd89c62154b9b7cc4c1d
+ .../python-modules/paddle2onnx/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paddle2onnx/default.nix
+
+diff --git a/pkgs/development/python-modules/paddle2onnx/default.nix b/pkgs/development/python-modules/paddle2onnx/default.nix
+new file mode 100644
+index 000000000000..171940104444
+--- /dev/null
++++ b/pkgs/development/python-modules/paddle2onnx/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, python
++, onnx
++, isPy311
++}:
++let
++  pname = "paddle2onnx";
++  version = "1.0.6";
++  format = "wheel";
++  pyShortVersion = "cp${builtins.replaceStrings ["."] [""] python.pythonVersion}";
++  src = fetchPypi {
++    inherit pname version format;
++    dist = pyShortVersion;
++    python = pyShortVersion;
++    abi = pyShortVersion;
++    platform = "manylinux_2_12_x86_64.manylinux2010_x86_64";
++    hash = "sha256-qHy6+RKh/gjy1mBmIj+1ENcHuIERkOeM6rrd5GNfX+Q=";
++  };
++in
++buildPythonPackage {
++  inherit pname version src format;
++
++  disabled = pythonOlder "3.8" || isPy311;
++
++  propagatedBuildInputs = [
++    onnx
++  ];
++
++  meta = with lib; {
++    description = "ONNX Model Exporter for PaddlePaddle";
++    homepage = "https://github.com/PaddlePaddle/Paddle2ONNX";
++    changelog = "https://github.com/PaddlePaddle/Paddle2ONNX/releases/tag/v${version}";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d0938585db41..9a986a853aa4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1165,6 +1165,8 @@ self: super: with self; {
+ 
+   paddle_bfloat = callPackage ../development/python-modules/paddle_bfloat { };
+ 
++  paddle2onnx = callPackage ../development/python-modules/paddle2onnx { };
++
+   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
+ 
+   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
