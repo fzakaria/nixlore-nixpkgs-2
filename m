@@ -1,19 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: add wrapper
-Date: Tue, 04 Jul 2023 15:44:58 +0000
-Message-ID: <240639.r1513129930@nixpkgs.nixlore.dev>
-In-Reply-To: <240639@nixpkgs.nixlore.dev>
-References: <240639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: 2.06 -> unstable-2023-07-03
+Date: Tue, 04 Jul 2023 16:28:45 +0000
+Message-ID: <240887.c1620514368@nixpkgs.nixlore.dev>
+In-Reply-To: <240887@nixpkgs.nixlore.dev>
+References: <240887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#pullrequestreview-1513129930
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240887#issuecomment-1620514368
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Our GRUB is very very broken.
 
-Gave this a test today and seems to work nicely.
+Do you have a list of things that updating addresses? I definitely don't doubt that fact. I'm curious what the direct intention is here.
 
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+I'll test on some systems (importantly AArch64) with my setup and report back if for my use-case there are issues.
