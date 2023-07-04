@@ -1,15 +1,15 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi: Enable wayland support
-Date: Tue, 27 Jun 2023 19:26:02 +0000
-Message-ID: <126652.c1610095116@nixpkgs.nixlore.dev>
-In-Reply-To: <126652@nixpkgs.nixlore.dev>
-References: <126652@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.2: crash when clicking systray icon
+Date: Tue, 04 Jul 2023 12:28:46 +0000
+Message-ID: <126929.c1620160349@nixpkgs.nixlore.dev>
+In-Reply-To: <126929@nixpkgs.nixlore.dev>
+References: <126929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126652#issuecomment-1610095116
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126929#issuecomment-1620160349
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A related issue was mentioned on [NixOS Discourse](https://discourse.nixos.org/t/vivaldi-in-wayland-mode/23442?u=mikilio)
+I think I've seen it again recently and removing the config or state folder is enough. It's an issue with upstream so let's close.
