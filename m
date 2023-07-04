@@ -1,21 +1,18 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mouse-m908: init at 3.3
-Date: Sat, 01 Jul 2023 14:36:59 +0000
-Message-ID: <197661.r1508650870@nixpkgs.nixlore.dev>
-In-Reply-To: <197661@nixpkgs.nixlore.dev>
-References: <197661@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Tue, 04 Jul 2023 06:52:38 +0000
+Message-ID: <197885.c1619619282@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197661#pullrequestreview-1508650870
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1619619282
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> hi there, rocm 5.6 released couple days ago. Can we upgrade to 5.6 or at least 5.5 to suport rdna 3 graphics card?
 
-Okay so you have to add yourself in the `maintainers/maintainer-list.nix`, make this its own commit called `maintainers: add $nickname`
-And add a entry for the package in `pkgs/top-level/all-packages.nix`.
-Please also rename your pr and initial commit to: `mouse-m908: init at $version`
-
-Thank you for you contribution this mostly looks good.
+There's some issues upgrading that I don't have time for at the moment, but here's a patch to get anyone who needs it fixed now started.
+[rocm.patch.txt](https://github.com/NixOS/nixpkgs/files/11945635/rocm.patch.txt)
