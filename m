@@ -1,60 +1,144 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Formally deprecate `boot.loader.raspberryPi`
-Date: Tue, 04 Jul 2023 17:44:08 +0000
-Message-ID: <241534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Formally deprecate `boot.loader.raspberryPi`
+Date: Tue, 04 Jul 2023 17:44:09 +0000
+Message-ID: <241534.patch.a6e61a1ea9c7@nixpkgs.nixlore.dev>
+In-Reply-To: <241534@nixpkgs.nixlore.dev>
+References: <241534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241534/commits/a6e61a1ea9c71cec5eb83b1dc800805f55594a83
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The whole option set was recommended against since [mid-2019](https://github.com/NixOS/nixpkgs/pull/62462), and never worked with the Raspberry Pi 4 family of devices.
+The whole option set was recommended against since mid-2019, and never
+worked with the Raspberry Pi 4 family of devices.
 
-We should have deprecated it in early 2020 for removal by 2021. At the time I did not feel confident in making such a decision, and never ended-up getting around to it.
+We should have deprecated it in early 2020 for removal by 2021. At the
+time I did not feel confident in making such a decision, and never
+ended-up getting around to it.
 
-The ***only*** supported-by-NixOS boot methods for AArch64 are standards-based boot methods, namely UEFI or the pragmatically almost-standard extlinux-compatible for U-Boot.
+The ***only*** supported-by-NixOS boot methods for AArch64 are
+standards-based boot methods, namely UEFI or the pragmatically
+almost-standard extlinux-compatible for U-Boot.
 
 You can quote me on that.
-
-###### Description of changes
-
-Added a deprecation warning, and added note and schedule for deprecation in release notes.
-
-###### Things done
-
-Ran:
-```
-.../nixos-unstable $ nix-instantiate ./nixos/release.nix -A sd_image.aarch64-linux
-trace: warning: system.stateVersion is not set, defaulting to 23.11. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion.
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/aaj644zszsm1gkza613ja9z01qz1yqwz-nixos-sd-image-23.11pre130979.gfedcba-aarch64-linux.img.drv
-```
-Also built documentation, and checked the result is as expected for options
-```
-.../nixos-unstable $ nix-build ./nixos/release.nix -A manualHTML.x86_64-linux
-```
-As expected, no warnings.
-
-Was not tested: Using those options, as I have no system that are using those options. I know it sucks sending "untested" changes, but I'm at least honest with what I have done.
-
-* * *
-
-- Built on platform(s)
-  - N/A only docs and NixOS evaluation affected
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] Notable change / incompatibiliy
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241534
-base-commit: ec322bf9e598a510995e7540f17af57ee0c8d5b9
+ .../manual/release-notes/rl-2311.section.md   |  2 +
+ .../boot/loader/raspberrypi/raspberrypi.nix   | 64 ++++++++++++++++---
+ 2 files changed, 57 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 0844596d7f6c..538c2d2f816f 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -24,6 +24,8 @@
+ 
+ ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
+ 
++- The `boot.loader.raspberryPi` options have been marked deprecated, with intent for removal for NixOS 24.11. They had a limited use-case, and do not work like people expect. They required either very old installs ([before mid-2019](https://github.com/NixOS/nixpkgs/pull/62462)) or customized builds out of scope of the standard and generic AArch64 support. That option set never supported the Raspberry Pi 4 family of devices.
++
+ - `python3.pkgs.sequoia` was removed in favor of `python3.pkgs.pysequoia`. The latter package is based on upstream's dedicated repository for sequoia's Python bindings, where the Python bindings from [gitlab:sequoia-pgp/sequoia](https://gitlab.com/sequoia-pgp/sequoia) were removed long ago.
+ 
+ - `writeTextFile` now requires `executable` to be boolean, values like `null` or `""` will now fail to evaluate.
+diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+index 1dde55074336..9c9bee93de8a 100644
+--- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
++++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
+@@ -52,6 +52,10 @@ in
+           Whether to create files with the system generations in
+           `/boot`.
+           `/boot/old` will hold files from old generations.
++
++          ::: {.note}
++          These options are deprecated, unsupported, and may not work like expected.
++          :::
+         '';
+       };
+ 
+@@ -67,6 +71,10 @@ in
+           type = types.bool;
+           description = lib.mdDoc ''
+             Enable using uboot as bootmanager for the raspberry pi.
++
++            ::: {.note}
++            These options are deprecated, unsupported, and may not work like expected.
++            :::
+           '';
+         };
+ 
+@@ -76,6 +84,10 @@ in
+           type = types.int;
+           description = lib.mdDoc ''
+             Maximum number of configurations in the boot menu.
++
++            ::: {.note}
++            These options are deprecated, unsupported, and may not work like expected.
++            :::
+           '';
+         };
+ 
+@@ -87,19 +99,53 @@ in
+         description = lib.mdDoc ''
+           Extra options that will be appended to `/boot/config.txt` file.
+           For possible values, see: https://www.raspberrypi.com/documentation/computers/config_txt.html
++
++          ::: {.note}
++          These options are deprecated, unsupported, and may not work like expected.
++          :::
+         '';
+       };
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
+-    assertions = singleton {
+-      assertion = !pkgs.stdenv.hostPlatform.isAarch64 || cfg.version >= 3;
+-      message = "Only Raspberry Pi >= 3 supports aarch64.";
+-    };
++  config = mkMerge[
++    (mkIf cfg.uboot.enable {
++      warnings = [
++        ''
++          The option set for `boot.loader.raspberrypi.uboot` has been recommended against
++          for years, and is now formally deprecated.
++
++          It is possible it already did not work like you expected.
++
++          It never worked on the Raspberry Pi 4 family.
++
++          These options will be removed by NixOS 24.11.
++        ''
++      ];
++    })
++    (mkIf cfg.enable {
++      warnings = [
++        ''
++          The option set for `boot.loader.raspberrypi` has been recommended against
++          for years, and is now formally deprecated.
++
++          It is possible it already did not work like you expected.
++
++          It never worked on the Raspberry Pi 4 family.
++
++          These options will be removed by NixOS 24.11.
++        ''
++      ];
++    })
++    (mkIf cfg.enable {
++      assertions = singleton {
++        assertion = !pkgs.stdenv.hostPlatform.isAarch64 || cfg.version >= 3;
++        message = "Only Raspberry Pi >= 3 supports aarch64.";
++      };
+ 
+-    system.build.installBootLoader = builder;
+-    system.boot.loader.id = "raspberrypi";
+-    system.boot.loader.kernelFile = pkgs.stdenv.hostPlatform.linux-kernel.target;
+-  };
++      system.build.installBootLoader = builder;
++      system.boot.loader.id = "raspberrypi";
++      system.boot.loader.kernelFile = pkgs.stdenv.hostPlatform.linux-kernel.target;
++    })
++  ];
+ }
