@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.1.2 -> 0.1.3
-Date: Tue, 04 Jul 2023 10:23:09 +0000
-Message-ID: <241455.patch.f7b9340a7256@nixpkgs.nixlore.dev>
-In-Reply-To: <241455@nixpkgs.nixlore.dev>
-References: <241455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noto-fonts: 23.5.1 -> 23.7.1
+Date: Tue, 04 Jul 2023 10:27:29 +0000
+Message-ID: <241456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241455/commits/f7b9340a7256d08380ccfa4810ee908d304b7b38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241456
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-dock-hyprland/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/nwg-dock-hyprland/default.nix b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-index 0d74e00774f0..620206a899ef 100644
---- a/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-+++ b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.1.2";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7vdfxE3X2J7bDLzose0dKmjxNQhS5+/ROky9wkK1gc0=";
-+    sha256 = "sha256-5RPp/CZgEkQDg+xn1xQDpLOCzfgWWdTl12aE+SRRPvE=";
-   };
- 
-   vendorHash = "sha256-GhcrIVnZRbiGTfeUAWvslOVWDZmoL0ZRnjgTtQgxe2Q=";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241456
+base-commit: 82268b7ea9ebeccd4983c581030f52ad1f6a1f85
