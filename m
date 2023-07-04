@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2023-06-26 -> 2023-07-03
-Date: Tue, 04 Jul 2023 02:09:23 +0000
-Message-ID: <241378.merged.1688436563@nixpkgs.nixlore.dev>
-In-Reply-To: <241378@nixpkgs.nixlore.dev>
-References: <241378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nh3: init at 0.2.13
+Date: Tue, 04 Jul 2023 02:09:34 +0000
+Message-ID: <241384.c1619359425@nixpkgs.nixlore.dev>
+In-Reply-To: <241384@nixpkgs.nixlore.dev>
+References: <241384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241378
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241384#issuecomment-1619359425
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def69c9afd3d15b127365c0f12699470e9a650a7.
+Result of `nixpkgs-review pr 241384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.nh3
+- python310Packages.nh3.dist
+- python311Packages.nh3
+- python311Packages.nh3.dist
