@@ -1,74 +1,27 @@
-From: "jacob-swanson" <jacob-swanson@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: klipper-firmware not working due to missing board-link directory
-Date: Tue, 04 Jul 2023 05:07:06 +0000
-Message-ID: <241413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnitrokey: fix build on darwin
+Date: Tue, 04 Jul 2023 05:07:55 +0000
+Message-ID: <241180.rc1251488400@nixpkgs.nixlore.dev>
+In-Reply-To: <241180.rc1250490279@nixpkgs.nixlore.dev>
+References: <241180@nixpkgs.nixlore.dev> <241180.rc1250490279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241413
-X-GitHub-Login: jacob-swanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241180#discussion_r1251488400
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am attempting to flash my SKR Mini E3 V3 from my raspberry pi using the `klipper-flash-mcu` command, but it's not working correctly. It seems that some files are missing from the nix store.
+> diff --git a/pkgs/development/libraries/libnitrokey/default.nix b/pkgs/development/libraries/libnitrokey/default.nix
+> @@ -11,12 +11,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      repo = "libnitrokey";
+>      rev = "v${finalAttrs.version}";
+> +  } // (if stdenv.isDarwin then {
+> +    # On OSX, libnitrokey depends on a custom version of hidapi in a submodule.
+> +    # Monitor https://github.com/Nitrokey/libnitrokey/issues/140 to see if we
+> +    # can remove this Darwin-only branch.
+> +    hash = "sha256-4PEZ31QyVOmdhpKqTN8fwcHoLuu+w+OJ3fZeqwlE+io=";
+> +    fetchSubmodules = true;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-I've setup Klipper with the following config:
-```nix
-services.klipper = {
-    enable = true;
-    firmwares = {
-      mcu = {
-        enable = true;
-        configFile = ./firmware.cfg;
-        serial = "/dev/ttyACM0";
-      };
-    };
-    configFile = ./klipper.cfg;
-  };
-```
-
-Then on my pi, when I run `klipper-flash-mcu`:
-```console
-[root@voron-v0:~]# klipper-flash-mcu 
-make: Entering directory '/nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source'
-sh: line 1: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link: Read-only file system
-Makefile:103: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link: No such file or directory
-make: *** [Makefile:101: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link] Error 1
-make: Leaving directory '/nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source'
-```
-
-### Expected behavior
-`klipper-flash-mcu` flashes the mcu.
-
-### Additional context
-
-I'm using [colmena](https://github.com/zhaofengli/colmena) to apply the changes, and I have `deployment.buildOnTarget = true` set since the other machine is x86.
-
-Contents of the kipper firmware directory
-```console
-[root@voron-v0:~]# ls /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24
-config  klipper.bin  klipper.elf
-```
-
-
-### Notify maintainers
-
-@vtuan10 
-
-### Metadata
-
-```console
-[root@voron-v0:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.36, NixOS, 23.05 (Stoat), 23.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241413
+Very good point, updated.
