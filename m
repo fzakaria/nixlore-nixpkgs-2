@@ -1,15 +1,15 @@
-From: "vanbeast" <vanbeast@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eddie-ui: init at 2.20.0
-Date: Mon, 03 Jul 2023 23:14:20 +0000
-Message-ID: <105195.c1619246515@nixpkgs.nixlore.dev>
-In-Reply-To: <105195@nixpkgs.nixlore.dev>
-References: <105195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Tue, 04 Jul 2023 18:01:36 +0000
+Message-ID: <105153.c1620589037@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105195#issuecomment-1619246515
-X-GitHub-Login: vanbeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1620589037
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've stopped using NixOS, so I'm not going to work on this package anymore
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/5457387729).
