@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.holidays: update disabled
-Date: Tue, 04 Jul 2023 03:17:09 +0000
-Message-ID: <241397.patch.dc3fa5c6af73@nixpkgs.nixlore.dev>
-In-Reply-To: <241397@nixpkgs.nixlore.dev>
-References: <241397@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code is broken after an update (again)
+Date: Tue, 04 Jul 2023 03:20:15 +0000
+Message-ID: <241337.c1619410780@nixpkgs.nixlore.dev>
+In-Reply-To: <241337@nixpkgs.nixlore.dev>
+References: <241337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241397/commits/dc3fa5c6af73d9f5651416bc63a4ea773ccc6149
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241337#issuecomment-1619410780
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holidays/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 1325d8f57ff1..61e47ab064cb 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   version = "0.28";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "dr-prodigy";
+Works for me on latest 23.05 (0de86059128947b2438995450f2c2ca08cc783d5, same commit as your system). Can you share more details? Are you using Wayland or X11? What is your config for enabling VS Code?
