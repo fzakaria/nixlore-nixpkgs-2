@@ -1,40 +1,30 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
-Date: Tue, 04 Jul 2023 19:01:36 +0000
-Message-ID: <236389.rc1252293530@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 19:07:55 +0000
+Message-ID: <236389.rc1252295911@nixpkgs.nixlore.dev>
 In-Reply-To: <236389.patch.edef4868982e@nixpkgs.nixlore.dev>
 References: <236389@nixpkgs.nixlore.dev> <236389.patch.edef4868982e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1252293530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1252295911
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
-> @@ -1,11 +1,10 @@
-> [...]
-> -`darwin.builder` provides a way to bootstrap a Linux builder on a macOS machine.
-> +`darwin.linux-builder` provides a way to bootstrap a Linux builder on a macOS machine.
+> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+> @@ -240,5 +241,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+>        };
 >  
->  This requires macOS version 12.4 or later.
->  
-> -This also requires that port 22 on your machine is free (since Nix does not
-> -permit specifying a non-default SSH port for builders).
-> +The builder runs on host port 31022 by default, you can change it by overriding `virtualisation.darwin-builder.hostPort`.
+>      in
+> -      nixos.config.system.build.macos-builder-installer;
+> +      nixos.config.system.build.macos-builder-installer) { modules = [ ]; };
+> +
+> +} // lib.optionalAttrs config.allowAliases {
+> +  builder = throw "'darwin.builder' has been renamed to 'darwin.linux-builder' and requires a migration: https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-04
+
+They wouldn't know what to look for, but we can make them aware of the change here and still refer to the instructions for details.
 
 ```suggestion
-The builder runs on host port 31022 by default.
-You can change it by overriding `virtualisation.darwin-builder.hostPort`.
-See the [example](#ex-darwin-linux-builder-flake).
-```
-
-We try to do one sentence per line. A single newline is not rendered as a line break.
-
-Also down below (can't make a proper suggestion because it's not touched)
-
-```diff
--## Example flake usage
-+## Example flake usage {#ex-darwin-linux-builder-flake}
+  builder = throw "'darwin.builder' has been changed and renamed to 'darwin.linux-builder'. The default ssh port is now 31022. Please update your configuration or override the port back to 22. See https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-04
 ```
