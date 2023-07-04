@@ -1,86 +1,72 @@
 From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.b0: Init at 0.0.5
-Date: Tue, 04 Jul 2023 14:03:13 +0000
-Message-ID: <241493.patch.499149ef950c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.buildTopkgPackage: Added
+Date: Tue, 04 Jul 2023 14:03:14 +0000
+Message-ID: <241493.patch.187d777aada7@nixpkgs.nixlore.dev>
 In-Reply-To: <241493@nixpkgs.nixlore.dev>
 References: <241493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493/commits/499149ef950c54c669e4a1d6cdf6f4cc121f543e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493/commits/187d777aada735b5793f78b9b62726ce0752d739
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent package is a dependency for odig.
----
- pkgs/development/ocaml-modules/b0/default.nix | 46 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/b0/default.nix
+This function helps building an OCaml package that builds with topkg.
+There are currently many such packages in nixpkgs and this function
+would greatly simplify adding more.
 
-diff --git a/pkgs/development/ocaml-modules/b0/default.nix b/pkgs/development/ocaml-modules/b0/default.nix
+This is heavily inspired by `ocamlPackages.buildDunePackage`.
+---
+ pkgs/build-support/ocaml/topkg.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix  |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/build-support/ocaml/topkg.nix
+
+diff --git a/pkgs/build-support/ocaml/topkg.nix b/pkgs/build-support/ocaml/topkg.nix
 new file mode 100644
-index 000000000000..e3c21c31e689
+index 000000000000..73be5815e44c
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/b0/default.nix
-@@ -0,0 +1,46 @@
-+{ lib, stdenv, fetchurl, ocaml, findlib, topkg, ocamlbuild, cmdliner }:
++++ b/pkgs/build-support/ocaml/topkg.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchurl, ocaml, findlib, topkg, ocamlbuild, cmdliner, odoc, b0
++}:
 +
-+let
++{ pname, version, nativeBuildInputs ? [ ], buildInputs ? [ ], ... }@args:
 +
-+in lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
-+"b0 is not available for OCaml ${ocaml.version}"
++lib.throwIf (args ? minimalOCamlVersion
++  && lib.versionOlder ocaml.version args.minimalOCamlVersion)
++"${pname}-${version} is not available for OCaml ${ocaml.version}"
 +
-+stdenv.mkDerivation rec {
++stdenv.mkDerivation ({
 +
-+  pname = "ocaml${ocaml.version}-b0";
-+  version = "0.0.5";
-+
-+  src = fetchurl {
-+    url = "${meta.homepage}/releases/b0-${version}.tbz";
-+    sha256 = "sha256-ty04JQcP4RCme/VQw0ko2IBebWWX5cBU6nRTTeV1I/I=";
-+  };
-+
++  dontAddStaticConfigureFlags = true;
++  configurePlatforms = [ ];
 +  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
-+  buildInputs = [ topkg cmdliner ];
-+
 +  inherit (topkg) buildPhase installPhase;
 +
-+  meta = with lib; {
-+    description = "Software construction and deployment kit";
-+    longDescription = ''
-+      WARNING this package is unstable and work in progress, do not depend on
-+      it.
-+      B0 describes software construction and deployments using modular and
-+      customizable definitions written in OCaml. B0 describes:
-+      * Build environments.
-+      * Software configuration, build and testing.
-+      * Source and binary deployments.
-+      * Software life-cycle procedures.
-+      B0 also provides the B00 build library which provides abitrary build
-+      abstraction with reliable and efficient incremental rebuilds. The B00
-+      library can be – and has been – used on its own to devise domain specific
-+      build systems.
-+    '';
-+    homepage = "https://erratique.ch/software/b0";
-+    inherit (ocaml.meta) platforms;
-+    license = licenses.isc;
-+    maintainers = [ maintainers.Julow ];
++} // (builtins.removeAttrs args [ "minimalOCamlVersion" ]) // {
++
++  name = "ocaml${ocaml.version}-${pname}-${version}";
++
++  nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ] ++ nativeBuildInputs;
++  buildInputs = [ topkg ] ++ buildInputs;
++
++  meta = (args.meta or { }) // {
++    platforms = args.meta.platforms or ocaml.meta.platforms;
 +  };
-+}
++
++})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e6cbbec2da74..0767b58a43af 100644
+index 0767b58a43af..649463029c94 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -60,6 +60,8 @@ let
+@@ -1890,6 +1890,8 @@ let
  
-     ### B ###
+     buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { };
  
-+    b0 = callPackage ../development/ocaml-modules/b0 { };
++    buildTopkgPackage = callPackage ../build-support/ocaml/topkg.nix { };
 +
-     bap = janeStreet_0_15.bap;
+     # Apps from all-packages, to be eventually removed
  
-     base64 = callPackage ../development/ocaml-modules/base64 { };
+     google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
