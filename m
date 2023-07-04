@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquibase: 4.17.2 -> 4.23.0
-Date: Tue, 04 Jul 2023 09:53:01 +0000
-Message-ID: <241451.patch.c6d23e811b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <241451@nixpkgs.nixlore.dev>
-References: <241451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: simplify building nix store image
+Date: Tue, 04 Jul 2023 09:54:05 +0000
+Message-ID: <241373.rc1251796780@nixpkgs.nixlore.dev>
+In-Reply-To: <241373.r1512532988@nixpkgs.nixlore.dev>
+References: <241373@nixpkgs.nixlore.dev> <241373.r1512532988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241451/commits/c6d23e811b2fa08eae8c6bdc793193dab0559542
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241373#discussion_r1251796780
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/liquibase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/qemu-vm-writable-store-image.nix b/nixos/tests/qemu-vm-writable-store-image.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +    virtualisation.useNixStoreImage = true;
+> +    virtualisation.writableStore = true;
+> +  };
+> +
+> +  testScript = ''
+> +    # Instantiate (i.e. create a *.drv file) in the simplest way possible to
+> +    # show that you can actually write to the store.
+> +    machine.succeed("nix-instantiate -E 'derivation { name = \"x\"; builder = \"x\"; system = \"x\"; }'")
 
-diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-index baeb22220640..2a873038d91e 100644
---- a/pkgs/development/tools/database/liquibase/default.nix
-+++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -24,11 +24,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "liquibase";
--  version = "4.17.2";
-+  version = "4.23.0";
- 
-   src = fetchurl {
-     url = "https://github.com/liquibase/liquibase/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "0h5gqxgarzjb3c46ig6yxbs12czz3dha81b8gpywrg8602411sc5";
-+    sha256 = "sha256-mIuHNNo/L5h2RvpTN0jZt6ri+Il0H9aSL4auOjIepjU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`nix-instantiate` could do something clever if it sees that the store isn't writable, like switch to the `dummy` in memory store. I don't think it will, but maybe use `nix-store --add`?
