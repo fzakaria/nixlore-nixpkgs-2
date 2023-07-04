@@ -1,15 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: support `aarch64-linux`
-Date: Tue, 04 Jul 2023 10:12:31 +0000
-Message-ID: <238506.c1619958807@nixpkgs.nixlore.dev>
-In-Reply-To: <238506@nixpkgs.nixlore.dev>
-References: <238506@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Tue, 04 Jul 2023 11:16:33 +0000
+Message-ID: <238101.c1620054994@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238506#issuecomment-1619958807
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1620054994
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank I've rebased my PR :)
+It seems this also happens in Arch, Fedora, OpenSUSE and KDE Neon: https://github.com/ValveSoftware/steam-for-linux/issues?q=is%3Aissue+-vgui+created%3A%3E%3D2023-06-22
+
+**EDIT**: For most accurate logs, check `~/.local/share/Steam/logs/steamwebhelper.log`.
