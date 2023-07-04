@@ -1,19 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdom: init at 0.9.3
-Date: Mon, 03 Jul 2023 18:51:36 +0000
-Message-ID: <234163.c1619005400@nixpkgs.nixlore.dev>
-In-Reply-To: <234163@nixpkgs.nixlore.dev>
-References: <234163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coding-conventions: include the preceding upstream version
+Date: Tue, 04 Jul 2023 06:50:34 +0000
+Message-ID: <234201.rc1251572188@nixpkgs.nixlore.dev>
+In-Reply-To: <234201.rc1249423466@nixpkgs.nixlore.dev>
+References: <234201@nixpkgs.nixlore.dev> <234201.rc1249423466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234163#issuecomment-1619005400
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234201#discussion_r1251572188
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting this PR in draft in the meantime.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -220,7 +220,9 @@ There are a few naming guidelines:
+>  
+>  - The `version` attribute _must_ start with a digit e.g`"0.3.1rc2".
+>  
+> -- If a package is not a release but a commit from a repository, then the `version` attribute _must_ be the date of that (fetched) commit. The date _must_ be in `"unstable-YYYY-MM-DD"` format.
+> +- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format.
+> +
+> +Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
 
-@nat-418 Do you plan to update the PR ?
-
-If not, feel free to close it.
+A first attempt: #241428
