@@ -1,30 +1,22 @@
-From: "Gerg-L" <GregLeyda@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/user-groups: Add to $NIX_PROFILES paths
-Date: Tue, 04 Jul 2023 16:23:26 +0000
-Message-ID: <241518.patch.bf383adf0ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <241518@nixpkgs.nixlore.dev>
-References: <241518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opower: init at 0.0.12
+Date: Tue, 04 Jul 2023 16:23:28 +0000
+Message-ID: <241502.c1620509844@nixpkgs.nixlore.dev>
+In-Reply-To: <241502@nixpkgs.nixlore.dev>
+References: <241502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241518/commits/bf383adf0ae173ce4506fdc4e59d9368f8adae91
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241502#issuecomment-1620509844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 241502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 4c9e286ea5fd..8a948a76d6d9 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -681,6 +681,7 @@ in {
- 
-     environment.profiles = [
-       "$HOME/.nix-profile"
-+      "\${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile"
-       "/etc/profiles/per-user/$USER"
-     ];
- 
+  4 packages built:
+
+- python310Packages.opower
+- python310Packages.opower.dist
+- python311Packages.opower
+- python311Packages.opower.dist
