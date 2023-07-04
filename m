@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pywemo: 1.0.0 -> 1.1.0
-Date: Tue, 04 Jul 2023 16:06:57 +0000
-Message-ID: <241509.c1620493577@nixpkgs.nixlore.dev>
-In-Reply-To: <241509@nixpkgs.nixlore.dev>
-References: <241509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-102-unwrapped: 102.12.0esr -> 102.13.0esr
+Date: Tue, 04 Jul 2023 16:09:06 +0000
+Message-ID: <241496.merged.1688486946@nixpkgs.nixlore.dev>
+In-Reply-To: <241496@nixpkgs.nixlore.dev>
+References: <241496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241509#issuecomment-1620493577
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241496
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.wemo
-- python310Packages.pywemo
-- python310Packages.pywemo.dist
-- python311Packages.pywemo
-- python311Packages.pywemo.dist
+Merged into master as f50ca4172a82b27a7782ae304d6977a772dcc09d.
