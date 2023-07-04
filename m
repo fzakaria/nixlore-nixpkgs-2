@@ -1,17 +1,23 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: fix unit test result display
-Date: Tue, 04 Jul 2023 16:03:36 +0000
-Message-ID: <241322.r1513151135@nixpkgs.nixlore.dev>
-In-Reply-To: <241322@nixpkgs.nixlore.dev>
-References: <241322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pywemo: 1.0.0 -> 1.1.0
+Date: Tue, 04 Jul 2023 16:06:57 +0000
+Message-ID: <241509.c1620493577@nixpkgs.nixlore.dev>
+In-Reply-To: <241509@nixpkgs.nixlore.dev>
+References: <241509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241322#pullrequestreview-1513151135
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241509#issuecomment-1620493577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 241509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant-component-tests.wemo
+- python310Packages.pywemo
+- python310Packages.pywemo.dist
+- python311Packages.pywemo
+- python311Packages.pywemo.dist
