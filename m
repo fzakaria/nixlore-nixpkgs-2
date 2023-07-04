@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidy-viewer: 1.4.30 -> 1.5.2
-Date: Tue, 04 Jul 2023 18:01:35 +0000
-Message-ID: <241535.patch.3431aef0e026@nixpkgs.nixlore.dev>
-In-Reply-To: <241535@nixpkgs.nixlore.dev>
-References: <241535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-llvm-lines: 0.4.29 -> 0.4.30
+Date: Tue, 04 Jul 2023 18:10:08 +0000
+Message-ID: <241536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241535/commits/3431aef0e0267807b536f3163bb6555ec3397522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241536
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alexhallam/tv/compare/1.4.30...1.5.2
+Diff: https://github.com/dtolnay/cargo-llvm-lines/compare/0.4.29...0.4.30
 
-Changelog: https://github.com/alexhallam/tv/blob/1.5.2/CHANGELOG.md
+Changelog: https://github.com/dtolnay/cargo-llvm-lines/releases/tag/0.4.30
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/tidy-viewer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/tidy-viewer/default.nix b/pkgs/tools/text/tidy-viewer/default.nix
-index 47fabde6068c..6c38007b3f26 100644
---- a/pkgs/tools/text/tidy-viewer/default.nix
-+++ b/pkgs/tools/text/tidy-viewer/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tidy-viewer";
--  version = "1.4.30";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "alexhallam";
-     repo = "tv";
-     rev = version;
--    sha256 = "sha256-z1H27D0DYQieU91FBZreN6XQCFvwxBJBIWBZRO50cnw=";
-+    sha256 = "sha256-OnvRiQ5H/Vsmfu+F1i68TowjrDwQLQtV1sC6Jrp4xA4=";
-   };
- 
--  cargoSha256 = "sha256-rLRyzQkwbjIMhLLHSuDKQznBIDV9iAqCUVg6q5gRhsA=";
-+  cargoSha256 = "sha256-pIGuBP0a4jWFzkQfqvxQUrBmqYjhERVyEbZvL7g5hRM=";
- 
-   # this test parses command line arguments
-   # error: Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+GitHub: https://github.com/NixOS/nixpkgs/pull/241536
+base-commit: ec322bf9e598a510995e7540f17af57ee0c8d5b9
