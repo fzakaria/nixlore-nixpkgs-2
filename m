@@ -1,27 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: simplify building nix store image
-Date: Tue, 04 Jul 2023 19:33:05 +0000
-Message-ID: <241373.rc1252306803@nixpkgs.nixlore.dev>
-In-Reply-To: <241373.rc1251796780@nixpkgs.nixlore.dev>
-References: <241373@nixpkgs.nixlore.dev> <241373.rc1251796780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prettierd: init at 0.23.4
+Date: Tue, 04 Jul 2023 19:34:06 +0000
+Message-ID: <241339.c1620650173@nixpkgs.nixlore.dev>
+In-Reply-To: <241339@nixpkgs.nixlore.dev>
+References: <241339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241373#discussion_r1252306803
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241339#issuecomment-1620650173
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/qemu-vm-writable-store-image.nix b/nixos/tests/qemu-vm-writable-store-image.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +    virtualisation.useNixStoreImage = true;
-> +    virtualisation.writableStore = true;
-> +  };
-> +
-> +  testScript = ''
-> +    # Instantiate (i.e. create a *.drv file) in the simplest way possible to
-> +    # show that you can actually write to the store.
-> +    machine.succeed("nix-instantiate -E 'derivation { name = \"x\"; builder = \"x\"; system = \"x\"; }'")
-
-Thank you for the idea! Irrespective of whether nix-instantiate works, `nix-store --add` is cleaner and easier to understand.
+You can do `git rebase --interactive HEAD~3` and `reword` the last 2 commits, then add `Co-authored-by: name <mail@example.com>` on a new line. The name should be the one he uses on github (so Michał), same for the email.
