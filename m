@@ -1,39 +1,47 @@
-From: "stuv" <stuv@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keyd: keyd-application-mapper not working from nix settings.
-Date: Tue, 04 Jul 2023 21:20:47 +0000
-Message-ID: <241557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Tue, 04 Jul 2023 21:26:18 +0000
+Message-ID: <241558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241557
-X-GitHub-Login: stuv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241558
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[Application specific remapping](https://github.com/rvaiya/keyd#application-specific-remapping-experimental)
+###### Description of changes
 
-This is not yet working from the services.keyd settings, as that all writes to default.conf and not app.conf.
+This PR adds gradio by @gradio-app, a web server framework for making AI (anything really) demos.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.
+Original PR is #187032, which was closed due to a mass-ping resulting from a poorly thought out rebase onto staging.
 
-Add yourself to the keyd group:
+Close #235184
 
-`usermod -aG keyd <user>`
+###### Things done
 
-The user group keyd doesn't exit. The `keyd-application-mapper` command does work, but it seems the application specific part isn't working with the current default.nix of keyd.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-I like to have the application specific settings of the keyd-applicationd daemon.
-
-Also the `man keyd` command doesn't work, as the keyd program is not in the PATH. Maybe the manual could still be included?
-
-Currently testing the command(brightnessctl set 5%-) option to bind with one of the keys. So far no luck, but I am not yet sure whether this is because of the implementation in nix, as there is no group keyd, so I don't know who I need to give access to the video group.
-
-### Notify maintainers
-```
+Pinging reviewers from prior pr:
+@happysalada @Janik-Haag @VergeDX @SuperSandro2000
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241557
+GitHub: https://github.com/NixOS/nixpkgs/pull/241558
+base-commit: 2e9323c2d482fdfb662bbd8e65e0f5ad38208dfc
