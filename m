@@ -1,27 +1,15 @@
-From: "alxsimon" <alxsimon@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] new python population genetics modules
-Date: Mon, 03 Jul 2023 22:01:43 +0000
-Message-ID: <240183.rc1251304219@nixpkgs.nixlore.dev>
-In-Reply-To: <240183.rc1250904144@nixpkgs.nixlore.dev>
-References: <240183@nixpkgs.nixlore.dev> <240183.rc1250904144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: add WEBHOOK_URL environment variable
+Date: Tue, 04 Jul 2023 06:52:46 +0000
+Message-ID: <240189.c1619619430@nixpkgs.nixlore.dev>
+In-Reply-To: <240189@nixpkgs.nixlore.dev>
+References: <240189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240183#discussion_r1251304219
-X-GitHub-Login: alxsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240189#issuecomment-1619619430
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/msprime/default.nix b/pkgs/development/python-modules/msprime/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # avoid adding the current directory to sys.path
-> +    # https://docs.pytest.org/en/7.1.x/explanation/pythonpath.html#invoking-pytest-versus-python-m-pytest
-> +    pytest -v --import-mode append \
-
-So I've just tried using the flag `--import-mode append` inside `pytestFlagsArray` and that doesn't work with `pytestCheckHook`
+@Janik-Haag Just wanted to follow up on this :eyes: Doesn't seem like anyone objects
