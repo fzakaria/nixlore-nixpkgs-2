@@ -1,17 +1,17 @@
-From: "tlvenn" <tlvenn@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flutter: add darwin support
-Date: Tue, 04 Jul 2023 09:06:04 +0000
-Message-ID: <210067.c1619849002@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 09:09:23 +0000
+Message-ID: <210067.c1619854544@nixpkgs.nixlore.dev>
 In-Reply-To: <210067@nixpkgs.nixlore.dev>
 References: <210067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#issuecomment-1619849002
-X-GitHub-Login: tlvenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#issuecomment-1619854544
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie would be very happy to help test your PR if you get the chance / time to do the rebase. Would be super helpful to finally get nix flutter package for darwin.
+Unfortunately I've abandoned it for now, the rebase was far from trivial, and I have no need for flutter (was just exploring a hello world).
 
-@devholic thanks for the initial PR, hopefully we can get this merged.
+Sorry, I'm sure I'll look at this again eventually as I am still curious, but no immediate plans to continue.
