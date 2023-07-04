@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.50.2 -> 0.51.0
-Date: Tue, 04 Jul 2023 13:46:13 +0000
-Message-ID: <241461.merged.1688478373@nixpkgs.nixlore.dev>
-In-Reply-To: <241461@nixpkgs.nixlore.dev>
-References: <241461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-simple-captcha: 0.5.17 -> 0.5.18
+Date: Tue, 04 Jul 2023 13:46:43 +0000
+Message-ID: <241459.merged.1688478403@nixpkgs.nixlore.dev>
+In-Reply-To: <241459@nixpkgs.nixlore.dev>
+References: <241459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241459
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c5a3710a47e31c4381bca7831692cdf4e6929e8.
+Merged into master as 141f71fe68773e1e75dfaeb3cd01322e2c16f3d1.
