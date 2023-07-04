@@ -1,78 +1,57 @@
-From: "figsoda" <figsoda@pm.me>
+From: "sambacha" <sambacha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zine: 0.15.0 -> 0.16.0
-Date: Tue, 04 Jul 2023 16:47:07 +0000
-Message-ID: <241521.patch.a16711996ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <241521@nixpkgs.nixlore.dev>
-References: <241521@nixpkgs.nixlore.dev>
+Subject: Make `stdenv` setup time (SOURCE_DATE_EPOCH) use POSIX compliant ref
+Date: Tue, 04 Jul 2023 16:48:23 +0000
+Message-ID: <241522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241521/commits/a16711996ec5738941ae45bb0c2d7e5d5327921b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241522
+X-GitHub-Login: sambacha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/zine/0.15.0/0.16.0
+## [`SOURCE_DATE_EPOCH`](https://github.com/NixOS/nixpkgs/blob/9fa6434de950a688b190694b5635fc2cd0c73dbc/pkgs/stdenv/generic/setup.sh#L407)
 
-Changelog: https://github.com/zineland/zine/releases/tag/v0.16.0
+IEEE Std 1003.1-1988 (POSIX.1) legislates that a `time_t` value of `536457599` SHALL correspond to "Wed Dec 31 23:59:59 GMT 1986."
+
+https://github.com/NixOS/nixpkgs/blob/9fa6434de950a688b190694b5635fc2cd0c73dbc/pkgs/stdenv/generic/setup.sh#L407
+
+> It is important that the interpretation of time names and seconds since the Epoch values be consistent across conforming systems. That is, it is important that all conforming systems interpret " 536457599 seconds since the Epoch" as 59 seconds, 59 minutes, 23 hours 31 December 1986 , regardless of the accuracy ~ [IEEE Std 1003.1-1988](https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub151-1.pdf)[^1]
+
+[^1]: Federal Information Processing Standards Publication: IEEE standard portable operating system interface for computer environments
+
+### Suggestion
+```diff
+- : "${SOURCE_DATE_EPOCH:=315532800}" 
++ : "${SOURCE_DATE_EPOCH:=536457599}"
+```
+> **Note**
+> Also notwithstanding the current usage is also incorrect, [https://reproducible-builds.org/docs/source-date-epoch/](https://reproducible-builds.org/docs/source-date-epoch/) and [https://wiki.debian.org/ReproducibleBuilds/StandardEnvironmentVariables#Checklist](https://wiki.debian.org/ReproducibleBuilds/StandardEnvironmentVariables#Checklist)
+
+## Other examples
+
+### Bazel[^2]
+```c 
+static const u4 kDefaultTimestamp =
+    30 << 25 | 1 << 21 | 1 << 16;  // January 1, 2010 in DOS time
+```
+[^2]: https://github.com/bazelbuild/bazel/blob/92f0d6aace87d0bf1fed8249fe834d07cff733be/third_party/ijar/zip.cc#L78-#L79
+
+### NPM[^3]
+```diff 
++   // Provide a specific date in the 1980s for the benefit of zip,
++   // which is confounded by files dated at the Unix epoch 0.
++    mtime: new Date('1985-10-26T08:15:00.000Z'),
+```
+![Time_Circuits_BTTF](https://github.com/NixOS/nixpkgs/assets/32783916/44048cb7-9942-417b-9e4f-c74cb897cb76)
+
+[^3]: https://github.com/npm/cli/commit/58d2aa58d5f9c4db49f57a5f33952b3106778669#diff-eabad0b45ec780b8b57ae6e3d47fd7d063680bea3acdc6b98a4b45ba3b808ccc
+
+### Debian Packaging[^4]
+
+'2017-05-08T00:00:00Z' [stretch](https://github.com/debuerreotype/debuerreotype/blob/6e907e3e90cc841178a62e566b1a18a1ce58b935/docker-run.sh#L16C39-L16C59)
+
+[^4]: https://wiki.debian.org/ReproducibleInstalls
+
 ---
- pkgs/applications/misc/zine/default.nix | 16 +++++++++-------
- pkgs/top-level/all-packages.nix         |  4 +---
- 2 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/misc/zine/default.nix b/pkgs/applications/misc/zine/default.nix
-index 40732e9005ad..863ab7f618ba 100644
---- a/pkgs/applications/misc/zine/default.nix
-+++ b/pkgs/applications/misc/zine/default.nix
-@@ -4,27 +4,29 @@
- , pkg-config
- , openssl
- , stdenv
--, CoreServices
--, Security
-+, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zine";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-81aCSIsgi7R4KmH1wvDYJJ1WX1vpT1n20XXSs+pHT54=";
-+    hash = "sha256-pUoMMgZQ+oDs9Yhc1rQuy9cUWiR800DlIe8wxQjnIis=";
-   };
- 
--  cargoHash = "sha256-QRxh67WKRUukKGbKQHwWYdDSazN+2g/kf2A3BgePOUM=";
-+  cargoHash = "sha256-dXq8O0jVpr0xxvLTrsLJbiyyOMXXtEz7OMINqDEfG4U=";
- 
-   nativeBuildInputs = [
-     pkg-config
-   ];
- 
--  buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
- 
-   meta = with lib; {
-     description = "A simple and opinionated tool to build your own magazine";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf11f1fc75b..469a60525214 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36211,9 +36211,7 @@ with pkgs;
- 
-   zim = callPackage ../applications/office/zim { };
- 
--  zine = callPackage ../applications/misc/zine {
--    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
--  };
-+  zine = callPackage ../applications/misc/zine { };
- 
-   zita-ajbridge = callPackage ../applications/audio/zita-ajbridge { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/241522
