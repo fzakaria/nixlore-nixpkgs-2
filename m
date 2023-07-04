@@ -1,15 +1,22 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdc: eval failure
-Date: Tue, 04 Jul 2023 05:56:08 +0000
-Message-ID: <241341.c1619543637@nixpkgs.nixlore.dev>
-In-Reply-To: <241341@nixpkgs.nixlore.dev>
-References: <241341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.paddle_bfloat: init at 0.1.7
+Date: Tue, 04 Jul 2023 06:06:39 +0000
+Message-ID: <241403.c1619554517@nixpkgs.nixlore.dev>
+In-Reply-To: <241403@nixpkgs.nixlore.dev>
+References: <241403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241341#issuecomment-1619543637
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241403#issuecomment-1619554517
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's actually gdc that is failing eval, pinging @Synthetica9 @vcunat @Ericson2314 (@NixOS/gcc doesn't exist anymore??)
+Result of `nixpkgs-review pr 241403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.paddle_bfloat
+- python310Packages.paddle_bfloat.dist
+- python311Packages.paddle_bfloat
+- python311Packages.paddle_bfloat.dist
