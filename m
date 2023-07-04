@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.box: 4.2.0 -> 4.3.8
-Date: Tue, 04 Jul 2023 06:58:03 +0000
-Message-ID: <241427.merged.1688453883@nixpkgs.nixlore.dev>
-In-Reply-To: <241427@nixpkgs.nixlore.dev>
-References: <241427@nixpkgs.nixlore.dev>
+Subject: Re: coreutils not on scope at install-grub.pl
+Date: Tue, 04 Jul 2023 07:03:19 +0000
+Message-ID: <241356.c1619633439@nixpkgs.nixlore.dev>
+In-Reply-To: <241356@nixpkgs.nixlore.dev>
+References: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241427
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1619633439
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c67590170e771cd23fe40353dff55fadf9fb963d.
+Since its all scripts in the store, can you try and check which piece of code exactly fails (starting with `which nixos-install` and chasing references)?
