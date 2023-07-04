@@ -1,35 +1,23 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-settings: 4.18.2 -> 4.18.3
-Date: Tue, 04 Jul 2023 12:10:41 +0000
-Message-ID: <241470.patch.42c6924e37d6@nixpkgs.nixlore.dev>
-In-Reply-To: <241470@nixpkgs.nixlore.dev>
-References: <241470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: remove package and module on upstream maintainer request
+Date: Tue, 04 Jul 2023 12:16:01 +0000
+Message-ID: <241462.rc1251952010@nixpkgs.nixlore.dev>
+In-Reply-To: <241462.patch.d35df28f6520@nixpkgs.nixlore.dev>
+References: <241462@nixpkgs.nixlore.dev> <241462.patch.d35df28f6520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241470/commits/42c6924e37d696423d43e621e2a91f4a0157da24
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241462#discussion_r1251952010
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/xfce/xfce4-settings/-/compare/xfce4-settings-4.18.2...xfce4-settings-4.18.3
----
- pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -54,7 +54,8 @@ in
+>      (mkRemovedOptionModule [ "services" "chronos" ] "The corresponding package was removed from nixpkgs.")
+>      (mkRemovedOptionModule [ "services" "couchpotato" ] "The corresponding package was removed from nixpkgs.")
+>      (mkRemovedOptionModule [ "services" "dd-agent" ] "dd-agent was removed from nixpkgs in favor of the newer datadog-agent.")
+> -    (mkRemovedOptionModule [ "services" "dnscrypt-proxy" ] "Use services.dnscrypt-proxy2 instead")
+> +    (mkRemovedOptionModule [ "services" "ddclient" ] "dd-agent was removed from nixpkgs in favor of the newer datadog-agent.")
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-index 3e0a43624cba..022a04cff963 100644
---- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-@@ -16,9 +16,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "xfce4-settings";
--  version = "4.18.2";
-+  version = "4.18.3";
- 
--  sha256 = "sha256-u8xto4tP9fsaPaY6dzv4Bj/C6qvltT5wXJlV+TzP5uE=";
-+  sha256 = "sha256-QGh5th790qkvqchUfi+kOAJ9A1M+zEIzMxOM5eCGPEk=";
- 
-   postPatch = ''
-     for f in xfsettingsd/pointers.c dialogs/mouse-settings/main.c; do
+you mixed up the renames
