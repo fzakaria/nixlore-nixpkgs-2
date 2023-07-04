@@ -1,38 +1,133 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] diffoscope: cleanup, improve lint-missing-tool
-Date: Tue, 04 Jul 2023 18:25:12 +0000
-Message-ID: <241538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] diffoscope: format
+Date: Tue, 04 Jul 2023 18:25:13 +0000
+Message-ID: <241538.patch.9a1932ba066d@nixpkgs.nixlore.dev>
+In-Reply-To: <241538@nixpkgs.nixlore.dev>
+References: <241538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241538/commits/9a1932ba066d9a694c084c98eaaa737f8294c2d5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241538
-base-commit: d8eeece8751ffd71c513e412310ad30b89638093
+ pkgs/tools/misc/diffoscope/default.nix | 96 +++++++++++++-------------
+ 1 file changed, 47 insertions(+), 49 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 9c8e33d182de..7a3000563435 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -155,8 +155,7 @@ python3.pkgs.buildPythonApplication rec {
+     xz
+     zip
+     zstd
+-  ]
+-  ++ (with python3.pkgs; [
++  ] ++ (with python3.pkgs; [
+     argcomplete
+     debian
+     defusedxml
+@@ -169,54 +168,53 @@ python3.pkgs.buildPythonApplication rec {
+     pyxattr
+     rpm
+     tlsh
++  ]) ++ lib.optionals enableBloat ([
++    abootimg
++    apksigcopier
++    apksigner
++    cbfstool
++    colord
++    enjarify
++    ffmpeg
++    fpc
++    ghc
++    ghostscriptX
++    giflib
++    gnumeric
++    gnupg
++    hdf5
++    imagemagick
++    jdk
++    libcaca
++    llvm
++    mono
++    ocaml
++    odt2txt
++    oggvideotools
++    openssh
++    pdftk
++    poppler_utils
++    procyon
++    qemu
++    R
++    radare2
++    tcpdump
++    ubootTools
++    wabt
++    xmlbeans
++  ] ++ (with python3.pkgs; [
++    androguard
++    binwalk
++    guestfs
++    h5py
++    pdfminer-six
+   ])
+-  ++ lib.optionals enableBloat (
+-    [
+-      abootimg
+-      apksigcopier
+-      apksigner
+-      cbfstool
+-      colord
+-      enjarify
+-      ffmpeg
+-      fpc
+-      ghc
+-      ghostscriptX
+-      giflib
+-      gnupg
+-      hdf5
+-      imagemagick
+-      jdk
+-      libcaca
+-      llvm
+-      mono
+-      ocaml
+-      odt2txt
+-      openssh
+-      pdftk
+-      poppler_utils
+-      procyon
+-      qemu
+-      R
+-      radare2
+-      tcpdump
+-      ubootTools
+-      wabt
+-      xmlbeans
+-    ]
+-    ++ (with python3.pkgs; [
+-      androguard
+-      binwalk
+-      guestfs
+-      h5py
+-      pdfminer-six
+-    ])
+-    # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+-    ++ lib.optionals stdenv.isLinux [ oggvideotools ]
+-    # This doesn't work on aarch64-darwin
+-    ++ lib.optionals (stdenv.hostPlatform != "aarch64-darwin") [ gnumeric ]
+-    # apktool depend on build-tools which requires Android SDK acceptance, therefore, the whole thing is unfree
+-    ++ lib.optionals enableUnfree [ apktool ]
++  # oggvideotools is broken on Darwin, please put it back when it will be fixed?
++  ++ lib.optionals stdenv.isLinux [ oggvideotools ]
++  # This doesn't work on aarch64-darwin
++  ++ lib.optionals (stdenv.hostPlatform != "aarch64-darwin") [ gnumeric ]
++  # apktool depend on build-tools which requires Android SDK acceptance, therefore, the whole thing is unfree
++  ++ lib.optionals enableUnfree [ apktool ]
+   ));
+ 
+   nativeCheckInputs = with python3.pkgs; [
