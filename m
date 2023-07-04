@@ -1,45 +1,43 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.{matplotx,perfplot,accupy}: fix darwin build
-Date: Tue, 04 Jul 2023 16:12:40 +0000
-Message-ID: <241513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.matplotx: fix darwin build
+Date: Tue, 04 Jul 2023 16:12:41 +0000
+Message-ID: <241513.patch.f6799dcd4ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <241513@nixpkgs.nixlore.dev>
+References: <241513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241513/commits/f6799dcd4ba8d5d0ac3da65a273e77fe01c94018
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`env.MPLBACKEND` is needed to suppress the "Trace/BPT trap: 5" error in Darwin's checkPhase.
-Not sure of the details, but we can avoid it by changing the matplotlib backend during testing.
-
-https://hydra.nixos.org/build/225606656
-https://hydra.nixos.org/build/226383228
-https://hydra.nixos.org/build/226383279
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241513
-base-commit: 359e1136a6c194df41172ad5b189dcb9b0c88e71
+ pkgs/development/python-modules/matplotx/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/matplotx/default.nix b/pkgs/development/python-modules/matplotx/default.nix
+index 7acb17c93667..fd477d7c259f 100644
+--- a/pkgs/development/python-modules/matplotx/default.nix
++++ b/pkgs/development/python-modules/matplotx/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
+@@ -42,6 +43,9 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = passthru.optional-dependencies.all;
++  # This variable is needed to suppress the "Trace/BPT trap: 5" error in Darwin's checkPhase.
++  # Not sure of the details, but we can avoid it by changing the matplotlib backend during testing.
++  env.MPLBACKEND = lib.optionalString stdenv.isDarwin "Agg";
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -61,4 +65,3 @@ buildPythonPackage rec {
+     maintainers = with lib.maintainers; [ swflint ];
+   };
+ }
+-
