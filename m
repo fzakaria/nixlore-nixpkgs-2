@@ -1,28 +1,48 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfupdate: 0.6.8 -> 0.7.1
-Date: Tue, 04 Jul 2023 08:50:59 +0000
-Message-ID: <241432.r1512400761@nixpkgs.nixlore.dev>
-In-Reply-To: <241432@nixpkgs.nixlore.dev>
-References: <241432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sexp: 0.8.6 -> sexpp 0.8.7
+Date: Tue, 04 Jul 2023 08:57:49 +0000
+Message-ID: <241442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241432#pullrequestreview-1512400761
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241442
+X-GitHub-Login: ribose-jeffreylau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Result of nix-review:
+###### Description of changes
 
-```bash
-1 package built:
-tfupdate
-[nix-shell:~/.cache/nixpkgs-review/pr-241432]$ tfupdate --version
-0.7.0
-```
+- version update
+- Package has been renamed from 'sexp' to 'sexpp' at the same time.
 
-LGTM
+###### To inspect upstream changes
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+  -  [Release on GitHub](https://github.com/rnpgp/sexpp/releases/tag/v0.8.7)
+
+  -  [Compare changes on GitHub](https://github.com/rnpgp/sexpp/compare/v0.8.6...v0.8.7)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241442
+base-commit: 82268b7ea9ebeccd4983c581030f52ad1f6a1f85
