@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Tue, 04 Jul 2023 11:16:33 +0000
-Message-ID: <238101.c1620054994@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] NetBox: 3.5.0 -> 3.5.3
+Date: Tue, 04 Jul 2023 13:23:57 +0000
+Message-ID: <238074.merged.1688477037@nixpkgs.nixlore.dev>
+In-Reply-To: <238074@nixpkgs.nixlore.dev>
+References: <238074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1620054994
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238074
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this also happens in Arch, Fedora, OpenSUSE and KDE Neon: https://github.com/ValveSoftware/steam-for-linux/issues?q=is%3Aissue+-vgui+created%3A%3E%3D2023-06-22
-
-**EDIT**: For most accurate logs, check `~/.local/share/Steam/logs/steamwebhelper.log`.
+Merged into release-23.05 as b0d00eb23e50d134637a895240b60b598460aad2.
