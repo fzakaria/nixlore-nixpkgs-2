@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zine: 0.15.0 -> 0.16.0
-Date: Tue, 04 Jul 2023 16:47:06 +0000
-Message-ID: <241521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zine: 0.15.0 -> 0.16.0
+Date: Tue, 04 Jul 2023 16:47:07 +0000
+Message-ID: <241521.patch.a16711996ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <241521@nixpkgs.nixlore.dev>
+References: <241521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241521/commits/a16711996ec5738941ae45bb0c2d7e5d5327921b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://diff.rs/zine/0.15.0/0.16.0
 
 Changelog: https://github.com/zineland/zine/releases/tag/v0.16.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241521
-base-commit: f50ca4172a82b27a7782ae304d6977a772dcc09d
+ pkgs/applications/misc/zine/default.nix | 16 +++++++++-------
+ pkgs/top-level/all-packages.nix         |  4 +---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/zine/default.nix b/pkgs/applications/misc/zine/default.nix
+index 40732e9005ad..863ab7f618ba 100644
+--- a/pkgs/applications/misc/zine/default.nix
++++ b/pkgs/applications/misc/zine/default.nix
+@@ -4,27 +4,29 @@
+ , pkg-config
+ , openssl
+ , stdenv
+-, CoreServices
+-, Security
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zine";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-81aCSIsgi7R4KmH1wvDYJJ1WX1vpT1n20XXSs+pHT54=";
++    hash = "sha256-pUoMMgZQ+oDs9Yhc1rQuy9cUWiR800DlIe8wxQjnIis=";
+   };
+ 
+-  cargoHash = "sha256-QRxh67WKRUukKGbKQHwWYdDSazN+2g/kf2A3BgePOUM=";
++  cargoHash = "sha256-dXq8O0jVpr0xxvLTrsLJbiyyOMXXtEz7OMINqDEfG4U=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+   ];
+ 
+-  buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
+ 
+   meta = with lib; {
+     description = "A simple and opinionated tool to build your own magazine";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index adf11f1fc75b..469a60525214 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36211,9 +36211,7 @@ with pkgs;
+ 
+   zim = callPackage ../applications/office/zim { };
+ 
+-  zine = callPackage ../applications/misc/zine {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+-  };
++  zine = callPackage ../applications/misc/zine { };
+ 
+   zita-ajbridge = callPackage ../applications/audio/zita-ajbridge { };
+ 
