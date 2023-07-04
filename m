@@ -1,38 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jacob-swanson" <jacob-swanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotrue-supabase: 2.77.1 -> 2.78.0
-Date: Tue, 04 Jul 2023 05:05:59 +0000
-Message-ID: <241412.patch.80d1952b0130@nixpkgs.nixlore.dev>
-In-Reply-To: <241412@nixpkgs.nixlore.dev>
-References: <241412@nixpkgs.nixlore.dev>
+Subject: klipper-firmware not working due to missing board-link directory
+Date: Tue, 04 Jul 2023 05:07:06 +0000
+Message-ID: <241413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241412/commits/80d1952b0130d453aa643bbf09f79fce51a267f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241413
+X-GitHub-Login: jacob-swanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gotrue/supabase.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I am attempting to flash my SKR Mini E3 V3 from my raspberry pi using the `klipper-flash-mcu` command, but it's not working correctly. It seems that some files are missing from the nix store.
 
-diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
-index 4658353d131f..1a0787c874cb 100644
---- a/pkgs/tools/security/gotrue/supabase.nix
-+++ b/pkgs/tools/security/gotrue/supabase.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gotrue";
--  version = "2.77.1";
-+  version = "2.78.0";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/CHbs/GZt8E+/XVTJWQZeEpIRHYO1pQ0u5h9tOQSFdg=";
-+    hash = "sha256-1BINewYK6dDyzhrt3lhTb3KeYm2xlux3nyQOO348CMM=";
-   };
- 
-   vendorHash = "sha256-S/uedmoqTOmbIeotdky+s/eENDi2knKIW0rMMcQr2zU=";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+I've setup Klipper with the following config:
+```nix
+services.klipper = {
+    enable = true;
+    firmwares = {
+      mcu = {
+        enable = true;
+        configFile = ./firmware.cfg;
+        serial = "/dev/ttyACM0";
+      };
+    };
+    configFile = ./klipper.cfg;
+  };
+```
+
+Then on my pi, when I run `klipper-flash-mcu`:
+```console
+[root@voron-v0:~]# klipper-flash-mcu 
+make: Entering directory '/nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source'
+sh: line 1: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link: Read-only file system
+Makefile:103: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link: No such file or directory
+make: *** [Makefile:101: /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24/board-link] Error 1
+make: Leaving directory '/nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source'
+```
+
+### Expected behavior
+`klipper-flash-mcu` flashes the mcu.
+
+### Additional context
+
+I'm using [colmena](https://github.com/zhaofengli/colmena) to apply the changes, and I have `deployment.buildOnTarget = true` set since the other machine is x86.
+
+Contents of the kipper firmware directory
+```console
+[root@voron-v0:~]# ls /nix/store/vlw3mh75hqam27l78rdg3p46m4fmvjdj-klipper-firmware-mcu-unstable-2023-04-24
+config  klipper.bin  klipper.elf
+```
+
+
+### Notify maintainers
+
+@vtuan10 
+
+### Metadata
+
+```console
+[root@voron-v0:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.36, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241413
