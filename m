@@ -1,27 +1,15 @@
 From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rotp: init at 1.04
-Date: Tue, 04 Jul 2023 19:11:37 +0000
-Message-ID: <213867.rc1252297927@nixpkgs.nixlore.dev>
-In-Reply-To: <213867.rc1249568718@nixpkgs.nixlore.dev>
-References: <213867@nixpkgs.nixlore.dev> <213867.rc1249568718@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 19:17:21 +0000
+Message-ID: <213867.c1620638139@nixpkgs.nixlore.dev>
+In-Reply-To: <213867@nixpkgs.nixlore.dev>
+References: <213867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#discussion_r1252297927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213867#issuecomment-1620638139
 X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/rotp/default.nix b/pkgs/games/rotp/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ jdk makeWrapper ];
-> +
-> +  # By default, the game tries to write to the java class path. If that fails
-> +  # (and it always does, since they are in the read-only nix store), it won't
-> +  # launch.
-> +  patches = [ ./0001-store-config-and-saves-in-XDG_CONFIG_HOME.patch ];
-
-Yeah, upstreaming would be nice but unfortunately the repo looks abandoned.
+@SuperSandro2000 Thanks for your detailed review.
