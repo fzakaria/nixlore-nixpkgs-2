@@ -1,49 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nss: update passthru tests for firefox-esr-115
-Date: Tue, 04 Jul 2023 14:08:29 +0000
-Message-ID: <241495.patch.d5a2096e36d4@nixpkgs.nixlore.dev>
-In-Reply-To: <241495@nixpkgs.nixlore.dev>
-References: <241495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-esr-102-unwrapped: 102.12.0esr -> 102.13.0esr
+Date: Tue, 04 Jul 2023 14:10:31 +0000
+Message-ID: <241496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241495/commits/d5a2096e36d46dc0b032528f6252b394370ee6f4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241496
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ties the logic to the version of the nss_latest attribute, so we get a
-stable relationship.
+https://www.mozilla.org/en-US/firefox/102.13.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2023-23/
 
-(cherry picked from commit cb3762857d1aa0951b3bd4b427994eab9002e517)
+Fixes: CVE-2023-37201, CVE-2023-37202, CVE-2023-37207, CVE-2023-37208,
+       CVE-2023-37211
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/nss/generic.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 04f0924bd3a3..80a8df30f447 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -16,6 +16,7 @@
-   # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
-   enableFIPS ? false
- , nixosTests
-+, nss_latest
- }:
- 
- let
-@@ -184,10 +185,10 @@ stdenv.mkDerivation rec {
- 
-   passthru.updateScript = ./update.sh;
- 
--  passthru.tests = lib.optionalAttrs (lib.versionOlder version "3.69") {
--    inherit (nixosTests) firefox-esr-91;
--  } // lib.optionalAttrs (lib.versionAtLeast version "3.69") {
--    inherit (nixosTests) firefox firefox-esr-102;
-+  passthru.tests = lib.optionalAttrs (lib.versionOlder version nss_latest.version) {
-+    inherit (nixosTests) firefox-esr-102;
-+  } // lib.optionalAttrs (lib.versionAtLeast version nss_latest.version) {
-+    inherit (nixosTests) firefox firefox-esr-115;
-   };
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/241496
+base-commit: 5aac3cc9ef7304a5cdccba49fb174090ad2636a4
