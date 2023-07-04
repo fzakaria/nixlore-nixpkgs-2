@@ -1,45 +1,29 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symfony-cli: add meta.mainProgram
-Date: Tue, 04 Jul 2023 09:23:15 +0000
-Message-ID: <241449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symfony-cli: add meta.mainProgram
+Date: Tue, 04 Jul 2023 09:23:16 +0000
+Message-ID: <241449.patch.9cf1e8c11113@nixpkgs.nixlore.dev>
+In-Reply-To: <241449@nixpkgs.nixlore.dev>
+References: <241449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241449/commits/9cf1e8c111137e582c7bd96de8cc1b63b5be93a7
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding `meta.mainProgram` will allow symfony-cli to be run from `nix run` as it does not match the derivation `pname`.
-
-Currently it has the following output:
-```bash
-$ nix run nixpkgs#symfony-cli new foo
-error: unable to execute '/nix/store/9szxdim4wkiwkpfwwk45ahq9kn8037gp-symfony-cli-5.5.6/bin/symfony-cli': No such file or directory
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241449
-base-commit: d9c0d0ddfb3dac5bd5e1e564f48c87c86d1def97
+ pkgs/development/tools/symfony-cli/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+index 220c9504326c..f17f00e79da3 100644
+--- a/pkgs/development/tools/symfony-cli/default.nix
++++ b/pkgs/development/tools/symfony-cli/default.nix
+@@ -32,5 +32,6 @@ buildGoModule rec {
+     homepage = "https://github.com/symfony-cli/symfony-cli";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ drupol ];
++    mainProgram = "symfony";
+   };
+ }
