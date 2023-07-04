@@ -1,17 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Mayeu" <Mayeu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxd: enable support for experimental LXD UI
-Date: Tue, 04 Jul 2023 15:21:46 +0000
-Message-ID: <241314.c1620438806@nixpkgs.nixlore.dev>
-In-Reply-To: <241314@nixpkgs.nixlore.dev>
-References: <241314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.20.0 -> 0.21.0
+Date: Tue, 04 Jul 2023 15:24:11 +0000
+Message-ID: <241481.c1620441708@nixpkgs.nixlore.dev>
+In-Reply-To: <241481@nixpkgs.nixlore.dev>
+References: <241481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241314#issuecomment-1620438806
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241481#issuecomment-1620441708
+X-GitHub-Login: Mayeu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (also @adamcstephens love the look of that wrapper
-
-If you get a chance, please test it out and give a review. I need some approvals. :)
+@Luflosi I didn't realise ofborg would automatically re-asked a review. The current change for the module don't yet work as I'm getting this error when evaluating:
+```
+error: evaluation aborted with the following error message: 'cannot find attribute `services.kubo.settings.Experimental.AcceleratedDHTClient''
+```
