@@ -1,15 +1,15 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] odig: Init at 0.0.9
-Date: Tue, 04 Jul 2023 14:04:48 +0000
-Message-ID: <241493.r1512958610@nixpkgs.nixlore.dev>
-In-Reply-To: <241493@nixpkgs.nixlore.dev>
-References: <241493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-esr-115-unwrapped: init at 115.0esr
+Date: Tue, 04 Jul 2023 14:07:48 +0000
+Message-ID: <241196.merged.1688479668@nixpkgs.nixlore.dev>
+In-Reply-To: <241196@nixpkgs.nixlore.dev>
+References: <241196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493#pullrequestreview-1512958610
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241196
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @vbgl as you maintain other topkg packages.
+Merged into master as 8688964d3177bab40af437dbfedd5df8557e6a96.
