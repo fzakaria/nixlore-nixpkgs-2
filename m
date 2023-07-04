@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcxdumptool: 6.3.0 -> 6.3.1
-Date: Tue, 04 Jul 2023 13:45:26 +0000
-Message-ID: <241453.merged.1688478326@nixpkgs.nixlore.dev>
-In-Reply-To: <241453@nixpkgs.nixlore.dev>
-References: <241453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.50.2 -> 0.51.0
+Date: Tue, 04 Jul 2023 13:46:13 +0000
+Message-ID: <241461.merged.1688478373@nixpkgs.nixlore.dev>
+In-Reply-To: <241461@nixpkgs.nixlore.dev>
+References: <241461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241461
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8b059d8b52a4f89233e29b3c420e841004da347.
+Merged into master as 1c5a3710a47e31c4381bca7831692cdf4e6929e8.
