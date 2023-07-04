@@ -1,47 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wagyu: update tag to disambiguate revision
-Date: Tue, 04 Jul 2023 07:18:26 +0000
-Message-ID: <241430.patch.1a6370f64c97@nixpkgs.nixlore.dev>
-In-Reply-To: <241430@nixpkgs.nixlore.dev>
-References: <241430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slowlorust: fix build on darwin
+Date: Tue, 04 Jul 2023 07:24:02 +0000
+Message-ID: <241431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241430/commits/1a6370f64c97a65c1422bf467575b47116c33a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241431
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wagyu/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/wagyu/default.nix b/pkgs/tools/misc/wagyu/default.nix
-index 59748992dae0..dfcefa56b6ff 100644
---- a/pkgs/tools/misc/wagyu/default.nix
-+++ b/pkgs/tools/misc/wagyu/default.nix
-@@ -5,19 +5,19 @@ rustPlatform.buildRustPackage rec {
-   version = "0.6.1";
- 
-   src = fetchFromGitHub {
--    owner = "ArgusHQ";
-+    owner = "AleoHQ";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1646j0lgg3hhznifvbkvr672p3yqlcavswijawaxq7n33ll8vmcn";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ltWNKB3DHtwVVzJyvRWj2I8rjsl7ru2i/RCO9yiQhpg=";
-   };
- 
--  cargoSha256 = "10al0j8ak95x4d85lzphgq8kmdnb809l6gahfp5miyvsfd4dxmpi";
-+  cargoHash = "sha256-8dbeSHN6+1jLdVA9QxNAy7Y6EX7wflpQI72kqZAEVIE=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
-   meta = with lib; {
-     description = "Rust library for generating cryptocurrency wallets";
--    homepage = "https://github.com/ArgusHQ/wagyu";
-+    homepage = "https://github.com/AleoHQ/wagyu";
-     license = with licenses; [ mit asl20 ];
-     maintainers = [ maintainers.offline ];
-   };
+It builds by adding the `Security` package.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241431
+base-commit: f3a2296445df5ca6b8aa6aac6132365c0735c751
