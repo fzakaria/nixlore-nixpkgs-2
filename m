@@ -1,25 +1,43 @@
-From: "shkarupa" <shkarupa@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vim-terminator
-Date: Tue, 04 Jul 2023 21:45:08 +0000
-Message-ID: <241561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lemmy: limit impurity by secrets
+Date: Tue, 04 Jul 2023 21:55:37 +0000
+Message-ID: <241562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241561
-X-GitHub-Login: shkarupa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241562
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This PR attempts to solve the problems discovered in #241200.
 
-Vim-terminator runs your current file. Out of the box it comes with support for 47 languages and can be extended for any vim file type. Using
+###### Description of changes
 
-**Metadata**
+Split `services.lemmy.secretFile` into
+multiple options to allow only secrets.
 
-* homepage URL: https://github.com/erietz/vim-terminator
-* source URL: https://github.com/erietz/vim-terminator
-* license: gpl3
-* platforms: unix, linux, darwin
+###### Things done
+
+- Built on platform(s)
+  - [✓] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [✓] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [✓] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241561
+GitHub: https://github.com/NixOS/nixpkgs/pull/241562
+base-commit: 94c52940c4275d62d2609ae2cb16b165549d2882
