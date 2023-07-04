@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.10.8 -> 0.10.9
-Date: Tue, 04 Jul 2023 19:34:43 +0000
-Message-ID: <239083.rc1252307393@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 19:39:49 +0000
+Message-ID: <239083.rc1252309295@nixpkgs.nixlore.dev>
 In-Reply-To: <239083.rc1252306943@nixpkgs.nixlore.dev>
 References: <239083@nixpkgs.nixlore.dev> <239083.rc1252306943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239083#discussion_r1252307393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239083#discussion_r1252309295
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      )"
 > +      sed -i -ze "s|$sedSearch|$sedReplace|g" $out/Cargo.lock
 
-The crate hasn't been updated in ages and I want to get upstream off of it altogether
+It's on my todo list to get upstream on another crate, but unfortunately all of the crates I surveyed wouldn't quite have a one-to-one mapping with the color names in this crate. I'll probably just open an issue asking what they would prefer to do about it
 
-Doing it as a patch is actually more of a pain for updating because it would cause surrounding diff conflicts when this one dependency doesn't actually change
+I've also considered forking it and uploading my own crate to crates.io, but that would probably seem more suspicious to the gst-plugins-rs project and I was really hoping the original maintainer would just respond to https://github.com/annymosse/color-name/pull/2 and avoid these contingencies...
