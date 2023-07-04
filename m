@@ -1,63 +1,40 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixVersions.nix_2_15 and nixVersions.nix_2_16 crash on darwin
-Date: Tue, 04 Jul 2023 21:40:39 +0000
-Message-ID: <241559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] betterbird: 102.8.0-bb30 -> 102.12.0-bb37
+Date: Tue, 04 Jul 2023 21:40:42 +0000
+Message-ID: <241560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241559
-X-GitHub-Login: dbarrosop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-nixVersions.nix_2_15 and nixVersions.nix_2_16 crash on darwin
+Closes #239531
 
-### Steps To Reproduce
+###### Things done
 
-```console
-$ nix-shell -p nixVersions.nix_2_16 --run nix --version
-
-[nix-shell:~]$ nix --version
-dyld[35096]: missing symbol called
-Abort trap: 6
-```
-
-Same with `nix_2_15`. Prior to that they seem to work fine.
-
-### Expected behavior
-
-I'd expect those to work
-
-### Screenshots
-
-N/A
-
-### Additional context
-
-N/A
-
-### Notify maintainers
-
-@eelco @lovesegfault @artturin
-
-### Metadata
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
-warning: Nix search path entry '/Users/dbarroso/.nixpkgs/overlays/' does not exist, ignoring
-dyld[49946]: missing symbol called
- - system: `0`
- - host os: `Darwin 22.5.0, macOS 13.4.1`
- - multi-user?: `no`
- - sandbox: `yes`
-dyld[49983]: missing symbol called
- - version: `0`
-dyld[49987]: missing symbol called
-```
-
-Looks like all `nix-*` break due to the same issue. If it helps, i just ran `nix-channel --update` and I am following nixpkgs-unstable.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241559
+GitHub: https://github.com/NixOS/nixpkgs/pull/241560
+base-commit: 2a7df274ec44e1b126441dc0946ddf6797b3e720
