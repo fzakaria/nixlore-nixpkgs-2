@@ -1,13 +1,13 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] slipstream: init at 1.9.1
-Date: Tue, 04 Jul 2023 15:19:11 +0000
-Message-ID: <237651.rc1252159191@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2023 15:22:03 +0000
+Message-ID: <237651.rc1252161680@nixpkgs.nixlore.dev>
 In-Reply-To: <237651.rc1251613131@nixpkgs.nixlore.dev>
 References: <237651@nixpkgs.nixlore.dev> <237651.rc1251613131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1252159191
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237651#discussion_r1252161680
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    makeWrapper ${jdk}/bin/java $out/bin/${pname} \
 > +      --run 'echo $XDG_DATA_HOME > $HOME/debug' \
 
-? Nope. Sorry, I'm a bit confused, but how would it be possible to run this without `makeWrapper`? I thought this was in the same vein as what you suggested :)
+I am only speaking about this line: `--run 'echo $XDG_DATA_HOME > $HOME/debug' \`
