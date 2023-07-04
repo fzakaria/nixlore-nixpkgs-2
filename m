@@ -1,40 +1,51 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/filesystems: init squashfs
-Date: Tue, 04 Jul 2023 15:31:14 +0000
-Message-ID: <241506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/filesystems: init squashfs
+Date: Tue, 04 Jul 2023 15:31:15 +0000
+Message-ID: <241506.patch.58022e0fd592@nixpkgs.nixlore.dev>
+In-Reply-To: <241506@nixpkgs.nixlore.dev>
+References: <241506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241506/commits/58022e0fd5922a2814146b38eecb728b737bcfee
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add builtin support for squashfs so users do not have to manually specify the correct kernel module in initrd anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241506
-base-commit: 5aac3cc9ef7304a5cdccba49fb174090ad2636a4
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/tasks/filesystems/squashfs.nix | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 nixos/modules/tasks/filesystems/squashfs.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bd715535dd6a..6eb6b2e54b22 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1406,6 +1406,7 @@
+   ./tasks/filesystems/nfs.nix
+   ./tasks/filesystems/ntfs.nix
+   ./tasks/filesystems/reiserfs.nix
++  ./tasks/filesystems/squashfs.nix
+   ./tasks/filesystems/unionfs-fuse.nix
+   ./tasks/filesystems/vboxsf.nix
+   ./tasks/filesystems/vfat.nix
+diff --git a/nixos/modules/tasks/filesystems/squashfs.nix b/nixos/modules/tasks/filesystems/squashfs.nix
+new file mode 100644
+index 000000000000..10d45a21d3ca
+--- /dev/null
++++ b/nixos/modules/tasks/filesystems/squashfs.nix
+@@ -0,0 +1,13 @@
++{ config, lib, ... }:
++
++let
++
++  inInitrd = lib.any (fs: fs == "squashfs") config.boot.initrd.supportedFilesystems;
++
++in
++
++{
++
++  boot.initrd.availableKernelModules = lib.mkIf inInitrd [ "squashfs" ];
++
++}
