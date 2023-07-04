@@ -1,34 +1,22 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.ITree:_5.1.0_=E2=86=92_5.1.1?=
-Date: Tue, 04 Jul 2023 17:11:28 +0000
-Message-ID: <241527.patch.196a6fe4dfc8@nixpkgs.nixlore.dev>
-In-Reply-To: <241527@nixpkgs.nixlore.dev>
-References: <241527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add script for checking unstable version strings
+Date: Tue, 04 Jul 2023 17:13:04 +0000
+Message-ID: <241428.rc1252239893@nixpkgs.nixlore.dev>
+In-Reply-To: <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
+References: <241428@nixpkgs.nixlore.dev> <241428.patch.a3f7ac51b91e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241527/commits/196a6fe4dfc8ec22ba0baf1c5931ad10ca7febbe
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241428#discussion_r1252239893
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/ITree/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -224,6 +224,8 @@ There are a few naming guidelines:
+>  
+>  Example: Given a project had its latest releases `2.2` in November 2021, and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
+>  
+> +(Reviewers: you can often check that a package's unstable version is correct, or get a suggestion for what to use instead, by running `maintainers/scripts/check-unstable-version.sh $PR_NUMBER`. This script isn't foolproof; common sense and this manual take precedence.)
 
-diff --git a/pkgs/development/coq-modules/ITree/default.nix b/pkgs/development/coq-modules/ITree/default.nix
-index ae43722a5e6d..df41ab6e1618 100644
---- a/pkgs/development/coq-modules/ITree/default.nix
-+++ b/pkgs/development/coq-modules/ITree/default.nix
-@@ -5,9 +5,10 @@ mkCoqDerivation rec {
-   owner = "DeepSpec";
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.version [
--    { case = range "8.13" "8.17";  out = "5.1.0"; }
-+    { case = range "8.13" "8.17";  out = "5.1.1"; }
-     { case = range "8.10" "8.16";  out = "4.0.0"; }
-   ] null;
-+  release."5.1.1".sha256 = "sha256-VlmPNwaGkdWrH7Z6DGXRosGtjuuQ+FBiGcadN2Hg5pY=";
-   release."5.1.0".sha256 = "sha256-ny7Mi1KgWADiFznkNJiRgD7Djc5SUclNgKOmWRxK+eo=";
-   release."4.0.0".sha256 = "0h5rhndl8syc24hxq1gch86kj7mpmgr89bxp2hmf28fd7028ijsm";
-   releaseRev = v: "${v}";
+Please link to that file on GitHub, otherwise one has to do manual steps to find out details.
