@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimix-cursor-theme: init at 2020-02-24
-Date: Tue, 04 Jul 2023 02:51:59 +0000
-Message-ID: <241054.r1511962576@nixpkgs.nixlore.dev>
-In-Reply-To: <241054@nixpkgs.nixlore.dev>
-References: <241054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86-video-vmware 13.3.0 -> 13.4.0
+Date: Tue, 04 Jul 2023 02:59:39 +0000
+Message-ID: <240587.c1619396539@nixpkgs.nixlore.dev>
+In-Reply-To: <240587@nixpkgs.nixlore.dev>
+References: <240587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241054#pullrequestreview-1511962576
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240587#issuecomment-1619396539
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thanks for contributing!
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Superseded by https://github.com/NixOS/nixpkgs/pull/241052
