@@ -1,39 +1,34 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencolorio-2.2.0.drv, prevents blender-3.5.1.drv and system-path.drv from building
-Date: Tue, 04 Jul 2023 15:52:21 +0000
-Message-ID: <241125.c1620477216@nixpkgs.nixlore.dev>
-In-Reply-To: <241125@nixpkgs.nixlore.dev>
-References: <241125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.immutabledict: 2.2.4 -> 2.2.5
+Date: Tue, 04 Jul 2023 15:53:53 +0000
+Message-ID: <241477.c1620479079@nixpkgs.nixlore.dev>
+In-Reply-To: <241477@nixpkgs.nixlore.dev>
+References: <241477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241125#issuecomment-1620477216
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241477#issuecomment-1620479079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're using a flake, this is how I was able to mitigate this until it's fixed.
+Result of `nixpkgs-review pr 241477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I rolled back the changes from #238978 in a branch on my fork, and used it as an overlay for the affected packages like this:
-```nix
-  inputs = {
-    ...
-    nixpkgs-colorio-fix.url =
-      "github:cafkafk/nixpkgs/cafkafkdev-colorio-downgrade";
-    ...
-  };
-```
+  16 packages built:
 
-This is how you would add them to your overlay:
-```nix
-overlay = final: prev: {
-  ...
-  inherit (nixpkgs-colorio-fix.legacyPackages.${prev.system})
-    zlib-ng minizip-ng;
-  ...
-}
-```
-
-Ofc, depending on how you do stuff, you'll have to fiddle with it a bit to get it to work.
-
-I found this helpful: https://astrid.tech/2022/11/03/0/overlay-nixpkgs-pr/
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse.dist
+- mozphab
+- mozphab.dist
+- octoprint
+- octoprint.dist
+- python310Packages.immutabledict
+- python310Packages.immutabledict.dist
+- python311Packages.immutabledict
+- python311Packages.immutabledict.dist
