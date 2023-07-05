@@ -1,106 +1,38 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] linux_6_4: init at 6.4
-Date: Wed, 05 Jul 2023 23:05:20 +0000
-Message-ID: <241788.patch.8dd9a25ceb04@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] electron-mail: 5.1.6 -> 5.1.8
+Date: Wed, 05 Jul 2023 23:05:21 +0000
+Message-ID: <241788.patch.815e01ac0997@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/8dd9a25ceb0499d0bcbf8c9a6448de4b9e9b562e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/815e01ac09973e09c826a18444af688a6abc175a
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Email release: https://lwn.net/Articles/936310/
-Kernel Newbies: https://kernelnewbies.org/Linux_6.4
-
-linux_latest is bumped to linux_6_4 now.
-
-(cherry picked from commit 07f4d077d7a5057c19857ccd957445096f978d34)
+(cherry picked from commit c203643b82fc99785be7eb3559838e003382eb7f)
 ---
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 18 ++++++++++++++++++
- pkgs/top-level/aliases.nix                  |  2 ++
- pkgs/top-level/linux-kernels.nix            | 10 +++++++++-
- 3 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/kernel/linux-6.4.nix
+ .../networking/mailreaders/electron-mail/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-new file mode 100644
-index 000000000000..b90750b3b8fb
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-@@ -0,0 +1,18 @@
-+{ lib, fetchurl, buildLinux, ... } @ args:
-+
-+with lib;
-+
-+buildLinux (args // rec {
-+  version = "6.4";
-+
-+  # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-+  modDirVersion = versions.pad 3 version;
-+
-+  # branchVersion needs to be x.y
-+  extraMeta.branch = versions.majorMinor version;
-+
-+  src = fetchurl {
-+    url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
-+    sha256 = "sha256-j6BYjwws7KRMrHeg45ukjJ8AprncaXYcAqXT76yNp/M=";
-+  };
-+} // (args.argsOverride or { }))
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dc0c012a7333..8a5eefed0df3 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -927,6 +927,7 @@ mapAliases ({
-   linuxPackages_6_1 = linuxKernel.packages.linux_6_1;
-   linuxPackages_6_2 = linuxKernel.packages.linux_6_2;
-   linuxPackages_6_3 = linuxKernel.packages.linux_6_3;
-+  linuxPackages_6_4 = linuxKernel.packages.linux_6_4;
-   linuxPackages_hardkernel_4_14 = linuxKernel.packages.hardkernel_4_14;
-   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
-   linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
-@@ -950,6 +951,7 @@ mapAliases ({
-   linux_6_1 = linuxKernel.kernels.linux_6_1;
-   linux_6_2 = linuxKernel.kernels.linux_6_2;
-   linux_6_3 = linuxKernel.kernels.linux_6_3;
-+  linux_6_4 = linuxKernel.kernels.linux_6_4;
-   linuxPackages_mptcp = throw "'linuxPackages_mptcp' has been moved to https://github.com/teto/mptcp-flake"; # Converted to throw 2022-10-04
-   linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake"; # Converted to throw 2022-10-04
-   linux_mptcp_95 = throw "'linux_mptcp_95' has been moved to https://github.com/teto/mptcp-flake"; # Converted to throw 2022-10-04
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index f2fad5895ede..217859245c81 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -187,6 +187,13 @@ in {
-       ];
-     };
+diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+index 20f3597b1517..a7b51585e3a0 100644
+--- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+@@ -2,12 +2,12 @@
  
-+    linux_6_4 = callPackage ../os-specific/linux/kernel/linux-6.4.nix {
-+      kernelPatches = [
-+        kernelPatches.bridge_stp_helper
-+        kernelPatches.request_key_helper
-+      ];
-+    };
-+
-     linux_testing = let
-       testing = callPackage ../os-specific/linux/kernel/linux-testing.nix {
-         kernelPatches = [
-@@ -570,6 +577,7 @@ in {
-     linux_5_15 = recurseIntoAttrs (packagesFor kernels.linux_5_15);
-     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
-     linux_6_3 = recurseIntoAttrs (packagesFor kernels.linux_6_3);
-+    linux_6_4 = recurseIntoAttrs (packagesFor kernels.linux_6_4);
-   } // lib.optionalAttrs config.allowAliases {
-     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
-     linux_5_18 = throw "linux 5.18 was removed because it reached its end of life upstream"; # Added 2022-09-17
-@@ -638,7 +646,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_6_1;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_6_3;
-+    linux_latest = packages.linux_6_4;
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_6_1;
+ let
+   pname = "electron-mail";
+-  version = "5.1.6";
++  version = "5.1.8";
+   name = "ElectronMail-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
+-    sha256 = "sha256-lsXVsx7U43czWFWxAgwTUYTnUXSL4KPFnXLzUklieAo=";
++    sha256 = "sha256-btqlxFrQUyb728i99IE65A9jwEFNvJ5b6zji0kwwATU=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit name src; };
