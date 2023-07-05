@@ -1,12 +1,12 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 19:23:43 +0000
-Message-ID: <241741.rc1253532478@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 19:24:35 +0000
+Message-ID: <241741.rc1253533442@nixpkgs.nixlore.dev>
 In-Reply-To: <241741.rc1253502214@nixpkgs.nixlore.dev>
 References: <241741@nixpkgs.nixlore.dev> <241741.rc1253502214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253532478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253533442
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation (attrs // {
 
-@figsoda would it look like:
-
-```nix
-{ strictDeps ? true,  ... }@attrs:
-
-stdenv.mkDerivation {
-...
-} // attrs
-```
+This is mostly taken from buildNimPackage so I don't know why the attribute merge is there
