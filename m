@@ -1,39 +1,86 @@
-From: "exploitoverload" <exploitoverload@users.noreply.github.com>
+From: "exploitoverload" <me@exploitoverload.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bloodhound-python: init at 1.0.1
-Date: Wed, 05 Jul 2023 17:48:52 +0000
-Message-ID: <241726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bloodhound-python: init at 1.0.1
+Date: Wed, 05 Jul 2023 17:48:53 +0000
+Message-ID: <241726.patch.af50c21d65ab@nixpkgs.nixlore.dev>
+In-Reply-To: <241726@nixpkgs.nixlore.dev>
+References: <241726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241726/commits/af50c21d65abf561338741b4a278d16ebb4a7754
 X-GitHub-Login: exploitoverload
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds BloodHound.py (also called bloodhound-python) - is an ingestor for Bloodhound written in python that runs on the attacker machine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241726
-base-commit: 7f76939485a8487141f1d88942d65f03a2fa3d46
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../security/bloodhound-python/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/security/bloodhound-python/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8efdbc44f19d..4fa2a84a18d2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5147,6 +5147,12 @@
+       fingerprint = "FC1D 3E4F CBCA 80DF E870  6397 C811 6E3A 0C1C A76A";
+     }];
+   };
++  exploitoverload = {
++    email = "nix@exploitoverload.com";
++    github = "exploitoverload";
++    githubId = 99678549;
++    name = "Asier Armenteros";
++  };
+   extends = {
+     email = "sharosari@gmail.com";
+     github = "ImExtends";
+diff --git a/pkgs/tools/security/bloodhound-python/default.nix b/pkgs/tools/security/bloodhound-python/default.nix
+new file mode 100644
+index 000000000000..ba06679b5f00
+--- /dev/null
++++ b/pkgs/tools/security/bloodhound-python/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchFromGitHub, python3 }:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "bloodhound-python";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "fox-it";
++    repo = "BloodHound.py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-K74VntcRcIgKu48JhLuWeFcqPQg7vurd0+H1e6Kk3Rg=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    impacket
++    ldap3
++    dnspython
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++      description = "Python based ingestor for BloodHound, based on Impacket.";
++      homepage = "https://github.com/fox-it/BloodHound.py";
++      platforms = [ "x86_64-linux" ]; 
++      license = licenses.mit;
++      maintainers = with maintainers; [ exploitoverload ];
++    };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e60adcfe1bc4..cdf7ac2117b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -348,6 +348,8 @@ with pkgs;
+ 
+   blst = callPackage ../development/libraries/blst { };
+ 
++  bloodhound-python = callPackage ../tools/security/bloodhound-python { };
++
+   bodyclose = callPackage ../development/tools/bodyclose { };
+ 
+   bootstrap-studio = callPackage ../development/web/bootstrap-studio { };
