@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vpuppr: init at 0.9.0
-Date: Wed, 05 Jul 2023 12:36:39 +0000
-Message-ID: <229281.rc1253044716@nixpkgs.nixlore.dev>
-In-Reply-To: <229281.rc1199170502@nixpkgs.nixlore.dev>
-References: <229281@nixpkgs.nixlore.dev> <229281.rc1199170502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krusader: 2.7.2 -> 2.8.0
+Date: Wed, 05 Jul 2023 18:18:24 +0000
+Message-ID: <229267.rc1253470101@nixpkgs.nixlore.dev>
+In-Reply-To: <229267.patch.657a4d4ed145@nixpkgs.nixlore.dev>
+References: <229267@nixpkgs.nixlore.dev> <229267.patch.657a4d4ed145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229281#discussion_r1253044716
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229267#discussion_r1253470101
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/vpuppr-bin/default.nix b/pkgs/applications/graphics/vpuppr-bin/default.nix
-> @@ -0,0 +1,111 @@
+> diff --git a/pkgs/applications/file-managers/krusader/default.nix b/pkgs/applications/file-managers/krusader/default.nix
+> @@ -15,13 +15,18 @@
 > [...]
-> +    cp vpuppr.pck $out/share/vpuppr/
-> +    install -Dm555 vpuppr.x86_64 $out/share/vpuppr/vpuppr.x86_64
-> +
-> +    mkdir -p $out/bin
-> +    ln -s $out/share/vpuppr/vpuppr.x86_64 $out/bin/vpuppr
-> +
-> +    wrapProgram $out/bin/vpuppr \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
+>    src = fetchurl {
+>      url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+> -    hash = "sha256-QaOaQ7PELdHR7K6obfMMr/agYf7MHWb2CFmyo8qXYQk=";
+> +    hash = "sha256-jkzwWpMYsLwbCUGBG5iLLyuwwEoNHjeZghKpGQzywpo=";
+>    };
+>  
+> +  patches = [
+> +    # Fix compilation error due to forceful header include
 
-Can you fix this by hand with patchelf and add a rpath for libudev.so.1?
+This feels a bit hacky because we do have `<KCompletion/kcompletion_version.h>` and `<KArchive/karchive_version.h>` in their respective derivations, but they don't seem to be picked up by the build.
