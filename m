@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.41.0 -> 1.42.0
-Date: Wed, 05 Jul 2023 20:46:49 +0000
-Message-ID: <240439.c1622478635@nixpkgs.nixlore.dev>
-In-Reply-To: <240439@nixpkgs.nixlore.dev>
-References: <240439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdesktopenv: 2.3.2 -> 2.5.1
+Date: Wed, 05 Jul 2023 21:41:37 +0000
+Message-ID: <240320.merged.1688593297@nixpkgs.nixlore.dev>
+In-Reply-To: <240320@nixpkgs.nixlore.dev>
+References: <240320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240439#issuecomment-1622478635
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this update, the nixops 1.7 package is no building. How can I fix it?
+Merged into master as 5e3022fb17bc3f1964e42eceddc73004f6e0ff4f.
