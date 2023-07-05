@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powershell: 7.3.4 -> 7.3.6
-Date: Wed, 05 Jul 2023 17:08:46 +0000
-Message-ID: <241719.patch.5e73a090fbb6@nixpkgs.nixlore.dev>
-In-Reply-To: <241719@nixpkgs.nixlore.dev>
-References: <241719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 22.7.0 -> 23.6.0
+Date: Wed, 05 Jul 2023 17:09:00 +0000
+Message-ID: <241647.c1622162818@nixpkgs.nixlore.dev>
+In-Reply-To: <241647@nixpkgs.nixlore.dev>
+References: <241647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241719/commits/5e73a090fbb63c55e3fd392727a5dc0f30ba5902
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241647#issuecomment-1622162818
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index 2f7bc15c1b3c..9057f168237c 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -10,7 +10,7 @@ let archString = if stdenv.isAarch64 then "arm64"
-     platformHash = {
-       x86_64-darwin = "sha256-FX3OyVzwU+Ms2tgjpZ4dPdjeJx2H5541dQZAjhI3n1U=";
-       aarch64-darwin = "sha256-Dg7FRF5inRnzP6tjDhIgHTJ1J2EQXnegqimZPK574WQ=";
--      x86_64-linux = "sha256-6F1VROE6kk+LLEpdwtQ6vkbkZjP4no0TjTnAqurLmXY=";
-+      x86_64-linux = "sha256-OL+6mqTJFK35+aZLf1gy+FMzBbaWtfA9DD1W+aLYpdw=";
-       aarch64-linux = "sha256-NO4E2TOUIYyUFJmi3zKJzOyP0/rTPTZgJZcebVNkSfk=";
-     }.${stdenv.hostPlatform.system} or (throw "unsupported platform");
-     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
-@@ -21,7 +21,7 @@ let archString = if stdenv.isAarch64 then "arm64"
- in
- stdenv.mkDerivation rec {
-   pname = "powershell";
--  version = "7.3.4";
-+  version = "7.3.6";
- 
-   src = fetchurl {
-     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-${archString}.tar.gz";
+on unstable wayland/sway + nvidia I got
+```
+/xv/x11] Error code: 3, request code: 12, minor code: 0
+[vo/xv/x11] X11 error: BadWindow (invalid Window parameter)
+[vo/xv/x11] Type: 0, display: 0x7fa9c8044950, resourceid: 600002, serial: 24
+[vo/xv/x11] Error code: 3, request code: 12, minor code: 0
+[vo/xv] No Xvideo support found.
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  10 (X_UnmapWindow)
+  Resource id in failed request:  0x600002
+  Serial number of failed request:  40
+  Current serial number in output stream:  44
+```
+on starting a video. Not sure if that was previoulsy the case.
