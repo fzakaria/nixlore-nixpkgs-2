@@ -1,49 +1,58 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] tmuxp: 1.27.0 -> 1.28.1
-Date: Wed, 05 Jul 2023 23:04:39 +0000
-Message-ID: <241788.patch.ee3d8c299c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ath9k-htc-blobless-firmware: use name expected by the kernel
+Date: Wed, 05 Jul 2023 23:04:40 +0000
+Message-ID: <241788.patch.db24a3ffdabc@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/ee3d8c299c484fd661891ef32ca9d1eb65da22d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/db24a3ffdabc338a1bc3731a49836a4c7ceb9743
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cda2e9eda77b7ac635bb8c66297d4024a9f234de)
----
- pkgs/tools/misc/tmuxp/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+The kernel asks for the firmware with the version string in the filename[1], so
+it's not easy to load the "blobs" from this package.
+With this change you can just add the package with a `lib.hiPrio` to
+`hardware.firmware` and it will be loaded correctly.
 
-diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-index 4750897b7801..a7d4176e5861 100644
---- a/pkgs/tools/misc/tmuxp/default.nix
-+++ b/pkgs/tools/misc/tmuxp/default.nix
-@@ -6,17 +6,22 @@ let
- in
- pypkgs.buildPythonApplication rec {
-   pname = "tmuxp";
--  version = "1.27.0";
-+  version = "1.28.1";
+Note: I used symlinks instead of simply renaming the files in order to not
+introduce a breaking change.
+
+(cherry picked from commit cc065fe18a566677be6b2b45954be0b4cef33c61)
+---
+ pkgs/os-specific/linux/firmware/ath9k/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+index 28da48c31cd7..ab342d68c135 100644
+--- a/pkgs/os-specific/linux/firmware/ath9k/default.nix
++++ b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+@@ -9,9 +9,13 @@
+ , enableUnstable ? false
+ }:
  
-   src = pypkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-QAk+rcNYjhAgkJX2fa0bl3dHrB4yyYQ/oNlUX3IQMR8=";
-+    sha256 = "sha256-sNLqUyas6QY11eW/FhkqB6+u4MTqiY1ixvD3BN69Fic=";
-   };
- 
-   # No tests in archive
-   doCheck = false;
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  format = "pyproject";
++let
++  stableVersion = "1.4.0";
++in
 +
-+  nativeBuildInputs = [
-+    pypkgs.poetry-core
-+    installShellFiles
-+  ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ath9k-htc-blobless-firmware";
+-  version = if enableUnstable then "unstable-2022-05-22" else "1.4.0";
++  version = if enableUnstable then "unstable-2022-05-22" else stableVersion;
  
-   propagatedBuildInputs = with pypkgs; [
-     click
+   src = fetchFromGitHub ({
+     owner = "qca";
+@@ -61,7 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dt $out/lib/firmware/ath9k_htc/ target_firmware/*.fw
++    install -Dt "$out/lib/firmware/ath9k_htc/" target_firmware/*.fw
++    # make symlinks so that firmware will be automatically found
++    ln -s htc_7010.fw "$out/lib/firmware/ath9k_htc/htc_7010-${stableVersion}.fw"
++    ln -s htc_9271.fw "$out/lib/firmware/ath9k_htc/htc_9271-${stableVersion}.fw"
+     runHook postInstall
+   '';
+ 
