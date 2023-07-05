@@ -1,30 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.archinfo: 9.2.57 -> 9.2.58
-Date: Wed, 05 Jul 2023 07:18:12 +0000
-Message-ID: <241625.patch.9c76a1225d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.ailment: 9.2.57 -> 9.2.58
+Date: Wed, 05 Jul 2023 07:18:13 +0000
+Message-ID: <241625.patch.055e295f0f7f@nixpkgs.nixlore.dev>
 In-Reply-To: <241625@nixpkgs.nixlore.dev>
 References: <241625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241625/commits/9c76a1225d3a2aa6d96e038ecb0d368ae03c9d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241625/commits/055e295f0f7fedb6d912db61d8e563b8c1c45606
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/archinfo/compare/refs/tags/v9.2.57...v9.2.58
+Diff: https://github.com/angr/ailment/compare/refs/tags/v9.2.57...v9.2.58
 ---
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/ailment/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 2451620de24a..4c2edefa45a9 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 89667b79113d..e4c07201ea97 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
 @@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.2.57";
 +  version = "9.2.58";
    format = "pyproject";
@@ -34,8 +34,8 @@ index 2451620de24a..4c2edefa45a9 100644
      owner = "angr";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-6w8xl0lqu8JUfPpMhx57WA5kzX+bgW05i2nAGwQBkcQ=";
-+    hash = "sha256-kKH6+zFtSqM6JUXH6pZboIXtqttMwo3lEADBoehf79o=";
+-    hash = "sha256-W9JvxUkQeHOKCvGeOLWHjyN53NEsiQ+3wDvi0z0VrO0=";
++    hash = "sha256-SlEcDGpIxUDtCAIE8F74h4t1SbMcNiy1OBLmLs/AV+c=";
    };
  
    nativeBuildInputs = [
