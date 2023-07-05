@@ -1,41 +1,41 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edk2: 202302 -> 202305
-Date: Wed, 05 Jul 2023 22:39:14 +0000
-Message-ID: <241786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: 202302 -> 202305
+Date: Wed, 05 Jul 2023 22:39:15 +0000
+Message-ID: <241786.patch.2edeba8e6ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <241786@nixpkgs.nixlore.dev>
+References: <241786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241786/commits/2edeba8e6ca61315478ab265221cd4c4dcebe95b
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/tianocore/edk2/releases/tag/edk2-stable202305
-
-This includes "[[OpenSSL] Update OpenSSL version to version 1.1.1t to include CVE fix](https://bugzilla.tianocore.org/show_bug.cgi?id=4342)".
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241786
-base-commit: 30a8e2f43bd834eaed9a4a32cbbbdd0436351681
+ pkgs/development/compilers/edk2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 4660d563c6b4..34b75b05d87f 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -36,7 +36,7 @@ buildType = if stdenv.isDarwin then
+ 
+ edk2 = buildStdenv.mkDerivation {
+   pname = "edk2";
+-  version = "202302";
++  version = "202305";
+ 
+   patches = [
+     # pass targetPrefix as an env var
+@@ -52,7 +52,7 @@ edk2 = buildStdenv.mkDerivation {
+     repo = "edk2";
+     rev = "edk2-stable${edk2.version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-KZ5bTdaStO2M1hLPx9LsUSMl9NEiZeYMmFiShxCJqJM=";
++    hash = "sha256-htOvV43Hw5K05g0SF3po69HncLyma3BtgpqYSdzRG4s=";
+   };
+ 
+   nativeBuildInputs = [ pythonEnv ];
