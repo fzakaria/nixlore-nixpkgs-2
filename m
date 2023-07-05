@@ -1,44 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.mechanicalsoup: 1.2.0 -> 1.3.0
-Date: Wed, 05 Jul 2023 06:58:02 +0000
-Message-ID: <241611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.mechanicalsoup: add changelog to meta
+Date: Wed, 05 Jul 2023 06:58:03 +0000
+Message-ID: <241611.patch.c438e62013d4@nixpkgs.nixlore.dev>
+In-Reply-To: <241611@nixpkgs.nixlore.dev>
+References: <241611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241611/commits/c438e62013d4fab71a2d210fa8a5fa99146eaa91
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MechanicalSoup/MechanicalSoup/compare/refs/tags/v1.2.0...v1.3.0
-
-Changelog: https://github.com/MechanicalSoup/MechanicalSoup/releases/tag/v1.3.0
-
-Fixes CVE-2023-34457 ([GHSA-x456-3ccm-m6j4](https://github.com/MechanicalSoup/MechanicalSoup/security/advisories/GHSA-x456-3ccm-m6j4))
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241611
-base-commit: d2c6ca9ac230598092dc7566e283bf34c93dfa3a
+ .../python-modules/mechanicalsoup/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
+index 4d68f71d2b06..f7200addb21f 100644
+--- a/pkgs/development/python-modules/mechanicalsoup/default.nix
++++ b/pkgs/development/python-modules/mechanicalsoup/default.nix
+@@ -21,10 +21,18 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "MechanicalSoup";
+     repo = "MechanicalSoup";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-Q5oDAgAZYYUYqjDByXNXFNVKmRyjzIGVE4LN9j8vk4c=";
+   };
+ 
++  postPatch = ''
++    # Is in setup_requires but not used in setup.py
++    substituteInPlace setup.py \
++      --replace "'pytest-runner'" ""
++    substituteInPlace setup.cfg \
++      --replace " --cov --cov-config .coveragerc --flake8" ""
++  '';
++
+   propagatedBuildInputs = [
+     beautifulsoup4
+     lxml
+@@ -38,14 +46,6 @@ buildPythonPackage rec {
+     requests-mock
+   ];
+ 
+-  postPatch = ''
+-    # Is in setup_requires but not used in setup.py
+-    substituteInPlace setup.py \
+-      --replace "'pytest-runner'" ""
+-    substituteInPlace setup.cfg \
+-      --replace " --cov --cov-config .coveragerc --flake8" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "mechanicalsoup"
+   ];
+@@ -53,6 +53,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for automating interaction with websites";
+     homepage = "https://github.com/hickford/MechanicalSoup";
++    changelog = "https://github.com/MechanicalSoup/MechanicalSoup/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jgillich fab ];
+   };
