@@ -1,59 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python311Packages.lru-dict: 1.1.8 -> 1.2.0 (#237706)
-Date: Wed, 05 Jul 2023 21:31:25 +0000
-Message-ID: <241773.patch.ad5092310840@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python310Packages.zigpy-xbee: 0.18.0 -> 0.18.1
+Date: Wed, 05 Jul 2023 21:31:26 +0000
+Message-ID: <241773.patch.c0d822e85bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <241773@nixpkgs.nixlore.dev>
 References: <241773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241773/commits/ad509231084074f7637e4a8c8f78e0c79bc93d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241773/commits/c0d822e85bd45850fb09118617840d6a38dcd4bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amitdev/lru-dict/releases/tag/v1.2.0
+Diff: https://github.com/zigpy/zigpy-xbee/compare/refs/tags/0.18.0...0.18.1
 
-- add changelog to meta
-- disable on unsupported Python releases
+Changelog: https://github.com/zigpy/zigpy-xbee/releases/tag/0.18.1
 ---
- pkgs/development/python-modules/lru-dict/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy-xbee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lru-dict/default.nix b/pkgs/development/python-modules/lru-dict/default.nix
-index 75921e8a8518..7ce32f9cdef5 100644
---- a/pkgs/development/python-modules/lru-dict/default.nix
-+++ b/pkgs/development/python-modules/lru-dict/default.nix
-@@ -2,19 +2,22 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
+index 96b95ee4e640..a44d3c3265bf 100644
+--- a/pkgs/development/python-modules/zigpy-xbee/default.nix
++++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
+@@ -11,7 +11,7 @@
  
- let
-   pname = "lru-dict";
--  version = "1.1.8";
-+  version = "1.2.0";
- in
- buildPythonPackage {
-   inherit pname version;
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-h4vI70Bz5c+5U9/Bz0WF20HouBTAEGq9400A7g0LMRU=";
-+    hash = "sha256-E8VngvGdaN302NsBcAQRkoWWFlFMcGsSbQ3y7HKhG9c=";
+ buildPythonPackage rec {
+   pname = "zigpy-xbee";
+-  version = "0.18.0";
++  version = "0.18.1";
+   # https://github.com/Martiusweb/asynctest/issues/152
+   # broken by upstream python bug with asynctest and
+   # is used exclusively by home-assistant with python 3.8
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy-xbee";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zSaT9WdA4tR8tJAShSzqL+f/nTLQJbeIZnbSBe1EOks=";
++    hash = "sha256-vR+oLshiIYmMdAvir+TGBqVkTGXKAVnUWnQPR3YwuUk=";
    };
  
-   nativeCheckInputs = [
-@@ -28,6 +31,7 @@ buildPythonPackage {
-   meta = with lib; {
-     description = "Fast and memory efficient LRU cache for Python";
-     homepage = "https://github.com/amitdev/lru-dict";
-+    changelog = "https://github.com/amitdev/lru-dict/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-   };
+   buildInputs = [
