@@ -1,21 +1,23 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 22:33:22 +0000
-Message-ID: <241741.rc1253720405@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1253719942@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1253719942@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 22:33:26 +0000
+Message-ID: <241741.rc1253720424@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253720405
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253720424
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/zig-packages.nix b/pkgs/top-level/zig-packages.nix
-> @@ -0,0 +1,10 @@
-> +{ lib, pkgs, stdenv, newScope, zig, fetchFromGitHub, buildPackages }:
-> +
-> +lib.makeScope newScope (self:
+> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
+> @@ -85,4 +86,6 @@ stdenv.mkDerivation rec {
+>      maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
+>      platforms = platforms.unix;
+>    };
+> +} // {
+> +  pkgs = callPackage ../../../top-level/zig-packages.nix { };
 
-I was planning on packing them as Zig doesn't have a package manager right now.
+if we do end up doing this, this should be added to zig 0.9 as well
