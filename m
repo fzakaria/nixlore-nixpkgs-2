@@ -1,17 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: 4.4.35 -> 4.4.36
-Date: Wed, 05 Jul 2023 22:23:48 +0000
-Message-ID: <241779.r1515459710@nixpkgs.nixlore.dev>
-In-Reply-To: <241779@nixpkgs.nixlore.dev>
-References: <241779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Wed, 05 Jul 2023 22:23:53 +0000
+Message-ID: <241741.rc1253714470@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241779#pullrequestreview-1515459710
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253714470
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  configurePhase =
+> +    if (configurePhase == null) then ''
+> +      runHook preConfigure
+> +      runHook postConfigure
+> +    '' else
+> +      configurePhase;
+> +
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+```suggestion
+```
