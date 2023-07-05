@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.17.0 -> 2.18.0
-Date: Wed, 05 Jul 2023 21:09:11 +0000
-Message-ID: <241550.merged.1688591351@nixpkgs.nixlore.dev>
-In-Reply-To: <241550@nixpkgs.nixlore.dev>
-References: <241550@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud.package doesn't necessarily match nextcloud.extraApps
+Date: Wed, 05 Jul 2023 21:17:14 +0000
+Message-ID: <241488.c1622524909@nixpkgs.nixlore.dev>
+In-Reply-To: <241488@nixpkgs.nixlore.dev>
+References: <241488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241488#issuecomment-1622524909
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 055cb7957c5e8e14c82a90511dad23defb291613.
+I dont know if you've just done it but seems like wiki was updated with your example https://nixos.wiki/wiki/Nextcloud. Great thanks !
