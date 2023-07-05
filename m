@@ -1,15 +1,27 @@
-From: "Cloudef" <Cloudef@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidenv: support aarch64-darwin, include patcher;v4 in the androidsdk
-Date: Wed, 05 Jul 2023 09:21:51 +0000
-Message-ID: <201609.c1621365744@nixpkgs.nixlore.dev>
-In-Reply-To: <201609@nixpkgs.nixlore.dev>
-References: <201609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Wed, 05 Jul 2023 13:48:39 +0000
+Message-ID: <201562.rc1253138776@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.rc1028274228@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.rc1028274228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201609#issuecomment-1621365744
-X-GitHub-Login: Cloudef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1253138776
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+> diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +        config_refresh = "10";
+> +      };
+> +      type = types.attrsOf types.str;
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.etc = {
+
+The config is no longer in `etc`.
