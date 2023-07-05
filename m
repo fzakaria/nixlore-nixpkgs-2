@@ -1,42 +1,34 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <nicomem@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidStudioPackages.canary: 2022.3.1.12 -> 2023.1.1.12
-Date: Wed, 05 Jul 2023 21:34:37 +0000
-Message-ID: <241774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidStudioPackages.canary: 2022.3.1.12 -> 2023.1.1.12
+Date: Wed, 05 Jul 2023 21:34:38 +0000
+Message-ID: <241774.patch.880aa44d4b87@nixpkgs.nixlore.dev>
+In-Reply-To: <241774@nixpkgs.nixlore.dev>
+References: <241774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241774/commits/880aa44d4b8709471798916d812388ab828f56a4
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Android Studio Canary.
-
-Same as #228710 (which did not receive any update since a month) but with a more up to date package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241774
-base-commit: f2406198ea0e4e37d4380d0e20336c575b8f8ef9
+ pkgs/applications/editors/android-studio/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 4f907cf67ccf..fc8600abb1af 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -17,7 +17,10 @@ let
+     version = "2022.3.1.16"; # "Android Studio Giraffe (2022.3.1) Beta 5"
+     sha256Hash = "sha256-D+Hoa50fzvtO0/6DsExmGSDzcgDIT2Bg+HvI6mCle14=";
+   };
+-  latestVersion = betaVersion;
++  latestVersion = {
++    version = "2023.1.1.12"; # Android Studio Hedgehog (2023.1.1) Canary 12
++    sha256Hash = "sha256-/BKtjX3O6PCqtzVfVMPICcip6tf6W/JV5UzWgON+kZY=";
++  };
+ in {
+   # Attributes are named by their corresponding release channels
+ 
