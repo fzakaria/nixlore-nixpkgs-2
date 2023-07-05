@@ -1,37 +1,44 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/11]_glib:_2.76.3_=E2=86=92_2.76.4?=
-Date: Wed, 05 Jul 2023 19:21:27 +0000
-Message-ID: <241751.patch.55032e712fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] gupnp: Fix build against libxml2 2.11
+Date: Wed, 05 Jul 2023 19:21:28 +0000
+Message-ID: <241751.patch.77e1f5126149@nixpkgs.nixlore.dev>
 In-Reply-To: <241751@nixpkgs.nixlore.dev>
 References: <241751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241751/commits/55032e712fe1669aa4c43e771d729f01d7f7a5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241751/commits/77e1f5126149a16355687e2c7b3e6ea068f65b9b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.76.3...2.76.4
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gupnp/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index c3955bc10e30..8a1ba46f50eb 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -56,11 +56,11 @@ in
+diff --git a/pkgs/development/libraries/gupnp/default.nix b/pkgs/development/libraries/gupnp/default.nix
+index bebf109d2778..4bff529a5156 100644
+--- a/pkgs/development/libraries/gupnp/default.nix
++++ b/pkgs/development/libraries/gupnp/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch2
+ , meson
+ , ninja
+ , pkg-config
+@@ -33,6 +34,13 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Bring .pc file in line with our patched pkg-config.
+     ./0001-pkg-config-Declare-header-dependencies-as-public.patch
++
++    # Fix build against libxml2 2.11
++    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
++      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
++    })
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.76.3";
-+  version = "2.76.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    sha256 = "wL5ETkA9fDGE0fOU+J8LZEcQtekzG1T6TotQN4E60yo=";
-+    sha256 = "WloZHJaDbhZqd3H36myisAacYDx9o8uhzTjRaUo5Xdo=";
-   };
- 
-   patches = lib.optionals stdenv.isDarwin [
+   depsBuildBuild = [
