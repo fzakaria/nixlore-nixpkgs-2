@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.stevedore: 5.0.0 -> 5.1.0
-Date: Wed, 05 Jul 2023 13:17:15 +0000
-Message-ID: <232034.c1621739792@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 13:38:41 +0000
+Message-ID: <232034.c1621778817@nixpkgs.nixlore.dev>
 In-Reply-To: <232034@nixpkgs.nixlore.dev>
 References: <232034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232034#issuecomment-1621739792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232034#issuecomment-1621778817
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  38 packages marked as broken and skipped:
+  42 packages marked as broken and skipped:
 
 - python310Packages.optuna
 - python310Packages.optuna.dist
@@ -40,6 +40,8 @@ Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/
 - python310Packages.qiskit.dist
 - python310Packages.subunit2sql
 - python310Packages.subunit2sql.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
 - python311Packages.qiskit-aer
 - python311Packages.qiskit-aer.dist
 - python311Packages.qiskit-finance
@@ -54,17 +56,10 @@ Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/
 - python311Packages.qiskit-optimization.dist
 - python311Packages.qiskit-terra
 - python311Packages.qiskit-terra.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
 
-  6 packages failed to build:
-
-- python311Packages.oslo-log
-- python311Packages.oslo-log.dist
-- python311Packages.python-manilaclient
-- python311Packages.python-manilaclient.dist
-- python311Packages.tempest
-- python311Packages.tempest.dist
-
-  151 packages built:
+  157 packages built:
 
 - bandit (python310Packages.bandit)
 - bandit.dist (python310Packages.bandit.dist)
@@ -179,6 +174,8 @@ Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/
 - python311Packages.oslo-context.dist
 - python311Packages.oslo-i18n
 - python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
 - python311Packages.oslo-serialization
 - python311Packages.oslo-serialization.dist
 - python311Packages.oslo-utils
@@ -201,6 +198,8 @@ Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/
 - python311Packages.python-jenkins.dist
 - python311Packages.python-keystoneclient
 - python311Packages.python-keystoneclient.dist
+- python311Packages.python-manilaclient
+- python311Packages.python-manilaclient.dist
 - python311Packages.python-novaclient
 - python311Packages.python-novaclient.dist
 - python311Packages.python-openstackclient
@@ -213,6 +212,8 @@ Result of `nixpkgs-review pr 232034` run on x86_64-linux [1](https://github.com/
 - python311Packages.stevedore.dist
 - python311Packages.subliminal
 - python311Packages.subliminal.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
 - python311Packages.tern
 - python311Packages.tern.dist
 - python311Packages.virtualenvwrapper
