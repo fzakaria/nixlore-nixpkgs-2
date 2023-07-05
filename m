@@ -1,15 +1,31 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #239976 from NixOS/backport-239779-to-release-23.05
-Date: Wed, 05 Jul 2023 23:05:22 +0000
-Message-ID: <241788.patch.9790f3242da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] eos-installer: set meta.mainProgram
+Date: Wed, 05 Jul 2023 23:05:23 +0000
+Message-ID: <241788.patch.b45d37248601@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/9790f3242da2152d5aa1976e3e4b8b414f4dd206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/b45d372486014f7d1f592b93342842b279930fa1
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9790f3242da2152d5aa1976e3e4b8b414f4dd206 is a merge and has no patch of its own.]
+(cherry picked from commit d57a08965239e9b32cdea58213ce99d699be3f04)
+---
+ pkgs/applications/misc/eos-installer/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/eos-installer/default.nix b/pkgs/applications/misc/eos-installer/default.nix
+index 5200907ff0db..67e6b2bc97ad 100644
+--- a/pkgs/applications/misc/eos-installer/default.nix
++++ b/pkgs/applications/misc/eos-installer/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+     description = "Installer UI which writes images to disk";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ qyliss ];
++    mainProgram = "gnome-image-installer";
+     platforms = platforms.linux;
+   };
+ }
