@@ -1,27 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-telegram: 0.14.0 -> 0.14.1, python3Packages.mautrix: 0.19.16 -> 0.20.0
-Date: Wed, 05 Jul 2023 08:03:55 +0000
-Message-ID: <241134.rc1252715245@nixpkgs.nixlore.dev>
-In-Reply-To: <241134.patch.808f40f4cbb5@nixpkgs.nixlore.dev>
-References: <241134@nixpkgs.nixlore.dev> <241134.patch.808f40f4cbb5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_4.1.0_=E2=86=92_?= =?utf-8?q?5.3.0?=
+Date: Wed, 05 Jul 2023 08:19:29 +0000
+Message-ID: <241418.c1621268202@nixpkgs.nixlore.dev>
+In-Reply-To: <241418@nixpkgs.nixlore.dev>
+References: <241418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241134#discussion_r1252715245
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241418#issuecomment-1621268202
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-> @@ -9,11 +9,19 @@ let
-> [...]
->            inherit pname version;
-> -          hash = "sha256-7lRoJYhy9c8RxJTW1/7SrNtA36mwIrPcyRMPVNhWJTk=";
-> +          hash = "sha256-pTN8mJxbXvnhL11PCH/ZLeSqW0GV124Y3JnDcLek8JE=";
-> +        };
-> +        doCheck = false;
-> +      });
-> +      mautrix = super.mautrix.overridePythonAttrs (oldAttrs: rec {
-> +        version = "0.2.0";
+Result of `nixpkgs-review pr 241418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I thought it's 0.20.0, not 0.2.0?
+  24 packages built:
+
+- acgtk
+- coccinelle
+- comby
+- cvehound
+- cvehound.dist
+- dune-release
+- easycrypt
+- eff
+- framac
+- jackline
+- libbap
+- ligo
+- liquidsoap
+- python310Packages.bap
+- python310Packages.bap.dist
+- python311Packages.bap
+- python311Packages.bap.dist
+- reason
+- sail-riscv-rv32
+- sail-riscv-rv64
+- soupault
+- stog
+- wayland-proxy-virtwl
+- why3
