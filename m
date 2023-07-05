@@ -1,34 +1,20 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.69.2 -> 0.70.2
-Date: Wed, 05 Jul 2023 11:16:37 +0000
-Message-ID: <241667.patch.b926effb7684@nixpkgs.nixlore.dev>
-In-Reply-To: <241667@nixpkgs.nixlore.dev>
-References: <241667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] roundcube: 1.6.1 -> 1.6.2
+Date: Wed, 05 Jul 2023 11:22:35 +0000
+Message-ID: <241668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241667/commits/b926effb7684c54b85362e38d773393e165bba78
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241668
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-23.05`, triggered by a label in #241271.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../manual/release-notes/rl-2311.section.md   |    2 +
- nixos/modules/services/web-apps/outline.nix   |   57 +-
- pkgs/servers/web-apps/outline/default.nix     |   17 +-
- .../web-apps/outline/sequelize-command.patch  |   22 -
- pkgs/servers/web-apps/outline/yarn.lock       | 2233 ++++++++---------
- pkgs/servers/web-apps/outline/yarn.nix        | 1864 +++++++-------
- 6 files changed, 1984 insertions(+), 2211 deletions(-)
- delete mode 100644 pkgs/servers/web-apps/outline/sequelize-command.patch
-
-[nixlore: this patch is 355119 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-diff --git a/pkgs/servers/web-apps/outline/sequelize-command.patch b/pkgs/servers/web-apps/outline/sequelize-command.patch
-diff --git a/pkgs/servers/web-apps/outline/yarn.lock b/pkgs/servers/web-apps/outline/yarn.lock
-diff --git a/pkgs/servers/web-apps/outline/yarn.nix b/pkgs/servers/web-apps/outline/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b926effb7684c54b85362e38d773393e165bba78.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/241668
+base-commit: adf85ad98475fe90512646fe3240f6a34f6487bd
