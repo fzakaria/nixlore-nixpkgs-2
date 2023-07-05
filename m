@@ -1,20 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.34 -> 1.11.35
-Date: Wed, 05 Jul 2023 12:31:08 +0000
-Message-ID: <241567.r1514404876@nixpkgs.nixlore.dev>
-In-Reply-To: <241567@nixpkgs.nixlore.dev>
-References: <241567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osl: 1.12.12.0 -> 1.12.13.0, fix build
+Date: Wed, 05 Jul 2023 12:31:33 +0000
+Message-ID: <241674.merged.1688560293@nixpkgs.nixlore.dev>
+In-Reply-To: <241674@nixpkgs.nixlore.dev>
+References: <241674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241567#pullrequestreview-1514404876
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241674
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relax, the PR isn't even open a day.
-Work fine:
-- element-desktop/
-- element-desktop-wayland/
-
-No idea how to test element-web
+Merged into master as abc6b30c1c64544e764124125916f963bcb378c1.
