@@ -1,55 +1,85 @@
-From: "chriscoffee" <chriscoffee@users.noreply.github.com>
+From: "Chris Mills" <7100370+chriscoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lilex: init at 2.200
-Date: Wed, 05 Jul 2023 11:13:07 +0000
-Message-ID: <241666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lilex: init at 2.200
+Date: Wed, 05 Jul 2023 11:13:08 +0000
+Message-ID: <241666.patch.bf18e524e2c4@nixpkgs.nixlore.dev>
+In-Reply-To: <241666@nixpkgs.nixlore.dev>
+References: <241666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241666/commits/bf18e524e2c4c2d7a8f56573585928b9f36f4030
 X-GitHub-Login: chriscoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added lilex font in variable format for those that don't want to the
-nerdfont derivative.
-
-Note that there already exists a nerdfont version of this font existing
-within: https://github.com/NixOS/nixpkgs/blob/8fa6417e9ffc1927608b2e3c098d12160a803553/pkgs/data/fonts/nerdfonts/shas.nix#L35
-
-Added myself as maintainer, which also requires me to add myself to
-maintainers-list.nix as I don't already exist there.
-
-Added package to top-level all packages.
-
-Further to this, following rough guidelines within
-https://discourse.nixos.org/t/guidelines-on-packaging-fonts/7683/3 I've
-tried to use mkDerivation with fetchzip and preferred hash type.
-
-Let me know if I have missed anything given the documentation for font submissions is a little sparse (which I don't mind).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241666
-base-commit: d03b899c289e3f3f030260f02bdfa0b70b0aff0b
+ maintainers/maintainer-list.nix   |  1 +
+ pkgs/data/fonts/lilex/default.nix | 34 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/data/fonts/lilex/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d73b1ad119dd..118a6ef61e4a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19000,5 +19000,6 @@
+     githubId = 	59917878;
+     name = "Mathias Zhang";
+   };
++
+ }
+ /* Keep the list alphabetically sorted. */
+diff --git a/pkgs/data/fonts/lilex/default.nix b/pkgs/data/fonts/lilex/default.nix
+new file mode 100644
+index 000000000000..43aa54abcf29
+--- /dev/null
++++ b/pkgs/data/fonts/lilex/default.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenvNoCC, fetchzip }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "lilex";
++  version = "2.200";
++
++  src = fetchzip {
++    url = "https://github.com/mishamyrt/Lilex/releases/download/${version}/Lilex.zip";
++    sha256 = "sha256-MPQfqCMFMjcAlMos1o4bC+I+cvQYwr2TjI4Q03QeuaQ=";
++    stripRoot = false;
++  };
++
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 variable/*.ttf -t $out/share/fonts/lilex
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Open source programming font";
++    longDescription = ''
++      Lilex is the modern programming font containing a set of ligatures for
++      common programming multi-character combinations.
++    '';
++    homepage = "https://github.com/mishamyrt/Lilex";
++
++    license = lib.licenses.ofl;
++    maintainers = with lib.maintainers; [ chriscoffee ];
++    platforms = lib.platforms; all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1613c7a2f075..23ff25fb13bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16359,6 +16359,8 @@ with pkgs;
+ 
+   lessc = nodePackages.less;
+ 
++  lilex = callPackage ../data/fonts/lilex { };
++
+   liquibase = callPackage ../development/tools/database/liquibase { };
+ 
+   lizardfs = callPackage ../tools/filesystems/lizardfs { };
