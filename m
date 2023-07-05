@@ -1,61 +1,70 @@
 From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] colorstorm: Init at v2.0.0
-Date: Wed, 05 Jul 2023 18:39:45 +0000
-Message-ID: <241741.patch.c23473b24b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] linuxwave: update to use buildZigPackage
+Date: Wed, 05 Jul 2023 18:39:46 +0000
+Message-ID: <241741.patch.142f6c3b3424@nixpkgs.nixlore.dev>
 In-Reply-To: <241741@nixpkgs.nixlore.dev>
 References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/c23473b24b8445bb6adb09dc9674606e8e49fc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/142f6c3b3424e78d1675f19598017c095eda122a
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
-Co-authored-by: figsoda <figsoda@pm.me>
 ---
- pkgs/applications/misc/colorstorm/default.nix | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/misc/colorstorm/default.nix
+ pkgs/tools/audio/linuxwave/default.nix | 31 ++------------------------
+ 1 file changed, 2 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/applications/misc/colorstorm/default.nix b/pkgs/applications/misc/colorstorm/default.nix
-new file mode 100644
-index 000000000000..2b661f232cd9
---- /dev/null
-+++ b/pkgs/applications/misc/colorstorm/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, fetchFromGitHub, zig_0_9 }:
-+
-+zig_0_9.buildZigPackage rec {
-+  pname = "colorstorm";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "benbusby";
-+    repo = "colorstorm";
-+    rev = "v${version}";
-+    hash = "sha256-6+P+QQpP1jxsydqhVrZkjl1gaqNcx4kS2994hOBhtu8=";
-+  };
-+
-+  meta = {
-+    description = "A color theme generator for editors and terminal emulators";
-+    homepage = "https://github.com/benbusby/colorstorm";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2ab93d3987b..cc6ce74d87ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -485,6 +485,8 @@ with pkgs;
+diff --git a/pkgs/tools/audio/linuxwave/default.nix b/pkgs/tools/audio/linuxwave/default.nix
+index 0b8bcc6ca331..b662121e250c 100644
+--- a/pkgs/tools/audio/linuxwave/default.nix
++++ b/pkgs/tools/audio/linuxwave/default.nix
+@@ -5,7 +5,7 @@
+ , zig
+ }:
  
-   colorpicker = callPackage ../tools/misc/colorpicker { };
+-stdenv.mkDerivation rec {
++zig.buildZigPackage rec {
+   pname = "linuxwave";
+   version = "0.1.4";
  
-+  colorstorm = callPackage ../applications/misc/colorstorm { };
-+
-   comedilib = callPackage ../development/libraries/comedilib {  };
+@@ -19,37 +19,10 @@ stdenv.mkDerivation rec {
  
-   commix = callPackage ../tools/security/commix { };
+   nativeBuildInputs = [
+     installShellFiles
+-    zig
+   ];
+ 
+-  postConfigure = ''
+-    export XDG_CACHE_HOME=$(mktemp -d)
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    zig build -Drelease-safe -Dcpu=baseline
+-
+-    runHook postBuild
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    zig build test
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+-
++  postInstall = ''
+     installManPage man/linuxwave.1
+-
+-    runHook postInstall
+   '';
+ 
+   meta = with lib; {
