@@ -1,30 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lemmy: limit impurity by secrets
-Date: Wed, 05 Jul 2023 03:15:17 +0000
-Message-ID: <241562.rc1252492054@nixpkgs.nixlore.dev>
-In-Reply-To: <241562.patch.6b828c81171a@nixpkgs.nixlore.dev>
-References: <241562@nixpkgs.nixlore.dev> <241562.patch.6b828c81171a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] rtx: init at 1.30.5
+Date: Wed, 05 Jul 2023 03:16:27 +0000
+Message-ID: <241594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241562#discussion_r1252492054
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241594
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -41,6 +41,30 @@ in
-> [...]
-> +      uriFile = mkOption {
-> +        type = with types; nullOr path;
-> +        default = null;
-> +        description = lib.mdDoc "File which contains the database uri, will be read at runtime.";
-> +      };
-> +    };
-> +
-> +    pictrs-api-key = mkOption {
+Bot-based backport to `release-23.05`, triggered by a label in #218450.
 
-```suggestion
-    pictrsApiKeyFile = mkOption {
-```
-If this is the only api key in the config, `apiKeyFile` might be an option, too.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241594
+base-commit: 1c4ea35a6cf38aa2745311281d6906cc26ddf4fd
