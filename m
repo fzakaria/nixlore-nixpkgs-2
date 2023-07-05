@@ -1,43 +1,66 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snipe-it: Pin to PHP 8.1
-Date: Wed, 05 Jul 2023 07:03:09 +0000
-Message-ID: <241612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snipe-it: Pin to PHP 8.1
+Date: Wed, 05 Jul 2023 07:03:10 +0000
+Message-ID: <241612.patch.e348447387cd@nixpkgs.nixlore.dev>
+In-Reply-To: <241612@nixpkgs.nixlore.dev>
+References: <241612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612/commits/e348447387cd935760d4661ad27dbc5285340013
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure for Snipe-IT after 3bb38590495 bumped the default PHP version to 8.2.
+This fixes the build failure for Snipe-IT after 3bb38590495 bumped the
+default PHP version to 8.2.
 
 Resolves #241556
-
-###### Description of changes
-- Pin the PHP version to 8.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241612
-base-commit: 27bd67e55fe09f9d68c77ff151c3e44c4f81f7de
+ pkgs/servers/web-apps/snipe-it/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix            | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+index 8a231c33d256..c2ff95f93da0 100644
+--- a/pkgs/servers/web-apps/snipe-it/default.nix
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -5,11 +5,13 @@
+ , dataDir ? "/var/lib/snipe-it"
+ , mariadb
+ , nixosTests
++, php
++, phpPackages
+ }:
+ 
+ let
+   package = (import ./composition.nix {
+-    inherit pkgs;
++    inherit pkgs php phpPackages;
+     inherit (stdenv.hostPlatform) system;
+     noDev = true; # Disable development dependencies
+   }).overrideAttrs (attrs : {
+@@ -44,6 +46,7 @@ in package.override rec {
+   };
+ 
+   passthru.tests = nixosTests.snipe-it;
++  passthru.phpPackage = php;
+ 
+   meta = with lib; {
+     description = "A free open source IT asset/license management system";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dee2440bbe9e..fd775630be80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26738,7 +26738,10 @@ with pkgs;
+ 
+   smcroute = callPackage ../servers/smcroute { };
+ 
+-  snipe-it = callPackage ../servers/web-apps/snipe-it { };
++  snipe-it = callPackage ../servers/web-apps/snipe-it {
++    php = php81;
++    phpPackages = php81Packages;
++  };
+ 
+   sogo = callPackage ../servers/web-apps/sogo { };
+ 
