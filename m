@@ -1,36 +1,61 @@
 From: "Andrei Hava" <andrei.hava@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] maintainers: add devpikachu
-Date: Wed, 05 Jul 2023 23:04:36 +0000
-Message-ID: <241788.patch.7deb6489e981@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] cloudflare-warp: 2023.3.398 -> 2023.3.470 Update Warp client version and fix 404 error when trying to fetch DEB package by pointing it to the APT repository instead
+Date: Wed, 05 Jul 2023 23:04:37 +0000
+Message-ID: <241788.patch.45d19267b1a0@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/7deb6489e98160f73e630c7ee2d3378d4ea06c5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/45d19267b1a0af610add25cd087042cc11959653
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit d7de5f25807583bcba04f9524c0ada5409ea27a3)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/networking/cloudflare-warp/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index abe76b03720f..0dd36f76c687 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3883,6 +3883,13 @@
-     githubId = 17111639;
-     name = "Devin Singh";
+diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
+index 9073cc9897e7..ee7070d06dda 100644
+--- a/pkgs/tools/networking/cloudflare-warp/default.nix
++++ b/pkgs/tools/networking/cloudflare-warp/default.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cloudflare-warp";
+-  version = "2023.3.398";
++  version = "2023.3.470";
+ 
+   src = fetchurl {
+-    url = "https://pkg.cloudflareclient.com/uploads/cloudflare_warp_2023_3_398_1_amd64_002e48d521.deb";
+-    hash = "sha256-1var+/G3WwICRLXsMHke277tmPYRPFW8Yf9b1Ex9OmU=";
++    url = "https://pkg.cloudflareclient.com/pool/jammy/main/c/cloudflare-warp/cloudflare-warp_2023.3.470-1_amd64.deb";
++    hash = "sha256-AYnmisEQKFiEB2iRJifEqRbdzAyBcfrU0ITeUokKLag=";
    };
-+  devpikachu = {
-+    email = "andrei.hava@proton.me";
-+    matrix = "@andrei:matrix.detpikachu.dev";
-+    github = "devpikachu";
-+    githubId = 30475873;
-+    name = "Andrei Hava";
-+  };
-   devusb = {
-     email = "mhelton@devusb.us";
-     github = "devusb";
+ 
+   nativeBuildInputs = [
+@@ -44,10 +44,6 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  unpackPhase = ''
+-    dpkg-deb -x ${src} ./
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -72,7 +68,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://pkg.cloudflareclient.com/packages/cloudflare-warp";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ wolfangaukang ];
++    maintainers = with maintainers; [
++      wolfangaukang
++      devpikachu
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
