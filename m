@@ -1,29 +1,25 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.40.0 -> 1.44.0
-Date: Wed, 05 Jul 2023 12:40:40 +0000
-Message-ID: <241654.rc1253049772@nixpkgs.nixlore.dev>
-In-Reply-To: <241654.patch.b6465c84a13a@nixpkgs.nixlore.dev>
-References: <241654@nixpkgs.nixlore.dev> <241654.patch.b6465c84a13a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
+Date: Wed, 05 Jul 2023 12:42:46 +0000
+Message-ID: <241656.rc1253052418@nixpkgs.nixlore.dev>
+In-Reply-To: <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
+References: <241656@nixpkgs.nixlore.dev> <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241654#discussion_r1253049772
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#discussion_r1253052418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
-> @@ -53,7 +53,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +    substituteInPlace test/Dialect/FIRRTL/Reduction/node-symbol-remover.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/Dialect/FIRRTL/Reduction/port-pruner.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/Dialect/HW/Reduction/hw-constantifier.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/Dialect/HW/Reduction/hw-module-externalizer.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/Dialect/HW/Reduction/hw-operand-forwarder.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/circt-reduce/canonicalize-reduction.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/circt-reduce/cse-reduction.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
-> +    substituteInPlace test/circt-reduce/operation-pruner.mlir --replace "/usr/bin/env" "${prev.coreutils}/bin/env"
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -29,6 +18,9 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation
+>  
+>  Additional syntax extensions are available, all of which can be used in NixOS option documentation. The following extensions are currently used:
+>  
+> +- []{#ssec-contributing-markup-tables}
+> +  [GFM tables](https://github.github.com/gfm/#tables-extension-).
 
 ```suggestion
-    find ./test -name '*.mlir' -exec sed -i 's|/usr/bin/env|${coreutils}/bin/env|g' {} \;
+  Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
 ```
