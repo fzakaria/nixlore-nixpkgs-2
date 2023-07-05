@@ -1,19 +1,17 @@
 From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slippy: init at 0.1.0
-Date: Wed, 05 Jul 2023 12:06:51 +0000
-Message-ID: <241383.c1621626951@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 12:06:56 +0000
+Message-ID: <241383.r1514361267@nixpkgs.nixlore.dev>
 In-Reply-To: <241383@nixpkgs.nixlore.dev>
 References: <241383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241383#issuecomment-1621626951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241383#pullrequestreview-1514361267
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- slippy
+Reviewed-by: reedrw <reedrw@users.noreply.github.com>
