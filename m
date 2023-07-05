@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] mullvad-browser: 12.5 -> 12.5.1
-Date: Wed, 05 Jul 2023 23:50:33 +0000
-Message-ID: <241672.merged.1688601033@nixpkgs.nixlore.dev>
-In-Reply-To: <241672@nixpkgs.nixlore.dev>
-References: <241672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Wed, 05 Jul 2023 23:57:30 +0000
+Message-ID: <241741.r1515528666@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241672
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#pullrequestreview-1515528666
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 876975f68fd5527427243ef94db83cc934932833.
+a few things I am uncertain about
+
+- should we have ways to override build/check flags?
+- should we allow overriding `-Drelease-safe` and `-Dcpu=baseline`?
+	- this syntax seems to be changing in zig 0.11, should we wait for that instead?
+- should things be implemented with hooks instead?
