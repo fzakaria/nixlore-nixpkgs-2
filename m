@@ -1,40 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/15]_babl:_0.1.102_=E2=86=92_0.1.106?=
-Date: Wed, 05 Jul 2023 01:37:29 +0000
-Message-ID: <241586.patch.ce4922b6604d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/15]_deja-dup:_44.1_=E2=86=92_44.2?=
+Date: Wed, 05 Jul 2023 01:37:30 +0000
+Message-ID: <241586.patch.2362cd5a2eed@nixpkgs.nixlore.dev>
 In-Reply-To: <241586@nixpkgs.nixlore.dev>
 References: <241586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241586/commits/ce4922b6604d805a5258f4451157a775ae1de299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241586/commits/2362cd5a2eed7f35e7dbbfd0a003317541e2bdaf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/babl/-/compare/BABL_0_1_102...BABL_0_1_106
+https://gitlab.gnome.org/World/deja-dup/-/compare/44.1...44.2
 ---
- pkgs/development/libraries/babl/default.nix | 6 +++---
+ pkgs/applications/backup/deja-dup/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
-index 8273553a14ab..12dcbd12b9dd 100644
---- a/pkgs/development/libraries/babl/default.nix
-+++ b/pkgs/development/libraries/babl/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index 68d3d92b169f..c2212373e70f 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -22,14 +22,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "babl";
--  version = "0.1.102";
-+  version = "0.1.106";
+   pname = "deja-dup";
+-  version = "44.1";
++  version = "44.2";
  
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
--    url = "https://download.gimp.org/pub/babl/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "a88bb28506575f95158c8c89df6e23686e50c8b9fea412bf49fe8b80002d84f0";
-+    url = "https://download.gimp.org/pub/babl/${lib.versions.majorMinor version}/babl-${version}.tar.xz";
-+    hash = "sha256-0yUTXTME8IjBNMxiABOs8DXeLl0SWlCi2RBU5zd8QV8=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+-    repo = pname;
++    repo = "deja-dup";
+     rev = version;
+-    sha256 = "sha256-+Z8o45ZJOmYN+G4viGJW+9BPL6gNitfFBu76qx+sOF0=";
++    hash = "sha256-TnyH2tIvzG1B2hbDPyFyaTArfuMJaP6GKw6yahwsQ1Q=";
    };
  
-   nativeBuildInputs = [
+   patches = [
