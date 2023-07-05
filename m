@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: Fix override
-Date: Wed, 05 Jul 2023 11:17:10 +0000
-Message-ID: <239466.c1621552804@nixpkgs.nixlore.dev>
-In-Reply-To: <239466@nixpkgs.nixlore.dev>
-References: <239466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iso-image: make graphical grub configurable
+Date: Wed, 05 Jul 2023 11:31:00 +0000
+Message-ID: <239393.merged.1688556660@nixpkgs.nixlore.dev>
+In-Reply-To: <239393@nixpkgs.nixlore.dev>
+References: <239393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239466#issuecomment-1621552804
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239393
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1012
+Merged into master as 56926dda0692240dcc2887b425d97ba243a8336b.
