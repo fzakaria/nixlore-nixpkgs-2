@@ -1,41 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.iammeter: init at 0.2.1
-Date: Wed, 05 Jul 2023 18:50:17 +0000
-Message-ID: <241745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.iammeter: init at 0.2.1
+Date: Wed, 05 Jul 2023 18:50:18 +0000
+Message-ID: <241745.patch.ed6665558531@nixpkgs.nixlore.dev>
+In-Reply-To: <241745@nixpkgs.nixlore.dev>
+References: <241745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241745/commits/ed66655585317cd77682e2c0c6dcd16f143f28a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module to work with the IamMeter API
-
-https://pypi.org/project/iammeter/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241745
-base-commit: cd3f496d8b0c16d3040d086a43c395702fa4acf4
+ .../python-modules/iammeter/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iammeter/default.nix
+
+diff --git a/pkgs/development/python-modules/iammeter/default.nix b/pkgs/development/python-modules/iammeter/default.nix
+new file mode 100644
+index 000000000000..7747e53f5bab
+--- /dev/null
++++ b/pkgs/development/python-modules/iammeter/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "iammeter";
++  version = "0.2.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Q0o392Xf3cY5BkX4ic6pE3XKMSgek5cpW4TMqSh+Ew8=";
++  };
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "iammeter"
++  ];
++
++  meta = with lib; {
++    description = "Module to work with the IamMeter API";
++    homepage = "https://pypi.org/project/iammeter/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9987879dca20..ce48fbf99c91 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4841,6 +4841,8 @@ self: super: with self; {
+ 
+   i3-py = callPackage ../development/python-modules/i3-py { };
+ 
++  iammeter = callPackage ../development/python-modules/iammeter { };
++
+   iapws = callPackage ../development/python-modules/iapws { };
+ 
+   iaqualink = callPackage ../development/python-modules/iaqualink { };
