@@ -1,73 +1,61 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] nixos/config/nix: Move nix.check*
-Date: Wed, 05 Jul 2023 13:06:40 +0000
-Message-ID: <241690.patch.19e33831c698@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] nixos/config/nix: Move extraOptions
+Date: Wed, 05 Jul 2023 13:06:41 +0000
+Message-ID: <241690.patch.4bbd44908c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <241690@nixpkgs.nixlore.dev>
 References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/19e33831c698da6b2e8a5d9a49b3f63b896fe219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/4bbd44908c5d4d271daf91d71325ec5b6b2cf0c5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/nix.nix               | 16 ++++++++++++++++
- nixos/modules/services/misc/nix-daemon.nix | 16 ----------------
- 2 files changed, 16 insertions(+), 16 deletions(-)
+ nixos/modules/config/nix.nix               | 10 ++++++++++
+ nixos/modules/services/misc/nix-daemon.nix | 10 ----------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index af2d8678b6ce..3161f1309214 100644
+index 3161f1309214..8285db20faa1 100644
 --- a/nixos/modules/config/nix.nix
 +++ b/nixos/modules/config/nix.nix
-@@ -134,6 +134,22 @@ in
+@@ -150,6 +150,16 @@ in
+         '';
+       };
  
-   options = {
-     nix = {
-+      checkConfig = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc ''
-+          If enabled, checks that Nix can parse the generated nix.conf.
++      extraOptions = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          keep-outputs = true
++          keep-derivations = true
 +        '';
-+      };
-+
-+      checkAllErrors = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc ''
-+          If enabled, checks the nix.conf parsing for any kind of error. When disabled, checks only for unknown settings.
-+        '';
++        description = lib.mdDoc "Additional text appended to {file}`nix.conf`.";
 +      };
 +
        settings = mkOption {
          type = types.submodule {
            freeformType = semanticConfType;
 diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index c6adfec04fda..87b8d068912b 100644
+index 87b8d068912b..e5afffab21da 100644
 --- a/nixos/modules/services/misc/nix-daemon.nix
 +++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -300,22 +300,6 @@ in
+@@ -360,16 +360,6 @@ in
+           A system-wide flake registry.
          '';
        };
+-
+-      extraOptions = mkOption {
+-        type = types.lines;
+-        default = "";
+-        example = ''
+-          keep-outputs = true
+-          keep-derivations = true
+-        '';
+-        description = lib.mdDoc "Additional text appended to {file}`nix.conf`.";
+-      };
+     };
+   };
  
--      checkConfig = mkOption {
--        type = types.bool;
--        default = true;
--        description = lib.mdDoc ''
--          If enabled, checks that Nix can parse the generated nix.conf.
--        '';
--      };
--
--      checkAllErrors = mkOption {
--        type = types.bool;
--        default = true;
--        description = lib.mdDoc ''
--          If enabled, checks the nix.conf parsing for any kind of error. When disabled, checks only for unknown settings.
--        '';
--      };
--
-       registry = mkOption {
-         type = types.attrsOf (types.submodule (
-           let
