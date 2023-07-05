@@ -1,37 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxcrypt: 4.4.35 -> 4.4.36
-Date: Wed, 05 Jul 2023 21:53:28 +0000
-Message-ID: <241779.patch.d45279b3a8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <241779@nixpkgs.nixlore.dev>
-References: <241779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: correct configuration, webhookUrl type
+Date: Wed, 05 Jul 2023 21:54:54 +0000
+Message-ID: <241778.r1515431798@nixpkgs.nixlore.dev>
+In-Reply-To: <241778@nixpkgs.nixlore.dev>
+References: <241778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241779/commits/d45279b3a8bbe37a07b008e2e4e2cef224335e7f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241778#pullrequestreview-1515431798
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/besser82/libxcrypt/blob/v4.4.36/NEWS
----
- pkgs/development/libraries/libxcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 60e8168f7fd4..0c0259a538c2 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxcrypt";
--  version = "4.4.35";
-+  version = "4.4.36";
- 
-   src = fetchurl {
-     url = "https://github.com/besser82/libxcrypt/releases/download/v${finalAttrs.version}/libxcrypt-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qMk1UFtV8d8NF/i/1ZRox8Zwmh0xgxsPjj4EWrj9RV0=";
-+    hash = "sha256-5eH0yu4KAd4q7ibjE4gH1tPKK45nKHlm0f79ZeH9iUM=";
-   };
- 
-   outputs = [
+Fixes a warning on `nixos-rebuild`
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
