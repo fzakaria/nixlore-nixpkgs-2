@@ -1,15 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] home-assistant: 2023.6.3 -> 2023.7.0
-Date: Wed, 05 Jul 2023 22:56:41 +0000
-Message-ID: <241773.merged.1688597801@nixpkgs.nixlore.dev>
-In-Reply-To: <241773@nixpkgs.nixlore.dev>
-References: <241773@nixpkgs.nixlore.dev>
+Subject: protonmail-bridge Get version_linux.json context canceled error
+Date: Wed, 05 Jul 2023 23:00:45 +0000
+Message-ID: <241787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241773
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241787
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1348fc1c95914c7f6d4dc9c666ca4efc28c15089.
+### Describe the bug
+When running `protonmail-bridge`, it gives the following error:
+
+```
+ERRO[Jul  5 15:56:24.979] Get "https://proton.me/download/bridge/version_linux.json": context canceled, Attempt 1 
+FATA[Jul  5 15:56:24.979] no frontend specified, use --cli, --grpc or --noninteractive 
+```
+
+I may have missed something, but I've looked through both nixpkgs issues and upstream and couldn't find another instance of this. Any ideas what's going wrong?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `protonmail-bridge`
+2. Run `protonmail-bridge`
+
+### Expected behavior
+Proton Mail Bridge runs without errors.
+
+### Notify maintainers
+
+@mrfreezeex
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[elnu@elnu:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.0, NixOS, 23.11 (Tapir), 23.11.20230701.645ff62`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241787
