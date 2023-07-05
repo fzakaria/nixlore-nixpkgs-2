@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virt-manager (aarch64-darwin)
-Date: Wed, 05 Jul 2023 18:57:05 +0000
-Message-ID: <236660.closed.1688583425@nixpkgs.nixlore.dev>
-In-Reply-To: <236660@nixpkgs.nixlore.dev>
-References: <236660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.aioesphomeapi: 13.9.0 -> 15.1.1
+Date: Wed, 05 Jul 2023 20:41:58 +0000
+Message-ID: <236811.merged.1688589718@nixpkgs.nixlore.dev>
+In-Reply-To: <236811@nixpkgs.nixlore.dev>
+References: <236811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236660
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236811
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into home-assistant as c682323f798995528086649719f8ca4f88348707.
