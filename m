@@ -1,116 +1,200 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] nixos/config/nix: Move legacyConfMappings
-Date: Wed, 05 Jul 2023 13:06:37 +0000
-Message-ID: <241690.patch.2fa416732c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixos/config/nix: Move nixConf
+Date: Wed, 05 Jul 2023 13:06:38 +0000
+Message-ID: <241690.patch.6649d1e3696e@nixpkgs.nixlore.dev>
 In-Reply-To: <241690@nixpkgs.nixlore.dev>
 References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/2fa416732c3a3c9cadc9d6833abc9a11d87f8f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/6649d1e3696e7148f3575de0c015630567224a4e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/nix.nix               | 42 ++++++++++++++++++++++
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/misc/nix-daemon.nix | 17 +--------
- 3 files changed, 44 insertions(+), 16 deletions(-)
- create mode 100644 nixos/modules/config/nix.nix
+ nixos/modules/config/nix.nix               | 76 +++++++++++++++++++++-
+ nixos/modules/services/misc/nix-daemon.nix | 52 +--------------
+ 2 files changed, 74 insertions(+), 54 deletions(-)
 
 diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-new file mode 100644
-index 000000000000..78cab3c7f8ce
---- /dev/null
+index 78cab3c7f8ce..c740f8ccc32f 100644
+--- a/nixos/modules/config/nix.nix
 +++ b/nixos/modules/config/nix.nix
-@@ -0,0 +1,42 @@
-+/*
-+  Manages /etc/nix.conf, build machines and any nix-specific global config files.
-+ */
-+{ config, lib, pkgs, ... }:
-+
-+let
-+
+@@ -4,14 +4,33 @@
+ { config, lib, pkgs, ... }:
+ 
+ let
+-
+-  cfg = config.nix;
+-
+   inherit (lib)
++    concatStringsSep
++    boolToString
++    escape
++    floatToString
++    getVersion
++    isBool
++    isDerivation
++    isFloat
++    isInt
++    isList
++    isString
+     mapAttrsToList
++    mkIf
+     mkRenamedOptionModuleWith
++    optionalString
++    strings
++    toPretty
++    versionAtLeast
+     ;
+ 
 +  cfg = config.nix;
 +
-+  inherit (lib)
-+    mapAttrsToList
-+    mkRenamedOptionModuleWith
-+    ;
++  nixPackage = cfg.package.out;
 +
-+  legacyConfMappings = {
-+    useSandbox = "sandbox";
-+    buildCores = "cores";
-+    maxJobs = "max-jobs";
-+    sandboxPaths = "extra-sandbox-paths";
-+    binaryCaches = "substituters";
-+    trustedBinaryCaches = "trusted-substituters";
-+    binaryCachePublicKeys = "trusted-public-keys";
-+    autoOptimiseStore = "auto-optimise-store";
-+    requireSignedBinaryCaches = "require-sigs";
-+    trustedUsers = "trusted-users";
-+    allowedUsers = "allowed-users";
-+    systemFeatures = "system-features";
++  isNixAtLeast = versionAtLeast (getVersion nixPackage);
++
+   legacyConfMappings = {
+     useSandbox = "sandbox";
+     buildCores = "cores";
+@@ -27,6 +46,54 @@ let
+     systemFeatures = "system-features";
+   };
+ 
++  nixConf =
++    assert isNixAtLeast "2.2";
++    let
++
++      mkValueString = v:
++        if v == null then ""
++        else if isInt v then toString v
++        else if isBool v then boolToString v
++        else if isFloat v then floatToString v
++        else if isList v then toString v
++        else if isDerivation v then toString v
++        else if builtins.isPath v then toString v
++        else if isString v then v
++        else if strings.isConvertibleWithToString v then toString v
++        else abort "The nix conf value: ${toPretty {} v} can not be encoded";
++
++      mkKeyValue = k: v: "${escape [ "=" ] k} = ${mkValueString v}";
++
++      mkKeyValuePairs = attrs: concatStringsSep "\n" (mapAttrsToList mkKeyValue attrs);
++
++    in
++    pkgs.writeTextFile {
++      name = "nix.conf";
++      text = ''
++        # WARNING: this file is generated from the nix.* options in
++        # your NixOS configuration, typically
++        # /etc/nixos/configuration.nix.  Do not edit it!
++        ${mkKeyValuePairs cfg.settings}
++        ${cfg.extraOptions}
++      '';
++      checkPhase = lib.optionalString cfg.checkConfig (
++        if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
++          echo "Ignoring validation for cross-compilation"
++        ''
++        else ''
++          echo "Validating generated nix.conf"
++          ln -s $out ./nix.conf
++          set -e
++          set +o pipefail
++          NIX_CONF_DIR=$PWD \
++            ${cfg.package}/bin/nix show-config ${optionalString (isNixAtLeast "2.3pre") "--no-net"} \
++              ${optionalString (isNixAtLeast "2.4pre") "--option experimental-features nix-command"} \
++            |& sed -e 's/^warning:/error:/' \
++            | (! grep '${if cfg.checkAllErrors then "^error:" else "^error: unknown setting"}')
++          set -o pipefail
++        '');
++    };
++
+ in
+ {
+   imports =
+@@ -39,4 +106,7 @@ in
+       })
+       legacyConfMappings;
+ 
++  config = mkIf cfg.enable {
++    environment.etc."nix/nix.conf".source = nixConf;
 +  };
-+
-+in
-+{
-+  imports =
-+    mapAttrsToList
-+      (oldConf: newConf:
-+        mkRenamedOptionModuleWith {
-+          sinceRelease = 2205;
-+          from = [ "nix" oldConf ];
-+          to = [ "nix" "settings" newConf ];
-+      })
-+      legacyConfMappings;
-+
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bd715535dd6a..b6e500442c6e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -16,6 +16,7 @@
-   ./config/malloc.nix
-   ./config/mysql.nix
-   ./config/networking.nix
-+  ./config/nix.nix
-   ./config/no-x-libs.nix
-   ./config/nsswitch.nix
-   ./config/power-management.nix
+ }
 diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 44cf71ad401a..95ee75922dab 100644
+index 95ee75922dab..b4b909a48d56 100644
 --- a/nixos/modules/services/misc/nix-daemon.nix
 +++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -77,21 +77,6 @@ let
-         '');
-     };
+@@ -29,54 +29,6 @@ let
  
--  legacyConfMappings = {
--    useSandbox = "sandbox";
--    buildCores = "cores";
--    maxJobs = "max-jobs";
--    sandboxPaths = "extra-sandbox-paths";
--    binaryCaches = "substituters";
--    trustedBinaryCaches = "trusted-substituters";
--    binaryCachePublicKeys = "trusted-public-keys";
--    autoOptimiseStore = "auto-optimise-store";
--    requireSignedBinaryCaches = "require-sigs";
--    trustedUsers = "trusted-users";
--    allowedUsers = "allowed-users";
--    systemFeatures = "system-features";
--  };
+   nixbldUsers = listToAttrs (map makeNixBuildUser (range 1 cfg.nrBuildUsers));
+ 
+-  nixConf =
+-    assert isNixAtLeast "2.2";
+-    let
+-
+-      mkValueString = v:
+-        if v == null then ""
+-        else if isInt v then toString v
+-        else if isBool v then boolToString v
+-        else if isFloat v then floatToString v
+-        else if isList v then toString v
+-        else if isDerivation v then toString v
+-        else if builtins.isPath v then toString v
+-        else if isString v then v
+-        else if strings.isConvertibleWithToString v then toString v
+-        else abort "The nix conf value: ${toPretty {} v} can not be encoded";
+-
+-      mkKeyValue = k: v: "${escape [ "=" ] k} = ${mkValueString v}";
+-
+-      mkKeyValuePairs = attrs: concatStringsSep "\n" (mapAttrsToList mkKeyValue attrs);
+-
+-    in
+-    pkgs.writeTextFile {
+-      name = "nix.conf";
+-      text = ''
+-        # WARNING: this file is generated from the nix.* options in
+-        # your NixOS configuration, typically
+-        # /etc/nixos/configuration.nix.  Do not edit it!
+-        ${mkKeyValuePairs cfg.settings}
+-        ${cfg.extraOptions}
+-      '';
+-      checkPhase = lib.optionalString cfg.checkConfig (
+-        if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
+-          echo "Ignoring validation for cross-compilation"
+-        ''
+-        else ''
+-          echo "Validating generated nix.conf"
+-          ln -s $out ./nix.conf
+-          set -e
+-          set +o pipefail
+-          NIX_CONF_DIR=$PWD \
+-            ${cfg.package}/bin/nix show-config ${optionalString (isNixAtLeast "2.3pre") "--no-net"} \
+-              ${optionalString (isNixAtLeast "2.4pre") "--option experimental-features nix-command"} \
+-            |& sed -e 's/^warning:/error:/' \
+-            | (! grep '${if cfg.checkAllErrors then "^error:" else "^error: unknown setting"}')
+-          set -o pipefail
+-        '');
+-    };
 -
    semanticConfType = with types;
      let
        confAtom = nullOr
-@@ -117,7 +102,7 @@ in
-     (mkRenamedOptionModuleWith { sinceRelease = 2205; from = [ "nix" "daemonIONiceLevel" ]; to = [ "nix" "daemonIOSchedPriority" ]; })
-     (mkRenamedOptionModuleWith { sinceRelease = 2211; from = [ "nix" "readOnlyStore" ]; to = [ "boot" "readOnlyNixStore" ]; })
-     (mkRemovedOptionModule [ "nix" "daemonNiceLevel" ] "Consider nix.daemonCPUSchedPolicy instead.")
--  ] ++ mapAttrsToList (oldConf: newConf: mkRenamedOptionModuleWith { sinceRelease = 2205; from = [ "nix" oldConf ]; to = [ "nix" "settings" newConf ]; }) legacyConfMappings;
-+  ];
+@@ -659,8 +611,6 @@ in
+       ]
+       ++ optional (config.programs.bash.enableCompletion) pkgs.nix-bash-completions;
  
-   ###### interface
+-    environment.etc."nix/nix.conf".source = nixConf;
+-
+     environment.etc."nix/registry.json".text = builtins.toJSON {
+       version = 2;
+       flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
+@@ -737,7 +687,7 @@ in
+             LimitNOFILE = 1048576;
+           };
  
+-        restartTriggers = [ nixConf ];
++        restartTriggers = [ config.environment.etc."nix/nix.conf".source ];
+ 
+         # `stopIfChanged = false` changes to switch behavior
+         # from   stop -> update units -> start
