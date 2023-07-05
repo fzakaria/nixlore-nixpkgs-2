@@ -1,31 +1,47 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make pre-commit use venv's even for `meta` hooks
-Date: Wed, 05 Jul 2023 14:15:01 +0000
-Message-ID: <241698.rc1253177919@nixpkgs.nixlore.dev>
-In-Reply-To: <241698@nixpkgs.nixlore.dev>
-References: <241698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_libxml2:_2.10.4_=E2=86=92_2.11.4?=
+Date: Wed, 05 Jul 2023 14:18:34 +0000
+Message-ID: <241700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241698#discussion_r1253177919
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241700
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pre-commit/meta-hook-rewiring.patch b/pkgs/tools/misc/pre-commit/meta-hook-rewiring.patch
-> @@ -0,0 +1,182 @@
-> [...]
-> ++    on_disk = load_config_orig(path)
-> ++    modified = replace_meta(on_disk)
-> ++    return modified
-> ++
-> ++
-> ++local_repo = {'repo': REPO_ROOT, 'rev': 'HEAD'}
-> ++
-> ++def replace_meta(config_in: Config) -> Config:
+###### Description of changes
 
-Typically, a user can just use the string "meta" to indicate a meta hook.  That string is then used by pre-commit to avoid certain steps that would be necessary for an external hook.
+Reviewed changelogs and autotools.
+Many minor memory safety and performance improvements.
 
-Here I modify the way pre-commit reads config from disk so that "meta" is replaced by the contents of the `REPO_ROOT` variable.  I've tested this with `REPO_ROOT` set to `/home/matt/src/pre-commit` (where I had cloned pre-commit by hand) and as long as that repo has these changes, it works.
+Fixes: https://github.com/NixOS/nixpkgs/pull/239285
 
-The goal is to provide a derivation which includes these changes in `/nix/store` so that pre-commit always sees meta hooks as external repositories.  Except "external" in this case just means that they're provided by the pre-commit repo that lives in the nix store (something that we're downloading *anyway*, but which is not by-default considered as a source for hooks).
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Built
+  - shadow (heavy itstool usage)
+  - glib (gtk-doc)
+  - systemd (without bpf, manual pages)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241700
+base-commit: 007ab6fb2feffe4323249a4b0a473df45c4f11e0
