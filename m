@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.QURI.vscode-squiggle: init at 0.5.0
-Date: Sat, 17 Jun 2023 13:51:49 +0000
-Message-ID: <196277.closed.1687009909@nixpkgs.nixlore.dev>
-In-Reply-To: <196277@nixpkgs.nixlore.dev>
-References: <196277@nixpkgs.nixlore.dev>
+Subject: Re: denoPackages: init
+Date: Wed, 05 Jul 2023 10:50:47 +0000
+Message-ID: <196124.c1621511740@nixpkgs.nixlore.dev>
+In-Reply-To: <196124@nixpkgs.nixlore.dev>
+References: <196124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196277
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196124#issuecomment-1621511740
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just to be clear: Is this asking for a `buildDenoPackage` builder? If it is, this issue would probably be well served from a title like "Add Deno Builder" or "Add nixpkgs Tooling for Deno".
