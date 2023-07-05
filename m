@@ -1,66 +1,62 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snipe-it: Pin to PHP 8.1
-Date: Wed, 05 Jul 2023 07:03:10 +0000
-Message-ID: <241612.patch.e348447387cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/snipe-it: Use the pinned PHP package
+Date: Wed, 05 Jul 2023 07:03:11 +0000
+Message-ID: <241612.patch.8df51b365bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <241612@nixpkgs.nixlore.dev>
 References: <241612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612/commits/e348447387cd935760d4661ad27dbc5285340013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612/commits/8df51b365bfe84379f76fdd46dd338bac1b56d5b
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build failure for Snipe-IT after 3bb38590495 bumped the
-default PHP version to 8.2.
-
-Resolves #241556
+As 3bb3859 bumped the default PHP version to 8.2, the snipe-it package
+has been pinned to PHP 8.1. This commit changes the php package used in
+the module to the one pinned by snipe-it.
 ---
- pkgs/servers/web-apps/snipe-it/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix            | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/snipe-it.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
-index 8a231c33d256..c2ff95f93da0 100644
---- a/pkgs/servers/web-apps/snipe-it/default.nix
-+++ b/pkgs/servers/web-apps/snipe-it/default.nix
-@@ -5,11 +5,13 @@
- , dataDir ? "/var/lib/snipe-it"
- , mariadb
- , nixosTests
-+, php
-+, phpPackages
- }:
+diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
+index 93b0aafab64b..e861a4185194 100644
+--- a/nixos/modules/services/web-apps/snipe-it.nix
++++ b/nixos/modules/services/web-apps/snipe-it.nix
+@@ -15,6 +15,8 @@ let
  
- let
-   package = (import ./composition.nix {
--    inherit pkgs;
-+    inherit pkgs php phpPackages;
-     inherit (stdenv.hostPlatform) system;
-     noDev = true; # Disable development dependencies
-   }).overrideAttrs (attrs : {
-@@ -44,6 +46,7 @@ in package.override rec {
-   };
+   tlsEnabled = cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME;
  
-   passthru.tests = nixosTests.snipe-it;
-+  passthru.phpPackage = php;
++  inherit (snipe-it.passthru) phpPackage;
++
+   # shell script for local administration
+   artisan = pkgs.writeScriptBin "snipe-it" ''
+     #! ${pkgs.runtimeShell}
+@@ -23,7 +25,7 @@ let
+     if [[ "$USER" != ${user} ]]; then
+       sudo='exec /run/wrappers/bin/sudo -u ${user}'
+     fi
+-    $sudo ${pkgs.php}/bin/php artisan $*
++    $sudo ${phpPackage}/bin/php artisan $*
+   '';
+ in {
+   options.services.snipe-it = {
+@@ -340,8 +342,7 @@ in {
+     };
  
-   meta = with lib; {
-     description = "A free open source IT asset/license management system";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dee2440bbe9e..fd775630be80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26738,7 +26738,10 @@ with pkgs;
+     services.phpfpm.pools.snipe-it = {
+-      inherit user group;
+-      phpPackage = pkgs.php81;
++      inherit user group phpPackage;
+       phpOptions = ''
+         post_max_size = ${cfg.maxUploadSize}
+         upload_max_filesize = ${cfg.maxUploadSize}
+@@ -450,7 +451,7 @@ in {
+           rm "${cfg.dataDir}"/bootstrap/cache/*.php || true
  
-   smcroute = callPackage ../servers/smcroute { };
+           # migrate db
+-          ${pkgs.php}/bin/php artisan migrate --force
++          ${phpPackage}/bin/php artisan migrate --force
  
--  snipe-it = callPackage ../servers/web-apps/snipe-it { };
-+  snipe-it = callPackage ../servers/web-apps/snipe-it {
-+    php = php81;
-+    phpPackages = php81Packages;
-+  };
- 
-   sogo = callPackage ../servers/web-apps/sogo { };
- 
+           # A placeholder file for invalid barcodes
+           invalid_barcode_location="${cfg.dataDir}/public/uploads/barcodes/invalid_barcode.gif"
