@@ -1,65 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.mechanicalsoup: add changelog to meta
-Date: Wed, 05 Jul 2023 06:58:03 +0000
-Message-ID: <241611.patch.c438e62013d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.mechanicalsoup: 1.2.0 -> 1.3.0
+Date: Wed, 05 Jul 2023 06:58:04 +0000
+Message-ID: <241611.patch.222778d599a5@nixpkgs.nixlore.dev>
 In-Reply-To: <241611@nixpkgs.nixlore.dev>
 References: <241611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241611/commits/c438e62013d4fab71a2d210fa8a5fa99146eaa91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241611/commits/222778d599a542fa74efe8bd349da06b351e8f69
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/MechanicalSoup/MechanicalSoup/compare/refs/tags/v1.2.0...v1.3.0
+
+Changelog: https://github.com/MechanicalSoup/MechanicalSoup/releases/tag/v1.3.0
+
+Fixes CVE-2023-34457 (https://github.com/MechanicalSoup/MechanicalSoup/security/advisories/GHSA-x456-3ccm-m6j4)
 ---
- .../python-modules/mechanicalsoup/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/mechanicalsoup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
-index 4d68f71d2b06..f7200addb21f 100644
+index f7200addb21f..114efb9e0c82 100644
 --- a/pkgs/development/python-modules/mechanicalsoup/default.nix
 +++ b/pkgs/development/python-modules/mechanicalsoup/default.nix
-@@ -21,10 +21,18 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mechanicalsoup";
+-  version = "1.2.0";
++  version = "1.3.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
      owner = "MechanicalSoup";
      repo = "MechanicalSoup";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-Q5oDAgAZYYUYqjDByXNXFNVKmRyjzIGVE4LN9j8vk4c=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Q5oDAgAZYYUYqjDByXNXFNVKmRyjzIGVE4LN9j8vk4c=";
++    hash = "sha256-iZ2nwBxikf0cTTlxzcGvHJim4N6ZEqIhlK7t1WAYdms=";
    };
  
-+  postPatch = ''
-+    # Is in setup_requires but not used in setup.py
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
-+    substituteInPlace setup.cfg \
-+      --replace " --cov --cov-config .coveragerc --flake8" ""
-+  '';
-+
-   propagatedBuildInputs = [
-     beautifulsoup4
-     lxml
-@@ -38,14 +46,6 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
--  postPatch = ''
--    # Is in setup_requires but not used in setup.py
--    substituteInPlace setup.py \
--      --replace "'pytest-runner'" ""
--    substituteInPlace setup.cfg \
--      --replace " --cov --cov-config .coveragerc --flake8" ""
--  '';
--
-   pythonImportsCheck = [
-     "mechanicalsoup"
-   ];
-@@ -53,6 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for automating interaction with websites";
-     homepage = "https://github.com/hickford/MechanicalSoup";
-+    changelog = "https://github.com/MechanicalSoup/MechanicalSoup/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jgillich fab ];
-   };
+   postPatch = ''
