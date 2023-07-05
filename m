@@ -1,15 +1,17 @@
-From: "dbarrosop" <dbarrosop@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixVersions.nix_2_15 and nixVersions.nix_2_16 crash on darwin
-Date: Wed, 05 Jul 2023 06:01:29 +0000
-Message-ID: <241559.c1621076463@nixpkgs.nixlore.dev>
-In-Reply-To: <241559@nixpkgs.nixlore.dev>
-References: <241559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nvidia-ml-py: 11.525.112 -> 11.525.131
+Date: Wed, 05 Jul 2023 06:02:24 +0000
+Message-ID: <241601.r1513715355@nixpkgs.nixlore.dev>
+In-Reply-To: <241601@nixpkgs.nixlore.dev>
+References: <241601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241559#issuecomment-1621076463
-X-GitHub-Login: dbarrosop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241601#pullrequestreview-1513715355
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To give a bit more context. Prior to the issue I was using nix 2.13. I ended up deleting nix and reinstalling everything from scratch and now everything works fine so this might be related to the upgrade process somehow.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
