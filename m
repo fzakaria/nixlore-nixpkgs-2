@@ -1,71 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lil-pwny: init at 2.0.0
-Date: Wed, 05 Jul 2023 20:32:20 +0000
-Message-ID: <241760.patch.87dfe938f866@nixpkgs.nixlore.dev>
-In-Reply-To: <241760@nixpkgs.nixlore.dev>
-References: <241760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-component: unstable-2023-06-22 -> unstable-2023-07-05
+Date: Wed, 05 Jul 2023 20:33:04 +0000
+Message-ID: <241761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241760/commits/87dfe938f866d998701d704c27304ed7b206d5ce
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241761
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lil-pwny/default.nix | 32 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/security/lil-pwny/default.nix
+Diff: https://github.com/bytecodealliance/cargo-component/compare/bd98521c6e13640593ad676d8b6f1e64054755d4...84ad1dc2c383dd3335953f9d1b059aeef9a5833e
 
-diff --git a/pkgs/tools/security/lil-pwny/default.nix b/pkgs/tools/security/lil-pwny/default.nix
-new file mode 100644
-index 000000000000..c8251dfaa249
---- /dev/null
-+++ b/pkgs/tools/security/lil-pwny/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "lil-pwny";
-+  version = "2.0.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "PaperMtn";
-+    repo = "lil-pwny";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-EE6+PQTmvAv5EvxI9QR/dQcPby13BBk66KSc7XDNAZA=";
-+  };
-+
-+  # Project has no test
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "lil_pwny"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Offline auditing of Active Directory passwords";
-+    homepage = "https://github.com/PaperMtn/lil-pwny";
-+    changelog = "https://github.com/PaperMtn/lil-pwny/blob/${version}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 871a9f84c0b9..1613bc87e639 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2850,6 +2850,8 @@ with pkgs;
- 
-   lifecycled = callPackage ../tools/misc/lifecycled { };
- 
-+  lil-pwny = callPackage ../tools/security/lil-pwny { };
-+
-   lilo = callPackage ../tools/misc/lilo { };
- 
-   logseq = callPackage ../applications/misc/logseq { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241761
+base-commit: 08c696c8d702e98d6693efea6d0be94b54849a16
