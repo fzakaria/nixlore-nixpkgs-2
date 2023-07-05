@@ -1,65 +1,38 @@
-From: "Skallwar" <Skallwar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ubootTools
-Date: Wed, 05 Jul 2023 09:15:36 +0000
-Message-ID: <241641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agdaPackages.cubical: unstable-2023-02-09 -> 0.5
+Date: Wed, 05 Jul 2023 09:15:48 +0000
+Message-ID: <241642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241641
-X-GitHub-Login: Skallwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241642
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-```nix
-# test.nix
-with import <nixpkgs> {
-  crossSystem = {
-    config = "aarch64-unknown-linux-gnu";
-  };
-};
+https://github.com/agda/cubical/releases/tag/v0.5
 
-mkShell {
-  nativeBuildInputs = [
-    ubootTools
-  ];
-}
-```
-Steps to reproduce the behavior:
-1. `nix-shell test.nix`
+###### Things done
 
-### Build log
-https://gist.github.com/Skallwar/ae5b337b4f5e2e438cba4fa39479f016
-
-### Additional context
-
-It's working correctly when not using a crossSystem and puting `ubootTools` in `buildInputs`.
-It used to work before
-
-### Notify maintainers
-
-@bartsch
-@dezgeg
-@samueldr
-@lopsided98
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/k57fgpvjv1z5lk7w5p5lhp9ikvj04i0i-nix-info
-copying path '/nix/store/k57fgpvjv1z5lk7w5p5lhp9ikvj04i0i-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.9, NixOS, 23.11 (Tapir), 23.11.20230623.3ae20aa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(esteban): `"nixos-unstable, nixpkgs"`
- - channels(root): `"nixos-22.11, nixos-hardware"`
- - nixpkgs: `/home/esteban/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241641
+GitHub: https://github.com/NixOS/nixpkgs/pull/241642
+base-commit: 2844d7f41cbaa35267d8befdd7a627614f5c600e
