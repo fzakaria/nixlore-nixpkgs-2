@@ -1,31 +1,148 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nixos/*nix*: Update module impl docs and link related modules
-Date: Wed, 05 Jul 2023 13:06:48 +0000
-Message-ID: <241690.patch.c83ad0598b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] nixos: flakes.nix -> nix-flakes.nix
+Date: Wed, 05 Jul 2023 13:06:49 +0000
+Message-ID: <241690.patch.12cb2b0b4034@nixpkgs.nixlore.dev>
 In-Reply-To: <241690@nixpkgs.nixlore.dev>
 References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/c83ad0598b51571b7d2f0b5343c6722f7394dde1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/12cb2b0b4034f0df7cd575a0a547b9f3f56dae63
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something extra for the readers.
+I guess this is what people expect to find. Thanks Sandro.
 ---
- nixos/modules/config/flakes.nix              | 7 +++++++
- nixos/modules/config/nix-channel.nix         | 8 ++++++++
- nixos/modules/config/nix-remote-build.nix    | 7 +++++++
- nixos/modules/config/nix.nix                 | 8 +++++++-
- nixos/modules/services/system/nix-daemon.nix | 7 +++++++
- 5 files changed, 36 insertions(+), 1 deletion(-)
+ nixos/modules/config/flakes.nix      | 95 ----------------------------
+ nixos/modules/config/nix-channel.nix |  2 +-
+ nixos/modules/config/nix-flakes.nix  | 95 ++++++++++++++++++++++++++++
+ nixos/modules/config/nix.nix         |  2 +-
+ nixos/modules/module-list.nix        |  2 +-
+ 5 files changed, 98 insertions(+), 98 deletions(-)
+ delete mode 100644 nixos/modules/config/flakes.nix
+ create mode 100644 nixos/modules/config/nix-flakes.nix
 
 diff --git a/nixos/modules/config/flakes.nix b/nixos/modules/config/flakes.nix
-index d0f5dc6e520a..242d8d3b82b7 100644
+deleted file mode 100644
+index 242d8d3b82b7..000000000000
 --- a/nixos/modules/config/flakes.nix
-+++ b/nixos/modules/config/flakes.nix
-@@ -1,3 +1,10 @@
++++ /dev/null
+@@ -1,95 +0,0 @@
+-/*
+-  Manages the flake registry.
+-
+-  See also
+-   - ./nix.nix
+-   - ./nix-channel.nix
+- */
+-{ config, lib, ... }:
+-let
+-  inherit (lib)
+-    filterAttrs
+-    literalExpression
+-    mapAttrsToList
+-    mkDefault
+-    mkIf
+-    mkOption
+-    types
+-    ;
+-
+-  cfg = config.nix;
+-
+-in
+-{
+-  options = {
+-    nix = {
+-      registry = mkOption {
+-        type = types.attrsOf (types.submodule (
+-          let
+-            referenceAttrs = with types; attrsOf (oneOf [
+-              str
+-              int
+-              bool
+-              path
+-              package
+-            ]);
+-          in
+-          { config, name, ... }:
+-          {
+-            options = {
+-              from = mkOption {
+-                type = referenceAttrs;
+-                example = { type = "indirect"; id = "nixpkgs"; };
+-                description = lib.mdDoc "The flake reference to be rewritten.";
+-              };
+-              to = mkOption {
+-                type = referenceAttrs;
+-                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
+-                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
+-              };
+-              flake = mkOption {
+-                type = types.nullOr types.attrs;
+-                default = null;
+-                example = literalExpression "nixpkgs";
+-                description = lib.mdDoc ''
+-                  The flake input {option}`from` is rewritten to.
+-                '';
+-              };
+-              exact = mkOption {
+-                type = types.bool;
+-                default = true;
+-                description = lib.mdDoc ''
+-                  Whether the {option}`from` reference needs to match exactly. If set,
+-                  a {option}`from` reference like `nixpkgs` does not
+-                  match with a reference like `nixpkgs/nixos-20.03`.
+-                '';
+-              };
+-            };
+-            config = {
+-              from = mkDefault { type = "indirect"; id = name; };
+-              to = mkIf (config.flake != null) (mkDefault (
+-                {
+-                  type = "path";
+-                  path = config.flake.outPath;
+-                } // filterAttrs
+-                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
+-                  config.flake
+-              ));
+-            };
+-          }
+-        ));
+-        default = { };
+-        description = lib.mdDoc ''
+-          A system-wide flake registry.
+-        '';
+-      };
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    environment.etc."nix/registry.json".text = builtins.toJSON {
+-      version = 2;
+-      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
+-    };
+-  };
+-}
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index ba8360ffc094..557f17d8b3b7 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -4,7 +4,7 @@
+ 
+   See also
+    - ./nix.nix
+-   - ./flakes.nix
++   - ./nix-flakes.nix
+  */
+ { config, lib, ... }:
+ let
+diff --git a/nixos/modules/config/nix-flakes.nix b/nixos/modules/config/nix-flakes.nix
+new file mode 100644
+index 000000000000..242d8d3b82b7
+--- /dev/null
++++ b/nixos/modules/config/nix-flakes.nix
+@@ -0,0 +1,95 @@
 +/*
 +  Manages the flake registry.
 +
@@ -33,69 +150,124 @@ index d0f5dc6e520a..242d8d3b82b7 100644
 +   - ./nix.nix
 +   - ./nix-channel.nix
 + */
- { config, lib, ... }:
- let
-   inherit (lib)
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index c37c3f73c30e..ba8360ffc094 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -1,3 +1,11 @@
-+/*
-+  Manages the things that are needed for a traditional nix-channel based
-+  configuration to work.
++{ config, lib, ... }:
++let
++  inherit (lib)
++    filterAttrs
++    literalExpression
++    mapAttrsToList
++    mkDefault
++    mkIf
++    mkOption
++    types
++    ;
 +
-+  See also
-+   - ./nix.nix
-+   - ./flakes.nix
-+ */
- { config, lib, ... }:
- let
-   inherit (lib)
-diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
-index c5ffcc8cf0aa..6bc39f3c7527 100644
---- a/nixos/modules/config/nix-remote-build.nix
-+++ b/nixos/modules/config/nix-remote-build.nix
-@@ -1,3 +1,10 @@
-+/*
-+  Manages the remote build configuration, /etc/nix/machines
++  cfg = config.nix;
 +
-+  See also
-+   - ./nix.nix
-+   - nixos/modules/services/system/nix-daemon.nix
-+ */
- { config, lib, ... }:
- 
- let
++in
++{
++  options = {
++    nix = {
++      registry = mkOption {
++        type = types.attrsOf (types.submodule (
++          let
++            referenceAttrs = with types; attrsOf (oneOf [
++              str
++              int
++              bool
++              path
++              package
++            ]);
++          in
++          { config, name, ... }:
++          {
++            options = {
++              from = mkOption {
++                type = referenceAttrs;
++                example = { type = "indirect"; id = "nixpkgs"; };
++                description = lib.mdDoc "The flake reference to be rewritten.";
++              };
++              to = mkOption {
++                type = referenceAttrs;
++                example = { type = "github"; owner = "my-org"; repo = "my-nixpkgs"; };
++                description = lib.mdDoc "The flake reference {option}`from` is rewritten to.";
++              };
++              flake = mkOption {
++                type = types.nullOr types.attrs;
++                default = null;
++                example = literalExpression "nixpkgs";
++                description = lib.mdDoc ''
++                  The flake input {option}`from` is rewritten to.
++                '';
++              };
++              exact = mkOption {
++                type = types.bool;
++                default = true;
++                description = lib.mdDoc ''
++                  Whether the {option}`from` reference needs to match exactly. If set,
++                  a {option}`from` reference like `nixpkgs` does not
++                  match with a reference like `nixpkgs/nixos-20.03`.
++                '';
++              };
++            };
++            config = {
++              from = mkDefault { type = "indirect"; id = name; };
++              to = mkIf (config.flake != null) (mkDefault (
++                {
++                  type = "path";
++                  path = config.flake.outPath;
++                } // filterAttrs
++                  (n: _: n == "lastModified" || n == "rev" || n == "revCount" || n == "narHash")
++                  config.flake
++              ));
++            };
++          }
++        ));
++        default = { };
++        description = lib.mdDoc ''
++          A system-wide flake registry.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.etc."nix/registry.json".text = builtins.toJSON {
++      version = 2;
++      flakes = mapAttrsToList (n: v: { inherit (v) from to exact; }) cfg.registry;
++    };
++  };
++}
 diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index 8285db20faa1..aa1a2c3c6a8e 100644
+index aa1a2c3c6a8e..cee4f54db0cb 100644
 --- a/nixos/modules/config/nix.nix
 +++ b/nixos/modules/config/nix.nix
-@@ -1,5 +1,11 @@
- /*
--  Manages /etc/nix.conf, build machines and any nix-specific global config files.
-+  Manages /etc/nix.conf.
-+
-+  See also
-+   - ./nix-channel.nix
-+   - ./flakes.nix
-+   - ./nix-remote-build.nix
-+   - nixos/modules/services/system/nix-daemon.nix
+@@ -3,7 +3,7 @@
+ 
+   See also
+    - ./nix-channel.nix
+-   - ./flakes.nix
++   - ./nix-flakes.nix
+    - ./nix-remote-build.nix
+    - nixos/modules/services/system/nix-daemon.nix
   */
- { config, lib, pkgs, ... }:
- 
-diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index 72e177dd1775..7e7ebd7adf84 100644
---- a/nixos/modules/services/system/nix-daemon.nix
-+++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -1,3 +1,10 @@
-+/*
-+  Declares what makes the nix-daemon work on systemd.
-+
-+  See also
-+   - nixos/modules/config/nix.nix: the nix.conf
-+   - nixos/modules/config/nix-remote-build.nix: the nix.conf
-+*/
- { config, lib, pkgs, ... }:
- 
- with lib;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ad92f22fafb1..0275d50e83ef 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -2,7 +2,6 @@
+   ./config/appstream.nix
+   ./config/console.nix
+   ./config/debug-info.nix
+-  ./config/flakes.nix
+   ./config/fonts/fontconfig.nix
+   ./config/fonts/fontdir.nix
+   ./config/fonts/fonts.nix
+@@ -19,6 +18,7 @@
+   ./config/networking.nix
+   ./config/nix.nix
+   ./config/nix-channel.nix
++  ./config/nix-flakes.nix
+   ./config/nix-remote-build.nix
+   ./config/no-x-libs.nix
+   ./config/nsswitch.nix
