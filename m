@@ -1,70 +1,77 @@
 From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] linuxwave: update to use buildZigPackage
-Date: Wed, 05 Jul 2023 18:39:46 +0000
-Message-ID: <241741.patch.142f6c3b3424@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] river: update to use buildZigPackage
+Date: Wed, 05 Jul 2023 18:39:47 +0000
+Message-ID: <241741.patch.27f970771e29@nixpkgs.nixlore.dev>
 In-Reply-To: <241741@nixpkgs.nixlore.dev>
 References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/142f6c3b3424e78d1675f19598017c095eda122a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/27f970771e29ea6db3a276e5779f53f2424b1d7c
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: figsoda <figsoda@pm.me>
 ---
- pkgs/tools/audio/linuxwave/default.nix | 31 ++------------------------
- 1 file changed, 2 insertions(+), 29 deletions(-)
+ .../window-managers/river/default.nix             | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/audio/linuxwave/default.nix b/pkgs/tools/audio/linuxwave/default.nix
-index 0b8bcc6ca331..b662121e250c 100644
---- a/pkgs/tools/audio/linuxwave/default.nix
-+++ b/pkgs/tools/audio/linuxwave/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index 439030f34da3..3c04f76d3d73 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
  , zig
+ , wayland
+@@ -18,7 +17,7 @@
+ , xwaylandSupport ? true
  }:
  
 -stdenv.mkDerivation rec {
 +zig.buildZigPackage rec {
-   pname = "linuxwave";
-   version = "0.1.4";
+   pname = "river";
+   version = "0.2.4";
  
-@@ -19,37 +19,10 @@ stdenv.mkDerivation rec {
+@@ -30,7 +29,7 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
  
-   nativeBuildInputs = [
-     installShellFiles
--    zig
-   ];
+-  nativeBuildInputs = [ zig wayland xwayland scdoc pkg-config ];
++  nativeBuildInputs = [ wayland xwayland scdoc pkg-config ];
  
--  postConfigure = ''
--    export XDG_CACHE_HOME=$(mktemp -d)
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--
--    zig build -Drelease-safe -Dcpu=baseline
--
--    runHook postBuild
--  '';
--
--  checkPhase = ''
--    runHook preCheck
--
--    zig build test
--
--    runHook postCheck
--  '';
--
+   buildInputs = [
+     wayland-protocols
+@@ -44,16 +43,16 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional xwaylandSupport libX11;
+ 
+   dontConfigure = true;
++  strictDeps = false; # This needs to be disabled for the build to work.
+ 
+   preBuild = ''
+     export HOME=$TMPDIR
+   '';
+ 
 -  installPhase = ''
 -    runHook preInstall
--
--    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
--
+-    zig build -Drelease-safe -Dcpu=baseline ${lib.optionalString xwaylandSupport "-Dxwayland"} -Dman-pages --prefix $out install
++  zigBuildFlags = [ "-Dman-pages" ] ++ lib.optional xwaylandSupport "-Dxwayland";
++
 +  postInstall = ''
-     installManPage man/linuxwave.1
--
+     install contrib/river.desktop -Dt $out/share/wayland-sessions
 -    runHook postInstall
    '';
  
+   /* Builder patch install dir into river to get default config
+@@ -62,7 +61,7 @@ stdenv.mkDerivation rec {
+   */
+   installFlags = [ "DESTDIR=$(out)" ];
+ 
+-  passthru.providedSessions = ["river"];
++  passthru.providedSessions = [ "river" ];
+ 
    meta = with lib; {
+     changelog = "https://github.com/ifreund/river/releases/tag/v${version}";
