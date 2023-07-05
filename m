@@ -1,41 +1,34 @@
 From: "Ember Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.django-tables2: 2.4.1 -> 2.6.0
-Date: Wed, 05 Jul 2023 08:46:59 +0000
-Message-ID: <241635.patch.afecf89b4b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] netbox: 3.5.4 -> 3.5.6
+Date: Wed, 05 Jul 2023 08:47:00 +0000
+Message-ID: <241635.patch.f33ee963acad@nixpkgs.nixlore.dev>
 In-Reply-To: <241635@nixpkgs.nixlore.dev>
 References: <241635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241635/commits/afecf89b4b7c5a93cd8e731614fad45c9d05724a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241635/commits/f33ee963acad900ae54176161a5ac886a4fff247
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16fe763e739f11ada09f9b5e82cb57eb25994560)
+(cherry picked from commit 2cbd486c248371e86d5d24201e5f9b2bb0662fd1)
 ---
- pkgs/development/python-modules/django-tables2/default.nix | 4 ++--
+ pkgs/servers/web-apps/netbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
-index 41637e7472ca..96811351269d 100644
---- a/pkgs/development/python-modules/django-tables2/default.nix
-+++ b/pkgs/development/python-modules/django-tables2/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-tables2";
--  version = "2.4.1";
-+  version = "2.6.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "jieter";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04vvgf18diwp0mgp14b71a0dxhgrcslv1ljybi300gvzvzjnp3qv";
-+    hash = "sha256-n8qvsm/i+2VclFc00jQGO0Z4l6Ke8qZ03EYuEQcPuVQ=";
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index 0e2c4c999cf0..f68ec501185c 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -23,8 +23,8 @@ in
    };
  
-   propagatedBuildInputs = [
+   netbox = callPackage generic {
+-    version = "3.5.4";
+-    hash = "sha256-CJ7NgKDDEmOFFULaG6wjP5pvGieyU4YRsvmIvqve5qg=";
++    version = "3.5.6";
++    hash = "sha256-n5EJQcC5uVoL5KjGzF7bLF8c4Wke/YBJpx2V9KZz5Qo=";
+     extraPatches = [
+       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+       ./config.patch
