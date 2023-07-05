@@ -1,28 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 22:23:53 +0000
-Message-ID: <241741.rc1253714470@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib-ng: fix cross-compilation
+Date: Wed, 05 Jul 2023 22:24:39 +0000
+Message-ID: <241724.r1515460498@nixpkgs.nixlore.dev>
+In-Reply-To: <241724@nixpkgs.nixlore.dev>
+References: <241724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253714470
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241724#pullrequestreview-1515460498
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  configurePhase =
-> +    if (configurePhase == null) then ''
-> +      runHook preConfigure
-> +      runHook postConfigure
-> +    '' else
-> +      configurePhase;
-> +
+Approved.
 
-```suggestion
-```
+Reviewed-by: trofi <trofi@users.noreply.github.com>
