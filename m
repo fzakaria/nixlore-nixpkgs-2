@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
-Date: Wed, 05 Jul 2023 16:22:41 +0000
-Message-ID: <238378.c1622093677@nixpkgs.nixlore.dev>
-In-Reply-To: <238378@nixpkgs.nixlore.dev>
-References: <238378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Wed, 05 Jul 2023 20:47:21 +0000
+Message-ID: <238154.r1515340490@nixpkgs.nixlore.dev>
+In-Reply-To: <238154@nixpkgs.nixlore.dev>
+References: <238154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#issuecomment-1622093677
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238154#pullrequestreview-1515340490
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2393
+The hasSharedLibraries seems a bit weird, but the changes look sane and I trust this is verified very thoroughly
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
