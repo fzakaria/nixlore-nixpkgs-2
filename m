@@ -1,87 +1,107 @@
 From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] codon: don't use the `lld` linker anymore
-Date: Wed, 05 Jul 2023 17:34:18 +0000
-Message-ID: <241723.patch.8f32d7e84bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] codon: add run-time search paths and override the C++ compiler
+Date: Wed, 05 Jul 2023 17:34:19 +0000
+Message-ID: <241723.patch.370cb09fa6d3@nixpkgs.nixlore.dev>
 In-Reply-To: <241723@nixpkgs.nixlore.dev>
 References: <241723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241723/commits/8f32d7e84bf4b9e5a0bfdade4099830c4e6885d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241723/commits/370cb09fa6d3b6a5f42211f95db143938df44af5
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/codon/default.nix | 12 ++++--------
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 5 insertions(+), 9 deletions(-)
+ ...-paths-and-override-the-CXX-compiler.patch | 29 +++++++++++++++++++
+ pkgs/development/compilers/codon/default.nix  | 22 ++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/compilers/codon/Add-run-time-search-paths-and-override-the-CXX-compiler.patch
 
+diff --git a/pkgs/development/compilers/codon/Add-run-time-search-paths-and-override-the-CXX-compiler.patch b/pkgs/development/compilers/codon/Add-run-time-search-paths-and-override-the-CXX-compiler.patch
+new file mode 100644
+index 000000000000..f04572b0acc9
+--- /dev/null
++++ b/pkgs/development/compilers/codon/Add-run-time-search-paths-and-override-the-CXX-compiler.patch
+@@ -0,0 +1,29 @@
++From 4c4da2729a09d3a156f96ccbb742418c6847f493 Mon Sep 17 00:00:00 2001
++From: Pavel Sobolev <paveloom@riseup.net>
++Date: Sat, 26 Aug 2023 22:09:37 +0300
++Subject: [PATCH] Add run-time search paths and override the C++ compiler.
++
++---
++ codon/cir/llvm/llvisitor.cpp | 7 ++++++-
++ 1 file changed, 6 insertions(+), 1 deletion(-)
++
++diff --git a/codon/cir/llvm/llvisitor.cpp b/codon/cir/llvm/llvisitor.cpp
++index ecbdfb1..970027b 100644
++--- a/codon/cir/llvm/llvisitor.cpp
+++++ b/codon/cir/llvm/llvisitor.cpp
++@@ -493,7 +493,12 @@ void LLVMVisitor::writeToExecutable(const std::string &filename,
++     rpaths.push_back(std::string(path));
++   }
++
++-  std::vector<std::string> command = {"g++"};
+++  std::vector<std::string> nix_rpaths = {@NIX_RPATHS@};
+++  for (const auto &nix_rpath : nix_rpaths) {
+++    rpaths.push_back(nix_rpath);
+++  }
+++
+++  std::vector<std::string> command = {"@CXX@"};
++   // Avoid "argument unused during compilation" warning
++   command.push_back("-Wno-unused-command-line-argument");
++   // MUST go before -llib to compile on Linux
++--
++2.41.0
 diff --git a/pkgs/development/compilers/codon/default.nix b/pkgs/development/compilers/codon/default.nix
-index 70cd16327299..a7d8c25308cd 100644
+index a7d8c25308cd..7215cffe5bc7 100644
 --- a/pkgs/development/compilers/codon/default.nix
 +++ b/pkgs/development/compilers/codon/default.nix
-@@ -1,14 +1,14 @@
--{ cacert
-+{ lib
-+, stdenv
-+
-+, cacert
+@@ -4,11 +4,14 @@
+ , cacert
  , cmake
  , fetchFromGitHub
++, gcc
  , git
--, lib
--, lld
  , ninja
  , nix-update-script
  , perl
  , python3
--, stdenv
++, runCommand
++, zlib
  }:
  
  let
-@@ -37,7 +37,6 @@ let
-     nativeBuildInputs = [
-       cmake
-       git
--      lld
-       ninja
-       python3
-     ];
-@@ -48,7 +47,6 @@ let
-       "-DLLVM_ENABLE_ZLIB=OFF"
-       "-DLLVM_INCLUDE_TESTS=OFF"
-       "-DLLVM_TARGETS_TO_BUILD=all"
--      "-DLLVM_USE_LINKER=lld"
-       "-S ../llvm"
-     ];
-   };
-@@ -108,7 +106,6 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     cmake
-     git
--    lld
-     ninja
-     perl
-     python3
-@@ -122,7 +119,6 @@ stdenv.mkDerivation {
-   cmakeFlags = [
-     "-DCPM_SOURCE_CACHE=${depsDir}"
-     "-DLLVM_DIR=${codon-llvm}/lib/cmake/llvm"
--    "-DLLVM_USE_LINKER=lld"
+@@ -101,6 +104,20 @@ stdenv.mkDerivation {
+   patches = [
+     # Without the hash, CMake will try to replace the `.zip` file
+     ./Add-a-hash-to-the-googletest-binary.patch
++    # Make sure `CXX` calls can find the shared libraries
++    (runCommand "Add-run-time-search-paths-and-override-the-CXX-compiler.patch"
++      {
++        CXX = "${gcc}/bin/c++";
++        NIX_RPATHS = lib.concatStringsSep ", "
++          (map (s: "\"" + s + "/lib\"") (map lib.getLib [ zlib ]));
++      }
++      ''
++        substitute \
++          ${./Add-run-time-search-paths-and-override-the-CXX-compiler.patch} \
++          $out \
++          --subst-var CXX \
++          --subst-var NIX_RPATHS \
++      '')
    ];
  
-   postInstall = lib.optionalString stdenv.isDarwin ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6b724ee1e4d..99597c7a0773 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15330,7 +15330,7 @@ with pkgs;
-   ciao = callPackage ../development/compilers/ciao { };
+   nativeBuildInputs = [
+@@ -111,6 +128,11 @@ stdenv.mkDerivation {
+     python3
+   ];
  
-   codon = callPackage ../development/compilers/codon {
--    inherit (llvmPackages_14) lld stdenv;
-+    inherit (llvmPackages_14) stdenv;
-   };
- 
-   colm = callPackage ../development/compilers/colm { };
++  depsHostHost = [
++    # Compiling to executable with optimizations enabled fails without it
++    gcc
++  ];
++
+   postUnpack = ''
+     mkdir -p $sourceRoot/build
+     tar -xf ${codon-deps} -C $sourceRoot/build
