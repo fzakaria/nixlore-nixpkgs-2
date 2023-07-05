@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/maven: prefer maven.buildMavenPackage over mvn2nix
-Date: Wed, 05 Jul 2023 11:39:04 +0000
-Message-ID: <240553.rc1252980561@nixpkgs.nixlore.dev>
-In-Reply-To: <240553.patch.3bf9e658814b@nixpkgs.nixlore.dev>
-References: <240553@nixpkgs.nixlore.dev> <240553.patch.3bf9e658814b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: 0.10.1 -> unstable-2023-03-01
+Date: Wed, 05 Jul 2023 12:34:51 +0000
+Message-ID: <240490.merged.1688560491@nixpkgs.nixlore.dev>
+In-Reply-To: <240490@nixpkgs.nixlore.dev>
+References: <240490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240553#discussion_r1252980561
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -4,6 +4,92 @@ Maven is a well-known build tool for the Java ecosystem however it has some chal
-> [...]
-> +    homepage = "https://github.com/intoolswetrust/jd-cli";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [ majiir ];
-> +  };
-> +}:
-> +
-> +```nix
-
-Seems duplicated?
+Merged into master as 4444693545403c9b54e4ff01dcaa9c1336de7cd6.
