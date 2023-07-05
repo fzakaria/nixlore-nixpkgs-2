@@ -1,48 +1,101 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixos/*nix*: Add imports as inherently necessary
-Date: Wed, 05 Jul 2023 13:06:47 +0000
-Message-ID: <241690.patch.07de9b62cce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nixos/*nix*: Update module impl docs and link related modules
+Date: Wed, 05 Jul 2023 13:06:48 +0000
+Message-ID: <241690.patch.c83ad0598b51@nixpkgs.nixlore.dev>
 In-Reply-To: <241690@nixpkgs.nixlore.dev>
 References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/07de9b62cce851d0dbb707c082957d00a202f47e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/c83ad0598b51571b7d2f0b5343c6722f7394dde1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Albeit not technically necessary because of nixos//module-list.nix
+Something extra for the readers.
 ---
- nixos/modules/config/nix-remote-build.nix    | 4 ++++
- nixos/modules/services/system/nix-daemon.nix | 2 ++
- 2 files changed, 6 insertions(+)
+ nixos/modules/config/flakes.nix              | 7 +++++++
+ nixos/modules/config/nix-channel.nix         | 8 ++++++++
+ nixos/modules/config/nix-remote-build.nix    | 7 +++++++
+ nixos/modules/config/nix.nix                 | 8 +++++++-
+ nixos/modules/services/system/nix-daemon.nix | 7 +++++++
+ 5 files changed, 36 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/modules/config/flakes.nix b/nixos/modules/config/flakes.nix
+index d0f5dc6e520a..242d8d3b82b7 100644
+--- a/nixos/modules/config/flakes.nix
++++ b/nixos/modules/config/flakes.nix
+@@ -1,3 +1,10 @@
++/*
++  Manages the flake registry.
++
++  See also
++   - ./nix.nix
++   - ./nix-channel.nix
++ */
+ { config, lib, ... }:
+ let
+   inherit (lib)
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index c37c3f73c30e..ba8360ffc094 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -1,3 +1,11 @@
++/*
++  Manages the things that are needed for a traditional nix-channel based
++  configuration to work.
++
++  See also
++   - ./nix.nix
++   - ./flakes.nix
++ */
+ { config, lib, ... }:
+ let
+   inherit (lib)
 diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
-index 2a30bbdc746d..c5ffcc8cf0aa 100644
+index c5ffcc8cf0aa..6bc39f3c7527 100644
 --- a/nixos/modules/config/nix-remote-build.nix
 +++ b/nixos/modules/config/nix-remote-build.nix
-@@ -43,6 +43,10 @@ let
- 
- in
- {
-+  imports = [
-+    ./nix.nix
-+  ];
+@@ -1,3 +1,10 @@
++/*
++  Manages the remote build configuration, /etc/nix/machines
 +
-   options = {
-     nix = {
-       buildMachines = mkOption {
++  See also
++   - ./nix.nix
++   - nixos/modules/services/system/nix-daemon.nix
++ */
+ { config, lib, ... }:
+ 
+ let
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index 8285db20faa1..aa1a2c3c6a8e 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -1,5 +1,11 @@
+ /*
+-  Manages /etc/nix.conf, build machines and any nix-specific global config files.
++  Manages /etc/nix.conf.
++
++  See also
++   - ./nix-channel.nix
++   - ./flakes.nix
++   - ./nix-remote-build.nix
++   - nixos/modules/services/system/nix-daemon.nix
+  */
+ { config, lib, pkgs, ... }:
+ 
 diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index 51b87bf585c4..72e177dd1775 100644
+index 72e177dd1775..7e7ebd7adf84 100644
 --- a/nixos/modules/services/system/nix-daemon.nix
 +++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -33,6 +33,8 @@ in
- 
- {
-   imports = [
-+    ../../config/nix.nix
+@@ -1,3 +1,10 @@
++/*
++  Declares what makes the nix-daemon work on systemd.
 +
-     (mkRenamedOptionModuleWith { sinceRelease = 2205; from = [ "nix" "daemonIONiceLevel" ]; to = [ "nix" "daemonIOSchedPriority" ]; })
-     (mkRenamedOptionModuleWith { sinceRelease = 2211; from = [ "nix" "readOnlyStore" ]; to = [ "boot" "readOnlyNixStore" ]; })
-     (mkRemovedOptionModule [ "nix" "daemonNiceLevel" ] "Consider nix.daemonCPUSchedPolicy instead.")
++  See also
++   - nixos/modules/config/nix.nix: the nix.conf
++   - nixos/modules/config/nix-remote-build.nix: the nix.conf
++*/
+ { config, lib, pkgs, ... }:
+ 
+ with lib;
