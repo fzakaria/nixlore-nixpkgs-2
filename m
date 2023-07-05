@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: correct configuration, webhookUrl type
-Date: Wed, 05 Jul 2023 21:57:39 +0000
-Message-ID: <241778.c1622583108@nixpkgs.nixlore.dev>
-In-Reply-To: <241778@nixpkgs.nixlore.dev>
-References: <241778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lil-pwny: init at 2.0.0
+Date: Wed, 05 Jul 2023 22:06:23 +0000
+Message-ID: <241760.r1515442391@nixpkgs.nixlore.dev>
+In-Reply-To: <241760@nixpkgs.nixlore.dev>
+References: <241760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241778#issuecomment-1622583108
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241760#pullrequestreview-1515442391
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small nitpick, for NixOS modules contributing specifies.
+Approved.
 
-`nixos/<module>: (from -> to | init at version | refactor | etc)`
-
-Could you reword the commit to `nixos/n8n: correct configuration, webhookUrl type`?
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
