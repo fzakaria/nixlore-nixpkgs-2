@@ -1,38 +1,71 @@
-From: "bckelley" <bckelley@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VsCode is NOT unfree software
-Date: Wed, 05 Jul 2023 16:33:27 +0000
-Message-ID: <241716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.autobahn: 22.7.1 -> 23.6.2
+Date: Wed, 05 Jul 2023 16:38:29 +0000
+Message-ID: <241713.c1622114481@nixpkgs.nixlore.dev>
+In-Reply-To: <241713@nixpkgs.nixlore.dev>
+References: <241713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241716
-X-GitHub-Login: bckelley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241713#issuecomment-1622114481
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-looking [here](https://search.nixos.org/packages?channel=unstable&show=vscode&from=0&size=50&buckets=%7B%22package_attr_set%22%3A%5B%5D%2C%22package_license_set%22%3A%5B%22Unfree%22%5D%2C%22package_maintainers_set%22%3A%5B%5D%2C%22package_platforms%22%3A%5B%5D%7D&sort=alpha_desc&type=packages&query=code) you list vscode as 'License: Unfree' but you can clearly see from their [repo](https://github.com/microsoft/vscode) that it's not it is clearly licensed under MIT. This makes it really hard to install using configuration.nix  when first installing NixOS
+`$ nixpkgs-review pr --print-result 241713`
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 241713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+  51 packages built:
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241716
+- baserow
+- baserow.dist
+- buildbot
+- buildbot-full
+- buildbot-ui
+- buildbot-worker
+- buildbot-worker.dist
+- buildbot.dist
+- gnome-keysign
+- gnome-keysign.dist
+- magic-wormhole (python310Packages.magic-wormhole)
+- magic-wormhole.dist (python310Packages.magic-wormhole.dist)
+- paperless-ngx
+- python310Packages.autobahn
+- python310Packages.autobahn.dist
+- python310Packages.channels
+- python310Packages.channels-redis
+- python310Packages.channels-redis.dist
+- python310Packages.channels.dist
+- python310Packages.daphne
+- python310Packages.daphne.dist
+- python310Packages.labgrid
+- python310Packages.labgrid.dist
+- python310Packages.magic-wormhole-mailbox-server
+- python310Packages.magic-wormhole-mailbox-server.dist
+- python310Packages.magic-wormhole-transit-relay
+- python310Packages.magic-wormhole-transit-relay.dist
+- python310Packages.strawberry-graphql
+- python310Packages.strawberry-graphql.dist
+- python311Packages.autobahn
+- python311Packages.autobahn.dist
+- python311Packages.channels
+- python311Packages.channels-redis
+- python311Packages.channels-redis.dist
+- python311Packages.channels.dist
+- python311Packages.daphne
+- python311Packages.daphne.dist
+- python311Packages.labgrid
+- python311Packages.labgrid.dist
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-mailbox-server
+- python311Packages.magic-wormhole-mailbox-server.dist
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python311Packages.strawberry-graphql
+- python311Packages.strawberry-graphql.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
