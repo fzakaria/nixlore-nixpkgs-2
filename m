@@ -1,17 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 1.18.0 -> 1.18.1
-Date: Wed, 05 Jul 2023 06:04:18 +0000
-Message-ID: <241443.r1513717105@nixpkgs.nixlore.dev>
-In-Reply-To: <241443@nixpkgs.nixlore.dev>
-References: <241443@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencolorio-2.2.0.drv, prevents blender-3.5.1.drv and system-path.drv from building
+Date: Wed, 05 Jul 2023 06:27:35 +0000
+Message-ID: <241125.closed.1688538455@nixpkgs.nixlore.dev>
+In-Reply-To: <241125@nixpkgs.nixlore.dev>
+References: <241125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241443#pullrequestreview-1513717105
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241125
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+Closed.
