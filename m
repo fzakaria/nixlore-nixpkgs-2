@@ -1,72 +1,15 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] wgo: fixup
-Date: Wed, 05 Jul 2023 23:04:25 +0000
-Message-ID: <241788.patch.160c072a448f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge pull request #239423 from NixOS/backport-239230-to-release-23.05
+Date: Wed, 05 Jul 2023 23:04:26 +0000
+Message-ID: <241788.patch.3ef8b37f59cf@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/160c072a448febcc98abdd82de9ba153a79bf364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/3ef8b37f59cf2e0b57371df726f3c0ecacfa0e73
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11e85ab990f426b5b950d93430b1f5278d8bede9)
----
- pkgs/development/tools/wgo/default.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/wgo/default.nix b/pkgs/development/tools/wgo/default.nix
-index 3440c0f947e8..bcd8cb7a0044 100644
---- a/pkgs/development/tools/wgo/default.nix
-+++ b/pkgs/development/tools/wgo/default.nix
-@@ -1,8 +1,14 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
--buildGoModule rec {
-+let
-   pname = "wgo";
-   version = "0.5.1";
-+in
-+buildGoModule {
-+  inherit pname version;
- 
-   src = fetchFromGitHub {
-     owner = "bokwoon95";
-@@ -11,7 +17,7 @@ buildGoModule rec {
-     hash = "sha256-kfa3Lm2oJomhoHbtSPLylRr+BFGV/y7xqSIv3xHHg3Q=";
-   };
- 
--  vendorSha256 = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
-+  vendorHash = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
- 
-   ldflags = [ "-s" "-w" ];
- 
-@@ -21,7 +27,6 @@ buildGoModule rec {
-     description = "Live reload for Go apps";
-     homepage = "https://github.com/bokwoon95/wgo";
-     license = licenses.mit;
--    maintainers = with maintainers; [ bokwoon95 ];
-+    maintainers = with maintainers; [ ];
-   };
- }
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 321c7b353917..ba40e4b6e906 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3702,6 +3702,8 @@ with pkgs;
- 
-   waydroid = callPackage ../os-specific/linux/waydroid { };
- 
-+  wgo = callPackage ../development/tools/wgo { };
-+
-   wiiload = callPackage ../development/tools/wiiload { };
- 
-   winhelpcgi = callPackage ../development/tools/winhelpcgi {
+[nixlore: commit 3ef8b37f59cf2e0b57371df726f3c0ecacfa0e73 is a merge and has no patch of its own.]
