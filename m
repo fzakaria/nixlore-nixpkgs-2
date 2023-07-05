@@ -1,15 +1,27 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #237963 from NixOS/backport-234513-to-release-23.05
-Date: Wed, 05 Jul 2023 23:05:54 +0000
-Message-ID: <241788.patch.c4aa6d0cbf35@nixpkgs.nixlore.dev>
-In-Reply-To: <241788@nixpkgs.nixlore.dev>
-References: <241788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Wed, 05 Jul 2023 23:06:27 +0000
+Message-ID: <241741.rc1253740103@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/c4aa6d0cbf350d0868cc39735f8c6d20717e9c2a
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253740103
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4aa6d0cbf350d0868cc39735f8c6d20717e9c2a is a merge and has no patch of its own.]
+> diff --git a/pkgs/top-level/zig-packages.nix b/pkgs/top-level/zig-packages.nix
+> @@ -0,0 +1,10 @@
+> +{ lib, pkgs, stdenv, newScope, zig, fetchFromGitHub, buildPackages }:
+> +
+> +lib.makeScope newScope (self:
+> +  let callPackage = self.callPackage;
+> +  in
+
+```suggestion
+  let 
+    inherit (self) callPackage;
+  in
+```
