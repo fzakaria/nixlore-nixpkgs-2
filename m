@@ -1,22 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "sigprof" <sigprof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
-Date: Wed, 05 Jul 2023 13:19:49 +0000
-Message-ID: <241656.r1514493143@nixpkgs.nixlore.dev>
-In-Reply-To: <241656@nixpkgs.nixlore.dev>
-References: <241656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrdude: fix huge closure size by removing PostScript docs
+Date: Wed, 05 Jul 2023 13:21:27 +0000
+Message-ID: <241686.c1621747193@nixpkgs.nixlore.dev>
+In-Reply-To: <241686@nixpkgs.nixlore.dev>
+References: <241686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#pullrequestreview-1514493143
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241686#issuecomment-1621747193
+X-GitHub-Login: sigprof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jtojnar got most of it, but there's a few more things:
-
-- `{=include=}` code blocks in the `manual` processor
-  - `{=include=} options` is a bit of a beast since it interacts with `nixosOptionsDoc`
-- headings in examples and figures create anchors, not just a title caption
-- the `[Ctrl]{.keycap}` span was apparently never documented
-
-also not quite sure we can still reasonably call our docs language CommonMark at this point, it's much closer to MyST now?
+That `-f` would probably be needed on darwin, where the docs build is disabled completely (but I have no machine to test that locally).  Or should I wrap that `postInstall` into `lib.optionalString docSupport` and remove `-f`?
