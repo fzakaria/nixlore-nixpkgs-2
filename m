@@ -1,36 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 22:25:52 +0000
-Message-ID: <241741.rc1253716054@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: does not support macOS (Darwin)
+Date: Wed, 05 Jul 2023 22:26:09 +0000
+Message-ID: <241720.c1622614107@nixpkgs.nixlore.dev>
+In-Reply-To: <241720@nixpkgs.nixlore.dev>
+References: <241720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253716054
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241720#issuecomment-1622614107
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  buildPhase =
-> +    if (buildPhase == null) then ''
-> +      runHook preBuild
-> +      zig build -Drelease-safe -Dcpu=baseline --verbose
-> +      runHook postBuild
-> +    '' else
-> +      buildPhase;
+> Not sure what the proper action is tbh. I am reporting how I interpreted the page. I thought nix somehow made distrobox work on macOS but then it didn’t so I opened an issue. How is compatibility usually determined in nixpkgs?
 
-and the defaults lambda paraemeter can be removed
-```suggestion
-  buildPhase = attrs.buildPhase or ''
-    runHook preBuild
-    zig build -Drelease-safe -Dcpu=baseline
-    runHook postBuild
-  '';
-```
-
-same suggestion for the other phases as well
+Nix does not auto-magically do this. nix on darwin runs directly on darwin (as I understand) so if upstream does not support it, it is very likely the case that packages installed by nix on darwin wont either. This is still a valid issue, since upstream does not support darwin yet the derivation shows that it does.
