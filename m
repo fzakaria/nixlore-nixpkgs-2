@@ -1,38 +1,45 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-libp2p-daemon: 0.3.0 -> 0.5.0
-Date: Wed, 05 Jul 2023 02:51:48 +0000
-Message-ID: <241590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-libp2p-daemon: 0.3.0 -> 0.5.0
+Date: Wed, 05 Jul 2023 02:51:49 +0000
+Message-ID: <241590.patch.518873403220@nixpkgs.nixlore.dev>
+In-Reply-To: <241590@nixpkgs.nixlore.dev>
+References: <241590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241590/commits/518873403220481715d9c0daf13f78ee9b226f5f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241590
-base-commit: 023b1df882979a413a3f7e2009424db30d51a0fe
+ pkgs/servers/go-libp2p-daemon/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/go-libp2p-daemon/default.nix b/pkgs/servers/go-libp2p-daemon/default.nix
+index 995cfe2d26dc..8ab0ff823117 100644
+--- a/pkgs/servers/go-libp2p-daemon/default.nix
++++ b/pkgs/servers/go-libp2p-daemon/default.nix
+@@ -1,17 +1,17 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "go-libp2p-daemon";
+-  version = "0.3.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libp2p";
+     repo = "go-libp2p-daemon";
+-    rev = "bfa207ed34c27947f0828a4ae8d10bda62aa49a9";
+-    sha256 = "1f3gjkmpqngajjpijpjdmkmsjfm9bdgakb5r28fnc6w9dmfyj51x";
++    rev = "v${version}";
++    hash = "sha256-3zlSD+9KnIOBlaE3gCTBGKwZY0rMW8lbb4b77BlJm/g=";
+   };
+ 
+-  vendorSha256 = "0g25r7wd1hvnwxxq18mpx1r1wig6dnlnvzkpvgw79q6nymxlppmv";
++  vendorHash = "sha256-8wrtPfuZ9X3cKjDeywht0d3p5lQouk6ZPO1PIjBz2Ro=";
+ 
+   doCheck = false;
+ 
