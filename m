@@ -1,52 +1,43 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] github-runner: skip OOM test
-Date: Wed, 05 Jul 2023 23:04:30 +0000
-Message-ID: <241788.patch.25355bce4553@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] vault: 1.13.2 -> 1.13.3
+Date: Wed, 05 Jul 2023 23:04:31 +0000
+Message-ID: <241788.patch.9db732de9bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/25355bce45530378249ed605b52402ee5b8cad2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/9db732de9bf4551c820a9d18da80b08861b81534
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's failing with access denied error because of sandbox.
-
-  [xUnit.net 00:00:04.76]     GitHub.Runner.Common.Tests.ProcessInvokerL0.OomScoreAdjIsInherited [FAIL]
-  [xUnit.net 00:00:04.77]       System.UnauthorizedAccessException : Access to the path '/proc/1042/oom_score_adj' is denied.
-  [xUnit.net 00:00:04.77]       ---- System.IO.IOException : Permission denied
-  [xUnit.net 00:00:04.77]       Stack Trace:
-  [xUnit.net 00:00:04.77]            at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset)
-  [xUnit.net 00:00:04.77]            at System.IO.Strategies.OSFileStreamStrategy.Write(ReadOnlySpan`1 buffer)
-  [xUnit.net 00:00:04.77]            at System.IO.Strategies.BufferedFileStreamStrategy.FlushWrite()
-  [xUnit.net 00:00:04.77]            at System.IO.Strategies.BufferedFileStreamStrategy.Dispose(Boolean disposing)
-  [xUnit.net 00:00:04.77]            at System.IO.StreamWriter.CloseStreamFromDispose(Boolean disposing)
-  [xUnit.net 00:00:04.77]            at System.IO.StreamWriter.Dispose(Boolean disposing)
-  [xUnit.net 00:00:04.77]            at System.IO.File.WriteAllText(String path, String contents)
-  [xUnit.net 00:00:04.77]         /build/src/src/Test/L0/ProcessInvokerL0.cs(486,0): at GitHub.Runner.Common.Tests.ProcessInvokerL0.OomScoreAdjIsInherited()
-  [xUnit.net 00:00:04.77]         --- End of stack trace from previous location ---
-  [xUnit.net 00:00:04.77]         ----- Inner Stack Trace -----
-
-(cherry picked from commit 9c698644034fa277f157085f6e9dfa1b4572eb16)
+(cherry picked from commit d34bb4ea41bec3f93d42fcb2d262d985e90d7008)
 ---
- .../tools/continuous-integration/github-runner/default.nix   | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/security/vault/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 6d7f12d3ef3e..feacc4f3138d 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -131,7 +131,10 @@ buildDotnetModule rec {
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 042d7fa44e50..8d50e8c029bc 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -6,16 +6,16 @@
  
-   # Fully qualified name of disabled tests
-   disabledTests =
--    [ "GitHub.Runner.Common.Tests.Listener.SelfUpdaterL0.TestSelfUpdateAsync" ]
-+    [
-+      "GitHub.Runner.Common.Tests.Listener.SelfUpdaterL0.TestSelfUpdateAsync"
-+      "GitHub.Runner.Common.Tests.ProcessInvokerL0.OomScoreAdjIsInherited"
-+    ]
-     ++ map (x: "GitHub.Runner.Common.Tests.Listener.SelfUpdaterL0.TestSelfUpdateAsync_${x}") [
-       "Cancel_CloneHashTask_WhenNotNeeded"
-       "CloneHash_RuntimeAndExternals"
+ buildGoModule rec {
+   pname = "vault";
+-  version = "1.13.2";
++  version = "1.13.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "sha256-U4V2+O8//6mkuznSHkPWeeJNK6NtUTEhFk7zz3FEe58=";
++    sha256 = "sha256-/AqUsjZArL4KjAzSkb1sM/xhKCIlg+2uvkV0TVwI1Q4=";
+   };
+ 
+-  vendorHash = "sha256-eyXmmhMAbLJiLwQQAR4+baU53n2WY5laUKEGoPjpBg4=";
++  vendorHash = "sha256-Wt5VahshNI/etzQQdcKgD/TBuD4NMi5eVPMHiJYfScY=";
+ 
+   subPackages = [ "." ];
+ 
