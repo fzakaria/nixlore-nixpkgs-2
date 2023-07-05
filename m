@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.2.5 -> 1.2.8
-Date: Wed, 05 Jul 2023 16:02:01 +0000
-Message-ID: <238455.c1622056551@nixpkgs.nixlore.dev>
-In-Reply-To: <238455@nixpkgs.nixlore.dev>
-References: <238455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] omorfi: init at 0.9.9
+Date: Wed, 05 Jul 2023 16:22:41 +0000
+Message-ID: <238378.c1622093677@nixpkgs.nixlore.dev>
+In-Reply-To: <238378@nixpkgs.nixlore.dev>
+References: <238378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238455#issuecomment-1622056551
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238378#issuecomment-1622093677
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-238455-to-release-23.05 origin/release-23.05
-cd .worktree/backport-238455-to-release-23.05
-git checkout -b backport-238455-to-release-23.05
-ancref=$(git merge-base e4303c56946283924adedd39994aa4a6d0e55d67 a9c9b6280d48ff1144ced9047c6400d2cfa991a6)
-git cherry-pick -x $ancref..a9c9b6280d48ff1144ced9047c6400d2cfa991a6
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2393
