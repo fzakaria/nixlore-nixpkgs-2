@@ -1,15 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
-Date: Wed, 05 Jul 2023 12:23:00 +0000
-Message-ID: <241671.c1621650659@nixpkgs.nixlore.dev>
-In-Reply-To: <241671@nixpkgs.nixlore.dev>
-References: <241671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubports-click: Propagate required pkg-config packages properly
+Date: Wed, 05 Jul 2023 12:24:35 +0000
+Message-ID: <241683.r1514392867@nixpkgs.nixlore.dev>
+In-Reply-To: <241683@nixpkgs.nixlore.dev>
+References: <241683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1621650659
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241683#pullrequestreview-1514392867
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build of rng-tools is failing with this update. For a updated package, see #241685.
+Approved.
+
+Reviewed-by: iko-soy <iko-soy@users.noreply.github.com>
