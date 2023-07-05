@@ -1,40 +1,33 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix outdated contributing to documentation
-Date: Wed, 05 Jul 2023 10:16:41 +0000
-Message-ID: <241656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix outdated contributing to documentation
+Date: Wed, 05 Jul 2023 10:16:42 +0000
+Message-ID: <241656.patch.b751910048f0@nixpkgs.nixlore.dev>
+In-Reply-To: <241656@nixpkgs.nixlore.dev>
+References: <241656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656/commits/b751910048f08be6accf496ac84fa91e49ebd069
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Shahar "Dawn" Or <mightyiampresence@gmail.com>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241656
-base-commit: fcf476cb789d61f70f83e4cf639724d0cb5d232b
+ doc/contributing/contributing-to-documentation.chapter.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+index 557473555f8a..7668629d4e26 100644
+--- a/doc/contributing/contributing-to-documentation.chapter.md
++++ b/doc/contributing/contributing-to-documentation.chapter.md
+@@ -25,6 +25,9 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation
+ 
+ Additional syntax extensions are available, all of which can be used in NixOS option documentation. The following extensions are currently used:
+ 
++- []{#ssec-contributing-markup-tables}
++  [GFM tables](https://github.github.com/gfm/#tables-extension-).
++
+ - []{#ssec-contributing-markup-anchors}
+   Explicitly defined **anchors** on headings, to allow linking to sections. These should be always used, to ensure the anchors can be linked even when the heading text changes, and to prevent conflicts between [automatically assigned identifiers](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/auto_identifiers.md).
+ 
