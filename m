@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gkanapathy" <gkanapathy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash: 1.16.0 -> 1.17.0
-Date: Wed, 05 Jul 2023 17:56:14 +0000
-Message-ID: <241729.patch.8502d5278e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <241729@nixpkgs.nixlore.dev>
-References: <241729@nixpkgs.nixlore.dev>
+Subject: Package request: jello
+Date: Wed, 05 Jul 2023 17:57:08 +0000
+Message-ID: <241730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241729/commits/8502d5278e4aeb190ba2b297163257940f5d3e3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241730
+X-GitHub-Login: gkanapathy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/clash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**jello: Filter JSON and JSON Lines data with Python syntax**
 
-diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
-index 589a50985de9..6ddf423657fa 100644
---- a/pkgs/tools/networking/clash/default.nix
-+++ b/pkgs/tools/networking/clash/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "clash";
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "Dreamacro";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-y2Z4YaVKKFxZzLUOUs1PeMkWhFimAhu9nAahhX/4Xn8=";
-+    hash = "sha256-hUkUfNsThir0txO7cdxJl3sUF8/wHDvDPVspGp5xYUQ=";
-   };
- 
--  vendorHash = "sha256-raDqnQQtkyGsop7leH6FDCOY4Yi1u/EsBVl71r3v9l0=";
-+  vendorHash = "sha256-M2hoorCBdq2nm5Gc5Xm6r7Cg9XUOirDyqTKwrmu121s=";
- 
-   # Do not build testing suit
-   excludedPackages = [ "./test" ];
+jello is similar to jq in that it processes JSON and JSON Lines data except jello uses standard python dict and list syntax.
+
+JSON or JSON Lines can be piped into jello via STDIN or can be loaded from a JSON file or JSON Lines files (JSON Lines are automatically slurped into a list of dictionaries). Once loaded, the data is available as a python list or dictionary object named ‘_’. Processed data can be output as JSON, JSON Lines, bash array lines, or a grep-able schema.
+
+**Metadata**
+
+* homepage URL: https://kellyjonbrazil.github.io/jello/
+* source URL: https://github.com/kellyjonbrazil/jello
+* license: MIT
+* platforms: unix, linux, darwin, windows (anything with Python)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241730
