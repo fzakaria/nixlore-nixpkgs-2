@@ -1,42 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: drop unused db
-Date: Wed, 05 Jul 2023 19:56:42 +0000
-Message-ID: <241755.patch.9e2f0bed3f59@nixpkgs.nixlore.dev>
-In-Reply-To: <241755@nixpkgs.nixlore.dev>
-References: <241755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] responder: init at 3.1.3.0
+Date: Wed, 05 Jul 2023 19:57:44 +0000
+Message-ID: <241754.c1622407574@nixpkgs.nixlore.dev>
+In-Reply-To: <241754@nixpkgs.nixlore.dev>
+References: <241754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241755/commits/9e2f0bed3f59a9b1c0d889ad06d669005338d2f9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241754#issuecomment-1622407574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Result of `nixpkgs-review pr 241754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 0f659654e243..e5394734835a 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,11 +1,9 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- 
- # dependencies
- , cyrus_sasl
--, db
- , groff
- , libsodium
- , libtool
-@@ -46,7 +44,6 @@ stdenv.mkDerivation rec {
-     (cyrus_sasl.override {
-       inherit openssl;
-     })
--    db
-     libsodium
-     libtool
-     openssl
+  1 package built:
+
+- responder
