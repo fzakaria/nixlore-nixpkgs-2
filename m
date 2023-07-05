@@ -1,15 +1,16 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] dotnet-sdk: 6.0.410 -> 6.0.411, dotnet-sdk_7: 7.0.304 -> 7.0.305
-Date: Wed, 05 Jul 2023 00:05:27 +0000
-Message-ID: <240393.merged.1688515527@nixpkgs.nixlore.dev>
-In-Reply-To: <240393@nixpkgs.nixlore.dev>
-References: <240393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Wed, 05 Jul 2023 05:32:38 +0000
+Message-ID: <240445.c1621053125@nixpkgs.nixlore.dev>
+In-Reply-To: <240445@nixpkgs.nixlore.dev>
+References: <240445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240393
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240445#issuecomment-1621053125
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1c4ea35a6cf38aa2745311281d6906cc26ddf4fd.
+Successfully created backport PR for `release-23.05`:
+- #241599
