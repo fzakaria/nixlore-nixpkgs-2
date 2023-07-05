@@ -1,32 +1,37 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] lib/path/tests/prop.sh: Add --show-trace
-Date: Wed, 05 Jul 2023 23:05:05 +0000
-Message-ID: <241788.patch.e801ad1ecdce@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] confy: 0.6.4 -> 0.6.5
+Date: Wed, 05 Jul 2023 23:05:06 +0000
+Message-ID: <241788.patch.50fd6979153b@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/e801ad1ecdce8016357d1b33dfa716505b265275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/50fd6979153bef4d1763d5aa11597daecb859fd0
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e17f4dae6f3c7cb176804be4c5a610ce0612dd71)
+(cherry picked from commit 47a3e7693860501dac6dbb7672118d8d7344a90f)
 ---
- lib/path/tests/prop.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/confy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
-index e48c6667fa08..9fea52157783 100755
---- a/lib/path/tests/prop.sh
-+++ b/lib/path/tests/prop.sh
-@@ -71,7 +71,7 @@ fi
+diff --git a/pkgs/applications/misc/confy/default.nix b/pkgs/applications/misc/confy/default.nix
+index b015d7059ed3..ec177c0aa725 100644
+--- a/pkgs/applications/misc/confy/default.nix
++++ b/pkgs/applications/misc/confy/default.nix
+@@ -16,11 +16,11 @@
  
- # Precalculate all normalisations with a single Nix call. Calling Nix for each
- # string individually would take way too long
--nix-instantiate --eval --strict --json \
-+nix-instantiate --eval --strict --json --show-trace \
-     --argstr libpath "$TEST_LIB" \
-     --argstr dir "$tmp/strings" \
-     "$SCRIPT_DIR"/prop.nix \
+ stdenv.mkDerivation rec {
+   pname = "confy";
+-  version = "0.6.4";
++  version = "0.6.5";
+ 
+   src = fetchurl {
+     url = "https://git.sr.ht/~fabrixxm/confy/archive/${version}.tar.gz";
+-    sha256 = "0v74pdyihj7r9gb3k2rkvbphan27ajlvycscd8xzrnsv74lcmbpm";
++    sha256 = "sha256-zfuwOZBSGQzJUc36M6C5wSHarLbPFqayQVFo+WbVo7k=";
+   };
+ 
+   nativeBuildInputs = [
