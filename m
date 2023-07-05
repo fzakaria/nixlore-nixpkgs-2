@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.34 -> 1.11.35
-Date: Wed, 05 Jul 2023 12:07:27 +0000
-Message-ID: <241567.c1621627876@nixpkgs.nixlore.dev>
-In-Reply-To: <241567@nixpkgs.nixlore.dev>
-References: <241567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snipe-it: Pin to PHP 8.1
+Date: Wed, 05 Jul 2023 12:08:31 +0000
+Message-ID: <241612.r1514363860@nixpkgs.nixlore.dev>
+In-Reply-To: <241612@nixpkgs.nixlore.dev>
+References: <241612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241567#issuecomment-1621627876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612#pullrequestreview-1514363860
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anyone wants to drop a review?
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
