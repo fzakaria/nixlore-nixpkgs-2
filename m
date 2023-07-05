@@ -1,65 +1,31 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vscode: fix vscode-insiders on darwin
-Date: Wed, 05 Jul 2023 14:00:39 +0000
-Message-ID: <241697.patch.8dd10125a521@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode: set vscode-insiders package name if is insiders
+Date: Wed, 05 Jul 2023 14:00:40 +0000
+Message-ID: <241697.patch.bfdba5995dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <241697@nixpkgs.nixlore.dev>
 References: <241697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241697/commits/8dd10125a5215c1a2ff1b677b929e9f250b7438e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241697/commits/bfdba5995dc5d910edbde77c7380766cd06f7029
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/generic.nix | 6 +-----
- pkgs/applications/editors/vscode/vscode.nix  | 8 +++++++-
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/vscode/vscode.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 0b30d44908d8..e9d6a51c7b8b 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -12,14 +12,10 @@
- 
- # Attributes inherit from specific versions
- , version, src, meta, sourceRoot, commandLineArgs
--, executableName, longName, shortName, pname, updateScript
-+, executableName, longName, shortName, pname, updateScript, sourceExecutableName
- , dontFixup ? false
- , rev ? null, vscodeServer ? null
- 
--# sourceExecutableName is the name of the binary in the source archive, over
--# which we have no control
--, sourceExecutableName ? executableName
--
- , useVSCodeRipgrep ? false
- , ripgrep
- }:
 diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 95123502295e..5d315354cd6f 100644
+index 5d315354cd6f..6f8f5fef4ecc 100644
 --- a/pkgs/applications/editors/vscode/vscode.nix
 +++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -5,6 +5,12 @@
- , nixosTests
- , srcOnly
- , isInsiders ? false
-+# sourceExecutableName is the name of the binary in the source archive over
-+# which we have no control and it is needed to run the insider version as
-+# documented in https://nixos.wiki/wiki/Visual_Studio_Code#Insiders_Build
-+# On MacOS the insider binary is still called code instead of code-insiders as
-+# of 04-07-2023.
-+, sourceExecutableName ? "code" + lib.optionalString (isInsiders && stdenv.isLinux) "-insiders"
- , commandLineArgs ? ""
- , useVSCodeRipgrep ? stdenv.isDarwin
- }:
-@@ -43,7 +49,7 @@ in
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
-     longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-     shortName = "Code" + lib.optionalString isInsiders " - Insiders";
--    inherit commandLineArgs useVSCodeRipgrep;
-+    inherit commandLineArgs useVSCodeRipgrep sourceExecutableName;
+@@ -41,7 +41,7 @@ in
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+     version = "1.81.0";
+-    pname = "vscode";
++    pname = "vscode" + lib.optionalString isInsiders "-insiders";
  
-     src = fetchurl {
-       name = "VSCode_${version}_${plat}.${archive_fmt}";
+     # This is used for VS Code - Remote SSH test
+     rev = "6445d93c81ebe42c4cbd7a60712e0b17d9463e97";
