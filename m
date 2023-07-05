@@ -1,17 +1,29 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubports-click: Propagate required pkg-config packages properly
-Date: Wed, 05 Jul 2023 12:24:35 +0000
-Message-ID: <241683.r1514392867@nixpkgs.nixlore.dev>
-In-Reply-To: <241683@nixpkgs.nixlore.dev>
-References: <241683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
+Date: Wed, 05 Jul 2023 12:29:23 +0000
+Message-ID: <241656.rc1253036254@nixpkgs.nixlore.dev>
+In-Reply-To: <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
+References: <241656@nixpkgs.nixlore.dev> <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241683#pullrequestreview-1514392867
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#discussion_r1253036254
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -1,23 +1,12 @@
+> [...]
+>  
+>  After making modifications to the manual, it's important to build it before committing. You can do that as follows:
+>  
+>  ```ShellSession
+>  $ cd /path/to/nixpkgs/doc
+>  $ nix-shell
+> -[nix-shell]$ make clean
+>  [nix-shell]$ nix-build .
 
-Reviewed-by: iko-soy <iko-soy@users.noreply.github.com>
+`nix-shell` call is no longer needed.
+
+Maybe we could just use `nix-build ./doc`.
