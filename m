@@ -1,40 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] linux/hardened/patches/5.15: 5.15.119-hardened1 -> 5.15.120-hardened1
-Date: Wed, 05 Jul 2023 20:28:49 +0000
-Message-ID: <241759.patch.90033377d21a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
+Date: Wed, 05 Jul 2023 20:28:50 +0000
+Message-ID: <241759.c1622453696@nixpkgs.nixlore.dev>
 In-Reply-To: <241759@nixpkgs.nixlore.dev>
 References: <241759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759/commits/90033377d21a0b2104df0ad387ba2827bee83eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#issuecomment-1622453696
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 688b49ecdfe0..e648f4c3dfdb 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -32,12 +32,12 @@
-     "5.15": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.15.119-hardened1.patch",
--            "sha256": "0yii8ckm9i42f1nq9vnmz4sr8fvb59sxsmbcjs6ch2i74lnimgx1",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.119-hardened1/linux-hardened-5.15.119-hardened1.patch"
-+            "name": "linux-hardened-5.15.120-hardened1.patch",
-+            "sha256": "0wqnwjww062ykh1y2yrbsy75b0fz8xlkazijgvj3rl14wvccf39x",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.120-hardened1/linux-hardened-5.15.120-hardened1.patch"
-         },
--        "sha256": "1kygpqf6sgkrwg77sv01di23c3n3rn5d44g8k5apx5106pys19bs",
--        "version": "5.15.119"
-+        "sha256": "1xl3nrykbxdwv5a9rk0xnb7l61dsyjvkm1ryrdii09vbmsg0i6b4",
-+        "version": "5.15.120"
-     },
-     "5.4": {
-         "patch": {
+Only built and tested 6.4.2
