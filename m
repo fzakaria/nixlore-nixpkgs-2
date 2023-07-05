@@ -1,15 +1,40 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
+Subject: [PATCH 15/19] linux/hardened/patches/6.1: 6.1.37-hardened1 -> 6.1.38-hardened1
 Date: Wed, 05 Jul 2023 20:28:50 +0000
-Message-ID: <241759.c1622453696@nixpkgs.nixlore.dev>
+Message-ID: <241759.patch.10431c572ab1@nixpkgs.nixlore.dev>
 In-Reply-To: <241759@nixpkgs.nixlore.dev>
 References: <241759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#issuecomment-1622453696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759/commits/10431c572ab17cdb7ef91bd6187fec1e146d493a
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only built and tested 6.4.2
+---
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index e648f4c3dfdb..2ec4858f8d44 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -52,12 +52,12 @@
+     "6.1": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-6.1.37-hardened1.patch",
+-            "sha256": "0pr27jnma32wfxmhmb9zs1chz1s0qs0hayjkg0hlilcb863k4zyf",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.37-hardened1/linux-hardened-6.1.37-hardened1.patch"
++            "name": "linux-hardened-6.1.38-hardened1.patch",
++            "sha256": "0sv8i26xwgw3a36yga79n36a5xbrs3ajn8wdkqn40ydbzp24i0qc",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.38-hardened1/linux-hardened-6.1.38-hardened1.patch"
+         },
+-        "sha256": "100yxxff6npkgl9cj8c939rmz6jbm2v7jfrs9273r8k1s89dgjj6",
+-        "version": "6.1.37"
++        "sha256": "0hrdh1w9z8bgy4cxqsxfkwa01yincfw1mq1bbwm36zczc0dzk97r",
++        "version": "6.1.38"
+     },
+     "6.3": {
+         "patch": {
