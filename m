@@ -1,50 +1,60 @@
 From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] ncdu: update to use buildZigPackage
-Date: Wed, 05 Jul 2023 18:39:48 +0000
-Message-ID: <241741.patch.547e6121657c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] waylock: update to use buildZigPackage
+Date: Wed, 05 Jul 2023 18:39:49 +0000
+Message-ID: <241741.patch.b4a3df9c7be2@nixpkgs.nixlore.dev>
 In-Reply-To: <241741@nixpkgs.nixlore.dev>
 References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/547e6121657c936cf7de8a7d1bb411646b18f867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741/commits/b4a3df9c7be23ba516eadf53de7176ea82d8045c
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ncdu/default.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/applications/misc/waylock/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
-index d535061cde64..4d03735625fa 100644
---- a/pkgs/tools/misc/ncdu/default.nix
-+++ b/pkgs/tools/misc/ncdu/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, zig, ncurses }:
- 
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
+index 499f1b44db4f..f8bc5f0d4a0b 100644
+--- a/pkgs/applications/misc/waylock/default.nix
++++ b/pkgs/applications/misc/waylock/default.nix
+@@ -9,7 +9,8 @@
+ , libxkbcommon
+ , pam
+ }:
 -stdenv.mkDerivation rec {
++
 +zig.buildZigPackage rec {
-   pname = "ncdu";
-   version = "2.2.2";
+   pname = "waylock";
+   version = "0.6.2";
  
-@@ -9,19 +9,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-kNkgAk51Ixi0aXds5X4Ds8cC1JMprZglruqzbDur+ZM=";
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
    };
  
--  XDG_CACHE_HOME="Cache"; # FIXME This should be set in stdenv
--
--  nativeBuildInputs = [
--    zig
--  ];
--
-   buildInputs = [ ncurses ];
+-  nativeBuildInputs = [ zig wayland scdoc pkg-config ];
++  nativeBuildInputs = [ wayland scdoc pkg-config ];
  
--  PREFIX = placeholder "out";
+   buildInputs = [
+     wayland-protocols
+@@ -30,16 +31,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   dontConfigure = true;
++  strictDeps = false;
+ 
+-  preBuild = ''
+-    export HOME=$TMPDIR
+-  '';
 -
--  # Avoid CPU feature impurity, see https://github.com/NixOS/nixpkgs/issues/169461
--  ZIG_FLAGS = "-Drelease-safe -Dcpu=baseline";
--
+-  installPhase = ''
+-    runHook preInstall
+-    zig build -Drelease-safe -Dman-pages -Dcpu=baseline --prefix $out install
+-    runHook postInstall
+-  '';
++  zigBuildFlags = [ "-Dman-pages" ];
+ 
    meta = with lib; {
-     description = "Disk usage analyzer with an ncurses interface";
-     homepage = "https://dev.yorhel.nl/ncdu";
+     homepage = "https://github.com/ifreund/waylock";
