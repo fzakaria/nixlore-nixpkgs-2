@@ -1,26 +1,49 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: provide pkg-config alias files for libtinfo / libtic
-Date: Wed, 05 Jul 2023 23:05:59 +0000
-Message-ID: <241336.rc1253739554@nixpkgs.nixlore.dev>
-In-Reply-To: <241336.rc1253730300@nixpkgs.nixlore.dev>
-References: <241336@nixpkgs.nixlore.dev> <241336.rc1253730300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: 0.31.5 -> 0.32.0
+Date: Wed, 05 Jul 2023 23:35:44 +0000
+Message-ID: <241349.c1622685148@nixpkgs.nixlore.dev>
+In-Reply-To: <241349@nixpkgs.nixlore.dev>
+References: <241349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241336#discussion_r1253739554
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241349#issuecomment-1622685148
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -139,6 +139,11 @@ stdenv.mkDerivation (finalAttrs: {
->        done
->      done
->  
-> +    # add pkg-config aliases for libraries that are built-in to libncursesw
-> +    for library in tinfo tic; do
-> +      ln -svf ncursesw.pc $dev/lib/pkgconfig/$library.pc
-> +    done
-> +
+Result of `nixpkgs-review pr 241349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Checking https://packages.debian.org/bookworm/amd64/libncurses-dev/filelist which builds in split mode, it doesn't seem like tinfo/tic ever have a wide version. I guess I could symlink to ncurses.pc always? WDYT?
+  2 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.sysdig
+- linuxPackages_hardkernel_latest.sysdig
+
+  3 packages failed to build:
+
+- linuxPackages_4_14_hardened.sysdig (linuxKernel.packages.linux_4_14_hardened.sysdig)
+- linuxPackages_4_19_hardened.sysdig (linuxKernel.packages.linux_4_19_hardened.sysdig)
+- linuxPackages_5_4_hardened.sysdig (linuxKernel.packages.linux_5_4_hardened.sysdig)
+
+  20 packages built:
+
+- linuxKernel.packages.linux_4_14.sysdig
+- linuxKernel.packages.linux_4_19.sysdig
+- linuxKernel.packages.linux_5_10.sysdig
+- linuxPackages_5_10_hardened.sysdig (linuxKernel.packages.linux_5_10_hardened.sysdig)
+- linuxKernel.packages.linux_5_15.sysdig
+- linuxPackages_5_15_hardened.sysdig (linuxKernel.packages.linux_5_15_hardened.sysdig)
+- linuxKernel.packages.linux_5_4.sysdig
+- linuxPackages.sysdig (linuxKernel.packages.linux_6_1.sysdig)
+- linuxPackages_hardened.sysdig (linuxPackages_6_1_hardened.sysdig)
+- linuxKernel.packages.linux_6_3.sysdig
+- linuxPackages_6_3_hardened.sysdig (linuxKernel.packages.linux_6_3_hardened.sysdig)
+- linuxPackages_latest.sysdig (linuxKernel.packages.linux_6_4.sysdig)
+- linuxPackages_latest-libre.sysdig (linuxKernel.packages.linux_latest_libre.sysdig)
+- linuxPackages-libre.sysdig (linuxKernel.packages.linux_libre.sysdig)
+- linuxPackages_lqx.sysdig (linuxKernel.packages.linux_lqx.sysdig)
+- linuxPackages_testing_bcachefs.sysdig (linuxKernel.packages.linux_testing_bcachefs.sysdig)
+- linuxPackages_xanmod.sysdig (linuxKernel.packages.linux_xanmod.sysdig)
+- linuxPackages_xanmod_latest.sysdig (linuxKernel.packages.linux_xanmod_latest.sysdig ,linuxPackages_xanmod_stable.sysdig)
+- linuxPackages_zen.sysdig (linuxKernel.packages.linux_zen.sysdig)
+- sysdig
