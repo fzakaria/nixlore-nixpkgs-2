@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-init: add xfs support
-Date: Wed, 05 Jul 2023 11:31:27 +0000
-Message-ID: <241526.merged.1688556687@nixpkgs.nixlore.dev>
-In-Reply-To: <241526@nixpkgs.nixlore.dev>
-References: <241526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partio: 1.14.6 -> 1.17.0
+Date: Wed, 05 Jul 2023 11:50:53 +0000
+Message-ID: <241401.c1621604592@nixpkgs.nixlore.dev>
+In-Reply-To: <241401@nixpkgs.nixlore.dev>
+References: <241401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241526
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241401#issuecomment-1621604592
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e37c051c17c24d7fe012f9297c9fd1125d532d9.
+Tested against #241674.
