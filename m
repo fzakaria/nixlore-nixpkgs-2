@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitea: requires database"
-Date: Wed, 05 Jul 2023 10:09:55 +0000
-Message-ID: <237544.merged.1688551795@nixpkgs.nixlore.dev>
-In-Reply-To: <237544@nixpkgs.nixlore.dev>
-References: <237544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] linuxPackages_5_4_hardened.kernel: fix broken KConfig
+Date: Wed, 05 Jul 2023 11:49:55 +0000
+Message-ID: <237515.c1621603317@nixpkgs.nixlore.dev>
+In-Reply-To: <237515@nixpkgs.nixlore.dev>
+References: <237515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237515#issuecomment-1621603317
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0bc68c326c2c36d9a5a3b6bd19bcd2231624ff.
+@Kiskae would you mind resolving the merge conflicts here? Then we can also port this to 23.05 :)
