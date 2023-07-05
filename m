@@ -1,36 +1,41 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] lib/tests: remove experimental-features
-Date: Wed, 05 Jul 2023 23:05:42 +0000
-Message-ID: <241788.patch.d0b1f7728b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] discord-development: 0.0.216 -> 0.0.217
+Date: Wed, 05 Jul 2023 23:05:43 +0000
+Message-ID: <241788.patch.b32c53b9fd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/d0b1f7728b49cc37bdfdc7eef7bc0b6a686a7cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/b32c53b9fd7cb54dd46e26abd52515e8760c1a6c
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the lib is tested with Nix 2.3, this isn't needed any more and
-causes warnings.
-
-(cherry picked from commit 4bdff8cbbb3ff52fc26cc74d1526617aac6ba22a)
+(cherry picked from commit 9f5feba8955f3293e13934710d27fa330f0649ce)
 ---
- lib/tests/release.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index c3bf58db241f..531986025083 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -38,9 +38,6 @@ let
-       export PAGER=cat
-       cacheDir=$TEST_ROOT/binary-cache
- 
--      mkdir -p $NIX_CONF_DIR
--      echo "experimental-features = nix-command" >> $NIX_CONF_DIR/nix.conf
--
-       nix-store --init
- 
-       cp -r ${../.} lib
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 94fe22ea417d..ba77fa0f8be5 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -4,7 +4,7 @@ let
+     stable = "0.0.27";
+     ptb = "0.0.42";
+     canary = "0.0.161";
+-    development = "0.0.216";
++    development = "0.0.217";
+   } else {
+     stable = "0.0.273";
+     ptb = "0.0.59";
+@@ -28,7 +28,7 @@ let
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        sha256 = "sha256-lQnIQC7Wek7OYDzZvLIJfb8I4oATD8pSB+mjQMPyqYQ=";
++        sha256 = "sha256-fzNFKrYo5qckrWZAkkiK337czCt6nOM1O8FeG18Q8Y0=";
+       };
+     };
+     x86_64-darwin = {
