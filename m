@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: increase test timeout
-Date: Wed, 05 Jul 2023 08:43:04 +0000
-Message-ID: <241450.merged.1688546584@nixpkgs.nixlore.dev>
-In-Reply-To: <241450@nixpkgs.nixlore.dev>
-References: <241450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: init
+Date: Wed, 05 Jul 2023 09:02:36 +0000
+Message-ID: <241528.rc1252790589@nixpkgs.nixlore.dev>
+In-Reply-To: <241528.rc1252558371@nixpkgs.nixlore.dev>
+References: <241528@nixpkgs.nixlore.dev> <241528.rc1252558371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241450
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1252790589
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8edb52bee9a3647c35d5029c6e6ab618fc8c6d8a.
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    programs = {
+> +      zsh.interactiveShellInit = ''
+> +        eval "$(direnv hook zsh)"
+> +      '';
+> +      bash.interactiveShellInit = ''
+> +        eval "$(direnv hook bash)"
+> +      '';
+> +      fish.interactiveShellInit = ''
+
+It's the type `strings concatenated with "\n"` so it'll be merged
