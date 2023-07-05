@@ -1,19 +1,15 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord: 4.2.0 -> 4.3.0, add updateScript
-Date: Wed, 05 Jul 2023 02:17:47 +0000
-Message-ID: <240974.r1513562888@nixpkgs.nixlore.dev>
-In-Reply-To: <240974@nixpkgs.nixlore.dev>
-References: <240974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-cpufreq: add services.auto-cpufreq.package option
+Date: Wed, 05 Jul 2023 07:52:53 +0000
+Message-ID: <240722.closed.1688543573@nixpkgs.nixlore.dev>
+In-Reply-To: <240722@nixpkgs.nixlore.dev>
+References: <240722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240974#pullrequestreview-1513562888
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240722
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: FlafyDev <FlafyDev@users.noreply.github.com>
+Closed without merging.
