@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx(Mainline|Quic): 1.25.0 -> 1.25.1
-Date: Wed, 05 Jul 2023 09:24:31 +0000
-Message-ID: <238788.closed.1688549071@nixpkgs.nixlore.dev>
-In-Reply-To: <238788@nixpkgs.nixlore.dev>
-References: <238788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsync: 1.25.0 -> 1.26.0
+Date: Wed, 05 Jul 2023 12:28:42 +0000
+Message-ID: <239032.c1621659345@nixpkgs.nixlore.dev>
+In-Reply-To: <239032@nixpkgs.nixlore.dev>
+References: <239032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238788
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239032#issuecomment-1621659345
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2392
