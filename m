@@ -1,27 +1,41 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "exploitoverload" <exploitoverload@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 18:57:00 +0000
-Message-ID: <241741.rc1253507327@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1253504431@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1253504431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] bloodhound-python: init at 1.0.1
+Date: Wed, 05 Jul 2023 18:58:21 +0000
+Message-ID: <241748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1253507327
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241748
+X-GitHub-Login: exploitoverload
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      runHook postCheck
-> +    '' else
-> +      checkPhase;
-> +
-> +  installPhase =
-> +    if (installPhase == null) then ''
-> +      runHook preInstall
-> +      zig build --prefix $out install
+###### Description of changes
+Adds BloodHound.py (also called bloodhound-python) - is an ingestor for Bloodhound written in python that runs on the attacker machine.
 
-Okay, I saw this in a zig package build in nixpkgs. But I didn't know if it was specific to that package or not.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Related to #81418
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241748
+base-commit: 9d1ba81d5f0814f1e20714b622e992d398b7d6e8
