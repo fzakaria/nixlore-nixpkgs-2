@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snipe-it: Pin to PHP 8.1
-Date: Wed, 05 Jul 2023 11:42:01 +0000
-Message-ID: <241612.c1621590627@nixpkgs.nixlore.dev>
-In-Reply-To: <241612@nixpkgs.nixlore.dev>
-References: <241612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.46.5 -> 0.46.6
+Date: Wed, 05 Jul 2023 11:44:24 +0000
+Message-ID: <241659.merged.1688557464@nixpkgs.nixlore.dev>
+In-Reply-To: <241659@nixpkgs.nixlore.dev>
+References: <241659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241612#issuecomment-1621590627
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241659
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the pinned php package to `snipe-it.passthru` so that the nixos module picks up the right php package.
+Merged into master as 0139e353d3cc0bdd08aa913c4ed28b0d244ab892.
