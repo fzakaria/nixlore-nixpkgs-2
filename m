@@ -1,45 +1,31 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] runme: 1.2.6 -> 1.3.0
-Date: Wed, 05 Jul 2023 18:16:36 +0000
-Message-ID: <241736.patch.bafd2557aec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] runme: adjust changelog entry
+Date: Wed, 05 Jul 2023 18:16:37 +0000
+Message-ID: <241736.patch.3f3fedddbc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <241736@nixpkgs.nixlore.dev>
 References: <241736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241736/commits/bafd2557aec0944d4881a0c04175f7de4f3ce0c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241736/commits/3f3fedddbc3d490cf35e19dc9f5915798b9037ee
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stateful/runme/compare/v1.2.6...v1.3.0
-
-Changelog: https://github.com/stateful/runme/releases/tag/v1.3.0
 ---
- pkgs/development/tools/misc/runme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/runme/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
-index fdfa35411423..8da908d918fc 100644
+index 8da908d918fc..7669bd777067 100644
 --- a/pkgs/development/tools/misc/runme/default.nix
 +++ b/pkgs/development/tools/misc/runme/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "1.2.6";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "stateful";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-yiprpN2vKGX2g2ANoRgCze2cAccPigI7GAPBFIf7xxo=";
-+    hash = "sha256-pfx4X9FgC08nQ74j9MJRBKIZnvO3plHN4cmaU4kFOoI=";
+@@ -63,7 +63,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Execute commands inside your runbooks, docs, and READMEs";
+     homepage = "https://runme.dev";
+-    changelog = "https://github.com/stateful/runme/releases/tag/v${src.rev}";
++    changelog = "https://github.com/stateful/runme/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ figsoda ];
    };
- 
--  vendorHash = "sha256-el+gM3GRN5KU4RlSAx02rn+22xj28IZq3erZUzPbUUw=";
-+  vendorHash = "sha256-BJhda5mE5f4kvi8CLjgMJYjdUS3vsUSwmHhTW/AVKCI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
