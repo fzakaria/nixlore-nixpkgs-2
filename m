@@ -1,102 +1,41 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chiaki4deck: init at 1.3.3
-Date: Tue, 04 Jul 2023 23:54:44 +0000
-Message-ID: <241576.patch.66688cb7a13f@nixpkgs.nixlore.dev>
-In-Reply-To: <241576@nixpkgs.nixlore.dev>
-References: <241576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rarian: remove
+Date: Wed, 05 Jul 2023 00:11:37 +0000
+Message-ID: <241577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241576/commits/66688cb7a13f365876da3cd0e944be75dd584b83
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241577
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/chiaki4deck/default.nix | 63 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/games/chiaki4deck/default.nix
+###### Description of changes
 
-diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
-new file mode 100644
-index 000000000000..4608df45d1e0
---- /dev/null
-+++ b/pkgs/games/chiaki4deck/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, fetchFromGitHub
-+, mkDerivation
-+, cmake
-+, pkg-config
-+, protobuf
-+, python3
-+, ffmpeg_6
-+, libopus
-+, qtbase
-+, qtmultimedia
-+, qtsvg
-+, SDL2
-+, libevdev
-+, udev
-+, hidapi
-+, fftw
-+}:
-+
-+mkDerivation rec {
-+  pname = "chiaki4deck";
-+  version = "1.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "streetpea";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-DXer39+j8QaI1IAIcLhVzSVNyGvwoT93knRibpFsEeY=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    protobuf
-+    python3
-+    python3.pkgs.protobuf
-+    python3.pkgs.setuptools
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg_6
-+    libopus
-+    qtbase
-+    qtmultimedia
-+    qtsvg
-+    protobuf
-+    SDL2
-+    hidapi
-+    fftw
-+    libevdev
-+    udev
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://streetpea.github.io/chiaki4deck/";
-+    description = "Fork of Chiaki (Open Source Playstation Remote Play) with Enhancements for Steam Deck";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ devusb ];
-+    platforms = platforms.linux;
-+    mainProgram = "chiaki";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c15e408fa5f4..a9accffe11fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36872,6 +36872,8 @@ with pkgs;
- 
-   chiaki = libsForQt5.callPackage ../games/chiaki { };
- 
-+  chiaki4deck = libsForQt5.callPackage ../games/chiaki4deck { };
-+
-   chromium-bsu = callPackage ../games/chromium-bsu { };
- 
-   clonehero = callPackage ../games/clonehero { };
+It is still being maintained somewhat but basically nothing uses it and even Debian dropped it:
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=914523
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241577
+base-commit: d625c365634b495154feb4a67806ca569a9d8e9c
