@@ -1,15 +1,29 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-solanum fails to start in nixos-23.05
-Date: Wed, 05 Jul 2023 03:02:22 +0000
-Message-ID: <241569.c1620949013@nixpkgs.nixlore.dev>
-In-Reply-To: <241569@nixpkgs.nixlore.dev>
-References: <241569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lemmy: limit impurity by secrets
+Date: Wed, 05 Jul 2023 03:11:10 +0000
+Message-ID: <241562.rc1252490607@nixpkgs.nixlore.dev>
+In-Reply-To: <241562.patch.6b828c81171a@nixpkgs.nixlore.dev>
+References: <241562@nixpkgs.nixlore.dev> <241562.patch.6b828c81171a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241569#issuecomment-1620949013
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241562#discussion_r1252490607
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/241592 Does this work for you?
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -41,6 +41,30 @@ in
+>          default = null;
+>          description = lib.mdDoc "The connection URI to use. Takes priority over the configuration file if set.";
+>        };
+> +
+> +      uriFile = mkOption {
+> +        type = with types; nullOr path;
+> +        default = null;
+> +        description = lib.mdDoc "File which contains the database uri, will be read at runtime.";
+
+We usually do not mention that.  Same for other options.
+```suggestion
+        description = lib.mdDoc "File which contains the database uri.";
+```
