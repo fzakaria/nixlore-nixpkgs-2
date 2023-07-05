@@ -1,25 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pytest-pudb
-Date: Wed, 05 Jul 2023 12:02:16 +0000
-Message-ID: <241678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.18 -> 0.9.19
+Date: Wed, 05 Jul 2023 12:03:08 +0000
+Message-ID: <241650.r1514354898@nixpkgs.nixlore.dev>
+In-Reply-To: <241650@nixpkgs.nixlore.dev>
+References: <241650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241678
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241650#pullrequestreview-1514354898
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Pytest PuDB debugger integration based on pytest PDB integration
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/pytest-pudb/
-* source URL: https://github.com/wronglink/pytest-pudb
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241678
+Reviewed-by: rodrgz <rodrgz@users.noreply.github.com>
