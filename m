@@ -1,38 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdc: switch to gdc11 for now
-Date: Wed, 05 Jul 2023 07:35:55 +0000
-Message-ID: <241628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdc: switch to gdc11 for now
+Date: Wed, 05 Jul 2023 07:35:56 +0000
+Message-ID: <241628.patch.15f3926baa32@nixpkgs.nixlore.dev>
+In-Reply-To: <241628@nixpkgs.nixlore.dev>
+References: <241628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241628/commits/15f3926baa32c4eb7b73d6b25c9d4de40358d0f6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 That way it will at least evaluate and build.  Fixes #241341
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241628
-base-commit: 5a1816581c04584ca06d744bf974bf6200f8f3d0
+ pkgs/top-level/all-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8687892e8ce..de248da5f093 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15721,9 +15721,10 @@ with pkgs;
+   gcc-arm-embedded-12 = callPackage ../development/compilers/gcc-arm-embedded/12 { };
+   gcc-arm-embedded = gcc-arm-embedded-12;
+ 
+-  # Has to match the default gcc so that there are no linking errors when
+-  # using C/C++ libraries in D packages
+-  gdc = wrapCC (gcc.cc.override {
++  # It would be better to match the default gcc so that there are no linking errors
++  # when using C/C++ libraries in D packages, but right now versions >= 12 are broken.
++  gdc = gdc11;
++  gdc11 = wrapCC (gcc11.cc.override {
+     name = "gdc";
+     langCC = false;
+     langC = false;
