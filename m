@@ -1,23 +1,22 @@
-From: "szucsitg" <szucsitg@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PHP extension scrypt: init at 2.0.1
-Date: Wed, 05 Jul 2023 13:19:18 +0000
-Message-ID: <241689.rc1253099647@nixpkgs.nixlore.dev>
-In-Reply-To: <241689.rc1253089759@nixpkgs.nixlore.dev>
-References: <241689@nixpkgs.nixlore.dev> <241689.rc1253089759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
+Date: Wed, 05 Jul 2023 13:19:49 +0000
+Message-ID: <241656.r1514493143@nixpkgs.nixlore.dev>
+In-Reply-To: <241656@nixpkgs.nixlore.dev>
+References: <241656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241689#discussion_r1253099647
-X-GitHub-Login: szucsitg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#pullrequestreview-1514493143
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/sqlsrv/default.nix b/pkgs/development/php-packages/sqlsrv/default.nix
-> @@ -12,7 +12,7 @@ buildPecl {
->  
->    meta = with lib; {
->      description = "Microsoft Drivers for PHP for SQL Server";
-> -    license = licenses.mit;
-> +    license = licenses.bsd2;
+jtojnar got most of it, but there's a few more things:
 
-yes, i removed it, sorry.
+- `{=include=}` code blocks in the `manual` processor
+  - `{=include=} options` is a bit of a beast since it interacts with `nixosOptionsDoc`
+- headings in examples and figures create anchors, not just a title caption
+- the `[Ctrl]{.keycap}` span was apparently never documented
+
+also not quite sure we can still reasonably call our docs language CommonMark at this point, it's much closer to MyST now?
