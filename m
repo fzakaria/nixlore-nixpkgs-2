@@ -1,47 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "szucsitg" <szucsitg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.86.0 -> 1.87.0
-Date: Wed, 05 Jul 2023 13:45:36 +0000
-Message-ID: <241693.patch.53098560136f@nixpkgs.nixlore.dev>
-In-Reply-To: <241693@nixpkgs.nixlore.dev>
-References: <241693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PHP extension scrypt: init at 2.0.1
+Date: Wed, 05 Jul 2023 13:47:34 +0000
+Message-ID: <241689.rc1253137387@nixpkgs.nixlore.dev>
+In-Reply-To: <241689.rc1253112999@nixpkgs.nixlore.dev>
+References: <241689@nixpkgs.nixlore.dev> <241689.rc1253112999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241693/commits/53098560136f0702bead0681f9df08235d06efba
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241689#discussion_r1253137387
+X-GitHub-Login: szucsitg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matrix-org/synapse/compare/v1.86.0...v1.87.0
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/php-packages/scrypt/default.nix b/pkgs/development/php-packages/scrypt/default.nix
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 78458382c7e4..425a949dfac1 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,20 +12,20 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.86.0";
-+  version = "1.87.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-vSNAISWTTT3IAeA8hxQhQNp9T3soey4vgh7v+BxI+K0=";
-+    hash = "sha256-QBg0aIYIncKDCcgjj1cSAugNtLMb83F7MCijTCcn8YM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-lPLhh5FkxpBUQ5UH6eAfUIyGvHIcZHmbYBT5QUW/W4k=";
-+    hash = "sha256-+QFa3NrzDrCniHpbP+pFWImMh9FHERFTRzbEiP4p/7Y=";
-   };
- 
-   postPatch = ''
+it's up to your discretion to allow it or not. regardless this is available on https://pecl.php.net/package/scrypt
+
+i'd ask one of the maintainer about this, but he just went for a month long PTO yesterday.
