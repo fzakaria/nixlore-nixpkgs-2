@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_4.1.0_=E2=86=92_?= =?utf-8?q?5.3.0?=
-Date: Wed, 05 Jul 2023 08:36:00 +0000
-Message-ID: <241418.c1621293167@nixpkgs.nixlore.dev>
-In-Reply-To: <241418@nixpkgs.nixlore.dev>
-References: <241418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfupdate: 0.6.8 -> 0.7.1
+Date: Wed, 05 Jul 2023 08:42:06 +0000
+Message-ID: <241432.r1513989859@nixpkgs.nixlore.dev>
+In-Reply-To: <241432@nixpkgs.nixlore.dev>
+References: <241432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241418#issuecomment-1621293167
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241432#pullrequestreview-1513989859
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
