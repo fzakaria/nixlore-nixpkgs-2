@@ -1,29 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uair: 0.5.1 -> 0.6.1
-Date: Wed, 05 Jul 2023 12:04:45 +0000
-Message-ID: <241602.rc1253007482@nixpkgs.nixlore.dev>
-In-Reply-To: <241602.patch.7399c794451f@nixpkgs.nixlore.dev>
-References: <241602@nixpkgs.nixlore.dev> <241602.patch.7399c794451f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] todoist-electron: 1.0.8 -> 8.3.3
+Date: Wed, 05 Jul 2023 12:07:08 +0000
+Message-ID: <241679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241602#discussion_r1253007482
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241679
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uair/default.nix b/pkgs/tools/misc/uair/default.nix
-> @@ -7,16 +7,16 @@
-> [...]
->    pname = "uair";
-> -  version = "v0.5.1";
-> +  version = "v0.6.1";
->  
->    src = fetchFromGitHub {
->      owner = "metent";
->      repo = pname;
->      rev = version;
+Bot-based backport to `release-23.05`, triggered by a label in #237663.
 
-```suggestion
-    rev = "v${version}";
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241679
+base-commit: f336cd964346e0c6b701e1213469b4f55698eed1
