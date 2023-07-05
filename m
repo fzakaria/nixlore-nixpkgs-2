@@ -1,17 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] rtx: init at 1.30.5
-Date: Wed, 05 Jul 2023 10:28:50 +0000
-Message-ID: <241594.r1514196462@nixpkgs.nixlore.dev>
-In-Reply-To: <241594@nixpkgs.nixlore.dev>
-References: <241594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.inflect: 6.0.4 -> 7.0.0
+Date: Wed, 05 Jul 2023 10:28:58 +0000
+Message-ID: <241648.c1621481694@nixpkgs.nixlore.dev>
+In-Reply-To: <241648@nixpkgs.nixlore.dev>
+References: <241648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241594#pullrequestreview-1514196462
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241648#issuecomment-1621481694
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+The changelog URL has changed. https://inflect.readthedocs.io/en/latest/history.html#v7-0-0.
