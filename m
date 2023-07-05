@@ -1,26 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wooting: update udev rules
-Date: Wed, 05 Jul 2023 12:48:13 +0000
-Message-ID: <225055.rc1253058741@nixpkgs.nixlore.dev>
-In-Reply-To: <225055.rc1249566859@nixpkgs.nixlore.dev>
-References: <225055@nixpkgs.nixlore.dev> <225055.rc1249566859@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 12:48:39 +0000
+Message-ID: <225055.rc1253059792@nixpkgs.nixlore.dev>
+In-Reply-To: <225055.patch.519d8cf92da9@nixpkgs.nixlore.dev>
+References: <225055@nixpkgs.nixlore.dev> <225055.patch.519d8cf92da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225055#discussion_r1253058741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225055#discussion_r1253059792
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/wooting.nix b/nixos/modules/hardware/wooting.nix
-> @@ -2,8 +2,15 @@
+> diff --git a/pkgs/os-specific/linux/wooting-udev-rules/default.nix b/pkgs/os-specific/linux/wooting-udev-rules/default.nix
+> @@ -2,9 +2,9 @@
 >  
->  with lib;
->  {
-> -  options.hardware.wooting.enable =
-> -    mkEnableOption (lib.mdDoc "support for Wooting keyboards");
-> +  options.hardware.wooting.enable = mkOption {
+>  stdenv.mkDerivation rec {
+>    pname = "wooting-udev-rules";
+> -  version = "20210525";
+> +  version = "unstable-20230331";
 
-> > Note that users must be in the "input" group for udev rules to apply.
-
-that can be done be overwriting the description
+```suggestion
+  version = "unstable-2023-03-31";
+```
+for dates we use iso format
