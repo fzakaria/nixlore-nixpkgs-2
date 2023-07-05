@@ -1,42 +1,118 @@
-From: "paulbrien" <paulbrien@users.noreply.github.com>
+From: "Paul Brien" <paulbrien@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unpackerr: init
-Date: Wed, 05 Jul 2023 06:46:37 +0000
-Message-ID: <241605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unpackerr: init
+Date: Wed, 05 Jul 2023 06:46:38 +0000
+Message-ID: <241605.patch.554459899542@nixpkgs.nixlore.dev>
+In-Reply-To: <241605@nixpkgs.nixlore.dev>
+References: <241605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241605/commits/5544598995425cddd81d19965ce36ff0fca17ef1
 X-GitHub-Login: paulbrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add nixos module for unpackerr. Software is already in nixpkgs, just needed nixos config
-
-Works for me, I left default user/group set to nobody/nogroup because this needs to run as the owner of archive files so there is no good default
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241605
-base-commit: fa6865df5973fabf649f80244db2918145317b73
+ .../manual/release-notes/rl-2311.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/misc/unpackerr.nix     | 66 +++++++++++++++++++
+ 3 files changed, 69 insertions(+)
+ create mode 100644 nixos/modules/services/misc/unpackerr.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 94471eddf168..92f8f5a31d93 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -16,6 +16,8 @@
+ 
+ - [GoToSocial](https://gotosocial.org/), an ActivityPub social network server, written in Golang. Available as [services.gotosocial](#opt-services.gotosocial.enable).
+ 
++- [Unpackerr](https://unpackerr.zip/), a service to automate unpacking archive files. Available as [services.unpackerr](#opt-services.unpackerr.enable).
++
+ - [Anuko Time Tracker](https://github.com/anuko/timetracker), a simple, easy to use, open source time tracking system. Available as [services.anuko-time-tracker](#opt-services.anuko-time-tracker.enable).
+ 
+ - [sitespeed-io](https://sitespeed.io), a tool that can generate metrics (timings, diagnostics) for websites. Available as [services.sitespeed-io](#opt-services.sitespeed-io.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bd715535dd6a..f681be808612 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -718,6 +718,7 @@
+   ./services/misc/tp-auto-kbbl.nix
+   ./services/misc/tzupdate.nix
+   ./services/misc/uhub.nix
++  ./services/misc/unpackerr.nix
+   ./services/misc/weechat.nix
+   ./services/misc/xmr-stak.nix
+   ./services/misc/xmrig.nix
+diff --git a/nixos/modules/services/misc/unpackerr.nix b/nixos/modules/services/misc/unpackerr.nix
+new file mode 100644
+index 000000000000..15c53a61d28f
+--- /dev/null
++++ b/nixos/modules/services/misc/unpackerr.nix
+@@ -0,0 +1,66 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.services.unpackerr;
++  format = pkgs.formats.toml {};
++  configFile = format.generate "unpackerr.conf" cfg.settings;
++in
++{
++  options = {
++    services.unpackerr = {
++      enable = mkEnableOption (lib.mdDoc "Unpackerr");
++
++      settings = mkOption {
++        type = format.type;
++        default = {
++          # Config needs to be non-empty, otherwise unpackerr
++          # crashes. debug=false is the default value.
++          debug = false;
++        };
++        description = lib.mdDoc ''
++          Unpackerr configuration. Refer to
++          <https://unpackerr.zip/docs/install/configuration> for
++          details.
++        '';
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "nobody";
++        description = lib.mdDoc "User account under which Unpackerr runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "nogroup";
++        description = lib.mdDoc "Group under which Unpackerr runs.";
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.unpackerr;
++        defaultText = literalExpression "pkgs.unpackerr";
++        description = lib.mdDoc ''
++          Unpackerr package to use.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.unpackerr = {
++      description = "Unpackerr";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStart = "${cfg.package}/bin/unpackerr -c ${configFile}";
++        Restart = "on-failure";
++      };
++    };
++  };
++}
