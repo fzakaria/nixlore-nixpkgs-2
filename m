@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-forgit: 23.06.0 -> 23.07.0
-Date: Wed, 05 Jul 2023 18:09:29 +0000
-Message-ID: <241734.patch.4101de495335@nixpkgs.nixlore.dev>
-In-Reply-To: <241734@nixpkgs.nixlore.dev>
-References: <241734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.numcodecs: condition avx2 support
+Date: Wed, 05 Jul 2023 18:12:32 +0000
+Message-ID: <241663.rc1253463825@nixpkgs.nixlore.dev>
+In-Reply-To: <241663.rc1253413616@nixpkgs.nixlore.dev>
+References: <241663@nixpkgs.nixlore.dev> <241663.rc1253413616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241734/commits/4101de495335f58ace711dbd09525470b3085af6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241663#discussion_r1253463825
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-forgit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+> @@ -37,6 +38,10 @@ buildPythonPackage rec {
+>      msgpack
+>    ];
+>  
+> +  preBuild = if (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) then ''
 
-diff --git a/pkgs/shells/zsh/zsh-forgit/default.nix b/pkgs/shells/zsh/zsh-forgit/default.nix
-index 0b48a16b537d..dc8297b0728a 100644
---- a/pkgs/shells/zsh/zsh-forgit/default.nix
-+++ b/pkgs/shells/zsh/zsh-forgit/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zsh-forgit";
--  version = "23.06.0";
-+  version = "23.07.0";
- 
-   src = fetchFromGitHub {
-     owner = "wfxr";
-     repo = "forgit";
-     rev = version;
--    sha256 = "sha256-HxdTRv4OFf7Bh3FnTB7FMjhizCLH5DbuOHzQq2SYfAE=";
-+    sha256 = "sha256-PNeS/YpL56Ir3xoiUzOU5Tkhq0B5eyudzEuOt2yCqh4=";
-   };
- 
-   strictDeps = true;
+Yes, since `-mno-avx2` is only valid on i386 and x86-64.
