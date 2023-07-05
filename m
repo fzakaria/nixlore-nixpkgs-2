@@ -1,25 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
-Date: Wed, 05 Jul 2023 12:42:46 +0000
-Message-ID: <241656.rc1253052418@nixpkgs.nixlore.dev>
-In-Reply-To: <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
-References: <241656@nixpkgs.nixlore.dev> <241656.patch.731c21db9572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] tor-browser-bundle-bin: 12.5 -> 12.5.1
+Date: Wed, 05 Jul 2023 12:44:23 +0000
+Message-ID: <241673.r1514430853@nixpkgs.nixlore.dev>
+In-Reply-To: <241673@nixpkgs.nixlore.dev>
+References: <241673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#discussion_r1253052418
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241673#pullrequestreview-1514430853
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
-> @@ -29,6 +18,9 @@ As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation
->  
->  Additional syntax extensions are available, all of which can be used in NixOS option documentation. The following extensions are currently used:
->  
-> +- []{#ssec-contributing-markup-tables}
-> +  [GFM tables](https://github.github.com/gfm/#tables-extension-).
+Approved.
 
-```suggestion
-  Tables, using the [GitHub-flavored Markdown syntax](https://github.github.com/gfm/#tables-extension-).
-```
+Works for me (browsing, video/audio, restart without tor connection issues).
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
