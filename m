@@ -1,73 +1,102 @@
-From: "Max Hausch" <max.hausch@helsinki-systems.de>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.nutils: 7.2 -> 7.3
-Date: Wed, 05 Jul 2023 21:43:28 +0000
-Message-ID: <241775.patch.fe5356eb499a@nixpkgs.nixlore.dev>
-In-Reply-To: <241775@nixpkgs.nixlore.dev>
-References: <241775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] go: upgrade bootstrap to 1.18
+Date: Wed, 05 Jul 2023 21:46:15 +0000
+Message-ID: <241776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241775/commits/fe5356eb499a810c097ac159da433a410e03f4f4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241776
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a05296acc89a9019da6691890f7aa60b2abd54b)
----
- .../development/python-modules/nutils/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/nutils/default.nix b/pkgs/development/python-modules/nutils/default.nix
-index 9a3cfb2b48e4..da52ca153e48 100644
---- a/pkgs/development/python-modules/nutils/default.nix
-+++ b/pkgs/development/python-modules/nutils/default.nix
-@@ -5,14 +5,16 @@
- , numpy
- , treelog
- , stringly
-+, flit-core
-+, bottombar
- , pytestCheckHook
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "nutils";
--  version = "7.2";
--  format = "setuptools";
-+  version = "7.3";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,13 +22,18 @@ buildPythonPackage rec {
-     owner = "evalf";
-     repo = "nutils";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KCvUBE3qbX6v1HahBj4/jjM8ujvFGtWNuH1D+bTHrQ0=";
-+    hash = "sha256-3VtQFnR8vihxoIyRkbE1a1Rs8Np3/79PWNKReTBZDg8=";
-   };
- 
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-     treelog
-     stringly
-+    bottombar
-   ];
- 
-   nativeCheckInputs = [
-@@ -44,9 +51,9 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Numerical Utilities for Finite Element Analysis";
-+    changelog = "https://github.com/evalf/nutils/releases/tag/v${version}";
-     homepage = "https://www.nutils.org/";
-     license = licenses.mit;
--    broken = stdenv.hostPlatform.isAarch64;
-     maintainers = with maintainers; [ Scriptkiddi ];
-   };
- }
+Current 1.16/1.17 bootstrapping dates to at least before
+```
+3cc18bf48940 (zowoq 2022-10-01 13:01:18 +1000  20)   goBootstrap = buildPackages.callPackage ./bootstrap117.nix { };
+```
+Changes vulnix entries from:
+```
+/nix/store/mlwdpc0q6bzpaw58hb8pbliwqzphpd7k-go-1.17.13-linux-amd64-bootstrap.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2023-24538    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-24540    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29402    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29404    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29405    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29403    7.8
+https://nvd.nist.gov/vuln/detail/CVE-2022-2879     7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-2880     7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-27664    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41715    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41716    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41720    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41722    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41723    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41724    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41725    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24534    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24536    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24537    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24539    7.3
+https://nvd.nist.gov/vuln/detail/CVE-2023-29400    7.3
+https://nvd.nist.gov/vuln/detail/CVE-2022-41717    5.3
+https://nvd.nist.gov/vuln/detail/CVE-2023-24532    5.3
+```
+```
+/nix/store/5cp8vadr1pjn7im6wmbh50av592ljh1s-go-1.18.10-linux-amd64-bootstrap.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2023-24538    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-24540    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29402    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29404    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29405    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-29403    7.8
+https://nvd.nist.gov/vuln/detail/CVE-2022-41722    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41723    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41724    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2022-41725    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24534    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24536    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24537    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2023-24539    7.3
+https://nvd.nist.gov/vuln/detail/CVE-2023-29400    7.3
+https://nvd.nist.gov/vuln/detail/CVE-2023-24532    5.3
+```
+Addresses
+```
+7,12d6
+< https://nvd.nist.gov/vuln/detail/CVE-2022-2879     7.5
+< https://nvd.nist.gov/vuln/detail/CVE-2022-2880     7.5
+< https://nvd.nist.gov/vuln/detail/CVE-2022-27664    7.5
+< https://nvd.nist.gov/vuln/detail/CVE-2022-41715    7.5
+< https://nvd.nist.gov/vuln/detail/CVE-2022-41716    7.5
+< https://nvd.nist.gov/vuln/detail/CVE-2022-41720    7.5
+22d15
+< https://nvd.nist.gov/vuln/detail/CVE-2022-41717    5.3
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241776
+base-commit: d507f1d4a666c3b7adb8baf057e7354795c275e0
