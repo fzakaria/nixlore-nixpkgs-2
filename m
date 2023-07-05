@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencolorio-2.2.0.drv, prevents blender-3.5.1.drv and system-path.drv from building
-Date: Wed, 05 Jul 2023 06:27:35 +0000
-Message-ID: <241125.closed.1688538455@nixpkgs.nixlore.dev>
-In-Reply-To: <241125@nixpkgs.nixlore.dev>
-References: <241125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.7.9 -> 2.7.10
+Date: Wed, 05 Jul 2023 06:38:50 +0000
+Message-ID: <241489.r1513766836@nixpkgs.nixlore.dev>
+In-Reply-To: <241489@nixpkgs.nixlore.dev>
+References: <241489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241125
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241489#pullrequestreview-1513766836
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
