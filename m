@@ -1,42 +1,41 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "Gabriel Simmer" <g@gmem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
-Date: Wed, 05 Jul 2023 22:17:09 +0000
-Message-ID: <241783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/n8n: correct configuration, webhookUrl type
+Date: Wed, 05 Jul 2023 22:17:10 +0000
+Message-ID: <241783.patch.674de7c28733@nixpkgs.nixlore.dev>
+In-Reply-To: <241783@nixpkgs.nixlore.dev>
+References: <241783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783/commits/674de7c2873375a99166ee5e49fed017804eed17
 X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-(okay attempt 3. I'm really sorry for the confusion from the last PR that requested a review from everyone. I can't git at the moment apparently)
-
-I realised in https://github.com/NixOS/nixpkgs/pull/240189 I made some minor errors in the service definition. The webhook URL configuration option wasn't properly passed through to the systemd configuration, and we can use the better `types.str` type over `types.string`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I realised in NixOS#240189 I made some minor errors in the service definition.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241783
-base-commit: 30a8e2f43bd834eaed9a4a32cbbbdd0436351681
+ nixos/modules/services/misc/n8n.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
+index c72ed106f2d9..2af37fba910a 100644
+--- a/nixos/modules/services/misc/n8n.nix
++++ b/nixos/modules/services/misc/n8n.nix
+@@ -27,7 +27,7 @@ in
+     };
+ 
+     webhookUrl = mkOption {
+-      type = types.string;
++      type = types.str;
+       default = "";
+       description = lib.mdDoc ''
+         WEBHOOK_URL for n8n, in case we're running behind a reverse proxy.
+@@ -53,7 +53,7 @@ in
+         N8N_USER_FOLDER = "/var/lib/n8n";
+         HOME = "/var/lib/n8n";
+         N8N_CONFIG_FILES = "${configFile}";
+-        WEBHOOK_URL = "${webhookUrl}";
++        WEBHOOK_URL = "${cfg.webhookUrl}";
+ 
+         # Don't phone home
+         N8N_DIAGNOSTICS_ENABLED = "false";
