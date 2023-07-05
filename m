@@ -1,43 +1,50 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eartag: 0.4.1 -> 0.4.2
-Date: Wed, 05 Jul 2023 06:08:18 +0000
-Message-ID: <241603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eartag: 0.4.1 -> 0.4.2
+Date: Wed, 05 Jul 2023 06:08:19 +0000
+Message-ID: <241603.patch.c9aa3ee7d754@nixpkgs.nixlore.dev>
+In-Reply-To: <241603@nixpkgs.nixlore.dev>
+References: <241603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241603/commits/c9aa3ee7d7544df86aa72cdb876b03475f0f4c3e
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- https://gitlab.gnome.org/World/eartag/-/releases/0.4.2
-- https://gitlab.gnome.org/World/eartag/-/compare/0.4.1...0.4.2
-
-Tested with some music files and basic functions still work (modifying the metadata, identifying the music, etc.).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241603
-base-commit: e48882a9bc9b4e17be2ce52579283d2626aa9930
+ pkgs/applications/audio/eartag/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
+index 1b8489ba4bbc..841553c85cd7 100644
+--- a/pkgs/applications/audio/eartag/default.nix
++++ b/pkgs/applications/audio/eartag/default.nix
+@@ -18,15 +18,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "eartag";
+-  version = "0.4.1";
++  version = "0.4.2";
+   format = "other";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+-    owner = "knuxify";
++    owner = "World";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-awH+SA0xef1dMDqfLOg5htYH5ywWzK2xbWWSaan0aRg=";
++    hash = "sha256-sLnZPn4pi+sRcDW0f5NHiZaxmnf9xGZnbKYWrCNQsY4=";
+   };
+ 
+   postPatch = ''
+@@ -69,7 +69,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://gitlab.gnome.org/knuxify/eartag";
++    homepage = "https://gitlab.gnome.org/World/eartag";
+     description = "Simple music tag editor";
+     # This seems to be using ICU license but we're flagging it to MIT license
+     # since ICU license is a modified version of MIT and to prevent it from
