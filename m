@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix outdated contributing to documentation
-Date: Wed, 05 Jul 2023 10:33:18 +0000
-Message-ID: <241656.c1621487476@nixpkgs.nixlore.dev>
-In-Reply-To: <241656@nixpkgs.nixlore.dev>
-References: <241656@nixpkgs.nixlore.dev>
+Subject: Can't set multiple targets with Btrbk
+Date: Wed, 05 Jul 2023 10:34:45 +0000
+Message-ID: <241662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241656#issuecomment-1621487476
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241662
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+### Describe the bug
+It's important to have more than one backup, yet I can't seem to configure more than 1 backup target. I apologize if this is due to my incompetence somehow. Without luck, I have spent hours reading through Btrbk docs, NixOS Btrbk Wiki, NixOS code
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/backup/btrbk.nix
 
-https://discourse.nixos.org/t/tables-or-html-in-nixpkgs-manual/29989/5
+### Expected behavior
+It would be good if the target value accepted a String or List `[]`, then I could unambiguously add more backup targets without nesting.
+
+### Notify maintainers
+@tu-maurice @oxalica @symphorien
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241662
