@@ -1,19 +1,30 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5 -> 12.5.1
-Date: Wed, 05 Jul 2023 08:11:49 +0000
-Message-ID: <241572.r1513931497@nixpkgs.nixlore.dev>
-In-Reply-To: <241572@nixpkgs.nixlore.dev>
-References: <241572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fakeredis: 2.15.0 -> 2.16.0
+Date: Wed, 05 Jul 2023 08:12:09 +0000
+Message-ID: <241607.c1621257730@nixpkgs.nixlore.dev>
+In-Reply-To: <241607@nixpkgs.nixlore.dev>
+References: <241607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241572#pullrequestreview-1513931497
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241607#issuecomment-1621257730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 241607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, browsed a few website and everything looks fine on my machine.
+  12 packages built:
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+- baserow
+- baserow.dist
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.fakeredis
+- python310Packages.fakeredis.dist
+- python310Packages.fastapi-mail
+- python310Packages.fastapi-mail.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
