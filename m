@@ -1,44 +1,63 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: unstable-2023-05-05 -> unstable-2023-06-04
-Date: Wed, 05 Jul 2023 23:05:38 +0000
-Message-ID: <241789.patch.657f658398d3@nixpkgs.nixlore.dev>
-In-Reply-To: <241789@nixpkgs.nixlore.dev>
-References: <241789@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] lib/types: add pathInStore
+Date: Wed, 05 Jul 2023 23:05:39 +0000
+Message-ID: <241788.patch.93d6fab25c01@nixpkgs.nixlore.dev>
+In-Reply-To: <241788@nixpkgs.nixlore.dev>
+References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241789/commits/657f658398d3fc3028093bd249b957d863f3f692
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/93d6fab25c012a9121ae223b944c73c808edda0b
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc9619c48882d5d6242e0f735833a81d01258e5d)
+(cherry picked from commit 14d3e5685a702c6eb4777eb6ba682324bbf3a187)
 ---
- pkgs/tools/package-management/deploy-rs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/types.nix                                        | 9 +++++++++
+ nixos/doc/manual/development/option-types.section.md | 5 +++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/pkgs/tools/package-management/deploy-rs/default.nix b/pkgs/tools/package-management/deploy-rs/default.nix
-index 1a646204bda1..86c0963db178 100644
---- a/pkgs/tools/package-management/deploy-rs/default.nix
-+++ b/pkgs/tools/package-management/deploy-rs/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/lib/types.nix b/lib/types.nix
+index 9360d42f5850..638421260bc9 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -461,6 +461,7 @@ rec {
+     # - strings with context, e.g. "${pkgs.foo}" or (toString pkgs.foo)
+     # - hardcoded store path literals (/nix/store/hash-foo) or strings without context
+     #   ("/nix/store/hash-foo"). These get a context added to them using builtins.storePath.
++    # If you don't need a *top-level* store path, consider using pathInStore instead.
+     package = mkOptionType {
+       name = "package";
+       descriptionClass = "noun";
+@@ -491,6 +492,14 @@ rec {
+       merge = mergeEqualOption;
+     };
  
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "unstable-2023-05-05";
-+  version = "unstable-2023-06-04";
++    pathInStore = mkOptionType {
++      name = "pathInStore";
++      description = "path in the Nix store";
++      descriptionClass = "noun";
++      check = x: isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null;
++      merge = mergeEqualOption;
++    };
++
+     listOf = elemType: mkOptionType rec {
+       name = "listOf";
+       description = "list of ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index 9e156ebff9d3..44bb3b4782e1 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -20,6 +20,11 @@ merging is handled.
+     coerced to a string. Even if derivations can be considered as
+     paths, the more specific `types.package` should be preferred.
  
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "6b0b6a1c2527e8b1ef370a308b6ef8903004ac47";
--    hash = "sha256-UUxpb5PMkFfP2JGoPMEUvKbxv+wCkTWy4uZs1MyyCes=";
-+    rev = "65211db63ba1199f09b4c9f27e5eba5ec50d76ac";
-+    hash = "sha256-1FldJ059so0X/rScdbIiOlQbjjSNCCTdj2cUr5pHU4A=";
-   };
++`types.pathInStore`
++
++:   A path that is contained in the Nix store. This can be a top-level store
++    path like `pkgs.hello` or a descendant like `"${pkgs.hello}/bin/hello"`.
++
+ `types.package`
  
--  cargoHash = "sha256-6/VSfCNBstr+fQPdpMl5b2MwNxRjSJvTDuTGKySPGsk=";
-+  cargoHash = "sha256-iUYtLH01YGxsDQbSnQrs4jw2eJxsOn2v3HOIfhsZbdQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+ :   A top-level store path. This can be an attribute set pointing
