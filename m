@@ -1,64 +1,44 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nixos/syncthing: fix escaping
-Date: Wed, 05 Jul 2023 23:04:17 +0000
-Message-ID: <241788.patch.2990b099f4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nextcloud: 25.0.7 -> 25.0.8, 26.0.2 -> 26.0.3
+Date: Wed, 05 Jul 2023 23:04:18 +0000
+Message-ID: <241788.patch.e6b71f8ac4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/2990b099f4dd9fc7ab2ec5cc7c7cd65264291cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/e6b71f8ac4ea84bca91dcce1213f03aeb825fa98
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a9ded1675b9cba302c50ee1d0616199cc4bc321)
+ChangeLog: https://nextcloud.com/changelog/#26-0-3
+ChangeLog: https://nextcloud.com/changelog/#25-0-8
+(cherry picked from commit 0b39fed16340bf85686542326efceb77e023af3f)
 ---
- nixos/modules/services/networking/syncthing.nix | 6 +++---
- nixos/tests/syncthing-init.nix                  | 5 +++--
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 3d41fe4013ea..69b45eb02d1d 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -55,9 +55,9 @@ let
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 9ab2aa196017..5455fb2a8c58 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -60,14 +60,14 @@ in {
+   '';
  
-     # generate the new config by merging with the NixOS config options
-     new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
--        "devices": (${builtins.toJSON devices}${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
--        "folders": (${builtins.toJSON folders}${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
--    } * ${builtins.toJSON cfg.extraOptions}')
-+        "devices": ('${escapeShellArg (builtins.toJSON devices)}'${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
-+        "folders": ('${escapeShellArg (builtins.toJSON folders)}'${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
-+    } * '${escapeShellArg (builtins.toJSON cfg.extraOptions)})
+   nextcloud25 = generic {
+-    version = "25.0.7";
+-    sha256 = "sha256-LpAUcSXW1riFpW3PnAC774tKE1PNE6ypVRXZlnZvNF8=";
++    version = "25.0.8";
++    sha256 = "sha256-Ia6afooDCNDZsGSoh5dddZvLUE3fU+jU6sy6MrxUMVs=";
+     packages = nextcloud25Packages;
+   };
  
-     # send the new config
-     curl -X PUT -d "$new_cfg" ${cfg.guiAddress}/rest/config
-diff --git a/nixos/tests/syncthing-init.nix b/nixos/tests/syncthing-init.nix
-index fcd90739e6a5..5102c0127832 100644
---- a/nixos/tests/syncthing-init.nix
-+++ b/nixos/tests/syncthing-init.nix
-@@ -1,6 +1,7 @@
- import ./make-test-python.nix ({ lib, pkgs, ... }: let
+   nextcloud26 = generic {
+-    version = "26.0.2";
+-    sha256 = "sha256-89sOxeCq/3wIjrNPdS1315kTvGeE4PxHqEzaoo5WejM=";
++    version = "26.0.3";
++    sha256 = "sha256-pagQy818Pc/yXyKAkyHy7UHtfMBgEgRImskOJYBgtck=";
+     packages = nextcloud26Packages;
+   };
  
-   testId = "7CFNTQM-IMTJBHJ-3UWRDIU-ZGQJFR6-VCXZ3NB-XUH3KZO-N52ITXR-LAIYUAU";
-+  testName = "testDevice foo'bar";
- 
- in {
-   name = "syncthing-init";
-@@ -9,12 +10,12 @@ in {
-   nodes.machine = {
-     services.syncthing = {
-       enable = true;
--      devices.testDevice = {
-+      devices.${testName} = {
-         id = testId;
-       };
-       folders.testFolder = {
-         path = "/tmp/test";
--        devices = [ "testDevice" ];
-+        devices = [ testName ];
-       };
-       extraOptions.gui.user = "guiUser";
-     };
