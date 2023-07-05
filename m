@@ -1,40 +1,52 @@
-From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
+From: "Arthur Outhenin-Chalandre" <arthur.outhenin-chalandre@proton.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-bridge: 3.2.0 -> 3.3.2
-Date: Wed, 05 Jul 2023 23:42:24 +0000
-Message-ID: <241793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-bridge: 3.2.0 -> 3.3.2
+Date: Wed, 05 Jul 2023 23:42:25 +0000
+Message-ID: <241793.patch.944e707389f8@nixpkgs.nixlore.dev>
+In-Reply-To: <241793@nixpkgs.nixlore.dev>
+References: <241793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241793/commits/944e707389f84183b9dc9c6fef7414d2c7a6b653
 X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update protonmail-bridge to 3.3.2 https://github.com/ProtonMail/proton-bridge/releases/tag/v3.3.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Outhenin-Chalandre <arthur.outhenin-chalandre@proton.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241793
-base-commit: 226cd70e036d3c03a91a8f0332a7e0821502dae0
+ .../applications/networking/protonmail-bridge/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+index 52c91673b3a9..4c278dcdf837 100644
+--- a/pkgs/applications/networking/protonmail-bridge/default.nix
++++ b/pkgs/applications/networking/protonmail-bridge/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "protonmail-bridge";
+-  version = "3.2.0";
++  version = "3.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonMail";
+     repo = "proton-bridge";
+     rev = "v${version}";
+-    hash = "sha256-1gllk6pRMEf4hYUN/i4jHZ5zwx9C+eoTOn3h+w7Pr0U=";
++    hash = "sha256-crYxrjfo0fss9uOl7k2C2ZCpbQExxnAX4520k4iPhuo=";
+   };
+ 
+-  vendorHash = "sha256-41Le59X4TW105X3q+r3U1y1hZLz7Hup7TS/zP2E4v0M=";
++  vendorHash = "sha256-PgUj7MxGeDA7hYXzN/WWwZrUthkxyQL+MnSx9ZpzHms=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -50,7 +50,7 @@ buildGoModule rec {
+       An application that runs on your computer in the background and seamlessly encrypts
+       and decrypts your mail as it enters and leaves your computer.
+ 
+-      To work, gnome-keyring service must be enabled.
++      To work, use secret-service freedesktop.org API (e.g. Gnome keyring) or pass.
+     '';
+   };
+ }
