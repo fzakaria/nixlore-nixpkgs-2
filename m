@@ -1,41 +1,125 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] milkytracker: adopt, 1.03.00 -> 1.04.00
-Date: Wed, 05 Jul 2023 11:26:57 +0000
-Message-ID: <241669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] milkytracker: adopt, 1.03.00 -> 1.04.00
+Date: Wed, 05 Jul 2023 11:26:58 +0000
+Message-ID: <241669.patch.48098b1c565b@nixpkgs.nixlore.dev>
+In-Reply-To: <241669@nixpkgs.nixlore.dev>
+References: <241669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241669/commits/48098b1c565bfa5952e1b0f440ca76bb8e53d0ad
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-~~Does not work yet: https://github.com/milkytracker/MilkyTracker/issues/316~~
-Issue is resolved.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241669
-base-commit: 9146c08b3a75df014b5112f6010bc4e696b13d58
+ .../audio/milkytracker/default.nix            | 77 +++++++++++++------
+ 1 file changed, 53 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
+index 7f5e26e8b298..54b85ddd3032 100644
+--- a/pkgs/applications/audio/milkytracker/default.nix
++++ b/pkgs/applications/audio/milkytracker/default.nix
+@@ -1,37 +1,62 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, makeWrapper
+-, SDL2, alsa-lib, libjack2, lhasa, perl, rtmidi, zlib, zziplib }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, gitUpdater
++, cmake
++, pkg-config
++, makeWrapper
++, SDL2
++, alsa-lib
++, libjack2
++, lhasa
++, perl
++, rtmidi
++, zlib
++, zziplib
++}:
+ 
+-stdenv.mkDerivation rec {
+-  version = "1.03.00";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "milkytracker";
++  version = "1.04.00";
+ 
+   src = fetchFromGitHub {
+-    owner  = "milkytracker";
+-    repo   = "MilkyTracker";
+-    rev    = "v${version}";
+-    sha256 = "025fj34gq2kmkpwcswcyx7wdxb89vm944dh685zi4bxx0hz16vvk";
++    owner = "milkytracker";
++    repo = "MilkyTracker";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ta4eV/FGBfgTppJwDam0OKQ7udtlinbWly/FPCE+Qss=";
+   };
+ 
+   patches = [
++    # Fix crash after querying midi ports
++    # Remove when version > 1.04.00
+     (fetchpatch {
+-      name = "CVE-2022-34927.patch";
+-      url = "https://github.com/milkytracker/MilkyTracker/commit/3a5474f9102cbdc10fbd9e7b1b2c8d3f3f45d91b.patch";
+-      hash = "sha256-YnN1Khcbct7iG7TdwxFU1XVCeKR/Zrhe+oMepvh8cRU=";
++      url = "https://github.com/milkytracker/MilkyTracker/commit/7e9171488fc47ad2de646a4536794fda21e7303d.patch";
++      hash = "sha256-CmnIwmGGnsnlRrvVAXe2zaQf1CFMB5BJPKmiwGOHgGY=";
+     })
+   ];
+ 
+-  postPatch = ''
+-    # https://github.com/milkytracker/MilkyTracker/issues/262
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'CMAKE_CXX_STANDARD 98' 'CMAKE_CXX_STANDARD 11'
+-  '';
+-
+-  nativeBuildInputs = [ cmake pkg-config makeWrapper ];
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    pkg-config
++  ];
+ 
+-  buildInputs = [ SDL2 alsa-lib libjack2 lhasa perl rtmidi zlib zziplib ];
++  buildInputs = [
++    alsa-lib
++    lhasa
++    libjack2
++    perl
++    rtmidi
++    SDL2
++    zlib
++    zziplib
++  ];
+ 
+-  # Somehow this does not get set automatically
+-  cmakeFlags = [ "-DSDL2MAIN_LIBRARY=${SDL2}/lib/libSDL2.so" ];
++  cmakeFlags = [
++    # Somehow this does not get set automatically
++    "-DSDL2MAIN_LIBRARY=${SDL2}/lib/libSDL2.so"
++  ];
+ 
+   postInstall = ''
+     install -Dm644 $src/resources/milkytracker.desktop $out/share/applications/milkytracker.desktop
+@@ -39,11 +64,15 @@ stdenv.mkDerivation rec {
+     install -Dm644 $src/resources/milkytracker.appdata $out/share/appdata/milkytracker.appdata.xml
+   '';
+ 
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "Music tracker application, similar to Fasttracker II";
+     homepage = "https://milkytracker.org/";
+     license = licenses.gpl3Plus;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
+-    maintainers = with maintainers; [];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ OPNA2608 ];
+   };
+-}
++})
