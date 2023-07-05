@@ -1,17 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbt-core: init at 1.4.4
-Date: Sun, 02 Jul 2023 05:09:53 +0000
-Message-ID: <220305.r1509459382@nixpkgs.nixlore.dev>
-In-Reply-To: <220305@nixpkgs.nixlore.dev>
-References: <220305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: allow usage of advanced search feature
+Date: Wed, 05 Jul 2023 09:50:36 +0000
+Message-ID: <220325.rc1252854206@nixpkgs.nixlore.dev>
+In-Reply-To: <220325.r1514126374@nixpkgs.nixlore.dev>
+References: <220325@nixpkgs.nixlore.dev> <220325.r1514126374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220305#pullrequestreview-1509459382
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220325#discussion_r1252854206
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really useful, so let's land this (and maybe update to the latest 1.5.2 release if you have time). It's not an easy package, and it looks like upstream makes a lot of changes to how the package is built in each minor version, so great job so far!
+> diff --git a/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-worker/default.nix b/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-worker/default.nix
 
-Have you thought about how to handle plugins? Normally, we are supposed to install `dbt-postgres`, `dbt-bigquery`, etc. into a virtualenv in order to use them.
+Rename this folder to `gitlab-elasticsearch-indexer`
