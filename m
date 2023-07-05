@@ -1,31 +1,46 @@
-From: "exploitoverload" <me@exploitoverload.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix whitespace
-Date: Wed, 05 Jul 2023 17:48:54 +0000
-Message-ID: <241726.patch.41d6b1381871@nixpkgs.nixlore.dev>
-In-Reply-To: <241726@nixpkgs.nixlore.dev>
-References: <241726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-workspaces: 4.5.0 -> 4.6.0
+Date: Wed, 05 Jul 2023 17:49:15 +0000
+Message-ID: <241727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241726/commits/41d6b13818719ac9b3cee1b4158b369ca3831e73
-X-GitHub-Login: exploitoverload
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241727
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bloodhound-python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/bloodhound-python/default.nix b/pkgs/tools/security/bloodhound-python/default.nix
-index ba06679b5f00..56d2ad77820b 100644
---- a/pkgs/tools/security/bloodhound-python/default.nix
-+++ b/pkgs/tools/security/bloodhound-python/default.nix
-@@ -22,7 +22,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-       description = "Python based ingestor for BloodHound, based on Impacket.";
-       homepage = "https://github.com/fox-it/BloodHound.py";
--      platforms = [ "x86_64-linux" ]; 
-+      platforms = [ "x86_64-linux" ];
-       license = licenses.mit;
-       maintainers = with maintainers; [ exploitoverload ];
-     };
+Upstream changes:
+
+Improved client custom branding by storing assets in the same AWS Regions as provisioned WorkSpaces.
+
+Resolved image auto-scaling issue with client custom branding logo files.
+
+Fixed Japanese keyboard mapping issues.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241727
+base-commit: 7f76939485a8487141f1d88942d65f03a2fa3d46
