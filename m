@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] media-downloader: 3.2.0 -> 3.2.1
-Date: Wed, 05 Jul 2023 08:01:00 +0000
-Message-ID: <241630.patch.2ae0e09fa9ba@nixpkgs.nixlore.dev>
-In-Reply-To: <241630@nixpkgs.nixlore.dev>
-References: <241630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zamg: 0.2.3 -> 0.2.4
+Date: Wed, 05 Jul 2023 08:02:55 +0000
+Message-ID: <241614.c1621242333@nixpkgs.nixlore.dev>
+In-Reply-To: <241614@nixpkgs.nixlore.dev>
+References: <241614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241630/commits/2ae0e09fa9ba2871d9c5b40bcdf50d7c8b7ef1fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241614#issuecomment-1621242333
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/media-downloader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 241614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
-index 987defe419a5..a6919d3836a9 100644
---- a/pkgs/applications/video/media-downloader/default.nix
-+++ b/pkgs/applications/video/media-downloader/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "media-downloader";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mhogomchungu";
-     repo = pname;
-     rev = version;
--    hash = "sha256-B+KegiU3bXZXyXDQDBYipdd/+cXrPkFFH56DBojZQbg=";
-+    hash = "sha256-+wLVF0UKspVll+dYZGSk5dUbPBc/2Y0cqTuaeepxw+k=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.zamg
+- python310Packages.zamg
+- python310Packages.zamg.dist
+- python311Packages.zamg
+- python311Packages.zamg.dist
