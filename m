@@ -1,15 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: element-desktop cross build issues
-Date: Wed, 05 Jul 2023 15:37:01 +0000
-Message-ID: <241710.c1622015320@nixpkgs.nixlore.dev>
-In-Reply-To: <241710@nixpkgs.nixlore.dev>
-References: <241710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.34.2 -> 1.35.0
+Date: Wed, 05 Jul 2023 15:40:27 +0000
+Message-ID: <241675.r1514827539@nixpkgs.nixlore.dev>
+In-Reply-To: <241675@nixpkgs.nixlore.dev>
+References: <241675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241710#issuecomment-1622015320
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241675#pullrequestreview-1514827539
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I randomly tag you, as you a member of matrix team, could you please mention appropriate maintainer
+Approved.
+
+thanks
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
