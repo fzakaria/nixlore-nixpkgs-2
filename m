@@ -1,15 +1,17 @@
-From: "Kaligule" <Kaligule@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alacritty: startup fails with `Could not create EGL display object`
-Date: Thu, 13 Apr 2023 10:48:31 +0000
-Message-ID: <122671.c1506750971@nixpkgs.nixlore.dev>
-In-Reply-To: <122671@nixpkgs.nixlore.dev>
-References: <122671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stage-1: Log to secondary consoles
+Date: Wed, 05 Jul 2023 02:15:59 +0000
+Message-ID: <123039.c1620921710@nixpkgs.nixlore.dev>
+In-Reply-To: <123039@nixpkgs.nixlore.dev>
+References: <123039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671#issuecomment-1506750971
-X-GitHub-Login: Kaligule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123039#issuecomment-1620921710
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have alacritty installed via home-manager. For me it was enough to run `home-manager switch`.
+Closing in favour of systemd's stage-1 infra, which I assume intrinsically supports console multiplexing just like its stage-2 does.
+
+I won't get back to dealing with the complexity of this.
