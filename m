@@ -1,42 +1,78 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "Cody Hiar" <cody@hiar.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pystardict: init at 0.8
-Date: Wed, 05 Jul 2023 15:42:15 +0000
-Message-ID: <241711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pystardict: init at 0.8
+Date: Wed, 05 Jul 2023 15:42:16 +0000
+Message-ID: <241711.patch.4e68e8af0867@nixpkgs.nixlore.dev>
+In-Reply-To: <241711@nixpkgs.nixlore.dev>
+References: <241711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241711/commits/4e68e8af086728d7552f3037fcfd41558d09ae43
 X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Python Package for request https://github.com/NixOS/nixpkgs/issues/241696
-
-After building the package I tested it by using the example demo file (https://github.com/lig/pystardict/blob/master/examples/demo.py) but with python3 syntax.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241711
-base-commit: 73d174c62ba412c79358895282b6ecee9497469a
+ .../python-modules/pystardict/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pystardict/default.nix
+
+diff --git a/pkgs/development/python-modules/pystardict/default.nix b/pkgs/development/python-modules/pystardict/default.nix
+new file mode 100644
+index 000000000000..4e5cbd64e4b6
+--- /dev/null
++++ b/pkgs/development/python-modules/pystardict/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, setuptools-scm
++, six
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pystardict";
++  version = "0.8";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "lig";
++    repo = "pystardict";
++    rev = version;
++    hash = "sha256-YrZpIhyxfA3G7rP0SJ+EvzGwAXlne80AYilkj6cIDnA=";
++  };
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  propagatedBuildInputs = [ six ];
++
++  nativeBuildInputs = [ setuptools setuptools-scm ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pystardict" ];
++
++  meta = with lib; {
++    description =
++      "Library for manipulating StarDict dictionaries from within Python";
++    homepage = "https://github.com/lig/pystardict";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ thornycrackers ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40e90c95567b..4acc17a917b2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9638,6 +9638,8 @@ self: super: with self; {
+ 
+   pystache = callPackage ../development/python-modules/pystache { };
+ 
++  pystardict = callPackage ../development/python-modules/pystardict { };
++
+   pystemd = callPackage ../development/python-modules/pystemd {
+     inherit (pkgs) systemd;
+   };
