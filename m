@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create a .NET maintainers team
-Date: Wed, 05 Jul 2023 08:18:13 +0000
-Message-ID: <239360.c1621266163@nixpkgs.nixlore.dev>
-In-Reply-To: <239360@nixpkgs.nixlore.dev>
-References: <239360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
+Date: Wed, 05 Jul 2023 08:27:43 +0000
+Message-ID: <239458.c1621281327@nixpkgs.nixlore.dev>
+In-Reply-To: <239458@nixpkgs.nixlore.dev>
+References: <239458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239360#issuecomment-1621266163
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#issuecomment-1621281327
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO it'd be worth adding members to the team now so that the docs are accurate as soon as the PR is merged & CODEOWNERS can also be set to the team rather than in a second PR
+I am trying to run `nixpkgs-review  pr --post-result 239458` on my AWS machine now.
