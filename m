@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediamtx: 0.23.6 -> 0.23.7
-Date: Wed, 05 Jul 2023 08:27:41 +0000
-Message-ID: <241633.patch.4158975e66ae@nixpkgs.nixlore.dev>
-In-Reply-To: <241633@nixpkgs.nixlore.dev>
-References: <241633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-ebs: 1.26.0 -> 1.27.0
+Date: Wed, 05 Jul 2023 08:32:47 +0000
+Message-ID: <241624.c1621288145@nixpkgs.nixlore.dev>
+In-Reply-To: <241624@nixpkgs.nixlore.dev>
+References: <241624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241633/commits/4158975e66aefd9d07777d8ed357e6db3ef79c10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241624#issuecomment-1621288145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mediamtx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 241624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
-index 2ca8c8181022..b573de68eac8 100644
---- a/pkgs/servers/mediamtx/default.nix
-+++ b/pkgs/servers/mediamtx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "mediamtx";
--  version = "0.23.6";
-+  version = "0.23.7";
- 
-   src = fetchFromGitHub {
-     owner = "aler9";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7Afer0lzI264qK9iWfGMxgUuKBmDDdR+fTapt3SIGYY=";
-+    hash = "sha256-kkB4OuBBz9kdymUmXSkr3alE62O1T0woK5BNAwRBN4o=";
-   };
- 
--  vendorHash = "sha256-wgTMobmIu6nJdyFOoFVhyKvWQEuZTDSEzJGQLUYS6o4=";
-+  vendorHash = "sha256-LCdMSyCbndus+VviT4Zp3mZ4ZzpF0F+ONroJsayb5lo=";
- 
-   # Tests need docker
-   doCheck = false;
+  8 packages built:
+
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.mypy-boto3-ebs
+- python310Packages.mypy-boto3-ebs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.mypy-boto3-ebs
+- python311Packages.mypy-boto3-ebs.dist
