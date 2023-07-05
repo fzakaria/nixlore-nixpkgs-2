@@ -1,15 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.34 -> 1.11.35
-Date: Wed, 05 Jul 2023 05:21:11 +0000
-Message-ID: <241567.c1621044046@nixpkgs.nixlore.dev>
-In-Reply-To: <241567@nixpkgs.nixlore.dev>
-References: <241567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] vscode-extensions.vadimcn.vscode-lldb: Fix python script pathname error
+Date: Wed, 05 Jul 2023 05:32:36 +0000
+Message-ID: <241599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241567#issuecomment-1621044046
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241599
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be back ported.
+Bot-based backport to `release-23.05`, triggered by a label in #240445.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241599
+base-commit: 1c4ea35a6cf38aa2745311281d6906cc26ddf4fd
