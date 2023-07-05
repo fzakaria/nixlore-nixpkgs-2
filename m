@@ -1,32 +1,28 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tepl: Remove GNOME team from maintainers
-Date: Wed, 05 Jul 2023 01:09:58 +0000
-Message-ID: <241583.patch.b9a0d0c195a5@nixpkgs.nixlore.dev>
-In-Reply-To: <241583@nixpkgs.nixlore.dev>
-References: <241583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atomic-swap: ensure monero-cli is available
+Date: Wed, 05 Jul 2023 01:12:52 +0000
+Message-ID: <241574.c1620883761@nixpkgs.nixlore.dev>
+In-Reply-To: <241574@nixpkgs.nixlore.dev>
+References: <241574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241583/commits/b9a0d0c195a5fd30f3371c2a129a502f85aecd53
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241574#issuecomment-1620883761
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is Sebastian’s child that never became a real GNOME project.
----
- pkgs/development/libraries/tepl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Generally people prefer that you separate adding yourself as a maintainer in a new commit. The idea being that those simple commits can be ignored from analysis when something goes wrong.
 
-diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
-index 387fa214de26..796810ade97a 100644
---- a/pkgs/development/libraries/tepl/default.nix
-+++ b/pkgs/development/libraries/tepl/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://wiki.gnome.org/Projects/Tepl";
-     description = "Text editor product line";
--    maintainers = teams.gnome.members ++ [ maintainers.manveru ];
-+    maintainers = [ maintainers.manveru ];
-     license = licenses.lgpl3Plus;
-     platforms = platforms.linux;
-   };
+Yes that's quite sensible in case the commit needs to be reverted.
+
+> Around adding the wrap with monero cli, i have a question more really. Shouldnt this be done in a module ? My understanding was that you wouldnt really use the cli standalone, you would need to run swapd in a systemd process and that would have to have access to erigon and monero . Did i misunderstand ? Is there a way to use this without having a swapd run in the background ?
+
+`swapd` could be run from a terminal in the foreground but that's missing the point. Even if it were run in the background, it would still expect `monero-cli` utilities to be in the environment. The host machine isn't guaranteed to be running the nodes (i.e. `--monerod-host` and `--eth-endpoint` may direct `swapd` to non-local endpoints). As it stands, if `monero-cli` is not in the environment, `swapd` will attempt to start the wallet RPC server so it can operate on a monero wallet but fail.
+
+If I were to build this package from `master` right now (this host has no monero tooling) and test `swapd` the result is:
+```
+2023-07-04T20:43:10.691-0400	INFO	cmd	swapd/main.go:312starting swapd, environment: mainnet
+2023-07-04T20:43:10.692-0400	FATAL	cmd	swapd/main.go:228exec: "monero-wallet-rpc": executable file not found in $PATH
+```
+With this PR, however, `swapd` will startup normally (until it complains about not finding nodes but that's a configuration concern, not a package problem).
