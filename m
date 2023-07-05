@@ -1,28 +1,24 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "osalbahr" <osalbahr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlformat: Move into 'ocamlPackages'
-Date: Wed, 05 Jul 2023 22:20:17 +0000
-Message-ID: <241708.c1622606493@nixpkgs.nixlore.dev>
-In-Reply-To: <241708@nixpkgs.nixlore.dev>
-References: <241708@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: does not support macOS (Darwin)
+Date: Wed, 05 Jul 2023 22:20:36 +0000
+Message-ID: <241720.c1622607058@nixpkgs.nixlore.dev>
+In-Reply-To: <241720@nixpkgs.nixlore.dev>
+References: <241720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241708#issuecomment-1622606493
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241720#issuecomment-1622607058
+X-GitHub-Login: osalbahr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> though many ocaml tools are still defined outside of `ocamlPackages` (29 in `pkgs/development/tools/ocaml/`).
+> It shows as compatible because the derivation states that it is.
 
-Only 8 of these are not present in ocamlPackages:
+Oh, ok. Thank you for clarifying. I’m new to nix so I don’t know how derivations work.
 
-```
-obelisk
-obuild
-ocaml-top
-ocsigen-i18n
-omake
-opaline
-opam 
-opam2json
-```
+> 
+> https://github.com/NixOS/nixpkgs/blob/098659cc0c9481747c5608918a9c5001d976b072/pkgs/applications/virtualization/distrobox/default.nix#L44
+> 
+> It would be a pretty easy fix to not show up as compatible with darwin targets. My question is since the expected behavior you mention is not what upstream currently supports, what it would take to close this issue? Would marking this package as not compatible until upstream supports darwin targets be enough? or something else?
+
+Not sure what the proper action is tbh. I am reporting how I interpreted the page. I thought nix somehow made distrobox work on macOS but then it didn’t so I opened an issue. How is compatibility usually determined in nixpkgs?
