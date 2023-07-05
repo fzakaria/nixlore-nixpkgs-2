@@ -1,40 +1,77 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer-pack: init at 0.7.1
-Date: Wed, 05 Jul 2023 15:30:25 +0000
-Message-ID: <241709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer-pack: init at 0.7.1
+Date: Wed, 05 Jul 2023 15:30:26 +0000
+Message-ID: <241709.patch.4395d46948d1@nixpkgs.nixlore.dev>
+In-Reply-To: <241709@nixpkgs.nixlore.dev>
+References: <241709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241709/commits/4395d46948d1838ecc8e4727d53058742b841a6a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/wasmerio/wasmer-pack
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241709
-base-commit: a5ca6a0f2ee8b2c8aa2cca64a06bd5652ad28a4b
+ .../tools/misc/wasmer-pack/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/wasmer-pack/default.nix
+
+diff --git a/pkgs/development/tools/misc/wasmer-pack/default.nix b/pkgs/development/tools/misc/wasmer-pack/default.nix
+new file mode 100644
+index 000000000000..0f5e85349833
+--- /dev/null
++++ b/pkgs/development/tools/misc/wasmer-pack/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wasmer-pack";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "wasmerio";
++    repo = "wasmer-pack";
++    rev = "v${version}";
++    hash = "sha256-+wqgYkdkuhPFkJBdQLnUKAGmUfGBU9mBfMRNBFmiT4E=";
++  };
++
++  cargoHash = "sha256-nyhjwEZyT8IEb0pTbou/EtN47gehge3fUCQVPs2TkIY=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  cargoBuildFlags = [ "-p=wasmer-pack-cli" ];
++
++  # requires internet access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Import your WebAssembly code just like any other dependency";
++    homepage = "https://github.com/wasmerio/wasmer-pack";
++    changelog = "https://github.com/wasmerio/wasmer-pack/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e60adcfe1bc4..e336a1aa448a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19913,6 +19913,8 @@ with pkgs;
+ 
+   wails = callPackage ../development/tools/wails { };
+ 
++  wasmer-pack = callPackage ../development/tools/misc/wasmer-pack { };
++
+   whatsapp-for-linux = callPackage ../applications/networking/instant-messengers/whatsapp-for-linux { };
+ 
+   whatstyle = callPackage ../development/tools/misc/whatstyle {
