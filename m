@@ -1,40 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sqlalchemy: 2.0.17 -> 2.0.18
-Date: Wed, 05 Jul 2023 22:15:23 +0000
-Message-ID: <241782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.sqlalchemy: 2.0.17 -> 2.0.18
+Date: Wed, 05 Jul 2023 22:15:24 +0000
+Message-ID: <241782.patch.446a8703c3b1@nixpkgs.nixlore.dev>
+In-Reply-To: <241782@nixpkgs.nixlore.dev>
+References: <241782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241782/commits/446a8703c3b183f69a1660e1aad8b8ba9b1fe724
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_18
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241782
-base-commit: 35524da260fbef727fcfe38927ed4a4e6b594ec6
+ pkgs/development/python-modules/sqlalchemy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 9b15ae3ddf34..5ef275606185 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , isPyPy
+ , pythonOlder
+-, fetchPypi
+ , fetchFromGitHub
+ , buildPythonPackage
+ 
+@@ -41,7 +40,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "2.0.17";
++  version = "2.0.18";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -50,7 +49,7 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-thwPqyxhojyHZpo7LK6nl69Z1B1Z6+WR1dAdlVrgiaY=";
++    hash = "sha256-juZIFlmgwGFFhv+3DsMx6k1QRcGLQyTOwR5Hii8A68c=";
+   };
+ 
+   nativeBuildInputs =[
+@@ -143,6 +142,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # typing correctness, not interesting
+     "test/ext/mypy"
++    "test/typing"
+     # slow and high memory usage, not interesting
+     "test/aaa_profiling"
+   ];
