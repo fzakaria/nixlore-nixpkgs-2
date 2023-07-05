@@ -1,41 +1,87 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] codon: 0.16.1 -> 0.16.3 + fixes
-Date: Wed, 05 Jul 2023 17:34:17 +0000
-Message-ID: <241723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] codon: don't use the `lld` linker anymore
+Date: Wed, 05 Jul 2023 17:34:18 +0000
+Message-ID: <241723.patch.8f32d7e84bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <241723@nixpkgs.nixlore.dev>
+References: <241723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241723/commits/8f32d7e84bf4b9e5a0bfdade4099830c4e6885d2
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/exaloop/codon/releases/tag/v0.16.2
-https://github.com/exaloop/codon/releases/tag/v0.16.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241723
-base-commit: 2e6b6acee9f4477ced494a5f88e430a5f8e98210
+ pkgs/development/compilers/codon/default.nix | 12 ++++--------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/codon/default.nix b/pkgs/development/compilers/codon/default.nix
+index 70cd16327299..a7d8c25308cd 100644
+--- a/pkgs/development/compilers/codon/default.nix
++++ b/pkgs/development/compilers/codon/default.nix
+@@ -1,14 +1,14 @@
+-{ cacert
++{ lib
++, stdenv
++
++, cacert
+ , cmake
+ , fetchFromGitHub
+ , git
+-, lib
+-, lld
+ , ninja
+ , nix-update-script
+ , perl
+ , python3
+-, stdenv
+ }:
+ 
+ let
+@@ -37,7 +37,6 @@ let
+     nativeBuildInputs = [
+       cmake
+       git
+-      lld
+       ninja
+       python3
+     ];
+@@ -48,7 +47,6 @@ let
+       "-DLLVM_ENABLE_ZLIB=OFF"
+       "-DLLVM_INCLUDE_TESTS=OFF"
+       "-DLLVM_TARGETS_TO_BUILD=all"
+-      "-DLLVM_USE_LINKER=lld"
+       "-S ../llvm"
+     ];
+   };
+@@ -108,7 +106,6 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     cmake
+     git
+-    lld
+     ninja
+     perl
+     python3
+@@ -122,7 +119,6 @@ stdenv.mkDerivation {
+   cmakeFlags = [
+     "-DCPM_SOURCE_CACHE=${depsDir}"
+     "-DLLVM_DIR=${codon-llvm}/lib/cmake/llvm"
+-    "-DLLVM_USE_LINKER=lld"
+   ];
+ 
+   postInstall = lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6b724ee1e4d..99597c7a0773 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15330,7 +15330,7 @@ with pkgs;
+   ciao = callPackage ../development/compilers/ciao { };
+ 
+   codon = callPackage ../development/compilers/codon {
+-    inherit (llvmPackages_14) lld stdenv;
++    inherit (llvmPackages_14) stdenv;
+   };
+ 
+   colm = callPackage ../development/compilers/colm { };
