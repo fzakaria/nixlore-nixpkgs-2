@@ -1,52 +1,25 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exiv2: 0.27.6 -> 0.28.0
-Date: Wed, 05 Jul 2023 09:15:07 +0000
-Message-ID: <231244.c1621354285@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2023 09:24:57 +0000
+Message-ID: <231244.c1621372332@nixpkgs.nixlore.dev>
 In-Reply-To: <231244@nixpkgs.nixlore.dev>
 References: <231244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231244#issuecomment-1621354285
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231244#issuecomment-1621372332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`github.test_CVE_2018_12265.AdditionOverflowInLoaderExifJpeg` fails on `armv7l-linux`:
+I'll remove that test on `stdenv.hostPlatform.isAarch32`, as in 0.27.7.
+
+~In the meantime, this PR is still in draft for gexiv2 regression on darwin, see Homebrew/homebrew-core#130959.~
+
 ```
-$ nix-build . --no-out-link --fallback -A pkgs.exiv2 --system armv7l-linux
-<............................................................................>
-test_run (redmine.test_issue_937.DarwinCoreXmpMetadataPrint) ... ok
+6 packages marked as broken and skipped:
+calligra cataract cataract-unstable gimpPlugins.exposureBlend gimpPlugins.resynthesizer vdrPlugins.xineliboutput
 
-======================================================================
-FAIL: test_run (github.test_CVE_2018_12265.AdditionOverflowInLoaderExifJpeg)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests/system_tests.py", line 652, in test_run
-    self.compare_stderr(i, command, processed_stderr, stderr)
-  File "/build/source/tests/system_tests.py", line 773, in compare_stderr
-    self._compare_output(
-  File "/build/source/tests/system_tests.py", line 745, in _compare_output
-    self.assertMultiLineEqual(
-AssertionError: 'Erro[319 chars]ata area; ignored.\n' != 'Erro[319 chars]ata area; ignored.\nUncaught exception: Overflow in addition\n'
-  Error: Upper boundary of data for directory Image, entry 0x00fe is out of bounds: Offset = 0x0000002a, size = 64, exceeds buffer size by 22 Bytes; truncating the entry
-  Warning: Directory Image, entry 0x0201: Strip 0 is outside of the data area; ignored.
-  Warning: Directory Image, entry 0x0201: Strip 7 is outside of the data area; ignored.
-+ Uncaught exception: Overflow in addition
- : Standard error does not match
-
-----------------------------------------------------------------------
-Ran 302 tests in 7.424s
-
-FAILED (failures=1, skipped=10)
-
-
-80% tests passed, 1 tests failed out of 5
-
-Total Test time (real) =   8.16 sec
-
-The following tests FAILED:
-          1 - bugfixTests (Failed)
-Errors while running CTest
-make: *** [Makefile:71: test] Error 8
+204 packages built:
+breath-theme budgie.budgie-control-center budgie.budgie-control-center.debug cinnamon.cinnamon-gsettings-overrides cinnamon.nemo-fileroller cinnamon.nemo-with-extensions cinnamon.pix darktable digikam doodle dropbox-cli dropbox-cli.nautilusExtension eiciel eiciel.nautilusExtension entangle exiv2 exiv2.dev exiv2.doc exiv2.lib exiv2.man geeqie gegl gegl.dev gegl.devdoc gexiv2 gexiv2.dev gexiv2.devdoc gimp gimp-with-plugins gimp.dev gimpPlugins.bimp gimpPlugins.farbfeld gimpPlugins.fourier gimpPlugins.gap gimpPlugins.gimplensfun gimpPlugins.gmic gimpPlugins.lightning gimpPlugins.lqrPlugin gimpPlugins.texturize gimpPlugins.waveletSharpen gnome-photos gnome-photos.installedTests gnome.file-roller gnome.gnome-color-manager gnome.gnome-control-center gnome.gnome-control-center.debug gnome.gnome-terminal gnome.nautilus gnome.nautilus-python gnome.nautilus-python.dev gnome.nautilus-python.devdoc gnome.nautilus-python.doc gnome.nautilus.dev gnome.nautilus.devdoc gnomeExtensions.gtk4-desktop-icons-ng-ding gnunet gnunet-gtk gpscorrelate gramps gramps.dist gthumb haruna hdrmerge hugin kile kphotoalbum krename krita latte-dock libextractor libsForQt5.arianna libsForQt5.baloo libsForQt5.baloo-widgets libsForQt5.baloo-widgets.dev libsForQt5.baloo.dev libsForQt5.bismuth libsForQt5.dolphin libsForQt5.dolphin-plugins libsForQt5.dolphin-plugins.dev libsForQt5.dolphin.dev libsForQt5.dragon libsForQt5.dragon.dev libsForQt5.elisa libsForQt5.elisa.dev libsForQt5.gwenview libsForQt5.k3b libsForQt5.kde-cli-tools libsForQt5.kdegraphics-thumbnailers libsForQt5.kdenlive libsForQt5.kdeplasma-addons libsForQt5.kdev-php libsForQt5.kdev-python libsForQt5.kdevelop libsForQt5.kdevelop-unwrapped libsForQt5.kfilemetadata libsForQt5.kfilemetadata.bin libsForQt5.kfilemetadata.dev libsForQt5.kfind libsForQt5.khotkeys libsForQt5.khotkeys.bin libsForQt5.khotkeys.dev libsForQt5.kinfocenter libsForQt5.kio-extras libsForQt5.kmenuedit libsForQt5.koko libsForQt5.kolourpaint libsForQt5.krohnkite libsForQt5.kwin-dynamic-workspaces libsForQt5.kwin-tiling libsForQt5.kzones libsForQt5.libkexiv2 libsForQt5.libkexiv2.dev libsForQt5.mauikit-documents libsForQt5.mauikit-imagetools libsForQt5.okular libsForQt5.parachute libsForQt5.pix libsForQt5.plasma-bigscreen libsForQt5.plasma-browser-integration libsForQt5.plasma-desktop libsForQt5.plasma-disks libsForQt5.plasma-disks.bin libsForQt5.plasma-disks.dev libsForQt5.plasma-mobile libsForQt5.plasma-remotecontrollers libsForQt5.plasma-workspace libsForQt5.plasma-workspace.dev libsForQt5.powerdevil libsForQt5.shelf libsForQt5.systemsettings libsForQt5.systemsettings.bin libsForQt5.systemsettings.dev libsForQt5.xdg-desktop-portal-kde lightly-boehs lightly-qt luminanceHDR merkaartor monitor mythtv nautilus-open-any-terminal nautilus-open-any-terminal.dist nomacs nufraw nufraw-thumbnailer pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-photos pantheon.elementary-session-settings pantheon.file-roller-contract pantheon.gala pantheon.switchboard-plug-a11y pantheon.switchboard-plug-bluetooth pantheon.switchboard-plug-mouse-touchpad pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-plug-power pantheon.switchboard-plug-security-privacy pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-a11y pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-session pantheon.wingpanel-indicator-sound pantheon.wingpanel-with-indicators pdf2djvu peruse phosh phosh-mobile-settings photoprism photoqt phototonic pineapple-pictures python310Packages.py3exiv2 python310Packages.py3exiv2.dist python311Packages.py3exiv2 python311Packages.py3exiv2.dist qgis qgis-ltr qimgv rapid-photo-downloader rapid-photo-downloader.dist shotwell siril taler-exchange taler-merchant tellico toppler tracker-miners variety variety.dist viewnior viking vimiv-qt vimiv-qt.dist vkdt vkdt-wayland wacomtablet wingpanel-indicator-ayatana
 ```
