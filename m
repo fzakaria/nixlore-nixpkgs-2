@@ -1,15 +1,15 @@
-From: "thled" <thled@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uair: 0.5.1 -> 0.6.1
-Date: Wed, 05 Jul 2023 12:52:50 +0000
-Message-ID: <241602.c1621698023@nixpkgs.nixlore.dev>
-In-Reply-To: <241602@nixpkgs.nixlore.dev>
-References: <241602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.1.1 -> 16.1.2
+Date: Wed, 05 Jul 2023 12:54:07 +0000
+Message-ID: <241682.c1621699934@nixpkgs.nixlore.dev>
+In-Reply-To: <241682@nixpkgs.nixlore.dev>
+References: <241682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241602#issuecomment-1621698023
-X-GitHub-Login: thled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241682#issuecomment-1621699934
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @wegank for your suggestion. I updated the commit accordingly.
+Git push to origin failed for release-23.05 with exitcode 1
