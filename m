@@ -1,52 +1,63 @@
-From: "meppu" <meppu@users.noreply.github.com>
+From: "meppu" <meppu@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: 1.34.2 -> 1.35.0
-Date: Wed, 05 Jul 2023 11:38:41 +0000
-Message-ID: <241675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: 1.34.2 -> 1.35.0
+Date: Wed, 05 Jul 2023 11:38:42 +0000
+Message-ID: <241675.patch.19453b99d49a@nixpkgs.nixlore.dev>
+In-Reply-To: <241675@nixpkgs.nixlore.dev>
+References: <241675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241675/commits/19453b99d49a319cf55a3e057275696919d28928
 X-GitHub-Login: meppu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated `deno` from `1.34.2` to `1.35.0`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Tests:
-
-Result for `nix-build -A deno.tests`:
-```
-deno 1.35.0 (release, x86_64-unknown-linux-gnu)
-Test 'basic' passed
-Test 'fail-read-file' failed as expected
-Test 'import-json' passed
-Test 'import-ts' passed
-Test 'read-file' passed
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241675
-base-commit: 27bd67e55fe09f9d68c77ff151c3e44c4f81f7de
+ pkgs/development/web/deno/default.nix     |  6 +++---
+ pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index c24a394935e9..18dce197f79a 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -11,15 +11,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.34.2";
++  version = "1.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-FVSs/9TpLlPfgY/XRJJ2P8jXT9a0DIfPHAl4/400Mtk=";
++    hash = "sha256-3Jfa41xxVQ/8vdd2rFu+VN/uZy5VvWBbs5yNehqyh38=";
+   };
+-  cargoHash = "sha256-iiTAxxXi76bjkm47oazQ9AIwq8/jPDa7EsTn7ED0dO0=";
++  cargoHash = "sha256-U32aP/COtqlQCf/eUkbTQ3Xp6S/vseIlDD1Zp/kCfvE=";
+ 
+   postPatch = ''
+     # upstream uses lld on aarch64-darwin for faster builds
+diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
+index 715761022708..50eea6d57b0c 100644
+--- a/pkgs/development/web/deno/librusty_v8.nix
++++ b/pkgs/development/web/deno/librusty_v8.nix
+@@ -11,11 +11,11 @@ let
+   };
+ in
+ fetch_librusty_v8 {
+-  version = "0.73.0";
++  version = "0.74.1";
+   shas = {
+-    x86_64-linux = "sha256-rDthrqAs4yUl9BpFm8yJ2sKbUImydMMZegUBhcu6vdk=";
+-    aarch64-linux = "sha256-fM7yteYrPxCLNIUKvUpH6XTdD2aYsK4SEyrkknZgzLk=";
+-    x86_64-darwin = "sha256-3c3oNq6WJkFR7E/EeJ7CnN+JO7X5x+wSlqo39TbEDQk=";
+-    aarch64-darwin = "sha256-fO1R99XWfgAGcZXJX8nHbfnPZOlz28kXO7fkkeEF43A=";
++    x86_64-linux = "sha256-RaqqMHhfNzzhwduEBuyu90doH4gYUYRToqf33Ef+F1Y=";
++    aarch64-linux = "sha256-WKEWmnLJVATwu8FXT1VhVHKcl14pl92sbE9T7rn4ooU=";
++    x86_64-darwin = "sha256-uwIVMiWitd/514NR/B041H75JcqLU+8GpiuQ3dOe0G8=";
++    aarch64-darwin = "sha256-qt9S+qaFSAafMOiLbJLknVzAm6wDglzodLh9Ep3Kdbc=";
+   };
+ }
