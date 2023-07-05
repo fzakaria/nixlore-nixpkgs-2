@@ -1,39 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/11]_stoken:_0.92_=E2=86=92_0.93?=
-Date: Wed, 05 Jul 2023 19:21:26 +0000
-Message-ID: <241751.patch.551964118c57@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/11]_glib:_2.76.3_=E2=86=92_2.76.4?=
+Date: Wed, 05 Jul 2023 19:21:27 +0000
+Message-ID: <241751.patch.55032e712fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <241751@nixpkgs.nixlore.dev>
 References: <241751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241751/commits/551964118c57d9d921d4eb511d9c06025cb621c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241751/commits/55032e712fe1669aa4c43e771d729f01d7f7a5f8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cernekee/stoken/compare/v0.92...v0.93
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.76.3...2.76.4
 ---
- pkgs/tools/security/stoken/default.nix | 4 ++--
+ pkgs/development/libraries/glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/stoken/default.nix b/pkgs/tools/security/stoken/default.nix
-index 7d3709ed2f37..526caf44d679 100644
---- a/pkgs/tools/security/stoken/default.nix
-+++ b/pkgs/tools/security/stoken/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index c3955bc10e30..8a1ba46f50eb 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -56,11 +56,11 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "stoken";
--  version = "0.92";
-+  version = "0.93";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glib";
+-  version = "2.76.3";
++  version = "2.76.4";
  
-   src = fetchFromGitHub {
-     owner = "cernekee";
-     repo = "stoken";
-     rev = "v${version}";
--    sha256 = "0q7cv8vy5b2cslm57maqb6jsm7s4rwacjyv6gplwp26yhm38hw7y";
-+    hash = "sha256-8N7TXdBu37eXWIKCBdaXVW0pvN094oRWrdlcy9raddI=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
+-    sha256 = "wL5ETkA9fDGE0fOU+J8LZEcQtekzG1T6TotQN4E60yo=";
++    sha256 = "WloZHJaDbhZqd3H36myisAacYDx9o8uhzTjRaUo5Xdo=";
    };
  
-   strictDeps = true;
+   patches = lib.optionals stdenv.isDarwin [
