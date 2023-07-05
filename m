@@ -1,63 +1,116 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Split nixos/nix-daemon.nix
-Date: Wed, 05 Jul 2023 13:06:36 +0000
-Message-ID: <241690@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nixos/config/nix: Move legacyConfMappings
+Date: Wed, 05 Jul 2023 13:06:37 +0000
+Message-ID: <241690.patch.2fa416732c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <241690@nixpkgs.nixlore.dev>
+References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690/commits/2fa416732c3a3c9cadc9d6833abc9a11d87f8f12
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation
-
-Goals:
- - make Nix more configurable. (personally I don't want to have anything `nix-channel` related on my system)
-    - will follow up with actual additions / changes later
- - make modules easier to read
- - improve portability
-
-For these goals it makes sense to clean up the "nix-daemon" module so that we have fewer responsibilities in each file.
-This makes maintenance easier, including nix-darwin as well (after triaging their own module that was based on this one). After this, the modules that were factored out all happen to be very portable...
-
-###### Description of changes
-
-Move some definitions around.
-
-`nix-daemon.nix` contained a lot of things that weren't the daemon. That's significantly reduced now (although admittedly not zero, and that's ok).
-It does not make real changes to the resulting system configuration.
-The only change that's close to "real" is splitting an activation script part into two parts: `nix` and `nix-channel`, rather than just `nix`. Other than that, the generated system derivations are unmodified.
-
-Line count has increased due to typical per file overhead, but the smaller modules are easier to understand, so that's a big win.
-
-Best reviewed per commit.
-
-:speaker::notes:  _I don't like big modules and I don't think we should lie._
-
-###### Things done
-
-:heavy_check_mark: Double checked that I didn't accidentally remove a definition.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241690
-base-commit: 0ad0cc50395a085200bd7901258118e75a1c63ba
+ nixos/modules/config/nix.nix               | 42 ++++++++++++++++++++++
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/services/misc/nix-daemon.nix | 17 +--------
+ 3 files changed, 44 insertions(+), 16 deletions(-)
+ create mode 100644 nixos/modules/config/nix.nix
+
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+new file mode 100644
+index 000000000000..78cab3c7f8ce
+--- /dev/null
++++ b/nixos/modules/config/nix.nix
+@@ -0,0 +1,42 @@
++/*
++  Manages /etc/nix.conf, build machines and any nix-specific global config files.
++ */
++{ config, lib, pkgs, ... }:
++
++let
++
++  cfg = config.nix;
++
++  inherit (lib)
++    mapAttrsToList
++    mkRenamedOptionModuleWith
++    ;
++
++  legacyConfMappings = {
++    useSandbox = "sandbox";
++    buildCores = "cores";
++    maxJobs = "max-jobs";
++    sandboxPaths = "extra-sandbox-paths";
++    binaryCaches = "substituters";
++    trustedBinaryCaches = "trusted-substituters";
++    binaryCachePublicKeys = "trusted-public-keys";
++    autoOptimiseStore = "auto-optimise-store";
++    requireSignedBinaryCaches = "require-sigs";
++    trustedUsers = "trusted-users";
++    allowedUsers = "allowed-users";
++    systemFeatures = "system-features";
++  };
++
++in
++{
++  imports =
++    mapAttrsToList
++      (oldConf: newConf:
++        mkRenamedOptionModuleWith {
++          sinceRelease = 2205;
++          from = [ "nix" oldConf ];
++          to = [ "nix" "settings" newConf ];
++      })
++      legacyConfMappings;
++
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bd715535dd6a..b6e500442c6e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -16,6 +16,7 @@
+   ./config/malloc.nix
+   ./config/mysql.nix
+   ./config/networking.nix
++  ./config/nix.nix
+   ./config/no-x-libs.nix
+   ./config/nsswitch.nix
+   ./config/power-management.nix
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 44cf71ad401a..95ee75922dab 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -77,21 +77,6 @@ let
+         '');
+     };
+ 
+-  legacyConfMappings = {
+-    useSandbox = "sandbox";
+-    buildCores = "cores";
+-    maxJobs = "max-jobs";
+-    sandboxPaths = "extra-sandbox-paths";
+-    binaryCaches = "substituters";
+-    trustedBinaryCaches = "trusted-substituters";
+-    binaryCachePublicKeys = "trusted-public-keys";
+-    autoOptimiseStore = "auto-optimise-store";
+-    requireSignedBinaryCaches = "require-sigs";
+-    trustedUsers = "trusted-users";
+-    allowedUsers = "allowed-users";
+-    systemFeatures = "system-features";
+-  };
+-
+   semanticConfType = with types;
+     let
+       confAtom = nullOr
+@@ -117,7 +102,7 @@ in
+     (mkRenamedOptionModuleWith { sinceRelease = 2205; from = [ "nix" "daemonIONiceLevel" ]; to = [ "nix" "daemonIOSchedPriority" ]; })
+     (mkRenamedOptionModuleWith { sinceRelease = 2211; from = [ "nix" "readOnlyStore" ]; to = [ "boot" "readOnlyNixStore" ]; })
+     (mkRemovedOptionModule [ "nix" "daemonNiceLevel" ] "Consider nix.daemonCPUSchedPolicy instead.")
+-  ] ++ mapAttrsToList (oldConf: newConf: mkRenamedOptionModuleWith { sinceRelease = 2205; from = [ "nix" oldConf ]; to = [ "nix" "settings" newConf ]; }) legacyConfMappings;
++  ];
+ 
+   ###### interface
+ 
