@@ -1,12 +1,12 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xv: init at 4.1.1
-Date: Wed, 05 Jul 2023 22:41:22 +0000
-Message-ID: <241396.r1515473288@nixpkgs.nixlore.dev>
-In-Reply-To: <241396@nixpkgs.nixlore.dev>
-References: <241396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: 0.31.5 -> 0.32.0
+Date: Wed, 05 Jul 2023 22:42:13 +0000
+Message-ID: <241349.r1515473980@nixpkgs.nixlore.dev>
+In-Reply-To: <241349@nixpkgs.nixlore.dev>
+References: <241349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241396#pullrequestreview-1515473288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241349#pullrequestreview-1515473980
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
