@@ -1,20 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] deploy-rs: unstable-2023-05-05 -> unstable-2023-06-04
-Date: Wed, 05 Jul 2023 23:05:37 +0000
-Message-ID: <241789@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge pull request #240074 from NixOS/backport-240056-to-release-23.05
+Date: Wed, 05 Jul 2023 23:05:38 +0000
+Message-ID: <241788.patch.b3442ff5fe39@nixpkgs.nixlore.dev>
+In-Reply-To: <241788@nixpkgs.nixlore.dev>
+References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241789
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/b3442ff5fe393f2ac594cb76e6630daede91a625
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #237134.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/241789
-base-commit: e11142026e2cef35ea52c9205703823df225c947
+[nixlore: commit b3442ff5fe393f2ac594cb76e6630daede91a625 is a merge and has no patch of its own.]
