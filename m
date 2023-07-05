@@ -1,45 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.56 -> 1.0.59
-Date: Wed, 05 Jul 2023 20:58:56 +0000
-Message-ID: <241768.patch.15bffabf5147@nixpkgs.nixlore.dev>
-In-Reply-To: <241768@nixpkgs.nixlore.dev>
-References: <241768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] matrix-synapse: 1.86.0 -> 1.87.0
+Date: Wed, 05 Jul 2023 20:58:59 +0000
+Message-ID: <241769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241768/commits/15bffabf51472be196b96b0741212b8fefef6a70
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241769
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dtolnay/cargo-expand/compare/1.0.56...1.0.59
+Bot-based backport to `release-23.05`, triggered by a label in #241693.
 
-Changelog: https://github.com/dtolnay/cargo-expand/releases/tag/1.0.59
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index ff018c69e1de..591cd0b33f27 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.56";
-+  version = "1.0.59";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7XOOdDewLzLNtPqq26XTAQ0apa6L1x0b7ruvxc4Pdhw=";
-+    sha256 = "sha256-qY7OulMMhrsS0ROh1XeaMex10X66/0PuCQnG/bjK7jc=";
-   };
- 
--  cargoHash = "sha256-imVIRZiuMMSdW/iLlYPS7Z/xQdfWegxR3LXbjvSjieM=";
-+  cargoHash = "sha256-9X+kR8zcrkFQno1D3OAXqVccBzy9T0p14Iaq1qJYUMM=";
- 
-   meta = with lib; {
-     description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
+GitHub: https://github.com/NixOS/nixpkgs/pull/241769
+base-commit: e6869a7c5b75151775df6b631bc05ff563e55bb4
