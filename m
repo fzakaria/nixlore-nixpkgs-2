@@ -1,62 +1,42 @@
-From: "Yaya" <mak@nyantec.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] gitlab-runner: 16.0.2 -> 16.1.0
-Date: Wed, 05 Jul 2023 23:04:52 +0000
-Message-ID: <241788.patch.d90885fb754d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] bind: 9.18.14 -> 9.18.16
+Date: Wed, 05 Jul 2023 23:04:53 +0000
+Message-ID: <241788.patch.d16d12130092@nixpkgs.nixlore.dev>
 In-Reply-To: <241788@nixpkgs.nixlore.dev>
 References: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/d90885fb754d9a4b3c1b3464e6aaa156b6b0875d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788/commits/d16d121300923ad080f28f6d09879d152a7288ac
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/gitlab-runner/-/blob/v16.1.0/CHANGELOG.md
-(cherry picked from commit 474837ba25d1534aee7150854ff8267670f23523)
----
- .../continuous-integration/gitlab-runner/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+https://downloads.isc.org/isc/bind9/cur/9.18/CHANGES
+https://downloads.isc.org/isc/bind9/9.18.16/doc/arm/html/notes.html
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 7f6dd71c14c7..65cf727997dc 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
+Fixes: CVE-2023-2828, CVE-2023-2911, CVE-202-3094, CVE-2022-3736,
+       CVE-2023-3924
+(cherry picked from commit 75a902e2539aca4dabedf7406e3da337195565b3)
+---
+ pkgs/servers/dns/bind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 939ef23275d7..6d13c600a702 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -9,11 +9,11 @@
  
- let
--  version = "16.0.2";
-+  version = "16.1.0";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
+ stdenv.mkDerivation rec {
+   pname = "bind";
+-  version = "9.18.14";
++  version = "9.18.16";
  
--  vendorHash = "sha256-BgT+anRMkF00LLi+7Em0pXElwBnPz3QTs0G5+yoEj/k=";
-+  vendorHash = "sha256-tlTmKq1a5hX8G0+7RC1QbWA7YVnoBS5R9QqXljJ4bVg=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-t1DI7AhxnnBoP5h54dUCKtJcIffxmv0c7OczVhEy3rI=";
-+    sha256 = "sha256-1obA2f/YtOBkgYLJqcHQWbaCezEw7lUXs4OxFiONCm8=";
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-muEu32rDxDCzPs0afAwMYIddJVGF64eFD6ml55SmSgk=";
++    sha256 = "sha256-yII0/gfudcPIqeWRUv7mS3FGQ96OIs+Y2j200LV+B3U=";
    };
  
-   patches = [
-@@ -49,6 +49,12 @@ buildGoModule rec {
-     rm executors/docker/services_test.go
-   '';
- 
-+  excludedPackages = [
-+    # CI helper script for pushing images to Docker and ECR registries
-+    # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4139
-+    "./scripts/sync-docker-images"
-+  ];
-+
-   postInstall = ''
-     install packaging/root/usr/share/gitlab-runner/clear-docker-cache $out/bin
-   '';
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
