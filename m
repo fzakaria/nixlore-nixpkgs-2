@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cherrypy: set CI environment variable
-Date: Wed, 05 Jul 2023 10:20:36 +0000
-Message-ID: <240856.merged.1688552436@nixpkgs.nixlore.dev>
-In-Reply-To: <240856@nixpkgs.nixlore.dev>
-References: <240856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lvm: toggle initrd enable option independently of main options
+Date: Wed, 05 Jul 2023 10:56:04 +0000
+Message-ID: <240600.c1621519490@nixpkgs.nixlore.dev>
+In-Reply-To: <240600@nixpkgs.nixlore.dev>
+References: <240600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240856
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240600#issuecomment-1621519490
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9513374d02cfb0df2c8f17675d6fd2b3ff76de7.
+I would be happy to help test it as soon as I'm back on my desktop, should be an hour or two maximum.
