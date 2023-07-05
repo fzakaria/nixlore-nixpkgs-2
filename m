@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.19.3 -> 1.19.4
-Date: Wed, 05 Jul 2023 12:21:16 +0000
-Message-ID: <241566.merged.1688559676@nixpkgs.nixlore.dev>
-In-Reply-To: <241566@nixpkgs.nixlore.dev>
-References: <241566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] gitea: 1.19.3 -> 1.19.4
+Date: Wed, 05 Jul 2023 12:21:54 +0000
+Message-ID: <241684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241566
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241684
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 063ead5a21a082595487726423d604290d36f60e.
+Bot-based backport to `release-23.05`, triggered by a label in #241566.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241684
+base-commit: f336cd964346e0c6b701e1213469b4f55698eed1
