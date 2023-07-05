@@ -1,50 +1,40 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: protonmail-bridge Get version_linux.json context canceled error
-Date: Wed, 05 Jul 2023 23:00:45 +0000
-Message-ID: <241787@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] add vscode-extensions.mskelton.npm-outdated
+Date: Wed, 05 Jul 2023 23:04:14 +0000
+Message-ID: <241788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241787
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241788
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running `protonmail-bridge`, it gives the following error:
+###### Description of changes
 
-```
-ERRO[Jul  5 15:56:24.979] Get "https://proton.me/download/bridge/version_linux.json": context canceled, Attempt 1 
-FATA[Jul  5 15:56:24.979] no frontend specified, use --cli, --grpc or --noninteractive 
-```
+Let's you see outdated packages in a `package.json` file for `npm`
 
-I may have missed something, but I've looked through both nixpkgs issues and upstream and couldn't find another instance of this. Any ideas what's going wrong?
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `protonmail-bridge`
-2. Run `protonmail-bridge`
-
-### Expected behavior
-Proton Mail Bridge runs without errors.
-
-### Notify maintainers
-
-@mrfreezeex
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[elnu@elnu:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.0, NixOS, 23.11 (Tapir), 23.11.20230701.645ff62`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241787
+GitHub: https://github.com/NixOS/nixpkgs/pull/241788
+base-commit: 1348fc1c95914c7f6d4dc9c666ca4efc28c15089
