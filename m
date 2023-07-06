@@ -1,19 +1,17 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manticoresearch: 5.0.3 -> 6.0.4
-Date: Thu, 06 Jul 2023 08:51:08 +0000
-Message-ID: <237929.r1516067303@nixpkgs.nixlore.dev>
-In-Reply-To: <237929@nixpkgs.nixlore.dev>
-References: <237929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
+Date: Thu, 06 Jul 2023 16:37:04 +0000
+Message-ID: <237838.c1623982096@nixpkgs.nixlore.dev>
+In-Reply-To: <237838@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237929#pullrequestreview-1516067303
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#issuecomment-1623982096
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ajs124 Ok, updated the documentation. Thank you!
 
-lgtm
-
-Reviewed-by: jdelStrother <jdelStrother@users.noreply.github.com>
+@tomaskala @tm-drtina I switched to `nullOr` and fixed the tests. What do you think?
