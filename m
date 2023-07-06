@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "janekx21" <janekx21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remote-exec: init at 1.13.2
-Date: Sat, 24 Jun 2023 01:11:25 +0000
-Message-ID: <221907.merged.1687569085@nixpkgs.nixlore.dev>
-In-Reply-To: <221907@nixpkgs.nixlore.dev>
-References: <221907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Microsoft Intune
+Date: Thu, 06 Jul 2023 13:46:41 +0000
+Message-ID: <221628.c1623712146@nixpkgs.nixlore.dev>
+In-Reply-To: <221628@nixpkgs.nixlore.dev>
+References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221907
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1623712146
+X-GitHub-Login: janekx21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cd25dd8438d83a5c8aa3fb009ba76228d588ade.
+Hay is a chance of some movement? I need this package for my work and i am not that good at nix os yet to build my own one.
