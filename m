@@ -1,20 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Wed, 05 Jul 2023 23:57:30 +0000
-Message-ID: <241741.r1515528666@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib-ng: fix cross-compilation
+Date: Thu, 06 Jul 2023 00:08:11 +0000
+Message-ID: <241724.merged.1688602091@nixpkgs.nixlore.dev>
+In-Reply-To: <241724@nixpkgs.nixlore.dev>
+References: <241724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#pullrequestreview-1515528666
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241724
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a few things I am uncertain about
-
-- should we have ways to override build/check flags?
-- should we allow overriding `-Drelease-safe` and `-Dcpu=baseline`?
-	- this syntax seems to be changing in zig 0.11, should we wait for that instead?
-- should things be implemented with hooks instead?
+Merged into master as 2e6dc9ff063ae002fad55367813eb5df9cf443d9.
