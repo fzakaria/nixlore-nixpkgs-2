@@ -1,39 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various packages: add mainProgram to meta
-Date: Thu, 06 Jul 2023 18:56:30 +0000
-Message-ID: <241963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] guglielmo: add mainProgram to meta
+Date: Thu, 06 Jul 2023 18:56:31 +0000
+Message-ID: <241963.patch.56496591219b@nixpkgs.nixlore.dev>
+In-Reply-To: <241963@nixpkgs.nixlore.dev>
+References: <241963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241963/commits/56496591219bb1cd35629288070dcdb8a8eb3c58
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Make use of `meta.mainProgram` for some of my maintained packages which have a main binary.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241963
-base-commit: 0ffe9cc640d092e6abd8c0adec483acfd2ed7cda
+ pkgs/applications/radio/guglielmo/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/radio/guglielmo/default.nix b/pkgs/applications/radio/guglielmo/default.nix
+index f449fc061d3b..786bf6b18439 100644
+--- a/pkgs/applications/radio/guglielmo/default.nix
++++ b/pkgs/applications/radio/guglielmo/default.nix
+@@ -51,5 +51,6 @@ mkDerivation rec {
+     license = licenses.gpl2Only;
+     maintainers = [ maintainers.markuskowa ];
+     platforms =  platforms.linux;
++    mainProgram = "guglielmo";
+   };
+ }
