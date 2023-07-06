@@ -1,15 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] perlPackages.AppMusicChordPro: 0.977 -> 6.010
-Date: Thu, 06 Jul 2023 11:43:39 +0000
-Message-ID: <241657.merged.1688643819@nixpkgs.nixlore.dev>
-In-Reply-To: <241657@nixpkgs.nixlore.dev>
-References: <241657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Modernize psutils and fix Darwin build
+Date: Thu, 06 Jul 2023 11:45:00 +0000
+Message-ID: <241869.c1623539414@nixpkgs.nixlore.dev>
+In-Reply-To: <241869@nixpkgs.nixlore.dev>
+References: <241869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241657
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241869#issuecomment-1623539414
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1090487002c8589007a166cb1f1ada916e63b04a.
+Result of `nixpkgs-review pr 241869` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- psutils
