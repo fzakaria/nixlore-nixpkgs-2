@@ -1,39 +1,87 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ixp-manager: init at 6.3.1
-Date: Thu, 06 Jul 2023 15:31:15 +0000
-Message-ID: <241952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ixp-manager: init at 6.3.1
+Date: Thu, 06 Jul 2023 15:31:16 +0000
+Message-ID: <241952.patch.ba4eb2b606df@nixpkgs.nixlore.dev>
+In-Reply-To: <241952@nixpkgs.nixlore.dev>
+References: <241952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241952/commits/ba4eb2b606dfdbefe1d78c404764db88cba1a8f6
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This PR adds a NixOS Module and Package for the [IXP-Manager](https://github.com/inex/IXP-Manager).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241952
-base-commit: 5c78e5b4aa516bd7c34718e219abfefe6bc62e55
+ pkgs/servers/web-apps/ixp-manager/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/ixp-manager/default.nix
+
+diff --git a/pkgs/servers/web-apps/ixp-manager/default.nix b/pkgs/servers/web-apps/ixp-manager/default.nix
+new file mode 100644
+index 000000000000..73c1dc440f9c
+--- /dev/null
++++ b/pkgs/servers/web-apps/ixp-manager/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, fetchFromGitHub
++, php82
++, dataDir ? "/var/lib/ixp-manager"
++}:
++
++let
++  phpPackage = php82;
++
++in phpPackage.buildComposerProject rec {
++  pname = "ixp-manager";
++  version = "6.3.1";
++
++  src = fetchFromGitHub {
++    owner = "inex";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-uUTJr7xIDDV6GrzLwXOv3sQ1rU8L1iofTFCKWatMjPs=";
++  };
++
++  vendorHash = "sha256-e9cEWetCDNDcmsBWlOUW1Ek+oiNBgygWfJXg9hhKjH0=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mv $out/share/php/ixp-manager/* $out
++    rm -r $out/share
++
++    rm -rf $out/bootstrap/cache $out/storage $out/.env
++    ln -s ${dataDir}/.env $out/.env
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/cache $out/bootstrap/cache
++    ln -s ${dataDir}/skin $out/resources/skins/custom
++    ln -s ${dataDir}/custom.php $out/config/custom.php
++
++    runHook postInstall
++  '';
++
++  passthru = { inherit phpPackage; };
++
++  meta = with lib; {
++    description = "A full stack management platform for Internet eXchange Points (IXPs)";
++    homepage    = "https://www.ixpmanager.org/";
++    license     = licenses.gpl2Only;
++    maintainers = teams.wdz.members;
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a56cba3b54a..d00926cd8767 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9548,6 +9548,8 @@ with pkgs;
+ 
+   ix = callPackage ../tools/misc/ix { };
+ 
++  ixp-manager = callPackage ../servers/web-apps/ixp-manager { };
++
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+   jackett = callPackage ../servers/jackett { };
