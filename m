@@ -1,15 +1,31 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem5: init at v22.1
-Date: Thu, 06 Jul 2023 15:50:36 +0000
-Message-ID: <240446.c1623912921@nixpkgs.nixlore.dev>
-In-Reply-To: <240446@nixpkgs.nixlore.dev>
-References: <240446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-interfaces: restrict ipv6 udev rules
+Date: Thu, 06 Jul 2023 16:01:26 +0000
+Message-ID: <240295.r1516868725@nixpkgs.nixlore.dev>
+In-Reply-To: <240295@nixpkgs.nixlore.dev>
+References: <240295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240446#issuecomment-1623912921
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240295#pullrequestreview-1516868725
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll try to get something done about that this week. Feel free to take the `.patch` and modify it and re-submit, if you like, and I might be able to sign off on it quicker than picking this back up.
+Approved.
+
+Tested with 
+```
+  networking.tempAddress = "default";
+  networking.interfaces.lo.tempAddress = "disabled";
+```
+It seems to be working as expected:
+```
+# sysctl net.ipv6.conf | grep tempaddr
+net.ipv6.conf.default.use_tempaddr = 2
+net.ipv6.conf.lo.use_tempaddr = 0
+net.ipv6.conf.wlan0.use_tempaddr = 2
+```
+ Thank you.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
