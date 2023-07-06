@@ -1,41 +1,35 @@
-From: "exploitoverload" <exploitoverload@users.noreply.github.com>
+From: "exploitoverload" <me@exploitoverload.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bloodhound-py: init at 1.6.1
-Date: Thu, 06 Jul 2023 08:20:09 +0000
-Message-ID: <241851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add exploitoverload
+Date: Thu, 06 Jul 2023 08:20:10 +0000
+Message-ID: <241851.patch.2b89bab30644@nixpkgs.nixlore.dev>
+In-Reply-To: <241851@nixpkgs.nixlore.dev>
+References: <241851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241851/commits/2b89bab3064427407e9df8ac632544d5bcf80b7c
 X-GitHub-Login: exploitoverload
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds BloodHound.py (also called bloodhound-python) - is an ingestor for Bloodhound written in python that runs on the attacker machine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Related to #81418
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241851
-base-commit: 4959cd51c6731a0e2fe92eaf0c9288f98333e2b5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 616eadb95473..9e630b5b6b8f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5153,6 +5153,12 @@
+       fingerprint = "FC1D 3E4F CBCA 80DF E870  6397 C811 6E3A 0C1C A76A";
+     }];
+   };
++  exploitoverload = {
++    email = "nix@exploitoverload.com";
++    github = "exploitoverload";
++    githubId = 99678549;
++    name = "Asier Armenteros";
++  };
+   extends = {
+     email = "sharosari@gmail.com";
+     github = "ImExtends";
