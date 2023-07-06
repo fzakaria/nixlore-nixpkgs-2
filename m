@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forgejo: 1.19.3-0 -> 1.19.4-0, add bendlas as maintainer, format file
-Date: Thu, 06 Jul 2023 12:49:58 +0000
-Message-ID: <241777.merged.1688647798@nixpkgs.nixlore.dev>
-In-Reply-To: <241777@nixpkgs.nixlore.dev>
-References: <241777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: add completions
+Date: Thu, 06 Jul 2023 12:50:06 +0000
+Message-ID: <241873.c1623624941@nixpkgs.nixlore.dev>
+In-Reply-To: <241873@nixpkgs.nixlore.dev>
+References: <241873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241777
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241873#issuecomment-1623624941
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8400c5389cb59918bfe00e955e2cf45ae15abc1.
+> Yes. Is `$out/share/zsh/site-functions` in `fpath` on your system?
+
+I have `~/.zsh/plugins/zsh-forgit` in `fpath`, but not the path to `site-functions`.
+
+However, that doesn't seem to help:
+
+```
+❯ fpath+="~/.zsh/plugins/zsh-forgit/share/zsh/site-functions"
+❯ source ~/.zsh/plugins/zsh-forgit/share/zsh/zsh-forgit/git-forgit.zsh
+_git-forgit: command not found
+```
+
+(but `~/.zsh/plugins/zsh-forgit/share/zsh/site-functions/_git-forgit` was installed okay).
