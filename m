@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: add completions
-Date: Thu, 06 Jul 2023 12:41:27 +0000
-Message-ID: <241873.c1623612812@nixpkgs.nixlore.dev>
-In-Reply-To: <241873@nixpkgs.nixlore.dev>
-References: <241873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.7.0 -> 2.7.4
+Date: Thu, 06 Jul 2023 12:42:54 +0000
+Message-ID: <241909.r1516458356@nixpkgs.nixlore.dev>
+In-Reply-To: <241909@nixpkgs.nixlore.dev>
+References: <241909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241873#issuecomment-1623612812
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241909#pullrequestreview-1516458356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241873` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- zsh-forgit
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
