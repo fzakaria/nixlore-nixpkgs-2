@@ -1,31 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 13:20:36 +0000
-Message-ID: <241741.rc1254433532@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyxt: 3.1.0 -> 3.3.0
+Date: Thu, 06 Jul 2023 13:22:06 +0000
+Message-ID: <241795.merged.1688649726@nixpkgs.nixlore.dev>
+In-Reply-To: <241795@nixpkgs.nixlore.dev>
+References: <241795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254433532
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241795
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    runHook preCheck
-> +    zig build test
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = attrs.installPhase or ''
-> +    runHook preInstall
-> +    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
-
-Here I would like to hear the opinion of @andrewrk as lang creator:
-
-Usually in autotools software, the command to install is just `make install`, whereas  here it is `zig build $buildFlags install`.
-Is this expected? 
-To me it looks like the Zig compiler will re-execute the build logic two times, one in buildPhase and again in installPhase.
+Merged into master as 0355378796af4cc9b2bb62dbbb6f0604b68f4239.
