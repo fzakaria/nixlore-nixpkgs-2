@@ -1,15 +1,15 @@
-From: "spacebanana420" <spacebanana420@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencolorio-2.2.0.drv, prevents blender-3.5.1.drv and system-path.drv from building
-Date: Thu, 06 Jul 2023 11:02:51 +0000
-Message-ID: <241125.c1623474467@nixpkgs.nixlore.dev>
-In-Reply-To: <241125@nixpkgs.nixlore.dev>
-References: <241125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Darktable: 4.4.0 -> 4.4.1
+Date: Thu, 06 Jul 2023 11:04:16 +0000
+Message-ID: <241545.c1623476377@nixpkgs.nixlore.dev>
+In-Reply-To: <241545@nixpkgs.nixlore.dev>
+References: <241545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241125#issuecomment-1623474467
-X-GitHub-Login: spacebanana420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241545#issuecomment-1623476377
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh thank you, this is very bizarre. I will ask on the forum what's going on
+Rebased to fix merge conflict in maintainers list
