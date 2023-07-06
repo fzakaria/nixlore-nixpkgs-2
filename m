@@ -1,33 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mk-python-derivation: fix passthru.updateScript being merged into the derivation
+Subject: Re: [PATCH 0/1] mastodon: 4.1.2 -> 4.1.3
 Date: Thu, 06 Jul 2023 13:43:34 +0000
-Message-ID: <241922.c1623707580@nixpkgs.nixlore.dev>
-In-Reply-To: <241922@nixpkgs.nixlore.dev>
-References: <241922@nixpkgs.nixlore.dev>
+Message-ID: <241924.c1623707573@nixpkgs.nixlore.dev>
+In-Reply-To: <241924@nixpkgs.nixlore.dev>
+References: <241924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241922#issuecomment-1623707580
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241924#issuecomment-1623707573
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> nix-repl> pdm.updateScript
-> error: attribute 'updateScript' missing
-> ```
+That's enough for me to merge ;)
 
-I do not think this will work. The attributes in `passthru` are expected to be exposed in the package. Various update tools also expect `pkg.updateScript` to exist.
-
-Maybe something like
-
-```nix
-if disabled then
-  throw …
-else
-  self.overrideAttrs (attrs: {
-    passthru = lib.recursiveUpdate passthru attrs.passthru;
-  })
-```
-
-instead of `lib.extendDerivation`?
+I'm amazed how many people care about the Mastodon module in Nixpkgs, btw. That's great!
