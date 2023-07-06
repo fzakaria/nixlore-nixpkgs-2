@@ -1,45 +1,37 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kitchenowl: init at 0.4.6
-Date: Thu, 06 Jul 2023 16:41:36 +0000
-Message-ID: <241957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tomasajt
+Date: Thu, 06 Jul 2023 16:41:37 +0000
+Message-ID: <241957.patch.af8e8f2543be@nixpkgs.nixlore.dev>
+In-Reply-To: <241957@nixpkgs.nixlore.dev>
+References: <241957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241957/commits/af8e8f2543be6915f2b84ef043905f8777d85cd7
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the `kitchenowl` package.
-Kitchenowl is a smart grocery list and recipe manager.
-
-Read more about it at: https://kitchenowl.org/
-Repo: https://github.com/tombursch/kitchenowl
-Closes https://github.com/NixOS/nixpkgs/issues/240552
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241957
-base-commit: a5f8a0908cd813f159fa4826e637482cca00b18b
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8efdbc44f19d..3f8e11402b23 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16575,6 +16575,14 @@
+     githubId = 8577941;
+     name = "Kevin Rauscher";
+   };
++  tomasajt = {
++    github = "TomaSajt";
++    githubId = 62384384;
++    name = "TomaSajt";
++    keys = [{
++      fingerprint = "8CA9 8016 F44D B717 5B44  6032 F011 163C 0501 22A1";
++    }];
++  };
+   tomaskala = {
+     email = "public+nixpkgs@tomaskala.com";
+     github = "tomaskala";
