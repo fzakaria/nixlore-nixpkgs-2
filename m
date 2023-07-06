@@ -1,39 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
-Date: Thu, 06 Jul 2023 14:38:55 +0000
-Message-ID: <238657.rc1254539660@nixpkgs.nixlore.dev>
-In-Reply-To: <238657.patch.b1c681c99f9d@nixpkgs.nixlore.dev>
-References: <238657@nixpkgs.nixlore.dev> <238657.patch.b1c681c99f9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: extend check redirects
+Date: Thu, 06 Jul 2023 14:39:02 +0000
+Message-ID: <238846.rc1254539800@nixpkgs.nixlore.dev>
+In-Reply-To: <238846.rc1249395785@nixpkgs.nixlore.dev>
+References: <238846@nixpkgs.nixlore.dev> <238846.rc1249395785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#discussion_r1254539660
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238846#discussion_r1254539800
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -144,7 +150,12 @@ in
 > [...]
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +    "LIBTOOL=${lib.getExe libtool}"
-> +  ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ libtermkey unibilium libtool ];
+>              ${cfg.preCheckRuleset}
+> -            export NIX_REDIRECTS=/etc/protocols=${pkgs.buildPackages.iana-etc}/etc/protocols:/etc/services=${pkgs.buildPackages.iana-etc}/etc/services
+> +            export NIX_REDIRECTS=${concatStringsSep ":"
+> +              [ "/etc/protocols=${pkgs.buildPackages.iana-etc}/etc/protocols"
+> +                "/etc/services=${pkgs.buildPackages.iana-etc}/etc/services"
+> +                "/etc/hosts=${config.environment.etc.hosts.source}"
+> +                "$NIX_REDIRECTS"
+> +              ]}
 
-Yeah, reading https://github.com/NixOS/nixpkgs/pull/238657#discussion_r1248062132, it should be
-
-```suggestion
-  nativeBuildInputs = [
-    pkg-config
-    libtool
-  ];
-
-  buildInputs = [
-    libtermkey
-    unibilium
-  ];
-```
+Nice trick, implemented.
