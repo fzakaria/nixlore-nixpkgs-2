@@ -1,40 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: migrate to opencolorio
-Date: Thu, 06 Jul 2023 08:39:50 +0000
-Message-ID: <241856.patch.c6800f3ea4f4@nixpkgs.nixlore.dev>
-In-Reply-To: <241856@nixpkgs.nixlore.dev>
-References: <241856@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] python311Packages.pyshark: 0.5.3 -> 0.6, python311Packages.dissect-target: 3.9 -> 3.10
+Date: Thu, 06 Jul 2023 08:39:53 +0000
+Message-ID: <241857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241856/commits/c6800f3ea4f46c5bbc2cec95b30b13bc9dda782b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/KimiNewt/pyshark/compare/refs/tags/v0.5.3...v0.6
 
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index 4adedcaffe79..4f16661cedb1 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -3,7 +3,7 @@
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash, breeze-icons
- , boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib, libjxl
--, openjpeg, opencolorio_1, xsimd, poppler, curl, ilmbase, libmypaint, libwebp
-+, openjpeg, opencolorio, xsimd, poppler, curl, ilmbase, libmypaint, libwebp
- , qtmultimedia, qtx11extras, quazip
- , python3Packages
- , version
-@@ -27,7 +27,7 @@ mkDerivation rec {
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
-     boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib libjxl
--    openjpeg opencolorio_1 poppler curl ilmbase libmypaint libwebp
-+    openjpeg opencolorio poppler curl ilmbase libmypaint libwebp
-     qtmultimedia qtx11extras quazip
-     python3Packages.pyqt5
-     xsimd
+Changelog: https://github.com/KimiNewt/pyshark/releases/tag/0.6
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241857
+base-commit: a40b1a0c8296ffdfe90bd34ccfab19857586c005
