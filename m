@@ -1,15 +1,56 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #240903 from r-ryantm/auto-update/srt
-Date: Thu, 06 Jul 2023 15:22:58 +0000
-Message-ID: <241951.patch.35ff61419204@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] libwebp: 1.3.0 -> 1.3.1
+Date: Thu, 06 Jul 2023 15:22:59 +0000
+Message-ID: <241951.patch.81b944e502b4@nixpkgs.nixlore.dev>
 In-Reply-To: <241951@nixpkgs.nixlore.dev>
 References: <241951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951/commits/35ff61419204278be5f8f2420b94ceef7e739d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951/commits/81b944e502b4da06b25411be6c96b4202ab18daf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 35ff61419204278be5f8f2420b94ceef7e739d70 is a merge and has no patch of its own.]
+https://github.com/webmproject/libwebp/releases/tag/v1.3.1
+---
+ pkgs/development/libraries/libwebp/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index 65fa55a787e1..39a7ab3ba45b 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -1,5 +1,4 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
+-, fetchpatch
+ , threadingSupport ? true # multi-threading
+ , openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
+ , pngSupport ? true, libpng # PNG image format
+@@ -28,24 +27,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwebp";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "webmproject";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-nhXkq+qKpaa75YQB/W/cRozslTIFPdXeqj1y6emQeHk=";
++    hash   = "sha256-Q94avvKjPdwdGt5ADo30cf2V4T7MCTubDHJxTtbG4xQ=";
+   };
+ 
+-  patches = [
+-    # https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
+-    (fetchpatch {
+-      url = "https://github.com/webmproject/libwebp/commit/a486d800b60d0af4cc0836bf7ed8f21e12974129.patch";
+-      name = "fix-msfa-tmp-2023-0001.patch";
+-      hash = "sha256-TRKXpNkYVzftBw09mX+WeQRhRoOzBgXFTNZBzSdCKvc=";
+-    })
+-  ];
+-
+   configureFlags = [
+     (lib.enableFeature threadingSupport "threading")
+     (lib.enableFeature openglSupport "gl")
