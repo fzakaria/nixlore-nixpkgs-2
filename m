@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: 2.13.3 -> 2.15.1
-Date: Thu, 06 Jul 2023 07:53:25 +0000
-Message-ID: <233439.c1623164666@nixpkgs.nixlore.dev>
-In-Reply-To: <233439@nixpkgs.nixlore.dev>
-References: <233439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libtapi: Build with libcxxStdenv on non-Darwin
+Date: Thu, 06 Jul 2023 17:58:31 +0000
+Message-ID: <233535.r1517053482@nixpkgs.nixlore.dev>
+In-Reply-To: <233535@nixpkgs.nixlore.dev>
+References: <233535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233439#issuecomment-1623164666
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233535#pullrequestreview-1517053482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 2.15 is the Nix version for the 23.05 release, so we need a backport too for that.
-> 
-> Is it? The release branch has 2.13.3.
+Approved.
 
-Please ignore me, I got things confused :see_no_evil:…
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
