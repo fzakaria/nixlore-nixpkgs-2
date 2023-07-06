@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psd-tools: 1.9.27 -> 1.9.28
-Date: Thu, 06 Jul 2023 07:28:54 +0000
-Message-ID: <241832.patch.21704feeda78@nixpkgs.nixlore.dev>
-In-Reply-To: <241832@nixpkgs.nixlore.dev>
-References: <241832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
+Date: Thu, 06 Jul 2023 07:31:59 +0000
+Message-ID: <241825.c1623137730@nixpkgs.nixlore.dev>
+In-Reply-To: <241825@nixpkgs.nixlore.dev>
+References: <241825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241832/commits/21704feeda78690981b3079863d0425624bb6adc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#issuecomment-1623137730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psd-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Breaking other packages: Are packages that tightly coupled? Meaning is that a problem for the other packages to eventually fix? Or would need to be part of a PR to make sure to fix the hundreds of other things that don't haven't updated their constraints to urllib3<3 -- any pointers for reading here?
 
-diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
-index 10850c94860c..efc6aa6d742c 100644
---- a/pkgs/development/python-modules/psd-tools/default.nix
-+++ b/pkgs/development/python-modules/psd-tools/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "psd-tools";
--  version = "1.9.27";
-+  version = "1.9.28";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "psd-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kF9L1n9QjGvUKGyAbIypZlnoYCHNz5kSxgquteCmFas=";
-+    hash = "sha256-+oxXuZaHkLPuMIsiFOkvW6VLuGxpV7YKs6Gxp/lexVQ=";
-   };
- 
-   nativeBuildInputs = [
+I guess that there are a little over 250 packages present which depends directly on `urllib3`. `urllib3`does semantic versioning as far as I can tell and so many modules declare something like `urllib3 <2.0, >=1.x.x` in their requirements. Unlike PyPI we have only one version of a Python module (there are exceptions but only as a last resort).
+
+Getting widely used modules updated like `urllib3`, `httpx` or `paramiko` updated usually means to get their consumers updated first.
+
+> made it seem like upgrading versions was simple :-)
+
+Those `urllib3` releases didn't contains breaking changes.
