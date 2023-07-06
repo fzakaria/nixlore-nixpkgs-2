@@ -1,40 +1,54 @@
-From: "tomcur" <tomcur@users.noreply.github.com>
+From: "Thomas Churchman" <thomas@kepow.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfstudioviewer: mark broken
-Date: Thu, 06 Jul 2023 21:11:40 +0000
-Message-ID: <241972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfstudioviewer: mark broken
+Date: Thu, 06 Jul 2023 21:11:41 +0000
+Message-ID: <241972.patch.f89d78b67440@nixpkgs.nixlore.dev>
+In-Reply-To: <241972@nixpkgs.nixlore.dev>
+References: <241972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241972/commits/f89d78b6744008c877b2e855efb5826009f99f1b
 X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bad download hash. Probably unstable ([it's not the first time](https://github.com/NixOS/nixpkgs/commit/756c5ea52573f6ce302daf23f4428e92e539a702)).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241972
-base-commit: 35fb63651c410c8d86a251f6113272e04242b60a
+ pkgs/applications/misc/pdfstudio/common.nix  | 2 ++
+ pkgs/applications/misc/pdfstudio/default.nix | 4 ++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/misc/pdfstudio/common.nix b/pkgs/applications/misc/pdfstudio/common.nix
+index f6ee41786950..e7d061123039 100644
+--- a/pkgs/applications/misc/pdfstudio/common.nix
++++ b/pkgs/applications/misc/pdfstudio/common.nix
+@@ -5,6 +5,7 @@
+ , version
+ , desktopName
+ , longDescription
++, broken ? false
+ , buildFHSEnv
+ , extraBuildInputs ? [ ]
+ , jdk
+@@ -85,6 +86,7 @@ buildFHSEnv {
+   '';
+ 
+   meta = with lib; {
++    inherit broken;
+     homepage = "https://www.qoppa.com/${pname}/";
+     description = "An easy to use, full-featured PDF editing software";
+     longDescription = longDescription;
+diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
+index b6787ce0adf1..c6e575a97a69 100644
+--- a/pkgs/applications/misc/pdfstudio/default.nix
++++ b/pkgs/applications/misc/pdfstudio/default.nix
+@@ -40,6 +40,10 @@ in
+       sha256 = "sha256-QXNsH1T+ItV3s9r8CnwgRUo1mhVbe8LkEun9gUmlVQg=";
+     };
+     jdk = jdk17;
++
++    # Bad hash, got sha256-afRhx9VCVRFUJoUnqs1bzF0yXpz3yEgLiFjMRB9xvsk=
++    # Likely unstable.
++    broken = true;
+   };
+ 
+   pdfstudio2021 = callPackage ./common.nix rec {
