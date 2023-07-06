@@ -1,44 +1,40 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] u-boot: fix cross-compilation
-Date: Thu, 06 Jul 2023 17:15:40 +0000
-Message-ID: <241958.patch.75e1ccf9073b@nixpkgs.nixlore.dev>
-In-Reply-To: <241958@nixpkgs.nixlore.dev>
-References: <241958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kde/gear: 24.03.2 -> 24.03.3
+Date: Thu, 06 Jul 2023 18:10:26 +0000
+Message-ID: <241959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241958/commits/75e1ccf9073bf5d8eb26cf4cb75f910da9897334
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241959
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix cross-compiling for u-boot when the build process requires using a
-tool under u-boot's ./tools directory (e.g. `mkeficapsule`). Since these
-tools can be run by the build platform during the build, duplicate the
-dependencies for building these packages to `nativeBuildInputs`.
----
- pkgs/misc/uboot/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 517f9e784a61..74c33e7c59b3 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -61,7 +61,6 @@ let
-     '';
- 
-     nativeBuildInputs = [
--      ncurses # tools/kwboot
-       bc
-       bison
-       dtc
-@@ -73,6 +72,9 @@ let
-       ]))
-       swig
-       which # for scripts/dtc-version.sh
-+      ncurses # tools/kwboot
-+      libuuid # tools/mkeficapsule
-+      gnutls # tools/mkeficapsule
-     ];
-     depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
+Small fixes all over: https://kde.org/announcements/gear/23.04.3/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241959
+base-commit: 0ad0cc50395a085200bd7901258118e75a1c63ba
