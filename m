@@ -1,60 +1,40 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "tranzystorekk" <tranzystorekk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] haskell.packages.ghc96.gi-gtk: Work around compiler issue
-Date: Thu, 06 Jul 2023 12:25:21 +0000
-Message-ID: <241915.patch.30e99eddbeca@nixpkgs.nixlore.dev>
-In-Reply-To: <241915@nixpkgs.nixlore.dev>
-References: <241915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sheldon: 0.6.6 -> 0.7.3
+Date: Thu, 06 Jul 2023 12:27:36 +0000
+Message-ID: <241916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241915/commits/30e99eddbeca88f171d3708780d74f2efb9ac4d7
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241916
+X-GitHub-Login: tranzystorekk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building gi-gtk with ghc-9.6.1 and ghc-9.6.2 there are errors
-like this:
+###### Description of changes
 
-  <no location info>: error:
-  attempting to use module ‘gi-gtk-3.0.41-DcfU7A0rbDCAyPkJQEwKC:GI.Gtk.Interfaces.Buildable’ (./GI/Gtk/Interfaces/Buildable.hs) which is not loaded
+https://github.com/rossmacarthur/sheldon/blob/trunk/RELEASES.md
 
-The errors can be avoided by using -j1, which is unfortunate for
-gi-gtk because it has 708 modules to build.
+###### Things done
 
-The ghc gitlab issue is: https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../haskell-modules/configuration-ghc-9.6.x.nix            | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 0aa995c8506d..b876605754ff 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -14,6 +14,9 @@ let
-     else
-       builtins.throw "Check if '${msg}' was resolved in ${pkg.pname} ${pkg.version} and update or remove this";
-   jailbreakForCurrentVersion = p: v: checkAgainAfter p v "bad bounds" (doJailbreak p);
-+
-+  # Workaround for a ghc-9.6 issue: https://gitlab.haskell.org/ghc/ghc/-/issues/23392
-+  disableParallelBuilding = overrideCabal (drv: { enableParallelBuilding = false; });
- in
- 
- self: super: {
-@@ -207,7 +210,6 @@ self: super: {
-     gi-glib
-     gi-gmodule
-     gi-gobject
--    gi-gtk
-     gi-harfbuzz
-     gi-pango
-     gi-xlib
-@@ -219,6 +221,9 @@ self: super: {
-     taffybar
-   ;
- 
-+  # Avoid triggering an issue in ghc-9.6.2
-+  gi-gtk = disableParallelBuilding (__CabalEagerPkgConfigWorkaround super.gi-gtk);
-+
-   # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
-   gtk = doJailbreak super.gtk;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/241916
+base-commit: d9e8d5395ed0fd93ee23114e59ba5449992829a6
