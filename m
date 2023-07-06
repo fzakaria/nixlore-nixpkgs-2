@@ -1,25 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pyalpm
-Date: Thu, 06 Jul 2023 12:06:43 +0000
-Message-ID: <241910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [staging] perl: 5.36.0 -> 5.38.0
+Date: Thu, 06 Jul 2023 12:06:48 +0000
+Message-ID: <241848.c1623567101@nixpkgs.nixlore.dev>
+In-Reply-To: <241848@nixpkgs.nixlore.dev>
+References: <241848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241910
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241848#issuecomment-1623567101
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Pretty sure it is.
 
-pyalpm is a C extension for Python 3 that give access to the libalpm API for package management
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/pyalpm/
-* source URL: https://gitlab.archlinux.org/archlinux/pyalpm
-* license: gpl3
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/241910
+You are indeed correct! :-)
