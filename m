@@ -1,17 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [staging] perl: 5.36.0 -> 5.38.0
-Date: Thu, 06 Jul 2023 12:06:48 +0000
-Message-ID: <241848.c1623567101@nixpkgs.nixlore.dev>
-In-Reply-To: <241848@nixpkgs.nixlore.dev>
-References: <241848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
+Date: Thu, 06 Jul 2023 12:07:00 +0000
+Message-ID: <241870.rc1254343471@nixpkgs.nixlore.dev>
+In-Reply-To: <241870.patch.ac63d48eb174@nixpkgs.nixlore.dev>
+References: <241870@nixpkgs.nixlore.dev> <241870.patch.ac63d48eb174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241848#issuecomment-1623567101
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#discussion_r1254343471
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pretty sure it is.
+> diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+> @@ -14,31 +14,15 @@
+> [...]
+>  
+> -  # Parallel build is failing for missing depends. Known upstream as:
+> -  #   https://savannah.gnu.org/bugs/?62084
+> -  #   fixed, planned release: 1.23.0
+> -  enableParallelBuilding = false;
+> -
+> -  patches = [
+> -    ./0001-Fix-cross-compilation-by-looking-for-ar.patch
 
-You are indeed correct! :-)
+Looks orphaned?
