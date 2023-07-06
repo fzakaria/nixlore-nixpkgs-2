@@ -1,17 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
-Date: Thu, 06 Jul 2023 14:57:47 +0000
-Message-ID: <241759.rc1254564910@nixpkgs.nixlore.dev>
-In-Reply-To: <241759.rc1254549281@nixpkgs.nixlore.dev>
-References: <241759@nixpkgs.nixlore.dev> <241759.rc1254549281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 15:00:35 +0000
+Message-ID: <241741.rc1254568705@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1254435934@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1254435934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#discussion_r1254564910
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254568705
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +, ...
+> +}@attrs:
+> +
+> +stdenv.mkDerivation (attrs // {
+> +  inherit strictDeps enableParallelBuilding;
+> +  nativeBuildInputs = [ zig ] ++ nativeBuildInputs;
+> +
+> +  postConfigure = ''
 
-Reran the script amending from `hash` to `sha256` and this time that update successfully.
+I agree
