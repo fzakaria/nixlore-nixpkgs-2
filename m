@@ -1,29 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 21:07:36 +0000
-Message-ID: <241741.rc1254920340@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1254725367@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1254725367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Split nixos/nix-daemon.nix
+Date: Thu, 06 Jul 2023 21:09:51 +0000
+Message-ID: <241690.rc1254922365@nixpkgs.nixlore.dev>
+In-Reply-To: <241690.patch.12cb2b0b4034@nixpkgs.nixlore.dev>
+References: <241690@nixpkgs.nixlore.dev> <241690.patch.12cb2b0b4034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254920340
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690#discussion_r1254922365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/zig/build-zig-package/default.nix b/pkgs/build-support/zig/build-zig-package/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +{ strictDeps ? true
-> +, nativeBuildInputs ? [ ]
-> +, enableParallelBuilding ? true
-> +, meta ? { }
-> +, ...
-> +}@attrs:
-> +
-> +stdenv.mkDerivation (attrs // {
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -2,6 +2,7 @@
+>    ./config/appstream.nix
+>    ./config/console.nix
+>    ./config/debug-info.nix
+> +  ./config/flakes.nix
 
-> What's frobnicate
-
-It's the _spam&eggs_ of Python documentation.
+```suggestion
+  ./config/nix-flakes.nix
+```
+all other things include nix so we might as well
