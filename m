@@ -1,29 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
-Date: Thu, 06 Jul 2023 22:57:29 +0000
-Message-ID: <241973.rc1255003531@nixpkgs.nixlore.dev>
-In-Reply-To: <241973.rc1254960174@nixpkgs.nixlore.dev>
-References: <241973@nixpkgs.nixlore.dev> <241973.rc1254960174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] yt-dlp: 2023.6.22 -> 2023.7.6
+Date: Thu, 06 Jul 2023 23:06:52 +0000
+Message-ID: <241983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1255003531
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241983
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-> @@ -719,66 +814,128 @@ in {
-> [...]
-> +                  --generate-keys
-> +              '';
-> +              serviceConfig = {
-> +                ExecStartPre = [
-> +                  ("+" + (pkgs.writeShellScript "matrix-synapse-fix-permissions" ''
-> +                    chown matrix-synapse:matrix-synapse ${cfg.settings.signing_key_path}
-> +                    chmod 0600 ${cfg.settings.signing_key_path}
-> +                  ''))
+Bot-based backport to `release-23.05`, triggered by a label in #241930.
 
-This chmod exists because once upon a time the key files were created with too wide permissions.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-79e675444caf7b491b2c0d25277b046d3f6d8e04
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241983
+base-commit: 86f8abf1a7007b1c020c7074bd8da11383e4602a
