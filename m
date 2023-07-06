@@ -1,50 +1,31 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vivify: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 22:51:40 +0000
-Message-ID: <601573.patch.1d37a9772d31@nixpkgs.nixlore.dev>
-In-Reply-To: <601573@nixpkgs.nixlore.dev>
-References: <601573@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-07-06
+Date: Thu, 06 Jul 2023 15:21:56 +0000
+Message-ID: <241951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601573/commits/1d37a9772d31d6cc905719605fb269cda3fdf5c0
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivify/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+##### Helpful links
 
-diff --git a/pkgs/by-name/vi/vivify/package.nix b/pkgs/by-name/vi/vivify/package.nix
-index cfa5c6d23b4b..d988feedb89b 100644
---- a/pkgs/by-name/vi/vivify/package.nix
-+++ b/pkgs/by-name/vi/vivify/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  bashNonInteractive,
-   nix-update-script,
-   fetchYarnDeps,
-   fetchFromGitHub,
-@@ -56,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
-       }
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     yarnConfigHook
-     npmHooks.npmInstallHook
-@@ -65,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
-     file
-   ];
- 
-+  # Shebang of the wrapped viv
-+  buildInputs = [ bashNonInteractive ];
-+
-   # Stripping 'unneeded symbols' causes vivify-server executable to break
-   # (segmentation fault)
-   dontStrip = true;
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/239304
+- - - 
+##### Mass breakages
+(will be edited based on progress; some resolved ones not included)
+- [x] `util-linux` fallout: [link to below](#issuecomment-1628328851)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241951
+base-commit: 45ae0efbbce2aada6d5e8de6ace0c803b08ac9c7
