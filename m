@@ -1,29 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] psutils: set platforms
-Date: Thu, 06 Jul 2023 09:18:52 +0000
-Message-ID: <241869.patch.06309b998124@nixpkgs.nixlore.dev>
-In-Reply-To: <241869@nixpkgs.nixlore.dev>
-References: <241869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add openssl to fhsenv
+Date: Thu, 06 Jul 2023 09:30:29 +0000
+Message-ID: <241784.c1623330093@nixpkgs.nixlore.dev>
+In-Reply-To: <241784@nixpkgs.nixlore.dev>
+References: <241784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241869/commits/06309b998124440cca7bf7f8e02a36405a045e88
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784#issuecomment-1623330093
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/psutils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/typesetting/psutils/default.nix b/pkgs/tools/typesetting/psutils/default.nix
-index f0f44881a1ec..3ff93ad23011 100644
---- a/pkgs/tools/typesetting/psutils/default.nix
-+++ b/pkgs/tools/typesetting/psutils/default.nix
-@@ -25,5 +25,6 @@ stdenv.mkDerivation rec {
-     description = "Collection of useful utilities for manipulating PS documents";
-     homepage = "http://knackered.knackered.org/angus/psutils/";
-     license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-   };
- }
+So, Loop Hero is made with GameMaker.
+I tested another GameMaker game (Undertale), but it needs none of these dependencies to work.
+EDIT: Whoops, only if I launch it from Steam. Trying to `steam-run` it directly causes:
+```
+error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
+```
