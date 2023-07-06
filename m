@@ -1,15 +1,15 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Darktable: 4.4.0 -> 4.4.1
-Date: Thu, 06 Jul 2023 11:04:16 +0000
-Message-ID: <241545.c1623476377@nixpkgs.nixlore.dev>
-In-Reply-To: <241545@nixpkgs.nixlore.dev>
-References: <241545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgweb: 0.14.0 -> 0.14.1
+Date: Thu, 06 Jul 2023 11:10:28 +0000
+Message-ID: <241410.c1623485290@nixpkgs.nixlore.dev>
+In-Reply-To: <241410@nixpkgs.nixlore.dev>
+References: <241410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241545#issuecomment-1623476377
-X-GitHub-Login: freyacodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241410#issuecomment-1623485290
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix merge conflict in maintainers list
+@ofborg build pgweb pgweb.passthru.tests
