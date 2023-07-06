@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: 113 -> 114
-Date: Thu, 06 Jul 2023 20:25:33 +0000
-Message-ID: <241757.merged.1688675133@nixpkgs.nixlore.dev>
-In-Reply-To: <241757@nixpkgs.nixlore.dev>
-References: <241757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
+Date: Thu, 06 Jul 2023 20:29:58 +0000
+Message-ID: <241783.r1517263704@nixpkgs.nixlore.dev>
+In-Reply-To: <241783@nixpkgs.nixlore.dev>
+References: <241783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241757
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783#pullrequestreview-1517263704
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce0dbb5374e9b31d2fc7f75201103689c7add77.
+Can you add a test that would have caught this to `nixos/tests/n8n.nix`?
