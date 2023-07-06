@@ -1,21 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] milkytracker: adopt, 1.03.00 -> 1.04.00
-Date: Thu, 06 Jul 2023 14:28:08 +0000
-Message-ID: <241669.c1623783414@nixpkgs.nixlore.dev>
-In-Reply-To: <241669@nixpkgs.nixlore.dev>
-References: <241669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune_3: 3.9.0 -> 3.9.1
+Date: Thu, 06 Jul 2023 14:28:12 +0000
+Message-ID: <241941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241669#issuecomment-1623783414
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241941
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what would a terminal-snippet in milkytracker's README.md look like to setup a dev-environment for milkytracker devs which already have nix installed
+###### Description of changes
 
-`nix-shell '<nixpkgs>' -A milkytracker` will drop you into a shell with all inputs for the `milkytracker` derivation from your `nixpkgs` channel.
+https://github.com/ocaml/dune/releases/tag/3.9.1
 
-For maintenance on your end though, it might make sense to instead have a version of the `default.nix` in your repo. Or a `shell.nix` for more granular control over the shell. Or a `flake.nix` for the fancy new way of doing all of these things.
+###### Things done
 
-I'd recommend you join one of the [Nix/Nixpkgs/NixOS communities](https://nixos.org/community/), this might not be the best place to ask these questions.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241941
+base-commit: a6a2375c5f09412fdac80a864ed997e7bb01573e
