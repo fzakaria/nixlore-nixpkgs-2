@@ -1,17 +1,17 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Filebot
-Date: Thu, 06 Jul 2023 05:36:45 +0000
-Message-ID: <241821.c1623019573@nixpkgs.nixlore.dev>
-In-Reply-To: <241821@nixpkgs.nixlore.dev>
-References: <241821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add openssl to fhsenv
+Date: Thu, 06 Jul 2023 05:38:08 +0000
+Message-ID: <241784.c1623021176@nixpkgs.nixlore.dev>
+In-Reply-To: <241784@nixpkgs.nixlore.dev>
+References: <241784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241821#issuecomment-1623019573
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784#issuecomment-1623021176
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also dont know much about the stability of the source and see it was used back in 2021 so if its just unstable and its easier to source from the internet archive I understand - https://github.com/NixOS/nixpkgs/commit/2ceafcc27ea25cf0904d10af69ba4bef5845dcdb
+Replacing `openssl_1_1` with `openssl` was tested (unfortunately this wasn't specified in the pull request, it was done on Matrix) for the previous pull request, it didn't work, which is why the dependency was removed entirely. Move this under another section, and I think it would make sense to remove other Loop Hero dependencies, but I have no idea if other games aren't using those (probably not?).
 
-Feel free to close if thats the case.
+I don't really use NixOS anymore (outside of a server I have), so I don't think I can realistically test this anymore.
