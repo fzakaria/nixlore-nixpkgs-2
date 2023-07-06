@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-dlp: 3.12.1 -> 3.12.2
-Date: Thu, 06 Jul 2023 13:05:57 +0000
-Message-ID: <241897.c1623647929@nixpkgs.nixlore.dev>
-In-Reply-To: <241897@nixpkgs.nixlore.dev>
-References: <241897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyrainbird: 2.0.1 -> 2.1.0
+Date: Thu, 06 Jul 2023 13:06:22 +0000
+Message-ID: <241844.r1516503658@nixpkgs.nixlore.dev>
+In-Reply-To: <241844@nixpkgs.nixlore.dev>
+References: <241844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241897#issuecomment-1623647929
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241844#pullrequestreview-1516503658
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.google-cloud-dlp
-- python310Packages.google-cloud-dlp.dist
-- python311Packages.google-cloud-dlp
-- python311Packages.google-cloud-dlp.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
