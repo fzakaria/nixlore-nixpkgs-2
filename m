@@ -1,16 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos test driver: Test are failing when busybox is installed
-Date: Thu, 06 Jul 2023 15:01:07 +0000
-Message-ID: <241938.c1623838550@nixpkgs.nixlore.dev>
-In-Reply-To: <241938@nixpkgs.nixlore.dev>
-References: <241938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 15:02:32 +0000
+Message-ID: <241741.rc1254571236@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1254433532@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1254433532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241938#issuecomment-1623838550
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254571236
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT, this has never worked before, the initial commit that introduced the `base64` call in october 2021 (1640359f333d8af40) already had `--wrap`.
-It sounds reasonable to me though to change this to `-w` instead to improve compatibility.
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    runHook preCheck
+> +    zig build test
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = attrs.installPhase or ''
+> +    runHook preInstall
+> +    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+
+It doesn't rebuild twice, this was the only way to copy the result to the nix store without throwing an access denied error. I do agree however, I would love to hear his opinion.
