@@ -1,31 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Sophie Tauchert" <sophie.tauchert@relaxdays.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] nixos/rl-2311: fix option references for synapse workers
-Date: Thu, 06 Jul 2023 21:32:09 +0000
-Message-ID: <241973.patch.6b95c618e231@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] nixos/synapse: add documentation for required reverse proxy setup
+Date: Thu, 06 Jul 2023 21:32:10 +0000
+Message-ID: <241973.patch.aed8a5c6cd84@nixpkgs.nixlore.dev>
 In-Reply-To: <241973@nixpkgs.nixlore.dev>
 References: <241973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973/commits/6b95c618e231487a3cd105b59d3f7df199abcd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973/commits/aed8a5c6cd849a8fa819ccdbd6877915227d500a
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/matrix/synapse.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 24aaf9d79ebb..58d98b0f0ca4 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -242,7 +242,7 @@
- Unfortunately all servers supporting new clients (newer version of anki-sync-server, anki's built in sync server and this new rust package) do not support the older sync protocol that was used in the old server, so such old clients will also need updating and in particular the anki package in nixpkgs is also being updated in this release.
- The module update takes care of the new config syntax and the data itself (user login and cards) are compatible, so users of the module will be able to just log in again after updating both client and server without any extra action.
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index e49c0d12a4f4..0ece1cb48ce0 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -850,6 +850,12 @@ in {
  
--- `services.matrix-synapse` has new options to configure worker processes for matrix-synapse using `services.matrix-synapse.workers.enable` and `services.matrix-synapse.workers.config`. It's also now possible to configure a local redis server using `services.matrix-synapse.configureRedisLocally`.
-+- `services.matrix-synapse` has new options to configure worker processes for matrix-synapse using [`services.matrix-synapse.workers`](#opt-services.matrix-synapse.workers). It's also now possible to configure a local redis server using [`services.matrix-synapse.configureRedisLocally`](#opt-services.matrix-synapse.configureRedisLocally).
- 
- - `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
- 
+             A redis server is required for running workers. A local one can be enabled
+             using [`services.matrix-synapse.configureRedisLocally`](#opt-services.matrix-synapse.configureRedisLocally).
++
++            Workers also require a proper reverse proxy setup to direct incoming requests to the appropriate process. See
++            the [reverse proxy documentation](https://matrix-org.github.io/synapse/latest/reverse_proxy.html) for a
++            general reverse proxying setup and
++            the [worker documentation](https://matrix-org.github.io/synapse/latest/workers.html#available-worker-applications)
++            for the available endpoints per worker application.
+           :::
+         '';
+         type = types.attrsOf (types.submodule ({name, ...}: {
