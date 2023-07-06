@@ -1,27 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "dummy987654321" <dummy987654321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 15:33:59 +0000
-Message-ID: <241741.rc1254609884@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1254422860@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1254422860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: use the short form argument to base64 for busybox compatibility.
+Date: Thu, 06 Jul 2023 15:35:02 +0000
+Message-ID: <241949.r1516821830@nixpkgs.nixlore.dev>
+In-Reply-To: <241949@nixpkgs.nixlore.dev>
+References: <241949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254609884
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241949#pullrequestreview-1516821830
+X-GitHub-Login: dummy987654321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  postConfigure = ''
-> +    export HOME=$TMPDIR
-> +  '';
-> +
-> +  buildPhase = attrs.buildPhase or ''
-> +    runHook preBuild
-> +    zig build -Drelease-safe -Dcpu=baseline
+Approved.
 
-Done
+Reviewed-by: dummy987654321 <dummy987654321@users.noreply.github.com>
