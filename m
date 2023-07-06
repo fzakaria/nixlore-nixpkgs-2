@@ -1,17 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: build with GNUTLS instead of OpenSSL
-Date: Thu, 06 Jul 2023 15:40:36 +0000
-Message-ID: <241620.r1516832394@nixpkgs.nixlore.dev>
-In-Reply-To: <241620@nixpkgs.nixlore.dev>
-References: <241620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 15:41:01 +0000
+Message-ID: <241741.rc1254618535@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241620#pullrequestreview-1516832394
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254618535
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, zig }:
+> +
+> +{ strictDeps ? true
+> +, nativeBuildInputs ? [ ]
+> +, enableParallelBuilding ? true
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+What does this do?
