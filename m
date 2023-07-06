@@ -1,26 +1,17 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s_1_26: 1.26.4+k3s1 -> 1.26.5+k3s1
-Date: Thu, 06 Jul 2023 00:33:48 +0000
-Message-ID: <239030.rc1253788454@nixpkgs.nixlore.dev>
-In-Reply-To: <239030.rc1246247787@nixpkgs.nixlore.dev>
-References: <239030@nixpkgs.nixlore.dev> <239030.rc1246247787@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 00:35:03 +0000
+Message-ID: <239030.c1622739326@nixpkgs.nixlore.dev>
+In-Reply-To: <239030@nixpkgs.nixlore.dev>
+References: <239030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239030#discussion_r1253788454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239030#issuecomment-1622739326
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-> @@ -3,19 +3,24 @@
->  
->  set -x -eu -o pipefail
->  
-> +MINOR_VERSION="${1:?Must provide a minor version number, like '26', as the only argument}"
-> +
->  WORKDIR=$(mktemp -d)
-> -trap "rm -rf ${WORKDIR}" EXIT
-> +# trap "rm -rf ${WORKDIR}" EXIT
+Since https://github.com/NixOS/nixpkgs/pull/239204 merged, I've rebased this to remove the update script change (which was duplicated there), and to also remove the `multicallContainerd` builder option, since it's not needed anymore.
 
-Fixed, thank you!
+Tests still pass
