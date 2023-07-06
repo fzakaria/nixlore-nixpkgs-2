@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 22:24:50 +0000
-Message-ID: <241741.rc1254983059@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 22:26:22 +0000
+Message-ID: <241741.rc1254983870@nixpkgs.nixlore.dev>
 In-Reply-To: <241741.rc1254980290@nixpkgs.nixlore.dev>
 References: <241741@nixpkgs.nixlore.dev> <241741.rc1254980290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254983059
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254983870
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    zig build $zigBuildFlags --prefix $out install
 
-it is supposed to be a list of strings, but a regular string will work as well
+how would I use it, cause I am trying to package river. it has some special flags
