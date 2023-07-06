@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymodbus: 3.1.3 -> 3.3.0
-Date: Wed, 05 Jul 2023 20:47:05 +0000
-Message-ID: <236049.closed.1688590025@nixpkgs.nixlore.dev>
-In-Reply-To: <236049@nixpkgs.nixlore.dev>
-References: <236049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isocodes: 4.11.0 -> 4.15.0
+Date: Thu, 06 Jul 2023 14:48:20 +0000
+Message-ID: <235887.merged.1688654900@nixpkgs.nixlore.dev>
+In-Reply-To: <235887@nixpkgs.nixlore.dev>
+References: <235887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236049
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235887
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 87f95b72207fad396f0863fb5d49010b433232c9.
