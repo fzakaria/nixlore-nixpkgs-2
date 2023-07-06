@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bacon: 2.10.0 -> 2.11.0
-Date: Thu, 06 Jul 2023 02:46:50 +0000
-Message-ID: <241803.patch.c374086e9a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <241803@nixpkgs.nixlore.dev>
-References: <241803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 02:47:06 +0000
+Message-ID: <241741.c1622877367@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241803/commits/c374086e9a8d766863ed1f338a0102823be616b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1622877367
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bacon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>should we allow overriding -Drelease-safe and -Dcpu=baseline?
+> - this syntax seems to be changing in zig 0.11, should we wait for that instead?
 
-diff --git a/pkgs/development/tools/bacon/default.nix b/pkgs/development/tools/bacon/default.nix
-index 18593e9b8285..78d474d1a790 100644
---- a/pkgs/development/tools/bacon/default.nix
-+++ b/pkgs/development/tools/bacon/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bacon";
--  version = "2.10.0";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7eRLv1ZrD3eVGoR0lmtefpW7NlokF+4vuleiT8BzCc8=";
-+    hash = "sha256-FLs4xTWBn4OuwOxeE6vJEqkXnBMa8kFbcMArtk2iaik=";
-   };
- 
--  cargoHash = "sha256-jETjBGIwNh2Jt6aNNrOF+JOwGHKWIpMEacPp6zjbIhU=";
-+  cargoHash = "sha256-U6nXh+QDG+Eoe5eRcuOF6pOIaFB5l2v8ZbDGaHdbf08=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+I think we should bring it in and worry about the syntax change when the version comes.
