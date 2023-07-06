@@ -1,27 +1,29 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nvidia module requires `pkgsi686Linux.nvidia-vaapi-driver` to be built
-Date: Thu, 06 Jul 2023 08:19:33 +0000
-Message-ID: <241539.c1623201090@nixpkgs.nixlore.dev>
-In-Reply-To: <241539@nixpkgs.nixlore.dev>
-References: <241539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtree: 3.1.0 -> 3.1.1
+Date: Thu, 06 Jul 2023 08:19:45 +0000
+Message-ID: <241100.rc1254101426@nixpkgs.nixlore.dev>
+In-Reply-To: <241100.patch.aec3288ba14e@nixpkgs.nixlore.dev>
+References: <241100@nixpkgs.nixlore.dev> <241100.patch.aec3288ba14e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241539#issuecomment-1623201090
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241100#discussion_r1254101426
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-       > Project version: 0.1
-       >
-       > meson.build:1:0: ERROR: Executables created by c compiler gcc are not runnable.
-       >
+> diff --git a/pkgs/development/tools/misc/libtree/default.nix b/pkgs/development/tools/misc/libtree/default.nix
+> @@ -1,36 +1,42 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "haampie";
+>      repo = "libtree";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-C5QlQsBL9Als80Tv13ex2XS5Yj50Ht8eDfGYAtnh/HI=";
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-q3JtQ9AxoP0ma9K96cC3gf6QmQ1FbS7T7I59qhkwbMk=";
 
-This is quite suspicious since it never even begins compiling the driver. I tried building on my machine and I get an entirely different output and it builds successfully:
-
-        Project name: nvidia-vaapi-driver
-        Project version: 0.1
-        C compiler for the host machine: gcc (gcc 12.3.0 "gcc (GCC) 12.3.0")
-        C linker for the host machine: gcc ld.bfd 2.40
-
-Furthermore the `pkgsi686Linux` package set is explicitly meant for compiling 32-bit executables on 64-bit linux so I suspect your issue is something else.
+```suggestion
+    hash = "sha256-q3JtQ9AxoP0ma9K96cC3gf6QmQ1FbS7T7I59qhkwbMk=";
+```
