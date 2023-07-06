@@ -1,21 +1,42 @@
-From: "NerdHusky" <NerdHusky@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Oni 2 python issues
-Date: Thu, 06 Jul 2023 12:16:14 +0000
-Message-ID: <241912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pillow: 9.4.0 -> 9.5.0
+Date: Thu, 06 Jul 2023 12:19:31 +0000
+Message-ID: <241913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241912
-X-GitHub-Login: NerdHusky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- The oni2 package requires python2 [](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/editors/oni2/common.nix), but it fails with that (yarn) asking for python > 3.6.
-I could provide logs and all but it's apparent to anyone trying this.
+https://github.com/python-pillow/Pillow/blob/9.5.0/CHANGES.rst
 
-Can someone change the package to make python3?
+(Yes, I have seen 10.0.0, but 5 days old and breaking changes needs a python-updates cycle)
 
-Thanks.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/241912
+GitHub: https://github.com/NixOS/nixpkgs/pull/241913
+base-commit: 35524da260fbef727fcfe38927ed4a4e6b594ec6
