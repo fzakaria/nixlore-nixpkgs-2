@@ -1,29 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 18:43:55 +0000
-Message-ID: <241741.rc1254799687@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 18:44:02 +0000
+Message-ID: <241741.c1624154099@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254799687
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624154099
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
-> @@ -6,83 +6,92 @@
-> [...]
-> +      pname = "zig";
-> +      version = "0.10.1";
-> +      outputs = [ "out" "doc" ];
-> +
-> +      src = fetchFromGitHub {
-> +        owner = "ziglang";
-> +        repo = pname;
-> +        rev = version;
+> Now as for the *Phase variables - those don't currently don't compose at all because of the runHook invocations. You can't just append to them as that would effectively cause the post hook to run in the middle of the phase.
 
-```suggestion
-        rev = finalAttrs.version;
-```
+@roberth Should I remove the hook invocations then?
