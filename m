@@ -1,40 +1,55 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] liquibase: add update script
-Date: Thu, 06 Jul 2023 18:24:32 +0000
-Message-ID: <241960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liquibase: add updateScript
+Date: Thu, 06 Jul 2023 18:24:33 +0000
+Message-ID: <241960.patch.dec1139b3873@nixpkgs.nixlore.dev>
+In-Reply-To: <241960@nixpkgs.nixlore.dev>
+References: <241960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241960/commits/dec1139b387321e80d4e139133228ae4a1d3db39
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an update script for liquibase since it was getting outdated before the most recent.
-
-###### Things done
-
-Tested the update script using the maintainers update shell
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241960
-base-commit: e08fab0406465bc1ba9f4d2895159c89e952ad71
+ .../development/tools/database/liquibase/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+index 2a873038d91e..bc76fedaca4e 100644
+--- a/pkgs/development/tools/database/liquibase/default.nix
++++ b/pkgs/development/tools/database/liquibase/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, gitUpdater
+ , jre
+ , makeWrapper
+ , mysqlSupport ? true
+@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/liquibase/liquibase/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-mIuHNNo/L5h2RvpTN0jZt6ri+Il0H9aSL4auOjIepjU=";
++    hash = "sha256-mIuHNNo/L5h2RvpTN0jZt6ri+Il0H9aSL4auOjIepjU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -72,6 +73,15 @@ stdenv.mkDerivation rec {
+       chmod +x $out/bin/liquibase
+     '';
+ 
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/liquibase/liquibase";
++    rev-prefix = "v";
++    # The latest versions are in the 4.xx series.  I am not sure where
++    # 10.10.10 and 5.0.0 came from, though it appears like they are
++    # for the commercial product.
++    ignoredVersions = "10.10.10|5.0.0|.*-beta.*";
++  };
++
+   meta = with lib; {
+     description = "Version Control for your database";
+     homepage = "https://www.liquibase.org/";
