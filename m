@@ -1,31 +1,40 @@
-From: "MultisampledNight" <contact@multisamplednight.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fix outdated /var/lib/container from pre-2205
-Date: Thu, 06 Jul 2023 16:03:26 +0000
-Message-ID: <241953.patch.0ba017171d51@nixpkgs.nixlore.dev>
-In-Reply-To: <241953@nixpkgs.nixlore.dev>
-References: <241953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsuae-launcher: 3.0.5 -> 3.1.68
+Date: Thu, 06 Jul 2023 16:03:42 +0000
+Message-ID: <241954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241953/commits/0ba017171d5129b8acf431a1ee40b4e31dff3fb1
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241954
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/administration/imperative-containers.section.md  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/administration/imperative-containers.section.md b/nixos/doc/manual/administration/imperative-containers.section.md
-index f45991780c4b..852305ad8148 100644
---- a/nixos/doc/manual/administration/imperative-containers.section.md
-+++ b/nixos/doc/manual/administration/imperative-containers.section.md
-@@ -77,7 +77,7 @@ Linux foo 3.4.82 #1-NixOS SMP Thu Mar 20 14:44:05 UTC 2014 x86_64 GNU/Linux
- 
- There are several ways to change the configuration of the container.
- First, on the host, you can edit
--`/var/lib/container/name/etc/nixos/configuration.nix`, and run
-+`/var/lib/nixos-containers/foo/etc/nixos/configuration.nix`, and run
- 
- ```ShellSession
- # nixos-container update foo
+Update fsuae-launcher to latest version to fix current version. The current version shows only a frame without buttons.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241954
+base-commit: d0b4889418d695a6462351914ebdac74039a8b96
