@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] python311Packages.dissect-eventlog: 3.5 -> 3.6
-Date: Thu, 06 Jul 2023 08:40:01 +0000
-Message-ID: <241857.patch.6be48954ef70@nixpkgs.nixlore.dev>
-In-Reply-To: <241857@nixpkgs.nixlore.dev>
-References: <241857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 2.10.0 -> 2.11.0
+Date: Thu, 06 Jul 2023 08:40:02 +0000
+Message-ID: <241803.c1623231187@nixpkgs.nixlore.dev>
+In-Reply-To: <241803@nixpkgs.nixlore.dev>
+References: <241803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241857/commits/6be48954ef70d5b3a671b0b7ce8d38198d817abc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241803#issuecomment-1623231187
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.eventlog/compare/refs/tags/3.5...3.6
+Result of `nixpkgs-review pr 241803` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/fox-it/dissect.eventlog/releases/tag/3.6
----
- pkgs/development/python-modules/dissect-eventlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/dissect-eventlog/default.nix b/pkgs/development/python-modules/dissect-eventlog/default.nix
-index 919ac9ce2423..9c11a3ee8778 100644
---- a/pkgs/development/python-modules/dissect-eventlog/default.nix
-+++ b/pkgs/development/python-modules/dissect-eventlog/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-eventlog";
--  version = "3.5";
-+  version = "3.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.eventlog";
-     rev = "refs/tags/${version}";
--    hash = "sha256-YSJnNT+zzsS7aKT44NFwU3AmvhbTtW6kIgNd/CbSLYY=";
-+    hash = "sha256-h1LrBt8f9YFkc1uAAb4WwY3LjPuvsdVFvxji3QxKF0A=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+- bacon
