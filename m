@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
-Date: Thu, 06 Jul 2023 02:01:31 +0000
-Message-ID: <241259.r1515616636@nixpkgs.nixlore.dev>
-In-Reply-To: <241259@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nh3: init at 0.2.13
+Date: Thu, 06 Jul 2023 02:08:23 +0000
+Message-ID: <241384.merged.1688609303@nixpkgs.nixlore.dev>
+In-Reply-To: <241384@nixpkgs.nixlore.dev>
+References: <241384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#pullrequestreview-1515616636
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241384
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 6d8c23b2fb6130cb0cdf1f9dff8ec96682724cb4.
