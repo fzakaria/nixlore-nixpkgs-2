@@ -1,15 +1,16 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
-Date: Thu, 06 Jul 2023 20:29:58 +0000
-Message-ID: <241783.r1517263704@nixpkgs.nixlore.dev>
-In-Reply-To: <241783@nixpkgs.nixlore.dev>
-References: <241783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
+Date: Thu, 06 Jul 2023 20:54:21 +0000
+Message-ID: <241870.c1624297205@nixpkgs.nixlore.dev>
+In-Reply-To: <241870@nixpkgs.nixlore.dev>
+References: <241870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783#pullrequestreview-1517263704
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1624297205
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add a test that would have caught this to `nixos/tests/n8n.nix`?
+Thanks for trying out this PR, @trofi. At first glance the failed tests might be related to [bug #61561: [grotty] remove 'sgr' device control command](https://savannah.gnu.org/bugs/?61561). Does this seem plausible to you?
+If you have extra CPU cycles to spare retesting on a clean `staging` would help validate whether it is a man-db using groff 1.23.0 issue or something else.
