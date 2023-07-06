@@ -1,40 +1,37 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dune_3: 3.9.0 -> 3.9.1
-Date: Thu, 06 Jul 2023 14:28:12 +0000
-Message-ID: <241941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dune_3: 3.9.0 -> 3.9.1
+Date: Thu, 06 Jul 2023 14:28:13 +0000
+Message-ID: <241941.patch.3f918f23b182@nixpkgs.nixlore.dev>
+In-Reply-To: <241941@nixpkgs.nixlore.dev>
+References: <241941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241941/commits/3f918f23b182b0659fce5a4705573c9ec251c912
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/ocaml/dune/releases/tag/3.9.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241941
-base-commit: a6a2375c5f09412fdac80a864ed997e7bb01573e
+ pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
+index 1fe1383203f0..24fd8f39312f 100644
+--- a/pkgs/development/tools/ocaml/dune/3.nix
++++ b/pkgs/development/tools/ocaml/dune/3.nix
+@@ -6,11 +6,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "dune";
+-  version = "3.9.0";
++  version = "3.9.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+-    hash = "sha256-xIJaneRUrt9FDC2yWsNTAz4x0yap0bS3os1yYGOb1UQ=";
++    hash = "sha256-8MPOSfNsczuK7nJhHxB88G3mvEI75yYqqxuz8DwFqHg=";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ];
