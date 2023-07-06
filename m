@@ -1,41 +1,40 @@
-From: "Markus Kowalewski markus.kowalewski@fysik.su.se" <mako@builder.fysik.su.se>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 23.02.2.1 -> 23.02.3.1
-Date: Thu, 06 Jul 2023 19:15:59 +0000
-Message-ID: <241964.patch.526d092b5e77@nixpkgs.nixlore.dev>
-In-Reply-To: <241964@nixpkgs.nixlore.dev>
-References: <241964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adw-gtk3: 4.5 -> 4.9
+Date: Thu, 06 Jul 2023 19:25:12 +0000
+Message-ID: <241965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241964/commits/526d092b5e779905347f921ba36a07332b305ff4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241965
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b017156c87401b594e1f556d396d6684306bf0e)
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 9334c20943c5..a6f70620bf8a 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.02.2.1";
-+  version = "23.02.3.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "sha256-UWDtq4JSVaxiYOdplava9XUzFdMjEMQ4j8BCzVK8Ve0=";
-+    sha256 = "sha256-YMm8a7uyZpPEuWQcgddX+0Me+ndgbYoDnC+sbmN/Hh8=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Updated to latest version. Full [change log](https://github.com/lassekongo83/adw-gtk3/compare/v4.5...v4.8) between 4.5 and 4.8.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241965
+base-commit: 37747348cdb0f3f2a08cb94e4fea95b212dce70e
