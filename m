@@ -1,15 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 22:04:00 +0000
-Message-ID: <241741.c1624364766@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
+Date: Thu, 06 Jul 2023 22:10:05 +0000
+Message-ID: <241680.c1624375096@nixpkgs.nixlore.dev>
+In-Reply-To: <241680@nixpkgs.nixlore.dev>
+References: <241680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624364766
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-1624375096
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rewrote commit history to clean it up for nixpkgs.
+> /etc/services should redirect to environment.etc.services.source because that can also be overridden 
+
+Makes sense, but are those `environment.etc.*` always defined? Otherwise `pkgs.iana-etc` should be set as a default here.
