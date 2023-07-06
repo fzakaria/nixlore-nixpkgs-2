@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diffutils: Fix build on Rosetta and musl arm64
-Date: Thu, 06 Jul 2023 12:31:49 +0000
-Message-ID: <241281.c1623599934@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 12:33:26 +0000
+Message-ID: <241281.c1623602154@nixpkgs.nixlore.dev>
 In-Reply-To: <241281@nixpkgs.nixlore.dev>
 References: <241281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241281#issuecomment-1623599934
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241281#issuecomment-1623602154
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe?
+cc @reckenrode
