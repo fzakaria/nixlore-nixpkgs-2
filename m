@@ -1,42 +1,78 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "PowerUser64" <blake@blakenorth.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack-link: init at latest commit
-Date: Thu, 06 Jul 2023 06:48:14 +0000
-Message-ID: <241830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack-link: init at latest commit
+Date: Thu, 06 Jul 2023 06:48:15 +0000
+Message-ID: <241830.patch.6825659b794c@nixpkgs.nixlore.dev>
+In-Reply-To: <241830@nixpkgs.nixlore.dev>
+References: <241830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241830/commits/6825659b794c86f861a411d22098bbada9a9e93a
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: I haven't had time to work on getting this merged recently, but I have not forgotten about it! I'll get to it sometime in the next few weeks once I have time to work on nix things.
-
-###### Description of changes
-
-This PR adds [jack_link](https://github.com/rncbc/jack_link), an application to bridge JACK transport to Ableton Link.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241830
-base-commit: 792eae8780b550728292443ee8ed407357b0a314
+ pkgs/tools/audio/jack-link/default.nix | 39 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/audio/jack-link/default.nix
+
+diff --git a/pkgs/tools/audio/jack-link/default.nix b/pkgs/tools/audio/jack-link/default.nix
+new file mode 100644
+index 000000000000..cdba7466f370
+--- /dev/null
++++ b/pkgs/tools/audio/jack-link/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, unstableGitUpdater
++, pkg-config
++, libjack2
++}:
++
++stdenv.mkDerivation {
++  pname = "jack-link";
++  version = "unstable-2023-05-31";
++
++  src = fetchFromGitHub {
++    owner = "rncbc";
++    repo = "jack_link";
++    rev = "b97b349033075d8d4e681c252d1e7c59108d45c0";
++    sha256 = "sha256-Jdahbv/VfGdOPRttBEoFxglzsqSCrv3fO8CY82WcugY=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libjack2
++  ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/rncbc/jack_link";
++    description = "jack_link bridges JACK transport with Ableton Link.";
++    license = licenses.gpl2Plus;
++    mainProgram = "jack_link";
++    maintainers = with maintainers; [ PowerUser64 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3bd3a426429..5ed44dbd869f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32259,6 +32259,8 @@ with pkgs;
+   jackmix = libsForQt5.callPackage ../applications/audio/jackmix { };
+   jackmix_jack1 = jackmix.override { jack = jack1; };
+ 
++  jack-link = callPackage ../tools/audio/jack-link { };
++
+   jaeles = callPackage ../tools/security/jaeles { };
+ 
+   jalv = callPackage ../applications/audio/jalv { };
