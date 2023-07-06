@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-bigquery-datatransfer: 3.11.1 -> 3.11.2
-Date: Thu, 06 Jul 2023 11:35:53 +0000
-Message-ID: <241906.c1623527190@nixpkgs.nixlore.dev>
-In-Reply-To: <241906@nixpkgs.nixlore.dev>
-References: <241906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: build pcre.so
+Date: Thu, 06 Jul 2023 11:36:16 +0000
+Message-ID: <241781.merged.1688643376@nixpkgs.nixlore.dev>
+In-Reply-To: <241781@nixpkgs.nixlore.dev>
+References: <241781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241906#issuecomment-1623527190
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.google-cloud-bigquery-datatransfer
-- python310Packages.google-cloud-bigquery-datatransfer.dist
-- python311Packages.google-cloud-bigquery-datatransfer
-- python311Packages.google-cloud-bigquery-datatransfer.dist
+Merged into master as f5c83c7086e339d4f916ff5763a742e92f16ca7d.
