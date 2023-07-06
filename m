@@ -1,69 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.in-n-out: 0.1.7 -> 0.1.8
-Date: Thu, 06 Jul 2023 21:11:29 +0000
-Message-ID: <241971.patch.5a5c6fd6755b@nixpkgs.nixlore.dev>
-In-Reply-To: <241971@nixpkgs.nixlore.dev>
-References: <241971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfstudioviewer: mark broken
+Date: Thu, 06 Jul 2023 21:11:40 +0000
+Message-ID: <241972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241971/commits/5a5c6fd6755bc26b8d47a45ab1a964117fd5cff1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241972
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyapp-kit/in-n-out/blob/v0.1.8/CHANGELOG.md
----
- .../python-modules/in-n-out/default.nix       | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/in-n-out/default.nix b/pkgs/development/python-modules/in-n-out/default.nix
-index f431ced8efe3..baffe42e0f36 100644
---- a/pkgs/development/python-modules/in-n-out/default.nix
-+++ b/pkgs/development/python-modules/in-n-out/default.nix
-@@ -6,27 +6,28 @@
- , pytestCheckHook
- , pythonAtLeast
- , pythonOlder
--, setuptools
--, setuptools-scm
-+, hatchling
-+, hatch-vcs
- , toolz
- }:
- 
- buildPythonPackage rec {
-   pname = "in-n-out";
--  version = "0.1.7";
--  format = "setuptools";
-+  version = "0.1.8";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-g4Dw0ejB6BxcMpRZGgxNDeAyuY93UROVsIrAwv6vSqY=";
-+    pname = "in_n_out";
-+    inherit version;
-+    hash = "sha256-gWKvh4fmgutLNtBH+RQZnYDxEk46QUIM1T3mgOfQolQ=";
-   };
- 
-   nativeBuildInputs = [
-     cython_3
--    setuptools
--    setuptools-scm
-+    hatchling
-+    hatch-vcs
-   ];
- 
-   propagatedBuildInputs = [
-@@ -52,7 +53,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Module for dependency injection and result processing";
--    homepage = "https://app-model.readthedocs.io/";
-+    homepage = "https://github.com/pyapp-kit/in-n-out";
-     changelog = "https://github.com/pyapp-kit/in-n-out/blob/v${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
+Bad download hash. Probably unstable ([it's not the first time](https://github.com/NixOS/nixpkgs/commit/756c5ea52573f6ce302daf23f4428e92e539a702)).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241972
+base-commit: 35fb63651c410c8d86a251f6113272e04242b60a
