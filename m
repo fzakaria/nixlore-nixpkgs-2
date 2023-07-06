@@ -1,40 +1,69 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "PowerUser64" <blake@blakenorth.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x42-mclk: init at v0.2.3
-Date: Thu, 06 Jul 2023 10:12:36 +0000
-Message-ID: <241874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x42-mclk: init at v0.2.3
+Date: Thu, 06 Jul 2023 10:12:37 +0000
+Message-ID: <241874.patch.45235fe2df8d@nixpkgs.nixlore.dev>
+In-Reply-To: <241874@nixpkgs.nixlore.dev>
+References: <241874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241874/commits/45235fe2df8d886a8388277b5dd2340b3960dde8
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds [x42/mclk.lv2](https://github.com/x42/mclk.lv2).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241874
-base-commit: 639ad2f7510a154bc11184dc8b07b10e120c2240
+ pkgs/applications/audio/x42-mclk/default.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/audio/x42-mclk/default.nix
+
+diff --git a/pkgs/applications/audio/x42-mclk/default.nix b/pkgs/applications/audio/x42-mclk/default.nix
+new file mode 100644
+index 000000000000..d1a6c16ab2bf
+--- /dev/null
++++ b/pkgs/applications/audio/x42-mclk/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, lv2 }:
++
++stdenv.mkDerivation rec {
++  pname = "x42-mclk";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "x42";
++    repo = "mclk.lv2";
++    rev = "v${version}";
++    sha256 = "sha256-lXPurjFsvizXVsPYHYGhoBYCtuswnPlDJSB4z02SQVc=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ lv2 ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "MIDI Clock Generator lv2 plugin by Robin Gareus.";
++    homepage = "https://x42-plugins.com/x42/x42-midi-clock-generator";
++    maintainers = with maintainers; [ PowerUser64 ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eccf0a95f4e1..da46f6fce391 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35881,6 +35881,8 @@ with pkgs;
+ 
+   x42-gmsynth = callPackage ../applications/audio/x42-gmsynth { };
+ 
++  x42-mclk = callPackage ../applications/audio/x42-mclk { };
++
+   x42-plugins = callPackage ../applications/audio/x42-plugins { };
+ 
+   xannotate = callPackage ../tools/X11/xannotate { };
