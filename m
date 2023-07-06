@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 1.4.2 -> 1.5.1
-Date: Thu, 06 Jul 2023 12:42:42 +0000
-Message-ID: <241458.c1623614516@nixpkgs.nixlore.dev>
-In-Reply-To: <241458@nixpkgs.nixlore.dev>
-References: <241458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: Fix build on Rosetta and musl arm64
+Date: Thu, 06 Jul 2023 12:46:42 +0000
+Message-ID: <241281.c1623620201@nixpkgs.nixlore.dev>
+In-Reply-To: <241281@nixpkgs.nixlore.dev>
+References: <241281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241458#issuecomment-1623614516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241281#issuecomment-1623620201
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build poetry
+I didn’t test on Musl with my PR, so I’m not sure if my change would also fix things there. It’s worth testing to see.
