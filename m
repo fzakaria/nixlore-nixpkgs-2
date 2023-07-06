@@ -1,40 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-compute: 1.11.0 -> 1.12.0
-Date: Thu, 06 Jul 2023 11:20:49 +0000
-Message-ID: <241904.patch.c6bbc823b664@nixpkgs.nixlore.dev>
-In-Reply-To: <241904@nixpkgs.nixlore.dev>
-References: <241904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-secret-manager: 2.16.1 -> 2.16.2
+Date: Thu, 06 Jul 2023 11:24:01 +0000
+Message-ID: <241884.c1623503039@nixpkgs.nixlore.dev>
+In-Reply-To: <241884@nixpkgs.nixlore.dev>
+References: <241884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241904/commits/c6bbc823b6647586a425582f54437d699accc972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241884#issuecomment-1623503039
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-compute/blob/v1.12.0/CHANGELOG.md
----
- .../python-modules/google-cloud-compute/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 241884` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-compute/default.nix b/pkgs/development/python-modules/google-cloud-compute/default.nix
-index ebe12685998b..41a7f6937ce5 100644
---- a/pkgs/development/python-modules/google-cloud-compute/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-compute/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-compute";
--  version = "1.11.0";
-+  version = "1.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0dBaSz7G+DC73Md5p0DpY6gNMkpP1u9Bp8JIoHz5ZIk=";
-+    hash = "sha256-d5L0/GiKVCfqHx8UGSx7BLClhgf0fGjw/q0p8N5h6X4=";
-   };
- 
-   propagatedBuildInputs = [
+  4 packages built:
+
+- python310Packages.google-cloud-secret-manager
+- python310Packages.google-cloud-secret-manager.dist
+- python311Packages.google-cloud-secret-manager
+- python311Packages.google-cloud-secret-manager.dist
