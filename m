@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] fsuae-launcher: refactor
-Date: Thu, 06 Jul 2023 23:51:34 +0000
-Message-ID: <241990.patch.c2a8eee3137e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] fsuae: refactor
+Date: Thu, 06 Jul 2023 23:51:35 +0000
+Message-ID: <241990.patch.7472ccc6ccb2@nixpkgs.nixlore.dev>
 In-Reply-To: <241990@nixpkgs.nixlore.dev>
 References: <241990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241990/commits/c2a8eee3137e4cdf4bec1d76cedbbd6b63e4051a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241990/commits/7472ccc6ccb2bd32d273cdbce1573bb7eb9d7ac5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,51 +16,55 @@ Content-Transfer-Encoding: 8bit
 https://github.com/NixOS/nixpkgs/pull/119942);
 - remove `with lib;`
 ---
- .../emulators/fs-uae/launcher.nix             | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../applications/emulators/fs-uae/default.nix | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/emulators/fs-uae/launcher.nix b/pkgs/applications/emulators/fs-uae/launcher.nix
-index 1f79cad8fc8e..570b439f4a1e 100644
---- a/pkgs/applications/emulators/fs-uae/launcher.nix
-+++ b/pkgs/applications/emulators/fs-uae/launcher.nix
-@@ -7,13 +7,13 @@
- , fsuae
+diff --git a/pkgs/applications/emulators/fs-uae/default.nix b/pkgs/applications/emulators/fs-uae/default.nix
+index 4bd67908a787..8f22a86283ed 100644
+--- a/pkgs/applications/emulators/fs-uae/default.nix
++++ b/pkgs/applications/emulators/fs-uae/default.nix
+@@ -17,15 +17,14 @@
+ , zlib
  }:
  
+-
 -stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fs-uae-launcher";
-   version = "3.1.68";
++stdenv.mkDerivation (finalAttrs:{
+   pname = "fs-uae";
+   version = "3.1.66";
  
-   src = fetchurl {
--    url = "https://fs-uae.net/files/FS-UAE-Launcher/Stable/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-42EERC2yeODx0HPbwr4vmpN80z6WSWi3WzJMOT+OwDA=";
-+    url = "https://fs-uae.net/files/FS-UAE-Launcher/Stable/${finalAttrs.version}/fs-uae-launcher-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-42EERC2yeODx0HPbwr4vmpN80z6WSWi3WzJMOT+OwDA=";
+   src = fetchFromGitHub {
+     owner = "FrodeSolheim";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "fs-uae";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-zPVRPazelmNaxcoCStB0j9b9qwQDTgv3O7Bg3VlW9ys=";
    };
  
-   nativeBuildInputs = [
-@@ -33,16 +33,17 @@ stdenv.mkDerivation rec {
-   dontWrapQtApps = true;
- 
-   preFixup = ''
--      wrapQtApp "$out/bin/fs-uae-launcher" --set PYTHONPATH "$PYTHONPATH" \
--        --prefix PATH : ${lib.makeBinPath [ fsuae ]}
-+    wrapQtApp "$out/bin/fs-uae-launcher" \
-+      --set PYTHONPATH "$PYTHONPATH" \
-+      --prefix PATH : ${lib.makeBinPath [ fsuae ]}
-   '';
+@@ -49,17 +48,17 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
  
 -  meta = with lib; {
 +  meta = {
      homepage = "https://fs-uae.net";
-     description = "Graphical front-end for the FS-UAE emulator";
+     description = "An accurate, customizable Amiga Emulator";
+     longDescription = ''
+-      FS-UAE integrates the most accurate Amiga emulation code available
+-      from WinUAE. FS-UAE emulates A500, A500+, A600, A1200, A1000, A3000
+-      and A4000 models, but you can tweak the hardware configuration and
+-      create customized Amigas.
++      FS-UAE integrates the most accurate Amiga emulation code available from
++      WinUAE. FS-UAE emulates A500, A500+, A600, A1200, A1000, A3000 and A4000
++      models, but you can tweak the hardware configuration and create customized
++      Amigas.
+     '';
 -    license = licenses.gpl2Plus;
--    maintainers = with  maintainers; [ sander AndersonTorres ];
+-    maintainers = with maintainers; [ AndersonTorres ];
 +    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ sander AndersonTorres ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
      platforms = [ "i686-linux" "x86_64-linux" ];
    };
 -}
 +})
- 
