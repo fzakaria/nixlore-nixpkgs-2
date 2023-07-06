@@ -1,47 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osl: add darwin support
-Date: Thu, 06 Jul 2023 10:26:35 +0000
-Message-ID: <241876.patch.6d1b8e5adea5@nixpkgs.nixlore.dev>
-In-Reply-To: <241876@nixpkgs.nixlore.dev>
-References: <241876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-org-policy: 1.8.1 -> 1.8.2
+Date: Thu, 06 Jul 2023 10:28:28 +0000
+Message-ID: <241877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241876/commits/6d1b8e5adea572f24733a05d01dfd91a9f953661
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/osl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changelog: https://github.com/googleapis/python-org-policy/blob/v1.8.2/CHANGELOG.md
 
-diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
-index dd993f1cfd57..090cedb424b9 100644
---- a/pkgs/development/compilers/osl/default.nix
-+++ b/pkgs/development/compilers/osl/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , clang
- , libclang
-+, libxml2
- , zlib
- , openexr
- , openimageio
-@@ -67,6 +68,8 @@ in stdenv.mkDerivation rec {
-     python3.pkgs.pybind11
-     util-linux # needed just for hexdump
-     zlib
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libxml2
-   ];
- 
-   postFixup = ''
-@@ -79,6 +82,6 @@ in stdenv.mkDerivation rec {
-     homepage = "https://opensource.imageworks.com/osl.html";
-     maintainers = with maintainers; [ hodapp ];
-     license = licenses.bsd3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241877
+base-commit: 639ad2f7510a154bc11184dc8b07b10e120c2240
