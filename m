@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "AlexChalk" <AlexChalk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: fix build on clang 16
-Date: Wed, 05 Jul 2023 13:47:26 +0000
-Message-ID: <235505.c1621797796@nixpkgs.nixlore.dev>
-In-Reply-To: <235505@nixpkgs.nixlore.dev>
-References: <235505@nixpkgs.nixlore.dev>
+Subject: Re: dropbox: No module named 'gi'
+Date: Thu, 06 Jul 2023 00:22:38 +0000
+Message-ID: <235345.c1622726425@nixpkgs.nixlore.dev>
+In-Reply-To: <235345@nixpkgs.nixlore.dev>
+References: <235345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235505#issuecomment-1621797796
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235345#issuecomment-1622726425
+X-GitHub-Login: AlexChalk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the [latest status update][1], it looks a release is imminent (possibly this week). I’ll keep this PR open until it the new version is released in case #241692 is merged before that happens, and we need to fix the groff build in the meantime.
-
-[1]: https://lists.gnu.org/archive/html/groff/2023-07/msg00010.html
+It would be great if a maestral user who's configured a working systemd user service to run the daemon could add a code snippet to https://nixos.wiki/wiki/Dropbox :pray:.
