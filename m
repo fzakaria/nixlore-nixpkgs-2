@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmtk: 3.3.1 -> 3.3.2; fix darwin build
-Date: Thu, 06 Jul 2023 12:15:14 +0000
-Message-ID: <236810.rc1254351917@nixpkgs.nixlore.dev>
-In-Reply-To: <236810.patch.e7c8cbc2b17e@nixpkgs.nixlore.dev>
-References: <236810@nixpkgs.nixlore.dev> <236810.patch.e7c8cbc2b17e@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 15:24:06 +0000
+Message-ID: <236810.rc1254597578@nixpkgs.nixlore.dev>
+In-Reply-To: <236810.rc1254351917@nixpkgs.nixlore.dev>
+References: <236810@nixpkgs.nixlore.dev> <236810.rc1254351917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810#discussion_r1254351917
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236810#discussion_r1254597578
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./replace-finite-with-isfinite.patch
 
-Can the patch be replaced by `substituteInPlace` or `-Dfinite=isfinite` in `env.NIX_CFLAGS_COMPILE`?
+Thanks for your suggestion.
+I had given up on using `substituteInPlace` because it was difficult here, but `-Dinfinite=isinfinite` worked fine.
