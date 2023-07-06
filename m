@@ -1,19 +1,23 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: 202302 -> 202305
-Date: Thu, 06 Jul 2023 17:04:38 +0000
-Message-ID: <241786.r1516971291@nixpkgs.nixlore.dev>
-In-Reply-To: <241786@nixpkgs.nixlore.dev>
-References: <241786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 17:06:45 +0000
+Message-ID: <241741.rc1254706889@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.patch.c10ea61e0ead@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.patch.c10ea61e0ead@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241786#pullrequestreview-1516971291
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254706889
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/zig/build-zig-package/default.nix b/pkgs/build-support/zig/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, zig, mktemp }:
 
-Let's merge this first, that approach might be worth doing in another PR but this one should be backported.
+not sure where mktemp came from
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+```suggestion
+{ lib, stdenv, zig }:
+```
