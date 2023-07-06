@@ -1,25 +1,47 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 20:04:23 +0000
-Message-ID: <241741.c1624243664@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groff: 1.22.4 -> 1.23.0
+Date: Thu, 06 Jul 2023 20:05:19 +0000
+Message-ID: <241870.c1624244815@nixpkgs.nixlore.dev>
+In-Reply-To: <241870@nixpkgs.nixlore.dev>
+References: <241870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624243664
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241870#issuecomment-1624244815
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a concrete example. Have a look at these two files:
+`groff` has about 50 reverse dependencies in `nixpkgs`. I tried to build my `system` with your change and encountered `man-db` failure:
+```
+FAIL: man1/zsoelim.1
+FAIL: man8/accessdb.8
+FAIL: man1/apropos.1
+FAIL: man1/whatis.1
+FAIL: man8/catman.8
+FAIL: man5/manpath.5
+FAIL: man1/manpath.1
+FAIL: man8/mandb.8
+FAIL: man1/man.1
+==========================================
+   man-db 2.11.2: man/it/test-suite.log
+==========================================
 
-https://github.com/andrewrk/libgroove/blob/zig-pkg/build.zig
-https://github.com/andrewrk/libgroove/blob/zig-pkg/build.zig.zon
+# TOTAL: 9
+# PASS:  0
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  9
+# XPASS: 0
+# ERROR: 0
 
-If you were packaging up this library, here are some problems to solve:
+.. contents:: :depth: 2
 
- * You would want its dependencies - ffmpeg, soundio, ebur128, and chromaprint - to be provided by nix rather than downloaded by the zig build system and built from source, which is what happens by default when running `zig build`.
- * You would want the C source files to be built by the nix toolchain, rather than by zig's C compiler.
+FAIL: man1/apropos.1
+====================
 
-I don't have a nice solution for these problems for you yet, but I will work on it.
+man -E UTF-8 -l ./man1/apropos.1 produced error output:
+grotty:<standard input>:(<standard input>):9: warning: unrecognized X command 'sgr 0' ignored
+FAIL man1/apropos.1 (exit status: 1)
+```
+Do you see it by chance? Or should I retest on clean `staging`? (I have a few local patches)
