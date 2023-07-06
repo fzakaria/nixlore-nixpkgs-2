@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 19:42:55 +0000
-Message-ID: <241741.c1624219314@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
+Date: Thu, 06 Jul 2023 19:48:28 +0000
+Message-ID: <241759.c1624225422@nixpkgs.nixlore.dev>
+In-Reply-To: <241759@nixpkgs.nixlore.dev>
+References: <241759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624219314
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#issuecomment-1624225422
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated linuxwave
+maybe this could be an opportunity to instead change `update.sh` to accept either `hash` or `sha256` and canonicalize whatever it was to `hash`.
