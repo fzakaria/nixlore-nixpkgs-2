@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-automl: 2.11.1 -> 2.11.2
-Date: Thu, 06 Jul 2023 18:41:21 +0000
-Message-ID: <241907.merged.1688668881@nixpkgs.nixlore.dev>
-In-Reply-To: <241907@nixpkgs.nixlore.dev>
-References: <241907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 18:43:35 +0000
+Message-ID: <241741.rc1254799419@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.patch.a31e2342b4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254799419
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ffe9cc640d092e6abd8c0adec483acfd2ed7cda.
+> diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
+> @@ -6,83 +6,92 @@
+> [...]
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
+> -    platforms = platforms.unix;
+> -  };
+> -}
+> +let pkg = stdenv.mkDerivation
+> +  (
+> +    finalAttrs: rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
