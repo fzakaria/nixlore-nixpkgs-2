@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aw-client: 0.5.11 -> 0.5.12, add gitUpdater
-Date: Thu, 06 Jul 2023 20:45:23 +0000
-Message-ID: <236759.rc1254900746@nixpkgs.nixlore.dev>
-In-Reply-To: <236759.patch.40e3e640dd50@nixpkgs.nixlore.dev>
-References: <236759@nixpkgs.nixlore.dev> <236759.patch.40e3e640dd50@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 20:49:36 +0000
+Message-ID: <236759.rc1254904105@nixpkgs.nixlore.dev>
+In-Reply-To: <236759.rc1254900746@nixpkgs.nixlore.dev>
+References: <236759@nixpkgs.nixlore.dev> <236759.rc1254900746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236759#discussion_r1254900746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236759#discussion_r1254904105
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = gitUpdater {
 
-you can just use nix-update
+Is it generally better to use nix-update if both nix-update and gitUpdater work? Do I need to set updateScript if either work? I can't find any guidelines on if I should set the variable and what to set it to.
