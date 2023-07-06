@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Modernize psutils and fix Darwin build
-Date: Thu, 06 Jul 2023 11:45:00 +0000
-Message-ID: <241869.c1623539414@nixpkgs.nixlore.dev>
-In-Reply-To: <241869@nixpkgs.nixlore.dev>
-References: <241869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aria2: build with GNUTLS instead of OpenSSL
+Date: Thu, 06 Jul 2023 11:45:07 +0000
+Message-ID: <241620.c1623539569@nixpkgs.nixlore.dev>
+In-Reply-To: <241620@nixpkgs.nixlore.dev>
+References: <241620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241869#issuecomment-1623539414
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241620#issuecomment-1623539569
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241869` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+It would be nice if you could include some of the nice reasoning and research you did for this change into the commit message, because git is (much more) persistent than github.
 
-  1 package built:
-
-- psutils
+If I'd find this commit in the history without looking at your PR description, I'd just be confused why someone would use gnutls over openssl.
