@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.returns: 0.20.0 -> 0.21.0
-Date: Thu, 06 Jul 2023 08:49:28 +0000
-Message-ID: <241815.merged.1688633368@nixpkgs.nixlore.dev>
-In-Reply-To: <241815@nixpkgs.nixlore.dev>
-References: <241815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: avoid build-only references in 'mutt -v'
+Date: Thu, 06 Jul 2023 08:50:05 +0000
+Message-ID: <241854.c1623244957@nixpkgs.nixlore.dev>
+In-Reply-To: <241854@nixpkgs.nixlore.dev>
+References: <241854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241854#issuecomment-1623244957
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c0f81f60474a47925dd3571b919562f2ca71c9c.
+`neomutt` suffers from the same issue I think. Can we add the patch there too?
