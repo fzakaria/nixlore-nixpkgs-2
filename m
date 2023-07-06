@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 23:45:27 +0000
-Message-ID: <241741.c1624442093@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 22.7.0 -> 23.6.0
+Date: Thu, 06 Jul 2023 23:50:43 +0000
+Message-ID: <241647.c1624445174@nixpkgs.nixlore.dev>
+In-Reply-To: <241647@nixpkgs.nixlore.dev>
+References: <241647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#issuecomment-1624442093
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241647#issuecomment-1624445174
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is everything for now. @figsoda Should we merge and deal with the updates to builds in Zig 0.11 when that comes around?
+Are you using MPV or MPlayer? In any case it should try another decoder.
