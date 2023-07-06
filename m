@@ -1,17 +1,27 @@
-From: "dummy987654321" <dummy987654321@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/test-driver: use the short form argument to base64 for busybox compatibility.
-Date: Thu, 06 Jul 2023 15:35:02 +0000
-Message-ID: <241949.r1516821830@nixpkgs.nixlore.dev>
-In-Reply-To: <241949@nixpkgs.nixlore.dev>
-References: <241949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 15:38:55 +0000
+Message-ID: <241741.rc1254615952@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1254435934@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1254435934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241949#pullrequestreview-1516821830
-X-GitHub-Login: dummy987654321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254615952
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +, ...
+> +}@attrs:
+> +
+> +stdenv.mkDerivation (attrs // {
+> +  inherit strictDeps enableParallelBuilding;
+> +  nativeBuildInputs = [ zig ] ++ nativeBuildInputs;
+> +
+> +  postConfigure = ''
 
-Reviewed-by: dummy987654321 <dummy987654321@users.noreply.github.com>
+I think @AndersonTorres was referring to `postConfigure` instead of `nativeBuildInputs`
