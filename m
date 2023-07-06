@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opencolorio-2.2.0.drv, prevents blender-3.5.1.drv and system-path.drv from building
-Date: Thu, 06 Jul 2023 10:59:02 +0000
-Message-ID: <241125.c1623469696@nixpkgs.nixlore.dev>
-In-Reply-To: <241125@nixpkgs.nixlore.dev>
-References: <241125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-org: 1.5.0 -> 1.7.0
+Date: Thu, 06 Jul 2023 11:00:40 +0000
+Message-ID: <241391.merged.1688641240@nixpkgs.nixlore.dev>
+In-Reply-To: <241391@nixpkgs.nixlore.dev>
+References: <241391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241125#issuecomment-1623469696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241391
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not, since [opencolorio](https://hydra.nixos.org/job/nixpkgs/trunk/opencolorio.x86_64-linux) and [blender](https://hydra.nixos.org/job/nixpkgs/trunk/blender.x86_64-linux) both build on Hydra.
+Merged into master as d806319f90273ca46c4e89ccd3ee15179adc9767.
