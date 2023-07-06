@@ -1,17 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: add fish completions
-Date: Thu, 06 Jul 2023 12:55:18 +0000
-Message-ID: <241735.r1516482624@nixpkgs.nixlore.dev>
-In-Reply-To: <241735@nixpkgs.nixlore.dev>
-References: <241735@nixpkgs.nixlore.dev>
+Subject: Package request: loomio
+Date: Thu, 06 Jul 2023 12:55:21 +0000
+Message-ID: <241920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241735#pullrequestreview-1516482624
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241920
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Loomio is a collaborative decision making tool.
+Involve people in decisions. Create a more engaged and collaborative culture, build trust and buy-in, and make better decisions.
+
+**Metadata**
+* homepage URL: https://www.loomio.com/
+* source URL: https://github.com/loomio/loomio
+* license: agpl
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241920
