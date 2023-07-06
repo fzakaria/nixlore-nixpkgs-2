@@ -1,44 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] swift-corelibs: actually provide and use the hook
-Date: Thu, 06 Jul 2023 15:23:26 +0000
-Message-ID: <241951.patch.8bee297d1517@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] Merge master into staging-next
+Date: Thu, 06 Jul 2023 15:23:27 +0000
+Message-ID: <241951.patch.9fb09f720d68@nixpkgs.nixlore.dev>
 In-Reply-To: <241951@nixpkgs.nixlore.dev>
 References: <241951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951/commits/8bee297d1517f527fbbac310e6096f573e226b9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241951/commits/9fb09f720d683363c09f4778cd8ad5e494b3ad8b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy found a bug in #234861. Specifically, the hook is not actually
-applied. e2fsprogs links against darwin.CF, but since it cannot find the
-framework by rpath, it crashes.
-
-Since the hook should always be used, it is copied directly to
-`nix-support/setup-hook` instead of providing it as an attribute. This
-preserves dropping the hook in the cross-compilation case while
-providing it for everything else that needs it.
-
-To avoid further churn and due to the complexity of building the stdenv
-with the hook active, this change required the stdenv rework.
----
- pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-index 5bd3e201056a..d77976773c66 100644
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-@@ -84,7 +84,8 @@ stdenv.mkDerivation {
-   postInstall = ''
-     install_name_tool -id '@rpath/CoreFoundation.framework/Versions/A/CoreFoundation' \
-       "$out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
--  '';
- 
--    darwinEnvHook = makeSetupHook { name = "darwin-env-hook"; } ./pure-corefoundation-hook.sh;
-+    mkdir -p "$out/nix-support"
-+    substituteAll ${./pure-corefoundation-hook.sh} "$out/nix-support/setup-hook"
-+  '';
- }
+[nixlore: commit 9fb09f720d683363c09f4778cd8ad5e494b3ad8b is a merge and has no patch of its own.]
