@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.zigpy: 0.55.0 -> 0.56.0, python311Packages.zha-quirks: 0.0.100 -> 0.0.101
-Date: Wed, 05 Jul 2023 21:04:58 +0000
-Message-ID: <236444.closed.1688591098@nixpkgs.nixlore.dev>
-In-Reply-To: <236444@nixpkgs.nixlore.dev>
-References: <236444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin-builder: use port 31022 by default
+Date: Thu, 06 Jul 2023 11:34:23 +0000
+Message-ID: <236389.rc1254311007@nixpkgs.nixlore.dev>
+In-Reply-To: <236389.rc1252293530@nixpkgs.nixlore.dev>
+References: <236389@nixpkgs.nixlore.dev> <236389.rc1252293530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236444
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236389#discussion_r1254311007
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+> @@ -1,11 +1,10 @@
+> [...]
+> -`darwin.builder` provides a way to bootstrap a Linux builder on a macOS machine.
+> +`darwin.linux-builder` provides a way to bootstrap a Linux builder on a macOS machine.
+>  
+>  This requires macOS version 12.4 or later.
+>  
+> -This also requires that port 22 on your machine is free (since Nix does not
+> -permit specifying a non-default SSH port for builders).
+> +The builder runs on host port 31022 by default, you can change it by overriding `virtualisation.darwin-builder.hostPort`.
+
+Updated :+1:
