@@ -1,38 +1,42 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "James Landrein" <github@j4m3s.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube-score: 1.16.0 -> 1.17.0
-Date: Thu, 06 Jul 2023 12:21:03 +0000
-Message-ID: <241914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube-score: 1.16.0 -> 1.17.0
+Date: Thu, 06 Jul 2023 12:21:04 +0000
+Message-ID: <241914.patch.433feff16891@nixpkgs.nixlore.dev>
+In-Reply-To: <241914@nixpkgs.nixlore.dev>
+References: <241914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241914/commits/433feff16891aff2aed337a397f1e81567b4972b
 X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241914
-base-commit: 5daaa32204e9c46b05cd709218b7ba733d07e80c
+ pkgs/applications/networking/cluster/kube-score/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube-score/default.nix b/pkgs/applications/networking/cluster/kube-score/default.nix
+index 492f9bcd51f4..f8b75cd73329 100644
+--- a/pkgs/applications/networking/cluster/kube-score/default.nix
++++ b/pkgs/applications/networking/cluster/kube-score/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "kube-score";
+-  version = "1.16.1";
++  version = "1.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zegl";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/aCuPL0bzzoNczvSdLYS8obTu8bZzO5HhBmRZ3/ArAM=";
++    hash = "sha256-/4xnUb60ARGO6hM5PQ3ZkuwjEQUT4Xnj/InIsfw2bzI=";
+   };
+ 
+-  vendorHash = "sha256-pcNdszOfsYKiASOUNKflbr89j/wb9ILQvjMJYsiGPWo=";
++  vendorHash = "sha256-UpuwkQHcNg3rohr+AdALakIdHroIySlTnXHgoUdY+EQ=";
+ 
+   meta = with lib; {
+     description = "Kubernetes object analysis with recommendations for improved reliability and security";
