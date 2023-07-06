@@ -1,17 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: build with GNUTLS instead of OpenSSL
-Date: Thu, 06 Jul 2023 11:45:07 +0000
-Message-ID: <241620.c1623539569@nixpkgs.nixlore.dev>
-In-Reply-To: <241620@nixpkgs.nixlore.dev>
-References: <241620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-resource-manager: 1.10.1 -> 1.10.2
+Date: Thu, 06 Jul 2023 11:46:48 +0000
+Message-ID: <241880.c1623541751@nixpkgs.nixlore.dev>
+In-Reply-To: <241880@nixpkgs.nixlore.dev>
+References: <241880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241620#issuecomment-1623539569
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241880#issuecomment-1623541751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if you could include some of the nice reasoning and research you did for this change into the commit message, because git is (much more) persistent than github.
+Result of `nixpkgs-review pr 241880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If I'd find this commit in the history without looking at your PR description, I'd just be confused why someone would use gnutls over openssl.
+  4 packages built:
+
+- python310Packages.google-cloud-resource-manager
+- python310Packages.google-cloud-resource-manager.dist
+- python311Packages.google-cloud-resource-manager
+- python311Packages.google-cloud-resource-manager.dist
