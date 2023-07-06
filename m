@@ -1,132 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] python311Packages.pyshark: 0.5.3 -> 0.6, python311Packages.dissect-target: 3.9 -> 3.10
-Date: Thu, 06 Jul 2023 10:06:25 +0000
-Message-ID: <241857.c1623398073@nixpkgs.nixlore.dev>
-In-Reply-To: <241857@nixpkgs.nixlore.dev>
-References: <241857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x42-mclk: init at v0.2.3
+Date: Thu, 06 Jul 2023 10:12:36 +0000
+Message-ID: <241874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241857#issuecomment-1623398073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241874
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  114 packages built:
+This PR adds [x42/mclk.lv2](https://github.com/x42/mclk.lv2).
 
-- acquire (python310Packages.acquire)
-- acquire.dist (python310Packages.acquire.dist)
-- credslayer
-- credslayer.dist
-- python310Packages.dissect
-- python310Packages.dissect-cim
-- python310Packages.dissect-cim.dist
-- python310Packages.dissect-clfs
-- python310Packages.dissect-clfs.dist
-- python310Packages.dissect-cobaltstrike
-- python310Packages.dissect-cobaltstrike.dist
-- python310Packages.dissect-cstruct
-- python310Packages.dissect-cstruct.dist
-- python310Packages.dissect-esedb
-- python310Packages.dissect-esedb.dist
-- python310Packages.dissect-etl
-- python310Packages.dissect-etl.dist
-- python310Packages.dissect-eventlog
-- python310Packages.dissect-eventlog.dist
-- python310Packages.dissect-evidence
-- python310Packages.dissect-evidence.dist
-- python310Packages.dissect-executable
-- python310Packages.dissect-executable.dist
-- python310Packages.dissect-extfs
-- python310Packages.dissect-extfs.dist
-- python310Packages.dissect-fat
-- python310Packages.dissect-fat.dist
-- python310Packages.dissect-ffs
-- python310Packages.dissect-ffs.dist
-- python310Packages.dissect-hypervisor
-- python310Packages.dissect-hypervisor.dist
-- python310Packages.dissect-ntfs
-- python310Packages.dissect-ntfs.dist
-- python310Packages.dissect-ole
-- python310Packages.dissect-ole.dist
-- python310Packages.dissect-regf
-- python310Packages.dissect-regf.dist
-- python310Packages.dissect-shellitem
-- python310Packages.dissect-shellitem.dist
-- python310Packages.dissect-sql
-- python310Packages.dissect-sql.dist
-- python310Packages.dissect-squashfs
-- python310Packages.dissect-squashfs.dist
-- python310Packages.dissect-target
-- python310Packages.dissect-target.dist
-- python310Packages.dissect-thumbcache
-- python310Packages.dissect-thumbcache.dist
-- python310Packages.dissect-util
-- python310Packages.dissect-util.dist
-- python310Packages.dissect-vmfs
-- python310Packages.dissect-vmfs.dist
-- python310Packages.dissect-volume
-- python310Packages.dissect-volume.dist
-- python310Packages.dissect-xfs
-- python310Packages.dissect-xfs.dist
-- python310Packages.dissect.dist
-- python310Packages.pyshark
-- python310Packages.pyshark.dist
-- python311Packages.acquire
-- python311Packages.acquire.dist
-- python311Packages.dissect
-- python311Packages.dissect-cim
-- python311Packages.dissect-cim.dist
-- python311Packages.dissect-clfs
-- python311Packages.dissect-clfs.dist
-- python311Packages.dissect-cobaltstrike
-- python311Packages.dissect-cobaltstrike.dist
-- python311Packages.dissect-cstruct
-- python311Packages.dissect-cstruct.dist
-- python311Packages.dissect-esedb
-- python311Packages.dissect-esedb.dist
-- python311Packages.dissect-etl
-- python311Packages.dissect-etl.dist
-- python311Packages.dissect-eventlog
-- python311Packages.dissect-eventlog.dist
-- python311Packages.dissect-evidence
-- python311Packages.dissect-evidence.dist
-- python311Packages.dissect-executable
-- python311Packages.dissect-executable.dist
-- python311Packages.dissect-extfs
-- python311Packages.dissect-extfs.dist
-- python311Packages.dissect-fat
-- python311Packages.dissect-fat.dist
-- python311Packages.dissect-ffs
-- python311Packages.dissect-ffs.dist
-- python311Packages.dissect-hypervisor
-- python311Packages.dissect-hypervisor.dist
-- python311Packages.dissect-ntfs
-- python311Packages.dissect-ntfs.dist
-- python311Packages.dissect-ole
-- python311Packages.dissect-ole.dist
-- python311Packages.dissect-regf
-- python311Packages.dissect-regf.dist
-- python311Packages.dissect-shellitem
-- python311Packages.dissect-shellitem.dist
-- python311Packages.dissect-sql
-- python311Packages.dissect-sql.dist
-- python311Packages.dissect-squashfs
-- python311Packages.dissect-squashfs.dist
-- python311Packages.dissect-target
-- python311Packages.dissect-target.dist
-- python311Packages.dissect-thumbcache
-- python311Packages.dissect-thumbcache.dist
-- python311Packages.dissect-util
-- python311Packages.dissect-util.dist
-- python311Packages.dissect-vmfs
-- python311Packages.dissect-vmfs.dist
-- python311Packages.dissect-volume
-- python311Packages.dissect-volume.dist
-- python311Packages.dissect-xfs
-- python311Packages.dissect-xfs.dist
-- python311Packages.dissect.dist
-- python311Packages.pyshark
-- python311Packages.pyshark.dist
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241874
+base-commit: 639ad2f7510a154bc11184dc8b07b10e120c2240
