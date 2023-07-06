@@ -1,37 +1,43 @@
-From: "brucearctor" <5032356+brucearctor@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.urllib3: 1.26.14 -> 2.0.3 https://github.com/urllib3/urllib3/releases/tag/2.0.3
-Date: Thu, 06 Jul 2023 06:01:44 +0000
-Message-ID: <241825.patch.015c8d21aaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <241825@nixpkgs.nixlore.dev>
-References: <241825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kondo: 0.6 -> 0.7
+Date: Thu, 06 Jul 2023 06:05:59 +0000
+Message-ID: <241826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825/commits/015c8d21aaaa8949c9ab4ba8af506417eff9a4fb
-X-GitHub-Login: brucearctor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241826
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index cd7496d636d0..c24c6b357cae 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -20,12 +20,12 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3";
--  version = "1.26.14";
-+  version = "2.0.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-B2kHv4/TVc3ndyhHExZiWk0vfnE8El9RlTu1s+7PT3I=";
-+    hash = "sha256-vuKLXlat24ImyW9/E6woy0wwHdXqimyhecC5g14DKCU=";
-   };
- 
-   # FIXME: remove backwards compatbility hack
+###### Description of changes
+
+Changelog: https://github.com/tbillington/kondo/releases/tag/v0.7
+
+Diff: https://github.com/tbillington/kondo/compare/v0.6...v0.7
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241826
+base-commit: a7d6a9118423c314a7b199c9f7dd3d231be796e8
