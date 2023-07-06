@@ -1,22 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.returns: 0.20.0 -> 0.21.0
-Date: Thu, 06 Jul 2023 08:00:38 +0000
-Message-ID: <241815.c1623174112@nixpkgs.nixlore.dev>
-In-Reply-To: <241815@nixpkgs.nixlore.dev>
-References: <241815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.kasa-crypt: 0.2.0 -> 0.2.1
+Date: Thu, 06 Jul 2023 08:01:42 +0000
+Message-ID: <241841.c1623175578@nixpkgs.nixlore.dev>
+In-Reply-To: <241841@nixpkgs.nixlore.dev>
+References: <241841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241815#issuecomment-1623174112
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241841#issuecomment-1623175578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241815` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 241841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  10 packages built:
 
-- python310Packages.returns
-- python310Packages.returns.dist
-- python311Packages.returns
-- python311Packages.returns.dist
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.sense
+- python310Packages.kasa-crypt
+- python310Packages.kasa-crypt.dist
+- python310Packages.sense-energy
+- python310Packages.sense-energy.dist
+- python311Packages.kasa-crypt
+- python311Packages.kasa-crypt.dist
+- python311Packages.sense-energy
+- python311Packages.sense-energy.dist
