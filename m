@@ -1,19 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ligo: 0.68.0 -> 0.69.0
-Date: Thu, 06 Jul 2023 12:57:36 +0000
-Message-ID: <241917.c1623635768@nixpkgs.nixlore.dev>
-In-Reply-To: <241917@nixpkgs.nixlore.dev>
-References: <241917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asmjit: unstable-2022-11-10 -> unstable-2023-04-28
+Date: Thu, 06 Jul 2023 12:58:56 +0000
+Message-ID: <241750.merged.1688648336@nixpkgs.nixlore.dev>
+In-Reply-To: <241750@nixpkgs.nixlore.dev>
+References: <241750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241917#issuecomment-1623635768
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241750
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ligo
+Merged into master as d5e4142cae7643e28264a0ce0a3f96114e7481c3.
