@@ -1,19 +1,27 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDictsChromium: init at 115.0.5790.170
-Date: Thu, 06 Jul 2023 10:23:10 +0000
-Message-ID: <238805.c1623420293@nixpkgs.nixlore.dev>
-In-Reply-To: <238805@nixpkgs.nixlore.dev>
-References: <238805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
+Date: Thu, 06 Jul 2023 11:00:16 +0000
+Message-ID: <238657.rc1254278039@nixpkgs.nixlore.dev>
+In-Reply-To: <238657.rc1248450457@nixpkgs.nixlore.dev>
+References: <238657@nixpkgs.nixlore.dev> <238657.rc1248450457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238805#issuecomment-1623420293
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#discussion_r1254278039
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm perhaps these should be in a different attribute set?
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    "LIBTOOL=${lib.getExe libtool}"
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config libtermkey unibilium libtool ];
 
-some packages seem to just include all dictionaries in their build process
-
-https://github.com/NixOS/nixpkgs/blob/639ad2f7510a154bc11184dc8b07b10e120c2240/pkgs/applications/editors/rstudio/default.nix#L153
+Fixed as of 8af8d6707d99db02748b7a873ea61edf43a62c88.
