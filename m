@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tideways-daemon: init at 1.8.28
-Date: Mon, 03 Jul 2023 20:00:05 +0000
-Message-ID: <232079.c1619074417@nixpkgs.nixlore.dev>
-In-Reply-To: <232079@nixpkgs.nixlore.dev>
-References: <232079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: remove fixCmakeFiles
+Date: Thu, 06 Jul 2023 13:41:02 +0000
+Message-ID: <232522.c1623703663@nixpkgs.nixlore.dev>
+In-Reply-To: <232522@nixpkgs.nixlore.dev>
+References: <232522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232079#issuecomment-1619074417
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232522#issuecomment-1623703663
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You have any preference here?
-
-How about `extension.nix` ? :)
+I'm not a darwin person, but AFAIK sandbox is still not enabled in there by default and `/usr` and `/opt` paths seem in use on those systems (for non-nix stuff).
