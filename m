@@ -1,19 +1,38 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] haskell.packages.ghc96.taffybar: Fix build
-Date: Thu, 06 Jul 2023 12:25:15 +0000
-Message-ID: <241915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] haskell.packages.ghc96.ConfigFile: add build patch
+Date: Thu, 06 Jul 2023 12:25:16 +0000
+Message-ID: <241915.patch.0e504b6873bd@nixpkgs.nixlore.dev>
+In-Reply-To: <241915@nixpkgs.nixlore.dev>
+References: <241915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241915/commits/0e504b6873bd61226782ce6ac9f89fb299af8aa4
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are assorted Haskell package overrides to make taffybar build under ghc962.
-
-This branch is based on `haskell-updates` (#240387), cc @maralorn.
-
+This lets the package build with GHC 9.6.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241915
-base-commit: 7c9c1c4802b7284b34a89c95d7ea16e56a404a12
+ .../haskell-modules/configuration-ghc-9.6.x.nix        | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 916d0c390a4e..bb4e43bd1a04 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -210,4 +210,14 @@ self: super: {
+                      })
+     super.libmpd;
+ 
++  # Apply patch from PR with mtl-2.3 fix.
++  ConfigFile = overrideCabal (drv: {
++    editedCabalFile = null;
++    buildDepends = drv.buildDepends or [] ++ [ self.HUnit ];
++    patches = [(pkgs.fetchpatch {
++      name = "ConfigFile-pr-12.patch";
++      url = "https://github.com/jgoerzen/configfile/pull/12.patch";
++      sha256 = "sha256-b7u9GiIAd2xpOrM0MfILHNb6Nt7070lNRIadn2l3DfQ=";
++    })];
++  }) super.ConfigFile;
+ }
