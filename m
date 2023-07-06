@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
-Date: Thu, 06 Jul 2023 14:44:26 +0000
-Message-ID: <241680.c1623809563@nixpkgs.nixlore.dev>
-In-Reply-To: <241680@nixpkgs.nixlore.dev>
-References: <241680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Linux kernel updates 2023-07-05
+Date: Thu, 06 Jul 2023 14:45:53 +0000
+Message-ID: <241759.rc1254549281@nixpkgs.nixlore.dev>
+In-Reply-To: <241759.patch.ec01d46c9028@nixpkgs.nixlore.dev>
+References: <241759@nixpkgs.nixlore.dev> <241759.patch.ec01d46c9028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-1623809563
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241759#discussion_r1254549281
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is nice, but I think another option just for it is a bit overkill: I can't think of more files one would possibly need to redirect.
-In #238846 I'm proposing to make the declaration of NIX_REDIRECTS extensible, so if needed users can add more redirects using the existing option `networking.nftables.preCheckRuleset`.
-What do you think?
+> diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+
+Indeed, hash wasn't updated
