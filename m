@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cf-terraforming: 0.12.0 -> 0.13.0
-Date: Thu, 06 Jul 2023 04:27:39 +0000
-Message-ID: <241813.patch.5cb8a0fec32c@nixpkgs.nixlore.dev>
-In-Reply-To: <241813@nixpkgs.nixlore.dev>
-References: <241813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.276 -> 0.0.277
+Date: Thu, 06 Jul 2023 04:28:00 +0000
+Message-ID: <241802.c1622957939@nixpkgs.nixlore.dev>
+In-Reply-To: <241802@nixpkgs.nixlore.dev>
+References: <241802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241813/commits/5cb8a0fec32c8bd9ed93fcf0ada12305942248fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241802#issuecomment-1622957939
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cf-terraforming/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 241802` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/cf-terraforming/default.nix b/pkgs/tools/misc/cf-terraforming/default.nix
-index 7774d0513f55..05f8586a1455 100644
---- a/pkgs/tools/misc/cf-terraforming/default.nix
-+++ b/pkgs/tools/misc/cf-terraforming/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cf-terraforming";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cf-terraforming";
-     rev = "v${version}";
--    sha256 = "sha256-HCJYLU3eo1C06qp8sb2MsDoLrD0bDeu5WEeGCrOucn4=";
-+    sha256 = "sha256-s2xsFJ+8ivkdG2F52iRdTbJDEw8ALmFDR7Ct6d84p+s=";
-   };
- 
--  vendorHash = "sha256-HLKk64PcJUjKfY4pIwI2OXnjqFF1EkYlWOi0aWOVSbk=";
-+  vendorHash = "sha256-pe5ieCstUe3ZHlJs83lzwNS2qAIhIGJG9E5P4Ri3E/s=";
-   ldflags = [ "-X github.com/cloudflare/cf-terraforming/internal/app/cf-terraforming/cmd.versionString=${version}" ];
- 
-   # The test suite insists on downloading a binary release of Terraform from
+  26 packages built:
+
+- baserow
+- baserow.dist
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- python310Packages.dirty-equals
+- python310Packages.dirty-equals.dist
+- python310Packages.pytest-examples
+- python310Packages.pytest-examples.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.watchfiles
+- python310Packages.watchfiles.dist
+- python311Packages.dirty-equals
+- python311Packages.dirty-equals.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.watchfiles
+- python311Packages.watchfiles.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- strictdoc
+- strictdoc.dist
