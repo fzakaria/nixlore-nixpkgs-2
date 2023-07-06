@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
-Date: Thu, 06 Jul 2023 19:02:33 +0000
-Message-ID: <239389.c1624175162@nixpkgs.nixlore.dev>
-In-Reply-To: <239389@nixpkgs.nixlore.dev>
-References: <239389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdal: 3.6.4 -> 3.7.0
+Date: Thu, 06 Jul 2023 21:14:42 +0000
+Message-ID: <239458.rc1254926449@nixpkgs.nixlore.dev>
+In-Reply-To: <239458.patch.b59e52384d2e@nixpkgs.nixlore.dev>
+References: <239458@nixpkgs.nixlore.dev> <239458.patch.b59e52384d2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#issuecomment-1624175162
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239458#discussion_r1254926449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we maybe merge the SDDM update and keep the Wayland bits for later?
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -88,6 +89,7 @@ stdenv.mkDerivation rec {
+>      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
+>      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"}libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    "-DBUILD_TESTING=ON"
+
+This should depend on doCheck.
