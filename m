@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: fetch submodules in parallel
-Date: Thu, 06 Jul 2023 13:48:06 +0000
-Message-ID: <238733.c1623714250@nixpkgs.nixlore.dev>
-In-Reply-To: <238733@nixpkgs.nixlore.dev>
-References: <238733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: init at 0.4.3
+Date: Thu, 06 Jul 2023 14:35:14 +0000
+Message-ID: <238657.rc1254534682@nixpkgs.nixlore.dev>
+In-Reply-To: <238657.patch.b1c681c99f9d@nixpkgs.nixlore.dev>
+References: <238657@nixpkgs.nixlore.dev> <238657.patch.b1c681c99f9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238733#issuecomment-1623714250
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238657#discussion_r1254534682
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or the worst case scenario would be us reverting this PR and making the new implementation an opt-in, which suffers the poor discoverability as fetchpatch2 does.
+> diff --git a/pkgs/development/libraries/libtickit/default.nix b/pkgs/development/libraries/libtickit/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    "LIBTOOL=${lib.getExe libtool}"
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ libtermkey unibilium libtool ];
+
+Are you sure `libtool` is a runtime dependency? It typically is only used at build-time, in which case it would go to `nativeBuildInputs`.
