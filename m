@@ -1,39 +1,43 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "dev-null-undefined" <martinkos007@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: 13.2.1 -> 13.3.0
-Date: Thu, 06 Jul 2023 12:50:39 +0000
-Message-ID: <241919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: 13.2.1 -> 13.3.0
+Date: Thu, 06 Jul 2023 12:50:40 +0000
+Message-ID: <241919.patch.76177da5c055@nixpkgs.nixlore.dev>
+In-Reply-To: <241919@nixpkgs.nixlore.dev>
+References: <241919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241919/commits/76177da5c055e516ac684e22d1f0958bafc5a998
 X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.wolfram.com/mathematica/quick-revision-history/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241919
-base-commit: e8400c5389cb59918bfe00e955e2cf45ae15abc1
+ .../science/math/mathematica/versions.nix          | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/science/math/mathematica/versions.nix b/pkgs/applications/science/math/mathematica/versions.nix
+index 5fd879b13338..2bcce6c58c3d 100644
+--- a/pkgs/applications/science/math/mathematica/versions.nix
++++ b/pkgs/applications/science/math/mathematica/versions.nix
+@@ -7,6 +7,20 @@
+  */
+ 
+ let versions = [
++  {
++    version = "13.3.0";
++    lang = "en";
++    language = "English";
++    sha256 = "sha256-24MC0O+kBUe3TrwXUb+7QZt8tQHvWVIT8F9B6Ih+4k8=";
++    installer = "Mathematica_13.3.0_LINUX.sh";
++  }
++  {
++    version = "13.3.0";
++    lang = "en";
++    language = "English";
++    sha256 = "sha256-91bw7+4ht+7g+eF32BNYf77yEQWyuPffisj4kB63pcI=";
++    installer = "Mathematica_13.3.0_BNDL_LINUX.sh";
++  }
+   {
+     version = "13.2.1";
+     lang = "en";
