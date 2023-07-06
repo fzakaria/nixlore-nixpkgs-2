@@ -1,79 +1,35 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tutanota: unexpected error
-Date: Thu, 06 Jul 2023 19:43:35 +0000
-Message-ID: <221379.c1624220187@nixpkgs.nixlore.dev>
-In-Reply-To: <221379@nixpkgs.nixlore.dev>
-References: <221379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Thu, 06 Jul 2023 23:15:34 +0000
+Message-ID: <221318.c1624421142@nixpkgs.nixlore.dev>
+In-Reply-To: <221318@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221379#issuecomment-1624220187
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#issuecomment-1624421142
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After getting tired of all the issues with Tutanota on NixOS, I made my own derivation that extracts the AppImage and runs it with steam-run. Not the cleanest thing but it works.
-
-Here is the file, any changes or improvements are welcome.
-
-### tutanota.nix
-```nix
-{ lib
-, pkgs
-, stdenv
-, appimageTools
-, makeWrapper
-, fetchurl
-, libGL
-, libsecret
-, xorg
-, ffmpeg
-, curl
-, alsa-lib
-, udev
-}:
-
-let
-  pname = "tutanota-desktop";
-  version = "3.114.1";
-  name = "${pname}-${version}";
-
-  src = fetchurl {
-    url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
-    hash = "sha256-cWK95F3/zRyKt2fN/uN/dfDNnSiXgJq6mlGjtD3W7VY=";
-  };
-
-  extracted = appimageTools.extractType2 {
-    inherit pname version src;
-  };
-
-in 
-
-appimageTools.wrapType2 {
-  inherit name src;
-
-  profile = ''
-    export LD_LIBRARY_PATH=${libGL}:${libsecret}:${ffmpeg}:${curl}:${alsa-lib}:${udev}:$LD_LIBRARY_PATH
-  '';
-
-  targetPkgs = pkgs: [ libGL libsecret ffmpeg curl alsa-lib udev ];
-
-  extraInstallCommands = ''
-    mkdir -p $out/bin $out/share/applications
-    
-    cp -r ${extracted}/* $out/
-
-    ln -s $out/tutanota-desktop $out/bin/tutanota-desktop
-    
-    mv $out/tutanota-desktop.desktop $out/share/applications/
-    substituteInPlace $out/share/applications/tutanota-desktop.desktop \
-      --replace AppRun ${pname}
-    
-    source "${makeWrapper}/nix-support/setup-hook"
-    wrapProgram $out/bin/${pname} \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret stdenv.cc.cc.lib ]}
-
-    sed -i 's#exec -a "$0"#exec -a "$0" "${pkgs.steam-run}/bin/steam-run"#' "$out/bin/${pname}"
-  '';
-}
-```
+> At least the LDAP and mjolnir plugins are failing to build now:
+>
+> ```
+> python3.10-matrix-synapse-ldap3> Check whether the following modules can be imported: ldap_auth_provider
+> python3.10-matrix-synapse-ldap3> Traceback (most recent call last):
+> python3.10-matrix-synapse-ldap3>   File "<string>", line 1, in <module>
+> python3.10-matrix-synapse-ldap3>   File "<string>", line 1, in <lambda>
+> python3.10-matrix-synapse-ldap3>   File "/nix/store/lwzzgbnj41d657lpxczk6l5f7d5zcnj1-python3-3.10.11/lib/python3.10/importlib/__init__.py", line 126, in import_module
+> python3.10-matrix-synapse-ldap3>     return _bootstrap._gcd_import(name[level:], package, level)
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+> python3.10-matrix-synapse-ldap3>   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+> python3.10-matrix-synapse-ldap3>   File "/nix/store/rz4cm4rig1n1l2y04ipwk2bns080a2ky-python3.10-matrix-synapse-ldap3-0.2.2/lib/python3.10/site-packages/ldap_auth_provider.py", line 23, in <module>
+> python3.10-matrix-synapse-ldap3>     import synapse
+> python3.10-matrix-synapse-ldap3> ModuleNotFoundError: No module named 'synapse'
+> error: build of '/nix/store/5rfj8wbvn74qlxgrfd9sysap7n6sjy3z-python3.10-matrix-synapse-ldap3-0.2.2.drv' on 'ssh-ng://builder-ng' failed: builder for '/nix/store/5rfj8wbvn74qlxgrfd9sysap7n6sjy3z-python3.10-matrix-synapse-ldap3-0.2.2.drv' failed with exit code 1
+> ```
+Fixed by passing the unwrapped package.
