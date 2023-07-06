@@ -1,19 +1,28 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] desync: 0.9.3 -> 0.9.4
-Date: Thu, 06 Jul 2023 13:26:23 +0000
-Message-ID: <241738.r1516550875@nixpkgs.nixlore.dev>
-In-Reply-To: <241738@nixpkgs.nixlore.dev>
-References: <241738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Initial buildZigPackage
+Date: Thu, 06 Jul 2023 13:27:43 +0000
+Message-ID: <241741.rc1254443233@nixpkgs.nixlore.dev>
+In-Reply-To: <241741@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241738#pullrequestreview-1516550875
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254443233
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/zig-packages/build-zig-package/default.nix b/pkgs/development/zig-packages/build-zig-package/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +{ strictDeps ? true
+> +, nativeBuildInputs ? [ ]
+> +, enableParallelBuilding ? true
+> +, meta ? { }
+> +, ...
+> +}@attrs:
+> +
+> +stdenv.mkDerivation (attrs // {
 
-Vendor hash correctly updated; builds and runs correctly; LGTM.
-
-Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
+In this specific line, I would like the help of @roberth. 
+As the creator of the new `rec`-less `mkDerivation` style (https://github.com/NixOS/nixpkgs/pull/119942), do you believe this function can be made in a similar way?
