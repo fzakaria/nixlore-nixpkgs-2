@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 15:46:34 +0000
-Message-ID: <241741.rc1254624893@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 15:49:33 +0000
+Message-ID: <241741.rc1254628288@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1254624893@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1254624893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254624893
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254628288
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  postConfigure = ''
 > +    export HOME=$TMPDIR
 
-```suggestion
-    export HOME=$(mktemp -d)
-```
+This is what I originally had, but someone told me to change it. 
+I will undo this change.
