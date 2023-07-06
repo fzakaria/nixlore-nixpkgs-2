@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] python311Packages.dissect-clfs: 1.5 -> 1.6
-Date: Thu, 06 Jul 2023 08:39:57 +0000
-Message-ID: <241857.patch.18bce8c2fb40@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] python311Packages.dissect-cstruct: 3.7 -> 3.8
+Date: Thu, 06 Jul 2023 08:39:58 +0000
+Message-ID: <241857.patch.5525a7d82ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <241857@nixpkgs.nixlore.dev>
 References: <241857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241857/commits/18bce8c2fb40ded5e63febee3d7e75739e900c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241857/commits/5525a7d82ff08b17eda5182b8dc7c4b8ace996be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.clfs/compare/refs/tags/1.5...1.6
+Diff: https://github.com/fox-it/dissect.cstruct/compare/refs/tags/3.7...3.8
 
-Changelog: https://github.com/fox-it/dissect.clfs/releases/tag/1.6
+Changelog: https://github.com/fox-it/dissect.cstruct/releases/tag/3.8
 ---
- pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-cstruct/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
-index 209f1a33f9d1..8dc3c9e20c12 100644
---- a/pkgs/development/python-modules/dissect-clfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-clfs/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
+index e6ba0f5057da..46093c1268bb 100644
+--- a/pkgs/development/python-modules/dissect-cstruct/default.nix
++++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
+@@ -9,16 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-clfs";
--  version = "1.5";
-+  version = "1.6";
+   pname = "dissect-cstruct";
+-  version = "3.7";
++  version = "3.8";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.clfs";
+     repo = "dissect.cstruct";
      rev = "refs/tags/${version}";
--    hash = "sha256-utXgMVsNp78bwTBaSv5kglFfHrav5cV/YYzGCogJmtI=";
-+    hash = "sha256-JdfO9KVuK1TsDyqEQkuHPJtSHDCym63imvLSHsVwQ3k=";
+-    hash = "sha256-K+crraBIMCtT5WsGgyxoAZ49ff7ZUHga2qYtih6w0Ug=";
++    hash = "sha256-ART7m0OR0KjkZYHXDoNGJDX0v7h+FgctAaWXNFohGV8=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
