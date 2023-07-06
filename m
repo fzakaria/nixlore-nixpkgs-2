@@ -1,34 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.3.1 -> 20.4.0
-Date: Thu, 06 Jul 2023 08:28:01 +0000
-Message-ID: <241852.patch.fc4810bfca66@nixpkgs.nixlore.dev>
-In-Reply-To: <241852@nixpkgs.nixlore.dev>
-References: <241852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Split nixos/nix-daemon.nix
+Date: Thu, 06 Jul 2023 08:28:44 +0000
+Message-ID: <241690.c1623214124@nixpkgs.nixlore.dev>
+In-Reply-To: <241690@nixpkgs.nixlore.dev>
+References: <241690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241852/commits/fc4810bfca66fc4f3a8f5d4cceb1621e79bc91bb
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241690#issuecomment-1623214124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.4.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index fe7a0b328a9d..07fb168eeb9a 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -9,8 +9,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.3.1";
--  sha256 = "sha256-EqgtswZpeVm0OJs1Gl+XhImGsTE/mQGw4LPYz08/mZE=";
-+  version = "20.4.0";
-+  sha256 = "sha256-Cb0Lc8UmtjwCnV3f2IXRCWLnrYfJdblFg8H4zpDuU0g=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2397
