@@ -1,18 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nvidia module requires `pkgsi686Linux.nvidia-vaapi-driver` to be built
-Date: Thu, 06 Jul 2023 08:59:46 +0000
-Message-ID: <241539.c1623258762@nixpkgs.nixlore.dev>
-In-Reply-To: <241539@nixpkgs.nixlore.dev>
-References: <241539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: init
+Date: Thu, 06 Jul 2023 09:12:37 +0000
+Message-ID: <241528.c1623284284@nixpkgs.nixlore.dev>
+In-Reply-To: <241528@nixpkgs.nixlore.dev>
+References: <241528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241539#issuecomment-1623258762
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#issuecomment-1623284284
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only comparable issue I can find is #115018
+> FWIW I have some extra code in my config's module for direnv to source the user's configuration also (which direnv normally does), might be worth including here. 
 
-Could you try rebuilding the non 32-bit version to see if it is specifically this derivation that is failing?
-> nix build nixpkgs#nvidia-vaapi-driver -L --rebuild
+I can't see any negatives to this I'll add it
