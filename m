@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-securitycenter: 1.23.0 -> 1.23.1
-Date: Thu, 06 Jul 2023 11:14:51 +0000
-Message-ID: <241885.c1623491036@nixpkgs.nixlore.dev>
-In-Reply-To: <241885@nixpkgs.nixlore.dev>
-References: <241885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-libp2p-daemon: 0.3.0 -> 0.5.0
+Date: Thu, 06 Jul 2023 11:15:29 +0000
+Message-ID: <241590.merged.1688642129@nixpkgs.nixlore.dev>
+In-Reply-To: <241590@nixpkgs.nixlore.dev>
+References: <241590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241885#issuecomment-1623491036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241590
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.google-cloud-securitycenter
-- python310Packages.google-cloud-securitycenter.dist
-- python311Packages.google-cloud-securitycenter
-- python311Packages.google-cloud-securitycenter.dist
+Merged into master as e541b180da5d52dc9d95a946f793b518c2a230b3.
