@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.0.17 -> 1.0.18
-Date: Thu, 06 Jul 2023 06:22:11 +0000
-Message-ID: <241828.patch.4aed2e3f69d4@nixpkgs.nixlore.dev>
-In-Reply-To: <241828@nixpkgs.nixlore.dev>
-References: <241828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
+Date: Thu, 06 Jul 2023 06:26:14 +0000
+Message-ID: <241825.c1623065161@nixpkgs.nixlore.dev>
+In-Reply-To: <241825@nixpkgs.nixlore.dev>
+References: <241825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241828/commits/4aed2e3f69d44f8bb8e0e30af3f506f17ac7fbbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#issuecomment-1623065161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This triggers over 5000+ rebuilds, thus can't go to `master`. Also, it will probably break a couple of hundreds packages as they have a constrain for urllib3<2.
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index adaaca69feab..ee9cf4ff3d31 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "strawberry";
--  version = "1.0.17";
-+  version = "1.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Z2b3/pIdSmZUO724hkdn78YrVuRiXALbTOUs+KJMjvU=";
-+    hash = "sha256-vOay9xPSwgSYurFgL9f4OdBPzGJkV4t+7lJgeCeT0c4=";
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+https://github.com/urllib3/urllib3/releases/tag/2.0.0
