@@ -1,33 +1,42 @@
-From: "brucearctor" <brucearctor@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.urllib3: 1.26.14 -> 2.0.3
-Date: Thu, 06 Jul 2023 06:44:44 +0000
-Message-ID: <241825.c1623083115@nixpkgs.nixlore.dev>
-In-Reply-To: <241825@nixpkgs.nixlore.dev>
-References: <241825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jack-link: init at latest commit
+Date: Thu, 06 Jul 2023 06:48:14 +0000
+Message-ID: <241830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241825#issuecomment-1623083115
-X-GitHub-Login: brucearctor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241830
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This triggers over 5000+ rebuilds, thus can't go to `master`. Also, it will probably break a couple of hundreds packages as they have a constrain for urllib3<2.
->
-> https://github.com/urllib3/urllib3/releases/tag/2.0.0
+> Note: I haven't had time to work on getting this merged recently, but I have not forgotten about it! I'll get to it sometime in the next few weeks once I have time to work on nix things.
 
-🤦 ; @fabaff , thanks!
+###### Description of changes
 
-1) Looks like I have a more to learn about where to merge this.  Will read the docs.  In case it helps place where I'm at in nix journey ... still figuring out the relation of release branches [ ex: 23.05 ] - if not point in time snapshots - to master.  Will start with https://github.com/NixOS/nixpkgs/blob/master/README.md and then find other.
+This PR adds [jack_link](https://github.com/rncbc/jack_link), an application to bridge JACK transport to Ableton Link.
 
-2) Breaking other packages:  Are packages that tightly coupled?  Meaning is that a problem for the other packages to eventually fix?  Or would need to be part of a PR to make sure to fix the hundreds of other things that don't haven't updated their constraints to urllib3<3 -- any pointers for reading here?
+###### Things done
 
-LOL -->
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/NixOS/nixpkgs/commit/b53d78210594bac731001a3c45f4f8778a8f4c2d
-
-and
-
-https://github.com/NixOS/nixpkgs/commit/c033f340de6b9ea78cc5fbc3c296b99b27354dd5 [ a PR of yours ]
-
-made it seem like upgrading versions was simple :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241830
+base-commit: 792eae8780b550728292443ee8ed407357b0a314
