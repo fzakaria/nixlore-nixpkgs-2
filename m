@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 17:24:10 +0000
-Message-ID: <241741.r1517004461@nixpkgs.nixlore.dev>
-In-Reply-To: <241741@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 17:25:25 +0000
+Message-ID: <241741.rc1254727126@nixpkgs.nixlore.dev>
+In-Reply-To: <241741.rc1254725367@nixpkgs.nixlore.dev>
+References: <241741@nixpkgs.nixlore.dev> <241741.rc1254725367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#pullrequestreview-1517004461
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254727126
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So nothing actionable from my side actually.
+> diff --git a/pkgs/build-support/zig/build-zig-package/default.nix b/pkgs/build-support/zig/build-zig-package/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +{ strictDeps ? true
+> +, nativeBuildInputs ? [ ]
+> +, enableParallelBuilding ? true
+> +, meta ? { }
+> +, ...
+> +}@attrs:
+> +
+> +stdenv.mkDerivation (attrs // {
+
+What's frobnicate
