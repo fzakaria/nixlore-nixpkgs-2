@@ -1,15 +1,19 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] linuxPackages.ax99100: Fix build with Linux 6.4
-Date: Thu, 06 Jul 2023 05:41:05 +0000
-Message-ID: <241822.reopened.1688622065@nixpkgs.nixlore.dev>
-In-Reply-To: <241822@nixpkgs.nixlore.dev>
-References: <241822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 2.1.2 -> 2.1.3
+Date: Thu, 06 Jul 2023 05:43:03 +0000
+Message-ID: <241810.r1515795470@nixpkgs.nixlore.dev>
+In-Reply-To: <241810@nixpkgs.nixlore.dev>
+References: <241810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241822
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241810#pullrequestreview-1515795470
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+* [x] checked that the deps hash did not change
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
