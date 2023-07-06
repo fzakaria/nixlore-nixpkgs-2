@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {anytype-legacy,anytype}: 0.31.0 -> 0.32.0
-Date: Wed, 05 Jul 2023 22:35:46 +0000
-Message-ID: <237955.r1515469069@nixpkgs.nixlore.dev>
-In-Reply-To: <237955@nixpkgs.nixlore.dev>
-References: <237955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: 5.0.3 -> 6.0.4
+Date: Thu, 06 Jul 2023 08:51:08 +0000
+Message-ID: <237929.r1516067303@nixpkgs.nixlore.dev>
+In-Reply-To: <237929@nixpkgs.nixlore.dev>
+References: <237929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237955#pullrequestreview-1515469069
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237929#pullrequestreview-1516067303
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+lgtm
+
+Reviewed-by: jdelStrother <jdelStrother@users.noreply.github.com>
