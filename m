@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.lru-dict: 1.1.8 -> 1.2.0
-Date: Wed, 05 Jul 2023 21:15:22 +0000
-Message-ID: <234660.closed.1688591722@nixpkgs.nixlore.dev>
-In-Reply-To: <234660@nixpkgs.nixlore.dev>
-References: <234660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] python3Packages.filterpy: 1.4.5 -> unstable-2022-08-23
+Date: Thu, 06 Jul 2023 11:46:32 +0000
+Message-ID: <234852.merged.1688643992@nixpkgs.nixlore.dev>
+In-Reply-To: <234852@nixpkgs.nixlore.dev>
+References: <234852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234660
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-23.05 as 6e66e44c5e8d14da2fee7caf3aa60536c52e4d2b.
