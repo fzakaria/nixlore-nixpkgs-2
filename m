@@ -1,40 +1,83 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_libgudev:_237_=E2=86=92_238?=
-Date: Thu, 06 Jul 2023 14:22:24 +0000
-Message-ID: <241939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] umockdev: Move libgudev tests into passthru
+Date: Thu, 06 Jul 2023 14:22:25 +0000
+Message-ID: <241939.patch.d9a4482cd8a4@nixpkgs.nixlore.dev>
+In-Reply-To: <241939@nixpkgs.nixlore.dev>
+References: <241939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241939/commits/d9a4482cd8a46c116ca1df817a32782efd96f007
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc @flokli for umockdev changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libgudev is needed for an optional test but it itself relies on umockdev for testing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241939
-base-commit: 5bcb89773509722bf6f9484ad65f615ae091c149
+ .../libraries/umockdev/default.nix            | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index b40f465546d9..cb1a8dccffd1 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -18,14 +18,14 @@
+ , which
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "umockdev";
+   version = "0.17.17";
+ 
+   outputs = [ "bin" "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+-    url = "https://github.com/martinpitt/umockdev/releases/download/${version}/${pname}-${version}.tar.xz";
++    url = "https://github.com/martinpitt/umockdev/releases/download/${finalAttrs.version}/umockdev-${finalAttrs.version}.tar.xz";
+     sha256 = "sha256-IOYhseRYsyADz+qZc5tngkuGZShUqLzjPiYSTjR/32w=";
+   };
+ 
+@@ -50,10 +50,13 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib
+     systemd
+-    libgudev
+     libpcap
+   ];
+ 
++  checkInputs = lib.optionals finalAttrs.passthru.withGudev [
++    libgudev
++  ];
++
+   nativeCheckInputs = [
+     python3
+     which
+@@ -81,12 +84,25 @@ stdenv.mkDerivation rec {
+     ln -s "$PWD/libumockdev-preload.so.0" "$out/lib/libumockdev-preload.so.0"
+   '';
+ 
++  passthru = {
++    # libgudev is needed for an optional test but it itself relies on umockdev for testing.
++    withGudev = false;
++
++    tests = {
++      withGudev = finalAttrs.finalPackage.overrideAttrs (attrs: {
++        passthru = attrs.passthru // {
++          withGudev = true;
++        };
++      });
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/martinpitt/umockdev";
+-    changelog = "https://github.com/martinpitt/umockdev/releases/tag/${version}";
++    changelog = "https://github.com/martinpitt/umockdev/releases/tag/${finalAttrs.version}";
+     description = "Mock hardware devices for creating unit tests";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ flokli ];
+     platforms = with platforms; linux;
+   };
+-}
++})
