@@ -1,27 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.geonames: init at 0.3.0
-Date: Thu, 06 Jul 2023 06:26:45 +0000
-Message-ID: <241259.rc1253990935@nixpkgs.nixlore.dev>
-In-Reply-To: <241259.rc1253831261@nixpkgs.nixlore.dev>
-References: <241259@nixpkgs.nixlore.dev> <241259.rc1253831261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 1.4.2 -> 1.5.1
+Date: Thu, 06 Jul 2023 06:29:54 +0000
+Message-ID: <241458.rc1253993171@nixpkgs.nixlore.dev>
+In-Reply-To: <241458.patch.a604feb924a7@nixpkgs.nixlore.dev>
+References: <241458@nixpkgs.nixlore.dev> <241458.patch.a604feb924a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241259#discussion_r1253990935
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241458#discussion_r1253993171
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lomiri/development/geonames/default.nix b/pkgs/desktops/lomiri/development/geonames/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DWANT_DOC=${lib.boolToString withDocumentation}"
-> +    "-DWANT_DEMO=${lib.boolToString withExamples}"
-> +    "-DWANT_TESTS=${lib.boolToString finalAttrs.doCheck}"
-> +    # Keeps finding & using glib-compile-resources from buildInputs otherwise
-> +    "-DCMAKE_PROGRAM_PATH=${lib.makeBinPath [ buildPackages.glib.dev ]}"
+> diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+> @@ -84,12 +85,12 @@ buildPythonPackage rec {
+>      shellingham
+>      tomlkit
+>      trove-classifiers
+> +    tomli
+> +    tomli-w
 
-Without this, it still picks up the one from `buildInputs` instead of `nativeBuildInputs`.
+I don't think `tomli-w` is used in `poetry`, only in `poetry-core`. Also, `tomli` should only be required if the python version is older than 3.11 because in `poetry` uses `tomllib` in 3.11.
+
+https://github.com/python-poetry/poetry/blob/3fbd794ab8ab09bf99f90116c463996031b5544d/pyproject.toml#L59
