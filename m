@@ -1,40 +1,128 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: simplify update script
-Date: Thu, 06 Jul 2023 14:19:31 +0000
-Message-ID: <241937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: simplify update script
+Date: Thu, 06 Jul 2023 14:19:32 +0000
+Message-ID: <241937.patch.71a96bd985dc@nixpkgs.nixlore.dev>
+In-Reply-To: <241937@nixpkgs.nixlore.dev>
+References: <241937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241937/commits/71a96bd985dcaa116a0c59f5f19f811b44461849
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Ran it locally before the update to day and created no diff and running it now creates no diff for me.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241937
-base-commit: a6a2375c5f09412fdac80a864ed997e7bb01573e
+ pkgs/servers/mastodon/default.nix |  3 ++-
+ pkgs/servers/mastodon/update.nix  | 29 -----------------------------
+ pkgs/servers/mastodon/update.sh   | 23 ++++++++++++-----------
+ 3 files changed, 14 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/servers/mastodon/update.nix
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 422b3e2be5c5..1547485a0378 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -156,7 +156,8 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     tests.mastodon = nixosTests.mastodon;
+-    updateScript = callPackage ./update.nix {};
++    # run with: nix-shell ./maintainers/scripts/update.nix --argstr package mastodon
++    updateScript = ./update.sh;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/servers/mastodon/update.nix b/pkgs/servers/mastodon/update.nix
+deleted file mode 100644
+index f9dc8db3980a..000000000000
+--- a/pkgs/servers/mastodon/update.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand
+-, lib
+-, makeWrapper
+-, yarn2nix
+-, bundix
+-, coreutils
+-, diffutils
+-, nix-prefetch-github
+-, gnused
+-, jq
+-}:
+-let
+-  binPath = lib.makeBinPath [ yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq ];
+-in
+-runCommand "mastodon-update-script"
+-{
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  meta = {
+-    maintainers = with lib.maintainers; [ happy-river ];
+-    description = "Utility to generate Nix expressions for Mastodon's dependencies";
+-    platforms = lib.platforms.unix;
+-  };
+-} ''
+-  mkdir -p $out/bin
+-  cp ${./update.sh} $out/bin/update.sh
+-  patchShebangs $out/bin/update.sh
+-  wrapProgram $out/bin/update.sh --prefix PATH : ${binPath}
+-''
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+index 7b4d97fd1397..e36072160dfe 100755
+--- a/pkgs/servers/mastodon/update.sh
++++ b/pkgs/servers/mastodon/update.sh
+@@ -1,4 +1,5 @@
+-#!/usr/bin/env bash
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq
+ set -e
+ 
+ OWNER=mastodon
+@@ -41,22 +42,22 @@ while [[ $# -gt 0 ]]; do
+     esac
+ done
+ 
+-if [[ -z "$VERSION" || -n "$POSITIONAL" ]]; then
+-    echo "Usage: update.sh [--owner OWNER] [--repo REPO] --ver VERSION [--rev REVISION] [--patches PATCHES]"
+-    echo "OWNER and repo must be paths on github."
+-    echo "If VERSION is not a revision acceptable to 'git checkout', you must provide one in REVISION."
++if [[ -n "$POSITIONAL" ]]; then
++    echo "Usage: update.sh [--owner OWNER] [--repo REPO] [--ver VERSION] [--rev REVISION] [--patches PATCHES]"
++    echo "OWNER and REPO must be paths on github."
++    echo "If REVISION is not provided, the latest tag from github.com/mastodon/mastodon is fetched and VERSION is calculated from it."
+     echo "If OWNER and REPO are not provided, it defaults they default to mastodon and mastodon."
+     echo "PATCHES, if provided, should be one or more Nix expressions separated by spaces."
+     exit 1
+ fi
+ 
+ if [[ -z "$REVISION" ]]; then
+-    REVISION="$VERSION"
++    REVISION="$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s "https://api.github.com/repos/$OWNER/$REPO/releases" | jq -r  'map(select(.prerelease == false)) | .[0].tag_name')"
++    VERSION="$(echo "$REVISION" | cut -c2-)"
+ fi
+ 
+ rm -f gemset.nix version.nix source.nix
+-TARGET_DIR="$PWD"
+-
++cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+ 
+ WORK_DIR=$(mktemp -d)
+ 
+@@ -85,8 +86,8 @@ cat > source.nix << EOF
+ # This file was generated by pkgs.mastodon.updateScript.
+ { fetchFromGitHub, applyPatches }: let
+   src = fetchFromGitHub {
+-    owner = "mastodon";
+-    repo = "mastodon";
++    owner = "$OWNER";
++    repo = "$REPO";
+     rev = "$REVISION";
+     sha256 = "$SHA";
+   };
+@@ -99,4 +100,4 @@ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./so
+ 
+ echo "Creating gemset.nix"
+ bundix --lockfile="$SOURCE_DIR/Gemfile.lock" --gemfile="$SOURCE_DIR/Gemfile"
+-echo "" >> "$TARGET_DIR/gemset.nix"  # Create trailing newline to please EditorConfig checks
++echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
