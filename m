@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-org-policy: 1.8.1 -> 1.8.2
-Date: Thu, 06 Jul 2023 11:58:11 +0000
-Message-ID: <241877.c1623556093@nixpkgs.nixlore.dev>
-In-Reply-To: <241877@nixpkgs.nixlore.dev>
-References: <241877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [staging] perl: 5.36.0 -> 5.38.0
+Date: Thu, 06 Jul 2023 11:59:37 +0000
+Message-ID: <241848.c1623557785@nixpkgs.nixlore.dev>
+In-Reply-To: <241848@nixpkgs.nixlore.dev>
+References: <241848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241877#issuecomment-1623556093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241848#issuecomment-1623557785
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 241877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.google-cloud-asset
-- python310Packages.google-cloud-asset.dist
-- python310Packages.google-cloud-org-policy
-- python310Packages.google-cloud-org-policy.dist
-- python311Packages.google-cloud-asset
-- python311Packages.google-cloud-asset.dist
-- python311Packages.google-cloud-org-policy
-- python311Packages.google-cloud-org-policy.dist
+I already prepared the libxcrypt update in #241779.
