@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.7.0 -> 2.7.4
-Date: Thu, 06 Jul 2023 12:42:54 +0000
-Message-ID: <241909.r1516458356@nixpkgs.nixlore.dev>
-In-Reply-To: <241909@nixpkgs.nixlore.dev>
-References: <241909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: add completions
+Date: Thu, 06 Jul 2023 12:43:23 +0000
+Message-ID: <241873.c1623615446@nixpkgs.nixlore.dev>
+In-Reply-To: <241873@nixpkgs.nixlore.dev>
+References: <241873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241909#pullrequestreview-1516458356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241873#issuecomment-1623615446
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Were you able to get this to work? When I source `share/zsh/zsh-forgit/git-forgit.zsh` I get `_git-forgit: command not found`
