@@ -1,29 +1,20 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gpredict: add mainProgram to meta
-Date: Thu, 06 Jul 2023 18:56:35 +0000
-Message-ID: <241963.patch.bba88fb27e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <241963@nixpkgs.nixlore.dev>
-References: <241963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] slurm: 23.02.2.1 -> 23.02.3.1
+Date: Thu, 06 Jul 2023 19:15:58 +0000
+Message-ID: <241964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241963/commits/bba88fb27e6a6b7d703d0f9a872b3311f7f08308
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241964
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/gpredict/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.05`, triggered by a label in #241928.
 
-diff --git a/pkgs/applications/science/astronomy/gpredict/default.nix b/pkgs/applications/science/astronomy/gpredict/default.nix
-index 1fd2d4ac2adc..24197245041f 100644
---- a/pkgs/applications/science/astronomy/gpredict/default.nix
-+++ b/pkgs/applications/science/astronomy/gpredict/default.nix
-@@ -40,5 +40,6 @@ in stdenv.mkDerivation {
-     platforms = platforms.linux;
-     homepage = "http://gpredict.oz9aec.net/";
-     maintainers = [ maintainers.markuskowa maintainers.cmcdragonkai ];
-+    mainProgram = "gpredict";
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/241964
+base-commit: 86f8abf1a7007b1c020c7074bd8da11383e4602a
