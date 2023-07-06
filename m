@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.3.1 -> 20.4.0
-Date: Thu, 06 Jul 2023 13:09:39 +0000
-Message-ID: <241852.merged.1688648979@nixpkgs.nixlore.dev>
-In-Reply-To: <241852@nixpkgs.nixlore.dev>
-References: <241852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 13.2.1 -> 13.3.0
+Date: Thu, 06 Jul 2023 13:10:54 +0000
+Message-ID: <241919.c1623655102@nixpkgs.nixlore.dev>
+In-Reply-To: <241919@nixpkgs.nixlore.dev>
+References: <241919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241852
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241919#issuecomment-1623655102
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34a1b4308d8da3d3873dd2ce9108040f48ac1b3e.
+Result of `nixpkgs-review pr 241919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mathematica
+- mathematica-cuda
