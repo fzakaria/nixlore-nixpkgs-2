@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] pythonPackages.pythonefl: broken only with python 3.11
-Date: Thu, 06 Jul 2023 22:16:30 +0000
-Message-ID: <241979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pythonefl: broken with python 3.11
+Date: Thu, 06 Jul 2023 22:16:31 +0000
+Message-ID: <241979.patch.ab0e9419245c@nixpkgs.nixlore.dev>
+In-Reply-To: <241979@nixpkgs.nixlore.dev>
+References: <241979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241979/commits/ab0e9419245c92a3e1d0305d975e8bb2a19fde39
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #231956.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 20a65903132c737e45167e66842cae669ff046a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241979
-base-commit: 86f8abf1a7007b1c020c7074bd8da11383e4602a
+ pkgs/development/python-modules/python-efl/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-efl/default.nix b/pkgs/development/python-modules/python-efl/default.nix
+index 77e6266ffd37..8df6ee96e7d9 100644
+--- a/pkgs/development/python-modules/python-efl/default.nix
++++ b/pkgs/development/python-modules/python-efl/default.nix
+@@ -48,6 +48,8 @@ buildPythonPackage rec {
+     platforms = platforms.linux;
+     license = with licenses; [ gpl3 lgpl3 ];
+     maintainers = with maintainers; [ matejc ftrvxmtrx ] ++ teams.enlightenment.members;
+-    broken = true;
++    # The generated files in the tarball aren't compatible with python 3.11
++    # See https://sourceforge.net/p/enlightenment/mailman/message/37794291/
++    broken = python.pythonAtLeast "3.11";
+   };
+ }
