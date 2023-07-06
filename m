@@ -1,27 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Thu, 06 Jul 2023 22:29:39 +0000
-Message-ID: <241741.rc1254986298@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.rc1254980290@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.rc1254980290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
+Date: Thu, 06 Jul 2023 22:32:45 +0000
+Message-ID: <241680.c1624391464@nixpkgs.nixlore.dev>
+In-Reply-To: <241680@nixpkgs.nixlore.dev>
+References: <241680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1254986298
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-1624391464
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/zig/build-zig-package/default.nix b/pkgs/build-support/zig/build-zig-package/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    runHook preCheck
-> +    zig build test
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = attrs.installPhase or ''
-> +    runHook preInstall
-> +    zig build $zigBuildFlags --prefix $out install
+> are those `environment.etc.*` always defined?
 
-just do `zigBuildFlags = [ "-Dexample-flag" ];`
+[Yes](https://github.com/NixOS/nixpkgs/blob/9547123258f69efd92b54763051d6dc7f3bfcaca/nixos/modules/config/networking.nix#L192-L199).
