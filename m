@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wkordalski" <wkordalski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: drop unused db
-Date: Thu, 06 Jul 2023 09:07:43 +0000
-Message-ID: <241755.merged.1688634463@nixpkgs.nixlore.dev>
-In-Reply-To: <241755@nixpkgs.nixlore.dev>
-References: <241755@nixpkgs.nixlore.dev>
+Subject: keyd: keyboard specific configuration
+Date: Thu, 06 Jul 2023 09:14:08 +0000
+Message-ID: <241867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241755
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241867
+X-GitHub-Login: wkordalski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aa0f09558c29bac6021370bf0fe681f54d7a9410.
+Currently options of keyd service (`service.keyd.*`) allow for creating single configuration file (`/etc/keyd/default.conf`).
+I need to apply different configs to different keyboards (which is possible by creating multiple conf files in `/etc/keyd/`).
+Could NixOS keyd module expose suitable option(s) for this?
+
+### Notify maintainers
+
+@woojiq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/241867
