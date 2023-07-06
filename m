@@ -1,27 +1,17 @@
-From: "luis-caldas" <luis-caldas@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Papirus-icon-theme LibreOffice Calc wrong icon
-Date: Thu, 06 Jul 2023 10:11:09 +0000
-Message-ID: <231862.c1623404659@nixpkgs.nixlore.dev>
-In-Reply-To: <231862@nixpkgs.nixlore.dev>
-References: <231862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pythonefl: broken only with python 3.11
+Date: Thu, 06 Jul 2023 22:09:20 +0000
+Message-ID: <231956.c1624374510@nixpkgs.nixlore.dev>
+In-Reply-To: <231956@nixpkgs.nixlore.dev>
+References: <231956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231862#issuecomment-1623404659
-X-GitHub-Login: luis-caldas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231956#issuecomment-1624374510
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c you're right there, the upstream does indeed use `calc` for its icon, but the compiled `.rpm` & `.dev` all use `libreoffice{version}-calc`, which could be the ones that the icon themes are basing themselves on
+https://discourse.nixos.org/t/package-python3-10-python-efl-1-26-0-is-broken-and-thats-stopping-me-from-installing-enlightenment/29863
 
-I also had a look at a couple of themes
-
-||libreoffice-calc|calc|
-|-|-|-|
-|papirus|✓||
-|flat-remix|✓||
-|luv|✓||
-|la-capitaine|✓||
-|numix|✓||
-
-None of them related to the program as `calc` only as `libreoffice-calc` or `libreoffice{version}-calc`
+Can we backport this change to 23.05 ?
