@@ -1,24 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
-Date: Thu, 06 Jul 2023 15:24:47 +0000
-Message-ID: <239198.c1623875557@nixpkgs.nixlore.dev>
-In-Reply-To: <239198@nixpkgs.nixlore.dev>
-References: <239198@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2023 15:26:32 +0000
+Message-ID: <239198.rc1254600674@nixpkgs.nixlore.dev>
+In-Reply-To: <239198.patch.e96522be1cff@nixpkgs.nixlore.dev>
+References: <239198@nixpkgs.nixlore.dev> <239198.patch.e96522be1cff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-1623875557
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#discussion_r1254600674
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added a commit introducing the requested option. I opted to use symlinkJoin instead of the try_files method because it reduces the amount of places we need to change and think about this option in the future.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -744,8 +750,16 @@ in {
+> [...]
+> +          mkDefault (
+> +            if cfg.enableCompressedAssets then
+> +              symlinkJoin {
+> +                inherit (pkg) name version;
+> +                paths = [ pkg.out pkg.compressed ];
+> +              }
+> +            else pkg
+> +          );
 
-(My last test didn't include the compressed output, but all the previous did. I have no time right now but wanna confirm everything later)
-
-> This will break the integrity check, no?
-
-At first, my Nextcloud didn't complain, but now it does...
-Should we disable integrity check via the config if enableCompressedAssets is true? 
-
-I also thought about splitting the brotli and gzip outputs in two and using two options to selectively enable them, but I'm hesitant adding more configuration options than needed. On the other hand we enable transparent gzip compression regardless of user preference, so we might include these artifacts in all cases, but leave brotli separate.
+If you specify `package` yourself (and you should!) then this won't work.
