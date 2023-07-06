@@ -1,38 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cloud-init: enable filesystem based on what is configured
-Date: Thu, 06 Jul 2023 05:01:17 +0000
-Message-ID: <241816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-init: enable filesystems based on what is used
+Date: Thu, 06 Jul 2023 05:01:18 +0000
+Message-ID: <241816.patch.3d14617fc700@nixpkgs.nixlore.dev>
+In-Reply-To: <241816@nixpkgs.nixlore.dev>
+References: <241816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241816/commits/3d14617fc7006d161d531a9e9ddff9c163f84734
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241816
-base-commit: 5e73f0c1c96cd09f1961d0d102d12c2641d0ac62
+ nixos/modules/services/system/cloud-init.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
+index d782bb1a3666..61966fa6ce86 100644
+--- a/nixos/modules/services/system/cloud-init.nix
++++ b/nixos/modules/services/system/cloud-init.nix
+@@ -17,6 +17,7 @@ let
+   ++ optional cfg.ext4.enable e2fsprogs
+   ++ optional cfg.xfs.enable xfsprogs
+   ;
++  hasFs = fsName: lib.any (fs: fs.fsType == fsName) (lib.attrValues config.fileSystems);
+   settingsFormat = pkgs.formats.yaml { };
+   cfgfile = settingsFormat.generate "cloud.cfg" cfg.settings;
+ in
+@@ -44,7 +45,8 @@ in
+ 
+       btrfs.enable = mkOption {
+         type = types.bool;
+-        default = false;
++        default = hasFs "btrfs";
++        defaultText = literalExpression ''hasFs "btrfs"'';
+         description = mdDoc ''
+           Allow the cloud-init service to operate `btrfs` filesystem.
+         '';
+@@ -52,7 +54,8 @@ in
+ 
+       ext4.enable = mkOption {
+         type = types.bool;
+-        default = true;
++        default = hasFs "ext4";
++        defaultText = literalExpression ''hasFs "ext4"'';
+         description = mdDoc ''
+           Allow the cloud-init service to operate `ext4` filesystem.
+         '';
+@@ -60,7 +63,8 @@ in
+ 
+       xfs.enable = mkOption {
+         type = types.bool;
+-        default = false;
++        default = hasFs "xfs";
++        defaultText = literalExpression ''hasFs "xfs"'';
+         description = mdDoc ''
+           Allow the cloud-init service to operate `xfs` filesystem.
+         '';
