@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Add option to pre-compress assets
-Date: Thu, 06 Jul 2023 17:18:57 +0000
-Message-ID: <239198.c1624036910@nixpkgs.nixlore.dev>
-In-Reply-To: <239198@nixpkgs.nixlore.dev>
-References: <239198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.19.0 -> 0.20.0
+Date: Thu, 06 Jul 2023 19:02:33 +0000
+Message-ID: <239389.c1624175162@nixpkgs.nixlore.dev>
+In-Reply-To: <239389@nixpkgs.nixlore.dev>
+References: <239389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239198#issuecomment-1624036910
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239389#issuecomment-1624175162
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Random thought: if we only use the `symlinkJoin` for assets, but the "correct" package for the PHP stuff then we could "fix" the integrity check errors, correct?
+Should we maybe merge the SDDM update and keep the Wayland bits for later?
