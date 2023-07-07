@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] kde/gear: 24.03.2 -> 24.03.3
-Date: Fri, 07 Jul 2023 05:05:48 +0000
-Message-ID: <242007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/gear: 24.03.2 -> 24.03.3
+Date: Fri, 07 Jul 2023 05:05:49 +0000
+Message-ID: <241959.c1624754955@nixpkgs.nixlore.dev>
+In-Reply-To: <241959@nixpkgs.nixlore.dev>
+References: <241959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241959#issuecomment-1624754955
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #241959.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/242007
-base-commit: aece4265ac0fbff79df8f012fd9bafe26f142534
+Successfully created backport PR for `release-23.05`:
+- #242007
