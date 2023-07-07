@@ -1,115 +1,42 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zig_0_10: refactor
-Date: Fri, 07 Jul 2023 23:42:48 +0000
-Message-ID: <242153.patch.4d9e8fbb19a7@nixpkgs.nixlore.dev>
-In-Reply-To: <242153@nixpkgs.nixlore.dev>
-References: <242153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: 0.572 -> 0.583
+Date: Fri, 07 Jul 2023 23:48:36 +0000
+Message-ID: <242154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242153/commits/4d9e8fbb19a72b84988172fc84fb08ad5dbdcb68
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242154
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use rec-less, overlay-style overridable recursive attributes (in effect since
-NixOS#119942);
-- Add decoration hooks over installCheckPhase
-- Use doInstallCheck instead of doCheck.
-- Directly sets env.ZIG_GLOBAL_CACHE_DIR instead of using preBuild
-- Add meta.changelog
----
- pkgs/development/compilers/zig/0.10.nix | 45 ++++++++++++++-----------
- 1 file changed, 25 insertions(+), 20 deletions(-)
+Diff: https://github.com/Roblox/luau/compare/0.572...0.583
 
-diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
-index a6e253adde66..784cae916e34 100644
---- a/pkgs/development/compilers/zig/0.10.nix
-+++ b/pkgs/development/compilers/zig/0.10.nix
-@@ -8,18 +8,19 @@
- , zlib
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zig";
-   version = "0.10.1";
--  outputs = [ "out" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "ziglang";
--    repo = pname;
--    rev = version;
-+    repo = "zig";
-+    rev = finalAttrs.version;
-     hash = "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=";
-   };
- 
-+  outputs = [ "out" "doc" ];
-+
-   nativeBuildInputs = [
-     cmake
-     llvmPackages.llvm.dev
-@@ -41,14 +42,11 @@ stdenv.mkDerivation rec {
-     ./zig_14559.patch
-   ];
- 
--  preBuild = ''
--    export HOME=$TMPDIR;
--  '';
--
-+  # Zig's build looks at /usr/bin/env to find dynamic linking info. This doesn't
-+  # work in Nix's sandbox. Use env from our coreutils instead.
-   postPatch = ''
--    # Zig's build looks at /usr/bin/env to find dynamic linking info. This
--    # doesn't work in Nix' sandbox. Use env from our coreutils instead.
--    substituteInPlace lib/std/zig/system/NativeTargetInfo.zig --replace "/usr/bin/env" "${coreutils}/bin/env"
-+    substituteInPlace lib/std/zig/system/NativeTargetInfo.zig \
-+      --replace "/usr/bin/env" "${coreutils}/bin/env"
-   '';
- 
-   cmakeFlags = [
-@@ -62,27 +60,34 @@ stdenv.mkDerivation rec {
-     "-DZIG_TARGET_MCPU=baseline"
-   ];
- 
-+  env.ZIG_GLOBAL_CACHE_DIR = "$TMPDIR/zig-cache";
-+
-   postBuild = ''
-     ./zig2 build-exe ../doc/docgen.zig
-     ./docgen ./zig2 ../doc/langref.html.in ./langref.html
-   '';
- 
--  doCheck = true;
--
-   postInstall = ''
--    install -Dm644 -t $doc/share/doc/$pname-$version/html ./langref.html
-+    install -Dm644 -t $doc/share/doc/zig-${finalAttrs.version}/html ./langref.html
-   '';
- 
-+  doInstallCheck = true;
-+
-   installCheckPhase = ''
--    $out/bin/zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
-+    runHook preInstallCheck
-+
-+    $out/bin/zig test --cache-dir "$TMPDIR/cache-dir" -I $src/test $src/test/behavior.zig
-+
-+    runHook postInstallCheck
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://ziglang.org/";
-     description =
-       "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
--    license = licenses.mit;
--    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
--    platforms = platforms.unix;
-+    changelog = "https://ziglang.org/download/${finalAttrs.version}/release-notes.html";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aiotter andrewrk AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+Changelog: https://github.com/Roblox/luau/releases/tag/0.583
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242154
+base-commit: 89839ee0985da45df5560239512a7adb7dc40efe
