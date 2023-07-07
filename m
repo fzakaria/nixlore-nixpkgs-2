@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/n8n: correct configuration, webhookUrl type
-Date: Fri, 07 Jul 2023 13:53:42 +0000
-Message-ID: <241783.c1625452036@nixpkgs.nixlore.dev>
-In-Reply-To: <241783@nixpkgs.nixlore.dev>
-References: <241783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 6.1.1 -> 6.1.2
+Date: Fri, 07 Jul 2023 15:16:02 +0000
+Message-ID: <241945.r1519146351@nixpkgs.nixlore.dev>
+In-Reply-To: <241945@nixpkgs.nixlore.dev>
+References: <241945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241783#issuecomment-1625452036
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241945#pullrequestreview-1519146351
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can check if the string of `cfg.webhookUrl` is in the systemd file which gets placed in `/etc/systemd/system/`
+composer.lock changed, so things need to be regenerated?
