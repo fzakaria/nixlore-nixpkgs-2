@@ -1,37 +1,15 @@
-From: "Jeremy Kolb" <kjeremy@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-guest module: work under aarch64
-Date: Fri, 07 Jul 2023 19:41:48 +0000
-Message-ID: <242126.patch.1e16a937ca4c@nixpkgs.nixlore.dev>
-In-Reply-To: <242126@nixpkgs.nixlore.dev>
-References: <242126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 17.0.3 -> 17.1
+Date: Fri, 07 Jul 2023 19:43:54 +0000
+Message-ID: <242110.merged.1688759034@nixpkgs.nixlore.dev>
+In-Reply-To: <242110@nixpkgs.nixlore.dev>
+References: <242110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242126/commits/1e16a937ca4c148841c15760ddc02f47ce487735
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242110
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/vmware-guest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index b8f0a4cf668e..6880a257c2be 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -24,12 +24,12 @@ in
- 
-   config = mkIf cfg.enable {
-     assertions = [ {
--      assertion = pkgs.stdenv.hostPlatform.isx86;
-+      assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
-       message = "VMWare guest is not currently supported on ${pkgs.stdenv.hostPlatform.system}";
-     } ];
- 
-     boot.initrd.availableKernelModules = [ "mptspi" ];
--    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
-+    boot.initrd.kernelModules = lib.optionals pkgs.stdenv.hostPlatform.isx86 [ "vmw_pvscsi" ];
- 
-     environment.systemPackages = [ open-vm-tools ];
- 
+Merged into master as f11a761f3fe228bb17fe4a6bf0124c206e5ab655.
