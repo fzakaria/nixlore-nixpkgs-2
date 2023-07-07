@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Fri, 07 Jul 2023 21:08:46 +0000
-Message-ID: <201562.rc1256482184@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 21:09:08 +0000
+Message-ID: <201562.rc1256482495@nixpkgs.nixlore.dev>
 In-Reply-To: <201562.patch.da65d1dd20ab@nixpkgs.nixlore.dev>
 References: <201562@nixpkgs.nixlore.dev> <201562.patch.da65d1dd20ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1256482184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1256482495
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
 > @@ -0,0 +1,114 @@
-> [...]
-> +        # Use the conf derivation if not otherwise specified.
-> +        ({ config_path = conf; } // cfg.flags)));
+> +{ config, lib, pkgs, ... }:
 > +
-> +  osqueryi = pkgs.runCommand "osqueryi" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
-> +    mkdir -p $out/bin
-> +    ln -s ${pkgs.osquery}/bin/osqueryi $out/bin/osqueryi
-> +    wrapProgram $out/bin/osqueryi \
-> +      --add-flags "--flagfile ${flagfile}"
+> +with lib;
+> +let
+> +  cfg = config.services.osquery;
+> +  logsDirectoryPrefix = "/var/log/";
+> +  stateDirectoryPrefix = "/var/lib/";
+> +  runtimeDir = "/run/osquery";
 
-Can't we move this to the package and make it use a env variable?
+is runtimeDir even used?
