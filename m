@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-record: init at 0.4.0
-Date: Fri, 07 Jul 2023 22:02:17 +0000
-Message-ID: <241469.rc1256534027@nixpkgs.nixlore.dev>
-In-Reply-To: <241469.rc1256505602@nixpkgs.nixlore.dev>
-References: <241469@nixpkgs.nixlore.dev> <241469.rc1256505602@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code is broken after an update (again)
+Date: Fri, 07 Jul 2023 22:24:19 +0000
+Message-ID: <241337.c1626301164@nixpkgs.nixlore.dev>
+In-Reply-To: <241337@nixpkgs.nixlore.dev>
+References: <241337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241469#discussion_r1256534027
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241337#issuecomment-1626301164
+X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "array_record" ];
-> +
-> +  meta = with lib; {
-> +    description = "ArrayRecord is a new file format derived from Riegeli, achieving a new frontier of IO efficiency";
-> +    homepage = "https://github.com/google/array_record";
-> +    license = licenses.asl20;
-
-I have no idea :/
+Hey, not sure what exactly is happening on your side but https://github.com/NixOS/nixpkgs/issues/242113#issuecomment-1626299441 might be worth noting
