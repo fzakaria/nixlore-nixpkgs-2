@@ -1,29 +1,20 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxd: add wrapper
-Date: Fri, 07 Jul 2023 04:09:09 +0000
-Message-ID: <240639.rc1255223094@nixpkgs.nixlore.dev>
-In-Reply-To: <240639.patch.dd9849546b37@nixpkgs.nixlore.dev>
-References: <240639@nixpkgs.nixlore.dev> <240639.patch.dd9849546b37@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 04:10:26 +0000
+Message-ID: <240639.r1517726798@nixpkgs.nixlore.dev>
+In-Reply-To: <240639@nixpkgs.nixlore.dev>
+References: <240639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#discussion_r1255223094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240639#pullrequestreview-1517726798
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lxd/wrapper.nix b/pkgs/tools/admin/lxd/wrapper.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  name = "lxd-${lxd-unwrapped.version}";
-> +
-> +  paths = [ lxd-unwrapped ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postBuild = ''
-> +    wrapProgram $out/bin/lxd --prefix PATH : ${binPath}
+Approved.
 
-```suggestion
-    wrapProgram $out/bin/lxd --prefix PATH : ${lib.escapeShellArg binPath}
-```
+LGTM
+I left a couple of minor suggestions
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
