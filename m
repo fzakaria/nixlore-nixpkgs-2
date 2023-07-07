@@ -1,13 +1,13 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/direnv: init
-Date: Fri, 07 Jul 2023 13:07:55 +0000
-Message-ID: <241528.rc1255797705@nixpkgs.nixlore.dev>
-In-Reply-To: <241528.rc1255758169@nixpkgs.nixlore.dev>
-References: <241528@nixpkgs.nixlore.dev> <241528.rc1255758169@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 13:09:55 +0000
+Message-ID: <241528.rc1255800367@nixpkgs.nixlore.dev>
+In-Reply-To: <241528.patch.194a3a7d97d3@nixpkgs.nixlore.dev>
+References: <241528@nixpkgs.nixlore.dev> <241528.patch.194a3a7d97d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1255797705
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1255800367
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
 > @@ -0,0 +1,136 @@
 > [...]
-> +        "direnv/direnvrc".text = ''
-> +          #Load nix-direnv
-> +          source ${pkgs.nix-direnv}/share/nix-direnv/direnvrc
+> +}: let
+> +  cfg = config.programs.direnv;
+> +in {
 > +
-> +          #Load direnvrcExtra
-> +          ${cfg.direnvrcExtra}
+> +  options.programs.direnv = {
 > +
-> +          #Load ~/.direnvrc if present
+> +    enable = lib.mkOption {
+> +
 
-Done!
+Why adding an empty line in pretty much everywhere in here ?
