@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jool: add service for setting up SIIT/NAT64
-Date: Fri, 07 Jul 2023 22:33:59 +0000
-Message-ID: <240982.rc1256565974@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 22:36:41 +0000
+Message-ID: <240982.rc1256567824@nixpkgs.nixlore.dev>
 In-Reply-To: <240982.rc1256565701@nixpkgs.nixlore.dev>
 References: <240982@nixpkgs.nixlore.dev> <240982.rc1256565701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1256565974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240982#discussion_r1256567824
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              # 2001:db8:1:: ←→ 192.0.2.0
 > +              { "ipv6 prefix": "2001:db8:1::/128", "ipv4 prefix": "192.0.2.0" }
 
-```suggestion
-              { "ipv6 prefix" = "2001:db8:1::/128"; "ipv4 prefix" = "192.0.2.0"; }
-```
+also shouldn't that be /32?
