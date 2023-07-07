@@ -1,20 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Fri, 07 Jul 2023 14:00:09 +0000
-Message-ID: <231989.c1625461336@nixpkgs.nixlore.dev>
-In-Reply-To: <231989@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev>
+Subject: Re: Package request & discussion: xplr plugins
+Date: Fri, 07 Jul 2023 15:11:55 +0000
+Message-ID: <232036.c1625561058@nixpkgs.nixlore.dev>
+In-Reply-To: <232036@nixpkgs.nixlore.dev>
+References: <232036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1625461336
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232036#issuecomment-1625561058
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If we merge this without porting gpib, we should also provide some indication to user how to manually load gpib
-> 
-> Do have suggestions on where to provide this?
+Hi. Author here. Just saw this. Thanks for bringing this up. I use NixOS on my primary machine, and maintain the xplr's Nix packaging.
 
-you can set the `meta.longDescription = ''''` attribute and describe the steps on how one would do that, this can be removed/shortand once gpib was packaged. 
-Otherwise looks good to me and I'm fine with merging without gpib packaged.
+I've been brainstorming for the best way to package the plugins for Nix as well. However, I too haven't caught up with Nix's best practices yet, so it's being delayed. I would definitely like to have expert advice on this, and I'm open to discuss different, experimental and even unconventional ideas.
