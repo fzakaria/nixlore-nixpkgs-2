@@ -1,39 +1,47 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.tide: 5.5.1 -> 5.6.0
-Date: Fri, 07 Jul 2023 01:14:39 +0000
-Message-ID: <241994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.tide: 5.5.1 -> 5.6.0
+Date: Fri, 07 Jul 2023 01:14:40 +0000
+Message-ID: <241994.patch.dbed814062cc@nixpkgs.nixlore.dev>
+In-Reply-To: <241994@nixpkgs.nixlore.dev>
+References: <241994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241994/commits/dbed814062cc051172fd4d68fe014e8e16b95a26
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-See https://github.com/IlanCosman/tide/releases/tag/v5.6.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241994
-base-commit: 0a671c3ae4cd26aadd4c8da1524ee6225799e273
+ pkgs/shells/fish/plugins/tide.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/tide.nix b/pkgs/shells/fish/plugins/tide.nix
+index 5c844212006a..94cbfaa6b8f9 100644
+--- a/pkgs/shells/fish/plugins/tide.nix
++++ b/pkgs/shells/fish/plugins/tide.nix
+@@ -4,13 +4,13 @@
+ # Refer to the following comment to get you setup: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1320893716
+ buildFishPlugin rec {
+   pname = "tide";
+-  version = "5.5.1";
++  version = "5.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IlanCosman";
+     repo = "tide";
+     rev = "v${version}";
+-    sha256 = "sha256-vi4sYoI366FkIonXDlf/eE2Pyjq7E/kOKBrQS+LtE+M=";
++    hash = "sha256-cCI1FDpvajt1vVPUd/WvsjX/6BJm6X1yFPjqohmo1rI=";
+   };
+ 
+   #buildFishplugin will only move the .fish files, but tide has a tide configure function
+@@ -19,7 +19,7 @@ buildFishPlugin rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "The ultimate Fish prompt.";
++    description = "The ultimate Fish prompt";
+     homepage = "https://github.com/IlanCosman/tide";
+     license = licenses.mit;
+     maintainers = [ maintainers.jocelynthode ];
