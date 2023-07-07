@@ -1,17 +1,19 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cryptography: 40.0.1 -> 41.0.1
-Date: Fri, 07 Jul 2023 17:05:24 +0000
-Message-ID: <238965.c1625698852@nixpkgs.nixlore.dev>
-In-Reply-To: <238965@nixpkgs.nixlore.dev>
-References: <238965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metawear: init at 1.0.8
+Date: Fri, 07 Jul 2023 17:30:11 +0000
+Message-ID: <238630.c1625723643@nixpkgs.nixlore.dev>
+In-Reply-To: <238630@nixpkgs.nixlore.dev>
+References: <238630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238965#issuecomment-1625698852
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238630#issuecomment-1625723643
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I encountered one new test failure in Twisted ([twisted/twisted#11892](https://github.com/twisted/twisted/issues/11892)) which I ended up patching in a skip for (it looks like a test bug to me, but it's also not entirely trivial to make sense of)
+Thanks for the review!
 
-Upstream confirms this is a bug in Twisted's test suite which has already been fixed (but not released) - https://github.com/twisted/twisted/pull/11878
+> I was more asking in the direction if we can unvendor that and use ours?
+
+Just changed it, gcc11 -> gcc, unvendored their version of nlohmann_json and using nixpkgs's nlohmann_json.
