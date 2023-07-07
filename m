@@ -1,46 +1,42 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Integration Test Driver: Improve documentation, Sync Docs with Code docstrings
-Date: Fri, 07 Jul 2023 21:13:15 +0000
-Message-ID: <242135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] integration test driver: Adapt test script checking output
+Date: Fri, 07 Jul 2023 21:13:16 +0000
+Message-ID: <242135.patch.c97588eedcb4@nixpkgs.nixlore.dev>
+In-Reply-To: <242135@nixpkgs.nixlore.dev>
+References: <242135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242135/commits/c97588eedcb4a0ed6de1723e2e7441476bd22ccb
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I gave a class this week and some participants correctly pointed out confusion with differences in the integration test driver's machine class doc strings and the nixos documentation.
-
-This PR improves the situation by:
-
-- moving the text from the nixos documentation to the python docstrings in the `Machine` class implementation
-- auto-generate the nixos documentation markdown parts from the python docstrings
-- improve some test script check output on the shell
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242135
-base-commit: e71bb61c4bd0588586af09fcc40f08db8122e94b
+ nixos/lib/testing/driver.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+index 444236efb1e7..5eb62d0b32c8 100644
+--- a/nixos/lib/testing/driver.nix
++++ b/nixos/lib/testing/driver.nix
+@@ -65,7 +65,8 @@ let
+           echo "${builtins.toString vlanNames}" >> testScriptWithTypes
+           echo -n "$testScript" >> testScriptWithTypes
+ 
+-          cat -n testScriptWithTypes
++          echo "Running type check (enable/disable: config.skipTypeCheck)"
++          echo "See https://nixos.org/manual/nixos/stable/#sec-test-options-reference"
+ 
+           mypy  --no-implicit-optional \
+                 --pretty \
+@@ -79,6 +80,9 @@ let
+ 
+         ${testDriver}/bin/generate-driver-symbols
+         ${lib.optionalString (!config.skipLint) ''
++          echo "Linting test script (enable/disable: config.skipLint)"
++          echo "See https://nixos.org/manual/nixos/stable/#sec-test-options-reference"
++
+           PYFLAKES_BUILTINS="$(
+             echo -n ${lib.escapeShellArg (lib.concatStringsSep "," pythonizedNames)},
+             < ${lib.escapeShellArg "driver-symbols"}
