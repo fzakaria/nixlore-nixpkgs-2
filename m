@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtree: 3.1.0 -> 3.1.1
-Date: Fri, 07 Jul 2023 20:45:22 +0000
-Message-ID: <241100.merged.1688762722@nixpkgs.nixlore.dev>
-In-Reply-To: <241100@nixpkgs.nixlore.dev>
-References: <241100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.array-record: init at 0.4.0
+Date: Fri, 07 Jul 2023 21:18:06 +0000
+Message-ID: <241469.rc1256490394@nixpkgs.nixlore.dev>
+In-Reply-To: <241469.patch.fe111c9311dd@nixpkgs.nixlore.dev>
+References: <241469@nixpkgs.nixlore.dev> <241469.patch.fe111c9311dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241100
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241469#discussion_r1256490394
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82673698c6da22becef1b47c20194fa3a3022c1d.
+> diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, fetchPypi
+> +, absl-py
+> +, etils
+> +, importlib-resources
+> +, pythonOlder
+> +, typing-extensions
+> +, zipp
+> +}:
+
+nit: alphabetize
