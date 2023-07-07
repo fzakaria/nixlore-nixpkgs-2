@@ -1,95 +1,40 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cudaPackages_jetson: init
-Date: Fri, 07 Jul 2023 12:01:59 +0000
-Message-ID: <242050.patch.679ad3d3eb20@nixpkgs.nixlore.dev>
-In-Reply-To: <242050@nixpkgs.nixlore.dev>
-References: <242050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rectangle-pro: init at 3.0.9
+Date: Fri, 07 Jul 2023 12:05:22 +0000
+Message-ID: <242051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242050/commits/679ad3d3eb2082a31a68951a4a4f57dfbbcdf28b
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242051
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cudatoolkit/flags.nix     | 12 +++++++-----
- .../cudatoolkit/redist/build-cuda-redist-package.nix |  2 +-
- pkgs/top-level/all-packages.nix                      | 12 ++++++++++++
- 3 files changed, 20 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
-index 3b88ebc708b4..e7ef444e52f8 100644
---- a/pkgs/development/compilers/cudatoolkit/flags.nix
-+++ b/pkgs/development/compilers/cudatoolkit/flags.nix
-@@ -1,6 +1,8 @@
- { config
--, lib
-+, cudaCapabilities ? (config.cudaCapabilities or null)
-+, cudaForwardCompat ? (config.cudaForwardCompat or true)
- , cudaVersion
-+, lib
- }:
- 
- # Type aliases
-@@ -14,13 +16,13 @@ let
-   # from improved performance, reduced file size, or greater hardware support by
-   # passing a configuration based on your specific GPU environment.
-   #
--  # config.cudaCapabilities :: List Capability
-+  # cudaCapabilities :: List Capability
-   # List of hardware generations to build.
-   # E.g. [ "8.0" ]
-   # Currently, the last item is considered the optional forward-compatibility arch,
-   # but this may change in the future.
-   #
--  # config.cudaForwardCompat :: Bool
-+  # cudaForwardCompat :: Bool
-   # Whether to include the forward compatibility gencode (+PTX)
-   # to support future GPU generations.
-   # E.g. true
-@@ -165,6 +167,6 @@ assert (formatCapabilities { cudaCapabilities = [ "7.5" "8.6" ]; }) == {
-   # dropDot :: String -> String
-   inherit dropDot;
- } // formatCapabilities {
--  cudaCapabilities = config.cudaCapabilities or defaultCapabilities;
--  enableForwardCompat = config.cudaForwardCompat or true;
-+  cudaCapabilities = if cudaCapabilities == null then defaultCapabilities else cudaCapabilities;
-+  enableForwardCompat = cudaForwardCompat;
- }
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-index 8d741394c15b..a43ff468b0f7 100644
---- a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-+++ b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-@@ -13,7 +13,7 @@ attrs:
- let
-   systemToManifestAttribute = {
-     "x86_64-linux" = [ "linux-x86_64" ];
--    "aarch64-linux" = [ "linux-aarch64" "linux-sbsa" ];
-+    "aarch64-linux" = [ "linux-sbsa" "linux-aarch64" ];
-     "powerpc64le-linux" = [ "linux-ppc64le" ];
-   };
-   systemToManifestAttributeOrDefault = default: system:
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6fac932b641..5bd87c29fb9e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6870,6 +6870,18 @@ with pkgs;
-   cudaPackages_12_2 = callPackage ./cuda-packages.nix { cudaVersion = "12.2"; };
-   cudaPackages_12 = cudaPackages_12_0;
- 
-+  cudaPackages_jetson = cudaPackages_11.overrideScope' (cuda-final: cuda-prev: {
-+    cudaFlags = cuda-prev.cudaFlags.override {
-+      cudaCapabilities = [
-+        "5.3"
-+        "6.2"
-+        "7.2"
-+        "8.7"
-+      ];
-+    };
-+    manifestAttribute = if hostPlatform.system == "aarch64-linux" then "linux-aarch64" else null;
-+  });
-+
-   # TODO: try upgrading once there is a cuDNN release supporting CUDA 12. No
-   # such cuDNN release as of 2023-01-10.
-   cudaPackages = recurseIntoAttrs cudaPackages_11;
+Move and resize windows in macOS using keyboard shortcuts or snap areas https://rectangleapp.com/pro
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242051
+base-commit: 68a7cc9b47fbb9d700cabc97f3a1069c25ed6832
