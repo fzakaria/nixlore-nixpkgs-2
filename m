@@ -1,40 +1,75 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "booniepepper" <justin@so.dang.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update maintainer hiljusti -> booniepepper
-Date: Fri, 07 Jul 2023 18:13:13 +0000
-Message-ID: <242106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update maintainer hiljusti -> booniepepper
+Date: Fri, 07 Jul 2023 18:13:14 +0000
+Message-ID: <242106.patch.443dc26edc96@nixpkgs.nixlore.dev>
+In-Reply-To: <242106@nixpkgs.nixlore.dev>
+References: <242106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242106/commits/443dc26edc96834adbb74acbbc65838a46e85c57
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The changes to this CLI are related to my github username change. _(Not something I plan to do ever again, believe me, but my previous username had a history with a previous employer.)_
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242106
-base-commit: 93d6f73da121e49bafe04dc1be5e6cf04b18a8d5
+ maintainers/maintainer-list.nix         | 13 ++++++-------
+ pkgs/applications/misc/sigi/default.nix |  2 +-
+ pkgs/tools/misc/findup/default.nix      |  2 +-
+ 3 files changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f74a75c1d824..b8ad4e9724cb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2276,6 +2276,12 @@
+       fingerprint = "17C7 95D4 871C 2F87 83C8  053D 0C61 C4E5 907F 76C8";
+     }];
+   };
++  booniepepper = {
++    name = "J.R. Hill";
++    email = "justin@so.dang.cool";
++    github = "booniepepper";
++    githubId = 17605298;
++  };
+   bootstrap-prime = {
+     email = "bootstrap.prime@gmail.com";
+     github = "bootstrap-prime";
+@@ -6562,13 +6568,6 @@
+     githubId = 72349937;
+     name = "Hikari";
+   };
+-
+-  hiljusti = {
+-    name = "J.R. Hill";
+-    email = "hiljusti@so.dang.cool";
+-    github = "hiljusti";
+-    githubId = 17605298;
+-  };
+   hirenashah = {
+     email = "hiren@hiren.io";
+     github = "hirenashah";
+diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+index 3eb965e36f11..137513360a62 100644
+--- a/pkgs/applications/misc/sigi/default.nix
++++ b/pkgs/applications/misc/sigi/default.nix
+@@ -25,6 +25,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Organizing CLI for people who don't love organizing.";
+     homepage = "https://github.com/sigi-cli/sigi";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ hiljusti ];
++    maintainers = with maintainers; [ booniepepper ];
+   };
+ }
+diff --git a/pkgs/tools/misc/findup/default.nix b/pkgs/tools/misc/findup/default.nix
+index 44a9d505ce88..0ef2196edb11 100644
+--- a/pkgs/tools/misc/findup/default.nix
++++ b/pkgs/tools/misc/findup/default.nix
+@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/hiljusti/findup";
+     description = "Search parent directories for sentinel files";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hiljusti ];
++    maintainers = with maintainers; [ booniepepper ];
+   };
+ }
