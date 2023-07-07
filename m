@@ -1,18 +1,19 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
-Date: Fri, 07 Jul 2023 23:18:05 +0000
-Message-ID: <242084.c1626353439@nixpkgs.nixlore.dev>
-In-Reply-To: <242084@nixpkgs.nixlore.dev>
-References: <242084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.19.0 -> 1.19.2
+Date: Fri, 07 Jul 2023 23:22:36 +0000
+Message-ID: <242141.c1626355270@nixpkgs.nixlore.dev>
+In-Reply-To: <242141@nixpkgs.nixlore.dev>
+References: <242141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#issuecomment-1626353439
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242141#issuecomment-1626355270
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The term `backup` is misleading because this only exports the documents but not the database (containing all the metadata).
-Is a doc-only export generally useful for users?
+Result of `nixpkgs-review pr 242141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also, the export command used by the backup service creates redundant copies of each doc in multiple formats, which is also not suitable for backups.
+  1 package built:
+
+- goreleaser
