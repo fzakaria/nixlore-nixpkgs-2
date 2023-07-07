@@ -1,40 +1,76 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: use lib.recursiveUpdate for tlpdb overrides
-Date: Fri, 07 Jul 2023 19:07:54 +0000
-Message-ID: <242118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: use lib.recursiveUpdate for tlpdb overrides
+Date: Fri, 07 Jul 2023 19:07:55 +0000
+Message-ID: <242118.patch.d1695f701716@nixpkgs.nixlore.dev>
+In-Reply-To: <242118@nixpkgs.nixlore.dev>
+References: <242118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242118/commits/d1695f7017164e1c2004aa36c96ca8e2643ceb65
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Simplify how TLPDB overrides are written in texlive. Necessary for the (almost ready!) bin container PR, which requires a lot of trivial overrides.
-
-Submitting as separate PR to double check it causes no rebuild.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/242118
-base-commit: 3e6ad28b4b9a79dbdac0276211d83986107fb971
+ .../tools/typesetting/tex/texlive/default.nix | 36 +++++++------------
+ 1 file changed, 13 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index def8b112011c..6ed1ba7e7942 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -34,40 +34,30 @@ let
+   tl = let
+     orig = removeAttrs tlpdb [ "00texlive.config" ];
+ 
+-    overridden = orig // {
++    overridden = lib.recursiveUpdate orig {
+       # overrides of texlive.tlpdb
+ 
+       # only *.po for tlmgr
+-      texlive-msg-translations = builtins.removeAttrs orig.texlive-msg-translations [ "hasTlpkg" ];
++      texlive-msg-translations.hasTlpkg = false;
+ 
+-      xdvi = orig.xdvi // { # it seems to need it to transform fonts
+-        deps = (orig.xdvi.deps or []) ++  [ "metafont" ];
+-      };
++      # it seems to need it to transform fonts
++      xdvi.deps = (orig.xdvi.deps or []) ++  [ "metafont" ];
+ 
+-      arabi-add = orig.arabi-add // {
+-        # tlpdb lists license as "unknown", but the README says lppl13: http://mirrors.ctan.org/language/arabic/arabi-add/README
+-        license = [  "lppl13c" ];
+-      };
++      # tlpdb lists license as "unknown", but the README says lppl13: http://mirrors.ctan.org/language/arabic/arabi-add/README
++      arabi-add.license = [  "lppl13c" ];
+ 
+       # TODO: remove this when updating to texlive-2023, npp-for-context is no longer in texlive
+-      npp-for-context = orig.npp-for-context // {
+-        # tlpdb lists license as "noinfo", but it's gpl3: https://github.com/luigiScarso/context-npp
+-        license = [  "gpl3Only" ];
+-      };
++      # tlpdb lists license as "noinfo", but it's gpl3: https://github.com/luigiScarso/context-npp
++      npp-for-context.license = [  "gpl3Only" ];
+ 
+       # remove dependency-heavy packages from the basic collections
+-      collection-basic = orig.collection-basic // {
+-        deps = lib.filter (n: n != "metafont" && n != "xdvi") orig.collection-basic.deps;
+-      };
++      collection-basic.deps = lib.subtractLists [ "metafont" "xdvi" ] orig.collection-basic.deps;
++
+       # add them elsewhere so that collections cover all packages
+-      collection-metapost = orig.collection-metapost // {
+-        deps = orig.collection-metapost.deps ++ [ "metafont" ];
+-      };
+-      collection-plaingeneric = orig.collection-plaingeneric // {
+-        deps = orig.collection-plaingeneric.deps ++ [ "xdvi" ];
+-      };
++      collection-metapost.deps = orig.collection-metapost.deps ++ [ "metafont" ];
++      collection-plaingeneric.deps = orig.collection-plaingeneric.deps ++ [ "xdvi" ];
+ 
+-      texdoc = orig.texdoc // {
++      texdoc = {
+         extraRevision = ".tlpdb${toString tlpdbVersion.revision}";
+         extraVersion = "-tlpdb-${toString tlpdbVersion.revision}";
+ 
