@@ -1,19 +1,29 @@
-From: "admercs" <admercs@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Visual Studio Code is broken after an update (again)
-Date: Fri, 07 Jul 2023 15:07:00 +0000
-Message-ID: <241337.c1625554058@nixpkgs.nixlore.dev>
-In-Reply-To: <241337@nixpkgs.nixlore.dev>
-References: <241337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: init
+Date: Fri, 07 Jul 2023 15:09:06 +0000
+Message-ID: <241528.rc1255980012@nixpkgs.nixlore.dev>
+In-Reply-To: <241528.patch.194a3a7d97d3@nixpkgs.nixlore.dev>
+References: <241528@nixpkgs.nixlore.dev> <241528.patch.194a3a7d97d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241337#issuecomment-1625554058
-X-GitHub-Login: admercs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241528#discussion_r1255980012
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto Indeed, it appears to have been a Wayland issue! Setting the following `sessionVariable` in my `configuration.nix` has resolved it:
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +
+> +    programs = {
+> +      zsh.interactiveShellInit = ''
+> +        eval "$(direnv hook zsh)"
 
-`environment.sessionVariables.NIXOS_OZONE_WL = "1";`
-
-However, the window on Electron applications is in light mode while the rest of my computer is set to dark mode. How do I change the Electron app theme?
+```suggestion
+        eval "$(${lib.getExe cfg.package} hook zsh)"
+```
