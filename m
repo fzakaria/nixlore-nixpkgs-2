@@ -1,69 +1,40 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-abbr: init at 5.1.0
-Date: Fri, 07 Jul 2023 10:49:48 +0000
-Message-ID: <242035.patch.9fb0a911cc7b@nixpkgs.nixlore.dev>
-In-Reply-To: <242035@nixpkgs.nixlore.dev>
-References: <242035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prowlarr: add options for package
+Date: Fri, 07 Jul 2023 10:51:52 +0000
+Message-ID: <242036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242035/commits/9fb0a911cc7b29d232db4272233cb22c64faebef
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242036
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-abbr/default.nix | 30 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/shells/zsh/zsh-abbr/default.nix
+###### Description of changes
 
-diff --git a/pkgs/shells/zsh/zsh-abbr/default.nix b/pkgs/shells/zsh/zsh-abbr/default.nix
-new file mode 100644
-index 000000000000..9a8f9f9b5597
---- /dev/null
-+++ b/pkgs/shells/zsh/zsh-abbr/default.nix
-@@ -0,0 +1,30 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "zsh-abbr";
-+  version = "5.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "olets";
-+    repo = "zsh-abbr";
-+    rev = "v${version}";
-+    hash = "sha256-iKL2vn7TmQr78y0Bn02DgNf9DS5jZyh6uK9MzYTFZaA";
-+  };
-+
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    install -D zsh-abbr.zsh $out/share/zsh/${pname}/abbr.plugin.zsh
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/olets/zsh-abbr";
-+    description = "The zsh manager for auto-expanding abbreviations, inspired by fish shell";
-+    license = with licenses; [cc-by-nc-nd-40 hl3];
-+    maintainers = with maintainers; [icy-thought];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6fac932b641..5d0aa2dd68e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14646,6 +14646,8 @@ with pkgs;
- 
-   zstxtns-utils = callPackage ../tools/text/zstxtns-utils { };
- 
-+  zsh-abbr = callPackage ../shells/zsh/zsh-abbr { };
-+
-   zsh-autoenv = callPackage ../tools/misc/zsh-autoenv { };
- 
-   zsh-autopair = callPackage ../shells/zsh/zsh-autopair { };
+This is a small update to the module for Prowlarr that introduces the option to customise the prowlarr package used.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242036
+base-commit: bec27fabee7ff51a4788840479b1730ed1b64427
