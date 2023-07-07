@@ -1,29 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Initial buildZigPackage
-Date: Fri, 07 Jul 2023 00:09:59 +0000
-Message-ID: <241741.rc1255049675@nixpkgs.nixlore.dev>
-In-Reply-To: <241741.patch.27f970771e29@nixpkgs.nixlore.dev>
-References: <241741@nixpkgs.nixlore.dev> <241741.patch.27f970771e29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pystardict: init at 0.8
+Date: Fri, 07 Jul 2023 00:10:46 +0000
+Message-ID: <241711.rc1255050195@nixpkgs.nixlore.dev>
+In-Reply-To: <241711.patch.4e68e8af0867@nixpkgs.nixlore.dev>
+References: <241711@nixpkgs.nixlore.dev> <241711.patch.4e68e8af0867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241741#discussion_r1255049675
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241711#discussion_r1255050195
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-> @@ -44,16 +44,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/pystardict/default.nix b/pkgs/development/python-modules/pystardict/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
->    preBuild = ''
->      export HOME=$TMPDIR
->    '';
->  
-> -  installPhase = ''
-> -    runHook preInstall
-> -    zig build -Drelease-safe -Dcpu=baseline ${lib.optionalString xwaylandSupport "-Dxwayland"} -Dman-pages --prefix $out install
-> +  zigBuildFlags = [ "${lib.optionalString xwaylandSupport "-Dxwayland"}" "-Dman-pages" ];
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-YrZpIhyxfA3G7rP0SJ+EvzGwAXlne80AYilkj6cIDnA=";
+> +  };
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +  propagatedBuildInputs = [ six setuptools ];
 
-```suggestion
-  zigBuildFlags = [ "-Dman-pages" ] ++ lib.optional xwaylandSupport "-Dxwayland";
-```
+Is `setuptools` required for `propagatedBuildInputs`?
