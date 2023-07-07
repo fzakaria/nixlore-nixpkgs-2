@@ -1,22 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc syntax section into chapter, link from nixos manual
-Date: Fri, 07 Jul 2023 08:37:58 +0000
-Message-ID: <241871.rc1255469443@nixpkgs.nixlore.dev>
-In-Reply-To: <241871.rc1254317834@nixpkgs.nixlore.dev>
-References: <241871@nixpkgs.nixlore.dev> <241871.rc1254317834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: use the short form argument to base64 for busybox compatibility.
+Date: Fri, 07 Jul 2023 08:39:15 +0000
+Message-ID: <241949.c1625058165@nixpkgs.nixlore.dev>
+In-Reply-To: <241949@nixpkgs.nixlore.dev>
+References: <241949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241871#discussion_r1255469443
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241949#issuecomment-1625058165
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-> @@ -2,6 +2,8 @@
->  
->  The [DocBook] and CommonMark sources of the NixOS manual are in the [nixos/doc/manual](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual) subdirectory of the [Nixpkgs](https://github.com/NixOS/nixpkgs) repository.
->  
-> +See the [nixpkgs documentation syntax](https://nixos.org/manual/nixpkgs/unstable/#sec-contributing-markup).
+@roberth good point on adding the test, I will do that.
 
-We intentionally do not make any corrections other than the modifications that are necessary for linking. Corrections that have to do with docbook will be in another PR.
+I don't get your last comment though, that this wouldn't be a busybox test, what would you call it then? I don't think it's necessarily a good idea to have a bigger test that tests multiple things and has busybox on the path, since the common case is still to use coreutils rather than busybox.
