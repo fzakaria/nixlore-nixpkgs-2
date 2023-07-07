@@ -1,15 +1,18 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Google Chrome is super buggy/broken after a recent upgrade
-Date: Fri, 07 Jul 2023 22:23:38 +0000
-Message-ID: <242113.closed.1688768618@nixpkgs.nixlore.dev>
-In-Reply-To: <242113@nixpkgs.nixlore.dev>
-References: <242113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Provide NixOS module option to enable the paperless exporter.
+Date: Fri, 07 Jul 2023 22:29:38 +0000
+Message-ID: <242084.r1520071239@nixpkgs.nixlore.dev>
+In-Reply-To: <242084@nixpkgs.nixlore.dev>
+References: <242084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242113
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242084#pullrequestreview-1520071239
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+[Here are fixups](https://github.com/erikarvstedt/nixpkgs/commits/paperless-fixup-env-vars) for your first commit, which should definitely be merged. 
+Maybe add a dedicated PR because these changes are orthogonal to backups and entirely uncontroversial.
