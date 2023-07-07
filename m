@@ -1,37 +1,207 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virtualbox-modules-7.0.6-6.3.3
-Date: Fri, 07 Jul 2023 09:20:39 +0000
-Message-ID: <232959.c1625118059@nixpkgs.nixlore.dev>
-In-Reply-To: <232959@nixpkgs.nixlore.dev>
-References: <232959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.geventhttpclient: 2.0.8 -> 2.0.9
+Date: Fri, 07 Jul 2023 09:47:33 +0000
+Message-ID: <232662.c1625152295@nixpkgs.nixlore.dev>
+In-Reply-To: <232662@nixpkgs.nixlore.dev>
+References: <232662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232959#issuecomment-1625118059
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232662#issuecomment-1625152295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unstable channle, try to install virtualbox,  same Metadata, Build log:
-[I] randy@nixos ~ [1]> sudo nixos-rebuild switch
-error: builder for '/nix/store/s715w3ac3jwrl9rd2b6p4qz9qn9iw5wh-VirtualBox-GuestAdditions-7.0.6-6.3.3.drv' failed with exit code 2;
-       last 10 log lines:
-       > /build/install/src/vboxguest-7.0.6/vboxguest/r0drv/linux/memobj-r0drv-linux.c: In function 'rtR0MemObjNativeMapUser':
-       > /build/install/src/vboxguest-7.0.6/vboxguest/r0drv/linux/memobj-r0drv-linux.c:1876:35: error: assignment of read-only member 'vm_flags'
-       >  1876 |                     vma->vm_flags |= VM_DONTEXPAND | VM_DONTDUMP;
-       >       |                                   ^~
-       > make[3]: *** [/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/source/scripts/Makefile.build:252: /build/install/src/vboxguest-7.0.6/vboxguest/combined-os-specific.o] Error 1
-       > make[3]: *** Waiting for unfinished jobs....
-       > make[2]: *** [/nix/store/bi8mfrqha64hilpk4mrhmgwi2w255gx8-linux-6.3.3-dev/lib/modules/6.3.3/source/Makefile:2025: /build/install/src/vboxguest-7.0.6/vboxguest] Error 2
-       > make[1]: *** [/build/install/src/vboxguest-7.0.6/vboxguest/Makefile-footer.gmk:133: vboxguest] Error 2
-       > make[1]: Leaving directory '/build/install/src/vboxguest-7.0.6/vboxguest'
-       > make: *** [Makefile:49: vboxguest] Error 2
-       For full logs, run 'nix log /nix/store/s715w3ac3jwrl9rd2b6p4qz9qn9iw5wh-VirtualBox-GuestAdditions-7.0.6-6.3.3.drv'.
-error: 1 dependencies of derivation '/nix/store/aczi4dkzixz5h5nqg6g073i4iqcsc9mp-VirtualBox-GuestAdditions-7.0.6-6.3.3_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/w655ky6hq0qdgymq97dl9f7k5l7749gw-kernel-modules.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/89jhcyi0dnr6lllgdx3m6v52pxvlh883-linux-6.3.3-modules.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cvx6m7xa59w75dxc4mm22m7yaas2wkw1-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/v4hh3p40b994099mrkgysq80pf7k1nm3-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/8z97pifijz20czflgx3qgacvp588d5xg-unit-virtualbox.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gi78c0mlrn1hkz04sq4k3q9yvkk7rcaw-xsession-wrapper.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/na3k6ksci27xwahjvdzrzp1scy3ckrlr-nixos-system-nixos-23.11.20230524.f91ee30.drv' failed to build
+Result of `nixpkgs-review pr 232662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages marked as broken and skipped:
+
+- devpi-client
+- devpi-client.dist
+- netbox_3_3
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python310Packages.oslo-db
+- python310Packages.oslo-db.dist
+- python310Packages.subunit2sql
+- python310Packages.subunit2sql.dist
+
+  8 packages failed to build:
+
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+
+  166 packages built:
+
+- breezy (python310Packages.breezy)
+- breezy.dist (python310Packages.breezy.dist)
+- cabal2nix
+- dep2nix
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- errbot
+- errbot.dist
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- glanceclient (python310Packages.python-glanceclient)
+- glanceclient.dist (python310Packages.python-glanceclient.dist)
+- haskellPackages.cabal2nix-unstable
+- heatclient (python310Packages.python-heatclient)
+- heatclient.dist (python310Packages.python-heatclient.dist)
+- hydra_unstable
+- ironicclient (python310Packages.python-ironicclient)
+- ironicclient.dist (python310Packages.python-ironicclient.dist)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- jenkins-job-builder.dist (python310Packages.jenkins-job-builder.dist)
+- klaus (python310Packages.klaus)
+- klaus.dist (python310Packages.klaus.dist)
+- manilaclient (python310Packages.python-manilaclient)
+- manilaclient.dist (python310Packages.python-manilaclient.dist)
+- netbox
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- nix-update-source.dist
+- openstackclient (python310Packages.python-openstackclient)
+- openstackclient.dist (python310Packages.python-openstackclient.dist)
+- python310Packages.check-manifest
+- python310Packages.check-manifest.dist
+- python310Packages.cliff
+- python310Packages.cliff.dist
+- python310Packages.dulwich
+- python310Packages.dulwich.dist
+- python310Packages.dvc-studio-client
+- python310Packages.dvc-studio-client.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.geventhttpclient
+- python310Packages.geventhttpclient.dist
+- python310Packages.hacking
+- python310Packages.hacking.dist
+- python310Packages.hg-git
+- python310Packages.hg-git.dist
+- python310Packages.keystoneauth1
+- python310Packages.keystoneauth1.dist
+- python310Packages.openstackdocstheme
+- python310Packages.openstackdocstheme.dist
+- python310Packages.openstacksdk
+- python310Packages.openstacksdk.dist
+- python310Packages.osc-lib
+- python310Packages.osc-lib.dist
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-concurrency.dist
+- python310Packages.oslo-config
+- python310Packages.oslo-config.dist
+- python310Packages.oslo-context
+- python310Packages.oslo-context.dist
+- python310Packages.oslo-i18n
+- python310Packages.oslo-i18n.dist
+- python310Packages.oslo-log
+- python310Packages.oslo-log.dist
+- python310Packages.oslo-serialization
+- python310Packages.oslo-serialization.dist
+- python310Packages.oslo-utils
+- python310Packages.oslo-utils.dist
+- python310Packages.python-cinderclient
+- python310Packages.python-cinderclient.dist
+- python310Packages.python-jenkins
+- python310Packages.python-jenkins.dist
+- python310Packages.python-keystoneclient
+- python310Packages.python-keystoneclient.dist
+- python310Packages.python-novaclient
+- python310Packages.python-novaclient.dist
+- swiftclient (python310Packages.python-swiftclient)
+- swiftclient.dist (python310Packages.python-swiftclient.dist)
+- python310Packages.scmrepo
+- python310Packages.scmrepo.dist
+- python310Packages.stestr
+- python310Packages.stestr.dist
+- python310Packages.tempest
+- python310Packages.tempest.dist
+- python311Packages.breezy
+- python311Packages.breezy.dist
+- python311Packages.check-manifest
+- python311Packages.check-manifest.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.dulwich
+- python311Packages.dulwich.dist
+- python311Packages.dvc-studio-client
+- python311Packages.dvc-studio-client.dist
+- python311Packages.geventhttpclient
+- python311Packages.geventhttpclient.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.hg-git
+- python311Packages.hg-git.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.klaus
+- python311Packages.klaus.dist
+- python311Packages.openstackdocstheme
+- python311Packages.openstackdocstheme.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-glanceclient
+- python311Packages.python-glanceclient.dist
+- python311Packages.python-heatclient
+- python311Packages.python-heatclient.dist
+- python311Packages.python-ironicclient
+- python311Packages.python-ironicclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-manilaclient
+- python311Packages.python-manilaclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-openstackclient
+- python311Packages.python-openstackclient.dist
+- python311Packages.python-swiftclient
+- python311Packages.python-swiftclient.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- rabbitvcs
+- rabbitvcs.cli
+- rabbitvcs.dist
+- reno
+- reno.dist
+- vcstool
+- vcstool.dist
+- xandikos
+- xandikos.dist
