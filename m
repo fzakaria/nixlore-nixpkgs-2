@@ -1,15 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (complicated) GUI applications running through Rosetta segfault
-Date: Wed, 05 Jul 2023 20:45:26 +0000
-Message-ID: <209242.c1622476337@nixpkgs.nixlore.dev>
-In-Reply-To: <209242@nixpkgs.nixlore.dev>
-References: <209242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
+Date: Fri, 07 Jul 2023 10:45:24 +0000
+Message-ID: <209203.c1625222811@nixpkgs.nixlore.dev>
+In-Reply-To: <209203@nixpkgs.nixlore.dev>
+References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209242#issuecomment-1622476337
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1625222811
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, haven't heard anything from Apple.
+@thecodrr don't think we have a good way to use lerna in nix yet... @lilyinstarlight was working on that part of the package but i haven't heard back in a while.
