@@ -1,15 +1,21 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jitterentropy: 3.3.1 -> 3.4.1
-Date: Fri, 07 Jul 2023 08:19:41 +0000
-Message-ID: <241671.c1625005854@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2023 08:20:54 +0000
+Message-ID: <241671.c1625008464@nixpkgs.nixlore.dev>
 In-Reply-To: <241671@nixpkgs.nixlore.dev>
 References: <241671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1625005854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241671#issuecomment-1625008464
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The message of [3dcb2bb](https://github.com/NixOS/nixpkgs/pull/241671/commits/3dcb2bb7578c938f4cceb646a481b9706ce1589d) should also start with the component, e.g.: `jitterentropy: disable upstream install strip`
+Result of `nixpkgs-review pr 241671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- jitterentropy
+- jitterentropy.dev
+- rng-tools
