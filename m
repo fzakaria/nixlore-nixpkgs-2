@@ -1,56 +1,39 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luarocks: can be embedded with lua.withPackages
-Date: Fri, 07 Jul 2023 14:26:31 +0000
-Message-ID: <242075.patch.82f312233fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <242075@nixpkgs.nixlore.dev>
-References: <242075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: use tmpfiles from nixPackage when possible
+Date: Fri, 07 Jul 2023 14:29:37 +0000
+Message-ID: <242076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242075/commits/82f312233fb656b56f6460262a9f53ca2ab17e30
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242076
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lua.withPackages only brings packages that have passthru.luaModule, which was not the case of luarocks (because it's built differently than other lua packages). We call toLuaModule on luarocks so that it is brought in a lua.withPackages call
----
- pkgs/development/lua-modules/lib.nix | 8 +++++++-
- pkgs/top-level/lua-packages.nix      | 4 ++--
- 2 files changed, 9 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/lua-modules/lib.nix b/pkgs/development/lua-modules/lib.nix
-index bdf363fb4799..7c7ffcccf263 100644
---- a/pkgs/development/lua-modules/lib.nix
-+++ b/pkgs/development/lua-modules/lib.nix
-@@ -89,7 +89,13 @@ rec {
-     , rocksSubdir
-     }: let
-       rocksTrees = lib.imap0
--        (i: dep: { name = "dep-${toString i}"; root = "${dep}"; rocks_dir = "${dep}/${dep.rocksSubdir}"; })
-+        (i: dep: {
-+          name = "dep-${toString i}";
-+          root = "${dep}";
-+          # packages built by buildLuaPackage or luarocks doesn't contain rocksSubdir
-+          # hence a default here
-+          rocks_dir = if dep ? rocksSubdir then "${dep}/${dep.rocksSubdir}" else "${dep.pname}-${dep.version}-rocks";
-+        })
-         requiredLuaRocks;
- 
-       # Explicitly point luarocks to the relevant locations for multiple-output
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index ecb022e715d5..bdfa5f60586d 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -54,10 +54,10 @@ rec {
-     inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
-   };
- 
--  luarocks = callPackage ../development/tools/misc/luarocks/default.nix { };
-+  luarocks = toLuaModule (callPackage ../development/tools/misc/luarocks/default.nix { });
- 
-   # a fork of luarocks used to generate nix lua derivations from rockspecs
--  luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
-+  luarocks-nix = toLuaModule (callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { });
- 
-  lua-resty-core = callPackage ({ fetchFromGitHub }: buildLuaPackage rec {
-     pname = "lua-resty-core";
+Tested that the tmpfiles are created on Nix 2.16.1 and on Nix 2.3.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/242076
+base-commit: 73d174c62ba412c79358895282b6ecee9497469a
