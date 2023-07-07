@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix*: remove not necessary imports
-Date: Fri, 07 Jul 2023 22:14:18 +0000
-Message-ID: <242028.c1626272088@nixpkgs.nixlore.dev>
-In-Reply-To: <242028@nixpkgs.nixlore.dev>
-References: <242028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages: add jetson support
+Date: Fri, 07 Jul 2023 22:37:13 +0000
+Message-ID: <242050.c1626324772@nixpkgs.nixlore.dev>
+In-Reply-To: <242050@nixpkgs.nixlore.dev>
+References: <242050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242028#issuecomment-1626272088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242050#issuecomment-1626324772
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What would those be?
+@ConnorBaker, I'm still unsure what exactly the sbsa builds are for, but I do know that the builds marked linux-aarch64 are meant for jetsons, which is why in this PR I give those the priority
 
-I don't know anything specific but I could imagine that the module is registered twice under different names under some edge case.
+RE: https://github.com/NixOS/nixpkgs/pull/240498
+
+Great! I guess the question is how long is it going to take you to merge that PR v. merge this and rebase yours? I tried to limit mine to enabling jetson support specifically with the purpose of avoiding collisions, but I guess it's not that simple 🙃
