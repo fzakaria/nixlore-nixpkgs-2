@@ -1,40 +1,100 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "Joshua Campbell" <me@joshuadcampbell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beeper: init at 3.71.16
-Date: Fri, 07 Jul 2023 00:19:55 +0000
-Message-ID: <241992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beeper: init at 3.71.16
+Date: Fri, 07 Jul 2023 00:19:56 +0000
+Message-ID: <241992.patch.f88c7b0f71c0@nixpkgs.nixlore.dev>
+In-Reply-To: <241992@nixpkgs.nixlore.dev>
+References: <241992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992/commits/f88c7b0f71c04228854c7593e53cf8eac87f1342
 X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-adding beeper application
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/241992
-base-commit: e2b42410ec851dca5891981b2a52b9b7fcec72b0
+ .../instant-messengers/beeper/default.nix     | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 62 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/beeper/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+new file mode 100644
+index 000000000000..c523b59fb199
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+@@ -0,0 +1,59 @@
++{ lib, fetchurl, mkDerivation, appimageTools, libsecret, makeWrapper }:
++let
++  pname = "beeper";
++  version = "3.71.16";
++  name = "${pname}-${version}";
++  src = fetchurl {
++    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-${version}.AppImage";
++    hash = "sha256-Ho5zFmhNzkOmzo/btV+qZfP2GGx5XvV/1JncEKlH4vc=";
++  };
++  appimage = appimageTools.wrapType2 {
++    inherit version pname src;
++    extraPkgs = pkgs: with pkgs; [ libsecret ];
++  };
++  appimageContents = appimageTools.extractType2 {
++    inherit version pname src;
++  };
++in
++mkDerivation rec {
++  inherit name pname;
++
++  src = appimage;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mv bin/${name} bin/${pname}
++
++    mkdir -p $out/
++    cp -r bin $out/bin
++
++    mkdir -p $out/share/${pname}
++    cp -a ${appimageContents}/locales $out/share/${pname}
++    cp -a ${appimageContents}/resources $out/share/${pname}
++    cp -a ${appimageContents}/usr/share/icons $out/share/
++    install -Dm 644 ${appimageContents}/${pname}.desktop -t $out/share/applications/
++
++    substituteInPlace $out/share/applications/${pname}.desktop --replace "AppRun" "${pname}"
++
++    wrapProgram $out/bin/${pname} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}} --no-update"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Universal chat app.";
++    longDescription = ''
++      Beeper is a universal chat app. With Beeper, you can send
++      and receive messages to friends, family and colleagues on
++      many different chat networks.
++    '';
++    homepage = "https://beeper.com";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ jshcmpbll ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5575dccdfa4..8bfcd4635a2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -336,7 +336,9 @@ with pkgs;
+ 
+   banana-accounting = callPackage ../applications/office/banana-accounting { };
+ 
+-  beebeep = libsForQt5.callPackage ../applications/office/beebeep {};
++  beebeep = libsForQt5.callPackage ../applications/office/beebeep { };
++
++  beeper = qt5.callPackage ../applications/networking/instant-messengers/beeper { };
+ 
+   bakelite = callPackage ../tools/backup/bakelite { };
+ 
