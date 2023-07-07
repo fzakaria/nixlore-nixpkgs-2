@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: use shellcheck only where supported
-Date: Fri, 07 Jul 2023 06:56:57 +0000
-Message-ID: <240348.c1624847711@nixpkgs.nixlore.dev>
-In-Reply-To: <240348@nixpkgs.nixlore.dev>
-References: <240348@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains applications/products installed using JetBrains Toolbox won't start
+Date: Fri, 07 Jul 2023 10:15:33 +0000
+Message-ID: <240444.c1625188508@nixpkgs.nixlore.dev>
+In-Reply-To: <240444@nixpkgs.nixlore.dev>
+References: <240444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240348#issuecomment-1624847711
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240444#issuecomment-1625188508
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm not sure what happened, but after recent system update and `rm -rf ~/.cache/JetBrains/Fleet` it is launching for me, but only through Jetbrains Toolbox - the script doesn't work.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2401
+It seems to start in it's own `bwrap` environment
