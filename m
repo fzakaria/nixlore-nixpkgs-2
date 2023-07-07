@@ -1,39 +1,24 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: disable documentation on risc-v
-Date: Fri, 07 Jul 2023 08:06:13 +0000
-Message-ID: <242019.patch.95c77f3af9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <242019@nixpkgs.nixlore.dev>
-References: <242019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logesq: pass a function to mkDerivation for easier overrides
+Date: Fri, 07 Jul 2023 08:22:51 +0000
+Message-ID: <242018.rc1255442752@nixpkgs.nixlore.dev>
+In-Reply-To: <242018.rc1255414919@nixpkgs.nixlore.dev>
+References: <242018@nixpkgs.nixlore.dev> <242018.rc1255414919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242019/commits/95c77f3af9b805da516e34c9ec08b216b95b8146
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242018#discussion_r1255442752
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mdbook fails due to a rustc bug
-https://github.com/rust-lang/rust/issues/114473
----
- pkgs/tools/package-management/nix/common.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+> @@ -8,7 +8,10 @@
+>  , nix-update-script
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: let
+> +  inherit (finalAttrs) pname version src appimageContents;
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 19b8d77bb4a7..2dade5cc510d 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -50,7 +50,13 @@ in
- , util-linuxMinimal
- , xz
- 
--, enableDocumentation ? !atLeast24 || stdenv.hostPlatform == stdenv.buildPlatform
-+, enableDocumentation ? !atLeast24 || (
-+    (stdenv.hostPlatform == stdenv.buildPlatform) &&
-+    # mdbook errors out on risc-v due to a rustc bug
-+    # https://github.com/NixOS/nixpkgs/pull/242019
-+    # https://github.com/rust-lang/rust/issues/114473
-+    !stdenv.buildPlatform.isRiscV
-+  )
- , enableStatic ? stdenv.hostPlatform.isStatic
- , withAWS ? !enableStatic && (stdenv.isLinux || stdenv.isDarwin), aws-sdk-cpp
- , withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp, libseccomp
+there are indeed many occurrences of these variables. i don't see the benefit of adding `finalAttrs.` everywhere. what is the benefit of adding that boilerplate?
